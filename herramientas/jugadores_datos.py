@@ -1,0 +1,347 @@
+"""Datos por jugador desde la API pública de ESPN (gratis): calendario de cada equipo, boxscores de sus últimos
+partidos (caché incremental), reportes de lesiones (NBA, NFL, NHL) y titulares de noticias sobre bajas.
+
+La caché vive fuera del repo (carpeta cache_jugadores/, guardada entre corridas con actions/cache): solo se bajan los
+partidos nuevos. Formato compacto por partido:
+  {"f": fecha ISO, "eq": {team_id: {"st": {estadística de equipo}, "pl": [[id, nombre, pos, titular, {stat: valor}]],
+                                    "dnp": [[id, nombre, motivo]]}}}
+"""
+import json
+import os
+import re
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(__file__))
+from actualizar import bajar  # noqa: E402
+
+ESPN = "https://site.api.espn.com/apis/site/v2/sports"
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.environ.get("JUGADORES_CACHE") or os.path.join(RAIZ, "cache_jugadores")
+LESIONES = {"NBA": "basketball/nba", "NFL": "football/nfl", "NHL": "hockey/nhl"}
+ULTIMOS = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10}
+HILOS = 8
+
+
+def _j(url, intentos=3):
+    for k in range(intentos):
+        try:
+            return json.loads(bajar(url, timeout=30))
+        except Exception as e:  # noqa: BLE001
+            if k == intentos - 1:
+                raise
+            time.sleep(1.5 * (k + 1))
+            last = e  # noqa: F841
+
+
+def _slug(ruta):
+    return ruta.replace("/", "_")
+
+
+def _num(x):
+    try:
+        return float(str(x).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def _min(x):
+    """«21:13» -> 21.2 minutos; «27» -> 27."""
+    if x is None:
+        return None
+    s = str(x)
+    if ":" in s:
+        a, b = s.split(":")[:2]
+        try:
+            return int(a) + int(b) / 60
+        except ValueError:
+            return None
+    return _num(s)
+
+
+class Cache:
+    def __init__(self):
+        os.makedirs(CACHE, exist_ok=True)
+        self.cajas, self.cal = {}, None
+
+    def _ruta(self, nombre):
+        return os.path.join(CACHE, nombre)
+
+    def cajas_de(self, ruta):
+        if ruta not in self.cajas:
+            try:
+                self.cajas[ruta] = json.load(open(self._ruta(f"cajas_{_slug(ruta)}.json"), encoding="utf-8"))
+            except (OSError, ValueError):
+                self.cajas[ruta] = {}
+        return self.cajas[ruta]
+
+    def calendarios(self):
+        if self.cal is None:
+            try:
+                self.cal = json.load(open(self._ruta("calendarios.json"), encoding="utf-8"))
+            except (OSError, ValueError):
+                self.cal = {}
+        return self.cal
+
+    def guardar(self):
+        lim = (datetime.now(timezone.utc) - timedelta(days=120)).isoformat()
+        for ruta, c in self.cajas.items():
+            c = {k: v for k, v in c.items() if v.get("f", "") >= lim}
+            with open(self._ruta(f"cajas_{_slug(ruta)}.json"), "w", encoding="utf-8") as fh:
+                json.dump(c, fh, ensure_ascii=False, separators=(",", ":"))
+        if self.cal is not None:
+            with open(self._ruta("calendarios.json"), "w", encoding="utf-8") as fh:
+                json.dump(self.cal, fh, ensure_ascii=False, separators=(",", ":"))
+
+
+# ---------------------------------------------------------------- lectura de un boxscore
+def _leer_basket(s):
+    out = {}
+    for tp in (s.get("boxscore") or {}).get("players") or []:
+        tid = str((tp.get("team") or {}).get("id"))
+        pl, dnp = [], []
+        for cat in tp.get("statistics") or []:
+            keys = cat.get("keys") or []
+            for a in cat.get("athletes") or []:
+                at = a.get("athlete") or {}
+                pid, nom = str(at.get("id")), at.get("displayName")
+                pos = ((at.get("position") or {}).get("abbreviation")) or ""
+                st = a.get("stats") or []
+                if a.get("didNotPlay") or not st:
+                    dnp.append([pid, nom, a.get("reason") or ""])
+                    continue
+                d = dict(zip(keys, st))
+                m = _min(d.get("minutes"))
+                if not m:
+                    dnp.append([pid, nom, a.get("reason") or ""])
+                    continue
+                tres = str(d.get("threePointFieldGoalsMade-threePointFieldGoalsAttempted", "0-0")).split("-")[0]
+                pl.append([pid, nom, pos, bool(a.get("starter")), {
+                    "min": round(m, 1), "pts": _num(d.get("points")), "reb": _num(d.get("rebounds")),
+                    "ast": _num(d.get("assists")), "tpm": _num(tres), "stl": _num(d.get("steals")),
+                    "blk": _num(d.get("blocks")), "tov": _num(d.get("turnovers"))}])
+        out[tid] = {"pl": pl, "dnp": dnp}
+    return out
+
+
+def _leer_futbol_am(s):
+    """NFL y NCAAF: pase, carrera y recepción por jugador."""
+    out = {}
+    for tp in (s.get("boxscore") or {}).get("players") or []:
+        tid = str((tp.get("team") or {}).get("id"))
+        jug = {}
+        for cat in tp.get("statistics") or []:
+            nombre = cat.get("name")
+            keys = cat.get("keys") or []
+            for a in cat.get("athletes") or []:
+                at = a.get("athlete") or {}
+                pid = str(at.get("id"))
+                d = dict(zip(keys, a.get("stats") or []))
+                j = jug.setdefault(pid, [pid, at.get("displayName"), "", None, {}])
+                st = j[4]
+                if nombre == "passing":
+                    c_a = str(d.get("completions/passingAttempts", "0/0")).split("/")
+                    st.update(pass_cmp=_num(c_a[0]), pass_att=_num(c_a[1]) if len(c_a) > 1 else None,
+                              pass_yds=_num(d.get("passingYards")), pass_td=_num(d.get("passingTouchdowns")),
+                              ints=_num(d.get("interceptions")))
+                elif nombre == "rushing":
+                    st.update(rush_att=_num(d.get("rushingAttempts")), rush_yds=_num(d.get("rushingYards")),
+                              rush_td=_num(d.get("rushingTouchdowns")))
+                elif nombre == "receiving":
+                    st.update(rec=_num(d.get("receptions")), rec_yds=_num(d.get("receivingYards")),
+                              rec_td=_num(d.get("receivingTouchdowns")), tgt=_num(d.get("receivingTargets")))
+        for j in jug.values():   # papel por lo que hizo (ESPN no trae la posición en el boxscore)
+            st = j[4]
+            j[2] = "QB" if (st.get("pass_att") or 0) >= 5 else (
+                "RB" if (st.get("rush_att") or 0) > (st.get("rec") or 0) else ("WR" if st.get("rec") is not None else ""))
+        out[tid] = {"pl": [j for j in jug.values() if j[4]], "dnp": []}
+    return out
+
+
+def _leer_hockey(s):
+    out = {}
+    for tp in (s.get("boxscore") or {}).get("players") or []:
+        tid = str((tp.get("team") or {}).get("id"))
+        pl = []
+        for cat in tp.get("statistics") or []:
+            keys = cat.get("keys") or []
+            portero = cat.get("name") == "goalies"
+            for a in cat.get("athletes") or []:
+                at = a.get("athlete") or {}
+                d = dict(zip(keys, a.get("stats") or []))
+                toi = _min(d.get("timeOnIce"))
+                if not toi:
+                    continue
+                pos = ((at.get("position") or {}).get("abbreviation")) or ("G" if portero else "")
+                if portero:
+                    st = {"toi": round(toi, 1), "sv": _num(d.get("saves")), "sa": _num(d.get("shotsAgainst")),
+                          "ga": _num(d.get("goalsAgainst"))}
+                else:
+                    g, asis = _num(d.get("goals")) or 0, _num(d.get("assists")) or 0
+                    st = {"toi": round(toi, 1), "sog": _num(d.get("shotsTotal")), "g": g, "a": asis, "pts": g + asis,
+                          "blk": _num(d.get("blockedShots")), "hits": _num(d.get("hits"))}
+                pl.append([str(at.get("id")), at.get("displayName"), pos, None, st])
+        out[tid] = {"pl": pl, "dnp": []}
+    return out
+
+
+def _leer_soccer(s):
+    out = {}
+    for r in s.get("rosters") or []:
+        tid = str((r.get("team") or {}).get("id"))
+        pl, dnp = [], []
+        for p in r.get("roster") or []:
+            at = p.get("athlete") or {}
+            st = {x.get("name"): x.get("value") for x in p.get("stats") or []}
+            pos = p.get("position")
+            pos = pos.get("abbreviation") if isinstance(pos, dict) else (pos or "")
+            fila = [str(at.get("id")), at.get("displayName"), pos, bool(p.get("starter"))]
+            if not st.get("appearances"):
+                dnp.append([fila[0], fila[1], "suplente sin jugar"])
+                continue
+            pl.append(fila + [{"tiros": st.get("totalShots"), "arco": st.get("shotsOnTarget"),
+                               "faltas": st.get("foulsCommitted"), "amarillas": st.get("yellowCards"),
+                               "rojas": st.get("redCards"), "goles": st.get("totalGoals"), "asist": st.get("goalAssists"),
+                               "atajadas": st.get("saves"), "entro": bool(p.get("subbedIn")), "salio": bool(p.get("subbedOut"))}])
+        out[tid] = {"pl": pl, "dnp": dnp}
+    return out
+
+
+def _stats_equipo(s):
+    out = {}
+    for t in (s.get("boxscore") or {}).get("teams") or []:
+        tid = str((t.get("team") or {}).get("id"))
+        out[tid] = {x.get("name"): _num(x.get("displayValue")) for x in t.get("statistics") or [] if x.get("name")}
+    return out
+
+
+def leer_resumen(s, deporte):
+    if deporte in ("NBA", "NCAAB"):
+        eq = _leer_basket(s)
+    elif deporte in ("NFL", "NCAAF"):
+        eq = _leer_futbol_am(s)
+    elif deporte == "NHL":
+        eq = _leer_hockey(s)
+    else:
+        eq = _leer_soccer(s)
+    ste = _stats_equipo(s)
+    for tid, x in eq.items():
+        x["st"] = ste.get(tid, {})
+    for tid, st in ste.items():
+        eq.setdefault(tid, {"pl": [], "dnp": [], "st": st})
+    return eq
+
+
+# ---------------------------------------------------------------- calendario de cada equipo
+def calendario(ruta, tid):
+    d = _j(f"{ESPN}/{ruta}/teams/{tid}/schedule")
+    evs = []
+    for e in d.get("events") or []:
+        comp = (e.get("competitions") or [{}])[0]
+        if ((comp.get("status") or {}).get("type") or {}).get("state") != "post":
+            continue
+        cs = comp.get("competitors") or []
+        yo = next((c for c in cs if str((c.get("team") or {}).get("id")) == str(tid)), None)
+        otro = next((c for c in cs if str((c.get("team") or {}).get("id")) != str(tid)), None)
+        if not yo or not otro:
+            continue
+        evs.append([str(e["id"]), e.get("date"), str(otro["team"]["id"]), yo.get("homeAway") == "home"])
+    evs.sort(key=lambda x: x[1])
+    return evs
+
+
+def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
+    """equipos: {(ruta, tid)}; deporte_de: ruta -> deporte. Refresca calendarios (cada 6 h) y baja los boxscores
+    que falten de los últimos partidos de cada equipo. Devuelve (calendarios refrescados, partidos nuevos, errores)."""
+    cal = cache.calendarios()
+    viejos = [(r, t) for r, t in equipos
+              if (ahora - datetime.fromisoformat(cal.get(f"{r}|{t}", {}).get("t", "2000-01-01T00:00+00:00"))) > timedelta(hours=6)]
+    errores = []
+
+    def un_cal(rt):
+        r, t = rt
+        try:
+            return rt, calendario(r, t)
+        except Exception as e:  # noqa: BLE001
+            return rt, e
+
+    with ThreadPoolExecutor(HILOS) as ex:
+        for (r, t), evs in ex.map(un_cal, viejos):
+            if isinstance(evs, Exception):
+                errores.append(f"calendario {r} {t}: {type(evs).__name__}")
+                continue
+            cal[f"{r}|{t}"] = {"t": ahora.isoformat(timespec="minutes"), "ev": evs[-20:]}
+    # partidos que faltan, primero los más recientes
+    falta = {}
+    for r, t in equipos:
+        n = ULTIMOS.get(deporte_de[r], 10)
+        cj = cache.cajas_de(r)
+        for eid, fecha, _, _ in (cal.get(f"{r}|{t}", {}).get("ev") or [])[-n:]:
+            if eid not in cj:
+                falta[(r, eid)] = fecha
+    pedir = sorted(falta, key=lambda k: falta[k], reverse=True)[:max_nuevos]
+
+    def un_box(re_):
+        r, eid = re_
+        try:
+            s = _j(f"{ESPN}/{r}/summary?event={eid}")
+            return re_, leer_resumen(s, deporte_de[r])
+        except Exception as e:  # noqa: BLE001
+            return re_, e
+
+    nuevos = 0
+    with ThreadPoolExecutor(HILOS) as ex:
+        for (r, eid), eq in ex.map(un_box, pedir):
+            if isinstance(eq, Exception):
+                errores.append(f"boxscore {r} {eid}: {type(eq).__name__}")
+                continue
+            cache.cajas_de(r)[eid] = {"f": falta[(r, eid)], "eq": eq}
+            nuevos += 1
+    return len(viejos), nuevos, errores
+
+
+# ---------------------------------------------------------------- lesiones y noticias
+ESTADO = {"out": "Fuera", "injured reserve": "Lista de lesionados", "doubtful": "Duda (difícil)",
+          "questionable": "Duda", "day-to-day": "Día a día", "probable": "Probable", "suspension": "Suspendido",
+          "suspended": "Suspendido", "out for season": "Fuera (temporada)", "physically unable to perform": "Fuera (PUP)",
+          "injured reserve - designated for return": "Lesionado (puede volver)"}
+
+
+def lesiones(deporte):
+    """{team_id: [{id, nombre, pos, estado, estado_en, nota, fecha}]} del reporte de ESPN (fuente: RotoWire)."""
+    d = _j(f"{ESPN}/{LESIONES[deporte]}/injuries")
+    out = {}
+    for e in d.get("injuries") or []:
+        for x in e.get("injuries") or []:
+            at = x.get("athlete") or {}
+            tid = str(((at.get("team") or {}).get("id")) or e.get("id"))
+            est = str(x.get("status") or "")
+            out.setdefault(tid, []).append({
+                "id": str(x.get("id") if not at.get("id") else at.get("id")), "nombre": at.get("displayName"),
+                "pos": ((at.get("position") or {}).get("abbreviation")) or "", "estado": ESTADO.get(est.lower(), est),
+                "estado_en": est, "nota": x.get("shortComment") or "", "fecha": x.get("date")})
+    return out
+
+
+CLAVES_NOTICIA = re.compile(r"\b(injur\w*|out for|ruled out|questionable|doubtful|suspend\w*|surgery|sidelined|"
+                            r"will miss|to miss|misses|out with|day-to-day|torn|fractur\w*|concussion|lesi[oó]n\w*|"
+                            r"baja\w*|descartad\w*|sancionad\w*)\b", re.I)
+
+
+def noticias(ruta, tid, ahora, dias=12):
+    d = _j(f"{ESPN}/{ruta}/news?team={tid}&limit=15")
+    out = []
+    for a in d.get("articles") or []:
+        tit = a.get("headline") or ""
+        pub = a.get("published") or a.get("lastModified") or ""
+        try:
+            f = datetime.fromisoformat(pub.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if f < ahora - timedelta(days=dias):
+            continue
+        if CLAVES_NOTICIA.search(tit) or CLAVES_NOTICIA.search(a.get("description") or ""):
+            out.append({"titulo": tit, "fecha": pub[:16], "desc": (a.get("description") or "")[:220]})
+    return out[:4]
