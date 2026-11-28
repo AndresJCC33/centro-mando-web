@@ -8,6 +8,8 @@
 "inicio": "2026-11-29T18:30-04:00",
 "sin_hora": false,
 "partido": "Vasco da Gama @ Atletico Mineiro",
+"local": "Atletico Mineiro",
+"visita": "Vasco da Gama",
 "apuesta": "Atletico Mineiro",
 "casa": "Unibet (SE)",
 "cuota": 2.65,
@@ -27,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "NFL|ARI|WAS|2026-11-29|ARI moneyline",
@@ -37,6 +39,8 @@
 "inicio": "2026-11-29T17:25-04:00",
 "sin_hora": false,
 "partido": "Washington Commanders @ Arizona Cardinals",
+"local": "Arizona Cardinals",
+"visita": "Washington Commanders",
 "apuesta": "ARI moneyline",
 "casa": "Unibet (SE)",
 "cuota": 3.85,
@@ -56,7 +60,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Real Sociedad|Sevilla|2026-11-29|Real Sociedad",
@@ -66,6 +70,8 @@
 "inicio": "2026-11-29T16:00-04:00",
 "sin_hora": false,
 "partido": "Sevilla @ Real Sociedad",
+"local": "Real Sociedad",
+"visita": "Sevilla",
 "apuesta": "Real Sociedad",
 "casa": "1xBet",
 "cuota": 2.22,
@@ -85,7 +91,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Vitoria|Santos|2026-11-29|Vitoria",
@@ -95,6 +101,8 @@
 "inicio": "2026-11-29T15:00-04:00",
 "sin_hora": false,
 "partido": "Santos @ Vitoria",
+"local": "Vitoria",
+"visita": "Santos",
 "apuesta": "Vitoria",
 "casa": "Coolbet",
 "cuota": 3.15,
@@ -114,7 +122,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "NFL|CIN|NO|2026-11-29|NO moneyline",
@@ -124,6 +132,8 @@
 "inicio": "2026-11-29T14:00-04:00",
 "sin_hora": false,
 "partido": "New Orleans Saints @ Cincinnati Bengals",
+"local": "Cincinnati Bengals",
+"visita": "New Orleans Saints",
 "apuesta": "NO moneyline",
 "casa": "MyBookie.ag",
 "cuota": 5.7,
@@ -143,7 +153,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "NFL|MIA|NYJ|2026-11-29|MIA moneyline",
@@ -153,11 +163,13 @@
 "inicio": "2026-11-29T14:00-04:00",
 "sin_hora": false,
 "partido": "New York Jets @ Miami Dolphins",
+"local": "Miami Dolphins",
+"visita": "New York Jets",
 "apuesta": "MIA moneyline",
 "casa": "William Hill",
 "cuota": 3.1,
 "p": 0.3422,
-"ev": 0.0608,
+"ev": 0.0607,
 "meta": {
 "m": "ml",
 "lado": "l"
@@ -172,7 +184,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Arsenal|Manchester City|2026-11-29|Empate",
@@ -182,6 +194,8 @@
 "inicio": "2026-11-29T12:30-04:00",
 "sin_hora": false,
 "partido": "Manchester City @ Arsenal",
+"local": "Arsenal",
+"visita": "Manchester City",
 "apuesta": "Empate",
 "casa": "1xBet",
 "cuota": 3.88,
@@ -201,7 +215,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Royal Antwerp|Anderlecht|2026-11-29|Royal Antwerp",
@@ -211,6 +225,8 @@
 "inicio": "2026-11-29T11:00-04:00",
 "sin_hora": false,
 "partido": "Anderlecht @ Royal Antwerp",
+"local": "Royal Antwerp",
+"visita": "Anderlecht",
 "apuesta": "Royal Antwerp",
 "casa": "Unibet (SE)",
 "cuota": 3.9,
@@ -230,7 +246,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T15:31+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Fulham|Bournemouth|2026-11-29|Empate",
@@ -240,6 +256,8 @@
 "inicio": "2026-11-29T10:05-04:00",
 "sin_hora": false,
 "partido": "Bournemouth @ Fulham",
+"local": "Fulham",
+"visita": "Bournemouth",
 "apuesta": "Empate",
 "casa": "1xBet",
 "cuota": 3.72,
@@ -259,7 +277,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Crystal Palace|Hull City|2026-11-29|Hull City",
@@ -269,6 +287,8 @@
 "inicio": "2026-11-29T10:05-04:00",
 "sin_hora": false,
 "partido": "Hull City @ Crystal Palace",
+"local": "Crystal Palace",
+"visita": "Hull City",
 "apuesta": "Hull City",
 "casa": "Unibet (SE)",
 "cuota": 4.25,
@@ -288,7 +308,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Sunderland|Tottenham Hotspur|2026-11-29|Sunderland",
@@ -298,6 +318,8 @@
 "inicio": "2026-11-29T10:05-04:00",
 "sin_hora": false,
 "partido": "Tottenham Hotspur @ Sunderland",
+"local": "Sunderland",
+"visita": "Tottenham Hotspur",
 "apuesta": "Sunderland",
 "casa": "BetAnything",
 "cuota": 4.21,
@@ -317,7 +339,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Auxerre|Marseille|2026-11-29|Auxerre",
@@ -327,6 +349,8 @@
 "inicio": "2026-11-29T10:00-04:00",
 "sin_hora": false,
 "partido": "Marseille @ Auxerre",
+"local": "Auxerre",
+"visita": "Marseille",
 "apuesta": "Auxerre",
 "casa": "Unibet (SE)",
 "cuota": 3.85,
@@ -346,7 +370,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Randers FC|AC Horsens|2026-11-29|AC Horsens",
@@ -356,6 +380,8 @@
 "inicio": "2026-11-29T09:00-04:00",
 "sin_hora": false,
 "partido": "AC Horsens @ Randers FC",
+"local": "Randers FC",
+"visita": "AC Horsens",
 "apuesta": "AC Horsens",
 "casa": "Unibet (SE)",
 "cuota": 3.1,
@@ -375,7 +401,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Everton|Liverpool|2026-11-29|Empate",
@@ -385,6 +411,8 @@
 "inicio": "2026-11-29T08:00-04:00",
 "sin_hora": false,
 "partido": "Liverpool @ Everton",
+"local": "Everton",
+"visita": "Liverpool",
 "apuesta": "Empate",
 "casa": "1xBet",
 "cuota": 4.21,
@@ -404,7 +432,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Udinese|Fiorentina|2026-11-29|Udinese",
@@ -414,6 +442,8 @@
 "inicio": "2026-11-29T07:30-04:00",
 "sin_hora": false,
 "partido": "Fiorentina @ Udinese",
+"local": "Udinese",
+"visita": "Fiorentina",
 "apuesta": "Udinese",
 "casa": "Unibet (SE)",
 "cuota": 3.25,
@@ -433,7 +463,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|América|Monterrey|2026-11-28|América",
@@ -443,6 +473,8 @@
 "inicio": "2026-11-28T23:10-04:00",
 "sin_hora": false,
 "partido": "Monterrey @ América",
+"local": "América",
+"visita": "Monterrey",
 "apuesta": "América",
 "casa": "Unibet (SE)",
 "cuota": 2.23,
@@ -462,7 +494,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "NCAAF|Houston|Baylor|2026-11-28|Baylor Bears",
@@ -472,6 +504,8 @@
 "inicio": "2026-11-28T22:30-04:00",
 "sin_hora": false,
 "partido": "Baylor Bears @ Houston Cougars",
+"local": "Houston Cougars",
+"visita": "Baylor Bears",
 "apuesta": "Baylor Bears",
 "casa": "Unibet (SE)",
 "cuota": 2.45,
@@ -491,7 +525,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Velez Sarsfield BA|Independiente|2026-11-28|Independiente",
@@ -501,6 +535,8 @@
 "inicio": "2026-11-28T19:00-04:00",
 "sin_hora": false,
 "partido": "Independiente @ Velez Sarsfield BA",
+"local": "Velez Sarsfield BA",
+"visita": "Independiente",
 "apuesta": "Independiente",
 "casa": "BetAnything",
 "cuota": 4.15,
@@ -520,7 +556,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "NCAAB|CSU Fullerton|Weber State|2026-11-28|CSU Fullerton Titans",
@@ -530,6 +566,8 @@
 "inicio": "2026-11-28T18:00-04:00",
 "sin_hora": false,
 "partido": "Weber State Wildcats @ CSU Fullerton Titans",
+"local": "CSU Fullerton Titans",
+"visita": "Weber State Wildcats",
 "apuesta": "CSU Fullerton Titans",
 "casa": "Unibet (NL)",
 "cuota": 1.17,
@@ -549,7 +587,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "NCAAB|Furman|Austin Peay|2026-11-28|Furman Paladins",
@@ -559,6 +597,8 @@
 "inicio": "2026-11-28T17:00-04:00",
 "sin_hora": false,
 "partido": "Austin Peay Governors @ Furman Paladins",
+"local": "Furman Paladins",
+"visita": "Austin Peay Governors",
 "apuesta": "Furman Paladins",
 "casa": "1xBet",
 "cuota": 1.37,
@@ -578,7 +618,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "NCAAF|Virginia Tech|Virginia|2026-11-28|Virginia Cavaliers",
@@ -588,6 +628,8 @@
 "inicio": "2026-11-28T16:00-04:00",
 "sin_hora": false,
 "partido": "Virginia Cavaliers @ Virginia Tech Hokies",
+"local": "Virginia Tech Hokies",
+"visita": "Virginia Cavaliers",
 "apuesta": "Virginia Cavaliers",
 "casa": "BetAnything",
 "cuota": 2.25,
@@ -607,7 +649,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Le Mans FC|Lille|2026-11-28|Le Mans FC",
@@ -617,6 +659,8 @@
 "inicio": "2026-11-28T15:45-04:00",
 "sin_hora": false,
 "partido": "Lille @ Le Mans FC",
+"local": "Le Mans FC",
+"visita": "Lille",
 "apuesta": "Le Mans FC",
 "casa": "Unibet (SE)",
 "cuota": 4.4,
@@ -636,7 +680,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Lommel SK|SV Zulte-Waregem|2026-11-28|Lommel SK",
@@ -646,6 +690,8 @@
 "inicio": "2026-11-28T15:45-04:00",
 "sin_hora": false,
 "partido": "SV Zulte-Waregem @ Lommel SK",
+"local": "Lommel SK",
+"visita": "SV Zulte-Waregem",
 "apuesta": "Lommel SK",
 "casa": "Tipico",
 "cuota": 3.0,
@@ -665,7 +711,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T15:31+00:00",
-"actualizado": "2026-11-28T18:29+00:00"
+"actualizado": "2026-11-28T19:33+00:00"
 },
 {
 "id": "F|Ipswich Town|Aston Villa|2026-11-28|Ipswich Town",
@@ -690,9 +736,9 @@
 "Aston Villa",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "2-2",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-28T16:32+00:00"
 },
@@ -719,9 +765,9 @@
 "Ein Frankfurt",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "2-2",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-28T16:32+00:00"
 },
@@ -748,9 +794,9 @@
 "2900",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.23,
+"marcador": "77-76",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-28T16:32+00:00"
 },
@@ -777,9 +823,9 @@
 "Telstar",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "1-0",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-28T14:32+00:00"
 },
@@ -806,9 +852,9 @@
 "York",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 2.05,
+"marcador": "2-1",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-28T14:32+00:00"
 },
@@ -835,9 +881,9 @@
 "Brentford",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "0-4",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-28T14:32+00:00"
 },
@@ -864,9 +910,9 @@
 "Schalke 04",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "8-1",
 "guardado": "2026-11-27T22:43+00:00",
 "actualizado": "2026-11-28T03:41+00:00"
 },
@@ -893,9 +939,9 @@
 "Andorra",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.16,
+"marcador": "4-1",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-28T03:41+00:00"
 },
@@ -922,9 +968,9 @@
 "Kaiserslautern",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "3-0",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-28T03:41+00:00"
 },
@@ -951,9 +997,9 @@
 "St Pauli",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.8,
+"marcador": "2-1",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-28T03:41+00:00"
 },
@@ -1038,9 +1084,9 @@
 "Middlesbrough",
 "2026-11-27"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 2.05,
+"marcador": "2-0",
 "guardado": "2026-11-27T01:03+00:00",
 "actualizado": "2026-11-27T03:44+00:00"
 },
@@ -1067,9 +1113,9 @@
 "Bologna",
 "2026-11-27"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "0-0",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-27T18:39+00:00"
 },
@@ -1096,9 +1142,9 @@
 "Paris FC",
 "2026-11-27"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 2.66,
+"marcador": "1-0",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-27T18:39+00:00"
 },
@@ -1125,9 +1171,9 @@
 "261",
 "2026-11-27"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "75-57",
 "guardado": "2026-11-27T14:41+00:00",
 "actualizado": "2026-11-27T17:44+00:00"
 },
@@ -1154,9 +1200,9 @@
 "2599",
 "2026-11-26"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.1,
+"marcador": "93-90",
 "guardado": "2026-11-27T00:15+00:00",
 "actualizado": "2026-11-27T01:29+00:00"
 }
