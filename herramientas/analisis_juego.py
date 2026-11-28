@@ -220,10 +220,10 @@ def nfl(partidos, hoy, ahora):
         ml_ok_l = pk is not None and p1 >= pk and p2 >= pk
         ml_ok_v = pk is not None and p1 <= pk and p2 <= pk
         # moneyline: los dos motores tienen que ver ese lado por encima del mercado (se usa el más prudente)
-        ap = [(f"{al} moneyline", ll["casa"] if ll else "", dec_de(ll), pfin, min(p1, p2), pk_, {"m": "ml", "lado": "l"}),
-              (f"{av} moneyline", lv["casa"] if lv else "", dec_de(lv), 1 - pfin, 1 - max(p1, p2), 1 - pk_, {"m": "ml", "lado": "v"}),
-              (f"{al} {hcp:+g}", "cierre nflverse", am_dec(x.home_spread_odds), p_hcp, cub, hm, {"m": "hcp", "lado": "l", "linea": hcp}),
-              (f"{av} {-hcp:+g}", "cierre nflverse", am_dec(x.away_spread_odds), 1 - p_hcp, 1 - cub, 1 - hm, {"m": "hcp", "lado": "v", "linea": hcp}),
+        ap = [(f"{p['local']} gana", ll["casa"] if ll else "", dec_de(ll), pfin, min(p1, p2), pk_, {"m": "ml", "lado": "l"}),
+              (f"{p['visita']} gana", lv["casa"] if lv else "", dec_de(lv), 1 - pfin, 1 - max(p1, p2), 1 - pk_, {"m": "ml", "lado": "v"}),
+              (f"{p['local']} {hcp:+g}", "cierre nflverse", am_dec(x.home_spread_odds), p_hcp, cub, hm, {"m": "hcp", "lado": "l", "linea": hcp}),
+              (f"{p['visita']} {-hcp:+g}", "cierre nflverse", am_dec(x.away_spread_odds), 1 - p_hcp, 1 - cub, 1 - hm, {"m": "hcp", "lado": "v", "linea": hcp}),
               (f"Over {x.total_line:g}", "cierre nflverse", am_dec(x.over_odds), p_ov, ovm, om, {"m": "tot", "lado": "o", "linea": float(x.total_line)}),
               (f"Under {x.total_line:g}", "cierre nflverse", am_dec(x.under_odds), 1 - p_ov, 1 - ovm, 1 - om, {"m": "tot", "lado": "u", "linea": float(x.total_line)})]
         V = valor(ap)
@@ -302,16 +302,16 @@ def nba(hoy, ahora):
         if c:
             if c.get("ml_local") and c.get("ml_visitante"):
                 pkk = pk if pk is not None else 0.5
-                ap += [(f"{L} moneyline", "cuota típica", am_dec(c["ml_local"]), pfin, pm, pkk, {"m": "ml", "lado": "l"}),
-                       (f"{V_} moneyline", "cuota típica", am_dec(c["ml_visitante"]), 1 - pfin, 1 - pm, 1 - pkk, {"m": "ml", "lado": "v"})]
+                ap += [(f"{NBA_NOMBRES.get(L, L)} gana", "cuota típica", am_dec(c["ml_local"]), pfin, pm, pkk, {"m": "ml", "lado": "l"}),
+                       (f"{NBA_NOMBRES.get(V_, V_)} gana", "cuota típica", am_dec(c["ml_visitante"]), 1 - pfin, 1 - pm, 1 - pkk, {"m": "ml", "lado": "v"})]
             if c.get("handicap_local") is not None and c.get("cuota_hcp_local") and c.get("cuota_hcp_visitante"):
                 hcp = float(c["handicap_local"])
                 cub = float((M + hcp > 0).mean() / max(1e-9, (M + hcp != 0).mean()))
                 hk = 1 / am_dec(c["cuota_hcp_local"]), 1 / am_dec(c["cuota_hcp_visitante"])
                 ph = mezcla2(cub, hk[0] / sum(hk))
                 hm = hk[0] / sum(hk)
-                ap += [(f"{L} {hcp:+g}", "cuota típica", am_dec(c["cuota_hcp_local"]), ph, cub, hm, {"m": "hcp", "lado": "l", "linea": hcp}),
-                       (f"{V_} {-hcp:+g}", "cuota típica", am_dec(c["cuota_hcp_visitante"]), 1 - ph, 1 - cub, 1 - hm, {"m": "hcp", "lado": "v", "linea": hcp})]
+                ap += [(f"{NBA_NOMBRES.get(L, L)} {hcp:+g}", "cuota típica", am_dec(c["cuota_hcp_local"]), ph, cub, hm, {"m": "hcp", "lado": "l", "linea": hcp}),
+                       (f"{NBA_NOMBRES.get(V_, V_)} {-hcp:+g}", "cuota típica", am_dec(c["cuota_hcp_visitante"]), 1 - ph, 1 - cub, 1 - hm, {"m": "hcp", "lado": "v", "linea": hcp})]
             if c.get("total") and c.get("cuota_over") and c.get("cuota_under"):
                 lt = float(c["total"])
                 ovm = float((T > lt).mean() / max(1e-9, (T != lt).mean()))
@@ -321,7 +321,7 @@ def nba(hoy, ahora):
                 ap += [(f"Over {lt:g}", "cuota típica", am_dec(c["cuota_over"]), po, ovm, om, {"m": "tot", "lado": "o", "linea": lt}),
                        (f"Under {lt:g}", "cuota típica", am_dec(c["cuota_under"]), 1 - po, 1 - ovm, 1 - om, {"m": "tot", "lado": "u", "linea": lt})]
         elif r.get("cuota_fav_am"):
-            ap.append((f"{r['favorito']} moneyline", "cuota típica", am_dec(r["cuota_fav_am"]), pfin if r["favorito"] == L else 1 - pfin,
+            ap.append((f"{NBA_NOMBRES.get(r['favorito'], r['favorito'])} gana", "cuota típica", am_dec(r["cuota_fav_am"]), pfin if r["favorito"] == L else 1 - pfin,
                        pm if r["favorito"] == L else 1 - pm, None, {"m": "ml", "lado": "l" if r["favorito"] == L else "v"}))
         datos = []
         if L in an and V_ in an:
