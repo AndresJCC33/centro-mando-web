@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Real Sociedad|Sevilla|2026-11-29|Real Sociedad",
@@ -60,7 +60,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Vitoria|Santos|2026-11-29|Vitoria",
@@ -91,7 +91,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "NFL|CIN|NO|2026-11-29|New Orleans Saints gana",
@@ -122,7 +122,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T20:23+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Arsenal|Manchester City|2026-11-29|Empate",
@@ -153,7 +153,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Fulham|Bournemouth|2026-11-29|Empate",
@@ -184,7 +184,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Crystal Palace|Hull City|2026-11-29|Hull City",
@@ -215,7 +215,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Sunderland|Tottenham Hotspur|2026-11-29|Sunderland",
@@ -246,7 +246,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Auxerre|Marseille|2026-11-29|Auxerre",
@@ -277,7 +277,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Randers FC|AC Horsens|2026-11-29|AC Horsens",
@@ -308,7 +308,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Everton|Liverpool|2026-11-29|Empate",
@@ -339,7 +339,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Udinese|Fiorentina|2026-11-29|Udinese",
@@ -370,7 +370,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|América|Monterrey|2026-11-28|América",
@@ -401,7 +401,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "NCAAF|Houston|Baylor|2026-11-28|Baylor Bears",
@@ -432,7 +432,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
+"actualizado": "2026-11-28T23:27+00:00"
 },
 {
 "id": "F|Velez Sarsfield BA|Independiente|2026-11-28|Independiente",
@@ -463,130 +463,6 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
-},
-{
-"id": "NBA|HOU|PHI|2026-11-28|Philadelphia 76ers gana",
-"juego": "NBA|HOU|PHI|2026-11-28",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-11-28T19:00-04:00",
-"sin_hora": true,
-"partido": "Philadelphia 76ers @ Houston Rockets",
-"local": "Houston Rockets",
-"visita": "Philadelphia 76ers",
-"apuesta": "Philadelphia 76ers gana",
-"casa": "cuota típica",
-"cuota": 5.3,
-"p": 0.1967,
-"ev": 0.0425,
-"meta": {
-"m": "ml",
-"lado": "v"
-},
-"res": [
-"NBA",
-"HOU",
-"PHI",
-"2026-11-28"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-28T22:28+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
-},
-{
-"id": "NBA|WAS|ORL|2026-11-28|Washington Wizards gana",
-"juego": "NBA|WAS|ORL|2026-11-28",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-11-28T19:00-04:00",
-"sin_hora": true,
-"partido": "Orlando Magic @ Washington Wizards",
-"local": "Washington Wizards",
-"visita": "Orlando Magic",
-"apuesta": "Washington Wizards gana",
-"casa": "cuota típica",
-"cuota": 2.78,
-"p": 0.4022,
-"ev": 0.1182,
-"meta": {
-"m": "ml",
-"lado": "l"
-},
-"res": [
-"NBA",
-"WAS",
-"ORL",
-"2026-11-28"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-28T22:28+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
-},
-{
-"id": "NBA|MIL|OKC|2026-11-28|Milwaukee Bucks gana",
-"juego": "NBA|MIL|OKC|2026-11-28",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-11-28T19:00-04:00",
-"sin_hora": true,
-"partido": "Oklahoma City Thunder @ Milwaukee Bucks",
-"local": "Milwaukee Bucks",
-"visita": "Oklahoma City Thunder",
-"apuesta": "Milwaukee Bucks gana",
-"casa": "cuota típica",
-"cuota": 5.5,
-"p": 0.1913,
-"ev": 0.052,
-"meta": {
-"m": "ml",
-"lado": "l"
-},
-"res": [
-"NBA",
-"MIL",
-"OKC",
-"2026-11-28"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-28T22:28+00:00",
-"actualizado": "2026-11-28T22:28+00:00"
-},
-{
-"id": "NBA|CHI|IND|2026-11-28|Chicago Bulls gana",
-"juego": "NBA|CHI|IND|2026-11-28",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-11-28T19:00-04:00",
-"sin_hora": true,
-"partido": "Indiana Pacers @ Chicago Bulls",
-"local": "Chicago Bulls",
-"visita": "Indiana Pacers",
-"apuesta": "Chicago Bulls gana",
-"casa": "cuota típica",
-"cuota": 1.98,
-"p": 0.5681,
-"ev": 0.125,
-"meta": {
-"m": "ml",
-"lado": "l"
-},
-"res": [
-"NBA",
-"CHI",
-"IND",
-"2026-11-28"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-28T22:28+00:00",
 "actualizado": "2026-11-28T22:28+00:00"
 },
 {
