@@ -36,7 +36,7 @@ def _empezo(g, ahora):
 
 def _p(fuentes, nombre):
     for f in fuentes or []:
-        if f["n"] == nombre:
+        if f["n"] == nombre or f["n"].startswith(nombre + " ("):   # «Mercado (Pinnacle)» en fútbol
             return [float(x) for x in f["p"]]
     return None
 
@@ -44,7 +44,7 @@ def _p(fuentes, nombre):
 # ---------------------------------------------------------------- foto previa
 def foto(g, t):
     fu = g.get("fuentes") or []
-    mot = [[f["n"], [float(x) for x in f["p"]]] for f in fu if f["n"] not in ("Mercado", "FINAL")]
+    mot = [[f["n"], [float(x) for x in f["p"]]] for f in fu if f["n"] != "FINAL" and not f["n"].startswith("Mercado")]
     s = {"id": g["id"], "deporte": g["deporte"], "liga": g.get("liga"), "inicio": g["inicio"],
          "sin_hora": bool(g.get("sin_hora")), "local": g["local"], "visita": g["visita"], "tres": bool(g.get("tres")),
          "pm": _p(fu, "Mercado"), "mot": mot, "pf": _p(fu, "FINAL"), "t": t}
@@ -284,7 +284,7 @@ if __name__ == "__main__":
         except (OSError, ValueError):
             viejo = {}
         for k, v in viejo.items():   # lo que ya estaba guardado manda (es la foto más reciente antes del juego)
-            if k not in H or v.get("t", "") >= H[k].get("t", ""):
+            if k not in H or v.get("t", "") > H[k].get("t", ""):
                 H[k] = v
         # LVBP: marcadores de la vitrina
         try:
