@@ -628,12 +628,12 @@
     sec.append(el('p', 'an-ley', 'Reportes de lesiones de NBA, NFL y NHL (ESPN/RotoWire). En NCAAF, NCAAB y fútbol no hay reporte oficial: se marca a los jugadores clave que no jugaron sus últimos partidos y los titulares de noticias sobre bajas.'));
     return sec;
   };
-  const GRUPO_J = { NBA: 'NBA', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'AMER', NCAAF: 'AMER', 'Fútbol': 'Fútbol' };
+  const GRUPO_J = { NBA: 'NBA', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'AMER', NCAAF: 'AMER', 'Fútbol': 'Fútbol', LVBP: 'LVBP' };
   const calidadTxt = (dep, k) => {
     const q = JG && JG.calidad && (JG.calidad[GRUPO_J[dep]] || {})[k];
     if (!q || !q.cal) return '';
     const b = q.cal.filter((c) => c.p >= 0.6).sort((a, b2) => b2.n - a.n)[0] || q.cal.filter((c) => c.p < 0.4).sort((a, b2) => b2.n - a.n)[0];
-    return b ? `Probado con ${q.n} juegos: cuando decía ${pct0(b.p)}, pasó ${pct0(b.real)}.` : '';
+    return b ? `Probado con ${nf(0).format(q.n)} casos pasados: cuando decía ${pct0(b.p)}, pasó ${pct0(b.real)}.` : '';
   };
   const fmtN = (v, k) => (/yds/.test(k) ? nf(0).format(v) : nf(1).format(v));
   const tablaLineas = (st, k) => {
@@ -678,6 +678,12 @@
     const d = el('details', 'analisis pj-sec');
     d.append(el('summary', '', `Apuestas por jugador${(x.equipo || []).length ? ' y del partido' : ''} (${x.l.props.length + x.v.props.length} jugadores)`));
     d.append(el('p', 'pj-intro', 'Cuota justa = sin margen de la casa. Si tu casa paga MÁS que la cuota justa en esa línea, hay valor. La proyección se parece al promedio de la temporada; lo que está probado es la probabilidad de cada línea.'));
+    if (dep === 'LVBP') {
+      const abr = [x.l.abridor && `${x.local}: ${x.l.abridor}`, x.v.abridor && `${x.visita}: ${x.v.abridor}`].filter(Boolean);
+      d.append(el('p', 'pj-nota', abr.length === 2 ? `Abridores anunciados · ${abr.join(' · ')}.`
+        : abr.length ? `Abridor anunciado · ${abr[0]}. El otro aún no se anuncia: sus ponches salen cuando se conozca.`
+        : 'Abridores sin anunciar: los ponches del abridor aparecen cuando se conozcan.'));
+    }
     if ((x.equipo || []).length) {
       d.append(el('h5', 'pj-eq', 'Del partido'));
       for (const e of x.equipo) {

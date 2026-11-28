@@ -1,4 +1,4 @@
-"""Bajas y apuestas por jugador de los juegos de hoy y mañana (todos los deportes de ESPN).
+"""Bajas y apuestas por jugador de los juegos de hoy y mañana (deportes de ESPN y la LVBP por statsapi).
 
   python herramientas/jugadores.py            recolecta (caché de boxscores, lesiones, noticias) y arma datos/jugadores.json
   python herramientas/jugadores.py recolectar solo actualiza la caché
@@ -34,10 +34,15 @@ def juegos_proximos(ahora):
 
 def recolectar(ahora, cache=None):
     cache = cache or JD.Cache()
-    js = juegos_proximos(ahora)
+    js, previos = juegos_proximos(ahora), []
+    try:
+        js += JD.lvbp_proximos(ahora, HORAS)   # la LVBP no está en ESPN: sale de statsapi
+    except Exception as e:  # noqa: BLE001
+        previos.append(f"juegos LVBP: {type(e).__name__}")
     equipos = {(j["ruta"], j["tl"]) for j in js} | {(j["ruta"], j["tv"]) for j in js}
     deporte_de = {j["ruta"]: j["deporte"] for j in js}
     n_cal, n_box, err = JD.actualizar_cache(cache, equipos, deporte_de, ahora)
+    err = previos + err
     cache.guardar()
     print(f"recolectar: {len(js)} juegos, {len(equipos)} equipos | calendarios refrescados {n_cal} | boxscores nuevos {n_box}"
           f" | errores {len(err)} {err[:5]}")

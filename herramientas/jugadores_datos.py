@@ -21,7 +21,8 @@ ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.environ.get("JUGADORES_CACHE") or os.path.join(RAIZ, "cache_jugadores")
 LESIONES = {"NBA": "basketball/nba", "NFL": "football/nfl", "NHL": "hockey/nhl"}
-ULTIMOS = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10}
+ULTIMOS = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10, "LVBP": 24}
+STATSAPI = "https://statsapi.mlb.com/api/v1"
 HILOS = 8
 
 
@@ -234,6 +235,81 @@ def leer_resumen(s, deporte):
     return eq
 
 
+# ---------------------------------------------------------------- LVBP (statsapi, no está en ESPN)
+_LV_TEMP = {}
+
+
+def lvbp_temporada(hoy):
+    """Todos los juegos terminados de la temporada: {team_id: [[pk, fecha, rival, local]]}."""
+    if "t" not in _LV_TEMP:
+        ini = hoy.replace(month=10, day=1) if hoy.month >= 9 else hoy.replace(year=hoy.year - 1, month=10, day=1)
+        d = _j(f"{STATSAPI}/schedule?sportId=17&leagueId=135&gameType=R&startDate={ini}&endDate={hoy}")
+        out = {}
+        for x in d.get("dates", []):
+            for g in x.get("games", []):
+                if (g.get("status") or {}).get("codedGameState") != "F":
+                    continue
+                h, a = g["teams"]["home"]["team"], g["teams"]["away"]["team"]
+                for yo, otro, loc in ((h, a, True), (a, h, False)):
+                    out.setdefault(str(yo["id"]), []).append([str(g["gamePk"]), g.get("gameDate") or x["date"], str(otro["id"]), loc])
+        for v in out.values():
+            v.sort(key=lambda e: e[1])
+        _LV_TEMP["t"] = out
+    return _LV_TEMP["t"]
+
+
+def lvbp_proximos(ahora, horas=50):
+    hoy = ahora.astimezone(timezone(timedelta(hours=-4))).date()
+    d = _j(f"{STATSAPI}/schedule?sportId=17&leagueId=135&startDate={hoy}&endDate={hoy + timedelta(days=2)}"
+           "&hydrate=probablePitcher")
+    out = []
+    for x in d.get("dates", []):
+        for g in x.get("games", []):
+            ini = datetime.fromisoformat(g["gameDate"].replace("Z", "+00:00"))
+            if not (ahora - timedelta(hours=1) <= ini <= ahora + timedelta(hours=horas)):
+                continue
+            if (g.get("status") or {}).get("codedGameState") in ("F", "D", "C"):
+                continue
+            h, a = g["teams"]["home"]["team"], g["teams"]["away"]["team"]
+
+            def abr(lado):
+                pp = g["teams"][lado].get("probablePitcher") or {}
+                return [str(pp["id"]), pp.get("fullName")] if pp.get("id") else None
+            out.append({"id": str(g["gamePk"]), "deporte": "LVBP", "liga": "LVBP", "inicio": g["gameDate"], "ruta": "lvbp",
+                        "local": h["name"], "visita": a["name"], "n_local": h["name"], "n_visita": a["name"],
+                        "tl": str(h["id"]), "tv": str(a["id"]), "abr_l": abr("home"), "abr_v": abr("away")})
+    return out
+
+
+def _leer_lvbp(b):
+    out = {}
+    for lado in ("home", "away"):
+        t = b["teams"][lado]
+        pl = []
+        for pid in t.get("batters") or []:
+            p = t["players"].get(f"ID{pid}") or {}
+            st = (p.get("stats") or {}).get("batting") or {}
+            if not st.get("plateAppearances") or (p.get("position") or {}).get("abbreviation") == "P":
+                continue   # un lanzador que batea no es bateador para los props
+            orden = str(p.get("battingOrder") or "")
+            pl.append([str(pid), (p.get("person") or {}).get("fullName"), (p.get("position") or {}).get("abbreviation") or "",
+                       bool(orden) and orden.endswith("00"), {
+                           "hits": _num(st.get("hits")), "tb": _num(st.get("totalBases")), "hr": _num(st.get("homeRuns")),
+                           "rbi": _num(st.get("rbi")), "runs": _num(st.get("runs")), "ab": _num(st.get("atBats")),
+                           "pa": _num(st.get("plateAppearances")), "kb": _num(st.get("strikeOuts")), "bb": _num(st.get("baseOnBalls"))}])
+        for pid in t.get("pitchers") or []:
+            p = t["players"].get(f"ID{pid}") or {}
+            st = (p.get("stats") or {}).get("pitching") or {}
+            if not st:
+                continue
+            pl.append([str(pid), (p.get("person") or {}).get("fullName"), "P", bool(st.get("gamesStarted")), {
+                "k_p": _num(st.get("strikeOuts")), "outs": _num(st.get("outs")), "er": _num(st.get("earnedRuns")),
+                "bf": _num(st.get("battersFaced")), "pc": _num(st.get("numberOfPitches"))}])
+        bat = (t.get("teamStats") or {}).get("batting") or {}
+        out[str(t["team"]["id"])] = {"pl": pl, "dnp": [], "st": {"carreras": _num(bat.get("runs")), "hits": _num(bat.get("hits"))}}
+    return out
+
+
 # ---------------------------------------------------------------- calendario de cada equipo
 def calendario(ruta, tid):
     d = _j(f"{ESPN}/{ruta}/teams/{tid}/schedule")
@@ -263,6 +339,8 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
     def un_cal(rt):
         r, t = rt
         try:
+            if r == "lvbp":
+                return rt, lvbp_temporada(ahora.astimezone(timezone(timedelta(hours=-4))).date()).get(str(t), [])
             return rt, calendario(r, t)
         except Exception as e:  # noqa: BLE001
             return rt, e
@@ -272,7 +350,7 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
             if isinstance(evs, Exception):
                 errores.append(f"calendario {r} {t}: {type(evs).__name__}")
                 continue
-            cal[f"{r}|{t}"] = {"t": ahora.isoformat(timespec="minutes"), "ev": evs[-20:]}
+            cal[f"{r}|{t}"] = {"t": ahora.isoformat(timespec="minutes"), "ev": evs[-max(20, ULTIMOS.get(deporte_de[r], 10)):]}
     # partidos que faltan, primero los más recientes
     falta = {}
     for r, t in equipos:
@@ -286,6 +364,8 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
     def un_box(re_):
         r, eid = re_
         try:
+            if r == "lvbp":
+                return re_, _leer_lvbp(_j(f"{STATSAPI}/game/{eid}/boxscore"))
             s = _j(f"{ESPN}/{r}/summary?event={eid}")
             return re_, leer_resumen(s, deporte_de[r])
         except Exception as e:  # noqa: BLE001
