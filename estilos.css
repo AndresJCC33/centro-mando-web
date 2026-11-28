@@ -399,3 +399,75 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
   .mk-row { grid-template-columns: 3.9rem minmax(0, 1fr); }
   .mk-etqs { grid-column: 2; justify-content: flex-start; }
 }
+
+/* Bajas */
+.bj-sec { margin-top: 1rem; }
+.bj-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+@media (max-width: 760px) { .bj-cols { grid-template-columns: 1fr; } }
+.bj-col h5 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.bj-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.bj-lista li { border-left: 3px solid #2c3039; padding: 0.1rem 0 0.1rem 0.6rem; }
+.bj-lista li.bj-alta { border-left-color: var(--pierde); }
+.bj-lista li.bj-media { border-left-color: #f9ab00; }
+.bj-top { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: baseline; }
+.bj-sev { font-size: 0.7rem; font-weight: 700; padding: 0.05rem 0.4rem; border-radius: 999px; border: 1px solid #2c3039; color: var(--tinta-suave); }
+.bj-alta .bj-sev { color: var(--pierde); border-color: rgba(255, 90, 95, 0.55); }
+.bj-media .bj-sev { color: #f9ab00; border-color: rgba(249, 171, 0, 0.5); }
+.bj-pos { font-size: 0.75rem; color: var(--tinta-suave); }
+.bj-estado { font-size: 0.85rem; font-weight: 600; }
+.bj-det { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--tinta-suave); }
+.bj-fuente { margin: 0.1rem 0 0; font-size: 0.72rem; color: #6d7380; }
+.bj-mas { border-left: 0 !important; font-size: 0.8rem; color: var(--tinta-suave); }
+.bj-vacio { margin: 0; font-size: 0.85rem; color: var(--tinta-suave); }
+.bj-ali { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--gana); }
+.bj-noti { margin: 0.4rem 0 0; font-size: 0.82rem; color: var(--tinta); }
+.bj-noti span:first-child { color: var(--tinta-suave); }
+.bj-juego + .bj-juego { border-top: 1px solid var(--linea); }
+.bj-juego > .bj-sec { padding: 0.8rem 0.9rem 1rem; border-top: 1px solid var(--linea); background: #08090b; margin: 0; }
+.bj-cab { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; gap: 0.7rem; align-items: center; padding: 0.65rem 0.9rem; cursor: pointer; list-style: none; }
+.bj-cab::-webkit-details-marker { display: none; }
+.bj-cab:hover, .bj-juego[open] > .bj-cab { background: #14161a; }
+.bj-cab:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+.bj-juego.grave .mk-det { color: var(--pierde); }
+@media (max-width: 560px) { .bj-cab { grid-template-columns: 3.9rem minmax(0, 1fr); } .bj-cab .mk-etqs { grid-column: 2; justify-content: flex-start; } }
+.pk-bajas { margin: 0; font-size: 0.85rem; font-weight: 600; color: #f9ab00; }
+
+/* Apuestas por jugador */
+.pj-sec { margin-top: 0.8rem; }
+.pj-intro { font-size: 0.85rem; color: var(--tinta-suave); margin: 0.6rem 0; }
+.pj-eq { margin: 0.9rem 0 0.4rem; font-size: 0.95rem; }
+.pj-fila { border-top: 1px solid var(--linea); }
+.pj-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.8rem; padding: 0.5rem 0.1rem; cursor: pointer; list-style: none; }
+.pj-cab::-webkit-details-marker { display: none; }
+.pj-cab:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.pj-nom { display: flex; gap: 0.45rem; align-items: baseline; }
+.pj-res { font-size: 0.82rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.pj-fila[open] > .pj-cab .pj-res { color: var(--tinta); }
+.pj-cuerpo { padding: 0 0 0.7rem; display: grid; gap: 0.7rem; }
+.pj-nota { margin: 0; font-size: 0.8rem; color: #f9ab00; }
+.pj-stat { display: grid; gap: 0.3rem; }
+.pj-st { margin: 0; font-size: 0.86rem; font-weight: 600; }
+.pj-cal { margin: 0; font-size: 0.75rem; color: var(--tinta-suave); }
+.pj-tabla { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.pj-tabla th { text-align: left; font-weight: 500; color: var(--tinta-suave); font-size: 0.75rem; padding: 0.2rem 0.4rem; border-bottom: 1px solid var(--linea); }
+.pj-tabla td { padding: 0.25rem 0.4rem; border-bottom: 1px solid #16181d; }
+.pj-tabla .n { text-align: right; }
+
+/* Historial del motor */
+.mh-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0.7rem; margin: 0.6rem 0 0.4rem; }
+.mh-kpi { background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; padding: 0.8rem 0.9rem; display: grid; gap: 0.25rem; }
+.mh-kpi b { font: 800 1.7rem/1.05 "Big Shoulders Display", sans-serif; }
+.mh-kpi.pos b { color: var(--gana); } .mh-kpi.neg b { color: var(--pierde); }
+.mh-k-t { font-size: 0.78rem; color: var(--tinta-suave); }
+.mh-k-d { font-size: 0.8rem; color: var(--tinta-suave); }
+.mh-cal { display: grid; gap: 0.45rem; margin: 0.4rem 0; }
+.mh-cal-f { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; font-size: 0.85rem; }
+.mh-cal-b { position: relative; height: 0.9rem; background: #14161a; border-radius: 4px; overflow: hidden; }
+.mh-cal-b i { position: absolute; left: 0; height: 50%; }
+.mh-cal-p { top: 0; background: #4a4f5a; }
+.mh-cal-r { bottom: 0; background: var(--acento); }
+.mh-cal-v { font-variant-numeric: tabular-nums; color: var(--tinta-suave); white-space: nowrap; }
+@media (max-width: 560px) { .mh-cal-f { grid-template-columns: 5.6rem minmax(0, 1fr); } .mh-cal-v { grid-column: 2; } }
+.his-viejo { margin-top: 0.4rem; }
+.his-viejo > summary { cursor: pointer; color: var(--tinta-suave); padding: 0.6rem 0; }
+.his-viejo > summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }

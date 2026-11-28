@@ -579,6 +579,124 @@
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
 
+  // ---------------------------------------------------------------- Jugadores y bajas (ESPN, gratis)
+  let JG = null;
+  let AH = null;
+  const jugadoresDe = (local, visita) => {
+    if (!JG || !JG.juegos) return null;
+    return JG.juegos.find((x) => x.local === local && x.visita === visita) || null;
+  };
+  const SEV = { alta: 'Grave', media: 'Ojo', baja: 'Menor' };
+  const FUENTE = { reporte: 'reporte de lesiones', boxscore: 'no aparece en el boxscore', 'alineación': 'alineación confirmada' };
+  const listaBajas = (bajas, max = 8) => {
+    const ul = el('ul', 'bj-lista');
+    for (const b of bajas.slice(0, max)) {
+      const li = el('li', 'bj-' + b.sev);
+      const top = el('div', 'bj-top');
+      top.append(el('span', 'bj-sev', SEV[b.sev] || ''), el('b', '', b.nombre), el('span', 'bj-pos', b.pos || ''), el('span', 'bj-estado', b.estado));
+      li.append(top);
+      const det = [b.impacto, b.detalle].filter(Boolean).join(' · ');
+      if (det) li.append(el('p', 'bj-det', det));
+      li.append(el('p', 'bj-fuente', `Fuente: ${FUENTE[b.fuente] || b.fuente}${b.fecha ? ' · ' + F.dia(b.fecha) : ''}`));
+      ul.append(li);
+    }
+    if (bajas.length > max) ul.append(el('li', 'bj-mas', `y ${bajas.length - max} más con menos peso`));
+    return ul;
+  };
+  const bloqueBajas = (x) => {
+    const lados = [['l', x.local], ['v', x.visita]];
+    const hay = lados.some(([k]) => x[k].bajas.length || x[k].noticias.length);
+    if (!hay) return null;
+    const sec = el('section', 'an-bloque bj-sec');
+    sec.append(el('h4', '', 'Bajas y noticias'));
+    const cols = el('div', 'bj-cols');
+    for (const [k, nombre] of lados) {
+      const c = el('div', 'bj-col');
+      c.append(el('h5', '', nombre));
+      const bs = x[k].bajas.filter((b) => b.sev !== 'baja' || b.clave);
+      if (bs.length) c.append(listaBajas(bs, 6));
+      else c.append(el('p', 'bj-vacio', x[k].partidos ? 'Sin bajas de peso detectadas.' : 'Sin datos de sus partidos todavía.'));
+      if (x[k].alineacion) c.append(el('p', 'bj-ali', 'Alineación confirmada.'));
+      for (const n of x[k].noticias) {
+        const pn = el('p', 'bj-noti');
+        pn.append(el('span', '', `${F.dia(n.fecha)} · `), el('span', '', n.titulo));
+        c.append(pn);
+      }
+      cols.append(c);
+    }
+    sec.append(cols);
+    sec.append(el('p', 'an-ley', 'Reportes de lesiones de NBA, NFL y NHL (ESPN/RotoWire). En NCAAF, NCAAB y fútbol no hay reporte oficial: se marca a los jugadores clave que no jugaron sus últimos partidos y los titulares de noticias sobre bajas.'));
+    return sec;
+  };
+  const GRUPO_J = { NBA: 'NBA', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'AMER', NCAAF: 'AMER', 'Fútbol': 'Fútbol' };
+  const calidadTxt = (dep, k) => {
+    const q = JG && JG.calidad && (JG.calidad[GRUPO_J[dep]] || {})[k];
+    if (!q || !q.cal) return '';
+    const b = q.cal.filter((c) => c.p >= 0.6).sort((a, b2) => b2.n - a.n)[0] || q.cal.filter((c) => c.p < 0.4).sort((a, b2) => b2.n - a.n)[0];
+    return b ? `Probado con ${q.n} juegos: cuando decía ${pct0(b.p)}, pasó ${pct0(b.real)}.` : '';
+  };
+  const fmtN = (v, k) => (/yds/.test(k) ? nf(0).format(v) : nf(1).format(v));
+  const tablaLineas = (st, k) => {
+    const t = el('table', 'pj-tabla');
+    const th = el('tr');
+    th.append(el('th', '', 'Línea'), el('th', 'n', 'Más · cuota justa'), el('th', 'n', 'Menos · cuota justa'));
+    const thead = el('thead'); thead.append(th); t.append(thead);
+    const tb = el('tbody');
+    for (const e of st.lineas) {
+      const tr = el('tr');
+      tr.append(el('td', '', nf(1).format(e.linea)), el('td', 'n', `${pct0(e.p_mas)} · ${e.justa_mas.toFixed(2)}`),
+        el('td', 'n', `${pct0(1 - e.p_mas)} · ${e.justa_menos.toFixed(2)}`));
+      tb.append(tr);
+    }
+    t.append(tb);
+    return t;
+  };
+  const filaJugador = (p, dep) => {
+    const d = el('details', 'pj-fila');
+    const s = el('summary', 'pj-cab');
+    const nom = el('span', 'pj-nom');
+    nom.append(el('b', '', p.jugador), el('span', 'bj-pos', p.pos || ''));
+    const res = el('span', 'pj-res', p.stats.map((st) => `${st.nombre} ${fmtN(st.media, st.k)}`).join(' · '));
+    s.append(nom, res);
+    d.append(s);
+    const cuerpo = el('div', 'pj-cuerpo');
+    if (p.nota) cuerpo.append(el('p', 'pj-nota', p.nota));
+    for (const st of p.stats) {
+      const b = el('div', 'pj-stat');
+      b.append(el('p', 'pj-st', `${st.nombre}: proyección ${fmtN(st.media, st.k)} · últimos ${st.ult5.length}: ${st.ult5.map((v) => (v == null ? '—' : fmtN(v, st.k))).join(' · ')}`));
+      b.append(tablaLineas(st, st.k));
+      const q = calidadTxt(dep, st.k);
+      if (q) b.append(el('p', 'pj-cal', q));
+      cuerpo.append(b);
+    }
+    d.append(cuerpo);
+    return d;
+  };
+  const bloqueJugadores = (x, dep) => {
+    const n = x.l.props.length + x.v.props.length + (x.equipo || []).length;
+    if (!n) return null;
+    const d = el('details', 'analisis pj-sec');
+    d.append(el('summary', '', `Apuestas por jugador${(x.equipo || []).length ? ' y del partido' : ''} (${x.l.props.length + x.v.props.length} jugadores)`));
+    d.append(el('p', 'pj-intro', 'Cuota justa = sin margen de la casa. Si tu casa paga MÁS que la cuota justa en esa línea, hay valor. La proyección se parece al promedio de la temporada; lo que está probado es la probabilidad de cada línea.'));
+    if ((x.equipo || []).length) {
+      d.append(el('h5', 'pj-eq', 'Del partido'));
+      for (const e of x.equipo) {
+        const b = el('div', 'pj-stat');
+        b.append(el('p', 'pj-st', `${e.nombre}: proyección ${nf(1).format(e.media)} (${x.local} ${nf(1).format(e.local)} · ${x.visita} ${nf(1).format(e.visita)})`));
+        b.append(tablaLineas(e, e.k));
+        const q = calidadTxt(dep, e.k);
+        if (q) b.append(el('p', 'pj-cal', q));
+        d.append(b);
+      }
+    }
+    for (const [k, nombre] of [['l', x.local], ['v', x.visita]]) {
+      if (!x[k].props.length) continue;
+      d.append(el('h5', 'pj-eq', nombre));
+      for (const p of x[k].props) d.append(filaJugador(p, dep));
+    }
+    return d;
+  };
+
   // ---------------------------------------------------------------- Mercado (ESPN / DraftKings, gratis)
   let MK = null;
   const mercadoDe = (local, visita) => {
@@ -799,6 +917,13 @@
     const pocas = el('div', 'an-resumen');
     pocas.append(el('h4', '', 'En pocas palabras'), ul);
     a.append(pocas);
+    const jx = jugadoresDe(g.local, g.visita);
+    if (jx) {
+      const bb = bloqueBajas(jx);
+      if (bb) a.append(bb);
+      const bj = bloqueJugadores(jx, g.deporte);
+      if (bj) a.append(bj);
+    }
     if (g.datos && g.datos.length) {
       const d = el('details', 'analisis');
       d.append(el('summary', '', 'Datos de los equipos'));
@@ -894,6 +1019,168 @@
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  // ---------------------------------------------------------------- Pestaña Bajas
+  const pintarBajas = () => {
+    const caja = $('#bj-cuerpo');
+    caja.replaceChildren();
+    if (!JG || !JG.juegos) { caja.append(el('p', 'vacio', 'Todavía no hay datos de bajas.')); return; }
+    $('#bj-nota').textContent = `Actualizado ${JG.generado.slice(11, 16)} · se revisa cada hora. NBA, NFL y NHL con su reporte de lesiones; NCAAF, NCAAB y fútbol con los jugadores clave que no jugaron sus últimos partidos, las alineaciones confirmadas (fútbol, desde 3 h antes) y titulares de noticias. La LVBP no tiene fuente gratis de bajas.`;
+    const ahora = new Date();
+    const xs = JG.juegos.filter((x) => (dep === 'Todos' || x.deporte === dep) && new Date(x.inicio) > new Date(ahora - 3 * 3600e3));
+    const peso = (x) => ['l', 'v'].reduce((s2, k) => s2 + x[k].bajas.filter((b) => b.sev === 'alta').length * 10 + x[k].bajas.filter((b) => b.sev === 'media').length, 0);
+    const graves = xs.filter((x) => peso(x) >= 10).sort((a, b) => a.inicio.localeCompare(b.inicio));
+    const otras = xs.filter((x) => peso(x) > 0 && peso(x) < 10).sort((a, b) => a.inicio.localeCompare(b.inicio));
+    const tarjeta = (x, abierta) => {
+      const d = el('details', 'bj-juego' + (abierta ? ' grave' : ''));
+      d.open = abierta;
+      const s2 = el('summary', 'bj-cab');
+      s2.append(el('span', 'an-hora', new Date(x.inicio).toLocaleString('es-VE', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })));
+      const cen = el('span', 'mk-cen');
+      const g = (JA && JA.juegos || []).find((y) => y.local === x.local && y.visita === x.visita);
+      const res = ['l', 'v'].flatMap((k) => x[k].bajas.filter((b) => b.sev === 'alta').map((b) => `${b.nombre} (${b.estado.toLowerCase()})`));
+      cen.append(el('span', 'mk-partido', `${bandera(x.liga)} ${x.visita} @ ${x.local}`), el('span', 'mk-det', res.length ? res.slice(0, 3).join(' · ') : `${['l', 'v'].reduce((s3, k) => s3 + x[k].bajas.length, 0)} bajas de menos peso`));
+      s2.append(cen);
+      const et = el('span', 'mk-etqs');
+      if (g && g.mejor && g.mejor.freno_baja) et.append(el('span', 'mk-etq neg', 'Pick frenado'));
+      else if (g && g.apostar) et.append(el('span', 'mk-etq pos', 'Hay pick'));
+      s2.append(et);
+      d.append(s2);
+      d.addEventListener('toggle', () => {
+        if (d.open && d.childElementCount === 1) { const bb = bloqueBajas(x); if (bb) d.append(bb); }
+      });
+      if (abierta) { const bb = bloqueBajas(x); if (bb) d.append(bb); }
+      return d;
+    };
+    if (graves.length) {
+      caja.append(el('h3', 'pk-tit', `Bajas graves · ${graves.length} juegos`));
+      caja.append(el('p', 'nota', 'Jugadores clave fuera, mariscales que no jugaron el último partido o titulares ausentes en sus últimos 2. Si el pick va con ese equipo y el motor lo ve mejor que el mercado, el pick se frena.'));
+      const gr = el('div', 'an-grupo');
+      for (const x of graves) gr.append(tarjeta(x, false));
+      caja.append(gr);
+    }
+    if (otras.length) {
+      caja.append(el('h3', 'pk-tit', `Otras bajas · ${otras.length} juegos`));
+      const gr = el('div', 'an-grupo');
+      for (const x of otras) gr.append(tarjeta(x, false));
+      caja.append(gr);
+    }
+    if (!graves.length && !otras.length) caja.append(el('p', 'vacio', 'Sin bajas de peso en los juegos de hoy y mañana de este deporte.'));
+  };
+
+  // ---------------------------------------------------------------- Historial del motor (desde el 26-nov)
+  const DEP_ORDEN = ['NBA', 'NFL', 'NCAAF', 'NCAAB', 'NHL', 'Fútbol', 'LVBP'];
+  let mhTope = 40;
+  const pintarMotorHist = () => {
+    const caja = $('#mh-cuerpo');
+    caja.replaceChildren();
+    if (!AH || !AH.resumen) { caja.append(el('p', 'vacio', 'El historial del motor se está armando.')); return; }
+    const R = dep === 'Todos' ? AH.resumen.todos : AH.resumen.deportes[dep];
+    const juegos = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep));
+    $('#mh-nota').textContent = `Desde el ${F.dia(AH.desde)} (la plataforma nueva). Cada juego se guarda con lo que decían el mercado, los motores y el final ANTES de empezar, y se califica con el marcador final. Actualizado ${AH.generado.slice(11, 16)}.`;
+    if (!R || !R.n) {
+      caja.append(el('p', 'vacio', 'Todavía no hay juegos calificados de este deporte.'));
+      return;
+    }
+    // KPIs
+    const k = el('div', 'mh-kpis');
+    const kpi = (t, v, d, cl = '') => { const b = el('div', 'mh-kpi ' + cl); b.append(el('span', 'mh-k-t', t), el('b', '', v), el('span', 'mh-k-d', d)); k.append(b); };
+    const pk = R.picks || {};
+    if (pk.liquidados) kpi('Picks', `${pk.ganados}-${pk.perdidos}${pk.nulos ? '-' + pk.nulos : ''}`, `${F.u(pk.unidades)} u · rendimiento ${F.pcts(pk.roi)} · ${pk.pendientes} por jugarse`, pk.unidades >= 0 ? 'pos' : 'neg');
+    else kpi('Picks', pk.n ? `${pk.n} por jugarse` : 'Sin picks', 'todavía sin resultados');
+    if (R.final && R.final.aciertos != null) kpi('Aciertos del favorito', pct0(R.final.aciertos), `${R.final.n} juegos · mercado ${R.mercado && R.mercado.aciertos != null ? pct0(R.mercado.aciertos) : '—'} · motor ${R.motor && R.motor.aciertos != null ? pct0(R.motor.aciertos) : '—'}`);
+    if (R.motor_vs_mercado) {
+      const mv = R.motor_vs_mercado;
+      const dif = (mv.brier_mercado - mv.brier_motor) / mv.brier_mercado;
+      kpi('Motor contra mercado', dif >= 0 ? `motor ${F.pcts(dif, 0)}` : `mercado ${F.pcts(-dif, 0)}`,
+        `error de probabilidad en ${mv.n} juegos: ${dif >= 0 ? 'el motor acertó mejor' : 'el mercado acertó mejor'} (Brier ${nf(3).format(mv.brier_motor)} vs ${nf(3).format(mv.brier_mercado)})`, dif >= 0 ? 'pos' : 'neg');
+    }
+    if (R.margen) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
+    caja.append(k);
+    // por deporte
+    if (dep === 'Todos') {
+      caja.append(el('h3', 'pk-tit', 'Por deporte'));
+      const t = el('table'); const th = el('thead'); const tr0 = el('tr');
+      for (const h of ['Deporte', 'Juegos', 'Aciertos final', 'Mercado', 'Motor', 'Motor vs mercado', 'Picks', 'Unidades']) tr0.append(el('th', h === 'Deporte' ? '' : 'n', h));
+      th.append(tr0); t.append(th);
+      const tb = el('tbody');
+      for (const d2 of DEP_ORDEN) {
+        const x = AH.resumen.deportes[d2];
+        if (!x || !x.n) continue;
+        const tr = el('tr');
+        const mv = x.motor_vs_mercado;
+        const dif = mv ? (mv.brier_mercado - mv.brier_motor) / mv.brier_mercado : null;
+        const p2 = x.picks || {};
+        tr.append(el('td', '', d2), el('td', 'n', String(x.n)), el('td', 'n', x.final && x.final.aciertos != null ? pct0(x.final.aciertos) : '—'),
+          el('td', 'n', x.mercado && x.mercado.aciertos != null ? pct0(x.mercado.aciertos) : '—'), el('td', 'n', x.motor && x.motor.aciertos != null ? pct0(x.motor.aciertos) : '—'),
+          el('td', 'n ' + (dif == null ? '' : dif >= 0 ? 'pos' : 'neg'), dif == null ? '—' : dif >= 0 ? `motor ${F.pcts(dif, 0)}` : `mercado ${F.pcts(-dif, 0)}`),
+          el('td', 'n', p2.liquidados ? `${p2.ganados}-${p2.perdidos}` : p2.n ? `${p2.n} pend.` : '—'), el('td', 'n ' + signo(p2.unidades), p2.liquidados ? F.u(p2.unidades) : '—'));
+        tb.append(tr);
+      }
+      t.append(tb);
+      const cj = el('div', 'caja'); cj.append(t); caja.append(cj);
+      caja.append(el('p', 'nota', '«Motor vs mercado» compara el error de probabilidad (Brier) en los mismos juegos: «motor +8 %» es que el motor se equivocó 8 % menos que el mercado. Con pocos juegos es ruido: hacen falta cientos para sacar conclusiones.'));
+    }
+    // calibración
+    const cal = (dep !== 'Todos' && R.calibracion) ? R.calibracion : null;
+    if (cal && cal.length) {
+      caja.append(el('h3', 'pk-tit', '¿Sus probabilidades son confiables?'));
+      const g = el('div', 'mh-cal');
+      for (const b of cal) {
+        const f = el('div', 'mh-cal-f');
+        f.append(el('span', 'mh-cal-t', `Decía ${pct0(b.de)}–${pct0(b.a)}`));
+        const barra = el('span', 'mh-cal-b');
+        const p1 = el('i', 'mh-cal-p'); p1.style.width = `${b.p * 100}%`;
+        const p2 = el('i', 'mh-cal-r'); p2.style.width = `${b.real * 100}%`;
+        barra.append(p1, p2);
+        f.append(barra, el('span', 'mh-cal-v', `${pct0(b.p)} → pasó ${pct0(b.real)} (${b.n})`));
+        g.append(f);
+      }
+      caja.append(g);
+      caja.append(el('p', 'nota', 'Barra clara: lo que decía el pronóstico final para su favorito. Barra de color: lo que pasó. Si se parecen, las probabilidades son honestas.'));
+    }
+    // picks por nivel
+    const niv = AH.resumen.niveles || {};
+    if (dep === 'Todos' && Object.values(niv).some((x) => x.n)) {
+      caja.append(el('h3', 'pk-tit', 'Picks por nivel'));
+      const ul = el('div', 'mh-kpis');
+      for (const [n2, x] of Object.entries(niv)) {
+        if (!x.n) continue;
+        const b = el('div', 'mh-kpi ' + (x.unidades > 0 ? 'pos' : x.unidades < 0 ? 'neg' : ''));
+        b.append(el('span', 'mh-k-t', n2), el('b', '', x.liquidados ? `${x.ganados}-${x.perdidos}` : `${x.n} pend.`),
+          el('span', 'mh-k-d', x.liquidados ? `${F.u(x.unidades)} u · cuota media ${nf(2).format(x.cuota_media)} · esperado ${F.u(x.esperado)} u` : 'sin resultados'));
+        ul.append(b);
+      }
+      caja.append(ul);
+    }
+    // lista de juegos
+    caja.append(el('h3', 'pk-tit', `Juegos calificados · ${juegos.length}`));
+    const lista = el('div', 'pk-lista');
+    for (const x of juegos.slice(0, mhTope)) {
+      const f = el('div', 'pk-fila');
+      const iz = el('div', '');
+      const gl = x.res[0], gv = x.res[1];
+      const lados = x.tres ? ['l', 'e', 'v'] : ['l', 'v'];
+      const pf = x.pf || [];
+      const pfav = x.tres ? Math.max(...pf) : Math.max(pf[0], 1 - pf[0]);
+      const favk = x.tres ? lados[pf.indexOf(Math.max(...pf))] : (pf[0] >= 0.5 ? 'l' : 'v');
+      const nomk = { l: x.local, v: x.visita, e: 'Empate' }[favk];
+      const ok = favk === x.gano;
+      iz.append(el('div', 'pk-f1', `${x.visita} ${gv} – ${gl} ${x.local}`),
+        el('div', 'pk-f2', `${F.dia(x.inicio)} · ${x.liga || x.deporte} · favorito ${nomk} ${pct0(pfav)}${x.pm ? ` (mercado ${pct0(x.tres ? x.pm[lados.indexOf(favk)] : (favk === 'l' ? x.pm[0] : 1 - x.pm[0]))})` : ''}${x.apostar && x.mejor ? ` · pick: ${x.mejor.apuesta}` : ''}`));
+      const de = el('div', 'pk-de');
+      de.append(el('div', ok ? 'pos' : 'neg', ok ? 'Acertó' : 'Falló'));
+      f.append(iz, de);
+      lista.append(f);
+    }
+    caja.append(lista);
+    if (juegos.length > mhTope) {
+      const b = el('button', 'mas-btn', 'Ver más juegos');
+      b.type = 'button';
+      b.addEventListener('click', () => { mhTope += 60; pintarMotorHist(); });
+      caja.append(b);
+    }
+  };
+
   // ---------------------------------------------------------------- Pestaña Mercado
   const UMBRAL_TOT = { NBA: 3, NCAAB: 3, NFL: 2, NCAAF: 2.5, NHL: 0.5, 'Fútbol': 0.5 };
   const filaMercado = (j, detalle) => {
@@ -975,6 +1262,9 @@
       par('Valor', F.pcts(m.ev), 'pos');
       c.append(cifras);
       if (g.razon) c.append(el('p', 'pk-razon', g.razon));
+      const bg = g.bajas_graves || {};
+      const lb = [...(bg.l || []).map((t) => `${g.local}: ${t}`), ...(bg.v || []).map((t) => `${g.visita}: ${t}`)];
+      if (lb.length) c.append(el('p', 'pk-bajas', `Bajas: ${lb.slice(0, 2).join(' · ')}`));
       const mk = mercadoDe(g.local, g.visita);
       const cm = mercadoConPick(g, mk);
       if (cm) c.append(el('p', 'pk-mercado ' + (cm === 'a favor' ? 'pos' : 'neg'), cm === 'a favor'
@@ -1150,7 +1440,7 @@
   };
 
   // ---------------------------------------------------------------- Pestañas
-  const PESTANAS = ['picks', 'mercado', 'analisis', 'precios', 'historial', 'mas'];
+  const PESTANAS = ['picks', 'mercado', 'bajas', 'analisis', 'precios', 'historial', 'mas'];
   const tabVisible = (tab) => (tab === 'precios' ? !['MLB', 'LVBP'].includes(dep) : true);
   let tabActual = 'picks';
   const ajustarTabs = () => {
@@ -1260,6 +1550,8 @@
     pintarAnalisis();
     pintarPicks();
     pintarMercado();
+    pintarBajas();
+    pintarMotorHist();
     pintarLigas();
     pintarRendimiento();
     pintarMotor();
@@ -1278,10 +1570,13 @@
   window.addEventListener('resize', () => { if (D && window.innerWidth !== ancho) { ancho = window.innerWidth; pintarRendimiento(); } });
 
   const leer = (u) => fetch(u, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-  Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk]) => {
+  Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
+    leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah]) => {
       JA = ja;
       MK = mk;
+      JG = jg;
+      AH = ah;
       AN = an;
       ME = me;
       FUT = fut;

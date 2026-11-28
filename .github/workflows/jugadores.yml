@@ -7,6 +7,8 @@ on:
       modo:
         description: "vacío = normal; recolectar = solo la caché; muestra = subir la caché como artefacto"
         default: ""
+  schedule:
+    - cron: "35 * * * *"
 permissions:
   contents: write
 concurrency:

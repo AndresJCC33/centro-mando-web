@@ -830,6 +830,51 @@ def picks_historial(juegos, ahora):
     return lista
 
 
+def frenar_por_bajas(juegos):
+    """Si el lado del pick tiene una baja grave (reporte de lesiones, mariscal o jugador clave que no jugó, alineación sin él)
+    y el motor lo ve mejor que el mercado, el motor no respalda el pick: casi seguro no tiene en cuenta esa baja."""
+    try:
+        jd = json.load(open(os.path.join(DATOS, "jugadores.json"), encoding="utf-8"))["juegos"]
+    except (OSError, ValueError, KeyError):
+        return 0
+    idx = {(x["deporte"], x["local"], x["visita"]): x for x in jd}
+    frenos = 0
+    for g in juegos:
+        x = idx.get((g["deporte"], g["local"], g["visita"]))
+        if not x:
+            continue
+        graves = {lado: [b for b in x[lado]["bajas"] if b["sev"] == "alta"] for lado in ("l", "v")}
+        g["bajas_graves"] = {lado: [f"{b['nombre']} ({b['pos']}): {b['estado'].lower()}" for b in bs][:3] for lado, bs in graves.items()}
+        for lado, bs in graves.items():
+            if bs:
+                eq = g["local"] if lado == "l" else g["visita"]
+                g["pocas"].append(f"Baja importante en {eq}: " + "; ".join(f"{b['nombre']} ({b['estado'].lower()})" for b in bs[:2]) + ".")
+        V = g.get("valor") or []
+        fu = {f["n"]: f["p"] for f in g.get("fuentes") or []}
+        pk = next((v for n, v in fu.items() if n.startswith("Mercado")), None)
+        mot = [v for n, v in fu.items() if not n.startswith("Mercado") and n != "FINAL"]
+        for m in V:
+            meta = m.get("meta") or {}
+            lado = meta.get("lado")
+            if lado not in ("l", "v") or not graves.get(lado) or not m.get("motor_ok"):
+                continue
+            if pk is None or not mot:
+                continue
+            i = 0 if lado == "l" else (2 if len(pk) == 3 else None)
+            p_k = pk[i] if i is not None else 1 - pk[0]
+            p_m = float(np.mean([v[i] if i is not None else 1 - v[0] for v in mot if len(v) == len(pk)]))
+            if p_m - p_k >= 0.03:
+                m["motor_ok"] = False
+                m["freno_baja"] = graves[lado][0]["nombre"]
+        mejor = V[0] if V else None
+        if g.get("apostar") and mejor and not mejor.get("motor_ok"):
+            g["apostar"] = False
+            b = graves["l" if (mejor.get("meta") or {}).get("lado") == "l" else "v"][0]
+            g["razon"] = f"baja clave: {b['nombre']} ({b['estado'].lower()}) y el motor no la tiene en cuenta: no se apuesta"
+            frenos += 1
+    return frenos
+
+
 def correr():
     os.makedirs(ME.TMP, exist_ok=True)
     ahora = datetime.now(timezone.utc)
@@ -856,6 +901,12 @@ def correr():
             traceback.print_exc()
             AVISOS.append(f"{nombre}: {type(e).__name__}: {e}")
     juegos.sort(key=lambda j: j["inicio"])
+    try:
+        n_frenos = frenar_por_bajas(juegos)
+        if n_frenos:
+            print("picks frenados por bajas:", n_frenos)
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"bajas: {type(e).__name__}: {e}")
     try:
         picks = picks_historial(juegos, ahora)
     except Exception as e:  # noqa: BLE001

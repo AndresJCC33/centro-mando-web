@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261126i">
+<link rel="stylesheet" href="estilos.css?v=20261128a">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
@@ -35,6 +35,7 @@
   <div class="ancho pestanas" role="tablist">
     <button type="button" role="tab" data-tab="picks">Picks</button>
     <button type="button" role="tab" data-tab="mercado">Mercado</button>
+    <button type="button" role="tab" data-tab="bajas">Bajas</button>
     <button type="button" role="tab" data-tab="analisis">Análisis</button>
     <button type="button" role="tab" data-tab="precios">Precios</button>
     <button type="button" role="tab" data-tab="historial">Historial</button>
@@ -57,6 +58,11 @@
   <section id="mercado" data-tab="mercado">
     <div class="an-cabeza"><p class="nota" id="mk-nota"></p></div>
     <div id="mk-cuerpo"></div>
+  </section>
+
+  <section id="bajas" data-tab="bajas">
+    <div class="an-cabeza"><p class="nota" id="bj-nota"></p></div>
+    <div id="bj-cuerpo"></div>
   </section>
 
   <section id="analisis" data-tab="analisis">
@@ -119,7 +125,15 @@
     <div class="caja"><table id="res-picks"><thead><tr><th>Fecha</th><th>Juego</th><th>Pick</th><th class="n">Cuota</th><th>Resultado</th><th class="n">Unidades</th><th>Tipo</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <section id="motor-hist" data-tab="historial">
+    <h2>Cómo le ha ido al motor</h2>
+    <p class="nota" id="mh-nota"></p>
+    <div id="mh-cuerpo"></div>
+  </section>
+
   <section id="historial" data-tab="historial">
+    <details class="his-viejo">
+    <summary>Antes del 26 de noviembre: picks del hub y motores en Colab</summary>
     <h2 id="his-titulo">Historial</h2>
     <p class="nota">Todos los picks guardados desde el primer día, del deporte que elijas arriba. Real = se apostó una unidad; simulado = señal en prueba, sin dinero.</p>
     <div class="marcador" id="his-kpis"></div>
@@ -135,6 +149,7 @@
     <p class="resumen" id="his-jres"></p>
     <div class="caja"><table id="his-juegos"><thead><tr><th>Fecha</th><th>Juego</th><th>Final</th><th class="n">Motor al ganador</th><th>Favorito</th></tr></thead><tbody></tbody></table></div>
     <button type="button" class="mas-btn" id="his-mas-j">Ver más juegos</button>
+    </details>
   </section>
 
   <section id="ligas" data-tab="oculto">
@@ -150,11 +165,14 @@
   </section>
 
   <section id="rendimiento" data-tab="historial">
+    <details class="his-viejo">
+    <summary>Rendimiento de los picks del hub (antes del 26 de noviembre)</summary>
     <h2>Rendimiento de los picks reales</h2>
     <p class="nota">Una unidad por pick. Los simulados (señales en prueba, sin dinero) van aparte.</p>
     <div class="marcador" id="ren-kpis"></div>
     <div class="grafico" id="ren-grafico" role="img" aria-label="Unidades acumuladas por día"></div>
     <div class="caja"><table id="ren-motores"><thead><tr><th>Motor</th><th>Estado</th><th class="n">Récord</th><th class="n">Unidades</th><th class="n">ROI</th><th class="n">Pendientes</th><th class="n">Simulados (u)</th></tr></thead><tbody></tbody></table></div>
+      </details>
   </section>
 
   <section id="motor" data-tab="oculto">
@@ -261,6 +279,6 @@
     <p>Esto es un registro de modelos estadísticos, no una recomendación de apuesta. Las cuotas son las del momento en que se tomaron y pueden haber cambiado. Solo para mayores de 18 años: apuesta solo lo que puedas perder.</p>
   </div>
 </footer>
-<script src="app.js?v=20261126i"></script>
+<script src="app.js?v=20261128a"></script>
 </body>
 </html>
