@@ -36,13 +36,16 @@ jobs:
         with:
           path: cache_jugadores
           key: jugadores-${{ github.run_id }}
-      - name: Subir la caché (solo para revisar)
+      - name: Copia de la caché en una rama aparte (solo para revisar)
         if: ${{ inputs.modo == 'muestra' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: cache_jugadores
-          path: cache_jugadores
-          retention-days: 3
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          rm -rf /tmp/m && mkdir /tmp/m && cp -r cache_jugadores /tmp/m/ && cd /tmp/m
+          git init -q && git checkout -q -b muestra-jugadores
+          git config user.name "centro-mando-bot" && git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -qm "muestra de la caché de jugadores"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" muestra-jugadores
       - name: Publicar si cambió
         if: ${{ inputs.modo != 'recolectar' && inputs.modo != 'muestra' }}
         run: |
