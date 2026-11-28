@@ -1271,12 +1271,12 @@
     if (mhEstado === 'jugados' && lista.length) {
       const fav = (x) => { const p = probs(x, x.pf || []); const i = p.indexOf(Math.max(...p)); return (x.tres ? ['l', 'e', 'v'] : ['l', 'v'])[i]; };
       const ac = lista.filter((x) => fav(x) === x.gano).length;
-      let txt = `El favorito del pronóstico acertó ${ac} de ${lista.length} (${pct0(ac / lista.length)}).`;
+      let txt = `Favorito del pronóstico: acertó ${ac} de ${lista.length} (${pct0(ac / lista.length)}).`;
       const pk = lista.filter(conPick).map((x) => [x, resultadoPick(x)]).filter(([, r]) => r);
       if (pk.length) {
         const g = pk.filter(([, r]) => r === 'G').length, pp = pk.filter(([, r]) => r === 'P').length;
         const u = pk.reduce((s2, [x, r]) => s2 + (r === 'G' ? x.mejor.cuota - 1 : r === 'P' ? -1 : 0), 0);
-        txt += ` Picks: ${g}-${pp}, ${F.u(u)} u.`;
+        txt += ` Picks (aparte: suelen ir al que paga más, no al favorito): ${g} ganados, ${pp} perdidos, ${F.u(u)} u.`;
       }
       caja.append(el('p', 'mh-resumen', txt));
     }
@@ -1290,13 +1290,19 @@
       const pf = probs(x, x.pf || []);
       const favk = lados[pf.indexOf(Math.max(...pf))];
       const nomk = { l: x.local, v: x.visita, e: 'Empate' }[favk];
+      // con pick, la etiqueta es SOLO el resultado del pick (suele ir al no favorito, por el valor);
+      // sin pick, la etiqueta dice si el favorito del pronóstico acertó
+      const r = conPick(x) ? resultadoPick(x) : null;
+      const favTxt = x.res ? (favk === 'e' ? (x.gano === 'e' ? 'hubo empate, como decía' : 'no hubo empate') : `${favk === x.gano ? 'ganó' : x.gano === 'e' ? 'empató' : 'perdió'}`) : '';
       iz.append(el('div', 'pk-f1', x.res ? `${x.visita} ${x.res[1]} – ${x.res[0]} ${x.local}` : `${x.visita} @ ${x.local}`),
-        el('div', 'pk-f2', `${F.dia(x.inicio)} · ${x.liga || x.deporte} · favorito ${nomk} ${pct0(Math.max(...pf))}`));
+        el('div', 'pk-f2', `${F.dia(x.inicio)} · ${x.liga || x.deporte}`),
+        el('div', 'pk-f2', conPick(x) ? `Pick: ${x.mejor.apuesta} · favorito ${nomk} ${pct0(Math.max(...pf))}${favTxt ? ` (${favTxt})` : ''}`
+          : `Favorito ${nomk} ${pct0(Math.max(...pf))}${favTxt ? ` (${favTxt})` : ''}`));
       const de = el('div', 'pk-de mh-etqs');
-      if (x.res) de.append(el('span', 'mk-etq ' + (favk === x.gano ? 'pos' : 'neg'), favk === x.gano ? 'Acertó' : 'Falló'));
       if (conPick(x)) {
-        const r = resultadoPick(x);
-        de.append(el('span', 'mk-etq ' + (r === 'G' ? 'pos' : r === 'P' ? 'neg' : ''), r === 'G' ? 'Pick ganado' : r === 'P' ? 'Pick perdido' : r === 'N' ? 'Pick nulo' : 'Pick'));
+        de.append(el('span', 'mk-etq ' + (r === 'G' ? 'pos' : r === 'P' ? 'neg' : ''), r === 'G' ? 'Pick ganado' : r === 'P' ? 'Pick perdido' : r === 'N' ? 'Pick nulo' : 'Pick por jugar'));
+      } else if (x.res) {
+        de.append(el('span', 'mk-etq ' + (favk === x.gano ? 'pos' : 'neg'), favk === x.gano ? 'Favorito acertó' : 'Favorito falló'));
       }
       s2.append(iz, de);
       d.append(s2);
@@ -1319,7 +1325,6 @@
       if (x.tot_linea != null && x.tot_esp != null) extra.push(`Total esperado ${nf(1).format(x.tot_esp)} (línea ${nf(1).format(x.tot_linea)})`);
       if (extra.length) det.append(el('p', 'mh-extra', extra.join(' · ')));
       if (x.mejor) {
-        const r = resultadoPick(x);
         det.append(el('p', 'mh-extra' + (conPick(x) ? ' fuerte' : ''), `${conPick(x) ? 'Pick' : 'Mejor valor (no se apostó)'}: ${x.mejor.apuesta} a ${x.mejor.cuota.toFixed(2)}${x.mejor.casa ? ' en ' + x.mejor.casa : ''} · prob. ${pct0(x.mejor.p)} · valor ${F.pcts(x.mejor.ev)}${conPick(x) && r ? ' · ' + ({ G: 'ganado', P: 'perdido', N: 'nulo' })[r] : ''}`));
       }
       det.append(el('p', 'mh-extra', `Foto tomada ${new Date(x.t).toLocaleString('es-VE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })}, antes del juego.`));
