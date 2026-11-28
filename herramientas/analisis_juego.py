@@ -358,6 +358,21 @@ def _negbin(mu, k, n, rng):
     return rng.negative_binomial(k, k / (k + mu), n)
 
 
+def _horas_lvbp():
+    """Hora real de los juegos LVBP (statsapi, la trae datos/jugadores.json): {(local, visita, fecha de Caracas): [inicio]}."""
+    out = {}
+    try:
+        jd = json.load(open(os.path.join(DATOS, "jugadores.json"), encoding="utf-8"))["juegos"]
+    except (OSError, ValueError, KeyError):
+        return out
+    for x in jd:
+        if x.get("deporte") != "LVBP":
+            continue
+        ini = datetime.fromisoformat(x["inicio"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=-4)))
+        out.setdefault((x["local"], x["visita"], ini.date().isoformat()), []).append(ini.isoformat(timespec="minutes"))
+    return out
+
+
 def lvbp(hoy):
     try:
         vit = json.load(open(os.path.join(DATOS, "vitrina.json"), encoding="utf-8"))
@@ -368,11 +383,13 @@ def lvbp(hoy):
         return []
     fechas = {(hoy + timedelta(days=k)).isoformat() for k in (0, 1)}
     k = _lvbp_k()
+    horas = _horas_lvbp()
     sal = []
     for r in rows:
         if r["deporte"] != "LVBP" or r["fecha"] not in fechas or r.get("marcador") or r.get("p_local") is None or not r.get("total_pred"):
             continue
         L, V_ = r["local"], r["visitante"]
+        hr = horas.get((L, V_, r["fecha"])) or []
         p_obj, tot = float(r["p_local"]), float(r["total_pred"])
         rng = np.random.default_rng(zlib.crc32(f"{L}{V_}{r['fecha']}".encode()))
         # reparto del total entre los dos que reproduce la probabilidad del motor (extra innings: según fuerza)
@@ -399,7 +416,9 @@ def lvbp(hoy):
                                   ("total_prom", "total por juego"))]
             filas.append(["últimos 5", " ".join(x["r"] for x in a_.get("ultimos", [])), " ".join(x["r"] for x in b_.get("ultimos", []))])
             datos.append({"t": "Promedios por juego de la temporada", "cab": ["", _corto(L), _corto(V_)], "filas": filas})
-        p = {"local": L, "visita": V_, "inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True}
+        # hora real si statsapi la tiene (un solo juego de esos equipos ese día); si no, 7 pm sin hora exacta
+        p = ({"local": L, "visita": V_, "inicio": hr[0], "sin_hora": False} if len(hr) == 1 else
+             {"local": L, "visita": V_, "inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True})
         g = _tarjeta("LVBP", "LVBP", p, _corto(L), _corto(V_), None, [("Motor LVBP", p_obj)], p_obj, M, T, hcp,
                      float(r["linea_total"]) if r.get("linea_total") else None, [], True, datos,
                      extra=[f"Carreras esperadas: {_corto(L)} {tot * sh:.1f} – {tot * (1 - sh):.1f} {_corto(V_)}"])

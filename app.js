@@ -1034,7 +1034,7 @@
     const caja = $('#bj-cuerpo');
     caja.replaceChildren();
     if (!JG || !JG.juegos) { caja.append(el('p', 'vacio', 'Todavía no hay datos de bajas.')); return; }
-    $('#bj-nota').textContent = `Actualizado ${JG.generado.slice(11, 16)} · se revisa cada hora. NBA, NFL y NHL con su reporte de lesiones; NCAAF, NCAAB y fútbol con los jugadores clave que no jugaron sus últimos partidos, las alineaciones confirmadas (fútbol, desde 3 h antes) y titulares de noticias. La LVBP no tiene fuente gratis de bajas.`;
+    $('#bj-nota').textContent = `Actualizado ${JG.generado.slice(11, 16)} · se revisa cada hora. NBA, NFL y NHL con su reporte de lesiones; NCAAF, NCAAB y fútbol con los jugadores clave que no jugaron sus últimos partidos, las alineaciones confirmadas (fútbol, desde 3 h antes) y titulares de noticias; la LVBP con los titulares que no jugaron sus últimos juegos (boxscores oficiales; en béisbol un bateador no frena un pick).`;
     const ahora = new Date();
     const xs = JG.juegos.filter((x) => (dep === 'Todos' || x.deporte === dep) && new Date(x.inicio) > new Date(ahora - 3 * 3600e3));
     const peso = (x) => ['l', 'v'].reduce((s2, k) => s2 + x[k].bajas.filter((b) => b.sev === 'alta').length * 10 + x[k].bajas.filter((b) => b.sev === 'media').length, 0);
@@ -1048,7 +1048,9 @@
       const cen = el('span', 'mk-cen');
       const g = (JA && JA.juegos || []).find((y) => y.local === x.local && y.visita === x.visita);
       const res = ['l', 'v'].flatMap((k) => x[k].bajas.filter((b) => b.sev === 'alta').map((b) => `${b.nombre} (${b.estado.toLowerCase()})`));
-      cen.append(el('span', 'mk-partido', `${bandera(x.liga)} ${x.visita} @ ${x.local}`), el('span', 'mk-det', res.length ? res.slice(0, 3).join(' · ') : `${['l', 'v'].reduce((s3, k) => s3 + x[k].bajas.length, 0)} bajas de menos peso`));
+      const ojo = ['l', 'v'].flatMap((k) => x[k].bajas.filter((b) => b.sev === 'media').map((b) => `${b.nombre} (${b.estado.toLowerCase()})`));
+      cen.append(el('span', 'mk-partido', `${bandera(x.liga)} ${x.visita} @ ${x.local}`),
+        el('span', 'mk-det', (res.length ? res : ojo).slice(0, 3).join(' · ') + ((res.length ? res : ojo).length > 3 ? ` y ${(res.length ? res : ojo).length - 3} más` : '')));
       s2.append(cen);
       const et = el('span', 'mk-etqs');
       if (g && g.mejor && g.mejor.freno_baja) et.append(el('span', 'mk-etq neg', 'Pick frenado'));
