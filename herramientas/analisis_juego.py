@@ -27,6 +27,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import motores_eeuu as ME  # noqa: E402  (descargas, TMP, nombres)
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 from analisis import API_FD, filas_fd  # noqa: E402
+from emparejar import Resultados  # noqa: E402
+import historial_motor as HM  # noqa: E402
 from eeuu import nfl_motor, nfl_qb, nfl_series, nombres  # noqa: E402
 
 SALIDA = os.path.join(DATOS, "juegos_analisis.json")
@@ -791,25 +793,37 @@ def picks_historial(juegos, ahora):
             if not empezo:
                 prev = H.get(pid, {})
                 H[pid] = dict(id=pid, juego=g["id"], deporte=g["deporte"], liga=g["liga"], inicio=g["inicio"], sin_hora=g.get("sin_hora", False),
-                              partido=f"{g['visita']} @ {g['local']}", apuesta=m["apuesta"], casa=m["casa"], cuota=m["cuota"], p=m["p"],
+                              partido=f"{g['visita']} @ {g['local']}", local=g["local"], visita=g["visita"], apuesta=m["apuesta"], casa=m["casa"], cuota=m["cuota"], p=m["p"],
                               ev=m["ev"], meta=m["meta"], res=g.get("res"), resultado="PENDIENTE", unidades=None, marcador=None,
                               guardado=prev.get("guardado") or ahora.isoformat(timespec="minutes"), actualizado=ahora.isoformat(timespec="minutes"))
         if not empezo:  # un pick que dejó de ser verde antes de empezar se retira
             for k in [k for k, x in H.items() if x["juego"] == g["id"] and x["resultado"] == "PENDIENTE" and k != pid]:
                 del H[k]
+    R = Resultados()
     for x in H.values():
-        if x["resultado"] != "PENDIENTE" or not x.get("res"):
+        if x["resultado"] != "PENDIENTE":
             continue
-        dep, l, v, f = x["res"]
-        f0 = datetime.strptime(f, "%Y-%m-%d").date()
-        for dd in (0, -1, 1):
-            k = (dep, l, v, (f0 + timedelta(days=dd)).isoformat())
-            if k in RES:
-                gl, gv = RES[k]
-                x["resultado"] = calificar(x["meta"], gl, gv)
-                x["unidades"] = round(x["cuota"] - 1, 3) if x["resultado"] == "GANADO" else 0.0 if x["resultado"] == "PUSH" else -1.0
-                x["marcador"] = f"{gl}-{gv}"
-                break
+        r = None
+        # 1) marcador final de ESPN (todos los deportes menos la LVBP), con nuestros nombres
+        if x["deporte"] != "LVBP" and HM._empezo(x, ahora):
+            l, v = x.get("local"), x.get("visita")
+            if not l:
+                v, l = x["partido"].split(" @ ", 1)
+            r = R.buscar(x["deporte"], l, v, x["inicio"])
+        # 2) la fuente de cada motor (vitrina para NBA/LVBP, football-data, nflverse…)
+        if r is None and x.get("res"):
+            dep, l, v, f = x["res"]
+            f0 = datetime.strptime(f, "%Y-%m-%d").date()
+            for dd in (0, -1, 1):
+                k = (dep, l, v, (f0 + timedelta(days=dd)).isoformat())
+                if k in RES:
+                    r = RES[k]
+                    break
+        if r is not None:
+            gl, gv = r
+            x["resultado"] = calificar(x["meta"], gl, gv)
+            x["unidades"] = round(x["cuota"] - 1, 3) if x["resultado"] == "GANADO" else 0.0 if x["resultado"] == "PUSH" else -1.0
+            x["marcador"] = f"{gl}-{gv}"
     lista = sorted(H.values(), key=lambda x: x["inicio"], reverse=True)
     with open(HIST, "w", encoding="utf-8") as fh:
         json.dump({"picks": lista}, fh, ensure_ascii=False, indent=0)
@@ -847,11 +861,28 @@ def correr():
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"historial de picks: {type(e).__name__}: {e}")
         picks = []
+    # historial del motor: foto previa de cada juego y su calificación
+    try:
+        def lvbp_res(s_):
+            if s_["deporte"] != "LVBP":
+                return None
+            f0 = datetime.fromisoformat(s_["inicio"]).date()
+            for dd in (0, -1, 1):
+                k = ("LVBP", s_["local"], s_["visita"], (f0 + timedelta(days=dd)).isoformat())
+                if k in RES:
+                    return RES[k]
+            return None
+        HM.escribir(HM.actualizar(juegos, ahora, Resultados(), lvbp_res), picks)
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        AVISOS.append(f"historial del motor: {type(e).__name__}: {e}")
     doc = {"generado": datetime.now(CARACAS).isoformat(timespec="minutes"), "dias": sorted(dias), "juegos": juegos,
            "picks": picks[:300], "avisos": AVISOS}
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
-    print("análisis por juego:", {d: sum(j["deporte"] == d for j in juegos) for d in ("NFL", "NBA", "Fútbol", "LVBP", "NCAAB")}, "| avisos:", AVISOS)
+    print("análisis por juego:", {d: sum(j["deporte"] == d for j in juegos) for d in ("NFL", "NBA", "Fútbol", "LVBP", "NCAAB", "NCAAF")},
+          "| avisos:", AVISOS)
 
 
 if __name__ == "__main__":

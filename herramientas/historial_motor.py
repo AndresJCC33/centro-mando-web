@@ -1,0 +1,318 @@
+"""Historial del motor: cada juego que la página analizó, con lo que decían el mercado, los motores y el final
+ANTES de empezar, y lo que pasó. Sirve para evaluar si el motor le gana al mercado.
+
+- foto(g): la foto previa de una tarjeta de juegos_analisis.json.
+- actualizar(juegos, ahora, R, res_extra): agrega/actualiza fotos de juegos que no han empezado y califica los terminados.
+- resumen(fotos, picks): métricas por deporte (aciertos, error de probabilidad, calibración, hándicap, totales, picks).
+- python herramientas/historial_motor.py reconstruir: arma el historial desde el 26-nov con el historial de git
+  de datos/juegos_analisis.json (una versión por hora) y los marcadores de ESPN. Necesita git con historia completa.
+
+Archivo: datos/analisis_historial.json = {"generado", "desde", "juegos": [...], "resumen": {...}}
+"""
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(__file__))
+from emparejar import DATOS, Resultados  # noqa: E402
+
+HIST = os.path.join(DATOS, "analisis_historial.json")
+PICKS = os.path.join(DATOS, "picks_historial.json")
+DESDE = "2026-11-26"
+CARACAS = timezone(timedelta(hours=-4))
+
+
+def _ini(x):
+    return datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+
+
+def _empezo(g, ahora):
+    if g.get("sin_hora"):  # NBA sin hora exacta: se congela al final del día
+        return _ini(str(g["inicio"])[:10] + "T23:59-04:00") <= ahora
+    return _ini(g["inicio"]) <= ahora
+
+
+def _p(fuentes, nombre):
+    for f in fuentes or []:
+        if f["n"] == nombre:
+            return [float(x) for x in f["p"]]
+    return None
+
+
+# ---------------------------------------------------------------- foto previa
+def foto(g, t):
+    fu = g.get("fuentes") or []
+    mot = [[f["n"], [float(x) for x in f["p"]]] for f in fu if f["n"] not in ("Mercado", "FINAL")]
+    s = {"id": g["id"], "deporte": g["deporte"], "liga": g.get("liga"), "inicio": g["inicio"],
+         "sin_hora": bool(g.get("sin_hora")), "local": g["local"], "visita": g["visita"], "tres": bool(g.get("tres")),
+         "pm": _p(fu, "Mercado"), "mot": mot, "pf": _p(fu, "FINAL"), "t": t}
+    if not g.get("tres"):
+        if g.get("marcador"):
+            s["marc"] = g["marcador"]
+            s["tot_esp"] = g.get("total_esp")
+        h = g.get("hcp") or {}
+        if h.get("linea") is not None:
+            s["hcp"] = h["linea"]
+            tr = {x["c"]: x["p"] for x in h.get("tramos") or []}
+            # local favorito (hcp < 0): cubre si gana por más de la línea; local no favorito: cubre si gana o pierde por menos
+            s["p_cubre_l"] = round(tr.get("l", 0) + (tr.get("vc", 0) if h["linea"] > 0 else 0), 4)
+            s["p_push"] = tr.get("push", 0)
+        tt = g.get("total") or {}
+        if tt.get("linea"):
+            s["tot_linea"], s["p_over"] = tt["linea"], tt.get("over")
+    else:
+        ex = g.get("extras") or {}
+        if ex.get("xg"):
+            s["xg"] = ex["xg"]
+    m = g.get("mejor")
+    if m:
+        s["mejor"] = {k: m.get(k) for k in ("apuesta", "casa", "cuota", "p", "ev", "meta", "motor_ok")}
+    s["apostar"] = bool(g.get("apostar"))
+    return s
+
+
+# ---------------------------------------------------------------- calificar
+def calificar(s, gl, gv):
+    s["res"] = [int(gl), int(gv)]
+    s["gano"] = "l" if gl > gv else "v" if gv > gl else "e"
+    return s
+
+
+def _ganador(probs, tres):
+    """Lado más probable según una lista de probabilidades ([local] o [local, empate, visita])."""
+    if not probs:
+        return None
+    if tres and len(probs) == 3:
+        return ["l", "e", "v"][max(range(3), key=lambda i: probs[i])]
+    return "l" if probs[0] >= 0.5 else "v"
+
+
+def _brier(probs, gano, tres):
+    if not probs:
+        return None
+    if tres and len(probs) == 3:
+        y = {"l": (1, 0, 0), "e": (0, 1, 0), "v": (0, 0, 1)}[gano]
+        return sum((p - q) ** 2 for p, q in zip(probs, y))
+    if gano == "e":
+        return None
+    return (probs[0] - (1.0 if gano == "l" else 0.0)) ** 2 * 2  # misma escala que el de tres resultados (0 = perfecto, 2 = peor)
+
+
+def _motor(s):
+    """Probabilidades promedio de los motores de la tarjeta."""
+    ms = [m[1] for m in s.get("mot") or [] if m[1]]
+    if not ms:
+        return None
+    n = len(ms[0])
+    ms = [m for m in ms if len(m) == n]
+    return [sum(m[i] for m in ms) / len(ms) for i in range(n)]
+
+
+def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
+    """juegos: tarjetas de juegos_analisis.json. R: emparejar.Resultados. res_extra(s) -> (gl, gv) o None (LVBP)."""
+    try:
+        doc = json.load(open(ruta, encoding="utf-8"))
+        H = {x["id"]: x for x in doc.get("juegos", [])}
+    except (OSError, ValueError):
+        H = {}
+    t = ahora.astimezone(CARACAS).isoformat(timespec="minutes")
+    for g in juegos:
+        if not _empezo(g, ahora):
+            H[g["id"]] = foto(g, t)
+    calificar_pendientes(H, ahora, R, res_extra)
+    lista = sorted(H.values(), key=lambda x: x["inicio"], reverse=True)
+    return lista
+
+
+def calificar_pendientes(H, ahora, R=None, res_extra=None):
+    R = R or Resultados()
+    for s in H.values():
+        if s.get("res") or not _empezo(s, ahora):
+            continue
+        r = None
+        if res_extra:
+            r = res_extra(s)
+        if r is None and s["deporte"] != "LVBP":
+            r = R.buscar(s["deporte"], s["local"], s["visita"], s["inicio"])
+        if r is not None:
+            calificar(s, *r)
+
+
+# ---------------------------------------------------------------- resumen
+def _bins(xs, tres):
+    """Calibración: probabilidad del favorito (final) contra lo que pasó."""
+    cortes = [0.33, 0.45, 0.55, 0.65, 0.75, 0.85, 1.01] if tres else [0.5, 0.6, 0.7, 0.8, 0.9, 1.01]
+    out = []
+    for a, b in zip(cortes, cortes[1:]):
+        g = [(p, ok) for p, ok in xs if a <= p < b]
+        if g:
+            out.append({"de": a, "a": min(b, 1.0), "n": len(g), "p": round(sum(p for p, _ in g) / len(g), 4),
+                        "real": round(sum(ok for _, ok in g) / len(g), 4)})
+    return out
+
+
+def _bloque(fotos):
+    n = len(fotos)
+    out = {"n": n}
+    if not n:
+        return out
+    for nombre, f in (("final", lambda s: s.get("pf")), ("mercado", lambda s: s.get("pm")), ("motor", _motor)):
+        ac, br, nb, na = 0, 0.0, 0, 0
+        for s in fotos:
+            pr = f(s)
+            if not pr:
+                continue
+            g = _ganador(pr, s["tres"])
+            if s["gano"] != "e" or s["tres"]:
+                na += 1
+                ac += g == s["gano"]
+            b = _brier(pr, s["gano"], s["tres"])
+            if b is not None:
+                br += b
+                nb += 1
+        out[nombre] = {"n": na, "aciertos": round(ac / na, 4) if na else None, "brier": round(br / nb, 4) if nb else None}
+    # mismos juegos para comparar motor contra mercado (solo donde hay los dos)
+    par = [s for s in fotos if s.get("pm") and _motor(s)]
+    if par:
+        bm = [b for b in (_brier(_motor(s), s["gano"], s["tres"]) for s in par) if b is not None]
+        bk = [b for b in (_brier(s["pm"], s["gano"], s["tres"]) for s in par) if b is not None]
+        if bm and bk and len(bm) == len(bk):
+            out["motor_vs_mercado"] = {"n": len(bm), "brier_motor": round(sum(bm) / len(bm), 4),
+                                       "brier_mercado": round(sum(bk) / len(bk), 4)}
+    # margen y total (deportes de dos resultados con línea)
+    mm, mk, tm, tk, ats, ou = [], [], [], [], [], []
+    for s in fotos:
+        if s["tres"] or not s.get("res"):
+            continue
+        real_m, real_t = s["res"][0] - s["res"][1], s["res"][0] + s["res"][1]
+        if s.get("marc") and s.get("hcp") is not None:
+            mm.append(abs((s["marc"][0] - s["marc"][1]) - real_m))
+            mk.append(abs(-s["hcp"] - real_m))
+            c = real_m + s["hcp"]
+            if c != 0 and s.get("p_cubre_l") is not None and abs(s["p_cubre_l"] - 0.5) >= 0.02:
+                ats.append((s["p_cubre_l"] > 0.5) == (c > 0))
+        if s.get("tot_esp") and s.get("tot_linea"):
+            tm.append(abs(s["tot_esp"] - real_t))
+            tk.append(abs(s["tot_linea"] - real_t))
+            if real_t != s["tot_linea"] and s.get("p_over") is not None and abs(s["p_over"] - 0.5) >= 0.02:
+                ou.append((s["p_over"] > 0.5) == (real_t > s["tot_linea"]))
+    if mm:
+        out["margen"] = {"n": len(mm), "motor": round(sum(mm) / len(mm), 2), "linea": round(sum(mk) / len(mk), 2)}
+    if tm:
+        out["totales"] = {"n": len(tm), "motor": round(sum(tm) / len(tm), 2), "linea": round(sum(tk) / len(tk), 2)}
+    if ats:
+        out["hcp_lado"] = {"n": len(ats), "aciertos": round(sum(ats) / len(ats), 4)}
+    if ou:
+        out["total_lado"] = {"n": len(ou), "aciertos": round(sum(ou) / len(ou), 4)}
+    cal = [(max(s["pf"]) if s["tres"] else max(s["pf"][0], 1 - s["pf"][0]), _ganador(s["pf"], s["tres"]) == s["gano"])
+           for s in fotos if s.get("pf") and (s["tres"] or s["gano"] != "e")]
+    out["calibracion"] = _bins(cal, False) if not any(s["tres"] for s in fotos) else _bins(cal, True)
+    return out
+
+
+def _picks(picks):
+    liq = [p for p in picks if p.get("resultado") in ("GANADO", "PERDIDO", "PUSH")]
+    out = {"n": len(picks), "liquidados": len(liq), "pendientes": len(picks) - len(liq)}
+    if liq:
+        u = sum(p.get("unidades") or 0 for p in liq)
+        out.update(ganados=sum(p["resultado"] == "GANADO" for p in liq), perdidos=sum(p["resultado"] == "PERDIDO" for p in liq),
+                   nulos=sum(p["resultado"] == "PUSH" for p in liq), unidades=round(u, 2), roi=round(u / len(liq), 4),
+                   cuota_media=round(sum(p["cuota"] for p in liq) / len(liq), 3),
+                   p_media=round(sum(p["p"] for p in liq) / len(liq), 4),
+                   esperado=round(sum(p["p"] * p["cuota"] - 1 for p in liq), 2))
+    return out
+
+
+def resumen(fotos, picks):
+    cal = [s for s in fotos if s.get("res")]
+    deportes = sorted({s["deporte"] for s in cal} | {p["deporte"] for p in picks})
+    r = {"todos": {**_bloque(cal), "picks": _picks(picks)}, "deportes": {}}
+    # la calibración de «todos» mezcla deportes de 2 y 3 resultados: se deja solo por deporte
+    r["todos"].pop("calibracion", None)
+    for d in deportes:
+        r["deportes"][d] = {**_bloque([s for s in cal if s["deporte"] == d]),
+                            "picks": _picks([p for p in picks if p["deporte"] == d])}
+    # picks por nivel: confiable (45 %+) y valor probado (25–45 %)
+    r["niveles"] = {"Confiable (45 %+)": _picks([p for p in picks if p["p"] >= 0.45]),
+                    "Valor probado (25–45 %)": _picks([p for p in picks if p["p"] < 0.45])}
+    return r
+
+
+def escribir(lista, picks, ruta=HIST):
+    lista = [s for s in lista if str(s["inicio"])[:10] >= DESDE]
+    doc = {"generado": datetime.now(CARACAS).isoformat(timespec="minutes"), "desde": DESDE,
+           "juegos": lista, "resumen": resumen(lista, [p for p in picks if str(p["inicio"])[:10] >= DESDE])}
+    with open(ruta, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, separators=(",", ":"))
+    return doc
+
+
+# ---------------------------------------------------------------- reconstruir desde git
+def reconstruir():
+    raiz = os.path.dirname(DATOS)
+    log = subprocess.run(["git", "-C", raiz, "log", "--since=2026-11-25", "--format=%H %cI", "--reverse", "--",
+                          "datos/juegos_analisis.json"], capture_output=True, text=True, check=True).stdout.split("\n")
+    H = {}
+    vistos = 0
+    for linea in log:
+        if not linea.strip():
+            continue
+        sha, cuando = linea.split()
+        try:
+            doc = json.loads(subprocess.run(["git", "-C", raiz, "show", f"{sha}:datos/juegos_analisis.json"],
+                                            capture_output=True, text=True, check=True).stdout)
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        vistos += 1
+        t = doc.get("generado") or cuando
+        tt = _ini(t)
+        for g in doc.get("juegos", []):
+            if not _empezo(g, tt):
+                H[g["id"]] = foto(g, t)
+    print(f"versiones leídas: {vistos} | juegos con foto previa: {len(H)}")
+    return H
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["reconstruir"]:
+        ahora = datetime.now(timezone.utc)
+        H = reconstruir()
+        try:
+            viejo = {x["id"]: x for x in json.load(open(HIST, encoding="utf-8")).get("juegos", [])}
+        except (OSError, ValueError):
+            viejo = {}
+        for k, v in viejo.items():   # lo que ya estaba guardado manda (es la foto más reciente antes del juego)
+            if k not in H or v.get("t", "") >= H[k].get("t", ""):
+                H[k] = v
+        # LVBP: marcadores de la vitrina
+        try:
+            vt = json.load(open(os.path.join(DATOS, "vitrina.json"), encoding="utf-8"))["tablas"]["previa"]
+            rows = [dict(zip(vt["cols"], r)) for r in vt["data"]]
+            lv = {(r["local"], r["visitante"], r["fecha"]): r["marcador"] for r in rows if r["deporte"] == "LVBP" and r.get("marcador")}
+        except (OSError, ValueError, KeyError):
+            lv = {}
+        def extra(s):
+            if s["deporte"] != "LVBP":
+                return None
+            for d in (0, -1, 1):
+                f = (_ini(s["inicio"]).date() + timedelta(days=d)).isoformat()
+                m = lv.get((s["local"], s["visita"], f))
+                if m and "-" in str(m):
+                    v_, l_ = (int(z) for z in str(m).split("-")[:2])
+                    return (l_, v_)
+            return None
+        calificar_pendientes(H, ahora, Resultados(), extra)
+        try:
+            picks = json.load(open(PICKS, encoding="utf-8"))["picks"]
+        except (OSError, ValueError, KeyError):
+            picks = []
+        doc = escribir(sorted(H.values(), key=lambda x: x["inicio"], reverse=True), picks)
+        r = doc["resumen"]["todos"]
+        print("calificados:", sum(1 for s in doc["juegos"] if s.get("res")), "de", len(doc["juegos"]),
+              "| final:", r.get("final"), "| mercado:", r.get("mercado"), "| motor:", r.get("motor"))
+        for d, x in doc["resumen"]["deportes"].items():
+            print(" ", d, x.get("n"), "aciertos final/mercado/motor:",
+                  [(x.get(k) or {}).get("aciertos") for k in ("final", "mercado", "motor")], "| mvm:", x.get("motor_vs_mercado"),
+                  "| margen:", x.get("margen"), "| picks:", x.get("picks"))

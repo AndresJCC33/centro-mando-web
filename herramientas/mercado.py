@@ -23,6 +23,9 @@ from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 SALIDA = os.path.join(DATOS, "mercado.json")
+RESULTADOS = os.path.join(DATOS, "resultados.json")   # marcadores finales (todos los deportes de ESPN)
+ENLACES = os.path.join(DATOS, "espn_enlaces.json")    # evento de ESPN -> nuestros nombres (para calificar y para jugadores)
+GRUPOS = {"basketball/mens-college-basketball": "&groups=50", "football/college-football": "&groups=80"}
 FOTOS = os.path.join(DATOS, "mercado_fotos.json")
 # ruta de ESPN -> (deporte de la página, nombre de la liga como en Precios)
 RUTAS = {
@@ -133,6 +136,7 @@ def leer_evento(ev, deporte, liga):
         "estado": _g(comp.get("status") or ev.get("status") or {}, "type", "state"),
         "local": eq["home"].get("displayName"), "visita": eq["away"].get("displayName"),
         "sl": eq["home"].get("abbreviation"), "sv": eq["away"].get("abbreviation"),
+        "tl": str(eq["home"].get("id") or ""), "tv": str(eq["away"].get("id") or ""),
         "casa": (od.get("provider") or {}).get("displayName") or (od.get("provider") or {}).get("name"),
         "p0": p0, "p": p1, "hcp0": h0, "hcp": h1, "tot0": t0, "tot": t1,
         "volteo": bool(fav0 and fav1 and fav0 != fav1),
@@ -181,6 +185,7 @@ def invertir(j):
     """La página tiene local y visita al revés (cancha neutral): se voltea todo lo de este juego."""
     sw = {"l": "v", "v": "l", "e": "e"}
     j["local"], j["visita"], j["sl"], j["sv"] = j["visita"], j["local"], j["sv"], j["sl"]
+    j["tl"], j["tv"] = j.get("tv"), j.get("tl")
     for k in ("p0", "p"):
         if j.get(k):
             j[k] = {sw[x]: v for x, v in j[k].items()}
@@ -271,14 +276,21 @@ def correr():
     except (OSError, ValueError):
         fotos = {}
     nuestros = nuestros_juegos()
+    try:
+        resultados = json.load(open(RESULTADOS, encoding="utf-8"))
+    except (OSError, ValueError):
+        resultados = {}
+    try:
+        enlaces = json.load(open(ENLACES, encoding="utf-8"))
+    except (OSError, ValueError):
+        enlaces = {}
     juegos, avisos = [], []
     for ruta, (dep, liga) in RUTAS.items():
         vistos = set()
-        for k in (-1, 0, 1, 2):
+        for k in (-2, -1, 0, 1, 2):
             f = (hoy + timedelta(days=k)).strftime("%Y%m%d")
             try:
-                d = json.loads(bajar(f"{ESPN}/{ruta}/scoreboard?dates={f}&limit=400"
-                                     + ("&groups=50" if ruta == "basketball/mens-college-basketball" else "")))
+                d = json.loads(bajar(f"{ESPN}/{ruta}/scoreboard?dates={f}&limit=400" + GRUPOS.get(ruta, "")))
             except Exception as e:  # noqa: BLE001
                 avisos.append(f"{liga} {f}: {type(e).__name__}")
                 continue
@@ -286,6 +298,13 @@ def correr():
                 if ev["id"] in vistos:
                     continue
                 vistos.add(ev["id"])
+                r = marcador_final(ev, dep, liga, ruta)
+                if r:
+                    r.update({kk: vv for kk, vv in (enlaces.get(ev["id"]) or {}).items() if kk in ("n_local", "n_visita", "invertido")})
+                    resultados[ev["id"]] = r
+                    continue
+                if k < 0:
+                    continue
                 try:
                     j = leer_evento(ev, dep, liga)
                 except (AttributeError, KeyError, TypeError, ValueError) as e:
@@ -313,10 +332,20 @@ def correr():
                     if n[2]:
                         invertir(j)
                     j["n_local"], j["n_visita"] = n[0], n[1]
+                    enlaces[j["id"]] = {"n_local": n[0], "n_visita": n[1], "invertido": bool(n[2]), "deporte": dep,
+                                        "inicio": j["inicio"], "ruta": ruta, "tl": j["tl"], "tv": j["tv"]}
+                j["ruta"] = ruta
                 juegos.append(j)
     # fotos de juegos viejos fuera
     fotos = {k: v for k, v in fotos.items()
              if datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > ahora - timedelta(days=2)}
+    lim = ahora - timedelta(days=45)
+    resultados = {k: v for k, v in resultados.items() if datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > lim}
+    enlaces = {k: v for k, v in enlaces.items() if datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > lim}
+    with open(RESULTADOS, "w", encoding="utf-8") as fh:
+        json.dump(resultados, fh, ensure_ascii=False, separators=(",", ":"))
+    with open(ENLACES, "w", encoding="utf-8") as fh:
+        json.dump(enlaces, fh, ensure_ascii=False, separators=(",", ":"))
     juegos.sort(key=lambda j: j["inicio"])
     doc = {"generado": ahora.astimezone(CARACAS).isoformat(timespec="minutes"), "fuente": "ESPN (líneas de DraftKings)",
            "juegos": juegos, "avisos": avisos}
@@ -327,7 +356,34 @@ def correr():
     from collections import Counter
     print("mercado:", len(juegos), "juegos", dict(Counter(j["deporte"] for j in juegos)),
           "| fuertes:", sum(j["fuerte"] for j in juegos), "| unidos a la página:", sum("n_local" in j for j in juegos),
-          "| avisos:", avisos[:5])
+          "| avisos:", avisos[:5], "| resultados guardados:", len(resultados))
+
+
+def marcador_final(ev, dep, liga, ruta):
+    """Marcador de un juego terminado (None si no terminó o no se puede leer)."""
+    comp = (ev.get("competitions") or [{}])[0] or {}
+    st = _g(comp.get("status") or ev.get("status") or {}, "type") or {}
+    if st.get("state") != "post" or not st.get("completed", True):
+        return None
+    if str(st.get("name", "")).upper() in ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_ABANDONED", "STATUS_FORFEIT"):
+        return None
+    eq = {c.get("homeAway"): c for c in comp.get("competitors") or [] if isinstance(c, dict)}
+    if "home" not in eq or "away" not in eq:
+        return None
+    def pts(c):
+        x = c.get("score")
+        x = x.get("value") if isinstance(x, dict) else x
+        try:
+            return int(float(x))
+        except (TypeError, ValueError):
+            return None
+    gl, gv = pts(eq["home"]), pts(eq["away"])
+    if gl is None or gv is None:
+        return None
+    t = lambda c: c.get("team") or {}  # noqa: E731
+    return {"deporte": dep, "liga": liga, "ruta": ruta, "inicio": ev.get("date"), "local": t(eq["home"]).get("displayName"),
+            "visita": t(eq["away"]).get("displayName"), "tl": str(t(eq["home"]).get("id") or ""),
+            "tv": str(t(eq["away"]).get("id") or ""), "gl": gl, "gv": gv, "detalle": st.get("shortDetail") or ""}
 
 
 def _limpio(x):

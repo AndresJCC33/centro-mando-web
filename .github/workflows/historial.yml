@@ -1,0 +1,33 @@
+name: Historial del motor (reconstruir)
+# Rearma datos/analisis_historial.json desde el 26-nov con el historial de git de juegos_analisis.json
+# (una versión por hora) y los marcadores de ESPN. Solo a mano; lo de cada hora lo hace «Motores EE. UU. y análisis».
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: datos-analisis
+  cancel-in-progress: false
+jobs:
+  historial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install curl_cffi numpy pandas scipy pyarrow
+      - name: Reconstruir
+        run: python herramientas/historial_motor.py reconstruir
+      - name: Publicar si cambió
+        run: |
+          git config user.name "centro-mando-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Historial del motor reconstruido $(TZ=America/Caracas date '+%d-%b %H:%M')"
+            OK=0; for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q && OK=1 && break; sleep $((i * 5)); done; [ $OK = 1 ]
+          fi
