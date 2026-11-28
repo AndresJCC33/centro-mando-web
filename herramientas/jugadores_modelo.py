@@ -603,6 +603,8 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None):
     por_nombre = {_n(x["nombre"]): pid for pid, x in h.items()}
     out, vistos = [], set()
     for r in reporte or []:
+        if str(r.get("estado_en", "")).lower() in ("active", "activo", ""):
+            continue   # en la lista pero activo: no es baja
         # el estado del reporte a veces va atrás de la nota más reciente («upgraded to probable», «will play»)
         nota = (r.get("nota") or "").lower()
         if r["estado"] in GRAVE | {"Duda", "Día a día"} and re.search(
@@ -616,6 +618,8 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None):
         if L.dep == "NFL" and not jugo:
             continue
         sev = "alta" if (es_clave and r["estado"] in GRAVE) else ("media" if es_clave or (jugo and r["estado"] in GRAVE) else "baja")
+        if L.dep == "NFL" and not es_clave:
+            sev = "baja"   # la lista de la NFL es larga: fuera de los jugadores clave pesa poco
         out.append({"nombre": r["nombre"], "pos": cl.get(pid, (r["pos"], ""))[0] or r["pos"], "estado": r["estado"],
                     "detalle": r["nota"], "clave": es_clave, "impacto": cl.get(pid, ("", ""))[1], "fuente": "reporte",
                     "fecha": r.get("fecha"), "sev": sev})
