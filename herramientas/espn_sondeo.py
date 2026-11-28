@@ -49,10 +49,17 @@ def main():
         # 2. rango de fechas en el marcador
         a, b = (hoy - timedelta(days=21)).strftime("%Y%m%d"), (hoy - timedelta(days=1)).strftime("%Y%m%d")
         extra = "&groups=50" if "college-basketball" in ruta else ("&groups=80" if "college-football" in ruta else "")
-        d = j(f"{ESPN}/{ruta}/scoreboard?dates={a}-{b}&limit=1000{extra}")
-        evs = d.get("events", []) if "_error" not in d else []
-        fin = [e for e in evs if (e.get("status") or {}).get("type", {}).get("state") == "post"]
-        print("rango 21 días:", d.get("_error") or f"{len(evs)} eventos, {len(fin)} terminados")
+        for lim in ("&limit=300", ""):
+            d = j(f"{ESPN}/{ruta}/scoreboard?dates={a}-{b}{lim}{extra}")
+            print("rango 21 días", lim or "sin limit", ":", d.get("_error") or f"{len(d.get('events', []))} eventos")
+        fin = []
+        for k in range(1, 8):
+            f = (hoy - timedelta(days=k)).strftime("%Y%m%d")
+            d = j(f"{ESPN}/{ruta}/scoreboard?dates={f}&limit=300{extra}")
+            fin = [e for e in d.get("events", []) if (e.get("status") or {}).get("type", {}).get("state") == "post"]
+            if fin:
+                print("día", f, len(fin), "terminados")
+                break
         if not fin:
             continue
         ev = fin[-1]
