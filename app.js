@@ -586,50 +586,104 @@
     if (!JG || !JG.juegos) return null;
     return JG.juegos.find((x) => x.local === local && x.visita === visita) || null;
   };
-  const SEV = { alta: 'Grave', media: 'Ojo', baja: 'Menor' };
-  const FUENTE = { reporte: 'reporte de lesiones', boxscore: 'no aparece en el boxscore', 'alineación': 'alineación confirmada' };
-  const listaBajas = (bajas, max = 8) => {
+  // ---------------------------------------------------------------- Bajas (presentación)
+  const SEV = { alta: 'Grave', media: 'Atención', baja: 'Menor' };
+  const FUENTE = { reporte: 'Reporte de lesiones', boxscore: 'No aparece en sus últimos partidos', 'alineación': 'Alineación oficial' };
+  // posiciones de ESPN en palabras
+  const POS = {
+    Fútbol: { G: 'Portero', GK: 'Portero', CD: 'Central', 'CD-L': 'Central', 'CD-R': 'Central', D: 'Defensa', LB: 'Lateral izq.', RB: 'Lateral der.',
+      'LB-L': 'Lateral izq.', 'RB-R': 'Lateral der.', DM: 'Pivote', CM: 'Mediocentro', 'CM-L': 'Mediocentro', 'CM-R': 'Mediocentro', M: 'Medio',
+      AM: 'Mediapunta', 'AM-L': 'Mediapunta', 'AM-R': 'Mediapunta', LM: 'Volante izq.', RM: 'Volante der.', LW: 'Extremo izq.', RW: 'Extremo der.',
+      F: 'Delantero', CF: 'Delantero', 'CF-L': 'Delantero', 'CF-R': 'Delantero', ST: 'Delantero' },
+    NBA: { PG: 'Base', SG: 'Escolta', SF: 'Alero', PF: 'Ala-pívot', C: 'Pívot', G: 'Base/escolta', F: 'Alero/ala-pívot' },
+    NFL: { QB: 'Mariscal', RB: 'Corredor', WR: 'Receptor', TE: 'Ala cerrada', K: 'Pateador', P: 'Despejador', OL: 'Línea ofensiva', DL: 'Línea defensiva',
+      LB: 'Apoyador', CB: 'Esquinero', S: 'Profundo', DE: 'Ala defensiva', DT: 'Tackle defensivo', FB: 'Fullback', T: 'Tackle', G: 'Guardia', C: 'Centro' },
+    NHL: { C: 'Centro', LW: 'Ala izq.', RW: 'Ala der.', W: 'Ala', D: 'Defensa', G: 'Portero', F: 'Delantero' },
+    LVBP: { C: 'Receptor', '1B': 'Primera base', '2B': 'Segunda base', '3B': 'Tercera base', SS: 'Campocorto', LF: 'Jardín izq.', CF: 'Jardín central',
+      RF: 'Jardín der.', DH: 'Bateador designado', P: 'Lanzador', OF: 'Jardinero', IF: 'Infielder', Abridor: 'Abridor' },
+  };
+  POS.NCAAB = POS.NBA; POS.NCAAF = POS.NFL;
+  const posTxt = (dep, p) => (p ? ((POS[dep] || {})[p] || p) : '');
+  const filaBaja = (b, dep) => {
+    const li = el('li', 'bj-item bj-' + b.sev);
+    const top = el('div', 'bj-top');
+    const nom = el('div', 'bj-nom');
+    nom.append(el('b', '', b.nombre), el('span', 'bj-pos', posTxt(dep, b.pos)));
+    top.append(nom, el('span', 'bj-sev', SEV[b.sev] || ''));
+    li.append(top, el('p', 'bj-estado', b.estado));
+    if (b.impacto) li.append(el('p', 'bj-det', `Por qué importa: ${b.impacto}.`));
+    if (b.detalle) {
+      // las notas del reporte vienen en inglés y pueden ser largas: tres líneas y se abren al tocar
+      const ing = b.fuente === 'reporte';
+      const p = el('p', 'bj-det' + (ing ? ' bj-nota' : ''), (ing ? 'Nota (inglés): ' : '') + b.detalle);
+      if (ing) p.addEventListener('click', () => p.classList.toggle('abierta'));
+      li.append(p);
+    }
+    li.append(el('p', 'bj-fuente', `${FUENTE[b.fuente] || b.fuente}${b.fecha ? ' · ' + F.dia(b.fecha) : ''}`));
+    return li;
+  };
+  const listaBajas = (bajas, dep) => {
     const ul = el('ul', 'bj-lista');
-    for (const b of bajas.slice(0, max)) {
-      const li = el('li', 'bj-' + b.sev);
-      const top = el('div', 'bj-top');
-      top.append(el('span', 'bj-sev', SEV[b.sev] || ''), el('b', '', b.nombre), el('span', 'bj-pos', b.pos || ''), el('span', 'bj-estado', b.estado));
-      li.append(top);
-      const det = [b.impacto, b.detalle].filter(Boolean).join(' · ');
-      if (det) li.append(el('p', 'bj-det', det));
-      li.append(el('p', 'bj-fuente', `Fuente: ${FUENTE[b.fuente] || b.fuente}${b.fecha ? ' · ' + F.dia(b.fecha) : ''}`));
+    const fuertes = bajas.filter((b) => b.sev !== 'baja');
+    const menores = bajas.filter((b) => b.sev === 'baja');
+    for (const b of fuertes.slice(0, 6)) ul.append(filaBaja(b, dep));
+    const resto = [...fuertes.slice(6), ...menores];
+    if (resto.length) {
+      const li = el('li', 'bj-resto');
+      const d = el('details');
+      d.append(el('summary', '', `${resto.length} ${resto.length === 1 ? 'baja menor' : 'bajas menores'}`));
+      const ul2 = el('ul', 'bj-lista');
+      for (const b of resto.slice(0, 10)) ul2.append(filaBaja(b, dep));
+      d.append(ul2);
+      li.append(d);
       ul.append(li);
     }
-    if (bajas.length > max) ul.append(el('li', 'bj-mas', `y ${bajas.length - max} más con menos peso`));
     return ul;
   };
   const bloqueBajas = (x) => {
+    const dep = x.deporte;
     const lados = [['l', x.local], ['v', x.visita]];
-    const hay = lados.some(([k]) => x[k].bajas.length || x[k].noticias.length);
-    if (!hay) return null;
+    if (!lados.some(([k]) => x[k].bajas.length || x[k].noticias.length || x[k].partidos)) return null;
     const sec = el('section', 'an-bloque bj-sec');
-    sec.append(el('h4', '', 'Bajas y noticias'));
+    sec.append(el('h4', '', 'Bajas'));
     const cols = el('div', 'bj-cols');
     for (const [k, nombre] of lados) {
-      const c = el('div', 'bj-col');
-      c.append(el('h5', '', nombre));
-      const bs = x[k].bajas.filter((b) => b.sev !== 'baja' || b.clave);
-      if (bs.length) c.append(listaBajas(bs, 6));
-      else c.append(el('p', 'bj-vacio', x[k].partidos ? 'Sin bajas de peso detectadas.' : 'Sin datos de sus partidos todavía.'));
-      if (x[k].alineacion) c.append(el('p', 'bj-ali', 'Alineación confirmada.'));
-      for (const n of x[k].noticias) {
-        const pn = el('p', 'bj-noti');
-        pn.append(el('span', '', `${F.dia(n.fecha)} · `), el('span', '', n.titulo));
-        c.append(pn);
+      const c = el('div', 'bj-eq');
+      const bs = x[k].bajas;
+      const g = bs.filter((b) => b.sev === 'alta').length;
+      const m = bs.filter((b) => b.sev === 'media').length;
+      const cab = el('div', 'bj-eq-cab');
+      cab.append(el('b', '', nombre), el('span', 'bj-resumen ' + (g ? 'alta' : m ? 'media' : 'ok'),
+        g ? `${g} ${g === 1 ? 'grave' : 'graves'}` : m ? `${m} a tener en cuenta` : x[k].partidos ? 'Sin bajas importantes' : 'Sin datos'));
+      c.append(cab);
+      if (x[k].alineacion) c.append(el('p', 'bj-ali', '✓ Alineación oficial publicada'));
+      if (bs.length) c.append(listaBajas(bs, dep));
+      if (x[k].noticias.length) {
+        const d = el('details', 'bj-notis');
+        d.append(el('summary', '', `Titulares recientes (${x[k].noticias.length}, en inglés)`));
+        const ul = el('ul', '');
+        for (const n of x[k].noticias) {
+          const li = el('li', '');
+          li.append(el('span', 'bj-noti-f', F.dia(n.fecha)), el('span', '', n.titulo));
+          ul.append(li);
+        }
+        d.append(ul);
+        c.append(d);
       }
       cols.append(c);
     }
     sec.append(cols);
-    sec.append(el('p', 'an-ley', 'Reportes de lesiones de NBA, NFL y NHL (ESPN/RotoWire). En NCAAF, NCAAB y fútbol no hay reporte oficial: se marca a los jugadores clave que no jugaron sus últimos partidos y los titulares de noticias sobre bajas.'));
+    const ley = el('details', 'pj-ayuda');
+    ley.append(el('summary', '', '¿De dónde sale esto?'));
+    ley.append(el('p', '', 'Grave: puede cambiar el resultado (titular clave fuera, mariscal que no jugó, titular fuera de la alineación). Si el pick va con ese equipo y el motor lo ve mucho mejor que el mercado, el pick se frena: el motor no sabe de lesiones.'),
+      el('p', '', 'Fuentes: reporte de lesiones de ESPN en NBA, NFL y NHL; en los demás deportes, los jugadores clave que no aparecen en sus últimos partidos y, en fútbol, la alineación oficial (desde 3 h antes). Suplente sin jugar o «decisión del técnico» cuenta como menor: está disponible.'));
+    sec.append(ley);
     return sec;
   };
+
+  // ---------------------------------------------------------------- Apuestas por jugador (presentación)
   const GRUPO_J = { NBA: 'NBA', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'AMER', NCAAF: 'AMER', 'Fútbol': 'Fútbol', LVBP: 'LVBP' };
-  const calidadTxt = (dep, k) => {
+  const calidadDe = (dep, k) => {
     const q = JG && JG.calidad && (JG.calidad[GRUPO_J[dep]] || {})[k];
     if (!q || !q.cal) return null;
     // calibración floja: en la prueba la probabilidad se apartó en promedio 5 puntos o más de lo que pasó.
@@ -638,74 +692,164 @@
     const b = flojo ? [...q.cal].sort((a, b2) => Math.abs(b2.p - b2.real) - Math.abs(a.p - a.real))[0]
       : (q.cal.filter((c) => c.p >= 0.6).sort((a, b2) => b2.n - a.n)[0] || q.cal.filter((c) => c.p < 0.4).sort((a, b2) => b2.n - a.n)[0]);
     if (!b) return null;
-    return { flojo, txt: `Probado con ${nf(0).format(q.n)} casos pasados: cuando decía ${pct0(b.p)}, pasó ${pct0(b.real)}.`
-      + (flojo ? ' Todavía no está bien calibrada: tómala con cuidado.' : '') };
+    return { flojo, txt: flojo
+      ? `Todavía no es confiable: en la prueba, cuando decía ${pct0(b.p)}, pasó ${pct0(b.real)} (${nf(0).format(q.n)} casos).`
+      : `Probado en ${nf(0).format(q.n)} casos pasados: cuando dice ${pct0(b.p)}, pasa ${pct0(b.real)}.` };
   };
-  const fmtN = (v, k) => (/yds/.test(k) ? nf(0).format(v) : nf(1).format(v));
-  const tablaLineas = (st, k) => {
+  const ORDEN_ST = ['pts', 'reb', 'ast', 'tpm', 'pra', 'pass_yds', 'pass_td', 'rush_yds', 'rec_yds', 'rec', 'sog', 'hpts', 'sv',
+    'tiros', 'arco', 'faltas', 'k_p', 'hits', 'tb'];
+  const CORTO = { pts: 'Puntos', reb: 'Rebotes', ast: 'Asistencias', tpm: 'Triples', pra: 'P+R+A', pass_yds: 'Yardas pase', pass_td: 'TD pase',
+    rush_yds: 'Yardas tierra', rec_yds: 'Yardas recep.', rec: 'Recepciones', sog: 'Tiros', hpts: 'Puntos', sv: 'Atajadas', tiros: 'Tiros',
+    arco: 'Al arco', faltas: 'Faltas', k_p: 'Ponches', hits: 'Hits', tb: 'Bases' };
+  const fmtN = (v, k) => (/yds/.test(k) ? nf(0).format(v) : Number.isInteger(v) ? String(v) : nf(1).format(v));
+  // línea principal: la más pareja (cerca de 50 %)
+  const lineaCentral = (st) => [...st.lineas].sort((a, b) => Math.abs(a.p_mas - 0.5) - Math.abs(b.p_mas - 0.5))[0];
+  const celdaLado = (p, cuota, fuerte) => {
+    const td = el('td', 'n pj-lado' + (fuerte ? ' fuerte' : ''));
+    td.append(el('b', '', pct0(p)), el('span', '', cuota.toFixed(2)));
+    return td;
+  };
+  const ultimos = (vals, linea, k) => {
+    const caja = el('div', 'pj-ult');
+    const xs = vals.filter((v) => v != null);
+    const max = Math.max(linea * 1.6, ...xs, 1);
+    for (const v of vals) {
+      const c = el('div', 'pj-ult-c');
+      const barra = el('i', v != null && v > linea ? 'si' : '');
+      barra.style.height = `${v == null ? 0 : Math.max(4, (v / max) * 100)}%`;
+      c.append(barra, el('span', '', v == null ? '—' : fmtN(v, k)));
+      caja.append(c);
+    }
+    return caja;
+  };
+  const detalleLineas = (st, k, nota) => {
+    const caja = el('div', 'pj-det');
+    if (st.ult5 && st.ult5.length) {
+      caja.append(el('p', 'pj-det-t', `Sus últimos ${st.ult5.length} (verde = pasó la línea de ${nf(1).format(lineaCentral(st).linea)})`));
+      caja.append(ultimos(st.ult5, lineaCentral(st).linea, k));
+    }
     const t = el('table', 'pj-tabla');
     const th = el('tr');
-    th.append(el('th', '', 'Línea'), el('th', 'n', 'Más · cuota justa'), el('th', 'n', 'Menos · cuota justa'));
+    th.append(el('th', '', 'Otras líneas'), el('th', 'n', 'Más'), el('th', 'n', 'Menos'));
     const thead = el('thead'); thead.append(th); t.append(thead);
     const tb = el('tbody');
     for (const e of st.lineas) {
       const tr = el('tr');
-      tr.append(el('td', '', nf(1).format(e.linea)), el('td', 'n', `${pct0(e.p_mas)} · ${e.justa_mas.toFixed(2)}`),
-        el('td', 'n', `${pct0(1 - e.p_mas)} · ${e.justa_menos.toFixed(2)}`));
+      tr.append(el('td', '', nf(1).format(e.linea)), celdaLado(e.p_mas, e.justa_mas, e.p_mas >= 0.5), celdaLado(1 - e.p_mas, e.justa_menos, e.p_mas < 0.5));
       tb.append(tr);
+    }
+    t.append(tb);
+    caja.append(t);
+    if (nota) caja.append(el('p', /solo vale|confirma/.test(nota) ? 'pj-nota' : 'pj-det-t', nota.charAt(0).toUpperCase() + nota.slice(1) + '.'));
+    return caja;
+  };
+  // tabla tipo pizarra: un renglón por jugador (o por estadística del partido); toca para ver más líneas
+  const pizarra = (filas, k) => {
+    const t = el('table', 'pj-board');
+    const thead = el('thead'); const hr = el('tr');
+    hr.append(el('th', '', ''), el('th', 'n', 'Proy.'), el('th', 'n', 'Línea'), el('th', 'n', 'Más'), el('th', 'n', 'Menos'));
+    thead.append(hr); t.append(thead);
+    const tb = el('tbody');
+    for (const f of filas) {
+      const st = f.st;
+      const c = lineaCentral(st);
+      if (!c) continue;
+      const tr = el('tr', 'pj-row');
+      tr.tabIndex = 0;
+      tr.setAttribute('role', 'button');
+      tr.setAttribute('aria-expanded', 'false');
+      const td0 = el('td', 'pj-quien');
+      td0.append(el('b', '', f.nombre));
+      if (f.sub) td0.append(el('span', '', f.sub));
+      tr.append(td0, el('td', 'n pj-proy', fmtN(st.media, k)), el('td', 'n', nf(1).format(c.linea)),
+        celdaLado(c.p_mas, c.justa_mas, c.p_mas >= 0.5), celdaLado(1 - c.p_mas, c.justa_menos, c.p_mas < 0.5));
+      const det = el('tr', 'pj-row-det');
+      det.hidden = true;
+      const tdd = el('td'); tdd.colSpan = 5;
+      tdd.append(detalleLineas(st, k, f.nota));
+      det.append(tdd);
+      const abrir = () => { det.hidden = !det.hidden; tr.setAttribute('aria-expanded', String(!det.hidden)); tr.classList.toggle('abierta', !det.hidden); };
+      tr.addEventListener('click', abrir);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+      tb.append(tr, det);
     }
     t.append(tb);
     return t;
   };
-  const filaJugador = (p, dep) => {
-    const d = el('details', 'pj-fila');
-    const s = el('summary', 'pj-cab');
-    const nom = el('span', 'pj-nom');
-    nom.append(el('b', '', p.jugador), el('span', 'bj-pos', p.pos || ''));
-    const res = el('span', 'pj-res', p.stats.map((st) => `${st.nombre} ${fmtN(st.media, st.k)}`).join(' · '));
-    s.append(nom, res);
-    d.append(s);
-    const cuerpo = el('div', 'pj-cuerpo');
-    if (p.nota) cuerpo.append(el('p', 'pj-nota', p.nota));
-    for (const st of p.stats) {
-      const b = el('div', 'pj-stat');
-      b.append(el('p', 'pj-st', `${st.nombre}: proyección ${fmtN(st.media, st.k)} · últimos ${st.ult5.length}: ${st.ult5.map((v) => (v == null ? '—' : fmtN(v, st.k))).join(' · ')}`));
-      b.append(tablaLineas(st, st.k));
-      const q = calidadTxt(dep, st.k);
-      if (q) b.append(el('p', 'pj-cal' + (q.flojo ? ' flojo' : ''), q.txt));
-      cuerpo.append(b);
-    }
-    d.append(cuerpo);
-    return d;
-  };
   const bloqueJugadores = (x, dep) => {
-    const n = x.l.props.length + x.v.props.length + (x.equipo || []).length;
+    const eq = x.equipo || [];
+    const n = x.l.props.length + x.v.props.length + eq.length;
     if (!n) return null;
     const d = el('details', 'analisis pj-sec');
-    d.append(el('summary', '', `Apuestas por jugador${(x.equipo || []).length ? ' y del partido' : ''} (${x.l.props.length + x.v.props.length} jugadores)`));
-    d.append(el('p', 'pj-intro', 'Cuota justa = sin margen de la casa. Si tu casa paga MÁS que la cuota justa en esa línea, hay valor. La proyección se parece al promedio de la temporada; lo que está probado es la probabilidad de cada línea.'));
-    if (dep === 'LVBP') {
-      const abr = [x.l.abridor && `${x.local}: ${x.l.abridor}`, x.v.abridor && `${x.visita}: ${x.v.abridor}`].filter(Boolean);
-      d.append(el('p', 'pj-nota', abr.length === 2 ? `Abridores anunciados · ${abr.join(' · ')}.`
-        : abr.length ? `Abridor anunciado · ${abr[0]}. El otro aún no se anuncia: sus ponches salen cuando se conozca.`
-        : 'Abridores sin anunciar: los ponches del abridor aparecen cuando se conozcan.'));
-    }
-    if ((x.equipo || []).length) {
-      d.append(el('h5', 'pj-eq', 'Del partido'));
-      for (const e of x.equipo) {
-        const b = el('div', 'pj-stat');
-        b.append(el('p', 'pj-st', `${e.nombre}: proyección ${nf(1).format(e.media)} (${x.local} ${nf(1).format(e.local)} · ${x.visita} ${nf(1).format(e.visita)})`));
-        b.append(tablaLineas(e, e.k));
-        const q = calidadTxt(dep, e.k);
-        if (q) b.append(el('p', 'pj-cal' + (q.flojo ? ' flojo' : ''), q.txt));
-        d.append(b);
+    d.append(el('summary', '', `Apuestas por jugador${eq.length ? ' y del partido' : ''}`));
+    const cuerpo = el('div', 'pj-cuerpo');
+    d.append(cuerpo);
+    const vistas = [];
+    if (x.l.props.length) vistas.push(['l', x.local]);
+    if (x.v.props.length) vistas.push(['v', x.visita]);
+    if (eq.length) vistas.push(['eq', 'Del partido']);
+    let vista = vistas[0][0];
+    let stat = null;
+    const pintar = () => {
+      cuerpo.replaceChildren();
+      // equipo / partido
+      const seg = el('div', 'pj-seg');
+      for (const [k, nombre] of vistas) {
+        const b = el('button', '', nombre);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(k === vista));
+        b.addEventListener('click', () => { vista = k; pintar(); });
+        seg.append(b);
       }
-    }
-    for (const [k, nombre] of [['l', x.local], ['v', x.visita]]) {
-      if (!x[k].props.length) continue;
-      d.append(el('h5', 'pj-eq', nombre));
-      for (const p of x[k].props) d.append(filaJugador(p, dep));
-    }
+      cuerpo.append(seg);
+      if (dep === 'LVBP') {
+        const ab = vista === 'l' ? x.l.abridor : vista === 'v' ? x.v.abridor : null;
+        if (vista !== 'eq') cuerpo.append(el('p', 'pj-aviso', ab ? `Abridor anunciado: ${ab}.` : 'Abridor sin anunciar: los ponches salen cuando se conozca.'));
+      }
+      if (vista === 'eq') {
+        cuerpo.append(el('p', 'pj-aviso', 'Totales de los dos equipos juntos. Toca una fila para ver más líneas.'));
+        const filas = eq.map((e) => ({ nombre: e.nombre.replace(' del partido', ''), sub: `${nf(1).format(e.local)} + ${nf(1).format(e.visita)}`, st: e }));
+        // cada estadística tiene su escala: una pizarra por fila no hace falta; se usa la misma con k de cada una
+        const t = el('table', 'pj-board');
+        const thead = el('thead'); const hr = el('tr');
+        hr.append(el('th', '', ''), el('th', 'n', 'Proy.'), el('th', 'n', 'Línea'), el('th', 'n', 'Más'), el('th', 'n', 'Menos'));
+        thead.append(hr); t.append(thead);
+        const tb = el('tbody');
+        for (const f of filas) tb.append(...pizarra([f], f.st.k).querySelector('tbody').children);
+        t.append(tb);
+        cuerpo.append(t);
+        for (const e of eq) {
+          const q = calidadDe(dep, e.k);
+          if (q && q.flojo) cuerpo.append(el('p', 'pj-cal flojo', `${e.nombre}: ${q.txt}`));
+        }
+      } else {
+        const props = x[vista].props;
+        const ks = ORDEN_ST.filter((k) => props.some((p) => p.stats.some((s2) => s2.k === k)));
+        if (!ks.includes(stat)) stat = ks[0];
+        const chips = el('div', 'chips pj-chips');
+        for (const k of ks) {
+          const b = el('button', '', CORTO[k] || k);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', String(k === stat));
+          b.addEventListener('click', () => { stat = k; pintar(); });
+          chips.append(b);
+        }
+        cuerpo.append(chips);
+        const q = calidadDe(dep, stat);
+        if (q) cuerpo.append(el('p', 'pj-cal' + (q.flojo ? ' flojo' : ''), (q.flojo ? '⚠ ' : '✓ ') + q.txt));
+        const filas = props.map((p) => {
+          const st = p.stats.find((s2) => s2.k === stat);
+          return st ? { nombre: p.jugador, sub: [posTxt(dep, p.pos), p.nota && /solo vale|confirma/.test(p.nota) ? p.nota.split(' · ').pop() : ''].filter(Boolean).join(' · '), st, nota: p.nota } : null;
+        }).filter(Boolean).sort((a, b) => b.st.media - a.st.media);
+        cuerpo.append(pizarra(filas, stat));
+      }
+      const ay = el('details', 'pj-ayuda');
+      ay.append(el('summary', '', '¿Cómo se lee?'));
+      ay.append(el('p', '', 'Proy. es lo que esperamos que haga. Para cada línea, el % es la probabilidad de pasarla (Más) o no (Menos), y debajo la cuota justa: lo mínimo que debería pagar tu casa. Si paga más que eso, hay valor.'),
+        el('p', '', 'La proyección se parece mucho al promedio de la temporada; lo valioso es comparar la cuota justa con la de tu casa. Toca un jugador para ver sus últimos partidos y otras líneas.'));
+      cuerpo.append(ay);
+    };
+    pintar();
     return d;
   };
 
@@ -1084,6 +1228,112 @@
   // ---------------------------------------------------------------- Historial del motor (desde el 26-nov)
   const DEP_ORDEN = ['NBA', 'NFL', 'NCAAF', 'NCAAB', 'NHL', 'Fútbol', 'LVBP'];
   let mhTope = 40;
+  // ---------------------------------------------------------------- Historial del motor: lista de todos los juegos
+  let mhFiltro = 'todos';   // todos | pick | sin
+  let mhEstado = 'jugados'; // jugados | pendientes
+  const resultadoPick = (x) => {
+    // califica el pick de la foto con el marcador: 'G', 'P' o 'N' (push)
+    const m = x.mejor; if (!m || !m.meta || !x.res) return null;
+    const [gl, gv] = x.res; const me = m.meta;
+    let d;
+    if (me.m === 'ml' || me.m === '1x2') return me.lado === x.gano ? 'G' : 'P';
+    if (me.m === 'hcp') { d = gl - gv + me.linea; d = me.lado === 'l' ? d : -d; }
+    else if (me.m === 'tot') d = (gl + gv - me.linea) * (me.lado === 'o' ? 1 : -1);
+    else return null;
+    return d > 0 ? 'G' : d < 0 ? 'P' : 'N';
+  };
+  const probs = (x, p) => (x.tres ? p : [p[0], 1 - p[0]]);
+  const listaMH = (caja) => {
+    const base = (AH.juegos || []).filter((x) => dep === 'Todos' || x.deporte === dep);
+    const jugados = base.filter((x) => x.res);
+    const hace6 = Date.now() - 6 * 3600e3;   // sin marcador y empezado hace rato = sin resultado todavía: no es «por jugarse»
+    const pend = base.filter((x) => !x.res && new Date(x.inicio) > hace6).sort((a, b) => a.inicio.localeCompare(b.inicio));
+    const fuente = mhEstado === 'jugados' ? jugados : pend;
+    const conPick = (x) => x.apostar && x.mejor;
+    const lista = fuente.filter((x) => mhFiltro === 'todos' || (mhFiltro === 'pick' ? conPick(x) : !conPick(x)));
+    caja.append(el('h3', 'pk-tit', 'Juegos evaluados por el motor'));
+    const seg = el('div', 'pj-seg mh-seg');
+    for (const [v, t] of [['jugados', `Jugados (${jugados.length})`], ['pendientes', `Por jugarse (${pend.length})`]]) {
+      const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhEstado));
+      b.addEventListener('click', () => { mhEstado = v; mhTope = 40; pintarMotorHist(); });
+      seg.append(b);
+    }
+    caja.append(seg);
+    const chips = el('div', 'chips');
+    const nPick = fuente.filter(conPick).length;
+    for (const [v, t] of [['todos', `Todos (${fuente.length})`], ['pick', `Con pick (${nPick})`], ['sin', `Sin pick (${fuente.length - nPick})`]]) {
+      const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhFiltro));
+      b.addEventListener('click', () => { mhFiltro = v; mhTope = 40; pintarMotorHist(); });
+      chips.append(b);
+    }
+    caja.append(chips);
+    // resumen del filtro
+    if (mhEstado === 'jugados' && lista.length) {
+      const fav = (x) => { const p = probs(x, x.pf || []); const i = p.indexOf(Math.max(...p)); return (x.tres ? ['l', 'e', 'v'] : ['l', 'v'])[i]; };
+      const ac = lista.filter((x) => fav(x) === x.gano).length;
+      let txt = `El favorito del pronóstico acertó ${ac} de ${lista.length} (${pct0(ac / lista.length)}).`;
+      const pk = lista.filter(conPick).map((x) => [x, resultadoPick(x)]).filter(([, r]) => r);
+      if (pk.length) {
+        const g = pk.filter(([, r]) => r === 'G').length, pp = pk.filter(([, r]) => r === 'P').length;
+        const u = pk.reduce((s2, [x, r]) => s2 + (r === 'G' ? x.mejor.cuota - 1 : r === 'P' ? -1 : 0), 0);
+        txt += ` Picks: ${g}-${pp}, ${F.u(u)} u.`;
+      }
+      caja.append(el('p', 'mh-resumen', txt));
+    }
+    const box = el('div', 'pk-lista');
+    if (!lista.length) box.append(el('p', 'vacio', mhEstado === 'jugados' ? 'No hay juegos jugados con este filtro.' : 'No hay juegos por jugarse con este filtro.'));
+    for (const x of lista.slice(0, mhTope)) {
+      const d = el('details', 'mh-juego');
+      const s2 = el('summary', 'pk-fila');
+      const iz = el('div', '');
+      const lados = x.tres ? ['l', 'e', 'v'] : ['l', 'v'];
+      const pf = probs(x, x.pf || []);
+      const favk = lados[pf.indexOf(Math.max(...pf))];
+      const nomk = { l: x.local, v: x.visita, e: 'Empate' }[favk];
+      iz.append(el('div', 'pk-f1', x.res ? `${x.visita} ${x.res[1]} – ${x.res[0]} ${x.local}` : `${x.visita} @ ${x.local}`),
+        el('div', 'pk-f2', `${F.dia(x.inicio)} · ${x.liga || x.deporte} · favorito ${nomk} ${pct0(Math.max(...pf))}`));
+      const de = el('div', 'pk-de mh-etqs');
+      if (x.res) de.append(el('span', 'mk-etq ' + (favk === x.gano ? 'pos' : 'neg'), favk === x.gano ? 'Acertó' : 'Falló'));
+      if (conPick(x)) {
+        const r = resultadoPick(x);
+        de.append(el('span', 'mk-etq ' + (r === 'G' ? 'pos' : r === 'P' ? 'neg' : ''), r === 'G' ? 'Pick ganado' : r === 'P' ? 'Pick perdido' : r === 'N' ? 'Pick nulo' : 'Pick'));
+      }
+      s2.append(iz, de);
+      d.append(s2);
+      // detalle: quién gana según cada fuente
+      const det = el('div', 'mh-det');
+      const t = el('table', 'pj-tabla');
+      const th = el('tr'); th.append(el('th', '', ''));
+      const nombres = { l: x.local, e: 'Empate', v: x.visita };
+      for (const k2 of [...lados].reverse()) th.append(el('th', 'n', nombres[k2]));   // mismo orden que el marcador: visita, local
+      const thead = el('thead'); thead.append(th); t.append(thead);
+      const tb = el('tbody');
+      const fila = (nom, p) => { if (!p) return; const tr = el('tr'); tr.append(el('td', '', nom)); for (const v of [...probs(x, p)].reverse()) tr.append(el('td', 'n', pct0(v))); tb.append(tr); };
+      fila('Mercado', x.pm);
+      for (const [nm, p] of x.mot || []) fila(nm, p);
+      fila('Pronóstico final', x.pf);
+      t.append(tb); det.append(t);
+      const extra = [];
+      if (x.marc) extra.push(`Marcador esperado ${nf(1).format(x.marc[1])} – ${nf(1).format(x.marc[0])}`);
+      if (x.xg) extra.push(`Goles esperados ${nf(2).format(x.xg[1])} – ${nf(2).format(x.xg[0])}`);
+      if (x.tot_linea != null && x.tot_esp != null) extra.push(`Total esperado ${nf(1).format(x.tot_esp)} (línea ${nf(1).format(x.tot_linea)})`);
+      if (extra.length) det.append(el('p', 'mh-extra', extra.join(' · ')));
+      if (x.mejor) {
+        const r = resultadoPick(x);
+        det.append(el('p', 'mh-extra' + (conPick(x) ? ' fuerte' : ''), `${conPick(x) ? 'Pick' : 'Mejor valor (no se apostó)'}: ${x.mejor.apuesta} a ${x.mejor.cuota.toFixed(2)}${x.mejor.casa ? ' en ' + x.mejor.casa : ''} · prob. ${pct0(x.mejor.p)} · valor ${F.pcts(x.mejor.ev)}${conPick(x) && r ? ' · ' + ({ G: 'ganado', P: 'perdido', N: 'nulo' })[r] : ''}`));
+      }
+      det.append(el('p', 'mh-extra', `Foto tomada ${new Date(x.t).toLocaleString('es-VE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })}, antes del juego.`));
+      d.append(det);
+      box.append(d);
+    }
+    caja.append(box);
+    if (lista.length > mhTope) {
+      const b = el('button', 'mas-btn', 'Ver más juegos'); b.type = 'button';
+      b.addEventListener('click', () => { mhTope += 60; pintarMotorHist(); });
+      caja.append(b);
+    }
+  };
+
   const pintarMotorHist = () => {
     const caja = $('#mh-cuerpo');
     caja.replaceChildren();
@@ -1110,6 +1360,7 @@
     }
     if (R.margen) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
     caja.append(k);
+    listaMH(caja);
     // por deporte
     if (dep === 'Todos') {
       caja.append(el('h3', 'pk-tit', 'Por deporte'));
@@ -1165,33 +1416,6 @@
         ul.append(b);
       }
       caja.append(ul);
-    }
-    // lista de juegos
-    caja.append(el('h3', 'pk-tit', `Juegos calificados · ${juegos.length}`));
-    const lista = el('div', 'pk-lista');
-    for (const x of juegos.slice(0, mhTope)) {
-      const f = el('div', 'pk-fila');
-      const iz = el('div', '');
-      const gl = x.res[0], gv = x.res[1];
-      const lados = x.tres ? ['l', 'e', 'v'] : ['l', 'v'];
-      const pf = x.pf || [];
-      const pfav = x.tres ? Math.max(...pf) : Math.max(pf[0], 1 - pf[0]);
-      const favk = x.tres ? lados[pf.indexOf(Math.max(...pf))] : (pf[0] >= 0.5 ? 'l' : 'v');
-      const nomk = { l: x.local, v: x.visita, e: 'Empate' }[favk];
-      const ok = favk === x.gano;
-      iz.append(el('div', 'pk-f1', `${x.visita} ${gv} – ${gl} ${x.local}`),
-        el('div', 'pk-f2', `${F.dia(x.inicio)} · ${x.liga || x.deporte} · favorito ${nomk} ${pct0(pfav)}${x.pm ? ` (mercado ${pct0(x.tres ? x.pm[lados.indexOf(favk)] : (favk === 'l' ? x.pm[0] : 1 - x.pm[0]))})` : ''}${x.apostar && x.mejor ? ` · pick: ${x.mejor.apuesta}` : ''}`));
-      const de = el('div', 'pk-de');
-      de.append(el('div', ok ? 'pos' : 'neg', ok ? 'Acertó' : 'Falló'));
-      f.append(iz, de);
-      lista.append(f);
-    }
-    caja.append(lista);
-    if (juegos.length > mhTope) {
-      const b = el('button', 'mas-btn', 'Ver más juegos');
-      b.type = 'button';
-      b.addEventListener('click', () => { mhTope += 60; pintarMotorHist(); });
-      caja.append(b);
     }
   };
 

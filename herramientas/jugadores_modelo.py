@@ -650,7 +650,8 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False):
             continue
         # el estado del reporte a veces va atrás de la nota más reciente («upgraded to probable», «will play»)
         nota = (r.get("nota") or "").lower()
-        if r["estado"] in GRAVE | {"Duda", "Día a día"} and re.search(
+        negada = re.search(r"won't|will not|not be available|unavailable|ruled out|out for|will miss|not expected", nota)
+        if r["estado"] in GRAVE | {"Duda", "Día a día"} and not negada and re.search(
                 r"upgraded to probable|will play|expected to play|cleared to play|will return|set to return|available", nota):
             r = dict(r, estado="Probable (según la nota más reciente)")
         pid = por_nombre.get(_n(r["nombre"]))
