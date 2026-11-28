@@ -173,9 +173,9 @@ def historia(L, tid, antes=None):
     for i, (f, eid, riv) in enumerate(js):
         cj = L.caja(eid, tid)
         for pid, nom, pos, tit, st in cj["pl"]:
-            h = out.setdefault(pid, {"nombre": nom, "pos": pos, "apar": [], "dnp": []})
+            h = out.setdefault(pid, {"nombre": nom, "pos": "" if pos == "SUB" else pos, "apar": [], "dnp": []})
             h["apar"].append((i, st, tit))
-            if pos:
+            if pos and pos != "SUB":   # en fútbol «SUB» es «entró de cambio», no una posición
                 h["pos"] = pos
         for pid, nom, motivo in cj.get("dnp") or []:
             h = out.setdefault(pid, {"nombre": nom, "pos": "", "apar": [], "dnp": []})
