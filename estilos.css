@@ -516,3 +516,18 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .mh-det .pj-tabla { table-layout: fixed; }
 .mh-det .pj-tabla th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mh-det .pj-tabla th:first-child, .mh-det .pj-tabla td:first-child { width: 38%; }
+.mh-caja { overflow-x: auto; padding: 0; }
+.mh-tabla { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.mh-tabla th { font-size: 0.7rem; font-weight: 600; color: var(--tinta-suave); padding: 0.5rem 0.5rem; text-align: left; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+.mh-tabla th.n, .mh-tabla td.n { text-align: right; }
+.mh-tabla td { padding: 0.45rem 0.5rem; border-top: 1px solid #1b1d23; white-space: nowrap; }
+.mh-tabla td:first-child { white-space: normal; min-width: 8.5rem; }
+.mh-tabla tr.mh-liga td:first-child { padding-left: 1.2rem; color: var(--tinta-suave); }
+.mh-tabla tr.mh-total td { font-weight: 700; }
+.mh-tabla td.pos { color: var(--gana); } .mh-tabla td.neg { color: var(--pierde); }
+@media (max-width: 480px) {
+  .mh-tabla { font-size: 0.76rem; }
+  .mh-tabla th, .mh-tabla td { padding-left: 0.3rem; padding-right: 0.3rem; }
+  .mh-tabla td:first-child { min-width: 6.8rem; }
+  .mh-tabla tr.mh-liga td:first-child { padding-left: 0.7rem; }
+}

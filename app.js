@@ -1339,6 +1339,78 @@
     }
   };
 
+  // ---------------------------------------------------------------- Historial del motor: cuadros por deporte y liga
+  const ladosDe = (x) => (x.tres ? ['l', 'e', 'v'] : ['l', 'v']);
+  const favDe = (x, p) => { if (!p || !p.length) return null; const q = probs(x, p); return ladosDe(x)[q.indexOf(Math.max(...q))]; };
+  const motorP = (x) => {
+    const ms = (x.mot || []).map((m) => m[1]).filter((p) => p && p.length === (x.pm || x.pf || []).length);
+    if (!ms.length) return null;
+    return ms[0].map((_, i) => ms.reduce((s2, p) => s2 + p[i], 0) / ms.length);
+  };
+  const statsGrupo = (xs) => {
+    const o = { n: xs.length, fin: 0, nm: 0, mer: 0, nmo: 0, mot: 0, pk: 0, g: 0, p: 0, u: 0 };
+    for (const x of xs) {
+      if (favDe(x, x.pf) === x.gano) o.fin += 1;
+      if (x.pm) { o.nm += 1; if (favDe(x, x.pm) === x.gano) o.mer += 1; }
+      const mp = motorP(x);
+      if (mp) { o.nmo += 1; if (favDe(x, mp) === x.gano) o.mot += 1; }
+      if (x.apostar && x.mejor) {
+        const r = resultadoPick(x);
+        if (r) { o.pk += 1; if (r === 'G') { o.g += 1; o.u += x.mejor.cuota - 1; } else if (r === 'P') { o.p += 1; o.u -= 1; } }
+      }
+    }
+    return o;
+  };
+  const tablasResumen = (caja) => {
+    const jug = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep));
+    if (!jug.length) return;
+    // filas: cada deporte; el fútbol se abre por liga
+    const grupos = [];
+    for (const d2 of DEP_ORDEN) {
+      const xs = jug.filter((x) => x.deporte === d2);
+      if (!xs.length) continue;
+      if (d2 === 'Fútbol') {
+        grupos.push({ nom: 'Fútbol (todas)', xs, total: true });
+        const ligas = [...new Set(xs.map((x) => x.liga))];
+        ligas.sort((a2, b2) => xs.filter((x) => x.liga === b2).length - xs.filter((x) => x.liga === a2).length);
+        for (const lg of ligas) grupos.push({ nom: `${bandera(lg)} ${lg.split(' · ').pop()}`, xs: xs.filter((x) => x.liga === lg), liga: true });
+      } else grupos.push({ nom: d2, xs });
+    }
+    if (dep === 'Todos') grupos.push({ nom: 'Total', xs: jug, total: true });
+    const pctT = (a2, n) => (n ? pct0(a2 / n) : '—');
+    const cuadro = (titulo, nota, filtro, cols) => {
+      caja.append(el('h3', 'pk-tit', titulo));
+      if (nota) caja.append(el('p', 'nota', nota));
+      const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
+      tr0.append(el('th', '', dep === 'Fútbol' ? 'Liga' : 'Deporte / liga'));
+      for (const [h] of cols) tr0.append(el('th', 'n', h));
+      th.append(tr0); t.append(th);
+      const tb = el('tbody');
+      let filas = 0;
+      for (const g of grupos) {
+        const xs = g.xs.filter(filtro);
+        if (!xs.length) continue;
+        const o = statsGrupo(xs);
+        const tr = el('tr', g.total ? 'mh-total' : g.liga ? 'mh-liga' : '');
+        tr.append(el('td', '', g.nom));
+        for (const [, f, cl] of cols) tr.append(el('td', 'n ' + (cl ? cl(o) : ''), f(o)));
+        tb.append(tr); filas += 1;
+      }
+      if (!filas) { const tr = el('tr'); const td = el('td', 'vacio', 'Todavía sin juegos calificados.'); td.colSpan = cols.length + 1; tr.append(td); tb.append(tr); }
+      t.append(tb);
+      const cj = el('div', 'caja mh-caja'); cj.append(t); caja.append(cj);
+    };
+    // si el mercado o el motor no estaban en todos los juegos, se dice en cuántos (entre paréntesis)
+    const pctN = (a2, n, tot) => (n ? `${pct0(a2 / n)}${n < tot ? ` (${n})` : ''}` : '—');
+    const colsAciertos = [['Juegos', (o) => String(o.n)], ['Final', (o) => pctT(o.fin, o.n)], ['Mercado', (o) => pctN(o.mer, o.nm, o.n)], ['Motor', (o) => pctN(o.mot, o.nmo, o.n)]];
+    const colsPicks = [['Picks', (o) => String(o.pk)], ['Récord', (o) => `${o.g}-${o.p}`], ['Unidades', (o) => F.u(o.u), (o) => signo(o.u)],
+      ['Rend.', (o) => (o.pk ? F.pcts(o.u / o.pk) : '—'), (o) => signo(o.u)]];
+    const conPick = (x) => x.apostar && x.mejor;
+    cuadro('1 · Picks', 'Solo los juegos donde hubo pick (apuesta verde). Unidades a 1 u por pick con la cuota del momento.', conPick, colsPicks);
+    cuadro('2 · Solo análisis del motor', 'Juegos que el motor evaluó sin dar pick. «Final», «Mercado» y «Motor»: cuántas veces acertó el favorito de cada uno. Entre paréntesis, en cuántos juegos hubo dato (algunas ligas solo tienen precio, sin motor).', (x) => !conPick(x), colsAciertos);
+    cuadro('3 · Todos juntos', 'Los dos anteriores sumados.', () => true, [...colsAciertos, ['Picks', (o) => (o.pk ? `${o.g}-${o.p}` : '—')], ['Unid.', (o) => (o.pk ? F.u(o.u) : '—'), (o) => (o.pk ? signo(o.u) : '')]]);
+  };
+
   const pintarMotorHist = () => {
     const caja = $('#mh-cuerpo');
     caja.replaceChildren();
@@ -1366,30 +1438,8 @@
     if (R.margen) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
     caja.append(k);
     listaMH(caja);
-    // por deporte
-    if (dep === 'Todos') {
-      caja.append(el('h3', 'pk-tit', 'Por deporte'));
-      const t = el('table'); const th = el('thead'); const tr0 = el('tr');
-      for (const h of ['Deporte', 'Juegos', 'Aciertos final', 'Mercado', 'Motor', 'Motor vs mercado', 'Picks', 'Unidades']) tr0.append(el('th', h === 'Deporte' ? '' : 'n', h));
-      th.append(tr0); t.append(th);
-      const tb = el('tbody');
-      for (const d2 of DEP_ORDEN) {
-        const x = AH.resumen.deportes[d2];
-        if (!x || !x.n) continue;
-        const tr = el('tr');
-        const mv = x.motor_vs_mercado;
-        const dif = mv ? (mv.brier_mercado - mv.brier_motor) / mv.brier_mercado : null;
-        const p2 = x.picks || {};
-        tr.append(el('td', '', d2), el('td', 'n', String(x.n)), el('td', 'n', x.final && x.final.aciertos != null ? pct0(x.final.aciertos) : '—'),
-          el('td', 'n', x.mercado && x.mercado.aciertos != null ? pct0(x.mercado.aciertos) : '—'), el('td', 'n', x.motor && x.motor.aciertos != null ? pct0(x.motor.aciertos) : '—'),
-          el('td', 'n ' + (dif == null ? '' : dif >= 0 ? 'pos' : 'neg'), dif == null ? '—' : dif >= 0 ? `motor ${F.pcts(dif, 0)}` : `mercado ${F.pcts(-dif, 0)}`),
-          el('td', 'n', p2.liquidados ? `${p2.ganados}-${p2.perdidos}` : p2.n ? `${p2.n} pend.` : '—'), el('td', 'n ' + signo(p2.unidades), p2.liquidados ? F.u(p2.unidades) : '—'));
-        tb.append(tr);
-      }
-      t.append(tb);
-      const cj = el('div', 'caja'); cj.append(t); caja.append(cj);
-      caja.append(el('p', 'nota', '«Motor vs mercado» compara el error de probabilidad (Brier) en los mismos juegos: «motor +8 %» es que el motor se equivocó 8 % menos que el mercado. Con pocos juegos es ruido: hacen falta cientos para sacar conclusiones.'));
-    }
+    // resumen por deporte (fútbol por liga) en tres cuadros: picks, solo análisis y todos
+    tablasResumen(caja);
     // calibración
     const cal = (dep !== 'Todos' && R.calibracion) ? R.calibracion : null;
     if (cal && cal.length) {
