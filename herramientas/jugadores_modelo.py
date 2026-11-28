@@ -522,7 +522,10 @@ def calidad(pares, simple, k):
                 cal.append({"de": lo, "a": min(hi, 1.0), "n": int(m.sum()), "p": round(float(p[m].mean()), 3),
                             "real": round(float(y[m].mean()), 3)})
         fuerte = (p >= 0.6) | (p <= 0.4)
+        nb = sum(c["n"] for c in cal)
+        ece = sum(abs(c["p"] - c["real"]) * c["n"] for c in cal) / nb if nb else None
         q.update(brier=round(float(((p - y) ** 2).mean()), 4), cal=cal, n_lineas=len(filas),
+                 ece=round(ece, 3) if ece is not None else None, sesgo=round(float((p - y).mean()), 3),
                  acierto_fuerte=round(float(np.mean(np.where(p[fuerte] >= 0.5, y[fuerte], 1 - y[fuerte]))), 3) if fuerte.any() else None,
                  n_fuerte=int(fuerte.sum()))
     return q, lin, E

@@ -448,6 +448,7 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .pj-stat { display: grid; gap: 0.3rem; }
 .pj-st { margin: 0; font-size: 0.86rem; font-weight: 600; }
 .pj-cal { margin: 0; font-size: 0.75rem; color: var(--tinta-suave); }
+.pj-cal.flojo { color: #f2b544; }
 .pj-tabla { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .pj-tabla th { text-align: left; font-weight: 500; color: var(--tinta-suave); font-size: 0.75rem; padding: 0.2rem 0.4rem; border-bottom: 1px solid var(--linea); }
 .pj-tabla td { padding: 0.25rem 0.4rem; border-bottom: 1px solid #16181d; }

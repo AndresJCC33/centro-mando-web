@@ -631,9 +631,13 @@
   const GRUPO_J = { NBA: 'NBA', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'AMER', NCAAF: 'AMER', 'Fútbol': 'Fútbol', LVBP: 'LVBP' };
   const calidadTxt = (dep, k) => {
     const q = JG && JG.calidad && (JG.calidad[GRUPO_J[dep]] || {})[k];
-    if (!q || !q.cal) return '';
+    if (!q || !q.cal) return null;
     const b = q.cal.filter((c) => c.p >= 0.6).sort((a, b2) => b2.n - a.n)[0] || q.cal.filter((c) => c.p < 0.4).sort((a, b2) => b2.n - a.n)[0];
-    return b ? `Probado con ${nf(0).format(q.n)} casos pasados: cuando decía ${pct0(b.p)}, pasó ${pct0(b.real)}.` : '';
+    if (!b) return null;
+    // calibración floja: en la prueba la probabilidad se apartó en promedio 5 puntos o más de lo que pasó
+    const flojo = q.ece != null && q.ece >= 0.05;
+    return { flojo, txt: `Probado con ${nf(0).format(q.n)} casos pasados: cuando decía ${pct0(b.p)}, pasó ${pct0(b.real)}.`
+      + (flojo ? ' Todavía no está bien calibrada: tómala con cuidado.' : '') };
   };
   const fmtN = (v, k) => (/yds/.test(k) ? nf(0).format(v) : nf(1).format(v));
   const tablaLineas = (st, k) => {
@@ -666,7 +670,7 @@
       b.append(el('p', 'pj-st', `${st.nombre}: proyección ${fmtN(st.media, st.k)} · últimos ${st.ult5.length}: ${st.ult5.map((v) => (v == null ? '—' : fmtN(v, st.k))).join(' · ')}`));
       b.append(tablaLineas(st, st.k));
       const q = calidadTxt(dep, st.k);
-      if (q) b.append(el('p', 'pj-cal', q));
+      if (q) b.append(el('p', 'pj-cal' + (q.flojo ? ' flojo' : ''), q.txt));
       cuerpo.append(b);
     }
     d.append(cuerpo);
@@ -691,7 +695,7 @@
         b.append(el('p', 'pj-st', `${e.nombre}: proyección ${nf(1).format(e.media)} (${x.local} ${nf(1).format(e.local)} · ${x.visita} ${nf(1).format(e.visita)})`));
         b.append(tablaLineas(e, e.k));
         const q = calidadTxt(dep, e.k);
-        if (q) b.append(el('p', 'pj-cal', q));
+        if (q) b.append(el('p', 'pj-cal' + (q.flojo ? ' flojo' : ''), q.txt));
         d.append(b);
       }
     }
