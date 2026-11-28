@@ -603,6 +603,11 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None):
     por_nombre = {_n(x["nombre"]): pid for pid, x in h.items()}
     out, vistos = [], set()
     for r in reporte or []:
+        # el estado del reporte a veces va atrás de la nota más reciente («upgraded to probable», «will play»)
+        nota = (r.get("nota") or "").lower()
+        if r["estado"] in GRAVE | {"Duda", "Día a día"} and re.search(
+                r"upgraded to probable|will play|expected to play|cleared to play|will return|set to return|available", nota):
+            r = dict(r, estado="Probable (según la nota más reciente)")
         pid = por_nombre.get(_n(r["nombre"]))
         x = h.get(pid) if pid else None
         es_clave = pid in cl
