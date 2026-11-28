@@ -21,7 +21,7 @@ ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.environ.get("JUGADORES_CACHE") or os.path.join(RAIZ, "cache_jugadores")
 LESIONES = {"NBA": "basketball/nba", "NFL": "football/nfl", "NHL": "hockey/nhl"}
-ULTIMOS = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10, "LVBP": 24}
+ULTIMOS = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10, "LVBP": 60}
 STATSAPI = "https://statsapi.mlb.com/api/v1"
 HILOS = 8
 
@@ -332,8 +332,12 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
     """equipos: {(ruta, tid)}; deporte_de: ruta -> deporte. Refresca calendarios (cada 6 h) y baja los boxscores
     que falten de los últimos partidos de cada equipo. Devuelve (calendarios refrescados, partidos nuevos, errores)."""
     cal = cache.calendarios()
+
+    def tope(r):   # cuántos juegos se guardan del calendario de cada equipo
+        return max(20, ULTIMOS.get(deporte_de[r], 10))
     viejos = [(r, t) for r, t in equipos
-              if (ahora - datetime.fromisoformat(cal.get(f"{r}|{t}", {}).get("t", "2000-01-01T00:00+00:00"))) > timedelta(hours=6)]
+              if (ahora - datetime.fromisoformat(cal.get(f"{r}|{t}", {}).get("t", "2000-01-01T00:00+00:00"))) > timedelta(hours=6)
+              or cal.get(f"{r}|{t}", {}).get("tope", 20) < tope(r)]
     errores = []
 
     def un_cal(rt):
@@ -350,7 +354,7 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
             if isinstance(evs, Exception):
                 errores.append(f"calendario {r} {t}: {type(evs).__name__}")
                 continue
-            cal[f"{r}|{t}"] = {"t": ahora.isoformat(timespec="minutes"), "ev": evs[-max(20, ULTIMOS.get(deporte_de[r], 10)):]}
+            cal[f"{r}|{t}"] = {"t": ahora.isoformat(timespec="minutes"), "ev": evs[-tope(r):], "tope": tope(r)}
     # partidos que faltan, primero los más recientes
     falta = {}
     for r, t in equipos:

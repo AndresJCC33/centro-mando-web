@@ -634,7 +634,17 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False):
     out, vistos = [], set()
     for r in reporte or []:
         if str(r.get("estado_en", "")).lower() in ("active", "activo", ""):
-            continue   # en la lista pero activo: no es baja
+            # en la lista pero activo: no es baja. Si venía de perderse juegos, se avisa que vuelve
+            pid = por_nombre.get(_n(r["nombre"]))
+            if pid:
+                vistos.add(pid)
+                x = h.get(pid)
+                if x and x["apar"] and pid in cl and (n - 1) not in {i for i, _, _ in x["apar"]}:
+                    racha = n - 1 - max(i for i, _, _ in x["apar"])
+                    out.append({"nombre": r["nombre"], "pos": cl[pid][0] or r["pos"], "estado": f"Activado: vuelve tras {racha} sin jugar",
+                                "detalle": r["nota"], "clave": True, "impacto": cl[pid][1], "fuente": "reporte",
+                                "fecha": r.get("fecha"), "sev": "baja"})
+            continue
         # el estado del reporte a veces va atrás de la nota más reciente («upgraded to probable», «will play»)
         nota = (r.get("nota") or "").lower()
         if r["estado"] in GRAVE | {"Duda", "Día a día"} and re.search(
