@@ -632,10 +632,12 @@
   const calidadTxt = (dep, k) => {
     const q = JG && JG.calidad && (JG.calidad[GRUPO_J[dep]] || {})[k];
     if (!q || !q.cal) return null;
-    const b = q.cal.filter((c) => c.p >= 0.6).sort((a, b2) => b2.n - a.n)[0] || q.cal.filter((c) => c.p < 0.4).sort((a, b2) => b2.n - a.n)[0];
-    if (!b) return null;
-    // calibración floja: en la prueba la probabilidad se apartó en promedio 5 puntos o más de lo que pasó
+    // calibración floja: en la prueba la probabilidad se apartó en promedio 5 puntos o más de lo que pasó.
+    // Entonces se muestra el tramo que más se equivocó; si no, el tramo más usado de las líneas fuertes.
     const flojo = q.ece != null && q.ece >= 0.05;
+    const b = flojo ? [...q.cal].sort((a, b2) => Math.abs(b2.p - b2.real) - Math.abs(a.p - a.real))[0]
+      : (q.cal.filter((c) => c.p >= 0.6).sort((a, b2) => b2.n - a.n)[0] || q.cal.filter((c) => c.p < 0.4).sort((a, b2) => b2.n - a.n)[0]);
+    if (!b) return null;
     return { flojo, txt: `Probado con ${nf(0).format(q.n)} casos pasados: cuando decía ${pct0(b.p)}, pasó ${pct0(b.real)}.`
       + (flojo ? ' Todavía no está bien calibrada: tómala con cuidado.' : '') };
   };
