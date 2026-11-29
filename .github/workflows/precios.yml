@@ -7,7 +7,7 @@ on:
         description: "vacío = corrida normal; sondeo = ver créditos y casas; ligas = revisar ligas sin gastar créditos"
         default: ""
   schedule:
-    - cron: "40 13 * * *"   # 9:40 am de Caracas, una vez al día (1 crédito por liga con partidos en 36 h + marcadores)
+    - cron: "40 10 * * *"   # 6:40 am de Caracas (antes de los juegos de Europa de la mañana), una vez al día (1 crédito por liga con partidos en 36 h + marcadores)
 permissions:
   contents: write
 concurrency:

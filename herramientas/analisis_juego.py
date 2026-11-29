@@ -939,6 +939,17 @@ def correr():
             import traceback
             traceback.print_exc()
             AVISOS.append(f"{nombre}: {type(e).__name__}: {e}")
+    # juegos que ya empezaron: las fuentes (Odds API, ESPN) los quitan al empezar; se conserva la tarjeta de antes
+    try:
+        previo = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
+    except (OSError, ValueError, KeyError):
+        previo = []
+    ids = {j["id"] for j in juegos}
+    for g in previo:
+        if g["id"] not in ids and g["inicio"][:10] in dias and datetime.fromisoformat(g["inicio"]) <= ahora:
+            g["en_juego"] = True
+            juegos.append(g)
+            ids.add(g["id"])
     juegos.sort(key=lambda j: j["inicio"])
     try:
         n_frenos = frenar_por_bajas(juegos)
