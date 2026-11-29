@@ -1304,7 +1304,7 @@
     return d > 0 ? 'G' : d < 0 ? 'P' : 'N';
   };
   const probs = (x, p) => (x.tres ? p : [p[0], 1 - p[0]]);
-  // Pick Dale y Batacazo por tarjeta de juego (los retirados antes del juego no cuentan)
+  // Pick CTF y Batacazo por tarjeta de juego (los retirados antes del juego no cuentan)
   const pdDeJuego = () => {
     const o = {};
     for (const h of PD && PD.hist ? Object.values(PD.hist) : []) {
@@ -1337,7 +1337,7 @@
     caja.append(seg);
     const chips = el('div', 'chips');
     const n = (k) => fuente.filter(FILTRO[k]).length;
-    for (const [v, t] of [['todos', `Todos (${fuente.length})`], ['dale', `Pick Dale (${n('dale')})`], ['pick', `Pick (${n('pick')})`], ['bata', `Batacazo (${n('bata')})`], ['sin', `Sin pick (${n('sin')})`]]) {
+    for (const [v, t] of [['todos', `Todos (${fuente.length})`], ['dale', `Pick CTF (${n('dale')})`], ['pick', `Pick (${n('pick')})`], ['bata', `Batacazo (${n('bata')})`], ['sin', `Sin pick (${n('sin')})`]]) {
       const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhFiltro));
       b.addEventListener('click', () => { mhFiltro = v; mhTope = 40; pintarMotorHist(); });
       chips.append(b);
@@ -1376,7 +1376,7 @@
           : `Favorito ${nomk} ${pct0(Math.max(...pf))}${favTxt ? ` (${favTxt})` : ''}`));
       const de = el('div', 'pk-de mh-etqs');
       for (const h of pdDe[x.id] || []) {
-        const nm = h.cat === 'dale' ? 'Dale' : 'Batacazo';
+        const nm = h.cat === 'dale' ? 'CTF' : 'Batacazo';
         const rr = h.resultado;
         de.append(el('span', 'mk-etq mh-' + h.cat + ' ' + (rr === 'GANADO' ? 'pos' : rr === 'PERDIDO' ? 'neg' : ''),
           rr === 'GANADO' ? `${nm} ganado` : rr === 'PERDIDO' ? `${nm} perdido` : rr === 'PUSH' || rr === 'NULO' ? `${nm} nulo` : `${nm} por jugar`));
@@ -1410,7 +1410,7 @@
         det.append(el('p', 'mh-extra' + (conPick(x) ? ' fuerte' : ''), `${conPick(x) ? 'Pick' : 'Mejor valor (no se apostó)'}: ${x.mejor.apuesta} a ${x.mejor.cuota.toFixed(2)}${x.mejor.casa ? ' en ' + x.mejor.casa : ''} · prob. ${pct0(x.mejor.p)} · valor ${F.pcts(x.mejor.ev)}${conPick(x) && r ? ' · ' + ({ G: 'ganado', P: 'perdido', N: 'nulo' })[r] : ''}`));
       }
       for (const h of pdDe[x.id] || []) {
-        det.append(el('p', 'mh-extra fuerte', `${h.cat === 'dale' ? 'Pick Dale' : 'Batacazo'} (${TIPO_PD[h.tipo].toLowerCase()}): ${h.apuesta} a ${h.primero.cuota.toFixed(2)} en ${h.casa} · prob. ${pct0(h.primero.p)} · valor ${F.pcts(h.primero.ev)}${h.unidades != null ? ` · ${F.u(h.unidades)} u` : ''}`));
+        det.append(el('p', 'mh-extra fuerte', `${h.cat === 'dale' ? 'Pick CTF' : 'Batacazo'} (${TIPO_PD[h.tipo].toLowerCase()}): ${h.apuesta} a ${h.primero.cuota.toFixed(2)} en ${h.casa} · prob. ${pct0(h.primero.p)} · valor ${F.pcts(h.primero.ev)}${h.unidades != null ? ` · ${F.u(h.unidades)} u` : ''}`));
       }
       det.append(el('p', 'mh-extra', `Foto tomada ${new Date(x.t).toLocaleString('es-VE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })}, antes del juego.`));
       d.append(det);
@@ -1446,7 +1446,7 @@
     }
     return o;
   };
-  // cuadro 1: récord por tipo de pick (Pick Dale por fuente, Pick y Batacazo), con los filtros de liga y día
+  // cuadro 1: récord por tipo de pick (Pick CTF por fuente, Pick y Batacazo), con los filtros de liga y día
   const cuadroTipos = (caja, picksJug) => {
     const pd = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado !== 'retirado' && (dep === 'Todos' || h.deporte === dep) && mhPasa(h));
     const liq = (xs) => xs.filter((h) => ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado));
@@ -1458,7 +1458,7 @@
       return { nom, sub, n: xs.length, l: l.length, g, p, u, clv: c.length ? c.reduce((s2, h) => s2 + h.clv, 0) / c.length : null };
     };
     const D = pd.filter((h) => h.cat === 'dale');
-    const filas = [fila('Pick Dale', D)];
+    const filas = [fila('Pick CTF', D)];
     for (const t of ['precio', 'viento', 'jugador']) { const xs = D.filter((h) => h.tipo === t); if (xs.length) filas.push(fila(`· ${TIPO_PD[t].toLowerCase()}`, xs, true)); }
     // Pick: del historial del motor (mismo cálculo que el cuadro 2)
     const rp = picksJug.map((x) => [x, resultadoPick(x)]).filter(([, r]) => r);
@@ -1467,13 +1467,13 @@
     filas.push({ nom: 'Pick', n: picksJug.length, l: rp.length, g: gP, p: pP, u: uP, clv: null });
     filas.push(fila('Batacazo', pd.filter((h) => h.cat === 'bata')));
     caja.append(el('h3', 'pk-tit', '1 · Por tipo de pick'));
-    caja.append(el('p', 'nota', 'Una unidad por pick, con la cuota a la que apareció. «Cierre»: cuánto mejor fue esa cuota que el precio justo de Pinnacle justo antes del juego (positivo = se tomó buen precio). Pick Dale y Batacazo se registran desde el 29 de noviembre; los retirados antes del juego no cuentan.'));
+    caja.append(el('p', 'nota', 'Una unidad por pick, con la cuota a la que apareció. «Cierre»: cuánto mejor fue esa cuota que el precio justo de Pinnacle justo antes del juego (positivo = se tomó buen precio). Pick CTF y Batacazo se registran desde el 29 de noviembre; los retirados antes del juego no cuentan.'));
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Tipo', ''], ['Picks', 'n'], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Cierre', 'n']]) tr0.append(el('th', cl, h));
     th.append(tr0); t.append(th);
     const tb = el('tbody');
     for (const f of filas) {
-      const tr = el('tr', f.sub ? 'mh-liga' : 'mh-tipo-' + (f.nom === 'Pick Dale' ? 'dale' : f.nom === 'Batacazo' ? 'bata' : 'pick'));
+      const tr = el('tr', f.sub ? 'mh-liga' : 'mh-tipo-' + (f.nom === 'Pick CTF' ? 'dale' : f.nom === 'Batacazo' ? 'bata' : 'pick'));
       tr.append(el('td', '', f.nom), el('td', 'n', f.l < f.n ? `${f.l}/${f.n}` : String(f.n)), el('td', 'n', f.l ? `${f.g}-${f.p}` : '—'),
         el('td', 'n ' + (f.l ? signo(f.u) : ''), f.l ? F.u(f.u) : '—'), el('td', 'n ' + (f.l ? signo(f.u) : ''), f.l ? F.pcts(f.u / f.l) : '—'),
         el('td', 'n ' + (f.clv != null ? signo(f.clv) : ''), f.clv != null ? F.pcts(f.clv) : '—'));
@@ -1875,7 +1875,7 @@
 
   // ---------------------------------------------------------------- Picks
   const cuotaTxt = (d) => `${d.toFixed(2)} (${F.am(decAm(d))})`;
-  let PD = null;             // Pick Dale y Batacazo (datos/pick_dale.json)
+  let PD = null;             // Pick CTF y Batacazo (datos/pick_dale.json)
   let pkCat = 'dale';        // resultados: dale | pick | bata
   const TIPO_PD = { precio: 'Precio', viento: 'Viento', jugador: 'Jugador' };
   const tipoEtq = (x) => (x.tipo === 'jugador' ? 'Jugador · en prueba' : TIPO_PD[x.tipo] || x.tipo);
@@ -1936,15 +1936,15 @@
     // saltos rápidos a cada sección
     const sal = $('#pk-saltos');
     sal.replaceChildren();
-    for (const [dest, t, n] of [['pk-dale', 'Pick Dale', dale.length], ['pk-ahora', 'Pick', verdes.length], ['pk-bata', 'Batacazo', bata.length]]) {
+    for (const [dest, t, n] of [['pk-dale', 'Pick CTF', dale.length], ['pk-ahora', 'Pick', verdes.length], ['pk-bata', 'Batacazo', bata.length]]) {
       const a = el('a', 'pk-salto pk-salto-' + dest.slice(3), `${t} · ${n}`);
       a.href = '#' + dest;
       sal.append(a);
     }
-    // 1. Pick Dale
+    // 1. Pick CTF
     const cd = $('#pk-dale');
     cd.replaceChildren();
-    cd.append(el('h2', 'pk-tit', dale.length ? `Pick Dale · ${dale.length}` : 'Pick Dale'));
+    cd.append(el('h2', 'pk-tit', dale.length ? `Pick CTF · ${dale.length}` : 'Pick CTF'), el('p', 'pk-sub', 'Cumple todos los filtros'));
     cd.append(explicacion('Cuotas de 1.70 a 4.00 (nada de favoritos a −500) donde la ventaja sale de algo que la casa no está viendo. Cómo se eligen:', [
       'Precio: una casa paga al menos 3 % más que el precio justo de Pinnacle y el motor no dice lo contrario (ni hay bajas graves de ese lado). Se toma al primer precio; si Pinnacle se mueve más de 1 punto en contra, se retira y no cuenta.',
       'Viento (NFL): estadio abierto con viento pronosticado de 10 a 19 mph → baja del total. Desde 2010: 953 juegos, la baja acertó 55,9 % (+8,9 % con la cuota de cierre).',
@@ -1969,7 +1969,7 @@
       cab.append(el('span', '', `${bandera(g.liga)} ${g.liga}`), el('span', '', g.sin_hora ? F.dia(String(g.inicio).slice(0, 10)) : hora_(g.inicio)));
       c.append(cab);
       const pt = el('div', 'pk-partido', `${g.visita} @ ${g.local} `);
-      if (idsPD.has(`${g.id}|${m.apuesta}`)) pt.append(el('span', 'pk-tipo', (PD.ahora.find((x) => x.id === `${g.id}|${m.apuesta}`) || {}).cat === 'bata' ? 'También Batacazo' : 'También Pick Dale'));
+      if (idsPD.has(`${g.id}|${m.apuesta}`)) pt.append(el('span', 'pk-tipo', (PD.ahora.find((x) => x.id === `${g.id}|${m.apuesta}`) || {}).cat === 'bata' ? 'También Batacazo' : 'También CTF'));
       c.append(pt);
       c.append(el('div', 'pk-sel', m.apuesta));
       const cifras = el('dl', 'pk-cifras');
@@ -2021,7 +2021,7 @@
     cb.replaceChildren();
     cb.append(el('h2', 'pk-tit', bata.length ? `Batacazo · ${bata.length}` : 'Batacazo'));
     cb.append(explicacion('Cuota mayor a 4.00 con al menos 3 % de valor sobre Pinnacle. Pegan poco pero pagan mucho: apuesta chica.', [
-      'Mismas reglas de precio que el Pick Dale (motor que no contradice, sin bajas graves de ese lado, se toma al primer precio).',
+      'Mismas reglas de precio que el Pick CTF (motor que no contradice, sin bajas graves de ese lado, se toma al primer precio).',
       'Ganan entre 1 de cada 4 y 1 de cada 8: habrá rachas largas sin acertar. Por eso va aparte y con poco dinero.',
       'Prueba con los datos de la página (26 al 29 de noviembre): 17 apuestas, +13,3 u, con muy pocos aciertos. Todavía no se sabe si es ventaja o suerte: el récord de abajo lo dirá.',
     ]));
@@ -2035,7 +2035,7 @@
     const deCat = (k) => PDh.filter((x) => x.cat === k);
     const ch = $('#pk-res-chips');
     ch.replaceChildren();
-    for (const [v, t, n] of [['dale', 'Pick Dale', deCat('dale').filter((x) => x.estado !== 'retirado').length], ['pick', 'Pick', H.length], ['bata', 'Batacazo', deCat('bata').filter((x) => x.estado !== 'retirado').length]]) {
+    for (const [v, t, n] of [['dale', 'Pick CTF', deCat('dale').filter((x) => x.estado !== 'retirado').length], ['pick', 'Pick', H.length], ['bata', 'Batacazo', deCat('bata').filter((x) => x.estado !== 'retirado').length]]) {
       const b = el('button', '', `${t} (${n})`); b.type = 'button'; b.setAttribute('aria-pressed', String(v === pkCat));
       b.addEventListener('click', () => { pkCat = v; pintarPicks(); });
       ch.append(b);
@@ -2076,7 +2076,7 @@
       const u = liq.reduce((s, x) => s + (x.unidades || 0), 0);
       const cl = liq.filter((x) => x.clv != null);
       const ret = xs.length - cuentan.length;
-      const nom = pkCat === 'dale' ? 'Pick Dale' : 'Batacazo';
+      const nom = pkCat === 'dale' ? 'Pick CTF' : 'Batacazo';
       $('#pk-record').textContent = (liq.length
         ? `${g_} ganado${g_ === 1 ? '' : 's'}, ${p_} perdido${p_ === 1 ? '' : 's'} · ${F.u(u)} u apostando 1 por pick · rendimiento ${F.pcts(u / liq.length)}${cl.length ? ` · le ganó al cierre por ${F.pcts(cl.reduce((s, x) => s + x.clv, 0) / cl.length)} en promedio` : ''}. ${cuentan.length - liq.length} por jugar o esperando resultado.`
         : `${nom}: ${cuentan.length ? `${cuentan.length} guardado${cuentan.length === 1 ? '' : 's'}, esperando resultado.` : 'nada guardado todavía.'} El registro empezó el 29 de noviembre.`)
