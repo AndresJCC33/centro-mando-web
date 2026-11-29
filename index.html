@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261129a">
+<link rel="stylesheet" href="estilos.css?v=20261129b">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
@@ -48,9 +48,13 @@
 
   <section id="picks" data-tab="picks">
     <div class="an-cabeza"><p class="nota" id="pk-nota"></p></div>
-    <div id="pk-ahora"></div>
+    <nav class="pk-saltos" id="pk-saltos" aria-label="Secciones de picks"></nav>
+    <div id="pk-dale" class="pk-sec"></div>
+    <div id="pk-ahora" class="pk-sec"></div>
     <div id="pk-precio"></div>
-    <h3 class="pk-tit">Resultados de los picks</h3>
+    <div id="pk-bata" class="pk-sec"></div>
+    <h3 class="pk-tit">Resultados</h3>
+    <div class="chips" id="pk-res-chips"></div>
     <p class="pk-record" id="pk-record"></p>
     <div class="pk-lista" id="pk-hist"></div>
   </section>
@@ -279,6 +283,6 @@
     <p>Esto es un registro de modelos estadísticos, no una recomendación de apuesta. Las cuotas son las del momento en que se tomaron y pueden haber cambiado. Solo para mayores de 18 años: apuesta solo lo que puedas perder.</p>
   </div>
 </footer>
-<script src="app.js?v=20261129a"></script>
+<script src="app.js?v=20261129b"></script>
 </body>
 </html>
