@@ -1,6 +1,37 @@
 {
 "picks": [
 {
+"id": "NBA|POR|NOP|2026-11-29|New Orleans Pelicans gana",
+"juego": "NBA|POR|NOP|2026-11-29",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-11-29T19:00-04:00",
+"sin_hora": false,
+"partido": "New Orleans Pelicans @ Portland Trail Blazers",
+"local": "Portland Trail Blazers",
+"visita": "New Orleans Pelicans",
+"apuesta": "New Orleans Pelicans gana",
+"casa": "cuota típica",
+"cuota": 4.98,
+"p": 0.2243,
+"ev": 0.1172,
+"meta": {
+"m": "ml",
+"lado": "v"
+},
+"res": [
+"NBA",
+"POR",
+"NOP",
+"2026-11-29"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-29T22:31+00:00",
+"actualizado": "2026-11-29T22:31+00:00"
+},
+{
 "id": "F|Atletico Mineiro|Vasco da Gama|2026-11-29|Atletico Mineiro",
 "juego": "F|Atletico Mineiro|Vasco da Gama|2026-11-29",
 "deporte": "Fútbol",
