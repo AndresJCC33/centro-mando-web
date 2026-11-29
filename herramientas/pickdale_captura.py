@@ -68,8 +68,11 @@ def capturar(ahora, horas=14):
                 for st in p["stats"]:
                     for ln in st["lineas"]:
                         nuestro[(str(p.get("pid")), st["k"], float(ln["linea"]))] = (p["jugador"], lado, ln["p_mas"], st["media"])
+        url = f"{CORE}/{dep}/leagues/{liga}/events/{x['id']}/competitions/{x['id']}/odds/100/propBets?lang=en&region=us&limit=1000"
         try:
-            d = JD._j(f"{CORE}/{dep}/leagues/{liga}/events/{x['id']}/competitions/{x['id']}/odds/100/propBets?lang=en&region=us&limit=1000")
+            d = JD._j(url)
+            for pag in range(2, int(d.get("pageCount") or 1) + 1):   # más de 1000 ítems: vienen en varias páginas
+                d["items"] = d.get("items", []) + JD._j(f"{url}&page={pag}").get("items", [])
         except Exception as e:  # noqa: BLE001
             print("sin props", x["id"], type(e).__name__)
             continue
@@ -78,6 +81,10 @@ def capturar(ahora, horas=14):
         g = doc["juegos"].setdefault(x["id"], {"deporte": x["deporte"], "inicio": x["inicio"], "local": x["local"], "visita": x["visita"],
                                                "ruta": x["ruta"], "l": {}})
         n_juegos += 1
+        # DraftKings publica con el mismo nombre la serie del juego completo y la de un cuarto o mitad
+        # (p. ej. «4+ rebotes» a 1.30 y otra a 13.60). La del juego completo siempre paga menos por el mismo
+        # umbral, así que por cada línea se queda la cuota más baja de esta captura.
+        mejor = {}
         for it in d.get("items", []):
             if not it.get("athlete") or not it.get("odds"):
                 continue
@@ -100,6 +107,9 @@ def capturar(ahora, horas=14):
             clave = f"{pid}|{k}|{linea}"
             if (it.get("current") or {}).get("target", {}).get("value") not in (None, umbral):
                 continue   # el umbral de la cuota y el del mercado no coinciden: dato dudoso
+            if clave not in mejor or dec < mejor[clave][0]:
+                mejor[clave] = (dec, nos)
+        for clave, (dec, nos) in mejor.items():
             fila = g["l"].get(clave)
             reg = [ahora.isoformat(timespec="minutes"), dec, nos[2] if nos else None]
             if fila is None:
