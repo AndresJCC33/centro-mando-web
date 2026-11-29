@@ -583,7 +583,8 @@
   // ---------------------------------------------------------------- Jugadores y bajas (ESPN, gratis)
   let JG = null;
   let AH = null;
-  let PRS = null;            // resumen del historial de altas y bajas (props)
+  let PRS = null;
+  let CL = null;             // clima por juego            // resumen del historial de altas y bajas (props)
   const PDIA = {};           // detalle por día, se baja al abrirlo
   let mhVista = 'juegos';    // juegos | altas
   const jugadoresDe = (local, visita) => {
@@ -978,6 +979,26 @@
     const caja = el('div', 'caja'); caja.append(t);
     return [el('h5', '', d.t), caja];
   };
+  // clima a la hora del juego (datos/clima.json): solo deportes al aire libre
+  const bloqueClima = (g) => {
+    const c = CL && CL.juegos ? CL.juegos[`${g.deporte}|${g.local}|${g.visita}|${g.inicio.slice(0, 10)}`] : null;
+    if (!c) return null;
+    const sec = el('section', 'an-bloque cl-sec');
+    sec.append(el('h4', '', 'Clima a la hora del juego'));
+    if (c.techado) {
+      sec.append(el('p', 'cl-techo', `${c.estadio ? c.estadio + ': e' : 'E'}stadio techado, el clima no cuenta.`));
+      return sec;
+    }
+    const fila = el('div', 'cl-fila');
+    const dato = (v, t) => { const d = el('div', 'cl-dato'); d.append(el('b', '', v), el('span', '', t)); return d; };
+    fila.append(dato(`${nf(0).format(c.temp)} °C`, c.cielo || 'temperatura'), dato(`${c.lluvia_p} %`, c.lluvia_mm ? `lluvia · ${nf(1).format(c.lluvia_mm)} mm` : 'lluvia'),
+      dato(`${nf(0).format(c.viento)} km/h`, `viento · ráfagas ${nf(0).format(c.rafagas)}`));
+    sec.append(fila);
+    for (const n of c.notas || []) sec.append(el('p', 'cl-nota', n));
+    sec.append(el('p', 'bj-fuente', `${[c.estadio, c.ciudad].filter(Boolean).join(', ')} · pronóstico de Open-Meteo para las horas del juego`));
+    return sec;
+  };
+
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
     const hora = g.sin_hora ? 'hora por confirmar' : hora_(g.inicio);
@@ -1080,6 +1101,8 @@
     const pocas = el('div', 'an-resumen');
     pocas.append(el('h4', '', 'En pocas palabras'), ul);
     a.append(pocas);
+    const cl = bloqueClima(g);
+    if (cl) a.append(cl);
     const jx = jugadoresDe(g.local, g.visita);
     if (jx) {
       const bb = bloqueBajas(jx);
@@ -2128,9 +2151,10 @@
 
   const leer = leerJSON;
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
-    leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs]) => {
+    leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl]) => {
       PRS = prs;
+      CL = cl;
       JA = ja;
       MK = mk;
       JG = jg;

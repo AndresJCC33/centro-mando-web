@@ -543,6 +543,56 @@ def ncaab(hoy):
     return sal
 
 
+# ---------------------------------------------------------------- NHL
+def nhl(hoy):
+    """Tarjetas NHL con el motor de goles + tiros + portero probable (motores_eeuu.json). Pesa 0 en la probabilidad final
+    hasta demostrar en vivo que suma (backtest 2016-2023: log-loss 0,667 contra 0,662 del cierre): es opinión y simulación."""
+    from eeuu import nhl_motor
+    try:
+        me = json.load(open(os.path.join(DATOS, "motores_eeuu.json"), encoding="utf-8"))["deportes"]["NHL"]["juegos"]
+    except (OSError, KeyError, ValueError):
+        return []
+    try:   # puck line y total del mercado (ESPN)
+        mk = {(j.get("n_local") or j["local"], j.get("n_visita") or j["visita"]): j
+              for j in json.load(open(os.path.join(DATOS, "mercado.json"), encoding="utf-8"))["juegos"] if j["deporte"] == "NHL"}
+    except (OSError, KeyError, ValueError):
+        mk = {}
+    dias = {hoy.isoformat(), (hoy + timedelta(days=1)).isoformat()}
+    ahora = datetime.now(timezone.utc)
+    sal = []
+    for j in me:
+        if j["inicio"][:10] not in dias or datetime.fromisoformat(j["inicio"]) < ahora - timedelta(hours=3):
+            continue
+        rng = np.random.default_rng(zlib.crc32(f"{j['local']}{j['visita']}{j['inicio']}".encode()))
+        L, V_ = nhl_motor.simular(j["pts_local"], j["pts_visita"], 200_000, rng)
+        M, T = (L - V_).astype(float), (L + V_).astype(float)
+        pm, pk, pf = j["p_motor"], j.get("p_mercado"), j.get("p_final") or j["p_motor"]
+        ap = []
+        for lado in j.get("lados", []):
+            es_l = lado["nombre"] == j["local"]
+            pp = lado["p_final"]
+            dec = (1 + lado["ventaja_final"]) / pp if pp else None
+            ap.append((lado["nombre"], lado.get("casa") or "mejor casa", dec, pp, pm if es_l else 1 - pm,
+                       (pk if es_l else 1 - pk) if pk is not None else None, {"m": "ml", "lado": "l" if es_l else "v"}))
+        Vv = valor(ap)
+        m = mk.get((j["local"], j["visita"])) or {}
+        datos = [{"t": "Porteros probables y tiros esperados", "cab": ["", j["local"], j["visita"]], "filas": [
+            ["Portero probable", j.get("portero_local") or "—", j.get("portero_visita") or "—"],
+            ["% de atajadas (encogido)", f"{j['sv_local']:.3f}" if j.get("sv_local") else "—", f"{j['sv_visita']:.3f}" if j.get("sv_visita") else "—"],
+            ["Tiros a puerta esperados", f"{j.get('tiros_local', 0):.1f}", f"{j.get('tiros_visita', 0):.1f}"],
+            ["Goles esperados", f"{j['pts_local']:.1f}", f"{j['pts_visita']:.1f}"],
+            ["Gana por 2 o más (-1.5)", f"{j.get('p_local_m15', 0):.0%}", f"{j.get('p_visita_m15', 0):.0%}"],
+            ["Juegos esta temporada", str(j.get("pj_local", "—")), str(j.get("pj_visita", "—"))]]}]
+        p = {"local": j["local"], "visita": j["visita"], "inicio": j["inicio"]}
+        sal.append(_tarjeta("NHL", "NHL", p, _sigla(j["local"]), _sigla(j["visita"]), pk, [("Motor NHL", pm)], pf, M, T,
+                            m.get("hcp"), m.get("tot"), Vv, True, datos,
+                            extra=[f"Prórroga o penales: {j.get('p_prorroga', 0):.0%}.",
+                                   f"Marcadores más probables: {j['marcadores']}." if j.get("marcadores") else "",
+                                   "El motor NHL todavía pesa 0 en la probabilidad final: es opinión hasta probarse en vivo."]))
+        sal[-1]["res"] = ["NHL", str(j.get("id_local")), str(j.get("id_visita")), j["inicio"][:10]]
+    return sal
+
+
 def _sigla(n):
     w = n.split()
     return " ".join(w[:-1]) if len(w) > 1 else n
@@ -720,7 +770,7 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
     ml, tm = float(np.mean(MARG)), float(np.mean(TOT))
     pl_, pv_ = (tm + ml) / 2, (tm - ml) / 2
     t = {"linea": lt, "over": round(float((TOT > lt).mean()), 4), "under": round(float((TOT < lt).mean()), 4)} if lt else {}
-    rango = {"NFL": (3, (12, 84)), "NCAAF": (3, (12, 90)), "NBA": (4, (170, 280)), "NCAAB": (3, (100, 190)), "LVBP": (1, (0, 30))}[dep]
+    rango = {"NFL": (3, (12, 84)), "NCAAF": (3, (12, 90)), "NBA": (4, (170, 280)), "NCAAB": (3, (100, 190)), "LVBP": (1, (0, 30)), "NHL": (1, (0, 14))}[dep]
     t["hist"] = hist(TOT, rango[0], rango[1])
     pocas = [f"Gana {fav} con {pf:.0%}" + (f" (mercado {max(pk, 1 - pk):.0%}, motores {max(pmot, 1 - pmot):.0%})." if pk is not None else ".")]
     if hcp is not None:
@@ -932,7 +982,7 @@ def correr():
     juegos = []
     for nombre, fn in (("NFL", lambda: nfl(sel["NFL"], hoy, ahora)), ("NBA", lambda: nba(hoy, ahora)),
                        ("Fútbol", lambda: futbol(sel["Fútbol"], hoy)), ("LVBP", lambda: lvbp(hoy)), ("NCAAB", lambda: ncaab(hoy)),
-                       ("NCAAF", lambda: ncaaf(hoy))):
+                       ("NCAAF", lambda: ncaaf(hoy)), ("NHL", lambda: nhl(hoy))):
         try:
             juegos += fn()
         except Exception as e:  # noqa: BLE001
@@ -982,7 +1032,7 @@ def correr():
            "picks": picks[:300], "avisos": AVISOS}
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
-    print("análisis por juego:", {d: sum(j["deporte"] == d for j in juegos) for d in ("NFL", "NBA", "Fútbol", "LVBP", "NCAAB", "NCAAF")},
+    print("análisis por juego:", {d: sum(j["deporte"] == d for j in juegos) for d in ("NFL", "NBA", "Fútbol", "LVBP", "NCAAB", "NCAAF", "NHL")},
           "| avisos:", AVISOS)
 
 

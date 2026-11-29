@@ -62,3 +62,8 @@ if __name__ == "__main__":
             PH.correr(doc, ahora)
         except Exception as e:  # noqa: BLE001
             print("historial de props:", type(e).__name__, e)
+        try:   # clima a la hora del juego (deportes al aire libre)
+            import clima  # noqa: E402
+            clima.correr(ahora)
+        except Exception as e:  # noqa: BLE001
+            print("clima:", type(e).__name__, e)

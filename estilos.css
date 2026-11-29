@@ -547,3 +547,10 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .mh-al-k { display: block; font-size: 0.7rem; color: var(--tinta-suave); }
 .mh-al td.pos { color: var(--gana); } .mh-al td.neg { color: var(--pierde); }
 .mh-sep { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+.cl-sec { margin-top: 1rem; }
+.cl-fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.cl-dato { background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; padding: 0.55rem 0.6rem; display: grid; gap: 0.1rem; }
+.cl-dato b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.cl-dato span { font-size: 0.72rem; color: var(--tinta-suave); }
+.cl-nota { margin: 0.45rem 0 0; font-size: 0.84rem; color: #f2b544; }
+.cl-techo { margin: 0; font-size: 0.85rem; color: var(--tinta-suave); }
