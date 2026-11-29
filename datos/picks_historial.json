@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T16:30+00:00"
+"actualizado": "2026-11-29T17:30+00:00"
 },
 {
 "id": "F|Vitoria|Santos|2026-11-29|Vitoria",
@@ -60,7 +60,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T16:30+00:00"
+"actualizado": "2026-11-29T17:30+00:00"
 },
 {
 "id": "NFL|CIN|NO|2026-11-29|New Orleans Saints gana",
@@ -91,7 +91,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T20:23+00:00",
-"actualizado": "2026-11-29T16:30+00:00"
+"actualizado": "2026-11-29T17:30+00:00"
 },
 {
 "id": "NCAAB|Niagara Purple|Maine Black|2026-11-29|Niagara Purple Eagles",
@@ -211,9 +211,9 @@
 "Bournemouth",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "1-2",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-29T03:43+00:00"
 },
@@ -242,9 +242,9 @@
 "Hull",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 3.25,
+"marcador": "2-3",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-29T03:43+00:00"
 },
@@ -273,9 +273,9 @@
 "Tottenham",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "0-2",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-29T03:43+00:00"
 },
@@ -304,9 +304,9 @@
 "Marseille",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "0-2",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-29T03:43+00:00"
 },
