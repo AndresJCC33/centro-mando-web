@@ -278,6 +278,7 @@ def nba(hoy, ahora):
             v_, l_ = (int(z) for z in str(r["marcador"]).split("-")[:2])
             RES[(r["deporte"], r["local"], r["visitante"], r["fecha"])] = (l_, v_)
     fechas = {(hoy + timedelta(days=k)).isoformat() for k in (0, 1)}
+    HORAS_NBA = _horas_espn("NBA")
     cart = {}
     for f in sorted(fechas):
         for j in (cartelera(f).get("NBA") or {}).get("JUEGOS_HOY_NBA", []):
@@ -335,7 +336,11 @@ def nba(hoy, ahora):
                 if E.get("jugadores"):
                     datos.append({"t": f"Jugadores de {eq} (más minutos)", "cab": ["", "min", "pts", "reb", "ast", "3P"],
                                   "filas": [[j["n"], j["min"], j["pts"], j["reb"], j["ast"], j["tri"]] for j in E["jugadores"][:6]]})
-        p = {"local": NBA_NOMBRES.get(L, L), "visita": NBA_NOMBRES.get(V_, V_), "inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True}
+        nl, nv = NBA_NOMBRES.get(L, L), NBA_NOMBRES.get(V_, V_)
+        hr = sorted(set(HORAS_NBA.get((nl, nv, r["fecha"]), [])))
+        # hora real de ESPN si ya se unió el juego; si no, 7 pm sin hora exacta
+        p = ({"local": nl, "visita": nv, "inicio": hr[0], "sin_hora": False} if len(hr) == 1 else
+             {"local": nl, "visita": nv, "inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True})
         sal.append(_tarjeta("NBA", "NBA", p, L, V_, pk, [("Motor NBA", pm)], pfin, M, T, hcp, lt, valor(ap),
                             True, datos, extra=[f"Señal del motor: {r['senal']} ({r['filtro'].lower()})" if r.get("senal") else ""]))
         sal[-1]["res"] = ["NBA", L, V_, r["fecha"]]
@@ -356,6 +361,21 @@ def _lvbp_k():
 
 def _negbin(mu, k, n, rng):
     return rng.negative_binomial(k, k / (k + mu), n)
+
+
+def _horas_espn(dep):
+    """Hora real de los juegos que ya se unieron con ESPN (datos/espn_enlaces.json): {(local, visita, fecha de Caracas): [inicio]}."""
+    out = {}
+    try:
+        en = json.load(open(os.path.join(DATOS, "espn_enlaces.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return out
+    for x in en.values():
+        if x.get("deporte") != dep or not x.get("n_local"):
+            continue
+        ini = datetime.fromisoformat(x["inicio"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=-4)))
+        out.setdefault((x["n_local"], x["n_visita"], ini.date().isoformat()), []).append(ini.isoformat(timespec="minutes"))
+    return out
 
 
 def _horas_lvbp():

@@ -276,6 +276,10 @@ def correr():
     except (OSError, ValueError):
         fotos = {}
     nuestros = nuestros_juegos()
+    try:   # la salida anterior: un juego en vivo ya no trae cuotas en ESPN y se conserva tal como estaba antes de empezar
+        previos = {g["id"]: g for g in json.load(open(SALIDA, encoding="utf-8"))["juegos"]}
+    except (OSError, ValueError, KeyError):
+        previos = {}
     try:
         resultados = json.load(open(RESULTADOS, encoding="utf-8"))
     except (OSError, ValueError):
@@ -311,6 +315,13 @@ def correr():
                     avisos.append(f"{liga} {ev.get('id')}: {type(e).__name__}: {e}")
                     continue
                 if not j:
+                    est = _g(ev.get("status") or {}, "type", "state")
+                    v = previos.get(ev["id"])
+                    if est == "in" and v and datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > ahora - timedelta(hours=5):
+                        v = dict(v, estado="in", congelado=True)   # datos del previo, congelados al empezar
+                        if v.get("n_local"):
+                            enlaces[v["id"]] = dict(enlaces.get(v["id"]) or {}, inicio=v["inicio"])
+                        juegos.append(v)
                     continue
                 ini = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00"))
                 if ini.astimezone(CARACAS).date().isoformat() not in dias or ini < ahora - timedelta(hours=4):

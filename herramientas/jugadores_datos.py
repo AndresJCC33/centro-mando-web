@@ -266,7 +266,7 @@ def lvbp_proximos(ahora, horas=50):
     for x in d.get("dates", []):
         for g in x.get("games", []):
             ini = datetime.fromisoformat(g["gameDate"].replace("Z", "+00:00"))
-            if not (ahora - timedelta(hours=1) <= ini <= ahora + timedelta(hours=horas)):
+            if not (ahora - timedelta(hours=4) <= ini <= ahora + timedelta(hours=horas)):
                 continue
             if (g.get("status") or {}).get("codedGameState") in ("F", "D", "C"):
                 continue

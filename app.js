@@ -784,6 +784,7 @@
     d.append(el('summary', '', `Apuestas por jugador${eq.length ? ' y del partido' : ''}`));
     const cuerpo = el('div', 'pj-cuerpo');
     d.append(cuerpo);
+    if (new Date(x.inicio) <= new Date()) d.insertBefore(el('p', 'pj-aviso', 'El juego ya empezó: las líneas son las de antes del inicio.'), cuerpo);
     const vistas = [];
     if (x.l.props.length) vistas.push(['l', x.local]);
     if (x.v.props.length) vistas.push(['v', x.visita]);
@@ -890,6 +891,7 @@
     const ch = chispa(j.serie);
     if (ch) cab.append(ch);
     b.append(cab);
+    if (j.congelado || new Date(j.inicio) <= new Date()) b.append(el('p', 'pj-aviso', 'El juego ya empezó: esto es como estaba el mercado justo antes del inicio.'));
     const ul = el('ul', 'mk-lista');
     if (j.p) {
       for (const k of Object.keys(j.p)) {
