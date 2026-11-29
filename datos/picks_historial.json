@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T20:35+00:00"
+"actualizado": "2026-11-29T21:33+00:00"
 },
 {
 "id": "NFL|SF|SEA|2026-11-29|Over 40.5",
@@ -88,9 +88,9 @@
 "NO",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "19-9",
 "guardado": "2026-11-28T20:23+00:00",
 "actualizado": "2026-11-29T17:54+00:00"
 },

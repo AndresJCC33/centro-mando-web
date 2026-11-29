@@ -27,8 +27,8 @@
 "p_final": 0.7408,
 "pts_local": 23.7,
 "pts_visita": 16.9,
-"marcador": null,
-"gano_local": null
+"marcador": "28-14",
+"gano_local": true
 },
 {
 "id": "NFL|HOU|BAL|2026-11-29",
@@ -42,8 +42,8 @@
 "p_final": 0.7292,
 "pts_local": 26.9,
 "pts_visita": 19.3,
-"marcador": null,
-"gano_local": null
+"marcador": "26-23",
+"gano_local": true
 },
 {
 "id": "NFL|CIN|NO|2026-11-29",
@@ -57,8 +57,8 @@
 "p_final": 0.8167,
 "pts_local": 28.2,
 "pts_visita": 20.0,
-"marcador": null,
-"gano_local": null
+"marcador": "19-9",
+"gano_local": true
 },
 {
 "id": "NFL|IND|NYG|2026-11-29",
@@ -72,8 +72,8 @@
 "p_final": 0.3076,
 "pts_local": 21.4,
 "pts_visita": 24.5,
-"marcador": null,
-"gano_local": null
+"marcador": "30-34",
+"gano_local": false
 },
 {
 "id": "NFL|JAX|TEN|2026-11-29",
@@ -87,8 +87,8 @@
 "p_final": 0.8917,
 "pts_local": 31.7,
 "pts_visita": 15.5,
-"marcador": null,
-"gano_local": null
+"marcador": "37-20",
+"gano_local": true
 },
 {
 "id": "NFL|MIA|NYJ|2026-11-29",
@@ -102,8 +102,8 @@
 "p_final": 0.2823,
 "pts_local": 21.1,
 "pts_visita": 22.5,
-"marcador": null,
-"gano_local": null
+"marcador": "12-23",
+"gano_local": false
 },
 {
 "id": "NFL|LAC|NE|2026-11-29",
