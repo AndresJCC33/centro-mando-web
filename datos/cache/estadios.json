@@ -252,5 +252,83 @@
 -63.87,
 "Porlamar",
 "Venezuela"
+],
+"Santa Clara|USA": [
+37.354,
+-121.955,
+"Santa Clara",
+"Estados Unidos"
+],
+"Granada|Spain": [
+37.188,
+-3.607,
+"Granada",
+"España"
+],
+"Palma de Mallorca|Spain": [
+39.569,
+2.65,
+"Palma de Mallorca",
+"España"
+],
+"La Línea de la Concepción|Spain": [
+36.168,
+-5.348,
+"La Línea de la Concepción",
+"España"
+],
+"Almería|Spain": [
+36.838,
+-2.46,
+"Almería",
+"España"
+],
+"Freiburg im Breisgau|Germany": [
+48.024,
+7.832,
+"Landeplatz Freiburg im Breisgau",
+"Alemania"
+],
+"Arezzo|Italy": [
+43.463,
+11.881,
+"Arezzo",
+"Italia"
+],
+"Catanzaro|Italy": [
+38.882,
+16.601,
+"Catanzaro",
+"Italia"
+],
+"Rotterdam|Netherlands": [
+51.922,
+4.479,
+"Rotterdam",
+"Holanda"
+],
+"Silkeborg|Denmark": [
+56.17,
+9.545,
+"Silkeborg",
+"Dinamarca"
+],
+"Athens|Greece": [
+37.984,
+23.728,
+"Atenas",
+"Grecia"
+],
+"Crete|Greece": [
+35.205,
+24.903,
+"Crete",
+"Grecia"
+],
+"Rosario|Argentina": [
+-32.947,
+-60.639,
+"Rosario",
+"Argentina"
 ]
 }
