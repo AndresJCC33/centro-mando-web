@@ -37,6 +37,59 @@ def _k(nombre, dep):
     return None
 
 
+# mercado «Total X» (más/menos) del juego completo: sirve de ancla para saber qué serie «X o más» es la buena
+TOTALES = {"total points": "pts", "total rebounds": "reb", "total assists": "ast", "total 3-point field goals": "tpm",
+           "total points, rebounds, and assists": "pra"}
+
+
+def _anclas(items, dep):
+    """{(pid, k): (línea, [cuotas])} del mercado más/menos del juego completo (solo NBA y NCAAB)."""
+    out = {}
+    if dep not in ("NBA", "NCAAB"):
+        return out
+    for it in items:
+        k = TOTALES.get(it.get("type", {}).get("name", "").lower().strip())
+        if not k or not it.get("athlete"):
+            continue
+        try:
+            ln = float((it["odds"].get("total") or {}).get("value"))
+            dec = float((it["odds"].get("decimal") or {}).get("value"))
+        except (TypeError, ValueError, KeyError):
+            continue
+        pid = it["athlete"]["$ref"].split("/athletes/")[1].split("?")[0]
+        a = out.setdefault((pid, k), (ln, []))
+        if a[0] == ln:
+            a[1].append(dec)
+    return out
+
+
+def _depurar(mejor, anclas):
+    """Quita las cuotas que no pueden ser del juego completo:
+    · la cuota de «X o más» tiene que subir con X: si una línea más alta paga menos, la de abajo es de otra serie;
+    · si hay mercado más/menos, «L+½ o más» tiene que parecerse a esas cuotas (±25 %); si no, se descarta todo ese jugador-estadística."""
+    grupos = {}
+    for clave, v in mejor.items():
+        pid, k, linea = clave.split("|")
+        grupos.setdefault((pid, k), []).append((float(linea), clave, v))
+    out = {}
+    for (pid, k), xs in grupos.items():
+        xs.sort()
+        buenos, minimo = [], float("inf")
+        for linea, clave, v in reversed(xs):
+            if v[0] < minimo:
+                buenos.append((linea, clave, v))
+                minimo = v[0]
+        a = anclas.get((pid, k))
+        if a:
+            ln, cuotas = a
+            en = [v for linea, _, v in buenos if linea == ln]
+            if en and not any(abs(en[0][0] / c - 1) <= 0.25 for c in cuotas):
+                continue
+        for _, clave, v in buenos:
+            out[clave] = v
+    return out
+
+
 def _ini(x):
     return datetime.fromisoformat(x["inicio"].replace("Z", "+00:00"))
 
@@ -109,6 +162,7 @@ def capturar(ahora, horas=14):
                 continue   # el umbral de la cuota y el del mercado no coinciden: dato dudoso
             if clave not in mejor or dec < mejor[clave][0]:
                 mejor[clave] = (dec, nos)
+        mejor = _depurar(mejor, _anclas(d.get("items", []), x["deporte"]))
         for clave, (dec, nos) in mejor.items():
             fila = g["l"].get(clave)
             reg = [ahora.isoformat(timespec="minutes"), dec, nos[2] if nos else None]
