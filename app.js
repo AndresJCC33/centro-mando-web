@@ -1232,6 +1232,37 @@
   let mhTope = 40;
   // ---------------------------------------------------------------- Historial del motor: lista de todos los juegos
   let mhFiltro = 'todos';   // todos | pick | sin
+  let mhLiga = '';          // '' = todas
+  let mhDia = '';           // '' = todos, si no AAAA-MM-DD (Caracas)
+  const diaCcs = (iso) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Caracas' });
+  const mhPasa = (x) => (!mhLiga || x.liga === mhLiga) && (!mhDia || diaCcs(x.inicio) === mhDia);
+  const filtrosMH = (caja) => {
+    const base = (AH.juegos || []).filter((x) => dep === 'Todos' || x.deporte === dep);
+    const caj = el('div', 'mh-filtros');
+    const sel = (etq, opciones, valor, cambiar) => {
+      const l = el('label', 'mh-sel');
+      l.append(el('span', '', etq));
+      const s2 = el('select');
+      for (const [v, t] of opciones) { const o = el('option', '', t); o.value = v; if (v === valor) o.selected = true; s2.append(o); }
+      s2.addEventListener('change', () => { cambiar(s2.value); mhTope = 40; pintarMotorHist(); });
+      l.append(s2);
+      return l;
+    };
+    const cuenta = (f) => base.filter(f).length;
+    const ligas = [...new Set(base.map((x) => x.liga))].sort((a, b) => cuenta((x) => x.liga === b) - cuenta((x) => x.liga === a));
+    if (mhLiga && !ligas.includes(mhLiga)) mhLiga = '';
+    const dias = [...new Set(base.map((x) => diaCcs(x.inicio)))].sort().reverse();
+    if (mhDia && !dias.includes(mhDia)) mhDia = '';
+    caj.append(sel('Liga', [['', `Todas (${base.length})`], ...ligas.map((lg) => [lg, `${bandera(lg)} ${lg} (${cuenta((x) => x.liga === lg)})`])], mhLiga, (v) => { mhLiga = v; }),
+      sel('Día', [['', 'Todos los días'], ...dias.map((d2) => [d2, `${F.dia(d2 + 'T12:00-04:00')} (${cuenta((x) => diaCcs(x.inicio) === d2)})`])], mhDia, (v) => { mhDia = v; }));
+    if (mhLiga || mhDia) {
+      const b = el('button', 'mh-limpiar', 'Quitar filtros'); b.type = 'button';
+      b.addEventListener('click', () => { mhLiga = ''; mhDia = ''; mhTope = 40; pintarMotorHist(); });
+      caj.append(b);
+    }
+    caja.append(caj);
+    if (mhLiga || mhDia) caja.append(el('p', 'nota', 'Los números de arriba son del total; la lista y los cuadros de abajo usan el filtro.'));
+  };
   let mhEstado = 'jugados'; // jugados | pendientes
   const resultadoPick = (x) => {
     // califica el pick de la foto con el marcador: 'G', 'P' o 'N' (push)
@@ -1246,7 +1277,7 @@
   };
   const probs = (x, p) => (x.tres ? p : [p[0], 1 - p[0]]);
   const listaMH = (caja) => {
-    const base = (AH.juegos || []).filter((x) => dep === 'Todos' || x.deporte === dep);
+    const base = (AH.juegos || []).filter((x) => (dep === 'Todos' || x.deporte === dep) && mhPasa(x));
     const jugados = base.filter((x) => x.res);
     const hace6 = Date.now() - 6 * 3600e3;   // sin marcador y empezado hace rato = sin resultado todavía: no es «por jugarse»
     const pend = base.filter((x) => !x.res && new Date(x.inicio) > hace6).sort((a, b) => a.inicio.localeCompare(b.inicio));
@@ -1364,8 +1395,8 @@
     return o;
   };
   const tablasResumen = (caja) => {
-    const jug = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep));
-    if (!jug.length) return;
+    const jug = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep) && mhPasa(x));
+    if (!jug.length) { caja.append(el('p', 'vacio', 'No hay juegos jugados con estos filtros.')); return; }
     // filas: cada deporte; el fútbol se abre por liga
     const grupos = [];
     for (const d2 of DEP_ORDEN) {
@@ -1439,6 +1470,7 @@
     }
     if (R.margen) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
     caja.append(k);
+    filtrosMH(caja);
     listaMH(caja);
     // resumen por deporte (fútbol por liga) en tres cuadros: picks, solo análisis y todos
     tablasResumen(caja);

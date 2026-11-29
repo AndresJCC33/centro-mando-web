@@ -531,3 +531,9 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
   .mh-tabla td:first-child { min-width: 6.8rem; }
   .mh-tabla tr.mh-liga td:first-child { padding-left: 0.7rem; }
 }
+.mh-filtros { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin: 1rem 0 0.3rem; }
+.mh-sel { display: grid; gap: 0.2rem; flex: 1 1 9rem; min-width: 0; }
+.mh-sel span { font-size: 0.72rem; color: var(--tinta-suave); }
+.mh-sel select { width: 100%; background: var(--panel); color: var(--tinta); border: 1px solid var(--linea); border-radius: 8px; padding: 0.5rem 0.6rem; font: inherit; font-size: 0.85rem; }
+.mh-sel select:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.mh-limpiar { background: none; border: 1px solid var(--linea); color: var(--tinta-suave); border-radius: 8px; padding: 0.5rem 0.7rem; font: inherit; font-size: 0.8rem; cursor: pointer; }
