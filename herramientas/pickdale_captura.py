@@ -87,8 +87,9 @@ def capturar(ahora, horas=14):
                     sin_tipo.add(it["type"]["name"])
                 continue
             pid = it["athlete"]["$ref"].split("/athletes/")[1].split("?")[0]
-            umbral = (it.get("current") or {}).get("target", {}).get("value")
+            # el umbral va junto a la cuota en «odds.total» («20+»): «current.target» a veces queda viejo
             try:
+                umbral = float(str((it["odds"].get("total") or {}).get("value", "")).rstrip("+"))
                 dec = float((it["odds"].get("decimal") or {}).get("value") or 0)
             except (TypeError, ValueError):
                 continue
@@ -97,6 +98,8 @@ def capturar(ahora, horas=14):
             linea = float(umbral) - 0.5   # «20 o más» = más de 19.5
             nos = nuestro.get((pid, k, linea))
             clave = f"{pid}|{k}|{linea}"
+            if (it.get("current") or {}).get("target", {}).get("value") not in (None, umbral):
+                continue   # el umbral de la cuota y el del mercado no coinciden: dato dudoso
             fila = g["l"].get(clave)
             reg = [ahora.isoformat(timespec="minutes"), dec, nos[2] if nos else None]
             if fila is None:

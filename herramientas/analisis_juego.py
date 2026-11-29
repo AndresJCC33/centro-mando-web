@@ -1032,6 +1032,11 @@ def correr():
            "picks": picks[:300], "avisos": AVISOS}
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+    try:   # Pick Dale y Batacazo (lee lo que se acaba de escribir)
+        import pick_dale  # noqa: E402
+        pick_dale.correr()
+    except Exception as e:  # noqa: BLE001
+        print("pick dale:", type(e).__name__, e)
     print("análisis por juego:", {d: sum(j["deporte"] == d for j in juegos) for d in ("NFL", "NBA", "Fútbol", "LVBP", "NCAAB", "NCAAF", "NHL")},
           "| avisos:", AVISOS)
 
