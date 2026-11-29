@@ -66,7 +66,8 @@ def _anclas(items, dep):
 def _depurar(mejor, anclas):
     """Quita las cuotas que no pueden ser del juego completo:
     · la cuota de «X o más» tiene que subir con X: si una línea más alta paga menos, la de abajo es de otra serie;
-    · si hay mercado más/menos, «L+½ o más» tiene que parecerse a esas cuotas (±25 %); si no, se descarta todo ese jugador-estadística."""
+    · si hay mercado más/menos, «L+½ o más» tiene que parecerse a esas cuotas (±25 %); si no, se descarta todo ese jugador-estadística;
+    · en NBA/NCAAB, sin ese más/menos tampoco se usa."""
     grupos = {}
     for clave, v in mejor.items():
         pid, k, linea = clave.split("|")
@@ -80,6 +81,8 @@ def _depurar(mejor, anclas):
                 buenos.append((linea, clave, v))
                 minimo = v[0]
         a = anclas.get((pid, k))
+        if anclas and not a:
+            continue   # en NBA/NCAAB sin más/menos del jugador la casa lo ve fuera de lo normal (minutos, lesión): no se usa
         if a:
             ln, cuotas = a
             en = [v for linea, _, v in buenos if linea == ln]

@@ -133,9 +133,9 @@ def candidatos_jugador(ahora):
                     continue
                 ev = p * dec - 1
                 # diferencias enormes con la casa casi siempre son un dato malo (no ventaja): se descartan
-                if EV_JUG <= ev <= 0.30 and C_MIN <= dec <= C_MAX and abs(p - 1 / dec) <= 0.15:
+                if EV_JUG <= ev <= 0.20 and C_MIN <= dec <= C_MAX and abs(p - 1 / dec) <= 0.10:
                     filas.append((ev, clave, l, dec, p, k, float(linea)))
-            for ev, clave, l, dec, p, k, linea in sorted(filas, reverse=True)[:2]:   # como mucho 2 por juego
+            for ev, clave, l, dec, p, k, linea in sorted(filas, reverse=True)[:1]:   # como mucho 1 por juego
                 umbral = int(linea + 0.5)
                 out.append({"id": f"J|{gid}|{clave}", "juego": None, "espn": gid, "deporte": g["deporte"], "liga": g["deporte"], "inicio": g["inicio"],
                             "sin_hora": False, "local": g["local"], "visita": g["visita"], "cat": "dale", "tipo": "jugador",
@@ -145,7 +145,7 @@ def candidatos_jugador(ahora):
                                         "Estadística con buena calibración en la prueba y jugador sin bajas.",
                                         "En prueba desde el 29-nov: se mide pick por pick en el historial."]})
     out.sort(key=lambda x: -x["ev"])
-    return out[:12]
+    return out[:6]
 
 
 def resultados():

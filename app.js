@@ -1878,6 +1878,7 @@
   let PD = null;             // Pick Dale y Batacazo (datos/pick_dale.json)
   let pkCat = 'dale';        // resultados: dale | pick | bata
   const TIPO_PD = { precio: 'Precio', viento: 'Viento', jugador: 'Jugador' };
+  const tipoEtq = (x) => (x.tipo === 'jugador' ? 'Jugador · en prueba' : TIPO_PD[x.tipo] || x.tipo);
   const pdLista = () => (PD && PD.hist ? Object.values(PD.hist) : []);
   // tarjeta de juego para un pick de jugador (no trae id de tarjeta): por equipos y día
   const juegoDePD = (x) => {
@@ -1891,7 +1892,7 @@
     cab.append(el('span', '', `${bandera(x.liga)} ${x.liga}`), el('span', '', x.sin_hora ? F.dia(String(x.inicio).slice(0, 10)) : hora_(x.inicio)));
     c.append(cab);
     const pt = el('div', 'pk-partido');
-    pt.append(document.createTextNode(`${x.visita} @ ${x.local} `), el('span', 'pk-tipo', TIPO_PD[x.tipo] || x.tipo));
+    pt.append(document.createTextNode(`${x.visita} @ ${x.local} `), el('span', 'pk-tipo', tipoEtq(x)));
     c.append(pt);
     c.append(el('div', 'pk-sel', x.apuesta));
     const cifras = el('dl', 'pk-cifras');
@@ -1947,7 +1948,7 @@
     cd.append(explicacion('Cuotas de 1.70 a 4.00 (nada de favoritos a −500) donde la ventaja sale de algo que la casa no está viendo. Cómo se eligen:', [
       'Precio: una casa paga al menos 3 % más que el precio justo de Pinnacle y el motor no dice lo contrario (ni hay bajas graves de ese lado). Se toma al primer precio; si Pinnacle se mueve más de 1 punto en contra, se retira y no cuenta.',
       'Viento (NFL): estadio abierto con viento pronosticado de 10 a 19 mph → baja del total. Desde 2010: 953 juegos, la baja acertó 55,9 % (+8,9 % con la cuota de cierre).',
-      'Jugador (en prueba): nuestra probabilidad contra las líneas «X o más» de DraftKings, solo en estadísticas que el modelo calibra bien y con el jugador sin bajas. Como mucho 2 por juego.',
+      'Jugador (en prueba): nuestra probabilidad contra las líneas «X o más» de DraftKings (8 a 20 % de valor), solo en estadísticas que el modelo calibra bien, con el jugador sin bajas y con mercado normal de más/menos. Como mucho 1 por juego y 6 en total.',
       'Prueba con los datos de la página (26 al 29 de noviembre): 23 apuestas por precio, −0,7 u, pero en 21 de 21 la cuota tomada le ganó al cierre (+7,5 % en promedio). La muestra todavía es chica: el récord de abajo dirá.',
     ]));
     const gd = el('div', 'pk-rejilla');
