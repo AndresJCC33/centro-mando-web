@@ -38,6 +38,8 @@ ST = {
     "sog": ("Tiros a puerta", "c"), "hpts": ("Puntos (G+A)", "c"), "sv": ("Atajadas", "c"),
     "tiros": ("Tiros", "c"), "arco": ("Tiros al arco", "c"), "faltas": ("Faltas", "c"),
     "hits": ("Hits", "c"), "tb": ("Bases totales", "c"), "k_p": ("Ponches del abridor", "c"),
+    "hrr": ("Hits + carreras + impulsadas", "c"), "runs": ("Carreras anotadas", "c"), "rbi": ("Carreras impulsadas", "c"),
+    "outs": ("Outs del abridor", "c"),
     "e_corners": ("Córners del partido", "c"), "e_amarillas": ("Tarjetas amarillas del partido", "c"),
     "e_faltas": ("Faltas del partido", "c"), "e_arco": ("Tiros al arco del partido", "c"),
 }
@@ -99,6 +101,9 @@ def _valor(dep, st, k):
         return None if any(v is None for v in a) else sum(a)
     if k == "hpts":
         return _f(st.get("pts"))
+    if k == "hrr":
+        a = [_f(st.get(x)) for x in ("hits", "runs", "rbi")]
+        return None if any(v is None for v in a) else sum(a)
     return _f(st.get(k))
 
 
@@ -173,12 +178,12 @@ def historia(L, tid, antes=None):
     for i, (f, eid, riv) in enumerate(js):
         cj = L.caja(eid, tid)
         for pid, nom, pos, tit, st in cj["pl"]:
-            h = out.setdefault(pid, {"nombre": nom, "pos": "" if pos == "SUB" else pos, "apar": [], "dnp": []})
+            h = out.setdefault(pid, {"pid": pid, "nombre": nom, "pos": "" if pos == "SUB" else pos, "apar": [], "dnp": []})
             h["apar"].append((i, st, tit))
             if pos and pos != "SUB":   # en fútbol «SUB» es «entró de cambio», no una posición
                 h["pos"] = pos
         for pid, nom, motivo in cj.get("dnp") or []:
-            h = out.setdefault(pid, {"nombre": nom, "pos": "", "apar": [], "dnp": []})
+            h = out.setdefault(pid, {"pid": pid, "nombre": nom, "pos": "", "apar": [], "dnp": []})
             h["dnp"].append((i, motivo))
     for h in out.values():
         h["n_eq"] = len(js)
@@ -295,6 +300,8 @@ def validar(L, M, stats_por_rol, n_max=4000):
                 if not hh:
                     continue
                 for k in stats_por_rol(L.dep, pos, hh):
+                    if len(pares[k]) >= n_max:   # tope por estadística (las raras, como los abridores, siguen sumando)
+                        continue
                     x = _valor(L.dep, st, k)
                     if x is None:
                         continue
@@ -307,7 +314,7 @@ def validar(L, M, stats_por_rol, n_max=4000):
                     vals = [_valor(L.dep, s2, k) for _, s2, _ in hh["apar"]]
                     vals = [v for v in vals if v is not None]
                     simple[k].append(abs(sum(vals) / len(vals) - x))
-        if sum(len(v) for v in pares.values()) > n_max * 3:
+        if len(pares) >= 3 and min(len(v) for v in pares.values()) >= n_max:
             break
     return pares, simple
 
@@ -380,7 +387,7 @@ def stats_por_rol(dep, pos, hh):
     if dep == "Fútbol":
         return [] if (hh.get("pos") == "G" or pos == "G") else ["tiros", "arco", "faltas"]
     if dep == "LVBP":
-        return ["k_p"] if (hh.get("pos") == "P" or pos == "P") else ["hits", "tb"]
+        return ["k_p", "outs"] if (hh.get("pos") == "P" or pos == "P") else ["hits", "tb", "hrr", "runs", "rbi"]
     return []
 
 
@@ -762,10 +769,10 @@ def props_equipo(L, M, h, js, riv, Q, bajas, cl, abridor=None):
     elif dep == "LVBP":
         cand = [x for x in h.values() if ok(x) and x.get("pos") != "P" and any(i >= n - 2 for i, _, _ in x["apar"])
                 and sum(1 for _, _, t in x["apar"] if t) >= max(MIN_APARICIONES, 0.6 * n)]
-        elegidos = [(x, ["hits", "tb"]) for x in sorted(cand, key=lambda x: -_prom(x, "hits"))[:5]]
+        elegidos = [(x, ["hits", "tb", "hrr", "runs", "rbi"]) for x in sorted(cand, key=lambda x: -_prom(x, "hits"))[:5]]
         a = h.get(str(abridor[0])) if abridor else None
         if a and sum(1 for _, _, t in a["apar"] if t) >= MIN_APARICIONES:
-            elegidos.insert(0, (a, ["k_p"]))
+            elegidos.insert(0, (a, ["k_p", "outs"]))
     else:
         cand = [x for x in h.values() if ok(x) and x.get("pos") != "G"
                 and sum(1 for _, _, t in x["apar"] if t) >= MIN_APARICIONES]
@@ -780,11 +787,11 @@ def props_equipo(L, M, h, js, riv, Q, bajas, cl, abridor=None):
                         e[1].append("faltas")
     out = []
     for x, ks in elegidos:
-        fila = {"jugador": x["nombre"], "pos": rol(dep, x) if dep in AMER else (x.get("pos") or ""), "n": len(x["apar"]),
+        fila = {"pid": x.get("pid"), "jugador": x["nombre"], "pos": rol(dep, x) if dep in AMER else (x.get("pos") or ""), "n": len(x["apar"]),
                 "clave": any(_n(h[p]["nombre"]) == _n(x["nombre"]) for p in cl), "stats": []}
         if dep == "NHL" and ks == ["sv"]:
             fila["nota"] = "portero del último partido: confirma que sea titular"
-        if dep == "LVBP" and ks == ["k_p"]:
+        if dep == "LVBP" and "k_p" in ks:
             tit = sum(1 for _, _, t in x["apar"] if t)
             fila["pos"] = "Abridor"
             fila["nota"] = f"abridor anunciado · {tit} aperturas en los últimos {n} juegos del equipo"
@@ -938,7 +945,8 @@ def armar(cache, js, ahora, errores=None):
                 lados[lado]["abridor"] = (j.get("abr_" + lado) or [None, None])[1]
         salida.append({"id": j["id"], "deporte": j["deporte"], "liga": j["liga"], "inicio": j["inicio"],
                        "local": j.get("n_local") or j["local"], "visita": j.get("n_visita") or j["visita"],
-                       "espn": [j["local"], j["visita"]], "unido": bool(j.get("n_local")), **lados, "equipo": eq})
+                       "espn": [j["local"], j["visita"]], "unido": bool(j.get("n_local")), "ruta": j["ruta"], "tl": j["tl"], "tv": j["tv"],
+                       **lados, "equipo": eq})
     doc = {"generado": ahora.astimezone(CARACAS).isoformat(timespec="minutes"), "juegos": salida,
            "calidad": CAL, "avisos": errores[:20]}
     with open(SALIDA, "w", encoding="utf-8") as fh:

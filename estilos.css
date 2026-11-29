@@ -541,3 +541,8 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .mh-tabla tr.mh-clic td:first-child { text-decoration: underline; text-decoration-color: #3a3f4c; text-underline-offset: 3px; }
 .mh-tabla tr.mh-clic:hover, .mh-tabla tr.mh-clic:focus-visible { background: #15171c; outline: none; }
 #mh-lista-tit { scroll-margin-top: 7rem; }
+.mh-vista { margin: 0 0 0.8rem; }
+.mh-al td { vertical-align: top; }
+.mh-al td b { display: block; font-weight: 600; }
+.mh-al-k { display: block; font-size: 0.7rem; color: var(--tinta-suave); }
+.mh-al td.pos { color: var(--gana); } .mh-al td.neg { color: var(--pierde); }

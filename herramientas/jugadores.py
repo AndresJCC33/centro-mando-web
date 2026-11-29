@@ -56,4 +56,9 @@ if __name__ == "__main__":
     else:
         import jugadores_modelo as JM  # noqa: E402
         cache, js, err = recolectar(ahora)
-        JM.armar(cache, js, ahora, err)
+        doc = JM.armar(cache, js, ahora, err)
+        try:   # historial de altas y bajas: foto previa y calificación con el boxscore
+            import props_historial as PH  # noqa: E402
+            PH.correr(doc, ahora)
+        except Exception as e:  # noqa: BLE001
+            print("historial de props:", type(e).__name__, e)
