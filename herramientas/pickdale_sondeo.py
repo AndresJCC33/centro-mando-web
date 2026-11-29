@@ -14,10 +14,15 @@ it = d["items"]
 print(json.dumps(it[0], indent=0)[:1200])
 print("tipos:", collections.Counter(x["type"]["name"] for x in it).most_common(40))
 # pares: mismos atleta/tipo/línea
+it = [x for x in it if x.get("athlete")]
 k = collections.Counter((x["athlete"]["$ref"].split("/athletes/")[1].split("?")[0], x["type"]["name"], (x.get("current") or {}).get("target", {}).get("value")) for x in it)
 print("grupos por (atleta,tipo,línea):", collections.Counter(k.values()))
-for x in it[:6]:
-    print({kk: x.get(kk) for kk in x if kk not in ("competition", "provider", "athlete")})
+par = [x for x in it if x["type"]["name"] == "Total Points"][:4]
+for x in par:
+    print(x["athlete"]["$ref"].split("/athletes/")[1][:8], {kk: x.get(kk) for kk in x if kk not in ("competition", "provider", "athlete")})
+mil = [x for x in it if x["type"]["name"] == "Points Milestones"][:3]
+for x in mil:
+    print("MILESTONE", x["athlete"]["$ref"].split("/athletes/")[1][:8], {kk: x.get(kk) for kk in x if kk not in ("competition", "provider", "athlete")})
 # ---- B. NFL nflverse: clima, descanso
 g = pd.read_csv(io.StringIO(get("https://github.com/nflverse/nfldata/raw/master/data/games.csv").text))
 g = g[(g.season >= 2015) & g.result.notna() & g.total_line.notna()]
