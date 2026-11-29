@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T18:30+00:00"
+"actualizado": "2026-11-29T19:40+00:00"
 },
 {
 "id": "NFL|SF|SEA|2026-11-29|Over 40.5",
@@ -61,7 +61,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-29T17:52+00:00",
-"actualizado": "2026-11-29T18:30+00:00"
+"actualizado": "2026-11-29T19:40+00:00"
 },
 {
 "id": "NFL|CIN|NO|2026-11-29|New Orleans Saints gana",
@@ -119,9 +119,9 @@
 "311",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.5,
+"marcador": "89-80",
 "guardado": "2026-11-29T14:31+00:00",
 "actualizado": "2026-11-29T16:30+00:00"
 },
@@ -150,9 +150,9 @@
 "Man City",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 2.94,
+"marcador": "2-2",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-29T15:45+00:00"
 },
