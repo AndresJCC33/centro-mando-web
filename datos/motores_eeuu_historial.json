@@ -172,11 +172,11 @@
 "partido": "Sacramento State Hornets @ Hawaii Rainbow Warriors",
 "k_local": "Hawai'i",
 "k_visita": "Sacramento State",
-"p_motor": 0.8692,
+"p_motor": 0.8695,
 "p_mercado": 0.8361,
 "p_final": 0.8361,
 "pts_local": 32.4,
-"pts_visita": 14.5,
+"pts_visita": 14.4,
 "marcador": null,
 "gano_local": null
 },
@@ -192,8 +192,8 @@
 "p_final": 0.3702,
 "pts_local": 23.4,
 "pts_visita": 27.7,
-"marcador": null,
-"gano_local": null
+"marcador": "10-17",
+"gano_local": false
 },
 {
 "id": "NCAAF|Miami|Boston College|2026-11-28",
@@ -207,8 +207,8 @@
 "p_final": 0.9567,
 "pts_local": 41.5,
 "pts_visita": 12.8,
-"marcador": null,
-"gano_local": null
+"marcador": "45-11",
+"gano_local": true
 },
 {
 "id": "NCAAF|Charlotte|Navy|2026-11-28",
@@ -222,8 +222,8 @@
 "p_final": 0.1247,
 "pts_local": 20.5,
 "pts_visita": 35.3,
-"marcador": null,
-"gano_local": null
+"marcador": "26-28",
+"gano_local": false
 },
 {
 "id": "NCAAF|Georgia Southern|Louisiana Tech|2026-11-28",
@@ -237,8 +237,8 @@
 "p_final": 0.5317,
 "pts_local": 26.9,
 "pts_visita": 26.7,
-"marcador": null,
-"gano_local": null
+"marcador": "41-3",
+"gano_local": true
 },
 {
 "id": "NCAAF|Kentucky|Louisville|2026-11-28",
@@ -252,8 +252,8 @@
 "p_final": 0.4307,
 "pts_local": 25.6,
 "pts_visita": 30.6,
-"marcador": null,
-"gano_local": null
+"marcador": "24-21",
+"gano_local": true
 },
 {
 "id": "NCAAF|Ohio State|Michigan|2026-11-28",
@@ -267,8 +267,8 @@
 "p_final": 0.7833,
 "pts_local": 32.0,
 "pts_visita": 14.3,
-"marcador": null,
-"gano_local": null
+"marcador": "45-0",
+"gano_local": true
 },
 {
 "id": "NCAAF|North Carolina|NC State|2026-11-28",
@@ -282,8 +282,8 @@
 "p_final": 0.6639,
 "pts_local": 29.7,
 "pts_visita": 22.6,
-"marcador": null,
-"gano_local": null
+"marcador": "35-6",
+"gano_local": true
 },
 {
 "id": "NCAAF|Syracuse|Notre Dame|2026-11-28",
@@ -297,8 +297,8 @@
 "p_final": 0.0432,
 "pts_local": 15.4,
 "pts_visita": 39.2,
-"marcador": null,
-"gano_local": null
+"marcador": "17-52",
+"gano_local": false
 },
 {
 "id": "NCAAF|Wyoming|UConn|2026-11-28",
@@ -312,8 +312,8 @@
 "p_final": 0.3986,
 "pts_local": 23.7,
 "pts_visita": 27.0,
-"marcador": null,
-"gano_local": null
+"marcador": "10-17",
+"gano_local": false
 },
 {
 "id": "NCAAF|Northwestern|Illinois|2026-11-28",
@@ -327,8 +327,8 @@
 "p_final": 0.6377,
 "pts_local": 28.9,
 "pts_visita": 21.0,
-"marcador": null,
-"gano_local": null
+"marcador": "31-17",
+"gano_local": true
 },
 {
 "id": "NCAAF|Arkansas|LSU|2026-11-28",
@@ -342,8 +342,8 @@
 "p_final": 0.1476,
 "pts_local": 19.3,
 "pts_visita": 31.5,
-"marcador": null,
-"gano_local": null
+"marcador": "10-25",
+"gano_local": false
 },
 {
 "id": "NCAAF|East Carolina|Florida Atlantic|2026-11-28",
@@ -357,8 +357,8 @@
 "p_final": 0.5225,
 "pts_local": 30.2,
 "pts_visita": 27.5,
-"marcador": null,
-"gano_local": null
+"marcador": "16-42",
+"gano_local": false
 },
 {
 "id": "NCAAF|Western Kentucky|Kennesaw State|2026-11-28",
@@ -372,8 +372,8 @@
 "p_final": 0.3949,
 "pts_local": 26.6,
 "pts_visita": 28.1,
-"marcador": null,
-"gano_local": null
+"marcador": "31-35",
+"gano_local": false
 },
 {
 "id": "NCAAF|UL Monroe|Marshall|2026-11-28",
@@ -387,8 +387,8 @@
 "p_final": 0.3166,
 "pts_local": 24.0,
 "pts_visita": 28.3,
-"marcador": null,
-"gano_local": null
+"marcador": "17-27",
+"gano_local": false
 },
 {
 "id": "NCAAF|Old Dominion|Southern Miss|2026-11-28",
@@ -402,8 +402,8 @@
 "p_final": 0.665,
 "pts_local": 29.7,
 "pts_visita": 23.4,
-"marcador": null,
-"gano_local": null
+"marcador": "10-27",
+"gano_local": false
 },
 {
 "id": "NCAAF|Rice|Army|2026-11-28",
@@ -417,8 +417,8 @@
 "p_final": 0.3623,
 "pts_local": 20.8,
 "pts_visita": 30.0,
-"marcador": null,
-"gano_local": null
+"marcador": "17-35",
+"gano_local": false
 },
 {
 "id": "NCAAF|James Madison|Coastal Carolina|2026-11-28",
@@ -432,8 +432,8 @@
 "p_final": 0.8836,
 "pts_local": 37.4,
 "pts_visita": 18.3,
-"marcador": null,
-"gano_local": null
+"marcador": "66-10",
+"gano_local": true
 },
 {
 "id": "NCAAF|Colorado|UCF|2026-11-28",
@@ -447,8 +447,8 @@
 "p_final": 0.5371,
 "pts_local": 23.7,
 "pts_visita": 27.4,
-"marcador": null,
-"gano_local": null
+"marcador": "47-28",
+"gano_local": true
 },
 {
 "id": "NCAAF|Florida International|Sam Houston|2026-11-28",
@@ -462,8 +462,8 @@
 "p_final": 0.8094,
 "pts_local": 29.3,
 "pts_visita": 16.0,
-"marcador": null,
-"gano_local": null
+"marcador": "28-16",
+"gano_local": true
 },
 {
 "id": "NCAAF|Georgia State|Louisiana|2026-11-28",
@@ -477,8 +477,8 @@
 "p_final": 0.3525,
 "pts_local": 27.2,
 "pts_visita": 29.5,
-"marcador": null,
-"gano_local": null
+"marcador": "38-40",
+"gano_local": false
 },
 {
 "id": "NCAAF|Iowa State|Kansas State|2026-11-28",
@@ -492,8 +492,8 @@
 "p_final": 0.6554,
 "pts_local": 31.3,
 "pts_visita": 25.0,
-"marcador": null,
-"gano_local": null
+"marcador": "38-20",
+"gano_local": true
 },
 {
 "id": "NCAAF|Missouri State|Liberty|2026-11-28",
@@ -507,8 +507,8 @@
 "p_final": 0.108,
 "pts_local": 16.7,
 "pts_visita": 34.3,
-"marcador": null,
-"gano_local": null
+"marcador": "29-52",
+"gano_local": false
 },
 {
 "id": "NCAAF|Middle Tennessee|New Mexico State|2026-11-28",
@@ -522,8 +522,8 @@
 "p_final": 0.5949,
 "pts_local": 28.8,
 "pts_visita": 24.7,
-"marcador": null,
-"gano_local": null
+"marcador": "49-35",
+"gano_local": true
 },
 {
 "id": "NCAAF|Arkansas State|Troy|2026-11-28",
@@ -537,8 +537,8 @@
 "p_final": 0.6248,
 "pts_local": 26.5,
 "pts_visita": 22.6,
-"marcador": null,
-"gano_local": null
+"marcador": "21-7",
+"gano_local": true
 },
 {
 "id": "NCAAF|Clemson|South Carolina|2026-11-28",
@@ -832,11 +832,11 @@
 "partido": "Auburn Tigers @ Alabama Crimson Tide",
 "k_local": "Alabama",
 "k_visita": "Auburn",
-"p_motor": 0.8392,
+"p_motor": 0.8374,
 "p_mercado": 0.8666,
 "p_final": 0.8666,
 "pts_local": 34.2,
-"pts_visita": 18.4,
+"pts_visita": 18.5,
 "marcador": null,
 "gano_local": null
 },
@@ -847,7 +847,7 @@
 "partido": "Pittsburgh Panthers @ California Golden Bears",
 "k_local": "California",
 "k_visita": "Pittsburgh",
-"p_motor": 0.2078,
+"p_motor": 0.2072,
 "p_mercado": 0.2295,
 "p_final": 0.2295,
 "pts_local": 19.5,
@@ -862,7 +862,7 @@
 "partido": "Washington Huskies @ Oregon Ducks",
 "k_local": "Oregon",
 "k_visita": "Washington",
-"p_motor": 0.8087,
+"p_motor": 0.8072,
 "p_mercado": 0.8436,
 "p_final": 0.8436,
 "pts_local": 33.3,
@@ -877,10 +877,10 @@
 "partido": "Arizona State Sun Devils @ Arizona Wildcats",
 "k_local": "Arizona",
 "k_visita": "Arizona State",
-"p_motor": 0.81,
+"p_motor": 0.8093,
 "p_mercado": 0.7349,
 "p_final": 0.7349,
-"pts_local": 34.3,
+"pts_local": 34.2,
 "pts_visita": 20.2,
 "marcador": null,
 "gano_local": null
@@ -892,11 +892,11 @@
 "partido": "Nevada Wolf Pack @ UNLV Rebels",
 "k_local": "UNLV",
 "k_visita": "Nevada",
-"p_motor": 0.6384,
+"p_motor": 0.636,
 "p_mercado": 0.6639,
 "p_final": 0.6639,
-"pts_local": 26.8,
-"pts_visita": 21.2,
+"pts_local": 26.7,
+"pts_visita": 21.1,
 "marcador": null,
 "gano_local": null
 },
@@ -911,7 +911,7 @@
 "p_mercado": 0.5868,
 "p_final": 0.5868,
 "pts_local": 27.3,
-"pts_visita": 25.7,
+"pts_visita": 25.6,
 "marcador": null,
 "gano_local": null
 },
@@ -922,7 +922,7 @@
 "partido": "Texas State Bobcats @ Utah State Aggies",
 "k_local": "Utah State",
 "k_visita": "Texas State",
-"p_motor": 0.3195,
+"p_motor": 0.3188,
 "p_mercado": 0.2755,
 "p_final": 0.2755,
 "pts_local": 23.3,
@@ -937,7 +937,7 @@
 "partido": "Oregon State Beavers @ Fresno State Bulldogs",
 "k_local": "Fresno State",
 "k_visita": "Oregon State",
-"p_motor": 0.5695,
+"p_motor": 0.5687,
 "p_mercado": 0.573,
 "p_final": 0.573,
 "pts_local": 29.3,
@@ -2232,8 +2232,8 @@
 "p_final": 0.2651,
 "pts_local": 20.5,
 "pts_visita": 32.3,
-"marcador": null,
-"gano_local": null
+"marcador": "9-17",
+"gano_local": false
 },
 {
 "id": "NCAAF|Iowa|Nebraska|2026-11-27",
@@ -2247,8 +2247,8 @@
 "p_final": 0.6383,
 "pts_local": 26.3,
 "pts_visita": 18.8,
-"marcador": null,
-"gano_local": null
+"marcador": "31-7",
+"gano_local": true
 },
 {
 "id": "NCAAF|Ole Miss|Mississippi State|2026-11-27",
@@ -2262,8 +2262,8 @@
 "p_final": 0.892,
 "pts_local": 38.4,
 "pts_visita": 21.1,
-"marcador": null,
-"gano_local": null
+"marcador": "41-17",
+"gano_local": true
 },
 {
 "id": "NCAAF|Ohio|Toledo|2026-11-27",
@@ -2277,8 +2277,8 @@
 "p_final": 0.4015,
 "pts_local": 24.6,
 "pts_visita": 28.1,
-"marcador": null,
-"gano_local": null
+"marcador": "31-34",
+"gano_local": false
 },
 {
 "id": "NCAAF|UTSA|Tulsa|2026-11-27",
@@ -2292,8 +2292,8 @@
 "p_final": 0.4813,
 "pts_local": 28.9,
 "pts_visita": 26.7,
-"marcador": null,
-"gano_local": null
+"marcador": "28-22",
+"gano_local": true
 },
 {
 "id": "NCAAF|South Alabama|App State|2026-11-27",
@@ -2307,8 +2307,8 @@
 "p_final": 0.5848,
 "pts_local": 31.0,
 "pts_visita": 25.1,
-"marcador": null,
-"gano_local": null
+"marcador": "20-13",
+"gano_local": true
 },
 {
 "id": "NCAAF|Florida State|Florida|2026-11-27",
@@ -2322,8 +2322,8 @@
 "p_final": 0.3123,
 "pts_local": 26.6,
 "pts_visita": 28.7,
-"marcador": null,
-"gano_local": null
+"marcador": "10-26",
+"gano_local": false
 },
 {
 "id": "NCAAF|Memphis|Temple|2026-11-27",
@@ -2337,8 +2337,8 @@
 "p_final": 0.8929,
 "pts_local": 40.2,
 "pts_visita": 19.7,
-"marcador": null,
-"gano_local": null
+"marcador": "31-35",
+"gano_local": false
 },
 {
 "id": "NCAAF|San José State|North Dakota State|2026-11-27",
@@ -2352,8 +2352,8 @@
 "p_final": 0.2411,
 "pts_local": 18.3,
 "pts_visita": 26.6,
-"marcador": null,
-"gano_local": null
+"marcador": "31-38",
+"gano_local": false
 },
 {
 "id": "NCAAF|New Mexico|Air Force|2026-11-27",
@@ -2367,8 +2367,8 @@
 "p_final": 0.709,
 "pts_local": 29.2,
 "pts_visita": 20.8,
-"marcador": null,
-"gano_local": null
+"marcador": "42-19",
+"gano_local": true
 },
 {
 "id": "NCAAF|Wisconsin|Minnesota|2026-11-27",
@@ -2382,8 +2382,8 @@
 "p_final": 0.747,
 "pts_local": 28.8,
 "pts_visita": 15.2,
-"marcador": null,
-"gano_local": null
+"marcador": "28-5",
+"gano_local": true
 },
 {
 "id": "NCAAF|Texas A&M|Texas|2026-11-27",
@@ -2397,8 +2397,8 @@
 "p_final": 0.1914,
 "pts_local": 18.0,
 "pts_visita": 28.6,
-"marcador": null,
-"gano_local": null
+"marcador": "6-16",
+"gano_local": false
 },
 {
 "id": "NCAAF|Utah|West Virginia|2026-11-27",
@@ -2412,8 +2412,8 @@
 "p_final": 0.9464,
 "pts_local": 43.6,
 "pts_visita": 19.4,
-"marcador": null,
-"gano_local": null
+"marcador": "52-28",
+"gano_local": true
 },
 {
 "id": "NCAAB|2752|258|2026-11-27",
