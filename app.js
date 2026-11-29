@@ -1261,7 +1261,7 @@
       caj.append(b);
     }
     caja.append(caj);
-    if (mhLiga || mhDia) caja.append(el('p', 'nota', 'Los números de arriba son del total; la lista y los cuadros de abajo usan el filtro.'));
+    caja.append(el('p', 'nota', (mhLiga || mhDia) ? 'Los cuadros y la lista usan el filtro; los «Totales» son de todo el historial. Toca una liga en los cuadros para ver sus juegos.' : 'Toca una liga en los cuadros para ver sus juegos.'));
   };
   let mhEstado = 'jugados'; // jugados | pendientes
   const resultadoPick = (x) => {
@@ -1284,7 +1284,9 @@
     const fuente = mhEstado === 'jugados' ? jugados : pend;
     const conPick = (x) => x.apostar && x.mejor;
     const lista = fuente.filter((x) => mhFiltro === 'todos' || (mhFiltro === 'pick' ? conPick(x) : !conPick(x)));
-    caja.append(el('h3', 'pk-tit', 'Juegos evaluados por el motor'));
+    const tl = el('h3', 'pk-tit', mhLiga ? `Juegos evaluados · ${mhLiga}` : 'Juegos evaluados por el motor');
+    tl.id = 'mh-lista-tit';
+    caja.append(tl);
     const seg = el('div', 'pj-seg mh-seg');
     for (const [v, t] of [['jugados', `Jugados (${jugados.length})`], ['pendientes', `Por jugarse (${pend.length})`]]) {
       const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhEstado));
@@ -1406,8 +1408,11 @@
         grupos.push({ nom: 'Fútbol (todas)', xs, total: true });
         const ligas = [...new Set(xs.map((x) => x.liga))];
         ligas.sort((a2, b2) => xs.filter((x) => x.liga === b2).length - xs.filter((x) => x.liga === a2).length);
-        for (const lg of ligas) grupos.push({ nom: `${bandera(lg)} ${lg.split(' · ').pop()}`, xs: xs.filter((x) => x.liga === lg), liga: true });
-      } else grupos.push({ nom: d2, xs });
+        for (const lg of ligas) grupos.push({ nom: `${bandera(lg)} ${lg.split(' · ').pop()}`, xs: xs.filter((x) => x.liga === lg), liga: true, clave: lg });
+      } else {
+        const ls = [...new Set(xs.map((x) => x.liga))];
+        grupos.push({ nom: d2, xs, clave: ls.length === 1 ? ls[0] : null });
+      }
     }
     if (dep === 'Todos') grupos.push({ nom: 'Total', xs: jug, total: true });
     const pctT = (a2, n) => (n ? pct0(a2 / n) : '—');
@@ -1424,8 +1429,22 @@
         const xs = g.xs.filter(filtro);
         if (!xs.length) continue;
         const o = statsGrupo(xs);
-        const tr = el('tr', g.total ? 'mh-total' : g.liga ? 'mh-liga' : '');
-        tr.append(el('td', '', g.nom));
+        const tr = el('tr', (g.total ? 'mh-total' : g.liga ? 'mh-liga' : '') + (g.clave ? ' mh-clic' : ''));
+        const td0 = el('td', '', g.nom);
+        tr.append(td0);
+        if (g.clave) {
+          // toca la liga: la lista de abajo queda con esa liga (y el día que ya esté elegido)
+          tr.tabIndex = 0;
+          tr.setAttribute('role', 'button');
+          tr.title = 'Ver los juegos de esta liga';
+          const ir = () => {
+            mhLiga = g.clave; mhTope = 40; pintarMotorHist();
+            const dest = $('#mh-lista-tit');
+            if (dest) dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          tr.addEventListener('click', ir);
+          tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
+        }
         for (const [, f, cl] of cols) tr.append(el('td', 'n ' + (cl ? cl(o) : ''), f(o)));
         tb.append(tr); filas += 1;
       }
@@ -1455,6 +1474,10 @@
       caja.append(el('p', 'vacio', 'Todavía no hay juegos calificados de este deporte.'));
       return;
     }
+    filtrosMH(caja);
+    // primero los cuadros por deporte y liga (picks, solo análisis, todos)
+    tablasResumen(caja);
+    caja.append(el('h3', 'pk-tit', 'Totales'));
     // KPIs
     const k = el('div', 'mh-kpis');
     const kpi = (t, v, d, cl = '') => { const b = el('div', 'mh-kpi ' + cl); b.append(el('span', 'mh-k-t', t), el('b', '', v), el('span', 'mh-k-d', d)); k.append(b); };
@@ -1470,10 +1493,7 @@
     }
     if (R.margen) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
     caja.append(k);
-    filtrosMH(caja);
     listaMH(caja);
-    // resumen por deporte (fútbol por liga) en tres cuadros: picks, solo análisis y todos
-    tablasResumen(caja);
     // calibración
     const cal = (dep !== 'Todos' && R.calibracion) ? R.calibracion : null;
     if (cal && cal.length) {
