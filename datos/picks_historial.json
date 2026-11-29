@@ -12,9 +12,9 @@
 "visita": "Vasco da Gama",
 "apuesta": "Atletico Mineiro",
 "casa": "Unibet (SE)",
-"cuota": 2.65,
-"p": 0.3892,
-"ev": 0.0314,
+"cuota": 2.43,
+"p": 0.4295,
+"ev": 0.0436,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -29,38 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T03:43+00:00"
-},
-{
-"id": "F|Real Sociedad|Sevilla|2026-11-29|Real Sociedad",
-"juego": "F|Real Sociedad|Sevilla|2026-11-29",
-"deporte": "Fútbol",
-"liga": "España · LaLiga",
-"inicio": "2026-11-29T16:00-04:00",
-"sin_hora": false,
-"partido": "Sevilla @ Real Sociedad",
-"local": "Real Sociedad",
-"visita": "Sevilla",
-"apuesta": "Real Sociedad",
-"casa": "1xBet",
-"cuota": 2.22,
-"p": 0.4736,
-"ev": 0.0514,
-"meta": {
-"m": "1x2",
-"lado": "l"
-},
-"res": [
-"F",
-"Sociedad",
-"Sevilla",
-"2026-11-29"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T03:43+00:00"
+"actualizado": "2026-11-29T14:31+00:00"
 },
 {
 "id": "F|Vitoria|Santos|2026-11-29|Vitoria",
@@ -73,10 +42,10 @@
 "local": "Vitoria",
 "visita": "Santos",
 "apuesta": "Vitoria",
-"casa": "Coolbet",
-"cuota": 3.15,
-"p": 0.3313,
-"ev": 0.0435,
+"casa": "Unibet (SE)",
+"cuota": 3.05,
+"p": 0.3476,
+"ev": 0.0602,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -91,7 +60,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T03:43+00:00"
+"actualizado": "2026-11-29T14:31+00:00"
 },
 {
 "id": "NFL|CIN|NO|2026-11-29|New Orleans Saints gana",
@@ -104,10 +73,10 @@
 "local": "Cincinnati Bengals",
 "visita": "New Orleans Saints",
 "apuesta": "New Orleans Saints gana",
-"casa": "MyBookie.ag",
-"cuota": 5.7,
-"p": 0.1812,
-"ev": 0.0327,
+"casa": "Unibet (SE)",
+"cuota": 5.5,
+"p": 0.1912,
+"ev": 0.0518,
 "meta": {
 "m": "ml",
 "lado": "v"
@@ -122,7 +91,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T20:23+00:00",
-"actualizado": "2026-11-29T03:43+00:00"
+"actualizado": "2026-11-29T14:31+00:00"
+},
+{
+"id": "NCAAB|Niagara Purple|Maine Black|2026-11-29|Niagara Purple Eagles",
+"juego": "NCAAB|Niagara Purple|Maine Black|2026-11-29",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-11-29T13:00-04:00",
+"sin_hora": false,
+"partido": "Maine Black Bears @ Niagara Purple Eagles",
+"local": "Niagara Purple Eagles",
+"visita": "Maine Black Bears",
+"apuesta": "Niagara Purple Eagles",
+"casa": "William Hill",
+"cuota": 2.5,
+"p": 0.4124,
+"ev": 0.0311,
+"meta": {
+"m": "ml",
+"lado": "l"
+},
+"res": [
+"NCAAB",
+"315",
+"311",
+"2026-11-29"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-29T14:31+00:00",
+"actualizado": "2026-11-29T14:31+00:00"
 },
 {
 "id": "F|Arsenal|Manchester City|2026-11-29|Empate",
@@ -136,9 +136,9 @@
 "visita": "Manchester City",
 "apuesta": "Empate",
 "casa": "1xBet",
-"cuota": 3.88,
-"p": 0.2668,
-"ev": 0.0353,
+"cuota": 3.94,
+"p": 0.2661,
+"ev": 0.0485,
 "meta": {
 "m": "1x2",
 "lado": "e"
@@ -153,7 +153,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T03:43+00:00"
+"actualizado": "2026-11-29T14:31+00:00"
+},
+{
+"id": "F|FC Copenhagen|FC Midtjylland|2026-11-29|FC Midtjylland",
+"juego": "F|FC Copenhagen|FC Midtjylland|2026-11-29",
+"deporte": "Fútbol",
+"liga": "Dinamarca · Superliga",
+"inicio": "2026-11-29T11:00-04:00",
+"sin_hora": false,
+"partido": "FC Midtjylland @ FC Copenhagen",
+"local": "FC Copenhagen",
+"visita": "FC Midtjylland",
+"apuesta": "FC Midtjylland",
+"casa": "BetAnything",
+"cuota": 3.55,
+"p": 0.291,
+"ev": 0.0331,
+"meta": {
+"m": "1x2",
+"lado": "v"
+},
+"res": [
+"F",
+"FC Copenhagen",
+"Midtjylland",
+"2026-11-29"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-29T14:31+00:00",
+"actualizado": "2026-11-29T14:31+00:00"
 },
 {
 "id": "F|Fulham|Bournemouth|2026-11-29|Empate",
@@ -366,9 +397,9 @@
 "Fiorentina",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 2.25,
+"marcador": "1-0",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-29T03:43+00:00"
 },
@@ -397,9 +428,9 @@
 "Monterrey",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "0-2",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-29T01:58+00:00"
 },
@@ -428,9 +459,9 @@
 "Baylor",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "30-27",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-29T01:58+00:00"
 },
@@ -491,9 +522,9 @@
 "BKN",
 "2026-11-28"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "116-118",
 "guardado": "2026-11-29T00:28+00:00",
 "actualizado": "2026-11-29T00:28+00:00"
 },
