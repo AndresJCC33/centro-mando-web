@@ -1471,14 +1471,19 @@
   // ---------------------------------------------------------------- Historial de altas y bajas (props y totales)
   let alLiga = '';
   let alDia = '';
+  let alTope = 40;
   const pintarAltas = (caja) => {
-    $('#mh-nota').textContent = 'Altas y bajas: cada línea de «Apuestas por jugador» (y los totales del partido) se guarda antes del juego y se califica con lo que pasó. Si el jugador no jugó, la línea se anula.';
+    $('#mh-nota').textContent = 'Altas y bajas del partido (puntos, goles, carreras) y de las apuestas por jugador: todo se guarda antes del juego y se califica con el resultado.';
     const C = PRS ? PRS.cols : [];
     const I = Object.fromEntries(C.map((c, i) => [c, i]));
     const filasP = (PRS ? PRS.filas : []).filter((r) => dep === 'Todos' || r[I.deporte] === dep);
-    // totales del partido según el motor (NBA, NFL, NCAAF): del historial de juegos
-    const tots = (AH && AH.juegos ? AH.juegos : []).filter((x) => x.res && x.tot_linea != null && x.p_over != null
-      && (dep === 'Todos' || x.deporte === dep) && x.res[0] + x.res[1] !== x.tot_linea);
+    // alta o baja del partido (puntos, goles, carreras): del historial de juegos
+    const totDe = (x) => {
+      const t = x.tot || {};
+      return { linea: t.linea != null ? t.linea : x.tot_linea, p: t.p_alta != null ? t.p_alta : x.p_over, esp: t.esp != null ? t.esp : x.tot_esp, fuente: t.fuente };
+    };
+    const tots = (AH && AH.juegos ? AH.juegos : []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep)
+      && (totDe(x).linea != null || totDe(x).esp != null));
     const ligas = [...new Set([...filasP.map((r) => r[I.liga]), ...tots.map((x) => x.liga)])].sort();
     const dias = [...new Set([...filasP.map((r) => r[I.dia]), ...tots.map((x) => diaCcs(x.inicio))])].sort().reverse();
     if (alLiga && !ligas.includes(alLiga)) alLiga = '';
@@ -1488,7 +1493,7 @@
       const l = el('label', 'mh-sel'); l.append(el('span', '', etq));
       const s2 = el('select');
       for (const [v, t] of ops) { const o = el('option', '', t); o.value = v; if (v === val) o.selected = true; s2.append(o); }
-      s2.addEventListener('change', () => { set(s2.value); pintarMotorHist(); });
+      s2.addEventListener('change', () => { set(s2.value); alTope = 40; pintarMotorHist(); });
       l.append(s2); return l;
     };
     fb.append(sel('Liga', [['', 'Todas'], ...ligas.map((lg) => [lg, `${bandera(lg)} ${lg}`])], alLiga, (v) => { alLiga = v; }),
@@ -1498,10 +1503,7 @@
     const pasaT = (x) => (!alLiga || x.liga === alLiga) && (!alDia || diaCcs(x.inicio) === alDia);
     const P = filasP.filter(pasaR);
     const T2 = tots.filter(pasaT);
-    if (!P.length && !T2.length) {
-      caja.append(el('p', 'vacio', PRS ? 'Todavía no hay líneas calificadas con estos filtros. Se califican unas 3 horas después de terminar cada juego.'
-        : 'El historial de altas y bajas arrancó hoy: los primeros resultados salen cuando terminen los juegos con foto.'));
-    }
+    const vacioP = !P.length;
     const sumar = (rs) => {
       const o = { n: 0, ok: 0, sp: 0, n6: 0, ok6: 0 };
       for (const r of rs) { o.n += r[I.n]; o.ok += r[I.ok]; o.sp += r[I.sum_p]; if (r[I.tramo] >= 6) { o.n6 += r[I.n]; o.ok6 += r[I.ok]; } }
@@ -1509,7 +1511,7 @@
     };
     const tabla = (titulo, nota, grupos, cols) => {
       if (!grupos.length) return;
-      caja.append(el('h3', 'pk-tit', titulo));
+      if (titulo) caja.append(el('h3', 'pk-tit', titulo));
       if (nota) caja.append(el('p', 'nota', nota));
       const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
       tr0.append(el('th', '', ''));
@@ -1529,6 +1531,64 @@
     const colorAc = (o) => (!o.n ? '' : o.ok / o.n >= o.sp / o.n - 0.03 ? 'pos' : 'neg');
     const cols = [['Líneas', (o) => nf(0).format(o.n)], ['Acertó', (o) => pc(o.ok, o.n), colorAc], ['Decía', (o) => pc(o.sp, o.n)],
       ['Con 60 %+', (o) => (o.n6 ? `${pc(o.ok6, o.n6)} (${o.n6})` : '—')]];
+    // ---- 1 · alta o baja del partido (lo principal)
+    const UNI = { NBA: 'puntos', NCAAB: 'puntos', NFL: 'puntos', NCAAF: 'puntos', 'Fútbol': 'goles', LVBP: 'carreras', NHL: 'goles' };
+    const totJ = T2.map((x) => {
+      const t = totDe(x); const real = x.res[0] + x.res[1];
+      const conLinea = t.linea != null && t.p != null && real !== t.linea;
+      const alta = conLinea ? t.p >= 0.5 : null;
+      return { x, t, real, conLinea, alta, pl: conLinea ? (alta ? t.p : 1 - t.p) : null, ok: conLinea ? (real > t.linea) === alta : null };
+    });
+    if (totJ.length) {
+      caja.append(el('h3', 'pk-tit', 'Altas y bajas del partido'));
+      caja.append(el('p', 'nota', `Para cada juego: la línea de total (${'puntos, goles o carreras'}) de la casa o del mercado, lo que esperaba el motor y si iba Alta o Baja. «Acertó»: cuántas veces pasó el lado que el motor veía más probable; «Decía»: la probabilidad promedio que le daba. «Error»: cuánto se alejó en promedio el total esperado del real.`));
+      const grupos = [];
+      const g1 = (nom, xs, cl) => {
+        const c = xs.filter((y) => y.conLinea);
+        const e = xs.filter((y) => y.t.esp != null);
+        grupos.push({ nom, cl, o: { n: xs.length, nl: c.length, ok: c.filter((y) => y.ok).length, sp: c.reduce((a2, y) => a2 + y.pl, 0),
+          n6: c.filter((y) => y.pl >= 0.6).length, ok6: c.filter((y) => y.pl >= 0.6 && y.ok).length,
+          alt: c.filter((y) => y.real > y.t.linea).length, err: e.length ? e.reduce((a2, y) => a2 + Math.abs(y.t.esp - y.real), 0) / e.length : null, ne: e.length } });
+      };
+      for (const d2 of DEP_ORDEN) {
+        const xs = totJ.filter((y) => y.x.deporte === d2);
+        if (!xs.length) continue;
+        if (d2 === 'Fútbol') {
+          g1('Fútbol (todas)', xs, 'mh-total');
+          const ls = [...new Set(xs.map((y) => y.x.liga))].sort((a2, b2) => xs.filter((y) => y.x.liga === b2).length - xs.filter((y) => y.x.liga === a2).length);
+          for (const lg of ls) g1(`${bandera(lg)} ${lg.split(' · ').pop()}`, xs.filter((y) => y.x.liga === lg), 'mh-liga');
+        } else g1(d2, xs);
+      }
+      const pc2 = (a2, n) => (n ? pct0(a2 / n) : '—');
+      tabla('', '', grupos, [['Juegos', (o) => String(o.n)], ['Con línea', (o) => String(o.nl)], ['Acertó', (o) => pc2(o.ok, o.nl), (o) => (!o.nl ? '' : o.ok / o.nl >= o.sp / o.nl - 0.03 ? 'pos' : 'neg')],
+        ['Decía', (o) => pc2(o.sp, o.nl)], ['Con 60 %+', (o) => (o.n6 ? `${pc2(o.ok6, o.n6)} (${o.n6})` : '—')], ['Salió alta', (o) => pc2(o.alt, o.nl)],
+        ['Error', (o) => (o.err == null ? '—' : nf(1).format(o.err))]]);
+      // lista de juegos
+      const box = el('div', 'pk-lista');
+      const orden = [...totJ].sort((a2, b2) => b2.x.inicio.localeCompare(a2.x.inicio));
+      for (const y of orden.slice(0, alTope)) {
+        const { x, t, real } = y;
+        const fila = el('div', 'pk-fila');
+        const iz = el('div', '');
+        iz.append(el('div', 'pk-f1', `${x.visita} ${x.res[1]} – ${x.res[0]} ${x.local}`),
+          el('div', 'pk-f2', `${F.dia(x.inicio)} · ${x.liga || x.deporte} · total ${nf(0).format(real)} ${UNI[x.deporte] || ''}`),
+          el('div', 'pk-f2', [t.linea != null ? `Línea ${nf(1).format(t.linea)}${t.fuente === 'mercado' ? ' (mercado)' : ''}` : 'Sin línea',
+            t.esp != null ? `esperaba ${nf(1).format(t.esp)}` : '', y.conLinea ? `decía ${y.alta ? 'Alta' : 'Baja'} ${pct0(y.pl)}` : ''].filter(Boolean).join(' · ')));
+        const de = el('div', 'pk-de mh-etqs');
+        if (y.conLinea) de.append(el('span', 'mk-etq ' + (y.ok ? 'pos' : 'neg'), `${real > t.linea ? 'Alta' : 'Baja'} ${y.ok ? '✓' : '✗'}`));
+        else if (t.linea != null && real === t.linea) de.append(el('span', 'mk-etq', 'Empate con la línea'));
+        else if (t.esp != null) de.append(el('span', 'mk-etq', `${real > t.esp ? '+' : ''}${nf(1).format(real - t.esp)} vs lo esperado`));
+        fila.append(iz, de);
+        box.append(fila);
+      }
+      caja.append(box);
+      if (orden.length > alTope) {
+        const b = el('button', 'mas-btn', 'Ver más juegos'); b.type = 'button';
+        b.addEventListener('click', () => { alTope += 60; pintarMotorHist(); });
+        caja.append(b);
+      }
+    }
+    caja.append(el('h3', 'pk-tit mh-sep', 'Apuestas por jugador'));
     // 1 · por deporte / liga (jugadores)
     const PJ = P.filter((r) => r[I.tipo] === 'j');
     const porGrupo = (rs, clave) => {
@@ -1544,7 +1604,8 @@
       if (out.length > 1 && clave) out.push({ nom: 'Total', o: sumar(rs), cl: 'mh-total' });
       return out;
     };
-    tabla('1 · Apuestas por jugador', '«Acertó»: cuántas veces pasó el lado (Más o Menos) que el modelo veía más probable. «Decía»: la probabilidad promedio que le daba. Si «Acertó» se parece a «Decía», las probabilidades son honestas.',
+    if (vacioP) caja.append(el('p', 'vacio', 'Las líneas por jugador se guardan desde el 28-nov en la noche: se califican unas 3 horas después de terminar cada juego.'));
+    tabla('', '«Acertó»: cuántas veces pasó el lado (Más o Menos) que el modelo veía más probable. «Decía»: la probabilidad promedio que le daba. Si «Acertó» se parece a «Decía», las probabilidades son honestas.',
       porGrupo(PJ, true), cols);
     // 2 · por estadística
     const est = [];
@@ -1552,27 +1613,11 @@
       const xs = PJ.filter((r) => r[I.deporte] === d2);
       for (const k2 of [...new Set(xs.map((r) => r[I.k]))]) est.push({ nom: `${dep === 'Todos' ? d2 + ' · ' : ''}${CORTO[k2] || k2}`, o: sumar(xs.filter((r) => r[I.k] === k2)) });
     }
-    tabla('2 · Por estadística', '', est, cols);
-    // 3 · totales del partido: fútbol (córners, tarjetas, faltas, tiros al arco) y el total del motor (NBA, NFL, NCAAF)
-    const tot = [];
-    const PE = P.filter((r) => r[I.tipo] === 'eq');
-    for (const k2 of [...new Set(PE.map((r) => r[I.k]))]) tot.push({ nom: `Fútbol · ${CORTO[k2] || k2}`, o: sumar(PE.filter((r) => r[I.k] === k2)) });
-    for (const d2 of ['NBA', 'NFL', 'NCAAF']) {
-      const xs = T2.filter((x) => x.deporte === d2);
-      if (!xs.length) continue;
-      const o = { n: 0, ok: 0, sp: 0, n6: 0, ok6: 0 };
-      for (const x of xs) {
-        const alta = x.p_over >= 0.5; const p = alta ? x.p_over : 1 - x.p_over;
-        const ok = (x.res[0] + x.res[1] > x.tot_linea) === alta;
-        o.n += 1; o.ok += ok; o.sp += p; if (p >= 0.6) { o.n6 += 1; o.ok6 += ok; }
-      }
-      tot.push({ nom: `${d2} · total de puntos (motor)`, o });
-    }
-    tabla('3 · Total del partido', 'Altas y bajas del partido completo. En NBA, NFL y NCAAF es la línea de puntos de la casa contra el total que esperaba el motor.', tot, cols);
+    tabla('Por estadística', '', est, cols);
     // detalle del día
     const diaDet = alDia || (PRS && PRS.dias ? [...PRS.dias].reverse().find((d2) => filasP.some((r) => r[I.dia] === d2)) : '');
     if (!diaDet) return;
-    caja.append(el('h3', 'pk-tit', `Detalle del ${F.dia(diaDet + 'T12:00-04:00')}`));
+    caja.append(el('h3', 'pk-tit', `Por jugador: detalle del ${F.dia(diaDet + 'T12:00-04:00')}`));
     const box = el('div', 'pk-lista');
     caja.append(box);
     const pintarDia = (doc) => {

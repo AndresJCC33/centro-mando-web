@@ -546,3 +546,4 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .mh-al td b { display: block; font-weight: 600; }
 .mh-al-k { display: block; font-size: 0.7rem; color: var(--tinta-suave); }
 .mh-al td.pos { color: var(--gana); } .mh-al td.neg { color: var(--pierde); }
+.mh-sep { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--linea); }

@@ -42,7 +42,51 @@ def _p(fuentes, nombre):
 
 
 # ---------------------------------------------------------------- foto previa
-def foto(g, t):
+def _p_mas(hist, linea):
+    """P(total > línea) con la distribución del motor [[valor, prob]]; cada tramo se reparte parejo en su ancho."""
+    if not hist or linea is None:
+        return None
+    vs = [v for v, _ in hist]
+    ancho = min((b - a for a, b in zip(vs, vs[1:]) if b > a), default=1.0)
+    tot = sum(p for _, p in hist) or 1.0
+    if ancho <= 1.0:   # enteros (goles, carreras): exacto
+        return round(sum(p for v, p in hist if v > linea) / tot, 4)
+    s = 0.0
+    for v, p in hist:
+        a, b = v - ancho / 2, v + ancho / 2
+        s += p * (1.0 if a >= linea else 0.0 if b <= linea else (b - linea) / ancho)
+    return round(s / tot, 4)
+
+
+def mercado_totales(doc):
+    """{(local, visita): línea de total del mercado} desde datos/mercado.json."""
+    out = {}
+    for j in (doc or {}).get("juegos", []):
+        if j.get("tot") is not None:
+            out[(j.get("n_local") or j["local"], j.get("n_visita") or j["visita"])] = j["tot"]
+    return out
+
+
+def total_foto(g, mk):
+    """Alta o baja del partido: línea (de la casa o del mercado), lo que esperaba el motor y su probabilidad de Alta."""
+    tt = g.get("total") or {}
+    linea, fuente = tt.get("linea"), "casa"
+    if linea is None and mk:
+        linea, fuente = mk.get((g["local"], g["visita"])), "mercado"
+    if g.get("tres"):
+        hist = g.get("goles")
+        ex = g.get("extras") or {}
+        esp = round(sum(ex["xg"]), 2) if ex.get("xg") else None
+    else:
+        hist = tt.get("hist")
+        esp = g.get("total_esp")
+    if linea is None and esp is None:
+        return None
+    p = tt.get("over") if (tt.get("linea") is not None and linea == tt.get("linea") and tt.get("over") is not None) else _p_mas(hist, linea)
+    return {"linea": linea, "fuente": fuente if linea is not None else None, "esp": esp, "p_alta": p}
+
+
+def foto(g, t, mk=None):
     fu = g.get("fuentes") or []
     mot = [[f["n"], [float(x) for x in f["p"]]] for f in fu if f["n"] != "FINAL" and not f["n"].startswith("Mercado")]
     s = {"id": g["id"], "deporte": g["deporte"], "liga": g.get("liga"), "inicio": g["inicio"],
@@ -66,6 +110,9 @@ def foto(g, t):
         ex = g.get("extras") or {}
         if ex.get("xg"):
             s["xg"] = ex["xg"]
+    tf = total_foto(g, mk)
+    if tf:
+        s["tot"] = tf
     m = g.get("mejor")
     if m:
         s["mejor"] = {k: m.get(k) for k in ("apuesta", "casa", "cuota", "p", "ev", "meta", "motor_ok")}
@@ -118,9 +165,13 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
     except (OSError, ValueError):
         H = {}
     t = ahora.astimezone(CARACAS).isoformat(timespec="minutes")
+    try:
+        mk = mercado_totales(json.load(open(os.path.join(DATOS, "mercado.json"), encoding="utf-8")))
+    except (OSError, ValueError):
+        mk = {}
     for g in juegos:
         if not _empezo(g, ahora):
-            H[g["id"]] = foto(g, t)
+            H[g["id"]] = foto(g, t, mk)
     calificar_pendientes(H, ahora, R, res_extra)
     lista = sorted(H.values(), key=lambda x: x["inicio"], reverse=True)
     return lista
@@ -266,11 +317,16 @@ def reconstruir():
         except (subprocess.CalledProcessError, ValueError):
             continue
         vistos += 1
+        try:   # el mercado de esa misma versión (si ya existía) para la línea de total
+            mk = mercado_totales(json.loads(subprocess.run(["git", "-C", raiz, "show", f"{sha}:datos/mercado.json"],
+                                                            capture_output=True, text=True, check=True).stdout))
+        except (subprocess.CalledProcessError, ValueError):
+            mk = {}
         t = doc.get("generado") or cuando
         tt = _ini(t)
         for g in doc.get("juegos", []):
             if not _empezo(g, tt):
-                H[g["id"]] = foto(g, t)
+                H[g["id"]] = foto(g, t, mk)
     print(f"versiones leídas: {vistos} | juegos con foto previa: {len(H)}")
     return H
 
@@ -285,6 +341,8 @@ if __name__ == "__main__":
             viejo = {}
         for k, v in viejo.items():   # lo que ya estaba guardado manda (es la foto más reciente antes del juego)
             if k not in H or v.get("t", "") > H[k].get("t", ""):
+                if k in H and "tot" not in v and H[k].get("tot"):
+                    v["tot"] = H[k]["tot"]   # las fotos viejas no tenían la alta/baja del partido
                 H[k] = v
         # LVBP: marcadores de la vitrina
         try:
