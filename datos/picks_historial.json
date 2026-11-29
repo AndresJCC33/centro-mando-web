@@ -29,7 +29,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T17:30+00:00"
+"actualizado": "2026-11-29T17:52+00:00"
+},
+{
+"id": "NFL|SF|SEA|2026-11-29|Over 40.5",
+"juego": "NFL|SF|SEA|2026-11-29",
+"deporte": "NFL",
+"liga": "NFL",
+"inicio": "2026-11-29T17:25-04:00",
+"sin_hora": false,
+"partido": "Seattle Seahawks @ San Francisco 49ers",
+"local": "San Francisco 49ers",
+"visita": "Seattle Seahawks",
+"apuesta": "Over 40.5",
+"casa": "cierre nflverse",
+"cuota": 1.93,
+"p": 0.5374,
+"ev": 0.035,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 40.5
+},
+"res": [
+"NFL",
+"SF",
+"SEA",
+"2026-11-29"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-29T17:52+00:00",
+"actualizado": "2026-11-29T17:52+00:00"
 },
 {
 "id": "F|Vitoria|Santos|2026-11-29|Vitoria",
@@ -60,7 +92,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T17:30+00:00"
+"actualizado": "2026-11-29T17:52+00:00"
 },
 {
 "id": "NFL|CIN|NO|2026-11-29|New Orleans Saints gana",
@@ -91,7 +123,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T20:23+00:00",
-"actualizado": "2026-11-29T17:30+00:00"
+"actualizado": "2026-11-29T17:52+00:00"
 },
 {
 "id": "NCAAB|Niagara Purple|Maine Black|2026-11-29|Niagara Purple Eagles",
