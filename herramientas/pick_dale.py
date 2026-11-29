@@ -103,7 +103,7 @@ def candidatos(ahora):
             if "nflverse" in casa:
                 casa = "línea de mercado"
             extra = ["El motor de puntos no lo ve por sí solo: esta ventaja sale del clima, no del motor."] if u and u.get("p", 1) < 0.5 else []
-            out.append(dict(base, id=f"{g['id']}|viento|{lt}", cat="dale", tipo="viento", apuesta=f"Baja {lt:g}", casa=casa,
+            out.append(dict(base, id=f"{g['id']}|viento", cat="dale", tipo="viento", apuesta=f"Baja {lt:g}", casa=casa,
                             cuota=c, p=P_VIENTO, ev=round(P_VIENTO * c - 1, 4), meta={"m": "tot", "lado": "u", "linea": lt},
                             por_que=[f"Viento pronosticado de {cl['viento'] / 1.609:.0f} mph (ráfagas de {cl['rafagas'] / 1.609:.0f}) en {cl.get('estadio') or 'el estadio'}.",
                                      "Con viento de 10 a 19 mph la baja acertó 55,9 % desde 2010 (953 juegos, +8,9 % con la cuota real de cierre).",
@@ -164,7 +164,21 @@ def correr(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     doc = _leer(SALIDA, {"hist": {}})
     hist = doc.get("hist", {})
+    # viento: un registro por juego (antes la línea iba en el id y un cambio de línea lo partía en dos); queda el primero
+    for k in [k for k in hist if "|viento|" in k]:
+        h = hist.pop(k)
+        nk = k.rsplit("|", 1)[0]
+        if nk not in hist or h["primero"]["t"] < hist[nk]["primero"]["t"]:
+            hist[nk] = dict(h, id=nk, estado="vivo" if not _empezo(h, ahora) else h["estado"], resultado=h.get("resultado", "PENDIENTE"))
+            hist[nk].pop("motivo", None)
     vivos = candidatos(ahora) + candidatos_jugador(ahora)
+    # señales contrarias en el mismo total (viento dice baja y el precio dice alta, o al revés): no se da ninguna
+    tots = {}
+    for c in vivos:
+        if (c.get("meta") or {}).get("m") == "tot":
+            tots.setdefault(c["juego"], set()).add(c["meta"]["lado"])
+    choque = {j for j, ls in tots.items() if len(ls) > 1}
+    vivos = [c for c in vivos if not ((c.get("meta") or {}).get("m") == "tot" and c["juego"] in choque)]
     t = ahora.astimezone(CARACAS).isoformat(timespec="minutes")
     ids = set()
     for c in vivos:
@@ -178,7 +192,10 @@ def correr(ahora=None):
         ids.add(c["id"])
         ult = {"t": t, "cuota": c["cuota"], "p": c["p"], "ev": c["ev"]}
         if h:
-            h.update({k: c[k] for k in ("cuota", "p", "ev", "casa", "por_que", "apuesta")}, ultimo=ult)
+            h.update({k: c[k] for k in ("cuota", "p", "ev", "casa", "por_que")}, ultimo=ult)
+            if c["tipo"] == "viento" and c["meta"]["linea"] != h["meta"]["linea"]:
+                # se queda la línea con que apareció (es la que se califica); se avisa la de ahora
+                h["por_que"] = c["por_que"] + [f"Apareció con la línea en {h['meta']['linea']:g}; ahora está en {c['meta']['linea']:g}. El récord cuenta {h['meta']['linea']:g}."]
         else:
             hist[c["id"]] = dict(c, primero=ult, ultimo=ult, estado="vivo", resultado="PENDIENTE")
     # lo que dejó de cumplir antes de empezar: se retira (no cuenta en el récord)
