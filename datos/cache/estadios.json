@@ -1,0 +1,256 @@
+{
+"Cincinnati|USA": [
+39.127,
+-84.514,
+"Cincinnati",
+"Estados Unidos"
+],
+"Miami Gardens|USA": [
+25.942,
+-80.246,
+"Miami Gardens",
+"Estados Unidos"
+],
+"Jacksonville|USA": [
+30.332,
+-81.656,
+"Jacksonville",
+"Estados Unidos"
+],
+"Inglewood|USA": [
+33.962,
+-118.353,
+"Inglewood",
+"Estados Unidos"
+],
+"Cleveland|USA": [
+41.499,
+-81.695,
+"Cleveland",
+"Estados Unidos"
+],
+"Tampa|USA": [
+27.948,
+-82.458,
+"Tampa",
+"Estados Unidos"
+],
+"Falmer|England": [
+50.865,
+-0.077,
+"Falmer",
+"Reino Unido"
+],
+"London|England": [
+51.509,
+-0.126,
+"Londres",
+"Reino Unido"
+],
+"Sunderland|England": [
+54.905,
+-1.382,
+"Sunderland",
+"Reino Unido"
+],
+"Manises|Spain": [
+39.491,
+-0.463,
+"Manises",
+"España"
+],
+"La Coruña|Spain": [
+43.371,
+-8.396,
+"La Coruña",
+"España"
+],
+"Vigo|Spain": [
+42.233,
+-8.723,
+"Vigo",
+"España"
+],
+"San Sebastian|Spain": [
+43.313,
+-1.975,
+"San Sebastián",
+"España"
+],
+"Barcelona|Spain": [
+41.389,
+2.159,
+"Barcelona",
+"España"
+],
+"Sinsheim|Germany": [
+49.253,
+8.879,
+"Sinsheim",
+"Alemania"
+],
+"Aue|Germany": [
+50.59,
+12.707,
+"Aue",
+"Alemania"
+],
+"Reggio Emilia|Italy": null,
+"Roma|Italy": [
+41.892,
+12.511,
+"Roma",
+"Italia"
+],
+"Como|Italy": [
+45.808,
+9.083,
+"Como",
+"Italia"
+],
+"Lecce|Italy": [
+40.355,
+18.172,
+"Lecce",
+"Italia"
+],
+"Cagliari|Italy": [
+39.231,
+9.119,
+"Cagliari",
+"Italia"
+],
+"Modena|Italy": [
+44.648,
+10.925,
+"Módena",
+"Italia"
+],
+"Bolzano|Italy": [
+46.491,
+11.34,
+"Bolzano",
+"Italia"
+],
+"Genova|Italy": [
+44.405,
+8.944,
+"Génova",
+"Italia"
+],
+"Sittard|Netherlands": [
+50.998,
+5.869,
+"Sittard",
+"Holanda"
+],
+"Zwolle|Netherlands": [
+52.513,
+6.094,
+"Zwolle",
+"Holanda"
+],
+"Nijmegen|Netherlands": [
+51.843,
+5.853,
+"Nimega",
+"Holanda"
+],
+"Antwerp|Belgium": [
+51.22,
+4.4,
+"Amberes",
+"Bélgica"
+],
+"Liege|Belgium": [
+50.634,
+5.567,
+"Lieja",
+"Bélgica"
+],
+"Saint-Gilles, Brussels|Belgium": null,
+"Graz|Austria": [
+47.067,
+15.442,
+"Graz",
+"Austria"
+],
+"Ried|Austria": [
+47.997,
+12.966,
+"Ried",
+"Austria"
+],
+"Salzburg|Austria": [
+47.799,
+13.044,
+"Salzburgo",
+"Austria"
+],
+"Lyngby|Denmark": [
+56.87,
+8.315,
+"Lyngby",
+"Dinamarca"
+],
+"Randers|Denmark": [
+56.461,
+10.036,
+"Randers",
+"Dinamarca"
+],
+"Buenos Aires|Argentina": [
+-34.613,
+-58.377,
+"Buenos Aires",
+"Argentina"
+],
+"Curitiba|Brazil": [
+-25.428,
+-49.273,
+"Curitiba",
+"Brasil"
+],
+"Salvador|Brazil": [
+-12.976,
+-38.491,
+"Salvador",
+"Brasil"
+],
+"Sao Paulo|Brazil": [
+-23.547,
+-46.636,
+"São Paulo",
+"Brasil"
+],
+"Belo Horizonte|Brazil": [
+-19.921,
+-43.938,
+"Belo Horizonte",
+"Brasil"
+],
+"Caracas|Venezuela": [
+10.488,
+-66.879,
+"Caracas",
+"Venezuela"
+],
+"Puerto La Cruz|Venezuela": [
+10.214,
+-64.633,
+"Puerto de La Cruz",
+"Venezuela"
+],
+"Barquisimeto|Venezuela": [
+10.065,
+-69.357,
+"Barquisimeto",
+"Venezuela"
+],
+"Porlamar|Venezuela": [
+10.958,
+-63.87,
+"Porlamar",
+"Venezuela"
+]
+}
