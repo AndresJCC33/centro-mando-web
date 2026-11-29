@@ -552,8 +552,8 @@
 "p_final": 0.3028,
 "pts_local": 23.2,
 "pts_visita": 24.3,
-"marcador": null,
-"gano_local": null
+"marcador": "21-17",
+"gano_local": true
 },
 {
 "id": "NCAAF|Virginia Tech|Virginia|2026-11-28",
@@ -567,8 +567,8 @@
 "p_final": 0.5601,
 "pts_local": 25.8,
 "pts_visita": 27.2,
-"marcador": null,
-"gano_local": null
+"marcador": "13-37",
+"gano_local": false
 },
 {
 "id": "NCAAF|BYU|Cincinnati|2026-11-28",
@@ -582,8 +582,8 @@
 "p_final": 0.8765,
 "pts_local": 35.0,
 "pts_visita": 19.3,
-"marcador": null,
-"gano_local": null
+"marcador": "42-10",
+"gano_local": true
 },
 {
 "id": "NCAAF|Bowling Green|Massachusetts|2026-11-28",
@@ -597,8 +597,8 @@
 "p_final": 0.6058,
 "pts_local": 26.1,
 "pts_visita": 20.8,
-"marcador": null,
-"gano_local": null
+"marcador": "13-16",
+"gano_local": false
 },
 {
 "id": "NCAAF|Delaware|Jacksonville State|2026-11-28",
@@ -612,8 +612,8 @@
 "p_final": 0.5868,
 "pts_local": 28.5,
 "pts_visita": 27.3,
-"marcador": null,
-"gano_local": null
+"marcador": "14-28",
+"gano_local": false
 },
 {
 "id": "NCAAF|Wake Forest|Duke|2026-11-28",
@@ -627,8 +627,8 @@
 "p_final": 0.8587,
 "pts_local": 33.2,
 "pts_visita": 20.6,
-"marcador": null,
-"gano_local": null
+"marcador": "31-7",
+"gano_local": true
 },
 {
 "id": "NCAAF|Maryland|Penn State|2026-11-28",
@@ -642,8 +642,8 @@
 "p_final": 0.2661,
 "pts_local": 21.1,
 "pts_visita": 32.2,
-"marcador": null,
-"gano_local": null
+"marcador": "26-27",
+"gano_local": false
 },
 {
 "id": "NCAAF|Northern Illinois|UTEP|2026-11-28",
@@ -657,8 +657,8 @@
 "p_final": 0.6383,
 "pts_local": 30.8,
 "pts_visita": 21.7,
-"marcador": null,
-"gano_local": null
+"marcador": "31-24",
+"gano_local": true
 },
 {
 "id": "NCAAF|Stanford|SMU|2026-11-28",
@@ -672,8 +672,8 @@
 "p_final": 0.2595,
 "pts_local": 22.9,
 "pts_visita": 32.9,
-"marcador": null,
-"gano_local": null
+"marcador": "35-34",
+"gano_local": true
 },
 {
 "id": "NCAAF|South Florida|Tulane|2026-11-28",
@@ -687,8 +687,8 @@
 "p_final": 0.7194,
 "pts_local": 29.0,
 "pts_visita": 18.6,
-"marcador": null,
-"gano_local": null
+"marcador": "34-24",
+"gano_local": true
 },
 {
 "id": "NCAAF|UCLA|USC|2026-11-28",
@@ -702,8 +702,8 @@
 "p_final": 0.3617,
 "pts_local": 28.5,
 "pts_visita": 24.1,
-"marcador": null,
-"gano_local": null
+"marcador": "10-45",
+"gano_local": false
 },
 {
 "id": "NCAAF|North Texas|UAB|2026-11-28",
@@ -717,8 +717,8 @@
 "p_final": 0.5462,
 "pts_local": 36.2,
 "pts_visita": 23.7,
-"marcador": null,
-"gano_local": null
+"marcador": "23-8",
+"gano_local": true
 },
 {
 "id": "NCAAF|Rutgers|Michigan State|2026-11-28",
@@ -732,8 +732,8 @@
 "p_final": 0.45,
 "pts_local": 25.6,
 "pts_visita": 27.4,
-"marcador": null,
-"gano_local": null
+"marcador": "21-25",
+"gano_local": false
 },
 {
 "id": "NCAAF|Missouri|Oklahoma|2026-11-28",
@@ -747,8 +747,8 @@
 "p_final": 0.5317,
 "pts_local": 24.1,
 "pts_visita": 21.4,
-"marcador": null,
-"gano_local": null
+"marcador": "31-34",
+"gano_local": false
 },
 {
 "id": "NCAAF|Colorado State|Boise State|2026-11-28",
