@@ -1859,7 +1859,7 @@
       for (const j of lista) g.append(filaMercado(j, detalle(j)));
       caja.append(g);
     };
-    const conDir = (j) => `Se fue con ${nomLado(j, j.hacia)}${j.p0 ? `: ${pct0(j.p0[j.hacia])} → ${pct0(j.p[j.hacia])}` : ''}${j.dhcp ? ` · hándicap ${hcpTxt(j.hcp0)} → ${hcpTxt(j.hcp)}` : ''}`;
+    const conDir = (j) => `Se fue con ${nomLado(j, j.hacia)}${j.p0 && j.p ? `: ${pct0(j.p0[j.hacia])} → ${pct0(j.p[j.hacia])}` : ''}${j.dhcp ? ` · hándicap ${hcpTxt(j.hcp0)} → ${hcpTxt(j.hcp)}` : ''}`;
     const fuertes = xs.filter((j) => j.fuerte && j.hacia).sort((a, b) => (b.dp || 0) - (a.dp || 0));
     seccion('Movimientos fuertes', 'Donde más se movió la línea desde que abrió: cambió el favorito, 4 puntos o más de probabilidad o un salto grande del hándicap. Es la mejor pista gratis de dónde entró el dinero fuerte (o una noticia).', fuertes, conDir);
     const ahoraMov = xs.filter((j) => j.reciente).sort((a, b) => Math.abs(b.d3h) - Math.abs(a.d3h));
@@ -2306,23 +2306,13 @@
     $('#motor').hidden = SOLO_PRECIO.has(dep);
     $('#explorar').hidden = SOLO_PRECIO.has(dep);
     document.querySelectorAll('.deportes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dep === dep)));
-    pintarComoMotor();
-    const dia = pintarCabecera();
-    pintarHoy(dia);
-    pintarFutbol();
-    pintarPrecios();
-    pintarVigilanteHoy();
-    pintarResultados();
-    pintarHistorial();
-    pintarAnalisis();
-    pintarPicks();
-    pintarMercado();
-    pintarBajas();
-    pintarMotorHist();
-    pintarLigas();
-    pintarRendimiento();
-    pintarMotor();
-    pintarExplorar();
+    // cada sección por separado: si un dato raro rompe una, las demás siguen funcionando
+    const seguro = (f, ...a) => { try { return f(...a); } catch (e) { console.error(f.name, e); return undefined; } };
+    seguro(pintarComoMotor);
+    const dia = seguro(pintarCabecera);
+    seguro(pintarHoy, dia);
+    for (const f of [pintarFutbol, pintarPrecios, pintarVigilanteHoy, pintarResultados, pintarHistorial, pintarAnalisis, pintarPicks,
+      pintarMercado, pintarBajas, pintarMotorHist, pintarLigas, pintarRendimiento, pintarMotor, pintarExplorar]) seguro(f);
   };
 
   document.querySelectorAll('.deportes button').forEach((b) => b.addEventListener('click', () => { dep = b.dataset.dep; pintar(); }));
