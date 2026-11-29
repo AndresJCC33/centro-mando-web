@@ -10,6 +10,7 @@ Clave de cada juego: «deporte|local|visita|AAAA-MM-DD» con nuestros nombres (l
 import json
 import os
 import sys
+import time
 from urllib.parse import quote
 from datetime import datetime, timedelta, timezone
 
@@ -35,10 +36,16 @@ CODIGO = {0: "despejado", 1: "casi despejado", 2: "parcialmente nublado", 3: "nu
           95: "tormenta", 96: "tormenta con granizo", 99: "tormenta con granizo"}
 
 
-def _j(url):
-    r = requests.get(url, impersonate="chrome", timeout=25)
-    r.raise_for_status()
-    return r.json()
+def _j(url, intentos=3):
+    for i in range(intentos):
+        try:
+            r = requests.get(url, timeout=15)
+            r.raise_for_status()
+            return r.json()
+        except Exception:  # noqa: BLE001
+            if i == intentos - 1:
+                raise
+            time.sleep(2 * (i + 1))
 
 
 def _leer(ruta, defecto):
@@ -109,6 +116,7 @@ def notas(dep, w):
 
 def correr(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
+    t0 = time.time()
     enl = _leer(os.path.join(DATOS, "espn_enlaces.json"), {})
     est = _leer(ESTADIOS, {})
     pron, sal, err = {}, {}, []
@@ -174,7 +182,7 @@ def correr(ahora=None):
     json.dump(est, open(ESTADIOS, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     doc = {"generado": ahora.astimezone(CARACAS).isoformat(timespec="minutes"), "fuente": "Open-Meteo y ESPN", "juegos": sal, "avisos": err[:10]}
     json.dump(doc, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(f"clima: {len(sal)} juegos ({sum(1 for v in sal.values() if v.get('techado'))} techados), {len(pron)} pronósticos", ("avisos: " + "; ".join(err[:5])) if err else "")
+    print(f"clima ({time.time() - t0:.0f} s): {len(sal)} juegos ({sum(1 for v in sal.values() if v.get('techado'))} techados), {len(pron)} pronósticos", ("avisos: " + "; ".join(err[:5])) if err else "")
 
 
 if __name__ == "__main__":
