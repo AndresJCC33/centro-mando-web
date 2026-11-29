@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T17:54+00:00"
+"actualizado": "2026-11-29T18:30+00:00"
 },
 {
 "id": "NFL|SF|SEA|2026-11-29|Over 40.5",
@@ -61,38 +61,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-29T17:52+00:00",
-"actualizado": "2026-11-29T17:54+00:00"
-},
-{
-"id": "F|Vitoria|Santos|2026-11-29|Vitoria",
-"juego": "F|Vitoria|Santos|2026-11-29",
-"deporte": "Fútbol",
-"liga": "Brasil · Serie A",
-"inicio": "2026-11-29T15:00-04:00",
-"sin_hora": false,
-"partido": "Santos @ Vitoria",
-"local": "Vitoria",
-"visita": "Santos",
-"apuesta": "Vitoria",
-"casa": "Unibet (SE)",
-"cuota": 3.05,
-"p": 0.3476,
-"ev": 0.0602,
-"meta": {
-"m": "1x2",
-"lado": "l"
-},
-"res": [
-"F",
-"Vitoria",
-"Santos",
-"2026-11-29"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-28T14:32+00:00",
-"actualizado": "2026-11-29T17:54+00:00"
+"actualizado": "2026-11-29T18:30+00:00"
 },
 {
 "id": "NFL|CIN|NO|2026-11-29|New Orleans Saints gana",
