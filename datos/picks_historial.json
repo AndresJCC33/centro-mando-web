@@ -13,8 +13,8 @@
 "apuesta": "Menos de 2.5 goles",
 "casa": "Unibet (SE)",
 "cuota": 2.1,
-"p": 0.5141,
-"ev": 0.0797,
+"p": 0.5131,
+"ev": 0.0775,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -30,10 +30,10 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-11-30T19:58+00:00"
+"actualizado": "2026-11-30T21:46+00:00"
 },
 {
-"id": "NBA|SAC|NOP|2026-11-30|New Orleans Pelicans -2.5",
+"id": "NBA|SAC|NOP|2026-11-30|Over 229",
 "juego": "NBA|SAC|NOP|2026-11-30",
 "deporte": "NBA",
 "liga": "NBA",
@@ -42,15 +42,15 @@
 "partido": "New Orleans Pelicans @ Sacramento Kings",
 "local": "Sacramento Kings",
 "visita": "New Orleans Pelicans",
-"apuesta": "New Orleans Pelicans -2.5",
-"casa": "Unibet (SE)",
-"cuota": 1.92,
-"p": 0.54,
-"ev": 0.0368,
+"apuesta": "Over 229",
+"casa": "Coolbet",
+"cuota": 1.95,
+"p": 0.5361,
+"ev": 0.0454,
 "meta": {
-"m": "hcp",
-"lado": "v",
-"linea": 2.5
+"m": "tot",
+"lado": "o",
+"linea": 229.0
 },
 "res": [
 "NBA",
@@ -61,40 +61,40 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-11-30T17:56+00:00",
-"actualizado": "2026-11-30T19:58+00:00"
+"guardado": "2026-11-30T21:46+00:00",
+"actualizado": "2026-11-30T21:46+00:00"
 },
 {
-"id": "NBA|CHA|WAS|2026-11-30|Over 214",
-"juego": "NBA|CHA|WAS|2026-11-30",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-11-30T20:00-04:00",
+"id": "NCAAB|Murray St|Washington St|2026-11-30|Murray St Racers -11.5",
+"juego": "NCAAB|Murray St|Washington St|2026-11-30",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-11-30T21:00-04:00",
 "sin_hora": false,
-"partido": "Washington Wizards @ Charlotte Hornets",
-"local": "Charlotte Hornets",
-"visita": "Washington Wizards",
-"apuesta": "Over 214",
-"casa": "Coolbet",
-"cuota": 1.95,
-"p": 0.5326,
-"ev": 0.0386,
+"partido": "Washington St Cougars @ Murray St Racers",
+"local": "Murray St Racers",
+"visita": "Washington St Cougars",
+"apuesta": "Murray St Racers -11.5",
+"casa": "1xBet",
+"cuota": 2.0,
+"p": 0.5204,
+"ev": 0.0409,
 "meta": {
-"m": "tot",
-"lado": "o",
-"linea": 214.0
+"m": "hcp",
+"lado": "l",
+"linea": -11.5
 },
 "res": [
-"NBA",
-"CHA",
-"WAS",
+"NCAAB",
+"93",
+"265",
 "2026-11-30"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-11-30T17:56+00:00",
-"actualizado": "2026-11-30T19:58+00:00"
+"guardado": "2026-11-30T21:46+00:00",
+"actualizado": "2026-11-30T21:46+00:00"
 },
 {
 "id": "F|Lecce|Atalanta BC|2026-11-30|Menos de 3 goles",
