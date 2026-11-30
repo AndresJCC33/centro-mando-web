@@ -1447,6 +1447,7 @@
     return o;
   };
   // cuadro 1: récord por tipo de pick (Pick CTF por fuente, Pick y Batacazo), con los filtros de liga y día
+  let mhTipoSel = null;   // tipo de pick abierto en el cuadro 1
   const cuadroTipos = (caja, picksJug) => {
     const pd = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado !== 'retirado' && (dep === 'Todos' || h.deporte === dep) && mhPasa(h));
     const liq = (xs) => xs.filter((h) => ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado));
@@ -1458,14 +1459,15 @@
       return { nom, sub, n: xs.length, l: l.length, g, p, u, clv: c.length ? c.reduce((s2, h) => s2 + h.clv, 0) / c.length : null };
     };
     const D = pd.filter((h) => h.cat === 'dale');
-    const filas = [fila('Pick CTF', D)];
-    for (const t of ['precio', 'viento', 'jugador']) { const xs = D.filter((h) => h.tipo === t); if (xs.length) filas.push(fila(`· ${TIPO_PD[t].toLowerCase()}`, xs, true)); }
+    const filas = [{ ...fila('Pick CTF', D), clave: 'dale', xs: D }];
+    for (const t of ['precio', 'viento', 'jugador']) { const xs = D.filter((h) => h.tipo === t); if (xs.length) filas.push({ ...fila(`· ${TIPO_PD[t].toLowerCase()}`, xs, true), clave: 'dale:' + t, xs }); }
     // Pick: del historial del motor (mismo cálculo que el cuadro 2)
     const rp = picksJug.map((x) => [x, resultadoPick(x)]).filter(([, r]) => r);
     const gP = rp.filter(([, r]) => r === 'G').length, pP = rp.filter(([, r]) => r === 'P').length;
     const uP = rp.reduce((s2, [x, r]) => s2 + (r === 'G' ? x.mejor.cuota - 1 : r === 'P' ? -1 : 0), 0);
-    filas.push({ nom: 'Pick', n: picksJug.length, l: rp.length, g: gP, p: pP, u: uP, clv: null });
-    filas.push(fila('Batacazo', pd.filter((h) => h.cat === 'bata')));
+    filas.push({ nom: 'Pick', n: picksJug.length, l: rp.length, g: gP, p: pP, u: uP, clv: null, clave: 'pick' });
+    const BT = pd.filter((h) => h.cat === 'bata');
+    filas.push({ ...fila('Batacazo', BT), clave: 'bata', xs: BT });
     caja.append(el('h3', 'pk-tit', '1 · Por tipo de pick'));
     caja.append(el('p', 'nota', 'Una unidad por pick, con la cuota a la que apareció. «Cierre»: cuánto mejor fue esa cuota que el precio justo de Pinnacle justo antes del juego (positivo = se tomó buen precio). Pick CTF y Batacazo se registran desde el 29 de noviembre; los retirados antes del juego no cuentan.'));
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
@@ -1473,7 +1475,12 @@
     th.append(tr0); t.append(th);
     const tb = el('tbody');
     for (const f of filas) {
-      const tr = el('tr', f.sub ? 'mh-liga' : 'mh-tipo-' + (f.nom === 'Pick CTF' ? 'dale' : f.nom === 'Batacazo' ? 'bata' : 'pick'));
+      const tr = el('tr', (f.sub ? 'mh-liga' : 'mh-tipo-' + (f.nom === 'Pick CTF' ? 'dale' : f.nom === 'Batacazo' ? 'bata' : 'pick')) + ' mh-clic' + (mhTipoSel === f.clave ? ' mh-sel' : ''));
+      tr.tabIndex = 0;
+      tr.setAttribute('aria-expanded', String(mhTipoSel === f.clave));
+      const abrir = () => { mhTipoSel = mhTipoSel === f.clave ? null : f.clave; pintarMotorHist(); const d = document.getElementById('mh-tipo-lista'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      tr.addEventListener('click', abrir);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
       tr.append(el('td', '', f.nom), el('td', 'n', f.l < f.n ? `${f.l}/${f.n}` : String(f.n)), el('td', 'n', f.l ? `${f.g}-${f.p}` : '—'),
         el('td', 'n ' + (f.l ? signo(f.u) : ''), f.l ? F.u(f.u) : '—'), el('td', 'n ' + (f.l ? signo(f.u) : ''), f.l ? F.pcts(f.u / f.l) : '—'),
         el('td', 'n ' + (f.clv != null ? signo(f.clv) : ''), f.clv != null ? F.pcts(f.clv) : '—'));
@@ -1481,6 +1488,43 @@
     }
     t.append(tb);
     const cj = el('div', 'caja mh-caja'); cj.append(t); caja.append(cj);
+    // detalle: las apuestas del tipo que se tocó
+    const sel = filas.find((f) => f.clave === mhTipoSel);
+    if (!sel) { caja.append(el('p', 'nota', 'Toca un tipo para ver sus apuestas una por una.')); return; }
+    const box = el('div', 'mh-tipo-lista'); box.id = 'mh-tipo-lista';
+    const RES = { GANADO: 'Ganado', PERDIDO: 'Perdido', PUSH: 'Nulo', NULO: 'Nulo' };
+    const filaAp = (dia, partido, apuesta, cuota, r, u, id) => {
+      const f2 = el('div', 'pk-fila' + (id ? ' mh-clic' : ''));
+      const iz = el('div', '');
+      iz.append(el('div', 'pk-f1', `${apuesta} · ${cuota.toFixed(2)}`), el('div', 'pk-f2', `${F.dia(dia)} · ${partido}`));
+      const de = el('div', 'pk-de');
+      de.append(el('div', r === 'Ganado' ? 'pos' : r === 'Perdido' ? 'neg' : '', r), el('div', 'pk-f2 ' + (u == null ? '' : signo(u)), u == null ? '' : `${F.u(u)} u`));
+      f2.append(iz, de);
+      if (id) { f2.tabIndex = 0; f2.addEventListener('click', () => abrirJuego(id)); f2.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrirJuego(id); }); }
+      box.append(f2);
+    };
+    let n = 0;
+    if (sel.clave === 'pick') {
+      box.append(el('h3', 'pk-tit', `Apuestas · Pick (${picksJug.length})`));
+      for (const x of [...picksJug].sort((a, b) => String(b.inicio).localeCompare(String(a.inicio)))) {
+        const r = resultadoPick(x);
+        const m = x.mejor;
+        const marc = x.res ? ` · ${x.res[1]}-${x.res[0]}` : '';
+        filaAp(x.sin_hora ? String(x.inicio).slice(0, 10) : diaCcs(x.inicio), `${x.visita} @ ${x.local}${marc}`, m.apuesta, m.cuota,
+          r === 'G' ? 'Ganado' : r === 'P' ? 'Perdido' : r === 'E' ? 'Nulo' : 'Pendiente', r === 'G' ? m.cuota - 1 : r === 'P' ? -1 : r === 'E' ? 0 : null, x.id);
+        n++;
+      }
+    } else {
+      box.append(el('h3', 'pk-tit', `Apuestas · ${sel.nom.replace('· ', 'Pick CTF · ')} (${sel.xs.length})`));
+      for (const h of [...sel.xs].sort((a, b) => String(b.inicio).localeCompare(String(a.inicio)))) {
+        const marc = h.marcador ? ` · ${h.marcador.split('-').reverse().join('-')}` : h.real != null ? ` · hizo ${h.real}` : '';
+        filaAp(diaCcs(h.inicio), `${h.visita} @ ${h.local}${marc}`, h.apuesta, h.primero.cuota,
+          RES[h.resultado] || (h.estado === 'vivo' ? 'Por jugar' : 'Pendiente'), h.unidades, juegoDePD(h));
+        n++;
+      }
+    }
+    if (!n) box.append(el('p', 'vacio', 'No hay apuestas de este tipo con estos filtros.'));
+    caja.append(box);
   };
   const tablasResumen = (caja) => {
     const jug = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep) && mhPasa(x));

@@ -590,3 +590,7 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .mk-etq.mh-bata:not(.pos):not(.neg) { color: #ff9233; border-color: #ff9233; }
 
 .pk-espera { margin: 0; font-size: 0.82rem; color: var(--tinta-suave); }
+.mh-tabla tr.mh-sel { background: #1a1d24; }
+.mh-tipo-lista { display: grid; gap: 0.4rem; margin: 0.6rem 0 1.2rem; scroll-margin-top: 4.5rem; }
+.mh-tipo-lista .pk-fila.mh-clic { cursor: pointer; }
+.mh-tipo-lista .pk-fila.mh-clic:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
