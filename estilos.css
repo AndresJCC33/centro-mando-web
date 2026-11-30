@@ -600,3 +600,5 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .an-liga select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .an-quitar { margin-top: 0.4rem; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--linea); background: transparent; color: var(--tinta-suave); font: inherit; font-size: 0.82rem; cursor: pointer; }
 .mh-tabla .mh-sub { font-size: 0.78rem; }
+.an-chip.si.an-dale { color: #22c55e; border-color: #16a34a; background: #0b2416; }
+.an-chip.si.an-bata { color: #ff9233; border-color: #ff9233; background: transparent; }

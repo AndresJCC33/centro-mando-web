@@ -1151,7 +1151,10 @@
     eq.append(el('span', g.favorito === g.local ? 'fav' : '', g.local), el('span', g.favorito === g.visita ? 'fav' : '', g.visita));
     s.append(eq);
     s.append(el('span', 'an-pfav', `${g.favorito === 'Empate' ? 'E ' : ''}${pct0(g.p_fav)}`));
-    s.append(el('span', 'an-chip ' + (g.apostar ? 'si' : g.mejor ? '' : 'nada'), g.apostar ? `Apostar · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
+    // la etiqueta dice en qué sección de Picks está el juego (CTF, Batacazo o Pick): un juego va en una sola
+    const enPD = (PD && PD.ahora ? PD.ahora : []).find((x) => x.juego === g.id);
+    if (enPD) s.append(el('span', 'an-chip si an-' + enPD.cat, `${enPD.cat === 'dale' ? 'Pick CTF' : 'Batacazo'} · ${F.pcts(enPD.ev)}`));
+    else s.append(el('span', 'an-chip ' + (g.apostar ? 'si' : g.mejor ? '' : 'nada'), g.apostar ? `Pick · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
     d.append(s);
     d.addEventListener('toggle', () => {
       if (d.open && d.childElementCount === 1) d.append(tarjetaAnalisis(g));
@@ -1192,7 +1195,7 @@
       }
     }
     const xs = dep === 'Fútbol' && anLiga ? todos.filter((g) => g.liga === anLiga) : todos;
-    $('#an-nota').textContent = `Actualizado ${JA.generado.slice(11, 16)}. Toca un juego para ver su análisis. «Apostar» solo cuando el valor esperado llega a 3 % y el motor respalda ese lado.`;
+    $('#an-nota').textContent = `Actualizado ${JA.generado.slice(11, 16)}. Toca un juego para ver su análisis. La etiqueta dice en qué sección de Picks está cada juego (Pick CTF, Pick o Batacazo): un juego va en una sola.`;
     if (!xs.length) {
       caja.append(el('p', 'vacio', ['NBA', 'NFL', 'Fútbol', 'LVBP', 'NCAAB', 'NCAAF', 'Todos'].includes(dep)
         ? 'No hay juegos analizados de este deporte para hoy ni mañana. Los de NBA y LVBP aparecen cuando corren sus motores con la cartelera (desde las 10:30 am).'
