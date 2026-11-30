@@ -147,8 +147,8 @@
 "p_final": 0.4656,
 "pts_local": 21.9,
 "pts_visita": 24.1,
-"marcador": null,
-"gano_local": null
+"marcador": "20-17",
+"gano_local": true
 },
 {
 "id": "NFL|CLE|LV|2026-11-29",
@@ -157,7 +157,7 @@
 "partido": "Las Vegas Raiders @ Cleveland Browns",
 "k_local": "CLE",
 "k_visita": "LV",
-"p_motor": 0.6645,
+"p_motor": 0.6614,
 "p_mercado": 0.6924,
 "p_final": 0.6924,
 "pts_local": 25.6,
