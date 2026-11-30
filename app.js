@@ -1158,12 +1158,40 @@
     });
     return d;
   };
+  let anLiga = '';   // filtro de liga en Análisis (fútbol)
   const pintarAnalisis = () => {
     const caja = $('#an-juegos');
     caja.replaceChildren();
     $('#an-dias').replaceChildren();
     if (!JA || !JA.juegos) { caja.append(el('p', 'vacio', 'Todavía no hay análisis cargados.')); return; }
-    const xs = JA.juegos.filter((g) => dep === 'Todos' || g.deporte === dep);
+    const todos = JA.juegos.filter((g) => dep === 'Todos' || g.deporte === dep);
+    // filtro por liga (fútbol: son muchas)
+    const fd = $('#an-dias');
+    if (dep === 'Fútbol') {
+      const cuenta = new Map();
+      for (const g of todos) cuenta.set(g.liga, (cuenta.get(g.liga) || 0) + 1);
+      if (anLiga && !cuenta.has(anLiga)) anLiga = '';
+      const lab = el('label', 'an-liga');
+      lab.append(el('span', '', 'Liga'));
+      const sel = document.createElement('select');
+      sel.append(new Option(`Todas (${todos.length})`, ''));
+      const verdesPor = (l) => todos.filter((g) => g.liga === l && g.apostar).length;
+      for (const l of [...cuenta.keys()].sort((a, b) => (verdesPor(b) > 0) - (verdesPor(a) > 0) || a.localeCompare(b, 'es'))) {
+        const v = verdesPor(l);
+        sel.append(new Option(`${bandera(l)} ${l} (${cuenta.get(l)}${v ? ` · ${v} para apostar` : ''})`, l));
+      }
+      sel.value = anLiga;
+      sel.addEventListener('change', () => { anLiga = sel.value; pintarAnalisis(); });
+      lab.append(sel);
+      fd.append(lab);
+      if (anLiga) {
+        const q = el('button', 'an-quitar', 'Quitar filtro');
+        q.type = 'button';
+        q.addEventListener('click', () => { anLiga = ''; pintarAnalisis(); });
+        fd.append(q);
+      }
+    }
+    const xs = dep === 'Fútbol' && anLiga ? todos.filter((g) => g.liga === anLiga) : todos;
     $('#an-nota').textContent = `Actualizado ${JA.generado.slice(11, 16)}. Toca un juego para ver su análisis. «Apostar» solo cuando el valor esperado llega a 3 % y el motor respalda ese lado.`;
     if (!xs.length) {
       caja.append(el('p', 'vacio', ['NBA', 'NFL', 'Fútbol', 'LVBP', 'NCAAB', 'NCAAF', 'Todos'].includes(dep)
@@ -1200,7 +1228,12 @@
   };
   const abrirJuego = (id) => {
     mostrar('analisis');
-    const d = [...document.querySelectorAll('#an-juegos .an-juego')].find((x) => x.dataset.id === id);
+    let d = [...document.querySelectorAll('#an-juegos .an-juego')].find((x) => x.dataset.id === id);
+    if (!d && anLiga) {   // el filtro de liga lo esconde: se quita
+      anLiga = '';
+      pintarAnalisis();
+      d = [...document.querySelectorAll('#an-juegos .an-juego')].find((x) => x.dataset.id === id);
+    }
     if (!d) return;
     d.open = true;
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1305,6 +1338,9 @@
     return d > 0 ? 'G' : d < 0 ? 'P' : 'N';
   };
   const probs = (x, p) => (x.tres ? p : [p[0], 1 - p[0]]);
+  // Los tipos son excluyentes: un juego con Pick CTF o Batacazo (vigente o ya jugado) no cuenta como «Pick»
+  const juegosPD = () => new Set([...(PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado !== 'retirado' && h.juego).map((h) => h.juego),
+    ...(PD && PD.ahora ? PD.ahora : []).filter((x) => x.juego).map((x) => x.juego)]);
   // Pick CTF y Batacazo por tarjeta de juego (los retirados antes del juego no cuentan)
   const pdDeJuego = () => {
     const o = {};
@@ -1320,7 +1356,8 @@
     const hace6 = Date.now() - 6 * 3600e3;   // sin marcador y empezado hace rato = sin resultado todavía: no es «por jugarse»
     const pend = base.filter((x) => !x.res && new Date(x.inicio) > hace6).sort((a, b) => a.inicio.localeCompare(b.inicio));
     const fuente = mhEstado === 'jugados' ? jugados : pend;
-    const conPick = (x) => x.apostar && x.mejor;
+    const pdJ = juegosPD();
+    const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
     const pdDe = pdDeJuego();
     const conCat = (x, k) => (pdDe[x.id] || []).some((h) => h.cat === k);
     const FILTRO = { todos: () => true, pick: conPick, dale: (x) => conCat(x, 'dale'), bata: (x) => conCat(x, 'bata'), sin: (x) => !conPick(x) && !(pdDe[x.id] || []).length };
@@ -1588,9 +1625,10 @@
     const colsAciertos = [['Juegos', (o) => String(o.n)], ['Final', (o) => pctT(o.fin, o.n)], ['Mercado', (o) => pctN(o.mer, o.nm, o.n)], ['Motor', (o) => pctN(o.mot, o.nmo, o.n)]];
     const colsPicks = [['Picks', (o) => String(o.pk)], ['Récord', (o) => `${o.g}-${o.p}`], ['Unidades', (o) => F.u(o.u), (o) => signo(o.u)],
       ['Rend.', (o) => (o.pk ? F.pcts(o.u / o.pk) : '—'), (o) => signo(o.u)]];
-    const conPick = (x) => x.apostar && x.mejor;
+    const pdJ = juegosPD();
+    const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
     cuadroTipos(caja, jug.filter(conPick));
-    cuadro('2 · Picks', 'Solo los juegos donde hubo pick (apuesta verde). Unidades a 1 u por pick con la cuota del momento.', conPick, colsPicks);
+    cuadro('2 · Picks', 'Solo los juegos donde hubo pick (apuesta verde) que no fueron Pick CTF ni Batacazo. Unidades a 1 u por pick con la cuota del momento.', conPick, colsPicks);
     cuadro('3 · Solo análisis del motor', 'Juegos que el motor evaluó sin dar pick. «Final», «Mercado» y «Motor»: cuántas veces acertó el favorito de cada uno. Entre paréntesis, en cuántos juegos hubo dato (algunas ligas solo tienen precio, sin motor).', (x) => !conPick(x), colsAciertos);
     cuadro('4 · Todos juntos', 'Los dos anteriores sumados.', () => true, [...colsAciertos, ['Picks', (o) => (o.pk ? `${o.g}-${o.p}` : '—')], ['Unid.', (o) => (o.pk ? F.u(o.u) : '—'), (o) => (o.pk ? signo(o.u) : '')]]);
   };
@@ -1983,7 +2021,8 @@
     const vivosPD = (PD && PD.ahora ? PD.ahora : []).filter((x) => delDep(x) && !yaEmpezo(x));
     const dale = vivosPD.filter((x) => x.cat === 'dale');
     const bata = vivosPD.filter((x) => x.cat === 'bata');
-    const verdes = (JA && JA.juegos ? JA.juegos : []).filter((g) => g.apostar && g.mejor && delDep(g) && !yaEmpezo(g));
+    const pdJ = juegosPD();
+    const verdes = (JA && JA.juegos ? JA.juegos : []).filter((g) => g.apostar && g.mejor && delDep(g) && !yaEmpezo(g) && !pdJ.has(g.id));
     // saltos rápidos a cada sección
     const sal = $('#pk-saltos');
     sal.replaceChildren();
@@ -2010,9 +2049,8 @@
     const caja = $('#pk-ahora');
     caja.replaceChildren();
     caja.append(el('h2', 'pk-tit', verdes.length ? `Pick · ${verdes.length}` : 'Pick'));
-    caja.append(el('p', 'nota pk-expl-c', 'El pick de siempre: al menos 3 % de valor contra el precio justo y el respaldo del motor del juego. Puede ser de cualquier cuota.'));
+    caja.append(el('p', 'nota pk-expl-c', 'El pick de siempre: al menos 3 % de valor contra el precio justo y el respaldo del motor del juego. Si el mismo juego ya es Pick CTF o Batacazo, sale solo allá.'));
     if (!verdes.length) caja.append(el('p', 'vacio', 'Ningún juego llega ahora a 3 % de valor con el respaldo del motor. Se revisa cada hora.'));
-    const idsPD = new Set(vivosPD.map((x) => x.id));
     for (const g of verdes) {
       const m = g.mejor;
       const c = el('article', 'pk');
@@ -2020,7 +2058,6 @@
       cab.append(el('span', '', `${bandera(g.liga)} ${g.liga}`), el('span', '', g.sin_hora ? F.dia(String(g.inicio).slice(0, 10)) : hora_(g.inicio)));
       c.append(cab);
       const pt = el('div', 'pk-partido', `${g.visita} @ ${g.local} `);
-      if (idsPD.has(`${g.id}|${m.apuesta}`)) pt.append(el('span', 'pk-tipo', (PD.ahora.find((x) => x.id === `${g.id}|${m.apuesta}`) || {}).cat === 'bata' ? 'También Batacazo' : 'También CTF'));
       c.append(pt);
       c.append(el('div', 'pk-sel', m.apuesta));
       const cifras = el('dl', 'pk-cifras');
@@ -2082,7 +2119,7 @@
     for (const x of bata) gb.append(tarjetaPD(x));
     cb.append(gb);
     // 4. resultados por tipo
-    const H = (JA && JA.picks ? JA.picks : []).filter(delDep);
+    const H = (JA && JA.picks ? JA.picks : []).filter((x) => delDep(x) && !pdJ.has(x.juego));
     const PDh = pdLista().filter(delDep);
     const deCat = (k) => PDh.filter((x) => x.cat === k);
     const ch = $('#pk-res-chips');

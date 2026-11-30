@@ -121,7 +121,10 @@ def candidatos(ahora):
         k = (c["juego"], c["cat"])
         if k not in mejor or c["ev"] > mejor[k]["ev"]:
             mejor[k] = c
-    return [c for c in out if c["tipo"] != "precio" or mejor.get((c["juego"], c["cat"])) is c]
+    out = [c for c in out if c["tipo"] != "precio" or mejor.get((c["juego"], c["cat"])) is c]
+    # y excluyentes entre tipos: si el juego ya es Pick CTF, no sale también como Batacazo
+    con_ctf = {c["juego"] for c in out if c["cat"] == "dale"}
+    return [c for c in out if not (c["cat"] == "bata" and c["juego"] in con_ctf)]
 
 
 def candidatos_jugador(ahora):
