@@ -2107,7 +2107,9 @@
     c.append(cifras);
     c.append(el('p', 'pk-espera', esperado(x.p)));
     const ul = el('ul', 'pk-porque');
-    for (const t of x.por_que || []) ul.append(el('li', '', t));
+    // avisos en contra (mercado moviéndose al otro lado, depende del clima, etc.) en rojo
+    const esAlerta = (t) => /^ojo|en contra|al otro lado|si el viento baja|pierde la mayoría|no lo ve/i.test(t);
+    for (const t of x.por_que || []) ul.append(el('li', esAlerta(t) ? 'pk-alerta' : '', t));
     c.append(ul);
     if (x.primero && Math.abs(x.primero.cuota - x.cuota) >= 0.01) {
       c.append(el('p', 'pk-razon', `Apareció a ${x.primero.cuota.toFixed(2)} (${x.primero.t.slice(11, 16)}); ese es el precio que cuenta en el récord.`));

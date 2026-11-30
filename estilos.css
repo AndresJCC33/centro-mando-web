@@ -602,3 +602,5 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .mh-tabla .mh-sub { font-size: 0.78rem; }
 .an-chip.si.an-dale { color: #22c55e; border-color: #16a34a; background: #0b2416; }
 .an-chip.si.an-bata { color: #ff9233; border-color: #ff9233; background: transparent; }
+.pk-porque li.pk-alerta { color: var(--pierde); font-weight: 600; }
+.pk-porque li.pk-alerta::marker { color: var(--pierde); }
