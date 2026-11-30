@@ -30,7 +30,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-11-30T13:02+00:00"
+"actualizado": "2026-11-30T14:35+00:00"
+},
+{
+"id": "NBA|SAC|NOP|2026-11-30|Over 228",
+"juego": "NBA|SAC|NOP|2026-11-30",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-11-30T23:00-04:00",
+"sin_hora": false,
+"partido": "New Orleans Pelicans @ Sacramento Kings",
+"local": "Sacramento Kings",
+"visita": "New Orleans Pelicans",
+"apuesta": "Over 228",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5419,
+"ev": 0.0349,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 228.0
+},
+"res": [
+"NBA",
+"SAC",
+"NOP",
+"2026-11-30"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T14:35+00:00",
+"actualizado": "2026-11-30T14:35+00:00"
 },
 {
 "id": "NCAAB|South Dakota|Montana St|2026-11-30|South Dakota Coyotes +4.5",
@@ -94,7 +126,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T02:52+00:00",
-"actualizado": "2026-11-30T13:02+00:00"
+"actualizado": "2026-11-30T14:35+00:00"
 },
 {
 "id": "F|Cruz Azul|León|2026-11-29|Cruz Azul",
