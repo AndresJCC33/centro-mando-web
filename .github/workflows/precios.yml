@@ -4,10 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "vacío = corrida normal; sondeo = ver créditos y casas; ligas = revisar ligas sin gastar créditos"
+        description: "vacío = corrida completa; cierre = solo partidos de la próxima hora y media; sondeo = ver créditos y casas; ligas = revisar ligas sin gastar créditos"
         default: ""
   schedule:
-    - cron: "40 10 * * *"   # 6:40 am de Caracas (antes de los juegos de Europa de la mañana), una vez al día (1 crédito por liga con partidos en 36 h + marcadores)
+    # Plan 20K de The Odds API desde el 29-nov (antes 500 gratis):
+    # corrida completa cada 3 h: 6:40, 9:40, 12:40, 3:40, 6:40 y 9:40 pm de Caracas (1 crédito por liga con partidos en 36 h)
+    - cron: "40 10,13,16,19,22,1 * * *"
+    # cierre: en las demás horas, solo ligas con partidos que empiezan en la próxima hora y media (precio de cierre real)
+    - cron: "45 11,12,14,15,17,18,20,21,23,0,2,3 * * *"
 permissions:
   contents: write
 concurrency:
@@ -28,9 +32,13 @@ jobs:
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
-        run: python herramientas/precios.py ${{ inputs.modo }}
+        run: |
+          MODO="${{ inputs.modo }}"
+          if [ "${{ github.event.schedule }}" = "45 11,12,14,15,17,18,20,21,23,0,2,3 * * *" ]; then MODO=cierre; fi
+          echo "modo: ${MODO:-completa}"
+          python herramientas/precios.py $MODO
       - name: Motores NCAAB, NHL y NFL (simulación; no gasta créditos)
-        if: ${{ inputs.modo != 'sondeo' && inputs.modo != 'ligas' }}
+        if: ${{ inputs.modo != 'sondeo' && inputs.modo != 'ligas' && inputs.modo != 'cierre' && github.event.schedule != '45 11,12,14,15,17,18,20,21,23,0,2,3 * * *' }}
         continue-on-error: true
         timeout-minutes: 15
         run: python herramientas/motores_eeuu.py

@@ -6,6 +6,7 @@ VENTAJA o más sobre el precio justo de Pinnacle. Guarda cada pick, toma la últ
 (CLV) y lo califica con los marcadores de The Odds API.
 
 Uso:  python herramientas/precios.py sondeo      (ver créditos y casas disponibles; gasta 2 créditos)
+      python herramientas/precios.py cierre      (solo ligas con partidos en la próxima hora y media: precio de cierre)
       python herramientas/precios.py             (corrida normal)
 Escribe datos/precios.json y datos/precios_historial.json.
 """
@@ -59,7 +60,7 @@ LIGAS = {
 # partidos (/events) es gratis. Así se pueden seguir muchas ligas sin gastar créditos en días sin juegos.
 HORAS_PEDIR = 36
 # Si quedan menos créditos que esto, el vigilante se detiene para no dejar sin cuotas a la cartelera automática.
-RESERVA_CREDITOS = 60
+RESERVA_CREDITOS = 300   # plan 20K: reserva para la cartelera automática de NBA (misma clave)
 SHARP = "pinnacle"
 REGIONES = "eu"
 NO_BLANDAS = {"pinnacle", "everygame", "gtbets", "betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "smarkets", "matchbook", "betonlineag", "lowvig"}
@@ -208,9 +209,13 @@ def ganador(ev):
     return (a if sc.get(a, 0) > sc.get(b, 0) else b), marcador
 
 
-def correr():
+def correr(ventana=None):
+    """ventana=None: corrida completa (ligas con partidos en HORAS_PEDIR h).
+    ventana=h: corrida de cierre: solo ligas con partidos que empiezan en las próximas h horas (precio de cierre fresco
+    para el análisis y el CLV); las demás ligas se copian de la corrida anterior."""
     clave = clave_odds()
     ahora = datetime.now(timezone.utc)
+    previo = {l["clave"]: l for l in leer(SALIDA, {}).get("ligas", [])}
     hist = leer(HIST, {"picks": []})
     picks = {p["id"]: p for p in hist["picks"]}
     mov = leer(MOV, {})
@@ -220,12 +225,16 @@ def correr():
         try:
             evs, _ = api(f"/sports/{k}/events", clave)  # gratis
             pronto = [e for e in evs if ahora < datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
-                      <= ahora + timedelta(hours=HORAS_PEDIR)]
+                      <= ahora + timedelta(hours=ventana or HORAS_PEDIR)]
             # también si hay un pick guardado por jugar (para su foto de cierre)
-            pend = any(p["deporte_api"] == k and p["resultado"] == "PENDIENTE"
-                       and datetime.fromisoformat(p["inicio"]) > ahora for p in picks.values())
+            pend = ventana is None and any(p["deporte_api"] == k and p["resultado"] == "PENDIENTE"
+                                           and datetime.fromisoformat(p["inicio"]) > ahora for p in picks.values())
             if not pronto and not pend:
-                ligas.append(dict(clave=k, nombre=nombre, deporte=deporte, partidos=[]))
+                ant = previo.get(k)
+                if ventana and ant:   # corrida de cierre: esta liga no se pide, queda como estaba (solo lo que no empezó)
+                    ligas.append(dict(ant, partidos=[x for x in ant.get("partidos", []) if datetime.fromisoformat(x["inicio"]) > ahora]))
+                else:
+                    ligas.append(dict(clave=k, nombre=nombre, deporte=deporte, partidos=[]))
                 continue
         except Exception as ex:  # noqa: BLE001
             avisos.append(f"{nombre} (lista de partidos): {ex}")
@@ -289,7 +298,7 @@ def correr():
             break
     # Calificar con marcadores (solo deportes con picks ya jugados hace más de 3 horas)
     por_calificar = {p["deporte_api"] for p in picks.values() if p["resultado"] == "PENDIENTE"
-                     and datetime.fromisoformat(p["inicio"]) < ahora - timedelta(hours=3)}
+                     and datetime.fromisoformat(p["inicio"]) < ahora - timedelta(hours=3)} if ventana is None else set()
     for k in sorted(por_calificar):
         try:
             evs, info = api(f"/sports/{k}/scores", clave, daysFrom=3)
@@ -309,6 +318,8 @@ def correr():
     lista = sorted(picks.values(), key=lambda p: p["inicio"], reverse=True)
     with open(HIST, "w", encoding="utf-8") as f:
         json.dump({"picks": lista}, f, ensure_ascii=False, indent=0)
+    if creditos is None:
+        creditos = leer(SALIDA, {}).get("creditos_restantes")
     doc = dict(generado=ahora.astimezone(CARACAS).isoformat(timespec="minutes"), ventaja=VENTAJA, prob_min=PROB_MIN,
                creditos_restantes=creditos, avisos=avisos, ligas=ligas, picks=lista[:400])
     with open(SALIDA, "w", encoding="utf-8") as f:
@@ -337,6 +348,8 @@ def revisar_ligas():
 if __name__ == "__main__":
     if sys.argv[1:] == ["sondeo"]:
         sondeo()
+    elif sys.argv[1:] == ["cierre"]:
+        correr(ventana=1.5)
     elif sys.argv[1:] == ["ligas"]:
         revisar_ligas()
     else:
