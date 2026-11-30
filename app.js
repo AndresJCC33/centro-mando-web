@@ -1497,8 +1497,10 @@
       return { nom, sub, n: xs.length, l: l.length, g, p, u, clv: c.length ? c.reduce((s2, h) => s2 + h.clv, 0) / c.length : null };
     };
     const D = pd.filter((h) => h.cat === 'dale');
-    const filas = [{ ...fila('Pick CTF', D), clave: 'dale', xs: D }];
-    for (const t of ['precio', 'viento', 'jugador']) { const xs = D.filter((h) => h.tipo === t); if (xs.length) filas.push({ ...fila(`· ${TIPO_PD[t].toLowerCase()}`, xs, true), clave: 'dale:' + t, xs }); }
+    const abiertoCTF = String(mhTipoSel || '').startsWith('dale');
+    const filas = [{ ...fila('Pick CTF', D), clave: 'dale', xs: D, desplegable: true }];
+    // el desglose por fuente (precio, viento, jugador) solo se ve al tocar Pick CTF
+    if (abiertoCTF) for (const t of ['precio', 'viento', 'jugador']) { const xs = D.filter((h) => h.tipo === t); if (xs.length) filas.push({ ...fila(`· ${TIPO_PD[t].toLowerCase()}`, xs, true), clave: 'dale:' + t, xs }); }
     // Pick: del historial del motor (mismo cálculo que el cuadro 2)
     const rp = picksJug.map((x) => [x, resultadoPick(x)]).filter(([, r]) => r);
     const gP = rp.filter(([, r]) => r === 'G').length, pP = rp.filter(([, r]) => r === 'P').length;
@@ -1515,11 +1517,11 @@
     for (const f of filas) {
       const tr = el('tr', (f.sub ? 'mh-liga' : 'mh-tipo-' + (f.nom === 'Pick CTF' ? 'dale' : f.nom === 'Batacazo' ? 'bata' : 'pick')) + ' mh-clic' + (mhTipoSel === f.clave ? ' mh-sel' : ''));
       tr.tabIndex = 0;
-      tr.setAttribute('aria-expanded', String(mhTipoSel === f.clave));
-      const abrir = () => { mhTipoSel = mhTipoSel === f.clave ? null : f.clave; pintarMotorHist(); const d = document.getElementById('mh-tipo-lista'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      tr.setAttribute('aria-expanded', String(f.desplegable ? abiertoCTF : mhTipoSel === f.clave));
+      const abrir = () => { mhTipoSel = mhTipoSel === f.clave || (f.clave === 'dale' && abiertoCTF) ? null : f.clave; pintarMotorHist(); const d = document.getElementById('mh-tipo-lista'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       tr.addEventListener('click', abrir);
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
-      tr.append(el('td', '', f.nom), el('td', 'n', f.l < f.n ? `${f.l}/${f.n}` : String(f.n)), el('td', 'n', f.l ? `${f.g}-${f.p}` : '—'),
+      tr.append(el('td', '', f.desplegable ? `${abiertoCTF ? '▾' : '▸'} ${f.nom}` : f.nom), el('td', 'n', f.l < f.n ? `${f.l}/${f.n}` : String(f.n)), el('td', 'n', f.l ? `${f.g}-${f.p}` : '—'),
         el('td', 'n ' + (f.l ? signo(f.u) : ''), f.l ? F.u(f.u) : '—'), el('td', 'n ' + (f.l ? signo(f.u) : ''), f.l ? F.pcts(f.u / f.l) : '—'),
         el('td', 'n ' + (f.clv != null ? signo(f.clv) : ''), f.clv != null ? F.pcts(f.clv) : '—'));
       tb.append(tr);
