@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T14:44-04:00"
 },
 {
 "id": "5f5235df01a384e23ff224101ff175e1|Brentford",
@@ -201,6 +201,30 @@
 "foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
+"id": "b648a7246af1d3a839b0fcd212849a7c|Draw",
+"evento": "b648a7246af1d3a839b0fcd212849a7c",
+"deporte_api": "soccer_spain_la_liga",
+"liga": "España · LaLiga",
+"deporte": "Fútbol",
+"fecha": "2026-11-30",
+"inicio": "2026-11-30T16:00-04:00",
+"partido": "Espanyol vs Getafe",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 233,
+"cuota_dec": 3.33,
+"casa": "1xBet",
+"p_justa": 0.3128,
+"ventaja": 0.0415,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-11-30T14:44-04:00",
+"p_cierre": 0.3128,
+"clv": 0.0415,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "3d57da6bdb20b65145bc2479ee5f2ae7|Draw",
 "evento": "3d57da6bdb20b65145bc2479ee5f2ae7",
 "deporte_api": "soccer_italy_serie_a",
@@ -218,11 +242,12 @@
 "ventaja": 0.0349,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-30T13:40-04:00",
-"p_cierre": 0.2562,
-"clv": 0.0349,
+"p_cierre": 0.2545,
+"clv": 0.0279,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-11-30T14:44-04:00"
 },
 {
 "id": "8062a6d60846fbc6dd33e70f2eb17163|Celta Fortuna",
@@ -242,12 +267,12 @@
 "ventaja": 0.0458,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-30T07:41-04:00",
-"p_cierre": 0.1717,
-"clv": 0.0477,
+"p_cierre": 0.1745,
+"clv": 0.0648,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T14:44-04:00"
 },
 {
 "id": "61e4741f21230122441a7a07f53f4341|Goztepe",
