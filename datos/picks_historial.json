@@ -1,6 +1,131 @@
 {
 "picks": [
 {
+"id": "NCAAB|South Dakota|Montana St|2026-11-30|South Dakota Coyotes",
+"juego": "NCAAB|South Dakota|Montana St|2026-11-30",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-11-30T21:00-04:00",
+"sin_hora": false,
+"partido": "Montana St Bobcats @ South Dakota Coyotes",
+"local": "South Dakota Coyotes",
+"visita": "Montana St Bobcats",
+"apuesta": "South Dakota Coyotes",
+"casa": "William Hill",
+"cuota": 2.75,
+"p": 0.3789,
+"ev": 0.0421,
+"meta": {
+"m": "ml",
+"lado": "l"
+},
+"res": [
+"NCAAB",
+"233",
+"147",
+"2026-11-30"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T02:52+00:00",
+"actualizado": "2026-11-30T02:52+00:00"
+},
+{
+"id": "F|Espanyol|Getafe|2026-11-30|Empate",
+"juego": "F|Espanyol|Getafe|2026-11-30",
+"deporte": "Fútbol",
+"liga": "España · LaLiga",
+"inicio": "2026-11-30T16:00-04:00",
+"sin_hora": false,
+"partido": "Getafe @ Espanyol",
+"local": "Espanyol",
+"visita": "Getafe",
+"apuesta": "Empate",
+"casa": "Unibet (NL)",
+"cuota": 3.45,
+"p": 0.2989,
+"ev": 0.0313,
+"meta": {
+"m": "1x2",
+"lado": "e"
+},
+"res": [
+"F",
+"Espanol",
+"Getafe",
+"2026-11-30"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T02:52+00:00",
+"actualizado": "2026-11-30T02:52+00:00"
+},
+{
+"id": "F|Lecce|Atalanta BC|2026-11-30|Menos de 3 goles",
+"juego": "F|Lecce|Atalanta BC|2026-11-30",
+"deporte": "Fútbol",
+"liga": "Italia · Serie A",
+"inicio": "2026-11-30T13:30-04:00",
+"sin_hora": false,
+"partido": "Atalanta BC @ Lecce",
+"local": "Lecce",
+"visita": "Atalanta BC",
+"apuesta": "Menos de 3 goles",
+"casa": "Coolbet",
+"cuota": 1.92,
+"p": 0.5469,
+"ev": 0.05,
+"meta": {
+"m": "tot",
+"lado": "u",
+"linea": 3.0
+},
+"res": [
+"F",
+"Lecce",
+"Atalanta",
+"2026-11-30"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T02:52+00:00",
+"actualizado": "2026-11-30T02:52+00:00"
+},
+{
+"id": "F|Cruz Azul|León|2026-11-29|Cruz Azul",
+"juego": "F|Cruz Azul|León|2026-11-29",
+"deporte": "Fútbol",
+"liga": "México · Liga MX",
+"inicio": "2026-11-29T23:00-04:00",
+"sin_hora": false,
+"partido": "León @ Cruz Azul",
+"local": "Cruz Azul",
+"visita": "León",
+"apuesta": "Cruz Azul",
+"casa": "Nordic Bet",
+"cuota": 1.88,
+"p": 0.5506,
+"ev": 0.0335,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Cruz Azul",
+"Club Leon",
+"2026-11-29"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T02:52+00:00",
+"actualizado": "2026-11-30T02:52+00:00"
+},
+{
 "id": "F|Atletico Mineiro|Vasco da Gama|2026-11-29|Atletico Mineiro",
 "juego": "F|Atletico Mineiro|Vasco da Gama|2026-11-29",
 "deporte": "Fútbol",
