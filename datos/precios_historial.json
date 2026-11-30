@@ -18,12 +18,12 @@
 "ventaja": 0.0487,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.7031,
-"clv": 0.0336,
+"p_cierre": 0.7032,
+"clv": 0.0337,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T10:50-04:00"
+"foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
 "id": "5f5235df01a384e23ff224101ff175e1|Brentford",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T10:50-04:00"
+"foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
 "id": "0c405290d0f977236962e55ba90c2c04|Newcastle United",
@@ -68,12 +68,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.4264,
-"clv": 0.0319,
+"p_cierre": 0.4117,
+"clv": -0.0037,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T10:50-04:00"
+"foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
 "id": "882267ff87839246d7e64a998507bade|Rayo Majadahonda",
@@ -93,11 +93,12 @@
 "ventaja": 0.0716,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-30T10:50-04:00",
-"p_cierre": 0.1339,
-"clv": 0.0716,
+"p_cierre": 0.1411,
+"clv": 0.1292,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
 "id": "10abd18165c999264777913e42c9f96c|Leeds United",
@@ -117,12 +118,12 @@
 "ventaja": 0.0657,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.1871,
-"clv": 0.0289,
+"p_cierre": 0.1859,
+"clv": 0.0223,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T10:50-04:00"
+"foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
 "id": "c7aff6bfea3ca1c4b177694977831b85|Draw",
@@ -142,12 +143,12 @@
 "ventaja": 0.0435,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.2814,
-"clv": 0.0553,
+"p_cierre": 0.277,
+"clv": 0.0388,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T10:50-04:00"
+"foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
 "id": "cb8c1695dc9cd613088813d0eeb6623c|Elche CF",
@@ -172,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T10:50-04:00"
+"foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
 "id": "2cdaecba7c0bff9b58a48a82e6ee17a7|Tampa Bay Buccaneers",
@@ -192,12 +193,36 @@
 "ventaja": 0.0437,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.6377,
-"clv": 0.0267,
+"p_cierre": 0.6334,
+"clv": 0.0198,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T10:50-04:00"
+"foto_cierre": "2026-11-30T13:40-04:00"
+},
+{
+"id": "3d57da6bdb20b65145bc2479ee5f2ae7|Draw",
+"evento": "3d57da6bdb20b65145bc2479ee5f2ae7",
+"deporte_api": "soccer_italy_serie_a",
+"liga": "Italia · Serie A",
+"deporte": "Fútbol",
+"fecha": "2026-11-30",
+"inicio": "2026-11-30T15:45-04:00",
+"partido": "Cagliari vs AC Milan",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 304,
+"cuota_dec": 4.039,
+"casa": "1xBet",
+"p_justa": 0.2562,
+"ventaja": 0.0349,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-11-30T13:40-04:00",
+"p_cierre": 0.2562,
+"clv": 0.0349,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "8062a6d60846fbc6dd33e70f2eb17163|Celta Fortuna",
@@ -217,12 +242,12 @@
 "ventaja": 0.0458,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-30T07:41-04:00",
-"p_cierre": 0.1667,
-"clv": 0.0172,
+"p_cierre": 0.1717,
+"clv": 0.0477,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T10:50-04:00"
+"foto_cierre": "2026-11-30T13:40-04:00"
 },
 {
 "id": "61e4741f21230122441a7a07f53f4341|Goztepe",
