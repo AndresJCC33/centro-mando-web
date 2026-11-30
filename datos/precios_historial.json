@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "19a51543f8073891571f19009fe9b2aa|CD Coria",
+"evento": "19a51543f8073891571f19009fe9b2aa",
+"deporte_api": "soccer_spain_copa_del_rey",
+"liga": "España · Copa del Rey",
+"deporte": "Fútbol",
+"fecha": "2026-12-03",
+"inicio": "2026-12-03T16:00-04:00",
+"partido": "CD Coria vs Málaga",
+"seleccion": "CD Coria",
+"clave": "CD Coria",
+"cuota": 390,
+"cuota_dec": 4.901,
+"casa": "Unibet (SE)",
+"p_justa": 0.2262,
+"ventaja": 0.1085,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-11-30T16:25-04:00",
+"p_cierre": 0.2262,
+"clv": 0.1085,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "b8a455b28ca30fd95640228161c7c5c5|Barcelona",
 "evento": "b8a455b28ca30fd95640228161c7c5c5",
 "deporte_api": "soccer_spain_la_liga",
@@ -23,7 +47,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T15:52-04:00"
+"foto_cierre": "2026-11-30T16:25-04:00"
 },
 {
 "id": "5f5235df01a384e23ff224101ff175e1|Brentford",
@@ -43,12 +67,12 @@
 "ventaja": 0.0628,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.2406,
-"clv": 0.107,
+"p_cierre": 0.2411,
+"clv": 0.1093,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T16:25-04:00"
 },
 {
 "id": "0c405290d0f977236962e55ba90c2c04|Newcastle United",
@@ -68,12 +92,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.4117,
-"clv": -0.0037,
+"p_cierre": 0.4204,
+"clv": 0.0174,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T16:25-04:00"
 },
 {
 "id": "882267ff87839246d7e64a998507bade|Rayo Majadahonda",
@@ -93,12 +117,12 @@
 "ventaja": 0.0716,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-30T10:50-04:00",
-"p_cierre": 0.1411,
-"clv": 0.1292,
+"p_cierre": 0.1439,
+"clv": 0.1516,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T16:25-04:00"
 },
 {
 "id": "10abd18165c999264777913e42c9f96c|Leeds United",
@@ -123,7 +147,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T16:25-04:00"
 },
 {
 "id": "c7aff6bfea3ca1c4b177694977831b85|Draw",
@@ -143,12 +167,12 @@
 "ventaja": 0.0435,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.277,
-"clv": 0.0388,
+"p_cierre": 0.2734,
+"clv": 0.0252,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T16:25-04:00"
 },
 {
 "id": "cb8c1695dc9cd613088813d0eeb6623c|Elche CF",
@@ -173,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T16:25-04:00"
 },
 {
 "id": "2cdaecba7c0bff9b58a48a82e6ee17a7|Tampa Bay Buccaneers",
@@ -198,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-11-30T13:40-04:00"
+"foto_cierre": "2026-11-30T16:25-04:00"
 },
 {
 "id": "b648a7246af1d3a839b0fcd212849a7c|Draw",
@@ -295,9 +319,9 @@
 "detectado": "2026-11-30T11:45-04:00",
 "p_cierre": 0.2919,
 "clv": 0.0362,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "0-1",
+"unidades": -1.0
 },
 {
 "id": "d8be32bfd4622f27dc8b0430979d8593|Gimnasia La Plata",
