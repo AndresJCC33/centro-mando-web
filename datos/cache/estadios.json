@@ -348,5 +348,71 @@
 -1.512,
 "Coventry",
 "Reino Unido"
+],
+"Accrington|England": [
+53.754,
+-2.359,
+"Accrington",
+"Reino Unido"
+],
+"Barnet|England": [
+51.65,
+-0.2,
+"Municipio de Barnet",
+"Reino Unido"
+],
+"Cheltenham|England": [
+51.9,
+-2.08,
+"Cheltenham",
+"Reino Unido"
+],
+"Chesterfield|England": [
+53.25,
+-1.417,
+"Chesterfield",
+"Reino Unido"
+],
+"Crawley|England": [
+51.113,
+-0.183,
+"Crawley",
+"Reino Unido"
+],
+"Gillingham|England": [
+51.389,
+0.549,
+"Gillingham",
+"Reino Unido"
+],
+"Grimsby|England": [
+53.565,
+-0.076,
+"Grimsby",
+"Reino Unido"
+],
+"Newport|Wales": [
+51.588,
+-2.998,
+"Newport",
+"Reino Unido"
+],
+"Northampton|England": [
+52.25,
+-0.883,
+"Northampton",
+"Reino Unido"
+],
+"Oldham|England": [
+53.541,
+-2.118,
+"Oldham",
+"Reino Unido"
+],
+"York|England": [
+53.958,
+-1.083,
+"York",
+"Reino Unido"
 ]
 }
