@@ -414,5 +414,23 @@
 -1.083,
 "York",
 "Reino Unido"
+],
+"Hull|England": [
+53.745,
+-0.335,
+"Kingston upon Hull",
+"Reino Unido"
+],
+"Liverpool|England": [
+53.411,
+-2.978,
+"Liverpool",
+"Reino Unido"
+],
+"Manchester|England": [
+53.481,
+-2.237,
+"Mánchester",
+"Reino Unido"
 ]
 }
