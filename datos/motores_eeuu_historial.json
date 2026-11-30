@@ -117,8 +117,8 @@
 "p_final": 0.3702,
 "pts_local": 19.9,
 "pts_visita": 24.7,
-"marcador": null,
-"gano_local": null
+"marcador": "10-35",
+"gano_local": false
 },
 {
 "id": "NFL|ARI|WAS|2026-11-29",
@@ -132,8 +132,8 @@
 "p_final": 0.2648,
 "pts_local": 21.2,
 "pts_visita": 24.7,
-"marcador": null,
-"gano_local": null
+"marcador": "17-27",
+"gano_local": false
 },
 {
 "id": "NFL|SF|SEA|2026-11-29",
