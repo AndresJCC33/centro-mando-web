@@ -30,10 +30,10 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-11-30T21:46+00:00"
+"actualizado": "2026-11-30T22:58+00:00"
 },
 {
-"id": "NBA|SAC|NOP|2026-11-30|Over 229",
+"id": "NBA|SAC|NOP|2026-11-30|Over 230.5",
 "juego": "NBA|SAC|NOP|2026-11-30",
 "deporte": "NBA",
 "liga": "NBA",
@@ -42,15 +42,15 @@
 "partido": "New Orleans Pelicans @ Sacramento Kings",
 "local": "Sacramento Kings",
 "visita": "New Orleans Pelicans",
-"apuesta": "Over 229",
-"casa": "Coolbet",
-"cuota": 1.95,
-"p": 0.5361,
-"ev": 0.0454,
+"apuesta": "Over 230.5",
+"casa": "1xBet",
+"cuota": 1.93,
+"p": 0.5414,
+"ev": 0.0449,
 "meta": {
 "m": "tot",
 "lado": "o",
-"linea": 229.0
+"linea": 230.5
 },
 "res": [
 "NBA",
@@ -61,40 +61,71 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-11-30T21:46+00:00",
-"actualizado": "2026-11-30T21:46+00:00"
+"guardado": "2026-11-30T22:58+00:00",
+"actualizado": "2026-11-30T22:58+00:00"
 },
 {
-"id": "NCAAB|Murray St|Washington St|2026-11-30|Murray St Racers -11.5",
-"juego": "NCAAB|Murray St|Washington St|2026-11-30",
-"deporte": "NCAAB",
-"liga": "NCAAB",
+"id": "NBA|DAL|BOS|2026-11-30|Over 218.5",
+"juego": "NBA|DAL|BOS|2026-11-30",
+"deporte": "NBA",
+"liga": "NBA",
 "inicio": "2026-11-30T21:00-04:00",
 "sin_hora": false,
-"partido": "Washington St Cougars @ Murray St Racers",
-"local": "Murray St Racers",
-"visita": "Washington St Cougars",
-"apuesta": "Murray St Racers -11.5",
+"partido": "Boston Celtics @ Dallas Mavericks",
+"local": "Dallas Mavericks",
+"visita": "Boston Celtics",
+"apuesta": "Over 218.5",
 "casa": "1xBet",
-"cuota": 2.0,
-"p": 0.5204,
-"ev": 0.0409,
+"cuota": 1.97,
+"p": 0.5257,
+"ev": 0.0356,
 "meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -11.5
+"m": "tot",
+"lado": "o",
+"linea": 218.5
 },
 "res": [
-"NCAAB",
-"93",
-"265",
+"NBA",
+"DAL",
+"BOS",
 "2026-11-30"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-11-30T21:46+00:00",
-"actualizado": "2026-11-30T21:46+00:00"
+"guardado": "2026-11-30T22:58+00:00",
+"actualizado": "2026-11-30T22:58+00:00"
+},
+{
+"id": "NCAAB|South Dakota|Montana St|2026-11-30|South Dakota Coyotes",
+"juego": "NCAAB|South Dakota|Montana St|2026-11-30",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-11-30T21:00-04:00",
+"sin_hora": false,
+"partido": "Montana St Bobcats @ South Dakota Coyotes",
+"local": "South Dakota Coyotes",
+"visita": "Montana St Bobcats",
+"apuesta": "South Dakota Coyotes",
+"casa": "Unibet (NL)",
+"cuota": 2.88,
+"p": 0.3586,
+"ev": 0.0329,
+"meta": {
+"m": "ml",
+"lado": "l"
+},
+"res": [
+"NCAAB",
+"233",
+"147",
+"2026-11-30"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T22:58+00:00",
+"actualizado": "2026-11-30T22:58+00:00"
 },
 {
 "id": "F|Lecce|Atalanta BC|2026-11-30|Menos de 3 goles",
