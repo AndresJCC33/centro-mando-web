@@ -18,11 +18,12 @@
 "ventaja": 0.0487,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.7134,
-"clv": 0.0487,
+"p_cierre": 0.7037,
+"clv": 0.0344,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-11-29T22:46-04:00"
 },
 {
 "id": "5f5235df01a384e23ff224101ff175e1|Brentford",
@@ -42,8 +43,33 @@
 "ventaja": 0.0628,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.231,
-"clv": 0.0628,
+"p_cierre": 0.2381,
+"clv": 0.0955,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-11-29T22:46-04:00"
+},
+{
+"id": "0c405290d0f977236962e55ba90c2c04|Newcastle United",
+"evento": "0c405290d0f977236962e55ba90c2c04",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-02",
+"inicio": "2026-12-02T16:15-04:00",
+"partido": "Newcastle United vs Manchester United",
+"seleccion": "Newcastle United",
+"clave": "Newcastle United",
+"cuota": 142,
+"cuota_dec": 2.42,
+"casa": "1xBet",
+"p_justa": 0.4266,
+"ventaja": 0.0324,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-11-29T22:46-04:00",
+"p_cierre": 0.4266,
+"clv": 0.0324,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -66,8 +92,57 @@
 "ventaja": 0.0657,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.1938,
-"clv": 0.0657,
+"p_cierre": 0.1968,
+"clv": 0.0822,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-11-29T22:46-04:00"
+},
+{
+"id": "c7aff6bfea3ca1c4b177694977831b85|Draw",
+"evento": "c7aff6bfea3ca1c4b177694977831b85",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-01",
+"inicio": "2026-12-01T16:00-04:00",
+"partido": "Coventry City vs Ipswich Town",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 275,
+"cuota_dec": 3.75,
+"casa": "Unibet (SE)",
+"p_justa": 0.2783,
+"ventaja": 0.0435,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-11-29T22:46-04:00",
+"p_cierre": 0.2783,
+"clv": 0.0435,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "2cdaecba7c0bff9b58a48a82e6ee17a7|Tampa Bay Buccaneers",
+"evento": "2cdaecba7c0bff9b58a48a82e6ee17a7",
+"deporte_api": "americanfootball_nfl",
+"liga": "NFL",
+"deporte": "NFL",
+"fecha": "2026-11-30",
+"inicio": "2026-11-30T21:15-04:00",
+"partido": "Tampa Bay Buccaneers vs Carolina Panthers",
+"seleccion": "Tampa Bay Buccaneers",
+"clave": "Tampa Bay Buccaneers",
+"cuota": -164,
+"cuota_dec": 1.61,
+"casa": "Unibet (SE)",
+"p_justa": 0.6482,
+"ventaja": 0.0437,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-11-29T22:46-04:00",
+"p_cierre": 0.6482,
+"clv": 0.0437,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -92,9 +167,9 @@
 "detectado": "2026-11-28T10:26-04:00",
 "p_cierre": 0.1172,
 "clv": 0.0552,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-0",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -117,9 +192,9 @@
 "detectado": "2026-11-26T10:41-04:00",
 "p_cierre": 0.2748,
 "clv": 0.003,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-3",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -142,9 +217,9 @@
 "detectado": "2026-11-27T10:35-04:00",
 "p_cierre": 0.2731,
 "clv": 0.0512,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "3-0",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -167,9 +242,9 @@
 "detectado": "2026-11-26T21:01-04:00",
 "p_cierre": 0.193,
 "clv": -0.1047,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -192,9 +267,9 @@
 "detectado": "2026-11-28T10:26-04:00",
 "p_cierre": 0.3011,
 "clv": -0.0064,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-2",
+"unidades": 2.3,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -217,9 +292,9 @@
 "detectado": "2026-11-26T21:01-04:00",
 "p_cierre": 0.1649,
 "clv": -0.0436,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "3-1",
+"unidades": 4.8,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -242,9 +317,9 @@
 "detectado": "2026-11-25T13:01-04:00",
 "p_cierre": 0.2118,
 "clv": 0.0169,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-2",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -267,9 +342,9 @@
 "detectado": "2026-11-25T13:37-04:00",
 "p_cierre": 0.1211,
 "clv": -0.0071,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-0",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -292,9 +367,9 @@
 "detectado": "2026-11-25T13:37-04:00",
 "p_cierre": 0.0751,
 "clv": 0.1262,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-0",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -317,9 +392,9 @@
 "detectado": "2026-11-29T10:26-04:00",
 "p_cierre": 0.2648,
 "clv": 0.0458,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "0-4",
+"unidades": 2.949
 },
 {
 "id": "523fa336e1cf685100957e5e6359fc4c|FC Zwolle",
@@ -341,9 +416,9 @@
 "detectado": "2026-11-25T13:01-04:00",
 "p_cierre": 0.1567,
 "clv": -0.0208,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -366,9 +441,9 @@
 "detectado": "2026-11-25T13:37-04:00",
 "p_cierre": 0.0785,
 "clv": -0.0976,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-5",
+"unidades": -1.0,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -391,9 +466,9 @@
 "detectado": "2026-11-26T10:41-04:00",
 "p_cierre": 0.3015,
 "clv": 0.0549,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-0",
+"unidades": 2.499,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -416,9 +491,9 @@
 "detectado": "2026-11-28T10:26-04:00",
 "p_cierre": 0.7971,
 "clv": 0.0203,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-5",
+"unidades": 0.28,
 "foto_cierre": "2026-11-29T10:26-04:00"
 },
 {
@@ -441,9 +516,9 @@
 "detectado": "2026-11-29T10:26-04:00",
 "p_cierre": 0.2147,
 "clv": 0.0413,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "0-1",
+"unidades": -1.0
 },
 {
 "id": "09bb0ba9a9025d64fed410375c0c8f80|Draw",
@@ -465,9 +540,9 @@
 "detectado": "2026-11-25T13:37-04:00",
 "p_cierre": 0.276,
 "clv": 0.0129,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-2",
+"unidades": -1.0,
 "foto_cierre": "2026-11-28T10:26-04:00"
 },
 {
@@ -490,9 +565,9 @@
 "detectado": "2026-11-27T10:35-04:00",
 "p_cierre": 0.246,
 "clv": 0.0455,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-3",
+"unidades": 3.25,
 "foto_cierre": "2026-11-28T10:26-04:00"
 },
 {
@@ -515,9 +590,9 @@
 "detectado": "2026-11-27T10:35-04:00",
 "p_cierre": 0.4301,
 "clv": 0.0322,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-11-28T10:26-04:00"
 },
 {
@@ -540,9 +615,9 @@
 "detectado": "2026-11-25T13:01-04:00",
 "p_cierre": 0.2732,
 "clv": 0.0382,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-0",
+"unidades": 2.8,
 "foto_cierre": "2026-11-28T10:26-04:00"
 },
 {
@@ -565,9 +640,9 @@
 "detectado": "2026-11-25T13:37-04:00",
 "p_cierre": 0.2445,
 "clv": -0.0073,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-1",
+"unidades": 3.06,
 "foto_cierre": "2026-11-28T10:26-04:00"
 },
 {
