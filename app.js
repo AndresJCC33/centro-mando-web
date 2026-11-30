@@ -1471,18 +1471,66 @@
     return ms[0].map((_, i) => ms.reduce((s2, p) => s2 + p[i], 0) / ms.length);
   };
   const statsGrupo = (xs) => {
+    const pdJ = juegosPD();
     const o = { n: xs.length, fin: 0, nm: 0, mer: 0, nmo: 0, mot: 0, pk: 0, g: 0, p: 0, u: 0 };
     for (const x of xs) {
       if (favDe(x, x.pf) === x.gano) o.fin += 1;
       if (x.pm) { o.nm += 1; if (favDe(x, x.pm) === x.gano) o.mer += 1; }
       const mp = motorP(x);
       if (mp) { o.nmo += 1; if (favDe(x, mp) === x.gano) o.mot += 1; }
-      if (x.apostar && x.mejor) {
+      if (x.apostar && x.mejor && !pdJ.has(x.id)) {
         const r = resultadoPick(x);
         if (r) { o.pk += 1; if (r === 'G') { o.g += 1; o.u += x.mejor.cuota - 1; } else if (r === 'P') { o.p += 1; o.u -= 1; } }
       }
     }
     return o;
+  };
+  // todas las apuestas calificadas (CTF, Pick, Batacazo) con su día de Caracas, con los filtros de deporte, liga y día
+  const apuestasCalificadas = () => {
+    const pdJ = juegosPD();
+    const out = [];
+    for (const h of PD && PD.hist ? Object.values(PD.hist) : []) {
+      if (h.estado === 'retirado' || !['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado)) continue;
+      if (!(dep === 'Todos' || h.deporte === dep) || !mhPasa(h)) continue;
+      out.push({ dia: diaCcs(h.inicio), tipo: h.cat, r: h.resultado === 'GANADO' ? 'G' : h.resultado === 'PERDIDO' ? 'P' : 'E', u: h.unidades || 0 });
+    }
+    for (const x of AH && AH.juegos ? AH.juegos : []) {
+      if (!x.res || !x.apostar || !x.mejor || pdJ.has(x.id) || !(dep === 'Todos' || x.deporte === dep) || !mhPasa(x)) continue;
+      const r = resultadoPick(x);
+      if (!r) continue;
+      out.push({ dia: x.sin_hora ? String(x.inicio).slice(0, 10) : diaCcs(x.inicio), tipo: 'pick', r, u: r === 'G' ? x.mejor.cuota - 1 : r === 'P' ? -1 : 0 });
+    }
+    return out;
+  };
+  const cuadroPorDia = (caja) => {
+    const xs = apuestasCalificadas();
+    caja.append(el('h3', 'pk-tit', '2 · Por día'));
+    caja.append(el('p', 'nota', 'Récord y unidades de cada día (hora de Caracas), con 1 unidad por apuesta. Cada apuesta cuenta en un solo tipo.'));
+    if (!xs.length) { caja.append(el('p', 'vacio', 'Todavía no hay apuestas calificadas con estos filtros.')); return; }
+    const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
+    for (const [h, cl] of [['Día', ''], ['CTF', 'n'], ['Pick', 'n'], ['Batacazo', 'n'], ['Total', 'n'], ['Unidades', 'n']]) tr0.append(el('th', cl, h));
+    th.append(tr0); t.append(th);
+    const tb = el('tbody');
+    const celda = (ys) => {
+      if (!ys.length) return el('td', 'n', '—');
+      const g = ys.filter((y) => y.r === 'G').length, p = ys.filter((y) => y.r === 'P').length;
+      const u = ys.reduce((a, y) => a + y.u, 0);
+      const td = el('td', 'n');
+      td.append(el('div', '', `${g}-${p}`), el('div', 'mh-sub ' + signo(u), F.u(u)));
+      return td;
+    };
+    const fila = (nom, ys, cl = '') => {
+      const tr = el('tr', cl);
+      const u = ys.reduce((a, y) => a + y.u, 0);
+      const g = ys.filter((y) => y.r === 'G').length, p = ys.filter((y) => y.r === 'P').length;
+      tr.append(el('td', '', nom), celda(ys.filter((y) => y.tipo === 'dale')), celda(ys.filter((y) => y.tipo === 'pick')), celda(ys.filter((y) => y.tipo === 'bata')),
+        el('td', 'n', `${g}-${p}`), el('td', 'n ' + signo(u), F.u(u)));
+      tb.append(tr);
+    };
+    for (const d of [...new Set(xs.map((y) => y.dia))].sort().reverse()) fila(F.dia(d), xs.filter((y) => y.dia === d));
+    fila('Total', xs, 'mh-total');
+    t.append(tb);
+    const cj = el('div', 'caja mh-caja'); cj.append(t); caja.append(cj);
   };
   // cuadro 1: récord por tipo de pick (Pick CTF por fuente, Pick y Batacazo), con los filtros de liga y día
   let mhTipoSel = null;   // tipo de pick abierto en el cuadro 1
@@ -1568,7 +1616,7 @@
   };
   const tablasResumen = (caja) => {
     const jug = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep) && mhPasa(x));
-    if (!jug.length) { cuadroTipos(caja, []); caja.append(el('p', 'vacio', 'No hay juegos jugados con estos filtros.')); return; }
+    if (!jug.length) { cuadroTipos(caja, []); cuadroPorDia(caja); caja.append(el('p', 'vacio', 'No hay juegos jugados con estos filtros.')); return; }
     // filas: cada deporte; el fútbol se abre por liga
     const grupos = [];
     for (const d2 of DEP_ORDEN) {
@@ -1630,9 +1678,10 @@
     const pdJ = juegosPD();
     const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
     cuadroTipos(caja, jug.filter(conPick));
-    cuadro('2 · Picks', 'Solo los juegos donde hubo pick (apuesta verde) que no fueron Pick CTF ni Batacazo. Unidades a 1 u por pick con la cuota del momento.', conPick, colsPicks);
-    cuadro('3 · Solo análisis del motor', 'Juegos que el motor evaluó sin dar pick. «Final», «Mercado» y «Motor»: cuántas veces acertó el favorito de cada uno. Entre paréntesis, en cuántos juegos hubo dato (algunas ligas solo tienen precio, sin motor).', (x) => !conPick(x), colsAciertos);
-    cuadro('4 · Todos juntos', 'Los dos anteriores sumados.', () => true, [...colsAciertos, ['Picks', (o) => (o.pk ? `${o.g}-${o.p}` : '—')], ['Unid.', (o) => (o.pk ? F.u(o.u) : '—'), (o) => (o.pk ? signo(o.u) : '')]]);
+    cuadroPorDia(caja);
+    cuadro('3 · Picks', 'Solo los juegos donde hubo pick (apuesta verde) que no fueron Pick CTF ni Batacazo. Unidades a 1 u por pick con la cuota del momento.', conPick, colsPicks);
+    cuadro('4 · Solo análisis del motor', 'Juegos que el motor evaluó sin dar pick. «Final», «Mercado» y «Motor»: cuántas veces acertó el favorito de cada uno. Entre paréntesis, en cuántos juegos hubo dato (algunas ligas solo tienen precio, sin motor).', (x) => !conPick(x), colsAciertos);
+    cuadro('5 · Todos juntos', 'Los dos anteriores sumados.', () => true, [...colsAciertos, ['Picks', (o) => (o.pk ? `${o.g}-${o.p}` : '—')], ['Unid.', (o) => (o.pk ? F.u(o.u) : '—'), (o) => (o.pk ? signo(o.u) : '')]]);
   };
 
   // ---------------------------------------------------------------- Historial de altas y bajas (props y totales)
@@ -1858,9 +1907,11 @@
     // KPIs
     const k = el('div', 'mh-kpis');
     const kpi = (t, v, d, cl = '') => { const b = el('div', 'mh-kpi ' + cl); b.append(el('span', 'mh-k-t', t), el('b', '', v), el('span', 'mh-k-d', d)); k.append(b); };
-    const pk = R.picks || {};
-    if (pk.liquidados) kpi('Picks', `${pk.ganados}-${pk.perdidos}${pk.nulos ? '-' + pk.nulos : ''}`, `${F.u(pk.unidades)} u · rendimiento ${F.pcts(pk.roi)} · ${pk.pendientes} por jugarse`, pk.unidades >= 0 ? 'pos' : 'neg');
-    else kpi('Picks', pk.n ? `${pk.n} por jugarse` : 'Sin picks', 'todavía sin resultados');
+    const ap = apuestasCalificadas();
+    if (ap.length) {
+      const g = ap.filter((y) => y.r === 'G').length, p = ap.filter((y) => y.r === 'P').length, u = ap.reduce((a, y) => a + y.u, 0);
+      kpi('Todas las apuestas (CTF + Pick + Batacazo)', `${g}-${p}`, `${F.u(u)} u · rendimiento ${F.pcts(u / ap.length)} · ${ap.length} calificadas`, u >= 0 ? 'pos' : 'neg');
+    } else kpi('Apuestas', 'Sin resultados', 'todavía no hay apuestas calificadas');
     if (R.final && R.final.aciertos != null) kpi('Aciertos del favorito', pct0(R.final.aciertos), `${R.final.n} juegos · mercado ${R.mercado && R.mercado.aciertos != null ? pct0(R.mercado.aciertos) : '—'} · motor ${R.motor && R.motor.aciertos != null ? pct0(R.motor.aciertos) : '—'}`);
     if (R.motor_vs_mercado) {
       const mv = R.motor_vs_mercado;

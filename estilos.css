@@ -599,3 +599,4 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .an-liga select { flex: 1; min-width: 0; padding: 0.45rem 0.6rem; border-radius: 10px; border: 1px solid var(--linea); background: var(--panel); color: var(--tinta); font: inherit; font-size: 0.9rem; }
 .an-liga select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .an-quitar { margin-top: 0.4rem; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--linea); background: transparent; color: var(--tinta-suave); font: inherit; font-size: 0.82rem; cursor: pointer; }
+.mh-tabla .mh-sub { font-size: 0.78rem; }
