@@ -348,7 +348,42 @@ def nba(hoy, ahora):
         sal.append(_tarjeta("NBA", "NBA", p, L, V_, pk, [("Motor NBA", pm)], pfin, M, T, hcp, lt, valor(ap),
                             True, datos, extra=[f"Señal del motor: {r['senal']} ({r['filtro'].lower()})" if r.get("senal") else ""]))
         sal[-1]["res"] = ["NBA", L, V_, r["fecha"]]
+    # juegos con precio de Pinnacle que el motor NBA todavía no corrió (la cartelera sale en la mañana): solo mercado
+    hechos = {(_norm(g["local"]), _norm(g["visita"]), g["inicio"][:10]) for g in sal} | \
+             {(_norm(NBA_NOMBRES.get(r["local"], r["local"])), _norm(NBA_NOMBRES.get(r["visitante"], r["visitante"])), r["fecha"]) for r in rows if r["deporte"] == "NBA"}
+    for f in sorted(fechas):
+        for x in PRE.get(("NBA", f), []):
+            if x.get("empezado") or (_norm(x["local"]), _norm(x["visita"]), f) in hechos:
+                continue
+            if any(_norm(x["local"]).split()[-1:] == k[0].split()[-1:] and _norm(x["visita"]).split()[-1:] == k[1].split()[-1:] and k[2] == f for k in hechos):
+                continue
+            ll, lv = lado_precio(x, x["local"]), lado_precio(x, x["visita"])
+            pk = float(ll["p"]) if ll else None
+            h, t = x.get("hcp") or {}, x.get("tot") or {}
+            rng = np.random.default_rng(zlib.crc32(f"{x['local']}{x['visita']}{f}".encode()))
+            mu = -float(h["linea"]) if h.get("linea") is not None else 0.0
+            tl = float(t["linea"]) if t.get("linea") is not None else 225.0
+            M = np.rint(rng.normal(mu, SD_NBA[0], 50_000))
+            T = np.rint(rng.normal(tl, SD_NBA[1], 50_000))
+            cl_, cv_ = _cod_nba(x["local"]), _cod_nba(x["visita"])
+            if not cl_ or not cv_:
+                continue
+            p = {"local": NBA_NOMBRES.get(cl_, x["local"]), "visita": NBA_NOMBRES.get(cv_, x["visita"]), "inicio": x["inicio"], "sin_hora": False}
+            sal.append(_tarjeta("NBA", "NBA", p, cl_, cv_, pk, [], pk, M, T, h.get("linea"), t.get("linea"), [],
+                                False, [], extra=["Todavía sin motor NBA para este juego: corre después de la cartelera de la mañana. "
+                                                  "Por ahora solo el precio de Pinnacle; sin el motor no hay pick."]))
     return sal
+
+
+def _cod_nba(nombre):
+    """Tricódigo de la NBA a partir del nombre de The Odds API (o por el apodo: «Clippers»)."""
+    n = _norm(nombre)
+    for k, v in NBA_NOMBRES.items():
+        if _norm(v) == n:
+            return k
+    ap = n.split()[-1:]
+    c = [k for k, v in NBA_NOMBRES.items() if _norm(v).split()[-1:] == ap]
+    return c[0] if len(c) == 1 else None
 
 
 # ---------------------------------------------------------------- LVBP
@@ -803,20 +838,30 @@ def _sin_push(gana, push):
     return float(gana) / max(1.0 - float(push), 1e-6)
 
 
-def opciones_pinnacle(dep, p, MARG, TOT, l, v):
-    """Hándicap y total con el precio justo de Pinnacle y la mejor casa blanda con la misma línea; la probabilidad
-    del motor sale de su simulación (sin contar el push). Desde el 29-nov (plan 20K)."""
+def opciones_pinnacle(dep, p, MARG, TOT, l, v, pm_ml=None, sin_motor=False):
+    """Hándicap y total (y en la NBA también el ganador) con el precio justo de Pinnacle y la mejor casa blanda con la
+    misma línea; la probabilidad del motor sale de su simulación (sin contar el push). Sin motor (sin_motor=True) la
+    probabilidad es la de Pinnacle sola y nada queda respaldado por el motor. Desde el 29-nov (plan 20K)."""
     x = _precio_de(dep, p)
     if not x:
         return [], set()
     ap, mercados = [], set()
+    if dep == "NBA" and x.get("lados"):
+        for lado, nom in (("l", x["local"]), ("v", x["visita"])):
+            ld = lado_precio(x, nom)
+            d = dec_de(ld)
+            if ld and d:
+                pk_ = float(ld["p"])
+                pm_ = None if sin_motor or pm_ml is None else (pm_ml if lado == "l" else 1 - pm_ml)
+                ap.append((f"{l if lado == 'l' else v} gana", ld["casa"], d, mezcla2(pm_, pk_), pm_, pk_, {"m": "ml", "lado": lado}))
+                mercados.add("ml")
     h = x.get("hcp")
     if h and h.get("linea") is not None and h.get("p_local") is not None:
         pt = float(h["linea"])
         m = np.asarray(MARG, dtype=float)
         pml = _sin_push((m + pt > 0).mean(), (m + pt == 0).mean())
         pk = float(h["p_local"])
-        for lado, nom, pk_, pm_ in (("local", f"{l} {pt:+g}", pk, pml), ("visita", f"{v} {-pt:+g}", 1 - pk, 1 - pml)):
+        for lado, nom, pk_, pm_ in (("local", f"{l} {pt:+g}", pk, None if sin_motor else pml), ("visita", f"{v} {-pt:+g}", 1 - pk, None if sin_motor else 1 - pml)):
             o = h.get(lado)
             if o:
                 ap.append((nom, o["casa"], float(o["cuota"]), mezcla2(pm_, pk_), pm_, pk_, {"m": "hcp", "lado": lado[0], "linea": pt}))
@@ -827,7 +872,7 @@ def opciones_pinnacle(dep, p, MARG, TOT, l, v):
         tt = np.asarray(TOT, dtype=float)
         pmo = _sin_push((tt > ln).mean(), (tt == ln).mean())
         pk = float(t["p_over"])
-        for lado, nom, pk_, pm_ in (("over", f"Over {ln:g}", pk, pmo), ("under", f"Under {ln:g}", 1 - pk, 1 - pmo)):
+        for lado, nom, pk_, pm_ in (("over", f"Over {ln:g}", pk, None if sin_motor else pmo), ("under", f"Under {ln:g}", 1 - pk, None if sin_motor else 1 - pmo)):
             o = t.get(lado)
             if o:
                 ap.append((nom, o["casa"], float(o["cuota"]), mezcla2(pm_, pk_), pm_, pk_, {"m": "tot", "lado": lado[0], "linea": ln}))
@@ -838,14 +883,15 @@ def opciones_pinnacle(dep, p, MARG, TOT, l, v):
 def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuerdo, datos, extra=()):
     if dep in ("NFL", "NBA", "NCAAB", "NHL", "NCAAF"):
         try:
-            nuevas, mercs = opciones_pinnacle(dep, p, MARG, TOT, p["local"], p["visita"])
+            pm_ml = float(np.mean([z[1] for z in motores if z[1] is not None])) if motores and any(z[1] is not None for z in motores) else None
+            nuevas, mercs = opciones_pinnacle(dep, p, MARG, TOT, p["local"], p["visita"], pm_ml=pm_ml, sin_motor=not motores)
         except Exception as e:  # noqa: BLE001
             AVISOS.append(f"Pinnacle hándicap/total {dep} {p.get('local')}: {type(e).__name__}: {e}")
             nuevas, mercs = [], set()
         if nuevas:   # con precio de Pinnacle, el hándicap y el total de otras fuentes se reemplazan
             V = sorted([o for o in V if (o.get("meta") or {}).get("m") not in mercs] + valor(nuevas), key=lambda o: -o["ev"])
     mejor = V[0] if V else None
-    pmot = float(np.mean([x[1] for x in motores]))
+    pmot = float(np.mean([x[1] for x in motores])) if motores else (pk if pk is not None else pfin)
     acuerdo_ok = acuerdo and (pk is None or (pmot - pk) * (motores[0][1] - pk) > 0)
     apostar = bool(mejor and mejor["ev"] >= VALOR_MIN and mejor["motor_ok"])
     razon = _razon(mejor, apostar)
@@ -857,7 +903,8 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
     t = {"linea": lt, "over": round(float((TOT > lt).mean()), 4), "under": round(float((TOT < lt).mean()), 4)} if lt else {}
     rango = {"NFL": (3, (12, 84)), "NCAAF": (3, (12, 90)), "NBA": (4, (170, 280)), "NCAAB": (3, (100, 190)), "LVBP": (1, (0, 30)), "NHL": (1, (0, 14))}[dep]
     t["hist"] = hist(TOT, rango[0], rango[1])
-    pocas = [f"Gana {fav} con {pf:.0%}" + (f" (mercado {max(pk, 1 - pk):.0%}, motores {max(pmot, 1 - pmot):.0%})." if pk is not None else ".")]
+    pocas = [f"Gana {fav} con {pf:.0%}" + (f" (mercado {max(pk, 1 - pk):.0%}, motores {max(pmot, 1 - pmot):.0%})." if pk is not None and motores
+                                           else f" (solo mercado)." if pk is not None else ".")]
     if hcp is not None:
         L = -hcp
         pocas.append(f"Hándicap {l} {hcp:+g}: cubre {(MARG > L).mean():.0%}" + (f", push {(MARG == L).mean():.0%}" if float(L).is_integer() else "")
