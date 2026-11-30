@@ -1248,7 +1248,21 @@
     }
     const verdes = xs.filter((g) => g.apostar);
     $('#titular').textContent = `${xs.length} juego${xs.length === 1 ? '' : 's'} analizado${xs.length === 1 ? '' : 's'} en los próximos días`;
-    $('#bajada').textContent = verdes.length ? `${verdes.length} con valor para apostar: ${verdes.map((g) => g.mejor.apuesta).join(', ')}. Están juntos en la pestaña Picks.` : 'Ninguno llega todavía a 3 % de valor con el respaldo del motor.';
+    // resumen: cada pick con su juego y la sección de Picks donde está (solo los que todavía se pueden apostar)
+    const ahoraA = new Date();
+    const porJugar = (g) => !g.en_juego && (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) > ahoraA;
+    const vivosPDa = (PD && PD.ahora ? PD.ahora : []).filter((x) => (dep === 'Todos' || x.deporte === dep) && xs.some((g) => g.id === x.juego) && porJugar(x));
+    const idsPDa = new Set(vivosPDa.map((x) => x.juego));
+    const soloPick = xs.filter((g) => g.apostar && porJugar(g) && !idsPDa.has(g.id));
+    const txt = (x) => `${x.apuesta} (${x.visita} @ ${x.local})`;
+    const partes = [];
+    const ctfA = vivosPDa.filter((x) => x.cat === 'dale'), btA = vivosPDa.filter((x) => x.cat === 'bata');
+    if (ctfA.length) partes.push(`Pick CTF: ${ctfA.map(txt).join(', ')}`);
+    if (soloPick.length) partes.push(`Pick: ${soloPick.map((g) => txt({ apuesta: g.mejor.apuesta, local: g.local, visita: g.visita })).join(', ')}`);
+    if (btA.length) partes.push(`Batacazo: ${btA.map(txt).join(', ')}`);
+    $('#bajada').textContent = partes.length ? `${partes.join('. ')}. Están en la pestaña Picks.`
+      : anDia && anDia < hoy() ? 'Estos juegos ya se jugaron: los resultados de sus picks están en Historial.'
+        : 'Nada por jugar llega todavía a 3 % de valor con el respaldo del motor.';
   };
   const abrirJuego = (id) => {
     mostrar('analisis');
