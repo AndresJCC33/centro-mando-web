@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-11-30T14:35+00:00"
+"actualizado": "2026-11-30T14:55+00:00"
 },
 {
 "id": "NBA|SAC|NOP|2026-11-30|Over 228",
@@ -43,10 +43,10 @@
 "local": "Sacramento Kings",
 "visita": "New Orleans Pelicans",
 "apuesta": "Over 228",
-"casa": "MyBookie.ag",
-"cuota": 1.91,
-"p": 0.5419,
-"ev": 0.0349,
+"casa": "Coolbet",
+"cuota": 1.93,
+"p": 0.543,
+"ev": 0.0479,
 "meta": {
 "m": "tot",
 "lado": "o",
@@ -62,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T14:35+00:00",
-"actualizado": "2026-11-30T14:35+00:00"
+"actualizado": "2026-11-30T14:55+00:00"
 },
 {
 "id": "NCAAB|South Dakota|Montana St|2026-11-30|South Dakota Coyotes +4.5",
@@ -94,7 +94,71 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T03:08+00:00",
-"actualizado": "2026-11-30T03:57+00:00"
+"actualizado": "2026-11-30T14:55+00:00"
+},
+{
+"id": "NCAAB|Murray St|Washington St|2026-11-30|Murray St Racers -10.5",
+"juego": "NCAAB|Murray St|Washington St|2026-11-30",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-11-30T21:00-04:00",
+"sin_hora": false,
+"partido": "Washington St Cougars @ Murray St Racers",
+"local": "Murray St Racers",
+"visita": "Washington St Cougars",
+"apuesta": "Murray St Racers -10.5",
+"casa": "1xBet",
+"cuota": 2.0,
+"p": 0.5417,
+"ev": 0.0833,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -10.5
+},
+"res": [
+"NCAAB",
+"93",
+"265",
+"2026-11-30"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T14:55+00:00",
+"actualizado": "2026-11-30T14:55+00:00"
+},
+{
+"id": "NCAAB|Fairleigh Dickinson|Binghamton|2026-11-30|Fairleigh Dickinson Knights -3.5",
+"juego": "NCAAB|Fairleigh Dickinson|Binghamton|2026-11-30",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-11-30T20:00-04:00",
+"sin_hora": false,
+"partido": "Binghamton Bearcats @ Fairleigh Dickinson Knights",
+"local": "Fairleigh Dickinson Knights",
+"visita": "Binghamton Bearcats",
+"apuesta": "Fairleigh Dickinson Knights -3.5",
+"casa": "William Hill",
+"cuota": 2.0,
+"p": 0.5215,
+"ev": 0.043,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -3.5
+},
+"res": [
+"NCAAB",
+"161",
+"2066",
+"2026-11-30"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T14:55+00:00",
+"actualizado": "2026-11-30T14:55+00:00"
 },
 {
 "id": "F|Lecce|Atalanta BC|2026-11-30|Menos de 3 goles",
@@ -108,9 +172,9 @@
 "visita": "Atalanta BC",
 "apuesta": "Menos de 3 goles",
 "casa": "Coolbet",
-"cuota": 2.05,
-"p": 0.5113,
-"ev": 0.0481,
+"cuota": 2.03,
+"p": 0.5155,
+"ev": 0.0465,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -126,7 +190,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T02:52+00:00",
-"actualizado": "2026-11-30T14:35+00:00"
+"actualizado": "2026-11-30T14:55+00:00"
+},
+{
+"id": "F|Goztepe|Trabzonspor|2026-11-30|Goztepe",
+"juego": "F|Goztepe|Trabzonspor|2026-11-30",
+"deporte": "Fútbol",
+"liga": "Turquía · Süper Lig",
+"inicio": "2026-11-30T12:00-04:00",
+"sin_hora": false,
+"partido": "Trabzonspor @ Goztepe",
+"local": "Goztepe",
+"visita": "Trabzonspor",
+"apuesta": "Goztepe",
+"casa": "1xBet",
+"cuota": 3.61,
+"p": 0.289,
+"ev": 0.0432,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Goztep",
+"Trabzonspor",
+"2026-11-30"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-11-30T14:55+00:00",
+"actualizado": "2026-11-30T14:55+00:00"
 },
 {
 "id": "F|Cruz Azul|León|2026-11-29|Cruz Azul",
