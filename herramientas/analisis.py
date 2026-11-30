@@ -37,7 +37,7 @@ LIGAS_FD = {"E0": "Premier", "E1": "Championship", "SP1": "LaLiga", "SP2": "LaLi
             "ARG": "Argentina", "BRA": "Brasil", "AUT": "Austria", "DNK": "Dinamarca", "MEX": "Mexico", "JPN": "Japon"}
 # liga principal dentro del archivo extra (el de Argentina trae también la Copa de la Liga)
 EXTRA_FD = {"ARG": "Liga Profesional", "BRA": "Serie A", "AUT": "Bundesliga", "DNK": "Superliga", "MEX": "Liga MX",
-            "JPN": "J1 League"}
+            "JPN": "J1 League", "SWZ": "Super League", "POL": "Ekstraklasa"}
 # deporte de The Odds API -> liga de football-data (para buscar el nombre solo dentro de esa liga)
 API_FD = {"soccer_epl": "E0", "soccer_spain_la_liga": "SP1", "soccer_germany_bundesliga": "D1",
           "soccer_italy_serie_a": "I1", "soccer_france_ligue_one": "F1", "soccer_netherlands_eredivisie": "N1",
@@ -45,7 +45,9 @@ API_FD = {"soccer_epl": "E0", "soccer_spain_la_liga": "SP1", "soccer_germany_bun
           "soccer_efl_champ": "E1", "soccer_england_league2": "E3", "soccer_belgium_first_div": "B1",
           "soccer_italy_serie_b": "I2", "soccer_argentina_primera_division": "ARG", "soccer_brazil_campeonato": "BRA",
           "soccer_austria_bundesliga": "AUT", "soccer_denmark_superliga": "DNK", "soccer_mexico_ligamx": "MEX",
-          "soccer_japan_j_league": "JPN"}
+          "soccer_japan_j_league": "JPN", "soccer_turkey_super_league": "T1", "soccer_portugal_primeira_liga": "P1",
+          "soccer_spl": "SC0", "soccer_england_league1": "E2", "soccer_france_ligue_two": "F2",
+          "soccer_switzerland_superleague": "SWZ", "soccer_poland_ekstraklasa": "POL"}
 # nombre en The Odds API -> nombre en football-data, cuando la búsqueda aproximada no basta
 ALIAS = {
     "Manchester City": "Man City", "Manchester United": "Man United", "Wolverhampton Wanderers": "Wolves",

@@ -100,6 +100,8 @@ def candidatos(ahora):
         lt = (g.get("total") or {}).get("linea")
         if g["deporte"] == "NFL" and cl and not cl.get("techado") and lt and VIENTO[0] <= cl["viento"] < VIENTO[1]:
             u = next((o for o in g.get("valor") or [] if (o.get("meta") or {}).get("m") == "tot" and o["meta"].get("lado") == "u"), None)
+            if u and u["meta"].get("linea") is not None:
+                lt = u["meta"]["linea"]   # la línea de la cuota que se toma (con Pinnacle puede no ser la de ESPN)
             c = u["cuota"] if u else 1.91
             casa = (u or {}).get("casa") or "cuota típica"
             if "nflverse" in casa:

@@ -35,7 +35,11 @@ SALIDA = os.path.join(DATOS, "juegos_analisis.json")
 PESO_MOTORES = 0.2
 VALOR_MIN = 0.03
 SD_NBA = (12.66, 17.93)
-LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None}   # todas las ligas del vigilante con datos en football-data
+LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas del vigilante con datos en football-data
+             # sin motor (no están en football-data): solo precio, como la Champions
+             "soccer_uefa_europa_league": None, "soccer_uefa_europa_conference_league": None, "soccer_fa_cup": None,
+             "soccer_spain_copa_del_rey": None, "soccer_saudi_arabia_pro_league": None}
+PRE = {}   # (deporte, fecha) -> partidos de precios.json con hándicap y total de Pinnacle (EE. UU. y NBA)
 NBA_NOMBRES = {"ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets", "CHA": "Charlotte Hornets",
                "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers", "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets",
                "DET": "Detroit Pistons", "GSW": "Golden State Warriors", "HOU": "Houston Rockets", "IND": "Indiana Pacers",
@@ -777,7 +781,69 @@ def _tarjeta_futbol(liga, p, pk, mot, pfin, goles, ex, V, acuerdo, datos):
             "sub": (f"xG {ex['xg'][0]:.2f} – {ex['xg'][1]:.2f}" if mot else "sin modelo para este partido: solo mercado")}
 
 
+def _norm(n):
+    n = "".join(c for c in (n or "").lower() if c.isalnum() or c == " ").split()
+    return " ".join(n)
+
+
+def _precio_de(dep, p):
+    """El partido de precios.json (Pinnacle) que corresponde a esta tarjeta: mismo día y los dos equipos (nombre
+    completo o, si no, el apodo: la última palabra, p. ej. «Clippers»)."""
+    xs = PRE.get((dep, p["inicio"][:10]), [])
+    l, v = _norm(p["local"]), _norm(p["visita"])
+    for x in xs:
+        if _norm(x["local"]) == l and _norm(x["visita"]) == v:
+            return x
+    ul, uv = l.split()[-1:] or [""], v.split()[-1:] or [""]
+    cand = [x for x in xs if _norm(x["local"]).split()[-1:] == ul and _norm(x["visita"]).split()[-1:] == uv]
+    return cand[0] if len(cand) == 1 else None
+
+
+def _sin_push(gana, push):
+    return float(gana) / max(1.0 - float(push), 1e-6)
+
+
+def opciones_pinnacle(dep, p, MARG, TOT, l, v):
+    """Hándicap y total con el precio justo de Pinnacle y la mejor casa blanda con la misma línea; la probabilidad
+    del motor sale de su simulación (sin contar el push). Desde el 29-nov (plan 20K)."""
+    x = _precio_de(dep, p)
+    if not x:
+        return [], set()
+    ap, mercados = [], set()
+    h = x.get("hcp")
+    if h and h.get("linea") is not None and h.get("p_local") is not None:
+        pt = float(h["linea"])
+        m = np.asarray(MARG, dtype=float)
+        pml = _sin_push((m + pt > 0).mean(), (m + pt == 0).mean())
+        pk = float(h["p_local"])
+        for lado, nom, pk_, pm_ in (("local", f"{l} {pt:+g}", pk, pml), ("visita", f"{v} {-pt:+g}", 1 - pk, 1 - pml)):
+            o = h.get(lado)
+            if o:
+                ap.append((nom, o["casa"], float(o["cuota"]), mezcla2(pm_, pk_), pm_, pk_, {"m": "hcp", "lado": lado[0], "linea": pt}))
+                mercados.add("hcp")
+    t = x.get("tot")
+    if t and t.get("linea") is not None and t.get("p_over") is not None:
+        ln = float(t["linea"])
+        tt = np.asarray(TOT, dtype=float)
+        pmo = _sin_push((tt > ln).mean(), (tt == ln).mean())
+        pk = float(t["p_over"])
+        for lado, nom, pk_, pm_ in (("over", f"Over {ln:g}", pk, pmo), ("under", f"Under {ln:g}", 1 - pk, 1 - pmo)):
+            o = t.get(lado)
+            if o:
+                ap.append((nom, o["casa"], float(o["cuota"]), mezcla2(pm_, pk_), pm_, pk_, {"m": "tot", "lado": lado[0], "linea": ln}))
+                mercados.add("tot")
+    return ap, mercados
+
+
 def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuerdo, datos, extra=()):
+    if dep in ("NFL", "NBA", "NCAAB", "NHL", "NCAAF"):
+        try:
+            nuevas, mercs = opciones_pinnacle(dep, p, MARG, TOT, p["local"], p["visita"])
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"Pinnacle hándicap/total {dep} {p.get('local')}: {type(e).__name__}: {e}")
+            nuevas, mercs = [], set()
+        if nuevas:   # con precio de Pinnacle, el hándicap y el total de otras fuentes se reemplazan
+            V = sorted([o for o in V if (o.get("meta") or {}).get("m") not in mercs] + valor(nuevas), key=lambda o: -o["ev"])
     mejor = V[0] if V else None
     pmot = float(np.mean([x[1] for x in motores]))
     acuerdo_ok = acuerdo and (pk is None or (pmot - pk) * (motores[0][1] - pk) > 0)
@@ -990,7 +1056,11 @@ def correr():
     dias = {hoy.isoformat(), (hoy + timedelta(days=1)).isoformat()}
     pr = json.load(open(os.path.join(DATOS, "precios.json"), encoding="utf-8"))
     sel = {"NFL": [], "Fútbol": []}
+    PRE.clear()
     for l in pr.get("ligas", []):
+        if l.get("deporte") in ("NFL", "NBA", "NCAAB", "NHL", "NCAAF"):
+            for p in l.get("partidos", []):
+                PRE.setdefault((l["deporte"], p["inicio"][:10]), []).append(p)
         for p in l.get("partidos", []):
             if p["inicio"][:10] not in dias or datetime.fromisoformat(p["inicio"]) < ahora - timedelta(hours=3):
                 continue

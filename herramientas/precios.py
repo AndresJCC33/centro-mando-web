@@ -51,10 +51,25 @@ LIGAS = {
     "soccer_mexico_ligamx": ("México · Liga MX", "Fútbol", "h2h,totals"),
     "soccer_japan_j_league": ("Japón · J1 League", "Fútbol", "h2h,totals"),
     "soccer_efl_champ": ("Inglaterra · Championship", "Fútbol", "h2h,totals"),
-    "basketball_ncaab": ("NCAAB", "NCAAB", "h2h"),
-    "icehockey_nhl": ("NHL", "NHL", "h2h"),
-    "americanfootball_nfl": ("NFL", "NFL", "h2h"),
-    "americanfootball_ncaaf": ("NCAAF", "NCAAF", "h2h"),
+    # desde el 29-nov (plan 20K): más ligas; las 7 primeras con motor (football-data), las demás solo precio
+    "soccer_turkey_super_league": ("Turquía · Süper Lig", "Fútbol", "h2h,totals"),
+    "soccer_portugal_primeira_liga": ("Portugal · Primeira Liga", "Fútbol", "h2h,totals"),
+    "soccer_spl": ("Escocia · Premiership", "Fútbol", "h2h,totals"),
+    "soccer_england_league1": ("Inglaterra · League One", "Fútbol", "h2h,totals"),
+    "soccer_france_ligue_two": ("Francia · Ligue 2", "Fútbol", "h2h,totals"),
+    "soccer_switzerland_superleague": ("Suiza · Super League", "Fútbol", "h2h,totals"),
+    "soccer_poland_ekstraklasa": ("Polonia · Ekstraklasa", "Fútbol", "h2h,totals"),
+    "soccer_saudi_arabia_pro_league": ("Arabia Saudita · Pro League", "Fútbol", "h2h,totals"),
+    "soccer_uefa_europa_league": ("Europa League", "Fútbol", "h2h,totals"),
+    "soccer_uefa_europa_conference_league": ("Conference League", "Fútbol", "h2h,totals"),
+    "soccer_fa_cup": ("Inglaterra · FA Cup", "Fútbol", "h2h,totals"),
+    "soccer_spain_copa_del_rey": ("España · Copa del Rey", "Fútbol", "h2h,totals"),
+    # desde el 29-nov (plan 20K): EE. UU. con hándicap y total de Pinnacle; la NBA entra también
+    "basketball_nba": ("NBA", "NBA", "h2h,spreads,totals"),
+    "basketball_ncaab": ("NCAAB", "NCAAB", "h2h,spreads,totals"),
+    "icehockey_nhl": ("NHL", "NHL", "h2h,spreads,totals"),
+    "americanfootball_nfl": ("NFL", "NFL", "h2h,spreads,totals"),
+    "americanfootball_ncaaf": ("NCAAF", "NCAAF", "h2h,spreads,totals"),
 }
 # Las cuotas de una liga solo se piden (1 crédito) si tiene partidos en las próximas HORAS_PEDIR horas; la lista de
 # partidos (/events) es gratis. Así se pueden seguir muchas ligas sin gastar créditos en días sin juegos.
@@ -152,7 +167,12 @@ def analizar_evento(e, ahora):
         return None
     mk = next((m for m in pin["markets"] if m["key"] == "h2h"), None)
     if mk is None or len(mk["outcomes"]) < 2:
-        return None
+        hc, tt = hcp_evento(e, pin), totales_evento(e, pin)
+        if not hc and not tt:
+            return None
+        inicio = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
+        return dict(id=e["id"], inicio=inicio.astimezone(CARACAS).isoformat(timespec="minutes"), local=e["home_team"],
+                    visita=e["away_team"], lados=[], empezado=inicio <= ahora, tot=tt, hcp=hc)
     inv = {o["name"]: 1 / o["price"] for o in mk["outcomes"] if o.get("price", 0) > 1}
     justa = sin_margen(inv)
     blandas = {}
@@ -195,12 +215,41 @@ def analizar_evento(e, ahora):
                           casas_con_valor=n_valor, casas=len(ofertas), tipo=tipo))
     inicio = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
     return dict(id=e["id"], inicio=inicio.astimezone(CARACAS).isoformat(timespec="minutes"), local=e["home_team"],
-                visita=e["away_team"], lados=lados, empezado=inicio <= ahora, tot=totales_evento(e, pin))
+                visita=e["away_team"], lados=lados, empezado=inicio <= ahora, tot=totales_evento(e, pin), hcp=hcp_evento(e, pin))
+
+
+def hcp_evento(e, pin):
+    """Hándicap con la línea de Pinnacle (punto del local): probabilidad justa de que cubra el local y la mejor casa
+    blanda con esa MISMA línea para cada lado."""
+    mk = next((m for m in pin["markets"] if m["key"] == "spreads"), None)
+    if not mk:
+        return None
+    o = {x["name"]: x for x in mk["outcomes"] if x.get("point") is not None and x.get("price", 0) > 1}
+    hl, hv = o.get(e["home_team"]), o.get(e["away_team"])
+    if not hl or not hv or float(hl["point"]) != -float(hv["point"]):
+        return None
+    pt = float(hl["point"])
+    justa = sin_margen({"l": 1 / hl["price"], "v": 1 / hv["price"]})
+    out = {"linea": pt, "p_local": round(justa["l"], 4)}
+    for lado, nombre, punto in (("local", e["home_team"], pt), ("visita", e["away_team"], -pt)):
+        ofertas = []
+        for b in e["bookmakers"]:
+            if b["key"] in NO_BLANDAS:
+                continue
+            m = next((m for m in b["markets"] if m["key"] == "spreads"), None)
+            for x in (m or {}).get("outcomes", []):
+                if x["name"] == nombre and x.get("point") is not None and float(x["point"]) == punto and x.get("price", 0) > 1:
+                    ofertas.append((x["price"], b["title"]))
+        p = justa["l" if lado == "local" else "v"]
+        ofertas = [(c, k) for c, k in sorted(ofertas, reverse=True) if c * p - 1 <= VENTAJA_MAX]
+        if ofertas:
+            out[lado] = {"cuota": ofertas[0][0], "casa": ofertas[0][1], "ventaja": round(ofertas[0][0] * p - 1, 4)}
+    return out
 
 
 def totales_evento(e, pin):
-    """Total de goles (más/menos) con la línea de Pinnacle: probabilidad justa sin margen y la mejor casa blanda
-    con esa MISMA línea. Desde el 29-nov (plan 20K), solo fútbol."""
+    """Total (más/menos) con la línea de Pinnacle: probabilidad justa sin margen y la mejor casa blanda con esa MISMA
+    línea. Desde el 29-nov (plan 20K): fútbol (goles) y EE. UU./NBA (puntos, goles en NHL)."""
     mk = next((m for m in pin["markets"] if m["key"] == "totals"), None)
     if not mk:
         return None
