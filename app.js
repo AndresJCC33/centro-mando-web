@@ -1152,8 +1152,12 @@
     s.append(eq);
     s.append(el('span', 'an-pfav', `${g.favorito === 'Empate' ? 'E ' : ''}${pct0(g.p_fav)}`));
     // la etiqueta dice en qué sección de Picks está el juego (CTF, Batacazo o Pick): un juego va en una sola
-    const enPD = (PD && PD.ahora ? PD.ahora : []).find((x) => x.juego === g.id);
-    if (enPD) s.append(el('span', 'an-chip si an-' + enPD.cat, `${enPD.cat === 'dale' ? 'Pick CTF' : 'Batacazo'} · ${F.pcts(enPD.ev)}`));
+    const empezo = g.en_juego || (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) < new Date();
+    const enPD = (PD && PD.ahora ? PD.ahora : []).find((x) => x.juego === g.id)
+      || (PD && PD.hist ? Object.values(PD.hist) : []).find((h) => h.juego === g.id && h.estado !== 'retirado');
+    const nomPD = enPD ? (enPD.cat === 'dale' ? 'Pick CTF' : 'Batacazo') : g.apostar ? 'Pick' : '';
+    if (nomPD && empezo) s.append(el('span', 'an-chip', `Ya empezó · era ${nomPD}`));
+    else if (enPD) s.append(el('span', 'an-chip si an-' + enPD.cat, `${nomPD} · ${F.pcts(enPD.ev)}`));
     else s.append(el('span', 'an-chip ' + (g.apostar ? 'si' : g.mejor ? '' : 'nada'), g.apostar ? `Pick · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
     d.append(s);
     d.addEventListener('toggle', () => {
