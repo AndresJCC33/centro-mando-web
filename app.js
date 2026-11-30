@@ -1139,7 +1139,8 @@
   const hora_ = (iso) => new Date(iso).toLocaleString('es-VE', { weekday: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Caracas' });
   const BANDERA = { 'Inglaterra': '🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'España': '🇪🇸', 'Alemania': '🇩🇪', 'Italia': '🇮🇹', 'Francia': '🇫🇷', 'Países Bajos': '🇳🇱',
     'Grecia': '🇬🇷', 'Bélgica': '🇧🇪', 'Austria': '🇦🇹', 'Dinamarca': '🇩🇰', 'Argentina': '🇦🇷', 'Brasil': '🇧🇷', 'México': '🇲🇽', 'Japón': '🇯🇵',
-    'Champions League': '🇪🇺', NFL: '🇺🇸', NBA: '🇺🇸', NCAAB: '🇺🇸', NCAAF: '🇺🇸', LVBP: '🇻🇪' };
+    'Turquía': '🇹🇷', 'Portugal': '🇵🇹', 'Escocia': '🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'Suiza': '🇨🇭', 'Polonia': '🇵🇱', 'Arabia Saudita': '🇸🇦',
+    'Champions League': '🇪🇺', 'Europa League': '🇪🇺', 'Conference League': '🇪🇺', NFL: '🇺🇸', NBA: '🇺🇸', NCAAB: '🇺🇸', NCAAF: '🇺🇸', NHL: '🇺🇸', LVBP: '🇻🇪' };
   const bandera = (liga) => BANDERA[liga.split(' · ')[0]] || BANDERA[liga] || '';
   const filaJuego = (g) => {
     const d = el('details', 'an-juego' + (g.apostar ? ' verde' : ''));

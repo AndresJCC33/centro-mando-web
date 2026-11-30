@@ -22,7 +22,8 @@ SALIDA = os.path.join(DATOS, "pick_dale.json")
 CARACAS = timezone(timedelta(hours=-4))
 EV_MIN, C_MIN, C_MAX = 0.03, 1.70, 4.00
 EV_MAX_CTF = 0.06          # 29-nov: en el CTF por precio, valor de 3-6 % ganó y de más de 6 % perdió (dato malo, no ventaja)
-STATS_JUG = ("pts", "pra")  # 29-nov: solo puntos y P+R+A; asistencias, rebotes y triples fueron mal contra DraftKings
+STATS_JUG = ("pts", "pra")
+BATA_CUOTA_MAX, BATA_EV_MAX = 10.0, 0.15   # 29-nov: cuotas de más de 10 o valor de más de 15 % casi siempre son un dato malo  # 29-nov: solo puntos y P+R+A; asistencias, rebotes y triples fueron mal contra DraftKings
 EV_JUG = 0.08
 VIENTO = (16.1, 32.2)            # km/h = 10 a 19.9 mph
 P_VIENTO = 0.559                 # acierto histórico de la baja con ese viento
@@ -82,10 +83,10 @@ def candidatos(ahora):
             lado = m.get("lado")
             if lado in ("l", "v") and bg.get(lado):
                 continue   # baja grave en ese lado
-            cat = "dale" if C_MIN <= c <= C_MAX and o.get("motor_ok") and ev < EV_MAX_CTF else "bata" if c > C_MAX else None
+            cat = "dale" if C_MIN <= c <= C_MAX and o.get("motor_ok") and ev < EV_MAX_CTF else "bata" if C_MAX < c <= BATA_CUOTA_MAX and ev <= BATA_EV_MAX else None
             if not cat:
                 continue
-            pq = [f"{o.get('casa') or 'Una casa'} paga {c:.2f}; el precio justo (Pinnacle) es {1 / o['p']:.2f}: {ev:+.1%} de valor."]
+            pq = [f"{o.get('casa') or 'Una casa'} paga {c:.2f}; el precio justo (80 % Pinnacle y 20 % motor) es {1 / o['p']:.2f}: {ev:+.1%} de valor."]
             if o.get("motor_ok"):
                 pq.append("El motor está de acuerdo con ese lado.")
             hacia = mk.get("hacia")
@@ -112,7 +113,15 @@ def candidatos(ahora):
                             por_que=[f"Viento pronosticado de {cl['viento'] / 1.609:.0f} mph (ráfagas de {cl['rafagas'] / 1.609:.0f}) en {cl.get('estadio') or 'el estadio'}.",
                                      "Con viento de 10 a 19 mph la baja acertó 55,9 % desde 2010 (953 juegos, +8,9 % con la cuota real de cierre).",
                                      "Depende del pronóstico: si el viento baja, la ventaja se va."] + extra))
-    return out
+    # un solo pick por precio por juego y tipo (el de más valor): ganador y hándicap del mismo equipo van juntos
+    mejor = {}
+    for c in out:
+        if c["tipo"] != "precio":
+            continue
+        k = (c["juego"], c["cat"])
+        if k not in mejor or c["ev"] > mejor[k]["ev"]:
+            mejor[k] = c
+    return [c for c in out if c["tipo"] != "precio" or mejor.get((c["juego"], c["cat"])) is c]
 
 
 def candidatos_jugador(ahora):
