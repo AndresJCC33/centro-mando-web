@@ -30,10 +30,10 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-11-30T16:01+00:00"
+"actualizado": "2026-11-30T17:56+00:00"
 },
 {
-"id": "NBA|SAC|NOP|2026-11-30|Over 228",
+"id": "NBA|SAC|NOP|2026-11-30|New Orleans Pelicans -2.5",
 "juego": "NBA|SAC|NOP|2026-11-30",
 "deporte": "NBA",
 "liga": "NBA",
@@ -42,15 +42,15 @@
 "partido": "New Orleans Pelicans @ Sacramento Kings",
 "local": "Sacramento Kings",
 "visita": "New Orleans Pelicans",
-"apuesta": "Over 228",
-"casa": "Coolbet",
-"cuota": 1.93,
-"p": 0.543,
-"ev": 0.0479,
+"apuesta": "New Orleans Pelicans -2.5",
+"casa": "Unibet (SE)",
+"cuota": 1.92,
+"p": 0.54,
+"ev": 0.0368,
 "meta": {
-"m": "tot",
-"lado": "o",
-"linea": 228.0
+"m": "hcp",
+"lado": "v",
+"linea": 2.5
 },
 "res": [
 "NBA",
@@ -61,104 +61,40 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-11-30T14:35+00:00",
-"actualizado": "2026-11-30T16:01+00:00"
+"guardado": "2026-11-30T17:56+00:00",
+"actualizado": "2026-11-30T17:56+00:00"
 },
 {
-"id": "NCAAB|South Dakota|Montana St|2026-11-30|South Dakota Coyotes +4.5",
-"juego": "NCAAB|South Dakota|Montana St|2026-11-30",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-11-30T21:00-04:00",
-"sin_hora": false,
-"partido": "Montana St Bobcats @ South Dakota Coyotes",
-"local": "South Dakota Coyotes",
-"visita": "Montana St Bobcats",
-"apuesta": "South Dakota Coyotes +4.5",
-"casa": "William Hill",
-"cuota": 2.0,
-"p": 0.5282,
-"ev": 0.0564,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": 4.5
-},
-"res": [
-"NCAAB",
-"233",
-"147",
-"2026-11-30"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-30T03:08+00:00",
-"actualizado": "2026-11-30T16:01+00:00"
-},
-{
-"id": "NCAAB|Murray St|Washington St|2026-11-30|Murray St Racers -10.5",
-"juego": "NCAAB|Murray St|Washington St|2026-11-30",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-11-30T21:00-04:00",
-"sin_hora": false,
-"partido": "Washington St Cougars @ Murray St Racers",
-"local": "Murray St Racers",
-"visita": "Washington St Cougars",
-"apuesta": "Murray St Racers -10.5",
-"casa": "1xBet",
-"cuota": 2.0,
-"p": 0.5417,
-"ev": 0.0833,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -10.5
-},
-"res": [
-"NCAAB",
-"93",
-"265",
-"2026-11-30"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-30T14:55+00:00",
-"actualizado": "2026-11-30T16:01+00:00"
-},
-{
-"id": "NCAAB|Fairleigh Dickinson|Binghamton|2026-11-30|Fairleigh Dickinson Knights -3.5",
-"juego": "NCAAB|Fairleigh Dickinson|Binghamton|2026-11-30",
-"deporte": "NCAAB",
-"liga": "NCAAB",
+"id": "NBA|CHA|WAS|2026-11-30|Over 214",
+"juego": "NBA|CHA|WAS|2026-11-30",
+"deporte": "NBA",
+"liga": "NBA",
 "inicio": "2026-11-30T20:00-04:00",
 "sin_hora": false,
-"partido": "Binghamton Bearcats @ Fairleigh Dickinson Knights",
-"local": "Fairleigh Dickinson Knights",
-"visita": "Binghamton Bearcats",
-"apuesta": "Fairleigh Dickinson Knights -3.5",
-"casa": "William Hill",
-"cuota": 2.0,
-"p": 0.5215,
-"ev": 0.043,
+"partido": "Washington Wizards @ Charlotte Hornets",
+"local": "Charlotte Hornets",
+"visita": "Washington Wizards",
+"apuesta": "Over 214",
+"casa": "Coolbet",
+"cuota": 1.95,
+"p": 0.5326,
+"ev": 0.0386,
 "meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -3.5
+"m": "tot",
+"lado": "o",
+"linea": 214.0
 },
 "res": [
-"NCAAB",
-"161",
-"2066",
+"NBA",
+"CHA",
+"WAS",
 "2026-11-30"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-11-30T14:55+00:00",
-"actualizado": "2026-11-30T16:01+00:00"
+"guardado": "2026-11-30T17:56+00:00",
+"actualizado": "2026-11-30T17:56+00:00"
 },
 {
 "id": "F|Lecce|Atalanta BC|2026-11-30|Menos de 3 goles",
