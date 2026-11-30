@@ -208,7 +208,8 @@ def totales_evento(e, pin):
     for o in mk["outcomes"]:
         if o.get("point") is not None and o.get("price", 0) > 1:
             por_linea.setdefault(float(o["point"]), {})[o["name"]] = o["price"]
-    lineas = [l for l, d in por_linea.items() if {"Over", "Under"} <= set(d)]
+    # solo líneas .0 y .5: las asiáticas (2.25, 2.75) se pagan por mitades y no se califican igual
+    lineas = [l for l, d in por_linea.items() if {"Over", "Under"} <= set(d) and float(l * 2).is_integer()]
     if not lineas:
         return None
     ln = min(lineas, key=lambda l: abs(1 / por_linea[l]["Over"] - 1 / por_linea[l]["Under"]))   # la más pareja = principal
