@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-11-30T17:56+00:00"
+"actualizado": "2026-11-30T19:58+00:00"
 },
 {
 "id": "NBA|SAC|NOP|2026-11-30|New Orleans Pelicans -2.5",
@@ -62,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T17:56+00:00",
-"actualizado": "2026-11-30T17:56+00:00"
+"actualizado": "2026-11-30T19:58+00:00"
 },
 {
 "id": "NBA|CHA|WAS|2026-11-30|Over 214",
@@ -94,7 +94,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T17:56+00:00",
-"actualizado": "2026-11-30T17:56+00:00"
+"actualizado": "2026-11-30T19:58+00:00"
 },
 {
 "id": "F|Lecce|Atalanta BC|2026-11-30|Menos de 3 goles",
@@ -122,9 +122,9 @@
 "Atalanta",
 "2026-11-30"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PUSH",
+"unidades": 0.0,
+"marcador": "1-2",
 "guardado": "2026-11-30T02:52+00:00",
 "actualizado": "2026-11-30T16:01+00:00"
 },
