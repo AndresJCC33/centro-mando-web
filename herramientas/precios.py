@@ -29,28 +29,28 @@ VENTAJA_VP = 0.03
 PROB_VP = 0.25
 # deporte en The Odds API -> (nombre en la página, deporte de la página, mercados)
 LIGAS = {
-    "soccer_uefa_champs_league": ("Champions League", "Fútbol", "h2h"),
-    "soccer_epl": ("Inglaterra · Premier League", "Fútbol", "h2h"),
-    "soccer_spain_la_liga": ("España · LaLiga", "Fútbol", "h2h"),
-    "soccer_germany_bundesliga": ("Alemania · Bundesliga", "Fútbol", "h2h"),
-    "soccer_italy_serie_a": ("Italia · Serie A", "Fútbol", "h2h"),
-    "soccer_france_ligue_one": ("Francia · Ligue 1", "Fútbol", "h2h"),
-    "soccer_greece_super_league": ("Grecia · Super League", "Fútbol", "h2h"),
-    "soccer_netherlands_eredivisie": ("Países Bajos · Eredivisie", "Fútbol", "h2h"),
-    "soccer_spain_segunda_division": ("España · LaLiga 2", "Fútbol", "h2h"),
-    "soccer_germany_bundesliga2": ("Alemania · 2. Bundesliga", "Fútbol", "h2h"),
+    "soccer_uefa_champs_league": ("Champions League", "Fútbol", "h2h,totals"),
+    "soccer_epl": ("Inglaterra · Premier League", "Fútbol", "h2h,totals"),
+    "soccer_spain_la_liga": ("España · LaLiga", "Fútbol", "h2h,totals"),
+    "soccer_germany_bundesliga": ("Alemania · Bundesliga", "Fútbol", "h2h,totals"),
+    "soccer_italy_serie_a": ("Italia · Serie A", "Fútbol", "h2h,totals"),
+    "soccer_france_ligue_one": ("Francia · Ligue 1", "Fútbol", "h2h,totals"),
+    "soccer_greece_super_league": ("Grecia · Super League", "Fútbol", "h2h,totals"),
+    "soccer_netherlands_eredivisie": ("Países Bajos · Eredivisie", "Fútbol", "h2h,totals"),
+    "soccer_spain_segunda_division": ("España · LaLiga 2", "Fútbol", "h2h,totals"),
+    "soccer_germany_bundesliga2": ("Alemania · 2. Bundesliga", "Fútbol", "h2h,totals"),
     # Desde el 26-nov: ligas donde el estudio de 7 temporadas (football-data) vio más veces la mejor cuota
     # por encima del precio justo de Pinnacle con ROI positivo (estudios/ligas del repo motores).
-    "soccer_argentina_primera_division": ("Argentina · Liga Profesional", "Fútbol", "h2h"),
-    "soccer_brazil_campeonato": ("Brasil · Serie A", "Fútbol", "h2h"),
-    "soccer_england_league2": ("Inglaterra · League Two", "Fútbol", "h2h"),
-    "soccer_belgium_first_div": ("Bélgica · Pro League", "Fútbol", "h2h"),
-    "soccer_austria_bundesliga": ("Austria · Bundesliga", "Fútbol", "h2h"),
-    "soccer_italy_serie_b": ("Italia · Serie B", "Fútbol", "h2h"),
-    "soccer_denmark_superliga": ("Dinamarca · Superliga", "Fútbol", "h2h"),
-    "soccer_mexico_ligamx": ("México · Liga MX", "Fútbol", "h2h"),
-    "soccer_japan_j_league": ("Japón · J1 League", "Fútbol", "h2h"),
-    "soccer_efl_champ": ("Inglaterra · Championship", "Fútbol", "h2h"),
+    "soccer_argentina_primera_division": ("Argentina · Liga Profesional", "Fútbol", "h2h,totals"),
+    "soccer_brazil_campeonato": ("Brasil · Serie A", "Fútbol", "h2h,totals"),
+    "soccer_england_league2": ("Inglaterra · League Two", "Fútbol", "h2h,totals"),
+    "soccer_belgium_first_div": ("Bélgica · Pro League", "Fútbol", "h2h,totals"),
+    "soccer_austria_bundesliga": ("Austria · Bundesliga", "Fútbol", "h2h,totals"),
+    "soccer_italy_serie_b": ("Italia · Serie B", "Fútbol", "h2h,totals"),
+    "soccer_denmark_superliga": ("Dinamarca · Superliga", "Fútbol", "h2h,totals"),
+    "soccer_mexico_ligamx": ("México · Liga MX", "Fútbol", "h2h,totals"),
+    "soccer_japan_j_league": ("Japón · J1 League", "Fútbol", "h2h,totals"),
+    "soccer_efl_champ": ("Inglaterra · Championship", "Fútbol", "h2h,totals"),
     "basketball_ncaab": ("NCAAB", "NCAAB", "h2h"),
     "icehockey_nhl": ("NHL", "NHL", "h2h"),
     "americanfootball_nfl": ("NFL", "NFL", "h2h"),
@@ -195,7 +195,39 @@ def analizar_evento(e, ahora):
                           casas_con_valor=n_valor, casas=len(ofertas), tipo=tipo))
     inicio = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
     return dict(id=e["id"], inicio=inicio.astimezone(CARACAS).isoformat(timespec="minutes"), local=e["home_team"],
-                visita=e["away_team"], lados=lados, empezado=inicio <= ahora)
+                visita=e["away_team"], lados=lados, empezado=inicio <= ahora, tot=totales_evento(e, pin))
+
+
+def totales_evento(e, pin):
+    """Total de goles (más/menos) con la línea de Pinnacle: probabilidad justa sin margen y la mejor casa blanda
+    con esa MISMA línea. Desde el 29-nov (plan 20K), solo fútbol."""
+    mk = next((m for m in pin["markets"] if m["key"] == "totals"), None)
+    if not mk:
+        return None
+    por_linea = {}
+    for o in mk["outcomes"]:
+        if o.get("point") is not None and o.get("price", 0) > 1:
+            por_linea.setdefault(float(o["point"]), {})[o["name"]] = o["price"]
+    lineas = [l for l, d in por_linea.items() if {"Over", "Under"} <= set(d)]
+    if not lineas:
+        return None
+    ln = min(lineas, key=lambda l: abs(1 / por_linea[l]["Over"] - 1 / por_linea[l]["Under"]))   # la más pareja = principal
+    justa = sin_margen({"Over": 1 / por_linea[ln]["Over"], "Under": 1 / por_linea[ln]["Under"]})
+    out = {"linea": ln, "p_over": round(justa["Over"], 4)}
+    for lado in ("Over", "Under"):
+        ofertas = []
+        for b in e["bookmakers"]:
+            if b["key"] in NO_BLANDAS:
+                continue
+            m = next((m for m in b["markets"] if m["key"] == "totals"), None)
+            for o in (m or {}).get("outcomes", []):
+                if o["name"] == lado and o.get("point") is not None and float(o["point"]) == ln and o.get("price", 0) > 1:
+                    ofertas.append((o["price"], b["title"]))
+        p = justa[lado]
+        ofertas = [(c, k) for c, k in sorted(ofertas, reverse=True) if c * p - 1 <= VENTAJA_MAX]
+        if ofertas:
+            out[lado.lower()] = {"cuota": ofertas[0][0], "casa": ofertas[0][1], "ventaja": round(ofertas[0][0] * p - 1, 4)}
+    return out
 
 
 def ganador(ev):

@@ -701,6 +701,25 @@ def futbol(partidos, hoy):
         ap = [(f"{p['local']}", ll["casa"] if ll else "", dec_de(ll), pfin[0], pmm[0], pkk[0], {"m": "1x2", "lado": "l"}),
               ("Empate", le["casa"] if le else "", dec_de(le), pfin[1], pmm[1], pkk[1], {"m": "1x2", "lado": "e"}),
               (f"{p['visita']}", lv["casa"] if lv else "", dec_de(lv), pfin[2], pmm[2], pkk[2], {"m": "1x2", "lado": "v"})]
+        # total de goles con precio de Pinnacle (desde el 29-nov): el motor da la probabilidad con su matriz de marcadores
+        t = p.get("tot")
+        if t and t.get("linea") is not None and t.get("p_over") is not None:
+            ln, pko = float(t["linea"]), float(t["p_over"])
+            pmo = None
+            if mot:
+                Mx_ = mot[2]
+                i_, j_ = np.indices(Mx_.shape)
+                pmo = float(Mx_[(i_ + j_) > ln].sum())
+                # línea entera (p. ej. 3): sin el push; la probabilidad queda sobre lo que se decide
+                if float(ln).is_integer():
+                    pp = float(Mx_[(i_ + j_) == ln].sum())
+                    pmo = pmo / max(1 - pp, 1e-6)
+            pfo = mezcla2(pmo, pko)
+            for lado, nombre, pf_, pm_, pk_ in (("over", f"Más de {ln:g} goles", pfo, pmo, pko),
+                                               ("under", f"Menos de {ln:g} goles", 1 - pfo, None if pmo is None else 1 - pmo, 1 - pko)):
+                o = t.get(lado)
+                if o:
+                    ap.append((nombre, o["casa"], float(o["cuota"]), pf_, pm_, pk_, {"m": "tot", "lado": lado[0], "linea": ln}))
         V = valor(ap)
         # en fútbol el «acuerdo» es que el motor y el mercado señalen el mismo lado con más valor
         acuerdo = bool(mot) and pk is not None and int(np.argmax(mot[3] - pk)) == int(np.argmax(pfin - pk))
