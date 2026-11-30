@@ -604,3 +604,7 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .an-chip.si.an-bata { color: #ff9233; border-color: #ff9233; background: transparent; }
 .pk-porque li.pk-alerta { color: var(--pierde); font-weight: 600; }
 .pk-porque li.pk-alerta::marker { color: var(--pierde); }
+.pk-caidos { margin-top: 1rem; }
+.pk-caidos .pk-lista { margin-top: 0.6rem; }
+.pk-motivo { font-size: 0.82rem; color: var(--pierde); margin-top: 0.2rem; }
+.pk-caido .pk-f1 { color: var(--tinta-suave); text-decoration: line-through; text-decoration-thickness: 1px; }

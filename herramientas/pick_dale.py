@@ -178,6 +178,51 @@ def resultados():
     return H, P
 
 
+HIST_ACTUAL = {}
+
+
+def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
+    """Explica en palabras por qué un pick vigente dejó de cumplir."""
+    if h["tipo"] == "jugador":
+        partes = (h.get("meta") or {}).get("clave", "").split("|")
+        if len(partes) > 1 and partes[1] not in STATS_JUG:
+            return "desde el 29-nov el CTF de jugador solo toma puntos y puntos + rebotes + asistencias"
+        return "DraftKings movió o quitó la línea, o el valor salió del rango de 8 a 20 %"
+    if h["cat"] == "bata" and (any(x.get("cat") == "dale" for x in vivos_por_juego.get(h.get("juego"), []))
+                               or any(x.get("cat") == "dale" and x.get("juego") == h.get("juego") for x in HIST_ACTUAL.values())):
+        return "el juego ya es Pick CTF: un juego va en una sola sección"
+    if h["cat"] == "bata" and (h["cuota"] > BATA_CUOTA_MAX or h["ev"] > BATA_EV_MAX):
+        return "cuota de más de 10 o valor de más de 15 %: casi siempre es un dato malo"
+    g = cartas.get(h.get("juego"))
+    if not g:
+        return "Pinnacle ya no publica ese juego (o no quedan casas con precio), así que salió del análisis"
+    if h["tipo"] == "viento":
+        return "el pronóstico de viento salió del rango de 10 a 19 mph, o el estadio no está abierto"
+    if h.get("juego") in choque:
+        return "el viento y el precio se contradicen en el total: no se da ninguno"
+    o = next((o for o in g.get("valor") or [] if o.get("apuesta") == h["apuesta"]), None)
+    if not o:
+        return f"ninguna casa ofrece ya «{h['apuesta']}» con la misma línea que Pinnacle"
+    lado = (o.get("meta") or {}).get("lado")
+    graves = (g.get("bajas_graves") or {}).get(lado) or []
+    otros = [c for c in vivos_por_juego.get(h.get("juego"), []) if c["id"] != h["id"]]
+    c0 = h["primero"]["cuota"]
+    if o["ev"] < EV_MIN:
+        mov = f"la mejor cuota bajó de {c0:.2f} a {o['cuota']:.2f} ({o['casa']})" if o["cuota"] < c0 - 0.005 else f"la cuota sigue en {o['cuota']:.2f} pero el precio justo se movió"
+        return f"{mov} y el valor quedó en {o['ev']:+.1%} (hace falta 3 %)"
+    if h["cat"] == "dale" and o["ev"] >= EV_MAX_CTF:
+        return f"el valor subió a {o['ev']:+.1%}: más de 6 % casi siempre es un dato malo"
+    if not o.get("motor_ok"):
+        return "el motor dejó de respaldar ese lado"
+    if graves:
+        return f"baja grave en ese lado: {graves[0]}"
+    if not (C_MIN <= o["cuota"] <= C_MAX) and h["cat"] == "dale":
+        return f"la cuota ({o['cuota']:.2f}) salió del rango 1.70-4.00"
+    if otros:
+        return f"otro pick del mismo juego tiene más valor: {otros[0]['apuesta']}"
+    return "dejó de cumplir antes del juego"
+
+
 def correr(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     doc = _leer(SALIDA, {"hist": {}})
@@ -205,7 +250,7 @@ def correr(ahora=None):
             continue
         if h and c["tipo"] != "viento" and c["p"] < h["primero"]["p"] - 0.01:
             # Pinnacle (o el modelo) se movió en contra desde que apareció: se retira
-            h.update(estado="retirado", motivo="la probabilidad justa bajó más de 1 punto desde que apareció")
+            h.update(estado="retirado", retirado_t=t, motivo=f"el precio justo se movió en contra: la probabilidad pasó de {h['primero']['p']:.0%} a {c['p']:.0%} (más de 1 punto)")
             continue
         ids.add(c["id"])
         ult = {"t": t, "cuota": c["cuota"], "p": c["p"], "ev": c["ev"]}
@@ -216,10 +261,21 @@ def correr(ahora=None):
                 h["por_que"] = c["por_que"] + [f"Apareció con la línea en {h['meta']['linea']:g}; ahora está en {c['meta']['linea']:g}. El récord cuenta {h['meta']['linea']:g}."]
         else:
             hist[c["id"]] = dict(c, primero=ult, ultimo=ult, estado="vivo", resultado="PENDIENTE")
-    # lo que dejó de cumplir antes de empezar: se retira (no cuenta en el récord)
+    # lo que dejó de cumplir antes de empezar: se retira (no cuenta en el récord), diciendo por qué
+    HIST_ACTUAL.clear()
+    HIST_ACTUAL.update(hist)
+    cartas = {g["id"]: g for g in _leer(os.path.join(DATOS, "juegos_analisis.json"), {}).get("juegos", [])}
+    vivos_por_juego = {}
+    for c in vivos:
+        vivos_por_juego.setdefault(c.get("juego"), []).append(c)
     for k, h in hist.items():
         if h.get("estado") == "vivo" and k not in ids and not _empezo(h, ahora):
-            h.update(estado="retirado", motivo="dejó de cumplir antes del juego")
+            h.update(estado="retirado", motivo=_por_que_se_cayo(h, cartas, vivos_por_juego, choque), retirado_t=t)
+        elif h.get("estado") == "retirado" and h.get("motivo", "").startswith(("dejó de cumplir", "el juego salió del análisis")) and not _empezo(h, ahora):
+            # los retirados antes de que se guardara la razón: las reglas fijas son seguras; lo demás se dice como «según los precios de ahora»
+            m = _por_que_se_cayo(h, cartas, vivos_por_juego, choque)
+            fijas = ("el juego ya es Pick CTF", "cuota de más de 10", "desde el 29-nov")
+            h["motivo"] = m if m.startswith(fijas) or m.startswith("dejó de cumplir") else f"según los precios de ahora, {m}"
     # al empezar queda congelado; luego se califica
     H, P = resultados()
     for k, h in hist.items():

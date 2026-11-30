@@ -129,7 +129,13 @@ def correr(ahora=None):
         if ahora - timedelta(hours=3) <= ini <= ahora + timedelta(hours=50):
             evs[eid] = x
     venue = {}
-    for ruta, dia in sorted({(x["ruta"], datetime.fromisoformat(x["inicio"].replace("Z", "+00:00")).strftime("%Y%m%d")) for x in evs.values()}):
+    # ESPN arma el calendario con la fecha de EE. UU. (un juego del lunes 9:15 pm ET es «martes» en UTC): se piden los dos días
+    pedir = set()
+    for x in evs.values():
+        ini = datetime.fromisoformat(x["inicio"].replace("Z", "+00:00"))
+        pedir.add((x["ruta"], ini.strftime("%Y%m%d")))
+        pedir.add((x["ruta"], (ini - timedelta(hours=6)).strftime("%Y%m%d")))
+    for ruta, dia in sorted(pedir):
         try:
             d = _j(f"{ESPN}/{ruta}/scoreboard?dates={dia}{GRUPOS.get(ruta, '')}&limit=500")
         except Exception as e:  # noqa: BLE001

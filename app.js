@@ -982,9 +982,14 @@
   // clima a la hora del juego (datos/clima.json): solo deportes al aire libre
   const bloqueClima = (g) => {
     const c = CL && CL.juegos ? CL.juegos[`${g.deporte}|${g.local}|${g.visita}|${g.inicio.slice(0, 10)}`] : null;
-    if (!c) return null;
+    const alAire = ['NFL', 'NCAAF', 'Fútbol', 'LVBP'].includes(g.deporte);
+    if (!c && !alAire) return null;
     const sec = el('section', 'an-bloque cl-sec');
     sec.append(el('h4', '', 'Clima a la hora del juego'));
+    if (!c) {   // deporte al aire libre sin pronóstico: se dice, no se esconde
+      sec.append(el('p', 'cl-techo', 'Todavía sin pronóstico para este juego: sale hasta 50 h antes y se revisa cada hora.'));
+      return sec;
+    }
     if (c.techado) {
       sec.append(el('p', 'cl-techo', `${c.estadio ? c.estadio + ': e' : 'E'}stadio techado, el clima no cuenta.`));
       return sec;
@@ -2235,6 +2240,32 @@
     if (!bata.length) gb.append(el('p', 'vacio', 'Ningún batacazo con valor ahora mismo.'));
     for (const x of bata) gb.append(tarjetaPD(x));
     cb.append(gb);
+    // 3b. los que eran pick (CTF o Batacazo) y se cayeron antes de empezar, con la razón
+    const cc = $('#pk-caidos');
+    cc.replaceChildren();
+    const hoyC = hoy();
+    const caidos = pdLista().filter((h) => h.estado === 'retirado' && delDep(h) && diaCcs(h.inicio) >= hoyC)
+      .sort((a, b) => String(b.retirado_t || '').localeCompare(String(a.retirado_t || '')) || String(a.inicio).localeCompare(String(b.inicio)));
+    if (caidos.length) {
+      const d = el('details', 'pk-expl pk-caidos');
+      d.append(el('summary', '', `Ya no son picks · ${caidos.length}: eran Pick CTF o Batacazo y se cayeron antes del juego (no cuentan en el récord).`));
+      const lista = el('div', 'pk-lista');
+      for (const h of caidos) {
+        const f = el('div', 'pk-fila pk-caido');
+        const iz = el('div', '');
+        iz.append(el('div', 'pk-f1', `${h.apuesta} · era ${h.cat === 'dale' ? 'Pick CTF' : 'Batacazo'} a ${h.primero.cuota.toFixed(2)}`),
+          el('div', 'pk-f2', `${h.visita} @ ${h.local} · ${h.sin_hora ? F.dia(String(h.inicio).slice(0, 10)) : hora_(h.inicio)}`),
+          el('div', 'pk-motivo', `Por qué: ${h.motivo || 'dejó de cumplir'}`));
+        const de = el('div', 'pk-de');
+        de.append(el('div', 'pk-f2', h.retirado_t ? `se cayó ${h.retirado_t.slice(11, 16)}` : 'se cayó'));
+        f.append(iz, de);
+        const id = juegoDePD(h);
+        if (id) { f.classList.add('mh-clic'); f.tabIndex = 0; f.addEventListener('click', () => abrirJuego(id)); }
+        lista.append(f);
+      }
+      d.append(lista);
+      cc.append(d);
+    }
     // 4. resultados por tipo
     const H = (JA && JA.picks ? JA.picks : []).filter((x) => delDep(x) && !pdJ.has(x.juego));
     const PDh = pdLista().filter(delDep);
