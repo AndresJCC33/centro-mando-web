@@ -4,7 +4,7 @@ name: Motores EE. UU. y análisis por juego
 on:
   workflow_dispatch:
   schedule:
-    - cron: "55 13-23,0-2 * * *"   # cada hora de 9:55 am a 10:55 pm de Caracas, después de «actualizar» (:42), que trae la vitrina con la NBA
+    - cron: "55 10-23,0-2 * * *"   # cada hora de 6:55 am a 10:55 pm de Caracas (desde 6:55 para los juegos de Europa de la mañana, recién bajados los precios de las 6:40), después de «actualizar» (:42), que trae la vitrina con la NBA
 permissions:
   contents: write
 concurrency:
