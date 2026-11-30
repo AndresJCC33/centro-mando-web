@@ -1903,8 +1903,19 @@
     filtrosMH(caja);
     // primero los cuadros por deporte y liga (picks, solo análisis, todos)
     tablasResumen(caja);
-    caja.append(el('h3', 'pk-tit', 'Totales'));
-    // KPIs
+    caja.append(el('h3', 'pk-tit', mhDia ? `Totales del ${F.dia(mhDia + 'T12:00-04:00')}` : 'Totales'));
+    // días a la mano para los totales (mismo filtro de día que arriba)
+    const diasT = [...new Set((AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep)).map((x) => diaCcs(x.inicio)))].sort().reverse();
+    const chT = el('div', 'chips mh-dias-tot');
+    chT.setAttribute('role', 'group'); chT.setAttribute('aria-label', 'Día de los totales');
+    for (const [v, t] of [['', 'Todos'], ...diasT.map((d2) => [d2, F.dia(d2 + 'T12:00-04:00')])]) {
+      const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(mhDia === v));
+      b.addEventListener('click', () => { mhDia = v; mhTope = 40; pintarMotorHist(); const h = [...document.querySelectorAll('#mh-cuerpo h3.pk-tit, h3.pk-tit')].find((x) => x.textContent.startsWith('Totales')); if (h) h.scrollIntoView({ block: 'start' }); });
+      chT.append(b);
+    }
+    caja.append(chT);
+    // KPIs (con los filtros de liga y día)
+    const jf = juegos.filter(mhPasa);
     const k = el('div', 'mh-kpis');
     const kpi = (t, v, d, cl = '') => { const b = el('div', 'mh-kpi ' + cl); b.append(el('span', 'mh-k-t', t), el('b', '', v), el('span', 'mh-k-d', d)); k.append(b); };
     const ap = apuestasCalificadas();
@@ -1912,14 +1923,26 @@
       const g = ap.filter((y) => y.r === 'G').length, p = ap.filter((y) => y.r === 'P').length, u = ap.reduce((a, y) => a + y.u, 0);
       kpi('Todas las apuestas (CTF + Pick + Batacazo)', `${g}-${p}`, `${F.u(u)} u · rendimiento ${F.pcts(u / ap.length)} · ${ap.length} calificadas`, u >= 0 ? 'pos' : 'neg');
     } else kpi('Apuestas', 'Sin resultados', 'todavía no hay apuestas calificadas');
-    if (R.final && R.final.aciertos != null) kpi('Aciertos del favorito', pct0(R.final.aciertos), `${R.final.n} juegos · mercado ${R.mercado && R.mercado.aciertos != null ? pct0(R.mercado.aciertos) : '—'} · motor ${R.motor && R.motor.aciertos != null ? pct0(R.motor.aciertos) : '—'}`);
-    if (R.motor_vs_mercado) {
-      const mv = R.motor_vs_mercado;
-      const dif = (mv.brier_mercado - mv.brier_motor) / mv.brier_mercado;
-      kpi('Motor contra mercado', dif >= 0 ? `motor ${F.pcts(dif, 0)}` : `mercado ${F.pcts(-dif, 0)}`,
-        `error de probabilidad en ${mv.n} juegos: ${dif >= 0 ? 'el motor acertó mejor' : 'el mercado acertó mejor'} (Brier ${nf(3).format(mv.brier_motor)} vs ${nf(3).format(mv.brier_mercado)})`, dif >= 0 ? 'pos' : 'neg');
-    }
-    if (R.margen) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
+    if (jf.length) {
+      const o = statsGrupo(jf);
+      kpi('Aciertos del favorito', pct0(o.fin / o.n), `${o.n} juegos · mercado ${o.nm ? pct0(o.mer / o.nm) : '—'} · motor ${o.nmo ? pct0(o.mot / o.nmo) : '—'}`);
+      // error de probabilidad (Brier) en los juegos con mercado y motor
+      let bm = 0, bo = 0, nb = 0;
+      for (const x of jf) {
+        const mp = motorP(x);
+        if (!x.pm || !mp) continue;
+        const L = ladosDe(x), qm = probs(x, x.pm), qo = probs(x, mp);
+        bm += L.reduce((a, l2, i) => a + (qm[i] - (l2 === x.gano ? 1 : 0)) ** 2, 0);
+        bo += L.reduce((a, l2, i) => a + (qo[i] - (l2 === x.gano ? 1 : 0)) ** 2, 0);
+        nb += 1;
+      }
+      if (nb) {
+        const dif = (bm - bo) / bm;
+        kpi('Motor contra mercado', dif >= 0 ? `motor ${F.pcts(dif, 0)}` : `mercado ${F.pcts(-dif, 0)}`,
+          `error de probabilidad en ${nb} juegos: ${dif >= 0 ? 'el motor acertó mejor' : 'el mercado acertó mejor'} (Brier ${nf(3).format(bo / nb)} vs ${nf(3).format(bm / nb)})`, dif >= 0 ? 'pos' : 'neg');
+      }
+    } else kpi('Juegos', 'Sin resultados', 'no hay juegos jugados con estos filtros');
+    if (R.margen && !mhDia && !mhLiga) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
     caja.append(k);
     listaMH(caja);
     // calibración
