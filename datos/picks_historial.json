@@ -30,39 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-11-30T22:58+00:00"
-},
-{
-"id": "NBA|SAC|NOP|2026-11-30|Over 230.5",
-"juego": "NBA|SAC|NOP|2026-11-30",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-11-30T23:00-04:00",
-"sin_hora": false,
-"partido": "New Orleans Pelicans @ Sacramento Kings",
-"local": "Sacramento Kings",
-"visita": "New Orleans Pelicans",
-"apuesta": "Over 230.5",
-"casa": "1xBet",
-"cuota": 1.93,
-"p": 0.5414,
-"ev": 0.0449,
-"meta": {
-"m": "tot",
-"lado": "o",
-"linea": 230.5
-},
-"res": [
-"NBA",
-"SAC",
-"NOP",
-"2026-11-30"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-30T22:58+00:00",
-"actualizado": "2026-11-30T22:58+00:00"
+"actualizado": "2026-11-30T23:16+00:00"
 },
 {
 "id": "NBA|DAL|BOS|2026-11-30|Over 218.5",
@@ -77,8 +45,8 @@
 "apuesta": "Over 218.5",
 "casa": "1xBet",
 "cuota": 1.97,
-"p": 0.5257,
-"ev": 0.0356,
+"p": 0.5259,
+"ev": 0.036,
 "meta": {
 "m": "tot",
 "lado": "o",
@@ -94,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T22:58+00:00",
-"actualizado": "2026-11-30T22:58+00:00"
+"actualizado": "2026-11-30T23:16+00:00"
 },
 {
 "id": "NCAAB|South Dakota|Montana St|2026-11-30|South Dakota Coyotes",
@@ -125,7 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T22:58+00:00",
-"actualizado": "2026-11-30T22:58+00:00"
+"actualizado": "2026-11-30T23:16+00:00"
 },
 {
 "id": "F|Lecce|Atalanta BC|2026-11-30|Menos de 3 goles",
