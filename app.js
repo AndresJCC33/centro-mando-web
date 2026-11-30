@@ -1171,9 +1171,26 @@
     caja.replaceChildren();
     $('#an-dias').replaceChildren();
     if (!JA || !JA.juegos) { caja.append(el('p', 'vacio', 'Todavía no hay análisis cargados.')); return; }
-    const todos = JA.juegos.filter((g) => dep === 'Todos' || g.deporte === dep);
-    // filtro por liga (fútbol: son muchas)
+    const delDep = JA.juegos.filter((g) => dep === 'Todos' || g.deporte === dep);
+    // filtro por día (Ayer / Hoy / Mañana): arranca en hoy para no tener que bajar
     const fd = $('#an-dias');
+    const diasAn = [...new Set(delDep.map((g) => String(g.inicio).slice(0, 10)))].sort();
+    const ayer = new Date(Date.parse(hoy() + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+    const mananaD = new Date(Date.parse(hoy() + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
+    const nomDia = (d) => (d === hoy() ? 'Hoy' : d === ayer ? 'Ayer' : d === mananaD ? 'Mañana' : F.dia(d));
+    if (anDia === null || (anDia && !diasAn.includes(anDia))) anDia = diasAn.includes(hoy()) ? hoy() : (diasAn.find((d) => d > hoy()) || '');
+    if (diasAn.length > 1) {
+      const ch = el('div', 'chips an-dias-ch');
+      ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Día');
+      for (const [v, t] of [...diasAn.map((d) => [d, `${nomDia(d)} (${delDep.filter((g) => String(g.inicio).slice(0, 10) === d).length})`]), ['', 'Todos']]) {
+        const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(anDia === v));
+        b.addEventListener('click', () => { anDia = v; pintarAnalisis(); });
+        ch.append(b);
+      }
+      fd.append(ch);
+    }
+    const todos = anDia ? delDep.filter((g) => String(g.inicio).slice(0, 10) === anDia) : delDep;
+    // filtro por liga (fútbol: son muchas)
     if (dep === 'Fútbol') {
       const cuenta = new Map();
       for (const g of todos) cuenta.set(g.liga, (cuenta.get(g.liga) || 0) + 1);
@@ -1214,7 +1231,7 @@
     for (const dia of dias) {
       const delDia = xs.filter((g) => String(g.inicio).slice(0, 10) === dia);
       const cabDia = el('h2', 'an-dia');
-      cabDia.append(el('span', '', dia === hoy() ? 'Hoy' : dia === manana ? 'Mañana' : F.dia(dia)),
+      cabDia.append(el('span', '', nomDia(dia)),
         el('span', 'an-dia-n', `${delDia.length} juego${delDia.length === 1 ? '' : 's'}${delDia.some((g) => g.apostar) ? ` · ${delDia.filter((g) => g.apostar).length} para apostar` : ''}`));
       caja.append(cabDia);
       const ligas = new Map();
@@ -1236,8 +1253,9 @@
   const abrirJuego = (id) => {
     mostrar('analisis');
     let d = [...document.querySelectorAll('#an-juegos .an-juego')].find((x) => x.dataset.id === id);
-    if (!d && anLiga) {   // el filtro de liga lo esconde: se quita
+    if (!d && (anLiga || anDia)) {   // los filtros lo esconden: se quitan
       anLiga = '';
+      anDia = '';
       pintarAnalisis();
       d = [...document.querySelectorAll('#an-juegos .an-juego')].find((x) => x.dataset.id === id);
     }
