@@ -588,3 +588,5 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .mh-tipo-pick td:first-child { color: #a7f3c4; font-weight: 700; }
 .mk-etq.mh-dale:not(.pos):not(.neg) { color: #22c55e; border-color: #16a34a; }
 .mk-etq.mh-bata:not(.pos):not(.neg) { color: #ff9233; border-color: #ff9233; }
+
+.pk-espera { margin: 0; font-size: 0.82rem; color: var(--tinta-suave); }

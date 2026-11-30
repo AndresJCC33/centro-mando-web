@@ -1,12 +1,12 @@
 """«Pick Dale» y «Batacazo» → datos/pick_dale.json (lo de ahora y su historial, calificado).
 
 Pick Dale (cuota 1.70 a 4.00, nada de favoritos a -500):
-  · precio: una casa paga ≥ 3 % más que la probabilidad justa (Pinnacle), el motor no lo contradice, no hay baja grave
+  · precio: una casa paga entre 3 y 6 % más que la probabilidad justa (Pinnacle), el motor no lo contradice, no hay baja grave
     en ese lado y Pinnacle no se ha movido más de 1 punto en contra desde que apareció;
   · viento: NFL al aire libre con viento pronosticado de 10 a 19 mph (16 a 32 km/h) → baja del total
     (backtest 2010-2026, cuota real de cierre: 55,9 % de aciertos, +8,9 % en 953 juegos);
   · jugador: línea «X o más» de DraftKings donde nuestra probabilidad calibrada le saca ≥ 8 %, en estadísticas con
-    buena calibración y jugadores sin bajas (en prueba desde el 29-nov).
+    buena calibración y jugadores sin bajas; solo puntos y P+R+A (en prueba desde el 29-nov).
 Batacazo: valor ≥ 3 % con cuota mayor a 4.00 (sin baja grave en ese lado). Apuesta chica: pierde la mayoría de las veces.
 
 Cada pick se guarda con el primer precio en que apareció y el último antes del juego (CLV) y se califica con el resultado.
@@ -21,6 +21,8 @@ PROPS = os.path.join(os.path.dirname(DATOS), "datos_pickdale")
 SALIDA = os.path.join(DATOS, "pick_dale.json")
 CARACAS = timezone(timedelta(hours=-4))
 EV_MIN, C_MIN, C_MAX = 0.03, 1.70, 4.00
+EV_MAX_CTF = 0.06          # 29-nov: en el CTF por precio, valor de 3-6 % ganó y de más de 6 % perdió (dato malo, no ventaja)
+STATS_JUG = ("pts", "pra")  # 29-nov: solo puntos y P+R+A; asistencias, rebotes y triples fueron mal contra DraftKings
 EV_JUG = 0.08
 VIENTO = (16.1, 32.2)            # km/h = 10 a 19.9 mph
 P_VIENTO = 0.559                 # acierto histórico de la baja con ese viento
@@ -80,7 +82,7 @@ def candidatos(ahora):
             lado = m.get("lado")
             if lado in ("l", "v") and bg.get(lado):
                 continue   # baja grave en ese lado
-            cat = "dale" if C_MIN <= c <= C_MAX and o.get("motor_ok") else "bata" if c > C_MAX else None
+            cat = "dale" if C_MIN <= c <= C_MAX and o.get("motor_ok") and ev < EV_MAX_CTF else "bata" if c > C_MAX else None
             if not cat:
                 continue
             pq = [f"{o.get('casa') or 'Una casa'} paga {c:.2f}; el precio justo (Pinnacle) es {1 / o['p']:.2f}: {ev:+.1%} de valor."]
@@ -128,6 +130,8 @@ def candidatos_jugador(ahora):
                 if p is None or not l.get("jugador") or ahora - _ini(t) > timedelta(hours=3):
                     continue
                 pid, k, linea = clave.split("|")
+                if k not in STATS_JUG:
+                    continue
                 q = (cal.get(GRUPO.get(g["deporte"], ""), {}) or {}).get(k) or {}
                 if q.get("ece") is None or q["ece"] >= 0.05 or (gid, l["jugador"]) in bajas:
                     continue
@@ -228,7 +232,7 @@ def correr(ahora=None):
     hist = {k: v for k, v in hist.items() if v["inicio"] >= lim[:10]}
     ahora_l = [h for h in hist.values() if h.get("estado") == "vivo"]
     ahora_l.sort(key=lambda h: (h["cat"], -h["ev"]))
-    out = {"generado": t, "reglas": {"ev_min": EV_MIN, "cuota_min": C_MIN, "cuota_max": C_MAX, "ev_jugador": EV_JUG},
+    out = {"generado": t, "reglas": {"ev_min": EV_MIN, "cuota_min": C_MIN, "cuota_max": C_MAX, "ev_jugador": EV_JUG, "ev_max_ctf": EV_MAX_CTF, "stats_jugador": list(STATS_JUG)},
            "ahora": ahora_l, "hist": hist}
     with open(SALIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))

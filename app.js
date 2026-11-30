@@ -1886,6 +1886,11 @@
     const g = (JA && JA.juegos ? JA.juegos : []).find((c) => c.local === x.local && c.visita === x.visita && String(c.inicio).slice(0, 10) === String(x.inicio).slice(0, 10));
     return g ? g.id : null;
   };
+  // lo que se espera que acierte: para que un mal día no confunda
+  const esperado = (p) => {
+    const n = Math.max(1, Math.min(9, Math.round(p * 10)));
+    return `Se espera que gane unas ${n} de cada 10 veces${p < 0.5 ? ': perder varias seguidas es normal' : ''}.`;
+  };
   const tarjetaPD = (x) => {
     const c = el('article', 'pk pk-' + x.cat);
     const cab = el('div', 'pk-cab');
@@ -1902,6 +1907,7 @@
     par('Probabilidad', F.pct(x.p));
     par('Valor', F.pcts(x.ev), 'pos');
     c.append(cifras);
+    c.append(el('p', 'pk-espera', esperado(x.p)));
     const ul = el('ul', 'pk-porque');
     for (const t of x.por_que || []) ul.append(el('li', '', t));
     c.append(ul);
@@ -1946,10 +1952,10 @@
     cd.replaceChildren();
     cd.append(el('h2', 'pk-tit', dale.length ? `Pick CTF · ${dale.length}` : 'Pick CTF'), el('p', 'pk-sub', 'Cumple todos los filtros'));
     cd.append(explicacion('Cuotas de 1.70 a 4.00 (nada de favoritos a −500) donde la ventaja sale de algo que la casa no está viendo. Cómo se eligen:', [
-      'Precio: una casa paga al menos 3 % más que el precio justo de Pinnacle y el motor no dice lo contrario (ni hay bajas graves de ese lado). Se toma al primer precio; si Pinnacle se mueve más de 1 punto en contra, se retira y no cuenta.',
+      'Precio: una casa paga entre 3 y 6 % más que el precio justo de Pinnacle y el motor no dice lo contrario (ni hay bajas graves de ese lado). Más de 6 % casi siempre es un dato malo, no una ventaja: queda fuera. Se toma al primer precio; si Pinnacle se mueve más de 1 punto en contra, se retira y no cuenta.',
       'Viento (NFL): estadio abierto con viento pronosticado de 10 a 19 mph → baja del total. Desde 2010: 953 juegos, la baja acertó 55,9 % (+8,9 % con la cuota de cierre).',
-      'Jugador (en prueba): nuestra probabilidad contra las líneas «X o más» de DraftKings (8 a 20 % de valor), solo en estadísticas que el modelo calibra bien, con el jugador sin bajas y con mercado normal de más/menos. Como mucho 1 por juego y 6 en total.',
-      'Prueba con los datos de la página (26 al 29 de noviembre): 23 apuestas por precio, −0,7 u, pero en 21 de 21 la cuota tomada le ganó al cierre (+7,5 % en promedio). La muestra todavía es chica: el récord de abajo dirá.',
+      'Jugador (en prueba): solo puntos y puntos + rebotes + asistencias (en asistencias, rebotes y triples DraftKings acertó más que nosotros). Nuestra probabilidad contra las líneas «X o más» de DraftKings (8 a 20 % de valor), con el jugador sin bajas y con mercado normal de más/menos. Como mucho 1 por juego y 6 en total.',
+      'Prueba con los datos de la página (26 al 29 de noviembre): por precio, 29 apuestas, 41 % de acierto, +5,1 u; con valor de 3 a 6 %, 19 apuestas y +6,7 u. Pagan en promedio 3.0: se acierta menos de la mitad y un día de 0 de 4 pasa 1 de cada 6 días. No se juzga antes de unas 100 jugadas: el récord de abajo dirá.',
     ]));
     const gd = el('div', 'pk-rejilla');
     if (!dale.length) gd.append(el('p', 'vacio', 'Nada cumple ahora mismo. Se revisa cada hora.'));
@@ -1979,6 +1985,7 @@
       par('Probabilidad', F.pct(m.p));
       par('Valor', F.pcts(m.ev), 'pos');
       c.append(cifras);
+      c.append(el('p', 'pk-espera', esperado(m.p)));
       if (g.razon) c.append(el('p', 'pk-razon', g.razon));
       const bg = g.bajas_graves || {};
       const lb = [...(bg.l || []).map((t) => `${g.local}: ${t}`), ...(bg.v || []).map((t) => `${g.visita}: ${t}`)];
@@ -2080,7 +2087,7 @@
       $('#pk-record').textContent = (liq.length
         ? `${g_} ganado${g_ === 1 ? '' : 's'}, ${p_} perdido${p_ === 1 ? '' : 's'} · ${F.u(u)} u apostando 1 por pick · rendimiento ${F.pcts(u / liq.length)}${cl.length ? ` · le ganó al cierre por ${F.pcts(cl.reduce((s, x) => s + x.clv, 0) / cl.length)} en promedio` : ''}. ${cuentan.length - liq.length} por jugar o esperando resultado.`
         : `${nom}: ${cuentan.length ? `${cuentan.length} guardado${cuentan.length === 1 ? '' : 's'}, esperando resultado.` : 'nada guardado todavía.'} El registro empezó el 29 de noviembre.`)
-        + (ret ? ` ${ret} retirado${ret === 1 ? '' : 's'} antes del juego (no cuentan).` : '');
+        + (ret ? ` ${ret} retirado${ret === 1 ? '' : 's'} antes del juego (no cuentan).` : '') + (liq.length < 100 ? ` Muestra chica (${liq.length} de 100): todavía no dice si la regla funciona.` : '');
       if (!xs.length) lh.append(el('p', 'vacio', `Sin ${nom} guardados todavía.`));
       for (const x of xs.slice(0, 100)) {
         const r = x.estado === 'retirado' ? 'Retirado' : x.resultado === 'PENDIENTE' ? (x.estado === 'vivo' ? 'Por jugar' : 'Pendiente') : RES_TXT[x.resultado] || x.resultado;
