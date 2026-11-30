@@ -1,38 +1,6 @@
 {
 "picks": [
 {
-"id": "NFL|TB|CAR|2026-11-30|Tampa Bay Buccaneers -3.5",
-"juego": "NFL|TB|CAR|2026-11-30",
-"deporte": "NFL",
-"liga": "NFL",
-"inicio": "2026-11-30T21:15-04:00",
-"sin_hora": false,
-"partido": "Carolina Panthers @ Tampa Bay Buccaneers",
-"local": "Tampa Bay Buccaneers",
-"visita": "Carolina Panthers",
-"apuesta": "Tampa Bay Buccaneers -3.5",
-"casa": "1xBet",
-"cuota": 2.07,
-"p": 0.4984,
-"ev": 0.0317,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -3.5
-},
-"res": [
-"NFL",
-"TB",
-"CAR",
-"2026-11-30"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-30T03:08+00:00",
-"actualizado": "2026-11-30T03:57+00:00"
-},
-{
 "id": "NCAAB|South Dakota|Montana St|2026-11-30|South Dakota Coyotes +4.5",
 "juego": "NCAAB|South Dakota|Montana St|2026-11-30",
 "deporte": "NCAAB",
@@ -65,37 +33,6 @@
 "actualizado": "2026-11-30T03:57+00:00"
 },
 {
-"id": "F|Espanyol|Getafe|2026-11-30|Empate",
-"juego": "F|Espanyol|Getafe|2026-11-30",
-"deporte": "Fútbol",
-"liga": "España · LaLiga",
-"inicio": "2026-11-30T16:00-04:00",
-"sin_hora": false,
-"partido": "Getafe @ Espanyol",
-"local": "Espanyol",
-"visita": "Getafe",
-"apuesta": "Empate",
-"casa": "Unibet (NL)",
-"cuota": 3.45,
-"p": 0.2989,
-"ev": 0.0313,
-"meta": {
-"m": "1x2",
-"lado": "e"
-},
-"res": [
-"F",
-"Espanol",
-"Getafe",
-"2026-11-30"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-11-30T02:52+00:00",
-"actualizado": "2026-11-30T03:57+00:00"
-},
-{
 "id": "F|Lecce|Atalanta BC|2026-11-30|Menos de 3 goles",
 "juego": "F|Lecce|Atalanta BC|2026-11-30",
 "deporte": "Fútbol",
@@ -107,9 +44,9 @@
 "visita": "Atalanta BC",
 "apuesta": "Menos de 3 goles",
 "casa": "Coolbet",
-"cuota": 1.92,
-"p": 0.5469,
-"ev": 0.05,
+"cuota": 2.05,
+"p": 0.5113,
+"ev": 0.0481,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -125,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T02:52+00:00",
-"actualizado": "2026-11-30T03:57+00:00"
+"actualizado": "2026-11-30T11:52+00:00"
 },
 {
 "id": "F|Cruz Azul|León|2026-11-29|Cruz Azul",
@@ -152,9 +89,9 @@
 "Club Leon",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "2-2",
 "guardado": "2026-11-30T02:52+00:00",
 "actualizado": "2026-11-30T02:55+00:00"
 },
