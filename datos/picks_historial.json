@@ -1,6 +1,38 @@
 {
 "picks": [
 {
+"id": "NCAAB|Old Dominion|Drexel|2026-12-01|Old Dominion Monarchs -5.5",
+"juego": "NCAAB|Old Dominion|Drexel|2026-12-01",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-01T20:00-04:00",
+"sin_hora": false,
+"partido": "Drexel Dragons @ Old Dominion Monarchs",
+"local": "Old Dominion Monarchs",
+"visita": "Drexel Dragons",
+"apuesta": "Old Dominion Monarchs -5.5",
+"casa": "Unibet (SE)",
+"cuota": 1.93,
+"p": 0.5338,
+"ev": 0.0303,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -5.5
+},
+"res": [
+"NCAAB",
+"295",
+"2182",
+"2026-12-01"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-01T03:47+00:00",
+"actualizado": "2026-12-01T03:47+00:00"
+},
+{
 "id": "F|Chesterfield FC|Exeter City|2026-12-01|Menos de 2.5 goles",
 "juego": "F|Chesterfield FC|Exeter City|2026-12-01",
 "deporte": "Fútbol",
@@ -13,8 +45,8 @@
 "apuesta": "Menos de 2.5 goles",
 "casa": "Unibet (SE)",
 "cuota": 2.1,
-"p": 0.5131,
-"ev": 0.0775,
+"p": 0.5121,
+"ev": 0.0755,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -30,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-12-01T02:45+00:00"
+"actualizado": "2026-12-01T03:47+00:00"
 },
 {
 "id": "NBA|DAL|BOS|2026-11-30|Over 218.5",
