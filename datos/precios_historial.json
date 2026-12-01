@@ -47,7 +47,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "84361a5e9ddcf2cf009bcbbb3b2dfe37|Real Jaen",
@@ -72,7 +72,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "dd1c0e594e8ef4e08ec6248f46a60c5b|Atlético Paso",
@@ -97,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "ee2694d85c3e4d110f15ae68cb0a2c18|Real Ávila",
@@ -121,7 +121,8 @@
 "clv": 0.0453,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "b8a455b28ca30fd95640228161c7c5c5|Barcelona",
@@ -171,7 +172,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "0c405290d0f977236962e55ba90c2c04|Newcastle United",
@@ -196,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "882267ff87839246d7e64a998507bade|Rayo Majadahonda",
@@ -221,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "10abd18165c999264777913e42c9f96c|Leeds United",
@@ -241,12 +242,12 @@
 "ventaja": 0.0657,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.1828,
-"clv": 0.0052,
+"p_cierre": 0.1903,
+"clv": 0.0465,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "7503079a01961d23c1118fe08df595f2|Club Portugalete",
@@ -271,7 +272,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "c7aff6bfea3ca1c4b177694977831b85|Draw",
@@ -291,12 +292,12 @@
 "ventaja": 0.0435,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.2737,
-"clv": 0.0264,
+"p_cierre": 0.2726,
+"clv": 0.0223,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "cb8c1695dc9cd613088813d0eeb6623c|Elche CF",
@@ -316,12 +317,12 @@
 "ventaja": 0.0497,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-11-30T07:41-04:00",
-"p_cierre": 0.4331,
-"clv": -0.0515,
+"p_cierre": 0.417,
+"clv": -0.0868,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "1487cedcdf27a1dcdd15c1cde3e1303c|Numancia",
@@ -341,12 +342,12 @@
 "ventaja": 0.0414,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T08:53-04:00",
-"p_cierre": 0.0925,
-"clv": -0.0746,
+"p_cierre": 0.0891,
+"clv": -0.1086,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "cb8c1695dc9cd613088813d0eeb6623c|FC Cartagena",
@@ -366,12 +367,12 @@
 "ventaja": 0.0325,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-01T11:50-04:00",
-"p_cierre": 0.3129,
-"clv": 0.0326,
+"p_cierre": 0.3259,
+"clv": 0.0755,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "65782fd722b1baa782b0a2a140d3a81a|Northampton Town",
@@ -391,12 +392,12 @@
 "ventaja": 0.032,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-01T08:53-04:00",
-"p_cierre": 0.3261,
-"clv": -0.0054,
+"p_cierre": 0.3232,
+"clv": -0.0142,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "9379f589cf57c593cd79de676f5a0b20|Sheffield Wednesday",
@@ -416,12 +417,12 @@
 "ventaja": 0.038,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-01T11:50-04:00",
-"p_cierre": 0.3409,
-"clv": 0.0227,
+"p_cierre": 0.3122,
+"clv": -0.0634,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
 "id": "b02e50a2b42a908621fe036761fe4736|Colchester United",
@@ -441,8 +442,33 @@
 "ventaja": 0.0619,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T14:36-04:00",
-"p_cierre": 0.2212,
-"clv": 0.0619,
+"p_cierre": 0.1759,
+"clv": -0.1555,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-01T15:34-04:00"
+},
+{
+"id": "82c8572825c5b9eeb3009483c3fd03f5|Crewe Alexandra",
+"evento": "82c8572825c5b9eeb3009483c3fd03f5",
+"deporte_api": "soccer_england_league2",
+"liga": "Inglaterra · League Two",
+"deporte": "Fútbol",
+"fecha": "2026-12-01",
+"inicio": "2026-12-01T15:45-04:00",
+"partido": "Accrington Stanley vs Crewe Alexandra",
+"seleccion": "Crewe Alexandra",
+"clave": "Crewe Alexandra",
+"cuota": 253,
+"cuota_dec": 3.53,
+"casa": "1xBet",
+"p_justa": 0.3029,
+"ventaja": 0.0693,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-01T15:34-04:00",
+"p_cierre": 0.3029,
+"clv": 0.0693,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
