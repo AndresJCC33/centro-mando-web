@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "a6378d2226c38068085412dcfe6ed2c9|Celta Vigo",
+"evento": "a6378d2226c38068085412dcfe6ed2c9",
+"deporte_api": "soccer_spain_la_liga",
+"liga": "España · LaLiga",
+"deporte": "Fútbol",
+"fecha": "2026-12-05",
+"inicio": "2026-12-05T16:00-04:00",
+"partido": "Barcelona vs Celta Vigo",
+"seleccion": "Celta Vigo",
+"clave": "Celta Vigo",
+"cuota": 2300,
+"cuota_dec": 23.981,
+"casa": "1xBet",
+"p_justa": 0.047,
+"ventaja": 0.1271,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-01T17:40-04:00",
+"p_cierre": 0.047,
+"clv": 0.1271,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "378d4432ce400c83859123281c1189de|Real Sociedad",
 "evento": "378d4432ce400c83859123281c1189de",
 "deporte_api": "soccer_spain_la_liga",
@@ -18,11 +42,12 @@
 "ventaja": 0.0412,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T14:36-04:00",
-"p_cierre": 0.2388,
-"clv": 0.0412,
+"p_cierre": 0.2394,
+"clv": 0.0438,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "19a51543f8073891571f19009fe9b2aa|CD Coria",
@@ -47,7 +72,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "84361a5e9ddcf2cf009bcbbb3b2dfe37|Real Jaen",
@@ -72,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "dd1c0e594e8ef4e08ec6248f46a60c5b|Atlético Paso",
@@ -97,7 +122,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "ee2694d85c3e4d110f15ae68cb0a2c18|Real Ávila",
@@ -122,7 +147,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "b8a455b28ca30fd95640228161c7c5c5|Barcelona",
@@ -142,12 +167,12 @@
 "ventaja": 0.0487,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.7034,
-"clv": 0.034,
+"p_cierre": 0.7035,
+"clv": 0.0341,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T14:36-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "5f5235df01a384e23ff224101ff175e1|Brentford",
@@ -167,12 +192,12 @@
 "ventaja": 0.0628,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.2446,
-"clv": 0.1254,
+"p_cierre": 0.2495,
+"clv": 0.1479,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "0c405290d0f977236962e55ba90c2c04|Newcastle United",
@@ -197,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "882267ff87839246d7e64a998507bade|Rayo Majadahonda",
@@ -222,7 +247,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "10abd18165c999264777913e42c9f96c|Leeds United",
@@ -242,12 +267,12 @@
 "ventaja": 0.0657,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.1903,
-"clv": 0.0465,
+"p_cierre": 0.1875,
+"clv": 0.0311,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "7503079a01961d23c1118fe08df595f2|Club Portugalete",
@@ -272,7 +297,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T15:34-04:00"
+"foto_cierre": "2026-12-01T17:40-04:00"
 },
 {
 "id": "c7aff6bfea3ca1c4b177694977831b85|Draw",
@@ -493,9 +518,9 @@
 "detectado": "2026-11-30T19:37-04:00",
 "p_cierre": 0.2263,
 "clv": 0.1086,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-0",
+"unidades": 3.899,
 "foto_cierre": "2026-12-01T12:38-04:00"
 },
 {
