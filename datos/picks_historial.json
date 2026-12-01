@@ -1,6 +1,101 @@
 {
 "picks": [
 {
+"id": "F|St Johnstone|St Mirren|2026-12-02|St Johnstone",
+"juego": "F|St Johnstone|St Mirren|2026-12-02",
+"deporte": "Fútbol",
+"liga": "Escocia · Premiership",
+"inicio": "2026-12-02T15:45-04:00",
+"sin_hora": false,
+"partido": "St Mirren @ St Johnstone",
+"local": "St Johnstone",
+"visita": "St Mirren",
+"apuesta": "St Johnstone",
+"casa": "Unibet (SE)",
+"cuota": 2.02,
+"p": 0.5136,
+"ev": 0.0375,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"St Johnstone",
+"St Mirren",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-01T13:02+00:00",
+"actualizado": "2026-12-01T13:02+00:00"
+},
+{
+"id": "NCAAB|Florida|Duke Blue|2026-12-01|Florida Gators -3.5",
+"juego": "NCAAB|Florida|Duke Blue|2026-12-01",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-01T22:30-04:00",
+"sin_hora": false,
+"partido": "Duke Blue Devils @ Florida Gators",
+"local": "Florida Gators",
+"visita": "Duke Blue Devils",
+"apuesta": "Florida Gators -3.5",
+"casa": "Unibet (SE)",
+"cuota": 1.91,
+"p": 0.5564,
+"ev": 0.0627,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -3.5
+},
+"res": [
+"NCAAB",
+"57",
+"150",
+"2026-12-01"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-01T13:02+00:00",
+"actualizado": "2026-12-01T13:02+00:00"
+},
+{
+"id": "NCAAB|DePaul Blue|North Alabama|2026-12-01|North Alabama Lions +23.5",
+"juego": "NCAAB|DePaul Blue|North Alabama|2026-12-01",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-01T21:00-04:00",
+"sin_hora": false,
+"partido": "North Alabama Lions @ DePaul Blue Demons",
+"local": "DePaul Blue Demons",
+"visita": "North Alabama Lions",
+"apuesta": "North Alabama Lions +23.5",
+"casa": "Unibet (SE)",
+"cuota": 2.06,
+"p": 0.5079,
+"ev": 0.0464,
+"meta": {
+"m": "hcp",
+"lado": "v",
+"linea": -23.5
+},
+"res": [
+"NCAAB",
+"305",
+"2453",
+"2026-12-01"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-01T13:02+00:00",
+"actualizado": "2026-12-01T13:02+00:00"
+},
+{
 "id": "NCAAB|Old Dominion|Drexel|2026-12-01|Old Dominion Monarchs -5.5",
 "juego": "NCAAB|Old Dominion|Drexel|2026-12-01",
 "deporte": "NCAAB",
@@ -13,8 +108,8 @@
 "apuesta": "Old Dominion Monarchs -5.5",
 "casa": "Unibet (SE)",
 "cuota": 1.93,
-"p": 0.5338,
-"ev": 0.0303,
+"p": 0.5422,
+"ev": 0.0464,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -30,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T03:47+00:00",
-"actualizado": "2026-12-01T03:47+00:00"
+"actualizado": "2026-12-01T13:02+00:00"
 },
 {
 "id": "F|Chesterfield FC|Exeter City|2026-12-01|Menos de 2.5 goles",
@@ -45,8 +140,8 @@
 "apuesta": "Menos de 2.5 goles",
 "casa": "Unibet (SE)",
 "cuota": 2.1,
-"p": 0.5121,
-"ev": 0.0755,
+"p": 0.511,
+"ev": 0.0732,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -62,7 +157,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-11-30T13:02+00:00",
-"actualizado": "2026-12-01T03:47+00:00"
+"actualizado": "2026-12-01T13:02+00:00"
+},
+{
+"id": "F|Northampton Town|Fleetwood Town|2026-12-01|Northampton Town",
+"juego": "F|Northampton Town|Fleetwood Town|2026-12-01",
+"deporte": "Fútbol",
+"liga": "Inglaterra · League Two",
+"inicio": "2026-12-01T15:45-04:00",
+"sin_hora": false,
+"partido": "Fleetwood Town @ Northampton Town",
+"local": "Northampton Town",
+"visita": "Fleetwood Town",
+"apuesta": "Northampton Town",
+"casa": "Unibet (SE)",
+"cuota": 3.05,
+"p": 0.3481,
+"ev": 0.0616,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Northampton",
+"Fleetwood Town",
+"2026-12-01"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-01T13:02+00:00",
+"actualizado": "2026-12-01T13:02+00:00"
 },
 {
 "id": "NBA|DAL|BOS|2026-11-30|Over 218.5",
@@ -90,9 +216,9 @@
 "BOS",
 "2026-11-30"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.97,
+"marcador": "101-125",
 "guardado": "2026-11-30T22:58+00:00",
 "actualizado": "2026-11-30T23:16+00:00"
 },
@@ -121,9 +247,9 @@
 "147",
 "2026-11-30"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "72-84",
 "guardado": "2026-11-30T22:58+00:00",
 "actualizado": "2026-11-30T23:16+00:00"
 },
@@ -184,9 +310,9 @@
 "Trabzonspor",
 "2026-11-30"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "0-1",
 "guardado": "2026-11-30T14:55+00:00",
 "actualizado": "2026-11-30T14:55+00:00"
 },
@@ -402,9 +528,9 @@
 "Midtjylland",
 "2026-11-29"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "0-0",
 "guardado": "2026-11-29T14:31+00:00",
 "actualizado": "2026-11-29T14:31+00:00"
 },
