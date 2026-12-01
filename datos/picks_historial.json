@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T15:17+00:00",
-"actualizado": "2026-12-01T20:56+00:00"
+"actualizado": "2026-12-01T23:18+00:00"
 },
 {
 "id": "F|Bournemouth|Brighton and Hove Albion|2026-12-02|Empate",
@@ -45,8 +45,8 @@
 "apuesta": "Empate",
 "casa": "Unibet (SE)",
 "cuota": 3.85,
-"p": 0.2682,
-"ev": 0.0325,
+"p": 0.2683,
+"ev": 0.0331,
 "meta": {
 "m": "1x2",
 "lado": "e"
@@ -61,7 +61,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T18:48+00:00",
-"actualizado": "2026-12-01T20:56+00:00"
+"actualizado": "2026-12-01T23:18+00:00"
 },
 {
 "id": "F|St Johnstone|St Mirren|2026-12-02|St Johnstone",
@@ -76,8 +76,8 @@
 "apuesta": "St Johnstone",
 "casa": "Unibet (SE)",
 "cuota": 2.02,
-"p": 0.5136,
-"ev": 0.0375,
+"p": 0.5125,
+"ev": 0.0353,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -92,103 +92,71 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T13:02+00:00",
-"actualizado": "2026-12-01T20:56+00:00"
+"actualizado": "2026-12-01T23:18+00:00"
 },
 {
-"id": "NCAAB|Arizona|New Orleans|2026-12-01|New Orleans Privateers +36.5",
-"juego": "NCAAB|Arizona|New Orleans|2026-12-01",
+"id": "NCAAB|Florida|Duke Blue|2026-12-01|Florida Gators -3.5",
+"juego": "NCAAB|Florida|Duke Blue|2026-12-01",
 "deporte": "NCAAB",
 "liga": "NCAAB",
-"inicio": "2026-12-01T22:00-04:00",
+"inicio": "2026-12-01T22:30-04:00",
 "sin_hora": false,
-"partido": "New Orleans Privateers @ Arizona Wildcats",
-"local": "Arizona Wildcats",
-"visita": "New Orleans Privateers",
-"apuesta": "New Orleans Privateers +36.5",
-"casa": "1xBet",
-"cuota": 2.0,
-"p": 0.5332,
-"ev": 0.0665,
-"meta": {
-"m": "hcp",
-"lado": "v",
-"linea": -36.5
-},
-"res": [
-"NCAAB",
-"12",
-"2443",
-"2026-12-01"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-01T16:00+00:00",
-"actualizado": "2026-12-01T16:00+00:00"
-},
-{
-"id": "NBA|PHX|LAC|2026-12-01|Over 222.5",
-"juego": "NBA|PHX|LAC|2026-12-01",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-12-01T22:00-04:00",
-"sin_hora": false,
-"partido": "LA Clippers @ Phoenix Suns",
-"local": "Phoenix Suns",
-"visita": "LA Clippers",
-"apuesta": "Over 222.5",
-"casa": "1xBet",
-"cuota": 1.98,
-"p": 0.5233,
-"ev": 0.0362,
-"meta": {
-"m": "tot",
-"lado": "o",
-"linea": 222.5
-},
-"res": [
-"NBA",
-"PHX",
-"LAC",
-"2026-12-01"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-01T18:48+00:00",
-"actualizado": "2026-12-01T20:56+00:00"
-},
-{
-"id": "NCAAB|Western Kentucky|Belmont|2026-12-01|Western Kentucky Hilltoppers -7.5",
-"juego": "NCAAB|Western Kentucky|Belmont|2026-12-01",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-01T20:30-04:00",
-"sin_hora": false,
-"partido": "Belmont Bruins @ Western Kentucky Hilltoppers",
-"local": "Western Kentucky Hilltoppers",
-"visita": "Belmont Bruins",
-"apuesta": "Western Kentucky Hilltoppers -7.5",
-"casa": "888sport",
-"cuota": 2.0,
-"p": 0.5231,
-"ev": 0.0461,
+"partido": "Duke Blue Devils @ Florida Gators",
+"local": "Florida Gators",
+"visita": "Duke Blue Devils",
+"apuesta": "Florida Gators -3.5",
+"casa": "Unibet (SE)",
+"cuota": 1.89,
+"p": 0.5519,
+"ev": 0.043,
 "meta": {
 "m": "hcp",
 "lado": "l",
-"linea": -7.5
+"linea": -3.5
 },
 "res": [
 "NCAAB",
-"98",
-"2057",
+"57",
+"150",
 "2026-12-01"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-01T18:48+00:00",
-"actualizado": "2026-12-01T20:56+00:00"
+"guardado": "2026-12-01T23:18+00:00",
+"actualizado": "2026-12-01T23:18+00:00"
+},
+{
+"id": "NHL|Washington|Vancouver|2026-12-01|Vancouver Canucks +2.5",
+"juego": "NHL|Washington|Vancouver|2026-12-01",
+"deporte": "NHL",
+"liga": "NHL",
+"inicio": "2026-12-01T20:10-04:00",
+"sin_hora": false,
+"partido": "Vancouver Canucks @ Washington Capitals",
+"local": "Washington Capitals",
+"visita": "Vancouver Canucks",
+"apuesta": "Vancouver Canucks +2.5",
+"casa": "1xBet",
+"cuota": 1.77,
+"p": 0.5848,
+"ev": 0.035,
+"meta": {
+"m": "hcp",
+"lado": "v",
+"linea": -2.5
+},
+"res": [
+"NHL",
+"WSH",
+"VAN",
+"2026-12-01"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-01T23:18+00:00",
+"actualizado": "2026-12-01T23:18+00:00"
 },
 {
 "id": "NCAAB|Old Dominion|Drexel|2026-12-01|Old Dominion Monarchs -5.5",
@@ -220,10 +188,10 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T03:47+00:00",
-"actualizado": "2026-12-01T20:56+00:00"
+"actualizado": "2026-12-01T23:18+00:00"
 },
 {
-"id": "NCAAB|East Carolina|Richmond|2026-12-01|Over 148.5",
+"id": "NCAAB|East Carolina|Richmond|2026-12-01|East Carolina Pirates +2.5",
 "juego": "NCAAB|East Carolina|Richmond|2026-12-01",
 "deporte": "NCAAB",
 "liga": "NCAAB",
@@ -232,15 +200,15 @@
 "partido": "Richmond Spiders @ East Carolina Pirates",
 "local": "East Carolina Pirates",
 "visita": "Richmond Spiders",
-"apuesta": "Over 148.5",
-"casa": "Unibet (NL)",
-"cuota": 1.93,
-"p": 0.5349,
-"ev": 0.0323,
+"apuesta": "East Carolina Pirates +2.5",
+"casa": "Unibet (SE)",
+"cuota": 1.92,
+"p": 0.5375,
+"ev": 0.032,
 "meta": {
-"m": "tot",
-"lado": "o",
-"linea": 148.5
+"m": "hcp",
+"lado": "l",
+"linea": 2.5
 },
 "res": [
 "NCAAB",
@@ -251,8 +219,8 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-01T16:00+00:00",
-"actualizado": "2026-12-01T20:56+00:00"
+"guardado": "2026-12-01T23:18+00:00",
+"actualizado": "2026-12-01T23:18+00:00"
 },
 {
 "id": "NCAAB|VMI|UNC Greensboro|2026-12-01|VMI Keydets -2.5",
