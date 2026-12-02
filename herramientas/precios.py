@@ -63,6 +63,7 @@ LIGAS = {
     "soccer_uefa_europa_conference_league": ("Conference League", "Fútbol", "h2h,totals"),
     "soccer_fa_cup": ("Inglaterra · FA Cup", "Fútbol", "h2h,totals"),
     "soccer_spain_copa_del_rey": ("España · Copa del Rey", "Fútbol", "h2h,totals"),
+    "soccer_germany_dfb_pokal": ("Alemania · DFB-Pokal", "Fútbol", "h2h,totals"),   # 1-dic: pedido del usuario, solo precio
     # desde el 29-nov (plan 20K): EE. UU. con hándicap y total de Pinnacle; la NBA entra también
     "basketball_nba": ("NBA", "NBA", "h2h,spreads,totals"),
     "basketball_ncaab": ("NCAAB", "NCAAB", "h2h,spreads,totals"),

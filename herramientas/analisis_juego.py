@@ -38,7 +38,8 @@ SD_NBA = (12.66, 17.93)
 LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas del vigilante con datos en football-data
              # sin motor (no están en football-data): solo precio, como la Champions
              "soccer_uefa_europa_league": None, "soccer_uefa_europa_conference_league": None, "soccer_fa_cup": None,
-             "soccer_spain_copa_del_rey": None, "soccer_saudi_arabia_pro_league": None}
+             "soccer_spain_copa_del_rey": None, "soccer_saudi_arabia_pro_league": None,
+             "soccer_germany_dfb_pokal": None}
 PRE = {}   # (deporte, fecha) -> partidos de precios.json con hándicap y total de Pinnacle (EE. UU. y NBA)
 NBA_NOMBRES = {"ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets", "CHA": "Charlotte Hornets",
                "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers", "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets",
