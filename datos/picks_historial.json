@@ -13,8 +13,8 @@
 "apuesta": "Empate",
 "casa": "1xBet",
 "cuota": 3.98,
-"p": 0.2651,
-"ev": 0.0551,
+"p": 0.265,
+"ev": 0.0548,
 "meta": {
 "m": "1x2",
 "lado": "e"
@@ -29,39 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T04:06+00:00",
-"actualizado": "2026-12-02T04:06+00:00"
-},
-{
-"id": "F|Flamengo|Chapecoense|2026-12-02|Menos de 4 goles",
-"juego": "F|Flamengo|Chapecoense|2026-12-02",
-"deporte": "Fútbol",
-"liga": "Brasil · Serie A",
-"inicio": "2026-12-02T20:30-04:00",
-"sin_hora": false,
-"partido": "Chapecoense @ Flamengo",
-"local": "Flamengo",
-"visita": "Chapecoense",
-"apuesta": "Menos de 4 goles",
-"casa": "BetAnything",
-"cuota": 2.07,
-"p": 0.5004,
-"ev": 0.0359,
-"meta": {
-"m": "tot",
-"lado": "u",
-"linea": 4.0
-},
-"res": [
-"F",
-"Flamengo RJ",
-"Chapecoense-SC",
-"2026-12-02"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-01T15:17+00:00",
-"actualizado": "2026-12-02T04:06+00:00"
+"actualizado": "2026-12-02T12:56+00:00"
 },
 {
 "id": "F|Bournemouth|Brighton and Hove Albion|2026-12-02|Empate",
@@ -76,8 +44,8 @@
 "apuesta": "Empate",
 "casa": "Unibet (SE)",
 "cuota": 3.85,
-"p": 0.2683,
-"ev": 0.0331,
+"p": 0.2771,
+"ev": 0.0668,
 "meta": {
 "m": "1x2",
 "lado": "e"
@@ -92,7 +60,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T03:02+00:00",
-"actualizado": "2026-12-02T04:06+00:00"
+"actualizado": "2026-12-02T12:56+00:00"
 },
 {
 "id": "F|St Johnstone|St Mirren|2026-12-02|St Johnstone",
@@ -105,10 +73,10 @@
 "local": "St Johnstone",
 "visita": "St Mirren",
 "apuesta": "St Johnstone",
-"casa": "Unibet (SE)",
-"cuota": 2.02,
-"p": 0.5125,
-"ev": 0.0352,
+"casa": "1xBet",
+"cuota": 1.97,
+"p": 0.5239,
+"ev": 0.0326,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -123,7 +91,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T13:02+00:00",
-"actualizado": "2026-12-02T04:06+00:00"
+"actualizado": "2026-12-02T12:56+00:00"
 },
 {
 "id": "NCAAB|Florida|Duke Blue|2026-12-01|Florida Gators -3.5",
@@ -151,9 +119,9 @@
 "150",
 "2026-12-01"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "63-74",
 "guardado": "2026-12-01T23:18+00:00",
 "actualizado": "2026-12-02T02:22+00:00"
 },
