@@ -30,38 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T15:17+00:00",
-"actualizado": "2026-12-01T23:33+00:00"
-},
-{
-"id": "F|Bournemouth|Brighton and Hove Albion|2026-12-02|Empate",
-"juego": "F|Bournemouth|Brighton and Hove Albion|2026-12-02",
-"deporte": "Fútbol",
-"liga": "Inglaterra · Premier League",
-"inicio": "2026-12-02T16:15-04:00",
-"sin_hora": false,
-"partido": "Brighton and Hove Albion @ Bournemouth",
-"local": "Bournemouth",
-"visita": "Brighton and Hove Albion",
-"apuesta": "Empate",
-"casa": "Unibet (SE)",
-"cuota": 3.85,
-"p": 0.2683,
-"ev": 0.0331,
-"meta": {
-"m": "1x2",
-"lado": "e"
-},
-"res": [
-"F",
-"Bournemouth",
-"Brighton",
-"2026-12-02"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-01T18:48+00:00",
-"actualizado": "2026-12-01T23:33+00:00"
+"actualizado": "2026-12-02T01:36+00:00"
 },
 {
 "id": "F|St Johnstone|St Mirren|2026-12-02|St Johnstone",
@@ -92,7 +61,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T13:02+00:00",
-"actualizado": "2026-12-01T23:33+00:00"
+"actualizado": "2026-12-02T01:36+00:00"
 },
 {
 "id": "NCAAB|Florida|Duke Blue|2026-12-01|Florida Gators -3.5",
@@ -107,8 +76,8 @@
 "apuesta": "Florida Gators -3.5",
 "casa": "Unibet (SE)",
 "cuota": 1.89,
-"p": 0.5519,
-"ev": 0.043,
+"p": 0.554,
+"ev": 0.0471,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -124,7 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T23:18+00:00",
-"actualizado": "2026-12-01T23:33+00:00"
+"actualizado": "2026-12-02T01:36+00:00"
 },
 {
 "id": "NHL|Washington|Vancouver|2026-12-01|Vancouver Canucks +2.5",
