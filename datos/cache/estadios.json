@@ -498,5 +498,101 @@
 -100.259,
 "Guadalupe",
 "México"
+],
+"Dundee|Scotland": [
+56.469,
+-2.975,
+"Dundee",
+"Reino Unido"
+],
+"Falkirk|Scotland": [
+56.002,
+-3.785,
+"Falkirk",
+"Reino Unido"
+],
+"Kilmarnock|Scotland": [
+55.612,
+-4.496,
+"Kilmarnock",
+"Reino Unido"
+],
+"Glasgow|Scotland": [
+55.865,
+-4.258,
+"Glasgow",
+"Reino Unido"
+],
+"Perth|Scotland": [
+56.395,
+-3.431,
+"Perth",
+"Reino Unido"
+],
+"Ceuta|Spain": [
+35.889,
+-5.32,
+"Ceuta",
+"España"
+],
+"Sabadell|Spain": [
+41.543,
+2.109,
+"Sabadell",
+"España"
+],
+"León|Spain": [
+42.6,
+-5.57,
+"León",
+"España"
+],
+"Elda|Spain": [
+38.478,
+-0.792,
+"Elda",
+"España"
+],
+"Miranda de Ebro|Spain": [
+42.687,
+-2.947,
+"Miranda de Ebro",
+"España"
+],
+"Zamora|Spain": [
+41.506,
+-5.745,
+"Zamora",
+"España"
+],
+"Ávila|Spain": [
+40.657,
+-4.7,
+"Ávila",
+"España"
+],
+"Amorebieta|Spain": [
+43.217,
+-2.733,
+"Amorebieta-Echano",
+"España"
+],
+"Logroño|Spain": [
+42.466,
+-2.451,
+"Logroño",
+"España"
+],
+"Jaén|Spain": [
+37.769,
+-3.79,
+"Jaén",
+"España"
+],
+"Zaragoza|Spain": [
+41.656,
+-0.877,
+"Zaragoza",
+"España"
 ]
 }
