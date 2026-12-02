@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "0914c4bf6d6a0d17ddd946b34b4e8912|Brentford",
@@ -43,11 +43,12 @@
 "ventaja": 0.0656,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T08:46-04:00",
-"p_cierre": 0.3002,
-"clv": 0.0656,
+"p_cierre": 0.3031,
+"clv": 0.076,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "378d4432ce400c83859123281c1189de|Real Sociedad",
@@ -72,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "19a51543f8073891571f19009fe9b2aa|CD Coria",
@@ -97,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "84361a5e9ddcf2cf009bcbbb3b2dfe37|Real Jaen",
@@ -117,12 +118,12 @@
 "ventaja": 0.1301,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T08:53-04:00",
-"p_cierre": 0.2381,
-"clv": 0.3334,
+"p_cierre": 0.201,
+"clv": 0.1256,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "dd1c0e594e8ef4e08ec6248f46a60c5b|Atlético Paso",
@@ -147,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "ee2694d85c3e4d110f15ae68cb0a2c18|Real Ávila",
@@ -172,7 +173,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
+},
+{
+"id": "d845347b8ec51713726e8f590e777646|Toledo Rockets",
+"evento": "d845347b8ec51713726e8f590e777646",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-02",
+"inicio": "2026-12-02T20:00-04:00",
+"partido": "Ohio Bobcats vs Toledo Rockets",
+"seleccion": "Toledo Rockets",
+"clave": "Toledo Rockets",
+"cuota": 143,
+"cuota_dec": 2.43,
+"casa": "Unibet (SE)",
+"p_justa": 0.4241,
+"ventaja": 0.0305,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-02T11:54-04:00",
+"p_cierre": 0.4241,
+"clv": 0.0305,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "b8a455b28ca30fd95640228161c7c5c5|Barcelona",
@@ -192,12 +217,36 @@
 "ventaja": 0.0487,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.7002,
-"clv": 0.0293,
+"p_cierre": 0.6943,
+"clv": 0.0206,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
+},
+{
+"id": "b8a455b28ca30fd95640228161c7c5c5|Atlético Madrid",
+"evento": "b8a455b28ca30fd95640228161c7c5c5",
+"deporte_api": "soccer_spain_la_liga",
+"liga": "España · LaLiga",
+"deporte": "Fútbol",
+"fecha": "2026-12-02",
+"inicio": "2026-12-02T16:30-04:00",
+"partido": "Barcelona vs Atlético Madrid",
+"seleccion": "Atlético Madrid",
+"clave": "Atlético Madrid",
+"cuota": 641,
+"cuota_dec": 7.412,
+"casa": "1xBet",
+"p_justa": 0.1428,
+"ventaja": 0.0584,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-02T11:54-04:00",
+"p_cierre": 0.1428,
+"clv": 0.0584,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "5f5235df01a384e23ff224101ff175e1|Brentford",
@@ -217,12 +266,12 @@
 "ventaja": 0.0628,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.2449,
-"clv": 0.1268,
+"p_cierre": 0.2509,
+"clv": 0.1544,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "0c405290d0f977236962e55ba90c2c04|Newcastle United",
@@ -242,12 +291,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.4018,
-"clv": -0.0276,
+"p_cierre": 0.3996,
+"clv": -0.033,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "28546d4aefd5efb320c2d2ceee11b66d|Draw",
@@ -267,11 +316,12 @@
 "ventaja": 0.0461,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T08:46-04:00",
-"p_cierre": 0.2717,
-"clv": 0.0461,
+"p_cierre": 0.2704,
+"clv": 0.041,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "882267ff87839246d7e64a998507bade|Rayo Majadahonda",
@@ -291,12 +341,12 @@
 "ventaja": 0.0716,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-30T10:50-04:00",
-"p_cierre": 0.2058,
-"clv": 0.647,
+"p_cierre": 0.2639,
+"clv": 1.112,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "10abd18165c999264777913e42c9f96c|Leeds United",
@@ -316,12 +366,12 @@
 "ventaja": 0.0657,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.1958,
-"clv": 0.0767,
+"p_cierre": 0.1832,
+"clv": 0.0074,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "7503079a01961d23c1118fe08df595f2|Club Portugalete",
@@ -341,12 +391,12 @@
 "ventaja": 0.0504,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T08:53-04:00",
-"p_cierre": 0.1416,
-"clv": 0.0056,
+"p_cierre": 0.1417,
+"clv": 0.0064,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T08:46-04:00"
+"foto_cierre": "2026-12-02T11:54-04:00"
 },
 {
 "id": "c7aff6bfea3ca1c4b177694977831b85|Draw",
