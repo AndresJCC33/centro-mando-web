@@ -54,6 +54,19 @@ RUTAS = {
     "soccer/bra.1": ("Fútbol", "Brasil · Serie A"),
     "soccer/mex.1": ("Fútbol", "México · Liga MX"),
     "soccer/jpn.1": ("Fútbol", "Japón · J1 League"),
+    # ligas nuevas del 29-nov (plan 20K): mismos nombres que en precios.py
+    "soccer/eng.3": ("Fútbol", "Inglaterra · League One"),
+    "soccer/fra.2": ("Fútbol", "Francia · Ligue 2"),
+    "soccer/por.1": ("Fútbol", "Portugal · Primeira Liga"),
+    "soccer/tur.1": ("Fútbol", "Turquía · Süper Lig"),
+    "soccer/sco.1": ("Fútbol", "Escocia · Premiership"),
+    "soccer/sui.1": ("Fútbol", "Suiza · Super League"),
+    "soccer/pol.1": ("Fútbol", "Polonia · Ekstraklasa"),
+    "soccer/ksa.1": ("Fútbol", "Arabia Saudita · Pro League"),
+    "soccer/uefa.europa": ("Fútbol", "Europa League"),
+    "soccer/uefa.europa.conf": ("Fútbol", "Conference League"),
+    "soccer/eng.fa": ("Fútbol", "Inglaterra · FA Cup"),
+    "soccer/esp.copa_del_rey": ("Fútbol", "España · Copa del Rey"),
 }
 # Umbrales para llamar «fuerte» a un movimiento (puntos de probabilidad del ganador; puntos de hándicap)
 FUERTE_P = 0.04
