@@ -19,7 +19,32 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T14:34-04:00",
 "p_cierre": 0.3277,
-"clv": 0.0354,
+"clv": 0.0355,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-02T15:37-04:00"
+},
+{
+"id": "59e9722830fbf906910c1526eddf110c|Athletic Bilbao",
+"evento": "59e9722830fbf906910c1526eddf110c",
+"deporte_api": "soccer_spain_la_liga",
+"liga": "España · LaLiga",
+"deporte": "Fútbol",
+"fecha": "2026-12-06",
+"inicio": "2026-12-06T11:15-04:00",
+"partido": "Athletic Bilbao vs Real Madrid",
+"seleccion": "Athletic Bilbao",
+"clave": "Athletic Bilbao",
+"cuota": 420,
+"cuota_dec": 5.2,
+"casa": "Tipico",
+"p_justa": 0.2035,
+"ventaja": 0.0583,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-02T15:37-04:00",
+"p_cierre": 0.2035,
+"clv": 0.0583,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -47,7 +72,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "0914c4bf6d6a0d17ddd946b34b4e8912|Brentford",
@@ -72,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "378d4432ce400c83859123281c1189de|Real Sociedad",
@@ -97,7 +122,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "19a51543f8073891571f19009fe9b2aa|CD Coria",
@@ -122,7 +147,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "84361a5e9ddcf2cf009bcbbb3b2dfe37|Real Jaen",
@@ -147,7 +172,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "dd1c0e594e8ef4e08ec6248f46a60c5b|Atlético Paso",
@@ -172,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "ee2694d85c3e4d110f15ae68cb0a2c18|Real Ávila",
@@ -197,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "d845347b8ec51713726e8f590e777646|Toledo Rockets",
@@ -242,12 +267,12 @@
 "ventaja": 0.0487,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.6893,
-"clv": 0.0133,
+"p_cierre": 0.6892,
+"clv": 0.0131,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "b8a455b28ca30fd95640228161c7c5c5|Atlético Madrid",
@@ -267,12 +292,12 @@
 "ventaja": 0.0584,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-02T11:54-04:00",
-"p_cierre": 0.1489,
-"clv": 0.1036,
+"p_cierre": 0.1488,
+"clv": 0.1029,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "5f5235df01a384e23ff224101ff175e1|Brentford",
@@ -292,12 +317,12 @@
 "ventaja": 0.0628,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.2467,
-"clv": 0.1351,
+"p_cierre": 0.2685,
+"clv": 0.2354,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "0c405290d0f977236962e55ba90c2c04|Newcastle United",
@@ -317,12 +342,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.4015,
-"clv": -0.0284,
+"p_cierre": 0.4097,
+"clv": -0.0085,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "28546d4aefd5efb320c2d2ceee11b66d|Draw",
@@ -342,12 +367,12 @@
 "ventaja": 0.0461,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T08:46-04:00",
-"p_cierre": 0.2685,
-"clv": 0.0337,
+"p_cierre": 0.2709,
+"clv": 0.043,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
 },
 {
 "id": "882267ff87839246d7e64a998507bade|Rayo Majadahonda",
@@ -367,12 +392,36 @@
 "ventaja": 0.0716,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-11-30T10:50-04:00",
-"p_cierre": 0.2536,
-"clv": 1.0296,
+"p_cierre": 0.2679,
+"clv": 1.144,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T14:34-04:00"
+"foto_cierre": "2026-12-02T15:37-04:00"
+},
+{
+"id": "882267ff87839246d7e64a998507bade|Draw",
+"evento": "882267ff87839246d7e64a998507bade",
+"deporte_api": "soccer_spain_copa_del_rey",
+"liga": "España · Copa del Rey",
+"deporte": "Fútbol",
+"fecha": "2026-12-02",
+"inicio": "2026-12-02T16:00-04:00",
+"partido": "Rayo Majadahonda vs Mallorca",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 245,
+"cuota_dec": 3.45,
+"casa": "Unibet (SE)",
+"p_justa": 0.3253,
+"ventaja": 0.1223,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-02T15:37-04:00",
+"p_cierre": 0.3253,
+"clv": 0.1223,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "10abd18165c999264777913e42c9f96c|Leeds United",
