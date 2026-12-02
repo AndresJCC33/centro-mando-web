@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T15:17+00:00",
-"actualizado": "2026-12-02T03:02+00:00"
+"actualizado": "2026-12-02T03:08+00:00"
 },
 {
 "id": "F|Bournemouth|Brighton and Hove Albion|2026-12-02|Empate",
@@ -61,7 +61,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T03:02+00:00",
-"actualizado": "2026-12-02T03:02+00:00"
+"actualizado": "2026-12-02T03:08+00:00"
 },
 {
 "id": "F|St Johnstone|St Mirren|2026-12-02|St Johnstone",
@@ -92,7 +92,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T13:02+00:00",
-"actualizado": "2026-12-02T03:02+00:00"
+"actualizado": "2026-12-02T03:08+00:00"
 },
 {
 "id": "NCAAB|Florida|Duke Blue|2026-12-01|Florida Gators -3.5",
@@ -904,7 +904,7 @@
 ],
 "resultado": "PERDIDO",
 "unidades": -1.0,
-"marcador": "1-1",
+"marcador": "1-1 (prórroga)",
 "guardado": "2026-11-28T14:32+00:00",
 "actualizado": "2026-11-28T22:28+00:00"
 },
