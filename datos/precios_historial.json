@@ -18,11 +18,12 @@
 "ventaja": 0.1271,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T17:40-04:00",
-"p_cierre": 0.047,
-"clv": 0.1271,
+"p_cierre": 0.0537,
+"clv": 0.2878,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "378d4432ce400c83859123281c1189de|Real Sociedad",
@@ -42,12 +43,12 @@
 "ventaja": 0.0412,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T14:36-04:00",
-"p_cierre": 0.2394,
-"clv": 0.0438,
+"p_cierre": 0.2396,
+"clv": 0.0447,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "19a51543f8073891571f19009fe9b2aa|CD Coria",
@@ -72,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "84361a5e9ddcf2cf009bcbbb3b2dfe37|Real Jaen",
@@ -92,12 +93,12 @@
 "ventaja": 0.1301,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T08:53-04:00",
-"p_cierre": 0.2157,
-"clv": 0.2079,
+"p_cierre": 0.2469,
+"clv": 0.3826,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "dd1c0e594e8ef4e08ec6248f46a60c5b|Atlético Paso",
@@ -122,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "ee2694d85c3e4d110f15ae68cb0a2c18|Real Ávila",
@@ -147,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "b8a455b28ca30fd95640228161c7c5c5|Barcelona",
@@ -167,12 +168,12 @@
 "ventaja": 0.0487,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-11-29T10:26-04:00",
-"p_cierre": 0.7035,
-"clv": 0.0341,
+"p_cierre": 0.7034,
+"clv": 0.034,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "5f5235df01a384e23ff224101ff175e1|Brentford",
@@ -197,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "0c405290d0f977236962e55ba90c2c04|Newcastle United",
@@ -217,12 +218,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-11-29T22:46-04:00",
-"p_cierre": 0.4155,
-"clv": 0.0055,
+"p_cierre": 0.4153,
+"clv": 0.005,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "882267ff87839246d7e64a998507bade|Rayo Majadahonda",
@@ -247,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "10abd18165c999264777913e42c9f96c|Leeds United",
@@ -272,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "7503079a01961d23c1118fe08df595f2|Club Portugalete",
@@ -292,12 +293,12 @@
 "ventaja": 0.0504,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T08:53-04:00",
-"p_cierre": 0.1498,
-"clv": 0.0639,
+"p_cierre": 0.1526,
+"clv": 0.0838,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-01T17:40-04:00"
+"foto_cierre": "2026-12-01T20:15-04:00"
 },
 {
 "id": "c7aff6bfea3ca1c4b177694977831b85|Draw",
@@ -319,9 +320,9 @@
 "detectado": "2026-11-29T22:46-04:00",
 "p_cierre": 0.2726,
 "clv": 0.0223,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
@@ -344,9 +345,9 @@
 "detectado": "2026-11-30T07:41-04:00",
 "p_cierre": 0.417,
 "clv": -0.0868,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
@@ -369,9 +370,9 @@
 "detectado": "2026-12-01T08:53-04:00",
 "p_cierre": 0.0891,
 "clv": -0.1086,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
@@ -394,9 +395,9 @@
 "detectado": "2026-12-01T11:50-04:00",
 "p_cierre": 0.3259,
 "clv": 0.0755,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "4-3",
+"unidades": 2.3,
 "foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
@@ -419,9 +420,9 @@
 "detectado": "2026-12-01T08:53-04:00",
 "p_cierre": 0.3232,
 "clv": -0.0142,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
@@ -444,9 +445,9 @@
 "detectado": "2026-12-01T11:50-04:00",
 "p_cierre": 0.3122,
 "clv": -0.0634,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
@@ -469,9 +470,9 @@
 "detectado": "2026-12-01T14:36-04:00",
 "p_cierre": 0.1759,
 "clv": -0.1555,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-01T15:34-04:00"
 },
 {
@@ -494,9 +495,9 @@
 "detectado": "2026-12-01T15:34-04:00",
 "p_cierre": 0.3029,
 "clv": 0.0693,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "0-2",
+"unidades": 2.53
 },
 {
 "id": "1b4941c1e2d2651f135be59499da24e5|Antequera CF",
