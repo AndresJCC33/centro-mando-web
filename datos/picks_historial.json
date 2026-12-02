@@ -1,7 +1,7 @@
 {
 "picks": [
 {
-"id": "NBA|LAC|MIN|2026-12-02|Over 214",
+"id": "NBA|LAC|MIN|2026-12-02|Over 216",
 "juego": "NBA|LAC|MIN|2026-12-02",
 "deporte": "NBA",
 "liga": "NBA",
@@ -10,15 +10,15 @@
 "partido": "Minnesota Timberwolves @ LA Clippers",
 "local": "LA Clippers",
 "visita": "Minnesota Timberwolves",
-"apuesta": "Over 214",
-"casa": "MyBookie.ag",
-"cuota": 1.91,
-"p": 0.5537,
-"ev": 0.0576,
+"apuesta": "Over 216",
+"casa": "Coolbet",
+"cuota": 1.95,
+"p": 0.54,
+"ev": 0.0531,
 "meta": {
 "m": "tot",
 "lado": "o",
-"linea": 214.0
+"linea": 216.0
 },
 "res": [
 "NBA",
@@ -29,39 +29,40 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-02T18:46+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
+"guardado": "2026-12-02T22:48+00:00",
+"actualizado": "2026-12-02T22:48+00:00"
 },
 {
-"id": "NCAAB|Utah|California Golden|2026-12-02|California Golden Bears",
-"juego": "NCAAB|Utah|California Golden|2026-12-02",
-"deporte": "NCAAB",
-"liga": "NCAAB",
+"id": "NBA|PHX|SAC|2026-12-02|Over 221.5",
+"juego": "NBA|PHX|SAC|2026-12-02",
+"deporte": "NBA",
+"liga": "NBA",
 "inicio": "2026-12-02T22:00-04:00",
 "sin_hora": false,
-"partido": "California Golden Bears @ Utah Utes",
-"local": "Utah Utes",
-"visita": "California Golden Bears",
-"apuesta": "California Golden Bears",
-"casa": "BetAnything",
-"cuota": 2.05,
-"p": 0.5098,
-"ev": 0.0451,
+"partido": "Sacramento Kings @ Phoenix Suns",
+"local": "Phoenix Suns",
+"visita": "Sacramento Kings",
+"apuesta": "Over 221.5",
+"casa": "William Hill",
+"cuota": 1.95,
+"p": 0.5322,
+"ev": 0.0377,
 "meta": {
-"m": "ml",
-"lado": "v"
+"m": "tot",
+"lado": "o",
+"linea": 221.5
 },
 "res": [
-"NCAAB",
-"254",
-"25",
+"NBA",
+"PHX",
+"SAC",
 "2026-12-02"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-02T18:46+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
+"guardado": "2026-12-02T22:48+00:00",
+"actualizado": "2026-12-02T22:48+00:00"
 },
 {
 "id": "NBA|DAL|ORL|2026-12-02|Over 218",
@@ -93,7 +94,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T13:13+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
+"actualizado": "2026-12-02T22:48+00:00"
 },
 {
 "id": "NCAAB|Charlotte|Charleston|2026-12-02|Charlotte 49ers -4.5",
@@ -125,7 +126,71 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T16:05+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
+"actualizado": "2026-12-02T22:48+00:00"
+},
+{
+"id": "NCAAB|Morehead St|Bellarmine|2026-12-02|Over 142.5",
+"juego": "NCAAB|Morehead St|Bellarmine|2026-12-02",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-02T20:45-04:00",
+"sin_hora": false,
+"partido": "Bellarmine Knights @ Morehead St Eagles",
+"local": "Morehead St Eagles",
+"visita": "Bellarmine Knights",
+"apuesta": "Over 142.5",
+"casa": "Unibet (NL)",
+"cuota": 1.91,
+"p": 0.5561,
+"ev": 0.0622,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 142.5
+},
+"res": [
+"NCAAB",
+"2413",
+"91",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T22:48+00:00",
+"actualizado": "2026-12-02T22:48+00:00"
+},
+{
+"id": "F|Grêmio|Mirassol|2026-12-02|Menos de 2.5 goles",
+"juego": "F|Grêmio|Mirassol|2026-12-02",
+"deporte": "Fútbol",
+"liga": "Brasil · Serie A",
+"inicio": "2026-12-02T20:30-04:00",
+"sin_hora": false,
+"partido": "Mirassol @ Grêmio",
+"local": "Grêmio",
+"visita": "Mirassol",
+"apuesta": "Menos de 2.5 goles",
+"casa": "William Hill",
+"cuota": 1.95,
+"p": 0.5333,
+"ev": 0.0399,
+"meta": {
+"m": "tot",
+"lado": "u",
+"linea": 2.5
+},
+"res": [
+"F",
+"Gremio",
+"Mirassol",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T22:48+00:00",
+"actualizado": "2026-12-02T22:48+00:00"
 },
 {
 "id": "NCAAB|Notre Dame Fighting|Vanderbilt|2026-12-02|Notre Dame Fighting Irish +5.5",
@@ -157,71 +222,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T18:46+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
-},
-{
-"id": "NCAAB|Kent State Golden|Bowling Green|2026-12-02|Kent State Golden Flashes -3.5",
-"juego": "NCAAB|Kent State Golden|Bowling Green|2026-12-02",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-02T20:00-04:00",
-"sin_hora": false,
-"partido": "Bowling Green Falcons @ Kent State Golden Flashes",
-"local": "Kent State Golden Flashes",
-"visita": "Bowling Green Falcons",
-"apuesta": "Kent State Golden Flashes -3.5",
-"casa": "Unibet (SE)",
-"cuota": 1.92,
-"p": 0.5442,
-"ev": 0.0448,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -3.5
-},
-"res": [
-"NCAAB",
-"2309",
-"189",
-"2026-12-02"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-02T16:05+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
-},
-{
-"id": "NCAAB|Fort Wayne|Detroit Mercy|2026-12-02|Over 155",
-"juego": "NCAAB|Fort Wayne|Detroit Mercy|2026-12-02",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-02T20:00-04:00",
-"sin_hora": false,
-"partido": "Detroit Mercy Titans @ Fort Wayne Mastodons",
-"local": "Fort Wayne Mastodons",
-"visita": "Detroit Mercy Titans",
-"apuesta": "Over 155",
-"casa": "BetAnything",
-"cuota": 1.91,
-"p": 0.5405,
-"ev": 0.0324,
-"meta": {
-"m": "tot",
-"lado": "o",
-"linea": 155.0
-},
-"res": [
-"NCAAB",
-"2870",
-"2174",
-"2026-12-02"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-02T16:05+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
+"actualizado": "2026-12-02T22:48+00:00"
 },
 {
 "id": "NCAAB|South Carolina Upstate|Georgia Southern|2026-12-02|South Carolina Upstate Spartans",
@@ -234,10 +235,10 @@
 "local": "South Carolina Upstate Spartans",
 "visita": "Georgia Southern Eagles",
 "apuesta": "South Carolina Upstate Spartans",
-"casa": "Unibet (SE)",
-"cuota": 2.65,
+"casa": "1xBet",
+"cuota": 2.62,
 "p": 0.403,
-"ev": 0.068,
+"ev": 0.0559,
 "meta": {
 "m": "ml",
 "lado": "l"
@@ -252,70 +253,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T16:05+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
+"actualizado": "2026-12-02T22:48+00:00"
 },
 {
-"id": "NBA|PHI|DEN|2026-12-02|Philadelphia 76ers gana",
-"juego": "NBA|PHI|DEN|2026-12-02",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-12-02T20:00-04:00",
-"sin_hora": false,
-"partido": "Denver Nuggets @ Philadelphia 76ers",
-"local": "Philadelphia 76ers",
-"visita": "Denver Nuggets",
-"apuesta": "Philadelphia 76ers gana",
-"casa": "Unibet (SE)",
-"cuota": 3.65,
-"p": 0.2922,
-"ev": 0.0665,
-"meta": {
-"m": "ml",
-"lado": "l"
-},
-"res": [
-"NBA",
-"PHI",
-"DEN",
-"2026-12-02"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-02T18:46+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
-},
-{
-"id": "NCAAB|Western Michigan|Buffalo|2026-12-02|Western Michigan Broncos -7.5",
-"juego": "NCAAB|Western Michigan|Buffalo|2026-12-02",
+"id": "NCAAB|Oakland Golden|Northern Kentucky|2026-12-02|Over 147.5",
+"juego": "NCAAB|Oakland Golden|Northern Kentucky|2026-12-02",
 "deporte": "NCAAB",
 "liga": "NCAAB",
 "inicio": "2026-12-02T20:00-04:00",
 "sin_hora": false,
-"partido": "Buffalo Bulls @ Western Michigan Broncos",
-"local": "Western Michigan Broncos",
-"visita": "Buffalo Bulls",
-"apuesta": "Western Michigan Broncos -7.5",
-"casa": "William Hill",
-"cuota": 2.0,
-"p": 0.5265,
-"ev": 0.053,
+"partido": "Northern Kentucky Norse @ Oakland Golden Grizzlies",
+"local": "Oakland Golden Grizzlies",
+"visita": "Northern Kentucky Norse",
+"apuesta": "Over 147.5",
+"casa": "Unibet (NL)",
+"cuota": 1.85,
+"p": 0.565,
+"ev": 0.0452,
 "meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -7.5
+"m": "tot",
+"lado": "o",
+"linea": 147.5
 },
 "res": [
 "NCAAB",
-"2711",
-"2084",
+"2473",
+"94",
 "2026-12-02"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-02T18:46+00:00",
-"actualizado": "2026-12-02T20:55+00:00"
+"guardado": "2026-12-02T22:48+00:00",
+"actualizado": "2026-12-02T22:48+00:00"
 },
 {
 "id": "NCAAB|Florida|Duke Blue|2026-12-01|Florida Gators -3.5",
