@@ -121,9 +121,11 @@ def foto(g, t, mk=None):
 
 
 # ---------------------------------------------------------------- calificar
-def calificar(s, gl, gv):
+def calificar(s, gl, gv, prorroga=False):
     s["res"] = [int(gl), int(gv)]
     s["gano"] = "l" if gl > gv else "v" if gv > gl else "e"
+    if prorroga:  # fútbol con tiempo extra o penales: a los 90' fue empate; el total a los 90' no se sabe
+        s["gano"], s["prorroga"] = "e", True
     return s
 
 
@@ -180,15 +182,20 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
 def calificar_pendientes(H, ahora, R=None, res_extra=None):
     R = R or Resultados()
     for s in H.values():
-        if s.get("res") or not _empezo(s, ahora):
+        revisar = s.get("res") and s["deporte"] == "Fútbol" and not s.get("prorroga")  # los ya calificados antes de la regla de 90'
+        if (s.get("res") and not revisar) or not _empezo(s, ahora):
             continue
         r = None
         if res_extra:
             r = res_extra(s)
         if r is None and s["deporte"] != "LVBP":
             r = R.buscar(s["deporte"], s["local"], s["visita"], s["inicio"])
+        if revisar:
+            if r is not None and getattr(r, "prorroga", False):
+                calificar(s, *r, prorroga=True)
+            continue
         if r is not None:
-            calificar(s, *r)
+            calificar(s, *r, prorroga=getattr(r, "prorroga", False))
 
 
 # ---------------------------------------------------------------- resumen
@@ -235,7 +242,7 @@ def _bloque(fotos):
     # margen y total (deportes de dos resultados con línea)
     mm, mk, tm, tk, ats, ou = [], [], [], [], [], []
     for s in fotos:
-        if s["tres"] or not s.get("res"):
+        if s["tres"] or not s.get("res") or s.get("prorroga"):
             continue
         real_m, real_t = s["res"][0] - s["res"][1], s["res"][0] + s["res"][1]
         if s.get("marc") and s.get("hcp") is not None:

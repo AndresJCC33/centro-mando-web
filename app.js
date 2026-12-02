@@ -1163,7 +1163,7 @@
       || (PD && PD.hist ? Object.values(PD.hist) : []).find((h) => h.juego === g.id && h.estado !== 'retirado');
     const nomPD = enPD ? (enPD.cat === 'dale' ? 'Pick CTF' : 'Batacazo') : g.apostar ? 'Pick' : '';
     const rh = AH && AH.juegos ? AH.juegos.find((x) => x.id === g.id && x.res) : null;
-    if (empezo && rh) s.append(el('span', 'an-chip', `Final ${rh.res[0]}-${rh.res[1]}${nomPD ? ` · era ${nomPD}` : ''}`));
+    if (empezo && rh) s.append(el('span', 'an-chip', `Final ${rh.res[0]}-${rh.res[1]}${rh.prorroga ? ' (prórroga)' : ''}${nomPD ? ` · era ${nomPD}` : ''}`));
     else if (empezo) s.append(el('span', 'an-chip', nomPD ? `Ya empezó · era ${nomPD}` : 'Ya empezó'));
     else if (enPD) s.append(el('span', 'an-chip si an-' + enPD.cat, `${nomPD} · ${F.pcts(enPD.ev)}`));
     else s.append(el('span', 'an-chip ' + (g.apostar ? 'si' : g.mejor ? '' : 'nada'), g.apostar ? `Pick · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
@@ -1390,6 +1390,7 @@
     const [gl, gv] = x.res; const me = m.meta;
     let d;
     if (me.m === 'ml' || me.m === '1x2') return me.lado === x.gano ? 'G' : 'P';
+    if (x.prorroga) return 'N'; // fútbol con prórroga: el total y el hándicap a los 90' no se saben
     if (me.m === 'hcp') { d = gl - gv + me.linea; d = me.lado === 'l' ? d : -d; }
     else if (me.m === 'tot') d = (gl + gv - me.linea) * (me.lado === 'o' ? 1 : -1);
     else return null;
@@ -1817,7 +1818,7 @@
       ['Con 60 %+', (o) => (o.n6 ? `${pc(o.ok6, o.n6)} (${o.n6})` : '—')]];
     // ---- 1 · alta o baja del partido (lo principal)
     const UNI = { NBA: 'puntos', NCAAB: 'puntos', NFL: 'puntos', NCAAF: 'puntos', 'Fútbol': 'goles', LVBP: 'carreras', NHL: 'goles' };
-    const totJ = T2.map((x) => {
+    const totJ = T2.filter((x) => !x.prorroga).map((x) => {
       const t = totDe(x); const real = x.res[0] + x.res[1];
       const conLinea = t.linea != null && t.p != null && real !== t.linea;
       const alta = conLinea ? t.p >= 0.5 : null;

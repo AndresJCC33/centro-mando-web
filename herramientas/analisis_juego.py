@@ -984,8 +984,12 @@ def ncaaf(hoy):
     return sal
 
 
-def calificar(meta, gl, gv):
+def calificar(meta, gl, gv, prorroga=False):
     m, lado = meta["m"], meta["lado"]
+    if prorroga:  # fútbol que se fue a tiempo extra o penales: a los 90' fue empate; totales y hándicap no se pueden calificar
+        if m in ("ml", "1x2"):
+            return "GANADO" if lado == "e" else "PERDIDO"
+        return "NULO"
     if m in ("ml", "1x2"):
         gano = {"l": gl > gv, "v": gl < gv, "e": gl == gv}[lado]
         return "GANADO" if gano else "PERDIDO"
@@ -1023,7 +1027,9 @@ def picks_historial(juegos, ahora):
                 del H[k]
     R = Resultados()
     for x in H.values():
-        if x["resultado"] != "PENDIENTE":
+        # los de fútbol ya calificados antes de la regla de 90' se revisan una vez más por si hubo prórroga
+        revisar = x["resultado"] != "PENDIENTE" and x["deporte"] == "Fútbol" and "(prórroga)" not in (x.get("marcador") or "") and x["inicio"] >= "2026-11-25"
+        if x["resultado"] != "PENDIENTE" and not revisar:
             continue
         r = None
         # 1) marcador final de ESPN (todos los deportes menos la LVBP), con nuestros nombres
@@ -1041,11 +1047,14 @@ def picks_historial(juegos, ahora):
                 if k in RES:
                     r = RES[k]
                     break
+        if revisar and not getattr(r, "prorroga", False):
+            continue
         if r is not None:
             gl, gv = r
-            x["resultado"] = calificar(x["meta"], gl, gv)
-            x["unidades"] = round(x["cuota"] - 1, 3) if x["resultado"] == "GANADO" else 0.0 if x["resultado"] == "PUSH" else -1.0
-            x["marcador"] = f"{gl}-{gv}"
+            pr = getattr(r, "prorroga", False)
+            x["resultado"] = calificar(x["meta"], gl, gv, pr)
+            x["unidades"] = round(x["cuota"] - 1, 3) if x["resultado"] == "GANADO" else 0.0 if x["resultado"] in ("PUSH", "NULO") else -1.0
+            x["marcador"] = f"{gl}-{gv}" + (" (prórroga)" if pr else "")
     lista = sorted(H.values(), key=lambda x: x["inicio"], reverse=True)
     with open(HIST, "w", encoding="utf-8") as fh:
         json.dump({"picks": lista}, fh, ensure_ascii=False, indent=0)

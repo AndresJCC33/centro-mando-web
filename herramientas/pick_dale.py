@@ -51,8 +51,12 @@ def _empezo(g, ahora):
     return ini <= ahora
 
 
-def _calificar(meta, gl, gv):
+def _calificar(meta, gl, gv, prorroga=False):
     m, lado = meta["m"], meta["lado"]
+    if prorroga:  # fútbol que se fue a tiempo extra o penales: a los 90' fue empate; totales y hándicap no se pueden calificar
+        if m in ("ml", "1x2"):
+            return "GANADO" if lado == "e" else "PERDIDO"
+        return "NULO"
     if m in ("ml", "1x2"):
         return "GANADO" if {"l": gl > gv, "v": gl < gv, "e": gl == gv}[lado] else "PERDIDO"
     if m == "hcp":
@@ -168,7 +172,7 @@ def candidatos_jugador(ahora):
 
 def resultados():
     """{id de tarjeta: (gl, gv)} desde el historial del motor; props: valores reales de la captura."""
-    H = {x["id"]: x["res"] for x in _leer(os.path.join(DATOS, "analisis_historial.json"), {"juegos": []})["juegos"] if x.get("res")}
+    H = {x["id"]: (*x["res"], bool(x.get("prorroga"))) for x in _leer(os.path.join(DATOS, "analisis_historial.json"), {"juegos": []})["juegos"] if x.get("res")}
     P = {}
     for f in sorted(glob.glob(os.path.join(PROPS, "props_*.json")))[-5:]:
         for gid, g in _leer(f, {"juegos": {}})["juegos"].items():
@@ -283,7 +287,8 @@ def correr(ahora=None):
             h["estado"] = "jugado"
         # los retirados también se califican cuando se juegan, solo para saber qué habría pasado: nunca cuentan en el récord
         caido = h.get("estado") == "retirado" and _empezo(h, ahora)
-        if (h.get("estado") != "jugado" and not caido) or h.get("resultado") not in (None, "PENDIENTE"):
+        regrado = h.get("juego") in H and H[h["juego"]][2] and "(prórroga)" not in (h.get("marcador") or "")  # calificado antes de la regla de 90'
+        if (h.get("estado") != "jugado" and not caido) or (h.get("resultado") not in (None, "PENDIENTE") and not regrado):
             continue
         if h["tipo"] == "jugador":
             clave = f"{h['espn']}|{h['meta']['clave']}"
@@ -292,9 +297,9 @@ def correr(ahora=None):
                 h["real"] = real
                 h["resultado"] = "NULO" if real is None else "GANADO" if real > h["meta"]["linea"] else "PERDIDO"
         elif h["juego"] in H:
-            gl, gv = H[h["juego"]]
-            h["marcador"] = f"{gl}-{gv}"
-            h["resultado"] = _calificar(h["meta"], gl, gv)
+            gl, gv, pr = H[h["juego"]]
+            h["marcador"] = f"{gl}-{gv}" + (" (prórroga)" if pr else "")
+            h["resultado"] = _calificar(h["meta"], gl, gv, pr)
         if h["resultado"] in ("GANADO", "PERDIDO", "PUSH", "NULO"):
             c = h["primero"]["cuota"]   # se toma al primer precio en que apareció
             h["unidades"] = round(c - 1, 3) if h["resultado"] == "GANADO" else -1.0 if h["resultado"] == "PERDIDO" else 0.0

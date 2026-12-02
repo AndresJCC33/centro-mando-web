@@ -58,6 +58,18 @@ def unir(local, visita, inicio, candidatos, horas=14, minimo=0.72):
     return mejor if puntos >= minimo else None
 
 
+class Marcador(tuple):
+    """(local, visita) con una marca: prorroga=True si el partido de fútbol se fue a tiempo extra o penales.
+    En ese caso el marcador incluye la prórroga: el 1X2 se califica como empate a los 90' y totales/hándicap quedan nulos."""
+    prorroga = False
+
+
+def _marcador(x, par):
+    m = Marcador(par)
+    m.prorroga = x.get("deporte") == "Fútbol" and (x.get("detalle") or "").upper() in ("AET", "FT-PENS", "PENS", "AP", "FT-PEN")
+    return m
+
+
 class Resultados:
     """Marcadores finales de ESPN. buscar() devuelve (goles/puntos del local, de la visita) según NUESTRO local."""
 
@@ -74,7 +86,7 @@ class Resultados:
 
     def _nuestro(self, x, inv):
         """Marcador ordenado como nuestro local/visita."""
-        return (x["gv"], x["gl"]) if inv else (x["gl"], x["gv"])
+        return _marcador(x, (x["gv"], x["gl"]) if inv else (x["gl"], x["gv"]))
 
     def buscar(self, deporte, local, visita, inicio):
         """(puntos de nuestro local, de nuestra visita) o None. Primero por el enlace guardado antes del juego;
