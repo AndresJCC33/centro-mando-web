@@ -29,7 +29,327 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T04:06+00:00",
-"actualizado": "2026-12-02T12:56+00:00"
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NCAAB|Mississippi St|Georgia Tech Yellow|2026-12-02|Mississippi St Bulldogs -13.5",
+"juego": "NCAAB|Mississippi St|Georgia Tech Yellow|2026-12-02",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-02T22:15-04:00",
+"sin_hora": false,
+"partido": "Georgia Tech Yellow Jackets @ Mississippi St Bulldogs",
+"local": "Mississippi St Bulldogs",
+"visita": "Georgia Tech Yellow Jackets",
+"apuesta": "Mississippi St Bulldogs -13.5",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5463,
+"ev": 0.0434,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -13.5
+},
+"res": [
+"NCAAB",
+"344",
+"59",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NCAAB|Utah|California Golden|2026-12-02|California Golden Bears +1",
+"juego": "NCAAB|Utah|California Golden|2026-12-02",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-02T22:00-04:00",
+"sin_hora": false,
+"partido": "California Golden Bears @ Utah Utes",
+"local": "Utah Utes",
+"visita": "California Golden Bears",
+"apuesta": "California Golden Bears +1",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5513,
+"ev": 0.0529,
+"meta": {
+"m": "hcp",
+"lado": "v",
+"linea": -1.0
+},
+"res": [
+"NCAAB",
+"254",
+"25",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NBA|DAL|ORL|2026-12-02|Over 218",
+"juego": "NBA|DAL|ORL|2026-12-02",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-12-02T21:00-04:00",
+"sin_hora": false,
+"partido": "Orlando Magic @ Dallas Mavericks",
+"local": "Dallas Mavericks",
+"visita": "Orlando Magic",
+"apuesta": "Over 218",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5397,
+"ev": 0.0308,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 218.0
+},
+"res": [
+"NBA",
+"DAL",
+"ORL",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NBA|OKC|BKN|2026-12-02|Over 221.5",
+"juego": "NBA|OKC|BKN|2026-12-02",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-12-02T21:00-04:00",
+"sin_hora": false,
+"partido": "Brooklyn Nets @ Oklahoma City Thunder",
+"local": "Oklahoma City Thunder",
+"visita": "Brooklyn Nets",
+"apuesta": "Over 221.5",
+"casa": "1xBet",
+"cuota": 1.92,
+"p": 0.5472,
+"ev": 0.0507,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 221.5
+},
+"res": [
+"NBA",
+"OKC",
+"BKN",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NCAAB|Kent State Golden|Bowling Green|2026-12-02|Kent State Golden Flashes -3",
+"juego": "NCAAB|Kent State Golden|Bowling Green|2026-12-02",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-02T20:00-04:00",
+"sin_hora": false,
+"partido": "Bowling Green Falcons @ Kent State Golden Flashes",
+"local": "Kent State Golden Flashes",
+"visita": "Bowling Green Falcons",
+"apuesta": "Kent State Golden Flashes -3",
+"casa": "BetAnything",
+"cuota": 1.91,
+"p": 0.5423,
+"ev": 0.0359,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -3.0
+},
+"res": [
+"NCAAB",
+"2309",
+"189",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NCAAB|Miami (OH)|Central Michigan|2026-12-02|Over 154.5",
+"juego": "NCAAB|Miami (OH)|Central Michigan|2026-12-02",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-02T20:00-04:00",
+"sin_hora": false,
+"partido": "Central Michigan Chippewas @ Miami (OH) RedHawks",
+"local": "Miami (OH) RedHawks",
+"visita": "Central Michigan Chippewas",
+"apuesta": "Over 154.5",
+"casa": "Unibet (NL)",
+"cuota": 1.94,
+"p": 0.5372,
+"ev": 0.0421,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 154.5
+},
+"res": [
+"NCAAB",
+"193",
+"2117",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NCAAB|Fort Wayne|Detroit Mercy|2026-12-02|Fort Wayne Mastodons -12",
+"juego": "NCAAB|Fort Wayne|Detroit Mercy|2026-12-02",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-02T20:00-04:00",
+"sin_hora": false,
+"partido": "Detroit Mercy Titans @ Fort Wayne Mastodons",
+"local": "Fort Wayne Mastodons",
+"visita": "Detroit Mercy Titans",
+"apuesta": "Fort Wayne Mastodons -12",
+"casa": "BetAnything",
+"cuota": 1.91,
+"p": 0.5533,
+"ev": 0.0568,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -12.0
+},
+"res": [
+"NCAAB",
+"2870",
+"2174",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NCAAB|Manhattan|Saint Peter's|2026-12-02|Manhattan Jaspers -4.5",
+"juego": "NCAAB|Manhattan|Saint Peter's|2026-12-02",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-02T20:00-04:00",
+"sin_hora": false,
+"partido": "Saint Peter's Peacocks @ Manhattan Jaspers",
+"local": "Manhattan Jaspers",
+"visita": "Saint Peter's Peacocks",
+"apuesta": "Manhattan Jaspers -4.5",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5421,
+"ev": 0.0353,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -4.5
+},
+"res": [
+"NCAAB",
+"2363",
+"2612",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NBA|SAS|TOR|2026-12-02|Over 216",
+"juego": "NBA|SAS|TOR|2026-12-02",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-12-02T19:00-04:00",
+"sin_hora": true,
+"partido": "Toronto Raptors @ San Antonio Spurs",
+"local": "San Antonio Spurs",
+"visita": "Toronto Raptors",
+"apuesta": "Over 216",
+"casa": "Coolbet",
+"cuota": 1.92,
+"p": 0.5455,
+"ev": 0.0473,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 216.0
+},
+"res": [
+"NBA",
+"SAS",
+"TOR",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
+},
+{
+"id": "NBA|ATL|IND|2026-12-02|Indiana Pacers +6.5",
+"juego": "NBA|ATL|IND|2026-12-02",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-12-02T19:00-04:00",
+"sin_hora": true,
+"partido": "Indiana Pacers @ Atlanta Hawks",
+"local": "Atlanta Hawks",
+"visita": "Indiana Pacers",
+"apuesta": "Indiana Pacers +6.5",
+"casa": "Coolbet",
+"cuota": 1.93,
+"p": 0.5342,
+"ev": 0.031,
+"meta": {
+"m": "hcp",
+"lado": "v",
+"linea": -6.5
+},
+"res": [
+"NBA",
+"ATL",
+"IND",
+"2026-12-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-02T13:13+00:00",
+"actualizado": "2026-12-02T13:13+00:00"
 },
 {
 "id": "F|Bournemouth|Brighton and Hove Albion|2026-12-02|Empate",
@@ -60,7 +380,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T03:02+00:00",
-"actualizado": "2026-12-02T12:56+00:00"
+"actualizado": "2026-12-02T13:13+00:00"
 },
 {
 "id": "F|St Johnstone|St Mirren|2026-12-02|St Johnstone",
@@ -91,7 +411,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-01T13:02+00:00",
-"actualizado": "2026-12-02T12:56+00:00"
+"actualizado": "2026-12-02T13:13+00:00"
 },
 {
 "id": "NCAAB|Florida|Duke Blue|2026-12-01|Florida Gators -3.5",
