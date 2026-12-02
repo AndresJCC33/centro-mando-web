@@ -594,5 +594,38 @@
 -0.877,
 "Zaragoza",
 "España"
+],
+"Villagarcía de Arosa|Spain": null,
+"Madrid|Spain": [
+40.416,
+-3.703,
+"Madrid",
+"España"
+],
+"King Fahd International Stadium|Saudi Arabia": null,
+"Buraidah|Saudi Arabia": null,
+"Leverkusen|Germany": [
+51.03,
+6.984,
+"Leverkusen",
+"Alemania"
+],
+"Kaiserslautern|Germany": [
+49.443,
+7.772,
+"Kaiserslautern",
+"Alemania"
+],
+"Frankfurt|Germany": [
+50.116,
+8.684,
+"Fráncfort del Meno",
+"Alemania"
+],
+"Bochum|Germany": [
+51.482,
+7.216,
+"Bochum",
+"Alemania"
 ]
 }
