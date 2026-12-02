@@ -639,5 +639,23 @@
 50.103,
 "Dammam",
 "Arabia Saudí"
+],
+"Jeddah|Saudi Arabia": [
+21.49,
+39.186,
+"Jeddah",
+"Arabia Saudí"
+],
+"La Guaira|Venezuela": [
+10.602,
+-66.933,
+"La Guaira",
+"Venezuela"
+],
+"Valencia|Venezuela": [
+10.162,
+-68.0,
+"Valencia",
+"Venezuela"
 ]
 }
