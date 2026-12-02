@@ -58,7 +58,6 @@ LIGAS = {
     "soccer_england_league1": ("Inglaterra · League One", "Fútbol", "h2h,totals"),
     "soccer_france_ligue_two": ("Francia · Ligue 2", "Fútbol", "h2h,totals"),
     "soccer_switzerland_superleague": ("Suiza · Super League", "Fútbol", "h2h,totals"),
-    "soccer_poland_ekstraklasa": ("Polonia · Ekstraklasa", "Fútbol", "h2h,totals"),
     "soccer_saudi_arabia_pro_league": ("Arabia Saudita · Pro League", "Fútbol", "h2h,totals"),
     "soccer_uefa_europa_league": ("Europa League", "Fútbol", "h2h,totals"),
     "soccer_uefa_europa_conference_league": ("Conference League", "Fútbol", "h2h,totals"),
