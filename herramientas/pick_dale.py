@@ -281,7 +281,9 @@ def correr(ahora=None):
     for k, h in hist.items():
         if h.get("estado") == "vivo" and _empezo(h, ahora):
             h["estado"] = "jugado"
-        if h.get("estado") != "jugado" or h.get("resultado") not in (None, "PENDIENTE"):
+        # los retirados también se califican cuando se juegan, solo para saber qué habría pasado: nunca cuentan en el récord
+        caido = h.get("estado") == "retirado" and _empezo(h, ahora)
+        if (h.get("estado") != "jugado" and not caido) or h.get("resultado") not in (None, "PENDIENTE"):
             continue
         if h["tipo"] == "jugador":
             clave = f"{h['espn']}|{h['meta']['clave']}"

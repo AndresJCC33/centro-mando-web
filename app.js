@@ -1147,6 +1147,7 @@
     'Turquía': '🇹🇷', 'Portugal': '🇵🇹', 'Escocia': '🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'Suiza': '🇨🇭', 'Polonia': '🇵🇱', 'Arabia Saudita': '🇸🇦',
     'Champions League': '🇪🇺', 'Europa League': '🇪🇺', 'Conference League': '🇪🇺', NFL: '🇺🇸', NBA: '🇺🇸', NCAAB: '🇺🇸', NCAAF: '🇺🇸', NHL: '🇺🇸', LVBP: '🇻🇪' };
   const bandera = (liga) => BANDERA[liga.split(' · ')[0]] || BANDERA[liga] || '';
+  const yaEmpezoG = (g) => g.en_juego || (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) < new Date();
   const filaJuego = (g) => {
     const d = el('details', 'an-juego' + (g.apostar ? ' verde' : ''));
     d.dataset.id = g.id;
@@ -1157,11 +1158,13 @@
     s.append(eq);
     s.append(el('span', 'an-pfav', `${g.favorito === 'Empate' ? 'E ' : ''}${pct0(g.p_fav)}`));
     // la etiqueta dice en qué sección de Picks está el juego (CTF, Batacazo o Pick): un juego va en una sola
-    const empezo = g.en_juego || (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) < new Date();
+    const empezo = yaEmpezoG(g);
     const enPD = (PD && PD.ahora ? PD.ahora : []).find((x) => x.juego === g.id)
       || (PD && PD.hist ? Object.values(PD.hist) : []).find((h) => h.juego === g.id && h.estado !== 'retirado');
     const nomPD = enPD ? (enPD.cat === 'dale' ? 'Pick CTF' : 'Batacazo') : g.apostar ? 'Pick' : '';
-    if (nomPD && empezo) s.append(el('span', 'an-chip', `Ya empezó · era ${nomPD}`));
+    const rh = AH && AH.juegos ? AH.juegos.find((x) => x.id === g.id && x.res) : null;
+    if (empezo && rh) s.append(el('span', 'an-chip', `Final ${rh.res[0]}-${rh.res[1]}${nomPD ? ` · era ${nomPD}` : ''}`));
+    else if (empezo) s.append(el('span', 'an-chip', nomPD ? `Ya empezó · era ${nomPD}` : 'Ya empezó'));
     else if (enPD) s.append(el('span', 'an-chip si an-' + enPD.cat, `${nomPD} · ${F.pcts(enPD.ev)}`));
     else s.append(el('span', 'an-chip ' + (g.apostar ? 'si' : g.mejor ? '' : 'nada'), g.apostar ? `Pick · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
     d.append(s);
@@ -1234,11 +1237,15 @@
     const dias = [...new Set(xs.map((g) => String(g.inicio).slice(0, 10)))].sort();
     const manana = new Date(Date.parse(hoy() + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
     for (const dia of dias) {
-      const delDia = xs.filter((g) => String(g.inicio).slice(0, 10) === dia);
+      const todosDia = xs.filter((g) => String(g.inicio).slice(0, 10) === dia);
+      // los que ya empezaron o terminaron van aparte, abajo y plegados: arriba solo lo que se puede apostar
+      const delDia = todosDia.filter((g) => !yaEmpezoG(g));
+      const jugadosDia = todosDia.filter((g) => yaEmpezoG(g));
       const cabDia = el('h2', 'an-dia');
       cabDia.append(el('span', '', nomDia(dia)),
-        el('span', 'an-dia-n', `${delDia.length} juego${delDia.length === 1 ? '' : 's'}${delDia.some((g) => g.apostar) ? ` · ${delDia.filter((g) => g.apostar).length} para apostar` : ''}`));
+        el('span', 'an-dia-n', `${delDia.length} por jugar${delDia.some((g) => g.apostar) ? ` · ${delDia.filter((g) => g.apostar).length} para apostar` : ''}${jugadosDia.length ? ` · ${jugadosDia.length} ya empezaron` : ''}`));
       caja.append(cabDia);
+      if (!delDia.length) caja.append(el('p', 'vacio', 'No queda ningún juego por empezar este día.'));
       const ligas = new Map();
       for (const g of delDia) { if (!ligas.has(g.liga)) ligas.set(g.liga, []); ligas.get(g.liga).push(g); }
       const orden = [...ligas.keys()].sort((a, b) => (ligas.get(b).some((g) => g.apostar) - ligas.get(a).some((g) => g.apostar)) || a.localeCompare(b, 'es'));
@@ -1250,9 +1257,15 @@
         for (const g of ligas.get(liga)) grupo.append(filaJuego(g));
         caja.append(grupo);
       }
+      if (jugadosDia.length) {
+        const dj = el('details', 'an-jugados');
+        dj.append(el('summary', '', `Ya empezaron o terminaron · ${jugadosDia.length}`));
+        for (const g of [...jugadosDia].sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)))) dj.append(filaJuego(g));
+        caja.append(dj);
+      }
     }
     const verdes = xs.filter((g) => g.apostar);
-    $('#titular').textContent = `${xs.length} juego${xs.length === 1 ? '' : 's'} analizado${xs.length === 1 ? '' : 's'} en los próximos días`;
+    $('#titular').textContent = `${xs.filter((g) => !yaEmpezoG(g)).length} juegos por jugar analizados`;
     // resumen: cada pick con su juego y la sección de Picks donde está (solo los que todavía se pueden apostar)
     const ahoraA = new Date();
     const porJugar = (g) => !g.en_juego && (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) > ahoraA;
@@ -1278,6 +1291,7 @@
       pintarAnalisis();
       d = [...document.querySelectorAll('#an-juegos .an-juego')].find((x) => x.dataset.id === id);
     }
+    if (d && d.closest('details.an-jugados')) d.closest('details.an-jugados').open = true;
     if (!d) return;
     d.open = true;
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1600,13 +1614,23 @@
     filas.push({ nom: 'Pick', n: picksJug.length, l: rp.length, g: gP, p: pP, u: uP, clv: null, clave: 'pick' });
     const BT = pd.filter((h) => h.cat === 'bata');
     filas.push({ ...fila('Batacazo', BT), clave: 'bata', xs: BT });
+    // los que se cayeron antes del juego: no cuentan, pero se muestra qué habría pasado (solo el neto)
+    const CA = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado === 'retirado' && (dep === 'Todos' || h.deporte === dep) && mhPasa(h));
+    if (CA.length) filas.push({ ...fila('Caídos (no cuentan)', CA), clave: null, caidos: true });
     caja.append(el('h3', 'pk-tit', '1 · Por tipo de pick'));
-    caja.append(el('p', 'nota', 'Una unidad por pick, con la cuota a la que apareció. «Cierre»: cuánto mejor fue esa cuota que el precio justo de Pinnacle justo antes del juego (positivo = se tomó buen precio). Pick CTF y Batacazo se registran desde el 29 de noviembre; los retirados antes del juego no cuentan.'));
+    caja.append(el('p', 'nota', 'Una unidad por pick, con la cuota a la que apareció. «Cierre»: cuánto mejor fue esa cuota que el precio justo de Pinnacle justo antes del juego (positivo = se tomó buen precio). Pick CTF y Batacazo se registran desde el 29 de noviembre. «Caídos»: picks sugeridos que se retiraron antes del juego; no cuentan, se muestra qué habría pasado con la cuota a la que aparecieron.'));
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Tipo', ''], ['Picks', 'n'], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Cierre', 'n']]) tr0.append(el('th', cl, h));
     th.append(tr0); t.append(th);
     const tb = el('tbody');
     for (const f of filas) {
+      if (f.caidos) {
+        const tr = el('tr', 'mh-caidos');
+        tr.append(el('td', '', f.nom), el('td', 'n', f.l < f.n ? `${f.l}/${f.n}` : String(f.n)), el('td', 'n', f.l ? `${f.g}-${f.p}` : '—'),
+          el('td', 'n', f.l ? F.u(f.u) : '—'), el('td', 'n', f.l ? F.pcts(f.u / f.l) : '—'), el('td', 'n', '—'));
+        tb.append(tr);
+        continue;
+      }
       const tr = el('tr', (f.sub ? 'mh-liga' : 'mh-tipo-' + (f.nom === 'Pick CTF' ? 'dale' : f.nom === 'Batacazo' ? 'bata' : 'pick')) + ' mh-clic' + (mhTipoSel === f.clave ? ' mh-sel' : ''));
       tr.tabIndex = 0;
       tr.setAttribute('aria-expanded', String(f.desplegable ? abiertoCTF : mhTipoSel === f.clave));

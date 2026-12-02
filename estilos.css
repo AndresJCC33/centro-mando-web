@@ -608,3 +608,8 @@ h2.pk-tit { font: 800 1.6rem/1 "Big Shoulders Display", sans-serif; }
 .pk-caidos .pk-lista { margin-top: 0.6rem; }
 .pk-motivo { font-size: 0.82rem; color: var(--pierde); margin-top: 0.2rem; }
 .pk-caido .pk-f1 { color: var(--tinta-suave); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.an-jugados { margin: 0.4rem 0 1.2rem; }
+.an-jugados > summary { cursor: pointer; padding: 0.55rem 0.2rem; color: var(--tinta-suave); font-size: 0.9rem; }
+.an-jugados > .an-juego { opacity: 0.75; }
+.mh-tabla tr.mh-caidos td { color: var(--tinta-suave); font-style: italic; border-top: 1px dashed var(--linea); }
