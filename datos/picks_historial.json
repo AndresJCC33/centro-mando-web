@@ -1,37 +1,6 @@
 {
 "picks": [
 {
-"id": "NCAAF|Georgia|Texas|2026-12-05|Texas Longhorns",
-"juego": "NCAAF|Georgia|Texas|2026-12-05",
-"deporte": "NCAAF",
-"liga": "NCAAF",
-"inicio": "2026-12-05T17:00-04:00",
-"sin_hora": false,
-"partido": "Texas Longhorns @ Georgia Bulldogs",
-"local": "Georgia Bulldogs",
-"visita": "Texas Longhorns",
-"apuesta": "Texas Longhorns",
-"casa": "Unibet (SE)",
-"cuota": 4.3,
-"p": 0.2589,
-"ev": 0.1134,
-"meta": {
-"m": "ml",
-"lado": "v"
-},
-"res": [
-"NCAAF",
-"Georgia",
-"Texas",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-03T16:20+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
-},
-{
 "id": "NCAAF|New Mexico|North Dakota State|2026-12-04|Over 39",
 "juego": "NCAAF|New Mexico|North Dakota State|2026-12-04",
 "deporte": "NCAAF",
@@ -44,8 +13,8 @@
 "apuesta": "Over 39",
 "casa": "BetAnything",
 "cuota": 1.91,
-"p": 0.5558,
-"ev": 0.0615,
+"p": 0.5569,
+"ev": 0.0637,
 "meta": {
 "m": "tot",
 "lado": "o",
@@ -61,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
+"actualizado": "2026-12-03T18:49+00:00"
 },
 {
 "id": "NCAAF|Utah|Texas Tech Red|2026-12-04|Under 61.5",
@@ -75,9 +44,9 @@
 "visita": "Texas Tech Red Raiders",
 "apuesta": "Under 61.5",
 "casa": "Marathon Bet",
-"cuota": 1.94,
-"p": 0.538,
-"ev": 0.0437,
+"cuota": 1.93,
+"p": 0.5401,
+"ev": 0.0425,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -93,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
+"actualizado": "2026-12-03T18:49+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
@@ -124,39 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T14:15+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
-},
-{
-"id": "NCAAB|CSU Bakersfield|UC Santa Barbara|2026-12-03|CSU Bakersfield Roadrunners +9.5",
-"juego": "NCAAB|CSU Bakersfield|UC Santa Barbara|2026-12-03",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-03T22:30-04:00",
-"sin_hora": false,
-"partido": "UC Santa Barbara Gauchos @ CSU Bakersfield Roadrunners",
-"local": "CSU Bakersfield Roadrunners",
-"visita": "UC Santa Barbara Gauchos",
-"apuesta": "CSU Bakersfield Roadrunners +9.5",
-"casa": "Unibet (SE)",
-"cuota": 1.88,
-"p": 0.5548,
-"ev": 0.043,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": 9.5
-},
-"res": [
-"NCAAB",
-"2934",
-"2540",
-"2026-12-03"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-03T16:20+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
+"actualizado": "2026-12-03T18:49+00:00"
 },
 {
 "id": "NBA|CHI|CLE|2026-12-03|Over 237",
@@ -169,10 +106,10 @@
 "local": "Chicago Bulls",
 "visita": "Cleveland Cavaliers",
 "apuesta": "Over 237",
-"casa": "MyBookie.ag",
-"cuota": 1.91,
-"p": 0.5395,
-"ev": 0.0305,
+"casa": "Coolbet",
+"cuota": 1.93,
+"p": 0.5362,
+"ev": 0.035,
 "meta": {
 "m": "tot",
 "lado": "o",
@@ -188,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T16:20+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
+"actualizado": "2026-12-03T18:49+00:00"
 },
 {
 "id": "NCAAB|Northern Arizona|Montana|2026-12-03|Northern Arizona Lumberjacks -1",
@@ -203,8 +140,8 @@
 "apuesta": "Northern Arizona Lumberjacks -1",
 "casa": "MyBookie.ag",
 "cuota": 1.91,
-"p": 0.5424,
-"ev": 0.0359,
+"p": 0.5446,
+"ev": 0.0402,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -220,42 +157,10 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T16:20+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
+"actualizado": "2026-12-03T18:49+00:00"
 },
 {
-"id": "NCAAB|Nicholls St|UT Rio Grande Valley|2026-12-03|Nicholls St Colonels +2.5",
-"juego": "NCAAB|Nicholls St|UT Rio Grande Valley|2026-12-03",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-03T21:00-04:00",
-"sin_hora": false,
-"partido": "UT Rio Grande Valley Vaqueros @ Nicholls St Colonels",
-"local": "Nicholls St Colonels",
-"visita": "UT Rio Grande Valley Vaqueros",
-"apuesta": "Nicholls St Colonels +2.5",
-"casa": "Unibet (SE)",
-"cuota": 1.92,
-"p": 0.5374,
-"ev": 0.0318,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": 2.5
-},
-"res": [
-"NCAAB",
-"2447",
-"292",
-"2026-12-03"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-03T16:20+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
-},
-{
-"id": "NCAAB|North Dakota St|UC Davis|2026-12-03|North Dakota St Bison -4.5",
+"id": "NCAAB|North Dakota St|UC Davis|2026-12-03|North Dakota St Bison -5.5",
 "juego": "NCAAB|North Dakota St|UC Davis|2026-12-03",
 "deporte": "NCAAB",
 "liga": "NCAAB",
@@ -264,15 +169,15 @@
 "partido": "UC Davis Aggies @ North Dakota St Bison",
 "local": "North Dakota St Bison",
 "visita": "UC Davis Aggies",
-"apuesta": "North Dakota St Bison -4.5",
-"casa": "MyBookie.ag",
-"cuota": 1.91,
-"p": 0.5464,
-"ev": 0.0436,
+"apuesta": "North Dakota St Bison -5.5",
+"casa": "888sport",
+"cuota": 2.0,
+"p": 0.5206,
+"ev": 0.0412,
 "meta": {
 "m": "hcp",
 "lado": "l",
-"linea": -4.5
+"linea": -5.5
 },
 "res": [
 "NCAAB",
@@ -283,8 +188,71 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-03T16:20+00:00",
-"actualizado": "2026-12-03T16:20+00:00"
+"guardado": "2026-12-03T18:49+00:00",
+"actualizado": "2026-12-03T18:49+00:00"
+},
+{
+"id": "NCAAB|Southern Illinois|Washington St|2026-12-03|Southern Illinois Salukis",
+"juego": "NCAAB|Southern Illinois|Washington St|2026-12-03",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-03T21:00-04:00",
+"sin_hora": false,
+"partido": "Washington St Cougars @ Southern Illinois Salukis",
+"local": "Southern Illinois Salukis",
+"visita": "Washington St Cougars",
+"apuesta": "Southern Illinois Salukis",
+"casa": "BetAnything",
+"cuota": 2.0,
+"p": 0.5228,
+"ev": 0.0455,
+"meta": {
+"m": "ml",
+"lado": "l"
+},
+"res": [
+"NCAAB",
+"79",
+"265",
+"2026-12-03"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-03T18:49+00:00",
+"actualizado": "2026-12-03T18:49+00:00"
+},
+{
+"id": "NCAAB|Elon|James Madison|2026-12-03|Elon Phoenix +2.5",
+"juego": "NCAAB|Elon|James Madison|2026-12-03",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-03T20:00-04:00",
+"sin_hora": false,
+"partido": "James Madison Dukes @ Elon Phoenix",
+"local": "Elon Phoenix",
+"visita": "James Madison Dukes",
+"apuesta": "Elon Phoenix +2.5",
+"casa": "1xBet",
+"cuota": 2.0,
+"p": 0.5379,
+"ev": 0.0758,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": 2.5
+},
+"res": [
+"NCAAB",
+"2210",
+"256",
+"2026-12-03"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-03T18:49+00:00",
+"actualizado": "2026-12-03T18:49+00:00"
 },
 {
 "id": "NCAAB|Utah|California Golden|2026-12-02|California Golden Bears +1",
