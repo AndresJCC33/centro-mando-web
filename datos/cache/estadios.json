@@ -705,5 +705,330 @@
 129.883,
 "Nagasaki",
 "Japón"
-]
+],
+"Leeds|England": [
+53.796,
+-1.548,
+"Leeds",
+"Reino Unido"
+],
+"Nottingham|England": [
+52.954,
+-1.15,
+"Nottingham",
+"Reino Unido"
+],
+"Villarreal|Spain": [
+38.726,
+-7.215,
+"Villarreal",
+"España"
+],
+"Lynchburg|USA": [
+37.414,
+-79.142,
+"Lynchburg",
+"Estados Unidos"
+],
+"Statesboro|USA": [
+32.449,
+-81.783,
+"Statesboro",
+"Estados Unidos"
+],
+"Boise|USA": [
+43.614,
+-116.203,
+"Boise",
+"Estados Unidos"
+],
+"Albuquerque|USA": [
+35.084,
+-106.651,
+"Alburquerque",
+"Estados Unidos"
+],
+"Charlotte|USA": [
+35.227,
+-80.843,
+"Charlotte",
+"Estados Unidos"
+],
+"Sheffield|England": [
+53.383,
+-1.466,
+"Sheffield",
+"Reino Unido"
+],
+"Bristol|England": [
+51.455,
+-2.597,
+"Brístol",
+"Reino Unido"
+],
+"Middlesbrough|England": [
+54.576,
+-1.235,
+"Middlesbrough",
+"Reino Unido"
+],
+"Watford|England": [
+51.655,
+-0.396,
+"Watford",
+"Reino Unido"
+],
+"Cardiff|Wales": [
+51.48,
+-3.18,
+"Cardiff",
+"Reino Unido"
+],
+"Norwich|England": [
+52.628,
+1.298,
+"Norwich",
+"Reino Unido"
+],
+"Portsmouth|England": [
+50.799,
+-1.091,
+"Portsmouth",
+"Reino Unido"
+],
+"Stoke-on-Trent|England": [
+53.004,
+-2.185,
+"Stoke-on-Trent",
+"Reino Unido"
+],
+"Wolverhampton|England": [
+52.585,
+-2.123,
+"Wolverhampton",
+"Reino Unido"
+],
+"München|Germany": [
+48.137,
+11.575,
+"Múnich",
+"Alemania"
+],
+"Berlin|Germany": [
+52.524,
+13.411,
+"Berlín",
+"Alemania"
+],
+"Leipzig|Germany": [
+51.34,
+12.371,
+"Leipzig",
+"Alemania"
+],
+"Bielefeld|Germany": [
+52.033,
+8.533,
+"Bielefeld",
+"Alemania"
+],
+"Cottbus|Germany": [
+51.758,
+14.329,
+"Cottbus",
+"Alemania"
+],
+"Nürnberg|Germany": [
+49.454,
+11.078,
+"Nuremberg",
+"Alemania"
+],
+"Karlsruhe|Germany": [
+49.009,
+8.404,
+"Karlsruhe",
+"Alemania"
+],
+"Bologna|Italy": [
+44.494,
+11.339,
+"Bolonia",
+"Italia"
+],
+"Monza|Italy": [
+45.58,
+9.272,
+"Monza",
+"Italia"
+],
+"Pisa|Italy": [
+43.709,
+10.404,
+"Pisa",
+"Italia"
+],
+"Cesena|Italy": [
+44.139,
+12.243,
+"Cesena",
+"Italia"
+],
+"Mantova|Italy": [
+44.732,
+8.623,
+"Mantovana",
+"Italia"
+],
+"Padova|Italy": [
+44.382,
+11.143,
+"Padova",
+"Italia"
+],
+"Toulouse|France": [
+43.604,
+1.444,
+"Toulouse",
+"Francia"
+],
+"Lille|France": [
+50.634,
+3.055,
+"Lille",
+"Francia"
+],
+"Velsen-Zuid|Netherlands": [
+52.46,
+4.65,
+"Velsen-Zuid",
+"Holanda"
+],
+"Altach|Austria": [
+47.354,
+9.652,
+"Altach",
+"Austria"
+],
+"Hartberg|Austria": [
+47.283,
+15.967,
+"Hartberg",
+"Austria"
+],
+"Annecy|France": [
+45.909,
+6.126,
+"Annecy",
+"Francia"
+],
+"Boulogne|France": [
+46.793,
+-1.319,
+"Boulogne",
+"Francia"
+],
+"Clermont|France": [
+45.78,
+3.087,
+"Clermont-Ferrand",
+"Francia"
+],
+"Dijon|France": [
+47.313,
+5.014,
+"Dijon",
+"Francia"
+],
+"Grenoble|France": [
+45.179,
+5.715,
+"Grenoble",
+"Francia"
+],
+"Montpellier|France": [
+43.611,
+3.876,
+"Montpellier",
+"Francia"
+],
+"Dunkerque|France": [
+51.034,
+2.377,
+"Dunkerque",
+"Francia"
+],
+"Funchal|Portugal": [
+32.666,
+-16.925,
+"Funchal",
+"Portugal"
+],
+"Istanbul|Türkiye": [
+41.014,
+28.95,
+"Estambul",
+"Turquía"
+],
+"Diyarbakir|Türkiye": [
+37.914,
+40.217,
+"Diyarbakır",
+"Turquía"
+],
+"Somerset|England": [
+-34.084,
+18.821,
+"Somerset West",
+"Sudáfrica"
+],
+"Wycombe|England": [
+51.629,
+-0.749,
+"High Wycombe",
+"Reino Unido"
+],
+"Colchester|England": [
+51.889,
+0.904,
+"Colchester",
+"Reino Unido"
+],
+"Exeter|England": [
+50.724,
+-3.528,
+"Exeter",
+"Reino Unido"
+],
+"Reading|England": [
+51.456,
+-0.971,
+"Reading",
+"Reino Unido"
+],
+"Rochdale|England": [
+53.618,
+-2.155,
+"Rochdale",
+"Reino Unido"
+],
+"Rotherham|England": [
+53.43,
+-1.357,
+"Rotherham",
+"Reino Unido"
+],
+"Shrewsbury|England": [
+52.71,
+-2.752,
+"Shrewsbury",
+"Reino Unido"
+],
+"Wigan|England": [
+53.543,
+-2.637,
+"Wigan",
+"Reino Unido"
+],
+"Tonbridge, Kent|England": null
 }
