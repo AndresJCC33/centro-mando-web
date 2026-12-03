@@ -669,5 +669,41 @@
 -3.021,
 "Portugalete",
 "España"
+],
+"Tokyo|Japan": [
+35.69,
+139.692,
+"Tokio",
+"Japón"
+],
+"Santander|Spain": [
+43.466,
+-3.805,
+"Santander",
+"España"
+],
+"Chiba|Japan": [
+35.6,
+140.117,
+"Chiba",
+"Japón"
+],
+"Saitama|Japan": [
+35.908,
+139.657,
+"Saitama",
+"Japón"
+],
+"Osaka|Japan": [
+34.694,
+135.501,
+"Osaka",
+"Japón"
+],
+"Nagasaki|Japan": [
+32.75,
+129.883,
+"Nagasaki",
+"Japón"
 ]
 }
