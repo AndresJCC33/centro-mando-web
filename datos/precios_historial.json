@@ -647,7 +647,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-03T12:06-04:00"
+"foto_cierre": "2026-12-03T12:49-04:00"
 },
 {
 "id": "84361a5e9ddcf2cf009bcbbb3b2dfe37|Real Jaen",
@@ -667,12 +667,12 @@
 "ventaja": 0.1301,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T08:53-04:00",
-"p_cierre": 0.242,
-"clv": 0.3552,
+"p_cierre": 0.231,
+"clv": 0.2936,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-03T12:06-04:00"
+"foto_cierre": "2026-12-03T12:49-04:00"
 },
 {
 "id": "dd1c0e594e8ef4e08ec6248f46a60c5b|Atlético Paso",
@@ -692,12 +692,12 @@
 "ventaja": 0.1224,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T11:50-04:00",
-"p_cierre": 0.0862,
-"clv": 0.0774,
+"p_cierre": 0.0892,
+"clv": 0.1149,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-03T12:06-04:00"
+"foto_cierre": "2026-12-03T12:49-04:00"
 },
 {
 "id": "ee2694d85c3e4d110f15ae68cb0a2c18|Real Ávila",
@@ -717,12 +717,12 @@
 "ventaja": 0.0453,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T14:36-04:00",
-"p_cierre": 0.162,
-"clv": 0.037,
+"p_cierre": 0.1653,
+"clv": 0.0581,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-03T12:06-04:00"
+"foto_cierre": "2026-12-03T12:49-04:00"
 },
 {
 "id": "d845347b8ec51713726e8f590e777646|Toledo Rockets",
