@@ -90,9 +90,9 @@
 "232",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.91,
+"marcador": "75-65",
 "guardado": "2026-12-02T16:05+00:00",
 "actualizado": "2026-12-03T00:47+00:00"
 },
@@ -154,9 +154,9 @@
 "91",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "51-58",
 "guardado": "2026-12-02T22:48+00:00",
 "actualizado": "2026-12-02T23:28+00:00"
 },
@@ -186,9 +186,9 @@
 "Mirassol",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.95,
+"marcador": "1-0",
 "guardado": "2026-12-02T22:48+00:00",
 "actualizado": "2026-12-02T23:28+00:00"
 },
@@ -218,9 +218,9 @@
 "238",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "67-82",
 "guardado": "2026-12-02T18:46+00:00",
 "actualizado": "2026-12-02T23:28+00:00"
 },
@@ -249,9 +249,9 @@
 "290",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.62,
+"marcador": "88-81",
 "guardado": "2026-12-02T16:05+00:00",
 "actualizado": "2026-12-02T23:28+00:00"
 },
@@ -281,9 +281,9 @@
 "94",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.85,
+"marcador": "75-84",
 "guardado": "2026-12-02T22:48+00:00",
 "actualizado": "2026-12-02T23:28+00:00"
 },
