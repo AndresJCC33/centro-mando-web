@@ -1,68 +1,36 @@
 {
 "picks": [
 {
-"id": "NBA|LAC|MIN|2026-12-02|Over 216",
-"juego": "NBA|LAC|MIN|2026-12-02",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-12-02T23:30-04:00",
-"sin_hora": false,
-"partido": "Minnesota Timberwolves @ LA Clippers",
-"local": "LA Clippers",
-"visita": "Minnesota Timberwolves",
-"apuesta": "Over 216",
-"casa": "Coolbet",
-"cuota": 1.95,
-"p": 0.5307,
-"ev": 0.0348,
-"meta": {
-"m": "tot",
-"lado": "o",
-"linea": 216.0
-},
-"res": [
-"NBA",
-"LAC",
-"MIN",
-"2026-12-02"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-02T22:48+00:00",
-"actualizado": "2026-12-02T23:28+00:00"
-},
-{
-"id": "NBA|PHX|SAC|2026-12-02|Over 221.5",
-"juego": "NBA|PHX|SAC|2026-12-02",
-"deporte": "NBA",
-"liga": "NBA",
+"id": "NCAAB|Utah|California Golden|2026-12-02|California Golden Bears +1",
+"juego": "NCAAB|Utah|California Golden|2026-12-02",
+"deporte": "NCAAB",
+"liga": "NCAAB",
 "inicio": "2026-12-02T22:00-04:00",
 "sin_hora": false,
-"partido": "Sacramento Kings @ Phoenix Suns",
-"local": "Phoenix Suns",
-"visita": "Sacramento Kings",
-"apuesta": "Over 221.5",
-"casa": "William Hill",
-"cuota": 1.95,
-"p": 0.5321,
-"ev": 0.0375,
+"partido": "California Golden Bears @ Utah Utes",
+"local": "Utah Utes",
+"visita": "California Golden Bears",
+"apuesta": "California Golden Bears +1",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5415,
+"ev": 0.0343,
 "meta": {
-"m": "tot",
-"lado": "o",
-"linea": 221.5
+"m": "hcp",
+"lado": "v",
+"linea": -1.0
 },
 "res": [
-"NBA",
-"PHX",
-"SAC",
+"NCAAB",
+"254",
+"25",
 "2026-12-02"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-02T22:48+00:00",
-"actualizado": "2026-12-02T23:28+00:00"
+"guardado": "2026-12-03T00:47+00:00",
+"actualizado": "2026-12-03T00:47+00:00"
 },
 {
 "id": "NBA|DAL|ORL|2026-12-02|Over 218",
@@ -94,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T13:13+00:00",
-"actualizado": "2026-12-02T23:28+00:00"
+"actualizado": "2026-12-03T00:47+00:00"
 },
 {
 "id": "NCAAB|Charlotte|Charleston|2026-12-02|Charlotte 49ers -4.5",
@@ -126,39 +94,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-02T16:05+00:00",
-"actualizado": "2026-12-02T23:28+00:00"
+"actualizado": "2026-12-03T00:47+00:00"
 },
 {
-"id": "NBA|SAS|TOR|2026-12-02|Over 214",
-"juego": "NBA|SAS|TOR|2026-12-02",
+"id": "NBA|OKC|BKN|2026-12-02|Over 223",
+"juego": "NBA|OKC|BKN|2026-12-02",
 "deporte": "NBA",
 "liga": "NBA",
 "inicio": "2026-12-02T21:00-04:00",
 "sin_hora": false,
-"partido": "Toronto Raptors @ San Antonio Spurs",
-"local": "San Antonio Spurs",
-"visita": "Toronto Raptors",
-"apuesta": "Over 214",
-"casa": "MyBookie.ag",
+"partido": "Brooklyn Nets @ Oklahoma City Thunder",
+"local": "Oklahoma City Thunder",
+"visita": "Brooklyn Nets",
+"apuesta": "Over 223",
+"casa": "BetAnything",
 "cuota": 1.91,
-"p": 0.5511,
-"ev": 0.0526,
+"p": 0.5442,
+"ev": 0.0394,
 "meta": {
 "m": "tot",
 "lado": "o",
-"linea": 214.0
+"linea": 223.0
 },
 "res": [
 "NBA",
-"SAS",
-"TOR",
+"OKC",
+"BKN",
 "2026-12-02"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-02T23:28+00:00",
-"actualizado": "2026-12-02T23:28+00:00"
+"guardado": "2026-12-03T00:47+00:00",
+"actualizado": "2026-12-03T00:47+00:00"
 },
 {
 "id": "NCAAB|Morehead St|Bellarmine|2026-12-02|Over 142.5",
