@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-03T13:12+00:00"
+"actualizado": "2026-12-03T14:15+00:00"
 },
 {
 "id": "NCAAF|Utah|Texas Tech Red|2026-12-04|Under 61.5",
@@ -62,7 +62,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-03T13:12+00:00"
+"actualizado": "2026-12-03T14:15+00:00"
+},
+{
+"id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
+"juego": "F|Sheffield United|West Ham United|2026-12-04",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Championship",
+"inicio": "2026-12-04T16:00-04:00",
+"sin_hora": false,
+"partido": "West Ham United @ Sheffield United",
+"local": "Sheffield United",
+"visita": "West Ham United",
+"apuesta": "Sheffield United",
+"casa": "LeoVegas (SE)",
+"cuota": 3.3,
+"p": 0.3289,
+"ev": 0.0854,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Sheffield United",
+"West Ham",
+"2026-12-04"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-03T14:15+00:00",
+"actualizado": "2026-12-03T14:15+00:00"
 },
 {
 "id": "NHL|Carolina|Columbus Blue|2026-12-03|Columbus Blue Jackets +1.5",
@@ -94,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-03T13:12+00:00"
+"actualizado": "2026-12-03T14:15+00:00"
 },
 {
 "id": "NCAAB|Utah|California Golden|2026-12-02|California Golden Bears +1",
