@@ -1,6 +1,102 @@
 {
 "picks": [
 {
+"id": "NCAAF|New Mexico|North Dakota State|2026-12-04|Over 39",
+"juego": "NCAAF|New Mexico|North Dakota State|2026-12-04",
+"deporte": "NCAAF",
+"liga": "NCAAF",
+"inicio": "2026-12-04T22:00-04:00",
+"sin_hora": false,
+"partido": "North Dakota State Bison @ New Mexico Lobos",
+"local": "New Mexico Lobos",
+"visita": "North Dakota State Bison",
+"apuesta": "Over 39",
+"casa": "BetAnything",
+"cuota": 1.91,
+"p": 0.5569,
+"ev": 0.0637,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 39.0
+},
+"res": [
+"NCAAF",
+"New Mexico",
+"North Dakota State",
+"2026-12-04"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-03T13:12+00:00",
+"actualizado": "2026-12-03T13:12+00:00"
+},
+{
+"id": "NCAAF|Utah|Texas Tech Red|2026-12-04|Under 61.5",
+"juego": "NCAAF|Utah|Texas Tech Red|2026-12-04",
+"deporte": "NCAAF",
+"liga": "NCAAF",
+"inicio": "2026-12-04T21:00-04:00",
+"sin_hora": false,
+"partido": "Texas Tech Red Raiders @ Utah Utes",
+"local": "Utah Utes",
+"visita": "Texas Tech Red Raiders",
+"apuesta": "Under 61.5",
+"casa": "Marathon Bet",
+"cuota": 1.94,
+"p": 0.538,
+"ev": 0.0437,
+"meta": {
+"m": "tot",
+"lado": "u",
+"linea": 61.5
+},
+"res": [
+"NCAAF",
+"Utah",
+"Texas Tech",
+"2026-12-04"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-03T13:12+00:00",
+"actualizado": "2026-12-03T13:12+00:00"
+},
+{
+"id": "NHL|Carolina|Columbus Blue|2026-12-03|Columbus Blue Jackets +1.5",
+"juego": "NHL|Carolina|Columbus Blue|2026-12-03",
+"deporte": "NHL",
+"liga": "NHL",
+"inicio": "2026-12-03T20:10-04:00",
+"sin_hora": false,
+"partido": "Columbus Blue Jackets @ Carolina Hurricanes",
+"local": "Carolina Hurricanes",
+"visita": "Columbus Blue Jackets",
+"apuesta": "Columbus Blue Jackets +1.5",
+"casa": "William Hill",
+"cuota": 2.1,
+"p": 0.4938,
+"ev": 0.037,
+"meta": {
+"m": "hcp",
+"lado": "v",
+"linea": -1.5
+},
+"res": [
+"NHL",
+"CAR",
+"CBJ",
+"2026-12-03"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-03T13:12+00:00",
+"actualizado": "2026-12-03T13:12+00:00"
+},
+{
 "id": "NCAAB|Utah|California Golden|2026-12-02|California Golden Bears +1",
 "juego": "NCAAB|Utah|California Golden|2026-12-02",
 "deporte": "NCAAB",
@@ -26,9 +122,9 @@
 "25",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.91,
+"marcador": "74-78",
 "guardado": "2026-12-03T00:47+00:00",
 "actualizado": "2026-12-03T00:47+00:00"
 },
@@ -58,9 +154,9 @@
 "ORL",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "96-104",
 "guardado": "2026-12-02T13:13+00:00",
 "actualizado": "2026-12-03T00:47+00:00"
 },
@@ -122,9 +218,9 @@
 "BKN",
 "2026-12-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.91,
+"marcador": "111-119",
 "guardado": "2026-12-03T00:47+00:00",
 "actualizado": "2026-12-03T00:47+00:00"
 },
