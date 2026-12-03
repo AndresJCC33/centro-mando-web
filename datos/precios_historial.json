@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "59e9722830fbf906910c1526eddf110c|Athletic Bilbao",
@@ -43,12 +43,12 @@
 "ventaja": 0.0583,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-02T15:37-04:00",
-"p_cierre": 0.1913,
-"clv": -0.0052,
+"p_cierre": 0.189,
+"clv": -0.0172,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "a6378d2226c38068085412dcfe6ed2c9|Celta Vigo",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "0914c4bf6d6a0d17ddd946b34b4e8912|Brentford",
@@ -93,12 +93,36 @@
 "ventaja": 0.0656,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T08:46-04:00",
-"p_cierre": 0.3004,
-"clv": 0.0664,
+"p_cierre": 0.2771,
+"clv": -0.0163,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
+},
+{
+"id": "0914c4bf6d6a0d17ddd946b34b4e8912|Manchester City",
+"evento": "0914c4bf6d6a0d17ddd946b34b4e8912",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-05",
+"inicio": "2026-12-05T16:00-04:00",
+"partido": "Brentford vs Manchester City",
+"seleccion": "Manchester City",
+"clave": "Manchester City",
+"cuota": 112,
+"cuota_dec": 2.12,
+"casa": "1xBet",
+"p_justa": 0.4911,
+"ventaja": 0.0411,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-03T00:14-04:00",
+"p_cierre": 0.4911,
+"clv": 0.0411,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "378d4432ce400c83859123281c1189de|Real Sociedad",
@@ -118,12 +142,12 @@
 "ventaja": 0.0412,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T14:36-04:00",
-"p_cierre": 0.2396,
-"clv": 0.0447,
+"p_cierre": 0.2383,
+"clv": 0.039,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "c1b32a69a95876364c09e6c6fbae8a18|Crystal Palace",
@@ -148,7 +172,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "85a58bf1ad106922870f469c688e8c96|Mito HollyHock",
@@ -173,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "23fc6dbae30708d768371ade17cb97e7|Nagoya Grampus",
@@ -198,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "19a51543f8073891571f19009fe9b2aa|CD Coria",
@@ -223,7 +247,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "84361a5e9ddcf2cf009bcbbb3b2dfe37|Real Jaen",
@@ -243,12 +267,12 @@
 "ventaja": 0.1301,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T08:53-04:00",
-"p_cierre": 0.2349,
-"clv": 0.3154,
+"p_cierre": 0.2235,
+"clv": 0.2516,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "dd1c0e594e8ef4e08ec6248f46a60c5b|Atlético Paso",
@@ -268,12 +292,12 @@
 "ventaja": 0.1224,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T11:50-04:00",
-"p_cierre": 0.0898,
-"clv": 0.1224,
+"p_cierre": 0.0925,
+"clv": 0.1562,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "ee2694d85c3e4d110f15ae68cb0a2c18|Real Ávila",
@@ -298,7 +322,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-02T20:37-04:00"
+"foto_cierre": "2026-12-03T00:14-04:00"
 },
 {
 "id": "d845347b8ec51713726e8f590e777646|Toledo Rockets",
@@ -320,9 +344,9 @@
 "detectado": "2026-12-02T11:54-04:00",
 "p_cierre": 0.4308,
 "clv": 0.0468,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "82-85",
+"unidades": 1.43,
 "foto_cierre": "2026-12-02T18:27-04:00"
 },
 {
