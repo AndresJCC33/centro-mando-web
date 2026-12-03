@@ -1030,5 +1030,101 @@
 "Wigan",
 "Reino Unido"
 ],
-"Tonbridge, Kent|England": null
+"Tonbridge, Kent|England": null,
+"Bolton|England": [
+53.583,
+-2.433,
+"Bolton",
+"Reino Unido"
+],
+"Hannover|Germany": [
+52.371,
+9.733,
+"Hanóver",
+"Alemania"
+],
+"Napoli|Italy": [
+40.876,
+14.52,
+"Napoli-Nola",
+"Italia"
+],
+"Castellammare di Stabia|Italy": [
+40.702,
+14.487,
+"Castellammare di Stabia",
+"Italia"
+],
+"Monaco|France": [
+43.737,
+7.421,
+"Mónaco",
+"Mónaco"
+],
+"Lens|France": [
+50.433,
+2.828,
+"Lens",
+"Francia"
+],
+"Paris|France": [
+48.853,
+2.349,
+"París",
+"Francia"
+],
+"Strasbourg|France": [
+48.584,
+7.746,
+"Estrasburgo",
+"Francia"
+],
+"Tilburg|Netherlands": [
+51.556,
+5.091,
+"Tilburgo",
+"Holanda"
+],
+"Alkmaar|Netherlands": [
+52.632,
+4.749,
+"Alkmaar",
+"Holanda"
+],
+"Wien|Austria": [
+48.508,
+14.723,
+"Wienau",
+"Austria"
+],
+"Saint-Etienne|France": [
+45.434,
+4.39,
+"Saint-Étienne",
+"Francia"
+],
+"Ponta Delgada|Portugal": [
+37.74,
+-25.669,
+"Ponta Delgada",
+"Portugal"
+],
+"Braga|Portugal": [
+41.551,
+-8.423,
+"Braga",
+"Portugal"
+],
+"Barrow-in-Furness|England": [
+54.111,
+-3.228,
+"Barrow in Furness",
+"Reino Unido"
+],
+"El Paso|Spain": [
+28.65,
+-17.883,
+"El Paso",
+"España"
+]
 }
