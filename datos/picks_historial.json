@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T23:34+00:00",
-"actualizado": "2026-12-04T01:56+00:00"
+"actualizado": "2026-12-04T03:23+00:00"
 },
 {
 "id": "NCAAF|Utah|Texas Tech Red|2026-12-04|Under 61.5",
@@ -62,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-04T01:56+00:00"
+"actualizado": "2026-12-04T03:23+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
@@ -93,7 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T14:15+00:00",
-"actualizado": "2026-12-04T01:56+00:00"
+"actualizado": "2026-12-04T03:23+00:00"
 },
 {
 "id": "NBA|POR|UTA|2026-12-03|Utah Jazz +10.5",
@@ -248,9 +248,9 @@
 "256",
 "2026-12-03"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.55,
+"marcador": "78-70",
 "guardado": "2026-12-03T23:34+00:00",
 "actualizado": "2026-12-03T23:34+00:00"
 },
