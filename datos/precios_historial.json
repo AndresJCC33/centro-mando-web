@@ -43,11 +43,12 @@
 "ventaja": 0.0609,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T10:49-04:00",
-"p_cierre": 0.4439,
-"clv": 0.0609,
+"p_cierre": 0.4461,
+"clv": 0.0662,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-04T12:43-04:00"
 },
 {
 "id": "68818e5f8db8ba9590e7afd67bf92cf5|Draw",
@@ -571,7 +572,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T10:49-04:00"
+"foto_cierre": "2026-12-04T12:43-04:00"
 },
 {
 "id": "722f404a4b581f63fa247c0392ffb62b|FC Zurich",
@@ -716,12 +717,12 @@
 "ventaja": 0.0444,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2672,
-"clv": -0.0114,
+"p_cierre": 0.2653,
+"clv": -0.0184,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T11:44-04:00"
+"foto_cierre": "2026-12-04T12:43-04:00"
 },
 {
 "id": "69aa141b233fae9be6e462098250a8ad|Willem II",
