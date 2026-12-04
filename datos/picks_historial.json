@@ -12,9 +12,9 @@
 "visita": "PSV Eindhoven",
 "apuesta": "PSV Eindhoven",
 "casa": "Nordic Bet",
-"cuota": 2.32,
-"p": 0.4458,
-"ev": 0.0341,
+"cuota": 2.42,
+"p": 0.4296,
+"ev": 0.0396,
 "meta": {
 "m": "1x2",
 "lado": "v"
@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05|Empate",
@@ -60,7 +60,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "F|Aston Villa|Crystal Palace|2026-12-05|Menos de 3 goles",
@@ -92,38 +92,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
-},
-{
-"id": "F|Wolverhampton Wanderers|Southampton|2026-12-05|Southampton",
-"juego": "F|Wolverhampton Wanderers|Southampton|2026-12-05",
-"deporte": "Fútbol",
-"liga": "Inglaterra · Championship",
-"inicio": "2026-12-05T11:00-04:00",
-"sin_hora": false,
-"partido": "Southampton @ Wolverhampton Wanderers",
-"local": "Wolverhampton Wanderers",
-"visita": "Southampton",
-"apuesta": "Southampton",
-"casa": "Nordic Bet",
-"cuota": 4.26,
-"p": 0.251,
-"ev": 0.0694,
-"meta": {
-"m": "1x2",
-"lado": "v"
-},
-"res": [
-"F",
-"Wolves",
-"Southampton",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "F|Augsburg|1. FC Köln|2026-12-05|Augsburg",
@@ -154,7 +123,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "F|SC Freiburg|TSG Hoffenheim|2026-12-05|SC Freiburg",
@@ -169,8 +138,8 @@
 "apuesta": "SC Freiburg",
 "casa": "1xBet",
 "cuota": 1.95,
-"p": 0.5277,
-"ev": 0.0302,
+"p": 0.5296,
+"ev": 0.0339,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -185,7 +154,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T17:53+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "F|Cerezo Osaka|Mito HollyHock|2026-12-05|Mito HollyHock",
@@ -216,7 +185,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "F|V-Varen Nagasaki|Shimizu S Pulse|2026-12-05|V-Varen Nagasaki",
@@ -247,7 +216,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "NCAAB|Fairfield|Manhattan|2026-12-04|Fairfield Stags -8",
@@ -279,7 +248,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T17:53+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
@@ -293,9 +262,9 @@
 "visita": "West Ham United",
 "apuesta": "Sheffield United",
 "casa": "LeoVegas (SE)",
-"cuota": 3.2,
-"p": 0.3317,
-"ev": 0.0615,
+"cuota": 3.25,
+"p": 0.3288,
+"ev": 0.0685,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -310,7 +279,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T14:15+00:00",
-"actualizado": "2026-12-04T17:53+00:00"
+"actualizado": "2026-12-04T18:58+00:00"
 },
 {
 "id": "NBA|POR|UTA|2026-12-03|Utah Jazz +10.5",
