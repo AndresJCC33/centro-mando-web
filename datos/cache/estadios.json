@@ -1355,5 +1355,65 @@
 -71.611,
 "Maracaibo",
 "Venezuela"
+],
+"Chicago|USA": [
+41.85,
+-87.65,
+"Chicago",
+"Estados Unidos"
+],
+"Nashville|USA": [
+36.166,
+-86.784,
+"Nashville",
+"Estados Unidos"
+],
+"East Rutherford|USA": [
+40.834,
+-74.097,
+"East Rutherford",
+"Estados Unidos"
+],
+"Getafe|Spain": [
+40.306,
+-3.733,
+"Getafe",
+"España"
+],
+"Torino|Italy": [
+45.07,
+7.687,
+"Turín",
+"Italia"
+],
+"Chiavari|Italy": [
+44.318,
+9.322,
+"Chiavari",
+"Italia"
+],
+"Estoril|Portugal": [
+38.706,
+-9.398,
+"Estoril",
+"Portugal"
+],
+"Plymouth|England": [
+50.372,
+-4.143,
+"Plymouth",
+"Reino Unido"
+],
+"Gijón|Spain": [
+43.536,
+-5.662,
+"Gijón",
+"España"
+],
+"Thessaloniki|Greece": [
+40.641,
+22.935,
+"Salónica",
+"Grecia"
 ]
 }
