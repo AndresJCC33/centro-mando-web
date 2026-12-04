@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T20:42+00:00"
+"actualizado": "2026-12-04T21:43+00:00"
 },
 {
 "id": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05|PSV Eindhoven",
@@ -61,7 +61,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T20:42+00:00"
+"actualizado": "2026-12-04T21:43+00:00"
+},
+{
+"id": "NCAAF|Miami|Wake Forest Demon|2026-12-05|Under 57.5",
+"juego": "NCAAF|Miami|Wake Forest Demon|2026-12-05",
+"deporte": "NCAAF",
+"liga": "NCAAF",
+"inicio": "2026-12-05T13:00-04:00",
+"sin_hora": false,
+"partido": "Wake Forest Demon Deacons @ Miami Hurricanes",
+"local": "Miami Hurricanes",
+"visita": "Wake Forest Demon Deacons",
+"apuesta": "Under 57.5",
+"casa": "Coolbet",
+"cuota": 1.92,
+"p": 0.5433,
+"ev": 0.0431,
+"meta": {
+"m": "tot",
+"lado": "u",
+"linea": 57.5
+},
+"res": [
+"NCAAF",
+"Miami",
+"Wake Forest",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T21:43+00:00",
+"actualizado": "2026-12-04T21:43+00:00"
 },
 {
 "id": "F|Augsburg|1. FC Köln|2026-12-05|Augsburg",
@@ -92,7 +124,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T20:42+00:00"
+"actualizado": "2026-12-04T21:43+00:00"
 },
 {
 "id": "F|Union Berlin|Hamburger SV|2026-12-05|Union Berlin",
@@ -123,7 +155,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T20:42+00:00"
+"actualizado": "2026-12-04T21:43+00:00"
 },
 {
 "id": "F|Cerezo Osaka|Mito HollyHock|2026-12-05|Mito HollyHock",
@@ -154,39 +186,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T20:42+00:00"
+"actualizado": "2026-12-04T21:43+00:00"
 },
 {
-"id": "NCAAB|High Point|Wagner|2026-12-04|Wagner Seahawks +26.5",
-"juego": "NCAAB|High Point|Wagner|2026-12-04",
+"id": "NCAAB|Fairfield|Manhattan|2026-12-04|Fairfield Stags -8",
+"juego": "NCAAB|Fairfield|Manhattan|2026-12-04",
 "deporte": "NCAAB",
 "liga": "NCAAB",
 "inicio": "2026-12-04T20:00-04:00",
 "sin_hora": false,
-"partido": "Wagner Seahawks @ High Point Panthers",
-"local": "High Point Panthers",
-"visita": "Wagner Seahawks",
-"apuesta": "Wagner Seahawks +26.5",
-"casa": "1xBet",
-"cuota": 2.0,
-"p": 0.5185,
-"ev": 0.0369,
+"partido": "Manhattan Jaspers @ Fairfield Stags",
+"local": "Fairfield Stags",
+"visita": "Manhattan Jaspers",
+"apuesta": "Fairfield Stags -8",
+"casa": "BetAnything",
+"cuota": 1.95,
+"p": 0.5387,
+"ev": 0.0505,
 "meta": {
 "m": "hcp",
-"lado": "v",
-"linea": -26.5
+"lado": "l",
+"linea": -8.0
 },
 "res": [
 "NCAAB",
-"2272",
-"2681",
+"2217",
+"2363",
 "2026-12-04"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T20:42+00:00"
+"guardado": "2026-12-04T21:43+00:00",
+"actualizado": "2026-12-04T21:43+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
