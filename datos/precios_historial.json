@@ -68,12 +68,12 @@
 "ventaja": 0.0499,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2969,
-"clv": 0.0332,
+"p_cierre": 0.2887,
+"clv": 0.0047,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T13:37-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Nice",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "12aa2cd1113967f2437ae258f8bf5700|Albacete",
@@ -248,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "ab69b4103cc49d598c7608d48c77ce26|FC Utrecht",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "a07d1c516bad77e1089d3950962abd1b|Celta Fortuna",
@@ -398,7 +398,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "77532da89d3808d31296c0cb40c1e936|SC Cambuur",
@@ -468,12 +468,12 @@
 "ventaja": 0.1271,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-01T17:40-04:00",
-"p_cierre": 0.0603,
-"clv": 0.4461,
+"p_cierre": 0.0602,
+"clv": 0.4437,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "0914c4bf6d6a0d17ddd946b34b4e8912|Brentford",
@@ -668,12 +668,12 @@
 "ventaja": 0.0385,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-01T14:36-04:00",
-"p_cierre": 0.2596,
-"clv": 0.0384,
+"p_cierre": 0.2666,
+"clv": 0.0664,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "dfaf905afe62b3d0dbfe1757da362f21|Draw",
@@ -823,7 +823,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "66e6aff88c4b9266f79311633a888b57|Lincoln City",
@@ -848,7 +848,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "3b10815af0b27dcbff9406abab23e683|West Bromwich Albion",
@@ -869,10 +869,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T14:42-04:00",
 "p_cierre": 0.4401,
-"clv": 0.0475,
+"clv": 0.0474,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "a7ef7acc0225e0ff03816f515299f248|Borussia Monchengladbach",
@@ -947,7 +948,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T14:42-04:00"
+"foto_cierre": "2026-12-04T15:53-04:00"
 },
 {
 "id": "85a58bf1ad106922870f469c688e8c96|Mito HollyHock",
