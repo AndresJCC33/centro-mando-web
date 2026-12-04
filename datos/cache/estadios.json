@@ -1156,5 +1156,60 @@
 41.277,
 "Erzurúm",
 "Turquía"
+],
+"Burnley|England": [
+53.8,
+-2.233,
+"Burnley",
+"Reino Unido"
+],
+"Pamplona|Spain": [
+42.817,
+-1.643,
+"Pamplona",
+"España"
+],
+"Hamburg Norderstedt|Germany": null,
+"Darmstadt|Germany": [
+49.872,
+8.65,
+"Darmstadt",
+"Alemania"
+],
+"Wolfsburg|Germany": [
+52.424,
+10.776,
+"Wolfsburgo",
+"Alemania"
+],
+"Amsterdam|Netherlands": [
+52.374,
+4.89,
+"Ámsterdam",
+"Holanda"
+],
+"Deventer|Netherlands": [
+52.255,
+6.164,
+"Deventer",
+"Holanda"
+],
+"Wolfsberg|Austria": [
+46.841,
+14.844,
+"Wolfsberg",
+"Austria"
+],
+"Ankara|Türkiye": [
+39.92,
+32.854,
+"Ankara",
+"Turquía"
+],
+"Salisbury|England": [
+51.069,
+-1.796,
+"Salisbury",
+"Reino Unido"
 ]
 }
