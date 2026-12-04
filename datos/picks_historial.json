@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T21:43+00:00"
+"actualizado": "2026-12-04T22:46+00:00"
 },
 {
 "id": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05|PSV Eindhoven",
@@ -61,7 +61,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T21:43+00:00"
+"actualizado": "2026-12-04T22:46+00:00"
 },
 {
 "id": "NCAAF|Miami|Wake Forest Demon|2026-12-05|Under 57.5",
@@ -93,7 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T21:43+00:00",
-"actualizado": "2026-12-04T21:43+00:00"
+"actualizado": "2026-12-04T22:46+00:00"
 },
 {
 "id": "F|Augsburg|1. FC Köln|2026-12-05|Augsburg",
@@ -124,7 +124,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T21:43+00:00"
+"actualizado": "2026-12-04T22:46+00:00"
 },
 {
 "id": "F|Union Berlin|Hamburger SV|2026-12-05|Union Berlin",
@@ -155,7 +155,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T21:43+00:00"
+"actualizado": "2026-12-04T22:46+00:00"
 },
 {
 "id": "F|Cerezo Osaka|Mito HollyHock|2026-12-05|Mito HollyHock",
@@ -186,7 +186,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T21:43+00:00"
+"actualizado": "2026-12-04T22:46+00:00"
 },
 {
 "id": "NCAAB|Fairfield|Manhattan|2026-12-04|Fairfield Stags -8",
@@ -218,7 +218,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T21:43+00:00",
-"actualizado": "2026-12-04T21:43+00:00"
+"actualizado": "2026-12-04T22:46+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
@@ -245,9 +245,9 @@
 "West Ham",
 "2026-12-04"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "1-1",
 "guardado": "2026-12-03T14:15+00:00",
 "actualizado": "2026-12-04T18:58+00:00"
 },
