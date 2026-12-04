@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T23:34+00:00",
-"actualizado": "2026-12-04T01:19+00:00"
+"actualizado": "2026-12-04T01:56+00:00"
 },
 {
 "id": "NCAAF|Utah|Texas Tech Red|2026-12-04|Under 61.5",
@@ -62,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-04T01:19+00:00"
+"actualizado": "2026-12-04T01:56+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
@@ -93,7 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T14:15+00:00",
-"actualizado": "2026-12-04T01:19+00:00"
+"actualizado": "2026-12-04T01:56+00:00"
 },
 {
 "id": "NBA|POR|UTA|2026-12-03|Utah Jazz +10.5",
@@ -108,8 +108,8 @@
 "apuesta": "Utah Jazz +10.5",
 "casa": "1xBet",
 "cuota": 1.95,
-"p": 0.5471,
-"ev": 0.0669,
+"p": 0.5313,
+"ev": 0.0361,
 "meta": {
 "m": "hcp",
 "lado": "v",
@@ -125,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T01:19+00:00",
-"actualizado": "2026-12-04T01:19+00:00"
+"actualizado": "2026-12-04T01:56+00:00"
 },
 {
 "id": "NCAAB|Southern Utah|Idaho State|2026-12-03|Over 149.5",
