@@ -1,6 +1,130 @@
 {
 "picks": [
 {
+"id": "F|Fortuna Sittard|FC Zwolle|2026-12-05|Empate",
+"juego": "F|Fortuna Sittard|FC Zwolle|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Países Bajos · Eredivisie",
+"inicio": "2026-12-05T16:00-04:00",
+"sin_hora": false,
+"partido": "FC Zwolle @ Fortuna Sittard",
+"local": "Fortuna Sittard",
+"visita": "FC Zwolle",
+"apuesta": "Empate",
+"casa": "Unibet (NL)",
+"cuota": 3.9,
+"p": 0.2687,
+"ev": 0.048,
+"meta": {
+"m": "1x2",
+"lado": "e"
+},
+"res": [
+"F",
+"For Sittard",
+"Zwolle",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T04:08+00:00",
+"actualizado": "2026-12-04T04:08+00:00"
+},
+{
+"id": "F|Hannover 96|Hertha Berlin|2026-12-05|Empate",
+"juego": "F|Hannover 96|Hertha Berlin|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Alemania · 2. Bundesliga",
+"inicio": "2026-12-05T15:30-04:00",
+"sin_hora": false,
+"partido": "Hertha Berlin @ Hannover 96",
+"local": "Hannover 96",
+"visita": "Hertha Berlin",
+"apuesta": "Empate",
+"casa": "Tipico",
+"cuota": 3.9,
+"p": 0.27,
+"ev": 0.0528,
+"meta": {
+"m": "1x2",
+"lado": "e"
+},
+"res": [
+"F",
+"Hannover",
+"Hertha",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T04:08+00:00",
+"actualizado": "2026-12-04T04:08+00:00"
+},
+{
+"id": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05|PSV Eindhoven",
+"juego": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Países Bajos · Eredivisie",
+"inicio": "2026-12-05T15:00-04:00",
+"sin_hora": false,
+"partido": "PSV Eindhoven @ AZ Alkmaar",
+"local": "AZ Alkmaar",
+"visita": "PSV Eindhoven",
+"apuesta": "PSV Eindhoven",
+"casa": "1xBet",
+"cuota": 2.33,
+"p": 0.4473,
+"ev": 0.0423,
+"meta": {
+"m": "1x2",
+"lado": "v"
+},
+"res": [
+"F",
+"AZ Alkmaar",
+"PSV Eindhoven",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T04:08+00:00",
+"actualizado": "2026-12-04T04:08+00:00"
+},
+{
+"id": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05|Empate",
+"juego": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Premier League",
+"inicio": "2026-12-05T13:30-04:00",
+"sin_hora": false,
+"partido": "Brighton and Hove Albion @ Nottingham Forest",
+"local": "Nottingham Forest",
+"visita": "Brighton and Hove Albion",
+"apuesta": "Empate",
+"casa": "Unibet (SE)",
+"cuota": 3.65,
+"p": 0.2886,
+"ev": 0.0534,
+"meta": {
+"m": "1x2",
+"lado": "e"
+},
+"res": [
+"F",
+"Nott'm Forest",
+"Brighton",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T04:08+00:00",
+"actualizado": "2026-12-04T04:08+00:00"
+},
+{
 "id": "NCAAF|Miami|Wake Forest Demon|2026-12-05|Under 57.5",
 "juego": "NCAAF|Miami|Wake Forest Demon|2026-12-05",
 "deporte": "NCAAF",
@@ -30,7 +154,101 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T23:34+00:00",
-"actualizado": "2026-12-04T03:23+00:00"
+"actualizado": "2026-12-04T04:08+00:00"
+},
+{
+"id": "F|Aston Villa|Crystal Palace|2026-12-05|Menos de 3 goles",
+"juego": "F|Aston Villa|Crystal Palace|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Premier League",
+"inicio": "2026-12-05T11:00-04:00",
+"sin_hora": false,
+"partido": "Crystal Palace @ Aston Villa",
+"local": "Aston Villa",
+"visita": "Crystal Palace",
+"apuesta": "Menos de 3 goles",
+"casa": "BetAnything",
+"cuota": 2.07,
+"p": 0.5055,
+"ev": 0.0464,
+"meta": {
+"m": "tot",
+"lado": "u",
+"linea": 3.0
+},
+"res": [
+"F",
+"Aston Villa",
+"Crystal Palace",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T04:08+00:00",
+"actualizado": "2026-12-04T04:08+00:00"
+},
+{
+"id": "F|Wolverhampton Wanderers|Southampton|2026-12-05|Southampton",
+"juego": "F|Wolverhampton Wanderers|Southampton|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Championship",
+"inicio": "2026-12-05T11:00-04:00",
+"sin_hora": false,
+"partido": "Southampton @ Wolverhampton Wanderers",
+"local": "Wolverhampton Wanderers",
+"visita": "Southampton",
+"apuesta": "Southampton",
+"casa": "LeoVegas (SE)",
+"cuota": 4.25,
+"p": 0.2588,
+"ev": 0.0999,
+"meta": {
+"m": "1x2",
+"lado": "v"
+},
+"res": [
+"F",
+"Wolves",
+"Southampton",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T04:08+00:00",
+"actualizado": "2026-12-04T04:08+00:00"
+},
+{
+"id": "F|Augsburg|1. FC Köln|2026-12-05|Augsburg",
+"juego": "F|Augsburg|1. FC Köln|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Alemania · Bundesliga",
+"inicio": "2026-12-05T10:30-04:00",
+"sin_hora": false,
+"partido": "1. FC Köln @ Augsburg",
+"local": "Augsburg",
+"visita": "1. FC Köln",
+"apuesta": "Augsburg",
+"casa": "Unibet (SE)",
+"cuota": 2.12,
+"p": 0.4878,
+"ev": 0.0341,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Augsburg",
+"FC Koln",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T04:08+00:00",
+"actualizado": "2026-12-04T04:08+00:00"
 },
 {
 "id": "NCAAF|Utah|Texas Tech Red|2026-12-04|Under 61.5",
@@ -62,7 +280,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-04T03:23+00:00"
+"actualizado": "2026-12-04T04:08+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
@@ -93,7 +311,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T14:15+00:00",
-"actualizado": "2026-12-04T03:23+00:00"
+"actualizado": "2026-12-04T04:08+00:00"
 },
 {
 "id": "NBA|POR|UTA|2026-12-03|Utah Jazz +10.5",
@@ -153,9 +371,9 @@
 "304",
 "2026-12-03"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.91,
+"marcador": "70-86",
 "guardado": "2026-12-04T01:19+00:00",
 "actualizado": "2026-12-04T01:19+00:00"
 },
@@ -185,9 +403,9 @@
 "149",
 "2026-12-03"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "62-80",
 "guardado": "2026-12-03T16:20+00:00",
 "actualizado": "2026-12-03T23:34+00:00"
 },
@@ -217,9 +435,9 @@
 "265",
 "2026-12-03"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.91,
+"marcador": "84-69",
 "guardado": "2026-12-03T23:34+00:00",
 "actualizado": "2026-12-03T23:34+00:00"
 },
