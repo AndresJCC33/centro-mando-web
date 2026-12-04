@@ -1211,5 +1211,89 @@
 -1.796,
 "Salisbury",
 "Reino Unido"
+],
+"Gelsenkirchen|Germany": [
+51.505,
+7.097,
+"Gelsenkirchen",
+"Alemania"
+],
+"Cremona|Italy": [
+45.133,
+10.021,
+"Cremona",
+"Italia"
+],
+"Avellino|Italy": [
+40.915,
+14.791,
+"Avellino",
+"Italia"
+],
+"Preston|England": [
+53.763,
+-2.705,
+"Preston",
+"Reino Unido"
+],
+"Birkenhead|England": [
+53.393,
+-3.015,
+"Birkenhead",
+"Reino Unido"
+],
+"Walsall|England": [
+52.585,
+-1.984,
+"Walsall",
+"Reino Unido"
+],
+"Encamp|Andorra": [
+42.535,
+1.58,
+"Encamp",
+"Andorra"
+],
+"Santa Cruz de Tenerife|Spain": [
+28.468,
+-16.255,
+"Santa Cruz de Tenerife",
+"España"
+],
+"Risskov|Denmark": [
+56.197,
+10.248,
+"Risskov",
+"Dinamarca"
+],
+"Farum|Denmark": [
+55.809,
+12.361,
+"Farum",
+"Dinamarca"
+],
+"Tripoli|Greece": [
+37.51,
+22.379,
+"Trípoli",
+"Grecia"
+],
+"Peterborough|England": [
+52.574,
+-0.248,
+"Peterborough",
+"Reino Unido"
+],
+"Aberdeen|Scotland": [
+57.144,
+-2.098,
+"Aberdeen",
+"Reino Unido"
+],
+"Motherwell|Scotland": [
+55.789,
+-3.992,
+"Motherwell",
+"Reino Unido"
 ]
 }
