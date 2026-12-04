@@ -1295,5 +1295,65 @@
 -3.992,
 "Motherwell",
 "Reino Unido"
+],
+"Bilbao|Spain": [
+43.263,
+-2.925,
+"Bilbao",
+"España"
+],
+"Spiesen-Elversberg|Germany": [
+49.317,
+7.133,
+"Spiesen-Elversberg",
+"Alemania"
+],
+"Verona|Italy": [
+45.439,
+10.994,
+"Verona",
+"Italia"
+],
+"Den Haag|Netherlands": [
+-31.344,
+26.555,
+"Den Haag",
+"Sudáfrica"
+],
+"Amadora|Portugal": [
+38.754,
+-9.231,
+"Amadora",
+"Portugal"
+],
+"Vila do Conde|Portugal": [
+41.353,
+-8.745,
+"Vila do Conde",
+"Portugal"
+],
+"Trabzon|Türkiye": [
+41.005,
+39.727,
+"Trebisonda",
+"Turquía"
+],
+"Crewe|England": [
+53.098,
+-2.442,
+"Crewe",
+"Reino Unido"
+],
+"Castellón|Spain": [
+39.986,
+-0.049,
+"Castellón de la Plana",
+"España"
+],
+"Maracaibo|Venezuela": [
+10.642,
+-71.611,
+"Maracaibo",
+"Venezuela"
 ]
 }
