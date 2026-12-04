@@ -1415,5 +1415,23 @@
 22.935,
 "Salónica",
 "Grecia"
+],
+"Milano|Italy": [
+42.782,
+12.598,
+"Milano",
+"Italia"
+],
+"Marseille|France": [
+43.297,
+5.381,
+"Marsella",
+"Francia"
+],
+"Girona|Spain": [
+41.983,
+2.825,
+"Girona",
+"España"
 ]
 }
