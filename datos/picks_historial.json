@@ -1,37 +1,6 @@
 {
 "picks": [
 {
-"id": "NCAAF|Georgia|Texas|2026-12-05|Texas Longhorns",
-"juego": "NCAAF|Georgia|Texas|2026-12-05",
-"deporte": "NCAAF",
-"liga": "NCAAF",
-"inicio": "2026-12-05T17:00-04:00",
-"sin_hora": false,
-"partido": "Texas Longhorns @ Georgia Bulldogs",
-"local": "Georgia Bulldogs",
-"visita": "Texas Longhorns",
-"apuesta": "Texas Longhorns",
-"casa": "Unibet (SE)",
-"cuota": 4.0,
-"p": 0.2589,
-"ev": 0.0357,
-"meta": {
-"m": "ml",
-"lado": "v"
-},
-"res": [
-"NCAAF",
-"Georgia",
-"Texas",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-03T23:34+00:00",
-"actualizado": "2026-12-03T23:34+00:00"
-},
-{
 "id": "NCAAF|Miami|Wake Forest Demon|2026-12-05|Under 57.5",
 "juego": "NCAAF|Miami|Wake Forest Demon|2026-12-05",
 "deporte": "NCAAF",
@@ -61,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T23:34+00:00",
-"actualizado": "2026-12-03T23:34+00:00"
+"actualizado": "2026-12-04T01:19+00:00"
 },
 {
 "id": "NCAAF|Utah|Texas Tech Red|2026-12-04|Under 61.5",
@@ -93,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-03T23:34+00:00"
+"actualizado": "2026-12-04T01:19+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
@@ -107,9 +76,9 @@
 "visita": "West Ham United",
 "apuesta": "Sheffield United",
 "casa": "LeoVegas (SE)",
-"cuota": 3.15,
-"p": 0.3355,
-"ev": 0.0568,
+"cuota": 3.2,
+"p": 0.3357,
+"ev": 0.0741,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -124,7 +93,71 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T14:15+00:00",
-"actualizado": "2026-12-03T23:34+00:00"
+"actualizado": "2026-12-04T01:19+00:00"
+},
+{
+"id": "NBA|POR|UTA|2026-12-03|Utah Jazz +10.5",
+"juego": "NBA|POR|UTA|2026-12-03",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-12-03T23:00-04:00",
+"sin_hora": false,
+"partido": "Utah Jazz @ Portland Trail Blazers",
+"local": "Portland Trail Blazers",
+"visita": "Utah Jazz",
+"apuesta": "Utah Jazz +10.5",
+"casa": "1xBet",
+"cuota": 1.95,
+"p": 0.5471,
+"ev": 0.0669,
+"meta": {
+"m": "hcp",
+"lado": "v",
+"linea": -10.5
+},
+"res": [
+"NBA",
+"POR",
+"UTA",
+"2026-12-03"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T01:19+00:00",
+"actualizado": "2026-12-04T01:19+00:00"
+},
+{
+"id": "NCAAB|Southern Utah|Idaho State|2026-12-03|Over 149.5",
+"juego": "NCAAB|Southern Utah|Idaho State|2026-12-03",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-03T21:30-04:00",
+"sin_hora": false,
+"partido": "Idaho State Bengals @ Southern Utah Thunderbirds",
+"local": "Southern Utah Thunderbirds",
+"visita": "Idaho State Bengals",
+"apuesta": "Over 149.5",
+"casa": "BetAnything",
+"cuota": 1.91,
+"p": 0.5447,
+"ev": 0.0404,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 149.5
+},
+"res": [
+"NCAAB",
+"253",
+"304",
+"2026-12-03"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T01:19+00:00",
+"actualizado": "2026-12-04T01:19+00:00"
 },
 {
 "id": "NCAAB|Northern Arizona|Montana|2026-12-03|Northern Arizona Lumberjacks -1",
