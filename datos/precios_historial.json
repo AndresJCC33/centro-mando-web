@@ -443,12 +443,12 @@
 "ventaja": 0.0707,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-03T12:06-04:00",
-"p_cierre": 0.249,
-"clv": 0.0707,
+"p_cierre": 0.2452,
+"clv": 0.0544,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T17:36-04:00"
+"foto_cierre": "2026-12-04T18:39-04:00"
 },
 {
 "id": "a6378d2226c38068085412dcfe6ed2c9|Celta Vigo",
@@ -1042,12 +1042,12 @@
 "ventaja": 0.0445,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-04T16:28-04:00",
-"p_cierre": 0.4748,
-"clv": 0.0446,
+"p_cierre": 0.4881,
+"clv": 0.0738,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T17:36-04:00"
+"foto_cierre": "2026-12-04T18:39-04:00"
 },
 {
 "id": "218a62ec819ad6431dd5dc200d9159ff|San Jose Sharks",
