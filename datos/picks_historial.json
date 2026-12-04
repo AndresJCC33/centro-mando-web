@@ -13,8 +13,8 @@
 "apuesta": "Philadelphia Flyers +1.5",
 "casa": "William Hill",
 "cuota": 1.8,
-"p": 0.5734,
-"ev": 0.0321,
+"p": 0.5756,
+"ev": 0.0361,
 "meta": {
 "m": "hcp",
 "lado": "v",
@@ -30,38 +30,70 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T22:58+00:00"
+"actualizado": "2026-12-04T23:47+00:00"
 },
 {
-"id": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05|PSV Eindhoven",
-"juego": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05",
-"deporte": "Fútbol",
-"liga": "Países Bajos · Eredivisie",
-"inicio": "2026-12-05T15:00-04:00",
+"id": "NCAAF|UTSA|North Texas Mean|2026-12-05|Over 57",
+"juego": "NCAAF|UTSA|North Texas Mean|2026-12-05",
+"deporte": "NCAAF",
+"liga": "NCAAF",
+"inicio": "2026-12-05T21:00-04:00",
 "sin_hora": false,
-"partido": "PSV Eindhoven @ AZ Alkmaar",
-"local": "AZ Alkmaar",
-"visita": "PSV Eindhoven",
-"apuesta": "PSV Eindhoven",
-"casa": "Nordic Bet",
-"cuota": 2.48,
-"p": 0.4248,
-"ev": 0.0534,
+"partido": "North Texas Mean Green @ UTSA Roadrunners",
+"local": "UTSA Roadrunners",
+"visita": "North Texas Mean Green",
+"apuesta": "Over 57",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5499,
+"ev": 0.0503,
 "meta": {
-"m": "1x2",
-"lado": "v"
+"m": "tot",
+"lado": "o",
+"linea": 57.0
 },
 "res": [
-"F",
-"AZ Alkmaar",
-"PSV Eindhoven",
+"NCAAF",
+"UTSA",
+"North Texas",
 "2026-12-05"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T22:58+00:00"
+"guardado": "2026-12-04T23:47+00:00",
+"actualizado": "2026-12-04T23:47+00:00"
+},
+{
+"id": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05|Empate",
+"juego": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Premier League",
+"inicio": "2026-12-05T13:30-04:00",
+"sin_hora": false,
+"partido": "Brighton and Hove Albion @ Nottingham Forest",
+"local": "Nottingham Forest",
+"visita": "Brighton and Hove Albion",
+"apuesta": "Empate",
+"casa": "Unibet (SE)",
+"cuota": 3.55,
+"p": 0.2921,
+"ev": 0.037,
+"meta": {
+"m": "1x2",
+"lado": "e"
+},
+"res": [
+"F",
+"Nott'm Forest",
+"Brighton",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T23:47+00:00",
+"actualizado": "2026-12-04T23:47+00:00"
 },
 {
 "id": "NCAAF|Miami|Wake Forest Demon|2026-12-05|Under 57.5",
@@ -93,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T21:43+00:00",
-"actualizado": "2026-12-04T22:58+00:00"
+"actualizado": "2026-12-04T23:47+00:00"
 },
 {
 "id": "F|Augsburg|1. FC Köln|2026-12-05|Augsburg",
@@ -108,8 +140,8 @@
 "apuesta": "Augsburg",
 "casa": "1xBet",
 "cuota": 2.12,
-"p": 0.486,
-"ev": 0.0303,
+"p": 0.4898,
+"ev": 0.0384,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -124,7 +156,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T22:58+00:00"
+"actualizado": "2026-12-04T23:47+00:00"
 },
 {
 "id": "F|Union Berlin|Hamburger SV|2026-12-05|Union Berlin",
@@ -155,7 +187,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T22:58+00:00"
+"actualizado": "2026-12-04T23:47+00:00"
 },
 {
 "id": "F|Cerezo Osaka|Mito HollyHock|2026-12-05|Mito HollyHock",
@@ -186,7 +218,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T22:58+00:00"
+"actualizado": "2026-12-04T23:47+00:00"
+},
+{
+"id": "F|V-Varen Nagasaki|Shimizu S Pulse|2026-12-05|V-Varen Nagasaki",
+"juego": "F|V-Varen Nagasaki|Shimizu S Pulse|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Japón · J1 League",
+"inicio": "2026-12-05T02:00-04:00",
+"sin_hora": false,
+"partido": "Shimizu S Pulse @ V-Varen Nagasaki",
+"local": "V-Varen Nagasaki",
+"visita": "Shimizu S Pulse",
+"apuesta": "V-Varen Nagasaki",
+"casa": "BetAnything",
+"cuota": 2.96,
+"p": 0.3513,
+"ev": 0.0397,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"V-Varen Nagasaki",
+"Shimizu S-Pulse",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T23:47+00:00",
+"actualizado": "2026-12-04T23:47+00:00"
 },
 {
 "id": "NCAAB|Fairfield|Manhattan|2026-12-04|Fairfield Stags -8",
@@ -218,7 +281,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T21:43+00:00",
-"actualizado": "2026-12-04T22:58+00:00"
+"actualizado": "2026-12-04T23:47+00:00"
+},
+{
+"id": "NCAAB|Siena|Merrimack|2026-12-04|Siena Saints -4.5",
+"juego": "NCAAB|Siena|Merrimack|2026-12-04",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-04T20:00-04:00",
+"sin_hora": false,
+"partido": "Merrimack Warriors @ Siena Saints",
+"local": "Siena Saints",
+"visita": "Merrimack Warriors",
+"apuesta": "Siena Saints -4.5",
+"casa": "William Hill",
+"cuota": 2.0,
+"p": 0.5268,
+"ev": 0.0536,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -4.5
+},
+"res": [
+"NCAAB",
+"2561",
+"2771",
+"2026-12-04"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T23:47+00:00",
+"actualizado": "2026-12-04T23:47+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
