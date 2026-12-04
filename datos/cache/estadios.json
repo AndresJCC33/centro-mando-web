@@ -1433,5 +1433,23 @@
 2.825,
 "Girona",
 "España"
+],
+"Denver|USA": [
+39.739,
+-104.985,
+"Denver",
+"Estados Unidos"
+],
+"Foxborough|USA": [
+42.065,
+-71.248,
+"Foxborough",
+"Estados Unidos"
+],
+"Vila Nova de Famalicão|Portugal": [
+41.408,
+-8.52,
+"Vila Nova de Famalicão",
+"Portugal"
 ]
 }
