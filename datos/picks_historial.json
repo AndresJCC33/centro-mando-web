@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
 "id": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05|Empate",
@@ -43,9 +43,9 @@
 "visita": "Brighton and Hove Albion",
 "apuesta": "Empate",
 "casa": "Unibet (SE)",
-"cuota": 3.7,
-"p": 0.2879,
-"ev": 0.0652,
+"cuota": 3.65,
+"p": 0.2881,
+"ev": 0.0515,
 "meta": {
 "m": "1x2",
 "lado": "e"
@@ -60,7 +60,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
 "id": "F|Aston Villa|Crystal Palace|2026-12-05|Menos de 3 goles",
@@ -75,8 +75,8 @@
 "apuesta": "Menos de 3 goles",
 "casa": "BetAnything",
 "cuota": 2.07,
-"p": 0.5033,
-"ev": 0.0419,
+"p": 0.5012,
+"ev": 0.0374,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -92,7 +92,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
 "id": "F|Wolverhampton Wanderers|Southampton|2026-12-05|Southampton",
@@ -105,10 +105,10 @@
 "local": "Wolverhampton Wanderers",
 "visita": "Southampton",
 "apuesta": "Southampton",
-"casa": "LeoVegas (SE)",
-"cuota": 4.25,
-"p": 0.2588,
-"ev": 0.0999,
+"casa": "Nordic Bet",
+"cuota": 4.26,
+"p": 0.251,
+"ev": 0.0694,
 "meta": {
 "m": "1x2",
 "lado": "v"
@@ -123,7 +123,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
 "id": "F|Augsburg|1. FC Köln|2026-12-05|Augsburg",
@@ -138,8 +138,8 @@
 "apuesta": "Augsburg",
 "casa": "1xBet",
 "cuota": 2.12,
-"p": 0.4878,
-"ev": 0.0341,
+"p": 0.486,
+"ev": 0.0303,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -154,7 +154,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"actualizado": "2026-12-04T17:53+00:00"
+},
+{
+"id": "F|SC Freiburg|TSG Hoffenheim|2026-12-05|SC Freiburg",
+"juego": "F|SC Freiburg|TSG Hoffenheim|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Alemania · Bundesliga",
+"inicio": "2026-12-05T10:30-04:00",
+"sin_hora": false,
+"partido": "TSG Hoffenheim @ SC Freiburg",
+"local": "SC Freiburg",
+"visita": "TSG Hoffenheim",
+"apuesta": "SC Freiburg",
+"casa": "1xBet",
+"cuota": 1.95,
+"p": 0.5277,
+"ev": 0.0302,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Freiburg",
+"Hoffenheim",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-04T17:53+00:00",
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
 "id": "F|Cerezo Osaka|Mito HollyHock|2026-12-05|Mito HollyHock",
@@ -169,8 +200,8 @@
 "apuesta": "Mito HollyHock",
 "casa": "LeoVegas (SE)",
 "cuota": 4.25,
-"p": 0.2531,
-"ev": 0.0756,
+"p": 0.2508,
+"ev": 0.0657,
 "meta": {
 "m": "1x2",
 "lado": "v"
@@ -185,7 +216,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
 "id": "F|V-Varen Nagasaki|Shimizu S Pulse|2026-12-05|V-Varen Nagasaki",
@@ -200,8 +231,8 @@
 "apuesta": "V-Varen Nagasaki",
 "casa": "BetAnything",
 "cuota": 2.86,
-"p": 0.3632,
-"ev": 0.0387,
+"p": 0.3621,
+"ev": 0.0356,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -216,263 +247,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
-"id": "NCAAB|Loyola Marymount|Hawai'i Rainbow|2026-12-04|Loyola Marymount Lions -3.5",
-"juego": "NCAAB|Loyola Marymount|Hawai'i Rainbow|2026-12-04",
+"id": "NCAAB|Fairfield|Manhattan|2026-12-04|Fairfield Stags -8",
+"juego": "NCAAB|Fairfield|Manhattan|2026-12-04",
 "deporte": "NCAAB",
 "liga": "NCAAB",
-"inicio": "2026-12-04T23:00-04:00",
+"inicio": "2026-12-04T20:00-04:00",
 "sin_hora": false,
-"partido": "Hawai'i Rainbow Warriors @ Loyola Marymount Lions",
-"local": "Loyola Marymount Lions",
-"visita": "Hawai'i Rainbow Warriors",
-"apuesta": "Loyola Marymount Lions -3.5",
+"partido": "Manhattan Jaspers @ Fairfield Stags",
+"local": "Fairfield Stags",
+"visita": "Manhattan Jaspers",
+"apuesta": "Fairfield Stags -8",
 "casa": "MyBookie.ag",
 "cuota": 1.91,
-"p": 0.5406,
-"ev": 0.0325,
+"p": 0.542,
+"ev": 0.0352,
 "meta": {
 "m": "hcp",
 "lado": "l",
-"linea": -3.5
+"linea": -8.0
 },
 "res": [
 "NCAAB",
-"2351",
-"62",
+"2217",
+"2363",
 "2026-12-04"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
-},
-{
-"id": "NHL|St Louis|Chicago|2026-12-04|Chicago Blackhawks +1.5",
-"juego": "NHL|St Louis|Chicago|2026-12-04",
-"deporte": "NHL",
-"liga": "NHL",
-"inicio": "2026-12-04T21:10-04:00",
-"sin_hora": false,
-"partido": "Chicago Blackhawks @ St Louis Blues",
-"local": "St Louis Blues",
-"visita": "Chicago Blackhawks",
-"apuesta": "Chicago Blackhawks +1.5",
-"casa": "William Hill",
-"cuota": 2.0,
-"p": 0.5204,
-"ev": 0.0407,
-"meta": {
-"m": "hcp",
-"lado": "v",
-"linea": -1.5
-},
-"res": [
-"NHL",
-"STL",
-"CHI",
-"2026-12-04"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
-},
-{
-"id": "NCAAF|Utah|Texas Tech Red|2026-12-04|Under 61.5",
-"juego": "NCAAF|Utah|Texas Tech Red|2026-12-04",
-"deporte": "NCAAF",
-"liga": "NCAAF",
-"inicio": "2026-12-04T21:00-04:00",
-"sin_hora": false,
-"partido": "Texas Tech Red Raiders @ Utah Utes",
-"local": "Utah Utes",
-"visita": "Texas Tech Red Raiders",
-"apuesta": "Under 61.5",
-"casa": "MyBookie.ag",
-"cuota": 1.91,
-"p": 0.5511,
-"ev": 0.0526,
-"meta": {
-"m": "tot",
-"lado": "u",
-"linea": 61.5
-},
-"res": [
-"NCAAF",
-"Utah",
-"Texas Tech",
-"2026-12-04"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-03T13:12+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
-},
-{
-"id": "NCAAB|Siena|Merrimack|2026-12-04|Siena Saints -4.5",
-"juego": "NCAAB|Siena|Merrimack|2026-12-04",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-04T20:00-04:00",
-"sin_hora": false,
-"partido": "Merrimack Warriors @ Siena Saints",
-"local": "Siena Saints",
-"visita": "Merrimack Warriors",
-"apuesta": "Siena Saints -4.5",
-"casa": "Unibet (SE)",
-"cuota": 1.92,
-"p": 0.5433,
-"ev": 0.0431,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -4.5
-},
-"res": [
-"NCAAB",
-"2561",
-"2771",
-"2026-12-04"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
-},
-{
-"id": "NCAAB|Canisius Golden|Rider|2026-12-04|Canisius Golden Griffins -3.5",
-"juego": "NCAAB|Canisius Golden|Rider|2026-12-04",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-04T20:00-04:00",
-"sin_hora": false,
-"partido": "Rider Broncs @ Canisius Golden Griffins",
-"local": "Canisius Golden Griffins",
-"visita": "Rider Broncs",
-"apuesta": "Canisius Golden Griffins -3.5",
-"casa": "888sport",
-"cuota": 2.0,
-"p": 0.5189,
-"ev": 0.0377,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -3.5
-},
-"res": [
-"NCAAB",
-"2099",
-"2520",
-"2026-12-04"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
-},
-{
-"id": "NCAAB|Duke Blue|Harvard|2026-12-04|Under 141.5",
-"juego": "NCAAB|Duke Blue|Harvard|2026-12-04",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-04T20:00-04:00",
-"sin_hora": false,
-"partido": "Harvard Crimson @ Duke Blue Devils",
-"local": "Duke Blue Devils",
-"visita": "Harvard Crimson",
-"apuesta": "Under 141.5",
-"casa": "Unibet (NL)",
-"cuota": 1.91,
-"p": 0.5394,
-"ev": 0.0303,
-"meta": {
-"m": "tot",
-"lado": "u",
-"linea": 141.5
-},
-"res": [
-"NCAAB",
-"150",
-"108",
-"2026-12-04"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
-},
-{
-"id": "NCAAB|Niagara Purple|Mt. St. Mary's|2026-12-04|Niagara Purple Eagles -2.5",
-"juego": "NCAAB|Niagara Purple|Mt. St. Mary's|2026-12-04",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-04T19:30-04:00",
-"sin_hora": false,
-"partido": "Mt. St. Mary's Mountaineers @ Niagara Purple Eagles",
-"local": "Niagara Purple Eagles",
-"visita": "Mt. St. Mary's Mountaineers",
-"apuesta": "Niagara Purple Eagles -2.5",
-"casa": "Unibet (SE)",
-"cuota": 1.93,
-"p": 0.54,
-"ev": 0.0421,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -2.5
-},
-"res": [
-"NCAAB",
-"315",
-"116",
-"2026-12-04"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
-},
-{
-"id": "NCAAB|Bryant|Brown|2026-12-04|Bryant Bulldogs -2.5",
-"juego": "NCAAB|Bryant|Brown|2026-12-04",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-04T19:00-04:00",
-"sin_hora": false,
-"partido": "Brown Bears @ Bryant Bulldogs",
-"local": "Bryant Bulldogs",
-"visita": "Brown Bears",
-"apuesta": "Bryant Bulldogs -2.5",
-"casa": "Unibet (SE)",
-"cuota": 1.89,
-"p": 0.5458,
-"ev": 0.0316,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -2.5
-},
-"res": [
-"NCAAB",
-"2803",
-"225",
-"2026-12-04"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-04T14:56+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"guardado": "2026-12-04T17:53+00:00",
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
 "id": "F|Sheffield United|West Ham United|2026-12-04|Sheffield United",
@@ -487,8 +294,8 @@
 "apuesta": "Sheffield United",
 "casa": "LeoVegas (SE)",
 "cuota": 3.2,
-"p": 0.3339,
-"ev": 0.0684,
+"p": 0.3317,
+"ev": 0.0615,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -503,7 +310,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-03T14:15+00:00",
-"actualizado": "2026-12-04T16:51+00:00"
+"actualizado": "2026-12-04T17:53+00:00"
 },
 {
 "id": "NBA|POR|UTA|2026-12-03|Utah Jazz +10.5",
