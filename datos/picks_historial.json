@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "NFL|TEN|WAS|2026-12-06|Over 42.5",
@@ -62,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T20:40+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "F|Tottenham Hotspur|Arsenal|2026-12-06|Menos de 2.5 goles",
@@ -94,7 +94,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "F|Elversberg|VfB Stuttgart|2026-12-06|Elversberg",
@@ -125,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "F|Everton|Fulham|2026-12-06|Menos de 2.5 goles",
@@ -157,7 +157,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "F|Lazio|Atalanta BC|2026-12-06|Menos de 3 goles",
@@ -189,7 +189,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "F|Troyes|Lyon|2026-12-06|Troyes",
@@ -220,7 +220,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T20:40+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "F|Newcastle United|Sunderland|2026-12-06|Empate",
@@ -251,7 +251,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T23:24+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "F|CA Osasuna|Elche CF|2026-12-06|Elche CF",
@@ -282,7 +282,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "NCAAB|UCLA|Gonzaga|2026-12-06|UCLA Bruins -1.5",
@@ -314,7 +314,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05|Marshall Thundering Herd -6.5",
@@ -346,7 +346,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T22:37+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "NCAAB|Abilene Christian|South Dakota St|2026-12-05|Abilene Christian Wildcats -1.5",
@@ -378,7 +378,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T23:24+00:00",
-"actualizado": "2026-12-05T23:24+00:00"
+"actualizado": "2026-12-05T23:28+00:00"
 },
 {
 "id": "NCAAB|DePaul Blue|SMU|2026-12-05|Over 143.5",
@@ -470,9 +470,9 @@
 "2172",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.0,
+"marcador": "58-56",
 "guardado": "2026-12-05T18:40+00:00",
 "actualizado": "2026-12-05T20:40+00:00"
 },
@@ -502,9 +502,9 @@
 "16",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.89,
+"marcador": "86-59",
 "guardado": "2026-12-05T19:46+00:00",
 "actualizado": "2026-12-05T20:40+00:00"
 },
@@ -534,9 +534,9 @@
 "2747",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "74-70",
 "guardado": "2026-12-05T20:40+00:00",
 "actualizado": "2026-12-05T20:40+00:00"
 },

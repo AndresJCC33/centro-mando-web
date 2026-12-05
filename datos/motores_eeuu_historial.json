@@ -237,8 +237,8 @@
 "p_final": 0.2592,
 "pts_local": 19.3,
 "pts_visita": 26.3,
-"marcador": null,
-"gano_local": null
+"marcador": "16-17",
+"gano_local": false
 },
 {
 "id": "NCAAF|Miami|Wake Forest|2026-12-05",
@@ -252,8 +252,8 @@
 "p_final": 0.5904,
 "pts_local": 25.8,
 "pts_visita": 26.3,
-"marcador": null,
-"gano_local": null
+"marcador": "31-34",
+"gano_local": false
 },
 {
 "id": "NCAAF|Georgia|Texas|2026-12-05",
@@ -292,7 +292,7 @@
 "partido": "North Texas Mean Green @ UTSA Roadrunners",
 "k_local": "UTSA",
 "k_visita": "North Texas",
-"p_motor": 0.512,
+"p_motor": 0.5117,
 "p_mercado": 0.6383,
 "p_final": 0.6383,
 "pts_local": 32.2,
@@ -2067,8 +2067,8 @@
 "p_final": 0.822,
 "pts_local": 32.0,
 "pts_visita": 17.6,
-"marcador": null,
-"gano_local": null
+"marcador": "17-20",
+"gano_local": false
 },
 {
 "id": "NCAAF|Georgia Southern|Louisiana Tech|2026-12-04",
@@ -2082,8 +2082,8 @@
 "p_final": 0.6168,
 "pts_local": 30.1,
 "pts_visita": 22.9,
-"marcador": null,
-"gano_local": null
+"marcador": "41-17",
+"gano_local": true
 },
 {
 "id": "NCAAF|Boise State|San Diego State|2026-12-04",
@@ -2097,8 +2097,8 @@
 "p_final": 0.8753,
 "pts_local": 36.9,
 "pts_visita": 19.4,
-"marcador": null,
-"gano_local": null
+"marcador": "28-17",
+"gano_local": true
 },
 {
 "id": "NCAAF|Utah|Texas Tech|2026-12-04",
@@ -2112,8 +2112,8 @@
 "p_final": 0.5066,
 "pts_local": 28.2,
 "pts_visita": 25.0,
-"marcador": null,
-"gano_local": null
+"marcador": "34-33",
+"gano_local": true
 },
 {
 "id": "NCAAF|New Mexico|North Dakota State|2026-12-04",
@@ -2127,8 +2127,8 @@
 "p_final": 0.763,
 "pts_local": 28.2,
 "pts_visita": 19.6,
-"marcador": null,
-"gano_local": null
+"marcador": "30-27",
+"gano_local": true
 },
 {
 "id": "NCAAB|2099|2520|2026-12-04",
