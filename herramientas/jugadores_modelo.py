@@ -711,6 +711,10 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False, plan
                 if decision:
                     sev = "baja"
                     motivo = "está disponible: no jugó por decisión del técnico"
+                elif racha >= 3 and sev == "alta" and L.dep != "Fútbol":
+                    # 3 o más seguidos sin jugar: el equipo ya juega sin él y el mercado ya lo descuenta; no frena picks
+                    sev = "media"
+                    motivo = (motivo + "; " if motivo else "") + f"lleva {racha} sin jugar: ya está descontado en la línea"
                 cuando = f"los últimos {racha}" if dos else "el último partido"
                 out.append({"nombre": x["nombre"], "pos": papel, "clave": True, "impacto": txt, "fuente": "boxscore", "sev": sev,
                             "estado": (("Suplente sin jugar en " if L.dep == "Fútbol" else "Sin minutos en ") + cuando) if decision
