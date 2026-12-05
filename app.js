@@ -1146,6 +1146,41 @@
     'Turquía': '🇹🇷', 'Portugal': '🇵🇹', 'Escocia': '🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'Suiza': '🇨🇭', 'Polonia': '🇵🇱', 'Arabia Saudita': '🇸🇦',
     'Champions League': '🇪🇺', 'Europa League': '🇪🇺', 'Conference League': '🇪🇺', NFL: '🇺🇸', NBA: '🇺🇸', NCAAB: '🇺🇸', NCAAF: '🇺🇸', NHL: '🇺🇸', LVBP: '🇻🇪' };
   const bandera = (liga) => BANDERA[liga.split(' · ')[0]] || BANDERA[liga] || '';
+  // escudos de ESPN (datos/logos.json, lo arma mercado.py); si no hay o no carga, queda la bandera
+  let LG = null;
+  const escudoImg = (url, cls) => {
+    const i = el('img', cls);
+    i.src = url; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
+    return i;
+  };
+  const marcaLiga = (liga) => {
+    const u = LG && LG.ligas ? LG.ligas[liga] : null;
+    const b = bandera(liga);
+    if (!u) return el('span', 'an-bandera', b);
+    const i = escudoImg(u, 'escudo escudo-liga');
+    i.addEventListener('error', () => i.replaceWith(el('span', 'an-bandera', b)));
+    return i;
+  };
+  const escudoEq = (nombre) => {
+    const u = LG && LG.equipos ? LG.equipos[nombre] : null;
+    if (!u) return null;
+    const i = escudoImg(u, 'escudo escudo-eq');
+    i.addEventListener('error', () => i.remove());
+    return i;
+  };
+  // «Visita @ Local» con sus escudos
+  const partidoConEscudos = (visita, local) => {
+    const f = document.createDocumentFragment();
+    for (const [n, sep] of [[visita, ' @ '], [local, '']]) {
+      const w = el('span', 'eq-nombre');
+      const e = escudoEq(n);
+      if (e) w.append(e);
+      w.append(document.createTextNode(n));
+      f.append(w);
+      if (sep) f.append(document.createTextNode(sep));
+    }
+    return f;
+  };
   const yaEmpezoG = (g) => g.en_juego || (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) < new Date();
   const filaJuego = (g) => {
     const d = el('details', 'an-juego' + (g.apostar ? ' verde' : ''));
@@ -1153,7 +1188,13 @@
     const s = el('summary', 'an-row');
     s.append(el('span', 'an-hora', g.sin_hora ? '—' : new Date(g.inicio).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })));
     const eq = el('span', 'an-equipos');
-    eq.append(el('span', g.favorito === g.local ? 'fav' : '', g.local), el('span', g.favorito === g.visita ? 'fav' : '', g.visita));
+    for (const n of [g.local, g.visita]) {
+      const w = el('span', g.favorito === n ? 'fav' : '');
+      const e = escudoEq(n);
+      if (e) w.append(e);
+      w.append(document.createTextNode(n));
+      eq.append(w);
+    }
     s.append(eq);
     s.append(el('span', 'an-pfav', `${g.favorito === 'Empate' ? 'E ' : ''}${pct0(g.p_fav)}`));
     // la etiqueta dice en qué sección de Picks está el juego (CTF, Batacazo o Pick): un juego va en una sola
@@ -1203,7 +1244,7 @@
       for (const liga of orden) {
         const grupo = el('section', 'an-grupo');
         const cab = el('h3', 'an-grupo-cab');
-        cab.append(el('span', 'an-bandera', bandera(liga)), el('span', '', liga), el('span', 'an-n', String(ligas.get(liga).length)));
+        cab.append(marcaLiga(liga), el('span', '', liga), el('span', 'an-n', String(ligas.get(liga).length)));
         grupo.append(cab);
         for (const g of ligas.get(liga)) grupo.append(filaJuego(g));
         caja.append(grupo);
@@ -1274,7 +1315,8 @@
       const g = (JA && JA.juegos || []).find((y) => y.local === x.local && y.visita === x.visita);
       const res = ['l', 'v'].flatMap((k) => x[k].bajas.filter((b) => b.sev === 'alta').map((b) => `${b.nombre} (${b.estado.toLowerCase()})`));
       const ojo = ['l', 'v'].flatMap((k) => x[k].bajas.filter((b) => b.sev === 'media').map((b) => `${b.nombre} (${b.estado.toLowerCase()})`));
-      cen.append(el('span', 'mk-partido', `${bandera(x.liga)} ${x.visita} @ ${x.local}`),
+      const mp = el('span', 'mk-partido'); mp.append(marcaLiga(x.liga), partidoConEscudos(x.visita, x.local));
+      cen.append(mp,
         el('span', 'mk-det', (res.length ? res : ojo).slice(0, 3).join(' · ') + ((res.length ? res : ojo).length > 3 ? ` y ${(res.length ? res : ojo).length - 3} más` : '')));
       s2.append(cen);
       const et = el('span', 'mk-etqs');
@@ -2033,7 +2075,8 @@
     const g = (JA && JA.juegos || []).find((x) => x.local === (j.n_local || j.local) && x.visita === (j.n_visita || j.visita));
     s.append(el('span', 'an-hora', new Date(j.inicio).toLocaleString('es-VE', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })));
     const cen = el('span', 'mk-cen');
-    cen.append(el('span', 'mk-partido', `${bandera(j.liga)} ${j.n_visita || j.visita} @ ${j.n_local || j.local}`), el('span', 'mk-det', detalle));
+    const mp = el('span', 'mk-partido'); mp.append(marcaLiga(j.liga), partidoConEscudos(j.n_visita || j.visita, j.n_local || j.local));
+    cen.append(mp, el('span', 'mk-det', detalle));
     s.append(cen);
     const etq = [];
     if (j.volteo) etq.push(['Cambió el favorito', 'alerta']);
@@ -2145,14 +2188,15 @@
   };
   const cabTarjeta = (c, x) => {
     const cab = el('div', 'pk-cab');
-    cab.append(el('span', '', `${bandera(x.liga)} ${x.liga}`), el('span', '', x.sin_hora ? F.dia(String(x.inicio).slice(0, 10)) : hora_(x.inicio)));
+    const lg = el('span', 'pk-liga'); lg.append(marcaLiga(x.liga), document.createTextNode(x.liga));
+    cab.append(lg, el('span', '', x.sin_hora ? F.dia(String(x.inicio).slice(0, 10)) : hora_(x.inicio)));
     c.append(cab);
   };
   const tarjetaPD = (x) => {
     const c = el('article', 'pk pk-' + x.cat);
     cabTarjeta(c, x);
     const pt = el('div', 'pk-partido');
-    pt.append(document.createTextNode(`${x.visita} @ ${x.local} `), el('span', 'pk-tipo', tipoEtq(x)));
+    pt.append(partidoConEscudos(x.visita, x.local), document.createTextNode(' '), el('span', 'pk-tipo', tipoEtq(x)));
     c.append(pt);
     c.append(el('div', 'pk-sel', x.apuesta));
     c.append(cifrasPick(x.cuota, x.casa, x.p, x.ev));
@@ -2170,7 +2214,7 @@
     const m = g.mejor;
     const c = el('article', 'pk');
     cabTarjeta(c, g);
-    c.append(el('div', 'pk-partido', `${g.visita} @ ${g.local}`));
+    const pt = el('div', 'pk-partido'); pt.append(partidoConEscudos(g.visita, g.local)); c.append(pt);
     c.append(el('div', 'pk-sel', m.apuesta));
     c.append(cifrasPick(m.cuota, m.casa, m.p, m.ev));
     c.append(el('p', 'pk-espera', esperado(m.p)));
@@ -2826,9 +2870,10 @@
 
   const leer = leerJSON;
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
-    leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd]) => {
+    leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg]) => {
       PD = pd;
+      LG = lg;
       PRS = prs;
       CL = cl;
       JA = ja;

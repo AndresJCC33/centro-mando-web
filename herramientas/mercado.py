@@ -24,6 +24,7 @@ from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 SALIDA = os.path.join(DATOS, "mercado.json")
 RESULTADOS = os.path.join(DATOS, "resultados.json")   # marcadores finales (todos los deportes de ESPN)
+LOGOS = os.path.join(DATOS, "logos.json")                # escudos de ligas y equipos (de ESPN) para la página
 ENLACES = os.path.join(DATOS, "espn_enlaces.json")    # evento de ESPN -> nuestros nombres (para calificar y para jugadores)
 GRUPOS = {"basketball/mens-college-basketball": "&groups=50", "football/college-football": "&groups=80"}
 FOTOS = os.path.join(DATOS, "mercado_fotos.json")
@@ -301,6 +302,12 @@ def correr():
         enlaces = json.load(open(ENLACES, encoding="utf-8"))
     except (OSError, ValueError):
         enlaces = {}
+    try:
+        logos = json.load(open(LOGOS, encoding="utf-8"))
+    except (OSError, ValueError):
+        logos = {}
+    logos.setdefault("ligas", {})
+    logos.setdefault("equipos", {})
     juegos, avisos = [], []
     for ruta, (dep, liga) in RUTAS.items():
         vistos = set()
@@ -311,10 +318,20 @@ def correr():
             except Exception as e:  # noqa: BLE001
                 avisos.append(f"{liga} {f}: {type(e).__name__}")
                 continue
+            lg = ((d.get("leagues") or [{}])[0] or {}).get("logos") or []
+            href = next((x.get("href") for x in lg if "dark" in (x.get("rel") or [])), None) or (lg[0].get("href") if lg else None)
+            if href:
+                logos["ligas"][liga] = href
             for ev in d.get("events", []):
                 if ev["id"] in vistos:
                     continue
                 vistos.add(ev["id"])
+                escudo = {}
+                for c in ((ev.get("competitions") or [{}])[0] or {}).get("competitors") or []:
+                    t = (c or {}).get("team") or {}
+                    if t.get("logo") and t.get("displayName"):
+                        escudo[t["displayName"]] = t["logo"]
+                        logos["equipos"][t["displayName"]] = t["logo"]
                 r = marcador_final(ev, dep, liga, ruta)
                 if r:
                     r.update({kk: vv for kk, vv in (enlaces.get(ev["id"]) or {}).items() if kk in ("n_local", "n_visita", "invertido")})
@@ -356,6 +373,9 @@ def correr():
                     if n[2]:
                         invertir(j)
                     j["n_local"], j["n_visita"] = n[0], n[1]
+                    for nuestro, de_espn in ((n[0], j["local"]), (n[1], j["visita"])):   # también con el nombre que usa la página
+                        if escudo.get(de_espn):
+                            logos["equipos"][nuestro] = escudo[de_espn]
                     enlaces[j["id"]] = {"n_local": n[0], "n_visita": n[1], "invertido": bool(n[2]), "deporte": dep,
                                         "inicio": j["inicio"], "ruta": ruta, "tl": j["tl"], "tv": j["tv"]}
                 j["ruta"] = ruta
@@ -377,6 +397,8 @@ def correr():
         json.dump(doc, fh, ensure_ascii=False, separators=(",", ":"))
     with open(FOTOS, "w", encoding="utf-8") as fh:
         json.dump(fotos, fh, ensure_ascii=False, separators=(",", ":"))
+    with open(LOGOS, "w", encoding="utf-8") as fh:
+        json.dump(logos, fh, ensure_ascii=False, separators=(",", ":"))
     from collections import Counter
     print("mercado:", len(juegos), "juegos", dict(Counter(j["deporte"] for j in juegos)),
           "| fuertes:", sum(j["fuerte"] for j in juegos), "| unidos a la página:", sum("n_local" in j for j in juegos),
