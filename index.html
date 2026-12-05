@@ -8,26 +8,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261205b">
+<link rel="stylesheet" href="estilos.css?v=20261205c">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
   <div class="cancha-fondo" aria-hidden="true"></div>
+  <div class="cancha-logos" id="cancha-logos" aria-hidden="true"></div>
   <div class="ancho cancha-contenido">
     <p class="marca">Centro de Mando</p>
     <h1 id="titular">Cargando la jornada…</h1>
     <div class="portada" id="portada"></div>
     <p class="bajada" id="bajada"></p>
     <div class="deportes" role="group" aria-label="Deporte">
-      <button type="button" data-dep="Todos" aria-pressed="true">Todos</button>
-      <button type="button" data-dep="NBA" aria-pressed="false">NBA</button>
-      <button type="button" data-dep="LVBP" aria-pressed="false">LVBP</button>
-      <button type="button" data-dep="Fútbol" aria-pressed="false">Fútbol</button>
-      <button type="button" data-dep="NCAAB" aria-pressed="false">NCAAB</button>
-      <button type="button" data-dep="NHL" aria-pressed="false">NHL</button>
-      <button type="button" data-dep="NFL" aria-pressed="false">NFL</button>
-      <button type="button" data-dep="NCAAF" aria-pressed="false">NCAAF</button>
-      <button type="button" data-dep="MLB" aria-pressed="false">MLB</button>
+      <button type="button" data-dep="Todos" aria-pressed="true"><span class="dep-ic" aria-hidden="true">🏆</span>Todos</button>
+      <button type="button" data-dep="NBA" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏀</span>NBA</button>
+      <button type="button" data-dep="LVBP" aria-pressed="false"><span class="dep-ic" aria-hidden="true">⚾</span>LVBP</button>
+      <button type="button" data-dep="Fútbol" aria-pressed="false"><span class="dep-ic" aria-hidden="true">⚽</span>Fútbol</button>
+      <button type="button" data-dep="NCAAB" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏀</span>NCAAB</button>
+      <button type="button" data-dep="NHL" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏒</span>NHL</button>
+      <button type="button" data-dep="NFL" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏈</span>NFL</button>
+      <button type="button" data-dep="NCAAF" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏈</span>NCAAF</button>
+      <button type="button" data-dep="MLB" aria-pressed="false"><span class="dep-ic" aria-hidden="true">⚾</span>MLB</button>
     </div>
   </div>
 </header>
@@ -290,6 +291,6 @@
     <p>Esto es un registro de modelos estadísticos, no una recomendación de apuesta. Las cuotas son las del momento en que se tomaron y pueden haber cambiado. Solo para mayores de 18 años: apuesta solo lo que puedas perder.</p>
   </div>
 </footer>
-<script src="app.js?v=20261205b"></script>
+<script src="app.js?v=20261205c"></script>
 </body>
 </html>

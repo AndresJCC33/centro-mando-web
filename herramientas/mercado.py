@@ -322,6 +322,9 @@ def correr():
             href = next((x.get("href") for x in lg if "dark" not in (x.get("rel") or [])), None) or (lg[0].get("href") if lg else None)   # la página los pone sobre un círculo blanco
             if href:
                 logos["ligas"][liga] = href
+            osc = next((x.get("href") for x in lg if "dark" in (x.get("rel") or [])), None)   # para fondo oscuro (cabecera)
+            if osc:
+                logos.setdefault("ligas_osc", {})[liga] = osc
             for ev in d.get("events", []):
                 if ev["id"] in vistos:
                     continue

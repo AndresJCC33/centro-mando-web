@@ -1168,6 +1168,32 @@
     i.addEventListener('error', () => i.remove());
     return i;
   };
+  // cabecera: los escudos reales de la liga elegida (o de las ligas del deporte) sobre la cancha
+  const LIGA_DEP = { NBA: ['NBA'], NFL: ['NFL'], NHL: ['NHL'], NCAAB: ['NCAAB'], NCAAF: ['NCAAF'] };
+  const PRINCIPALES = ['Champions League', 'Inglaterra · Premier League', 'España · LaLiga', 'Italia · Serie A', 'Alemania · Bundesliga', 'Francia · Ligue 1', 'Europa League'];
+  const pintarFondoLiga = () => {
+    const caja = $('#cancha-logos');
+    if (!caja) return;
+    caja.replaceChildren();
+    const url = (l) => (LG && LG.ligas_osc && LG.ligas_osc[l]) || (LG && LG.ligas && LG.ligas[l]) || null;
+    let ls = [];
+    if (fLiga && url(fLiga)) ls = [fLiga];
+    else if (LIGA_DEP[dep]) ls = LIGA_DEP[dep];
+    else if (dep === 'Fútbol' || dep === 'Todos') {
+      // las ligas que juegan hoy o mañana, las grandes primero
+      const hay = new Set((JA && JA.juegos ? JA.juegos : []).filter((g) => (dep === 'Todos' || g.deporte === dep) && !yaEmpezoG(g)).map((g) => g.liga));
+      const orden = [...(dep === 'Todos' ? ['NBA', 'NFL', 'NHL'] : []), ...PRINCIPALES, ...[...hay].sort()];
+      ls = [...new Set(orden)].filter((l) => hay.has(l) && url(l)).slice(0, dep === 'Todos' ? 4 : 3);
+    }
+    ls = ls.filter(url);
+    document.body.classList.toggle('con-logos', ls.length > 0);
+    caja.dataset.n = String(ls.length);
+    for (const l of ls) {
+      const i = escudoImg(url(l), 'cancha-logo');
+      i.addEventListener('error', () => { i.remove(); if (!caja.childElementCount) document.body.classList.remove('con-logos'); });
+      caja.append(i);
+    }
+  };
   // «Visita @ Local» con sus escudos
   const partidoConEscudos = (visita, local) => {
     const f = document.createDocumentFragment();
@@ -2730,7 +2756,7 @@
   // al cambiar el filtro se repinta lo que filtra y, si ya se había bajado, se vuelve al inicio de la pestaña
   const repintarFiltrables = () => {
     preTope = 20;
-    for (const f of [pintarAnalisis, pintarPicks, pintarMercado, pintarBajas, pintarPrecios, pintarCarteleraPrecio]) seguro(f);
+    for (const f of [pintarAnalisis, pintarPicks, pintarMercado, pintarBajas, pintarPrecios, pintarCarteleraPrecio, pintarFondoLiga]) seguro(f);
     pintarFiltros();
     if (window.scrollY > topeContenido()) window.scrollTo({ top: topeContenido() });
   };
@@ -2854,6 +2880,7 @@
     }
     seguro(pintarCarteleraPrecio);
     seguro(pintarPortada);
+    seguro(pintarFondoLiga);
     pintarFiltros();
   };
 

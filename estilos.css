@@ -725,3 +725,15 @@ section, .pk-sec, .mh-tipo-lista, #mh-lista-tit, .an-juego { scroll-margin-top: 
 .indice .pk-saltos .pk-salto { padding: 0.38rem 0.8rem; font-size: 0.82rem; line-height: 1.2; }
 .indice .pk-saltos { padding: 0.1rem 0 0.55rem; align-items: center; }
 .mk-partido .escudo-liga { width: 1.1rem; height: 1.1rem; margin-right: 0.3rem; }
+
+/* Icono de cada deporte en sus botones */
+.deportes button { display: inline-flex; align-items: center; gap: 0.35rem; }
+.dep-ic { font-size: 1.05em; line-height: 1; }
+/* Escudos reales de la liga en la cabecera (en lugar del nombre en contorno) */
+.cancha-logos { position: absolute; inset: 0 0 0 auto; width: min(52%, 30rem); z-index: 0; display: grid; place-items: center; gap: 0.6rem; padding: 1.2rem 1rem; pointer-events: none; opacity: 0.32; }
+.cancha-logos[data-n="2"], .cancha-logos[data-n="3"], .cancha-logos[data-n="4"] { grid-template-columns: repeat(2, 1fr); }
+.cancha-logo { width: 100%; max-height: 11rem; object-fit: contain; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.5)); }
+.cancha-logos[data-n="1"] .cancha-logo { max-height: 15rem; }
+.cancha-contenido { position: relative; z-index: 1; }
+body.con-logos .cancha-fondo::before { content: none; }
+@media (max-width: 640px) { .cancha-logos { width: 58%; opacity: 0.26; } .cancha-logo { max-height: 7rem; } .cancha-logos[data-n="1"] .cancha-logo { max-height: 10rem; } }
