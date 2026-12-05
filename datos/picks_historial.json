@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T12:32+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NFL|MIN|CAR|2026-12-06|Carolina Panthers gana",
@@ -61,7 +61,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NFL|ARI|PHI|2026-12-06|Over 38",
@@ -93,7 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Tottenham Hotspur|Arsenal|2026-12-06|Menos de 2.5 goles",
@@ -125,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Elversberg|VfB Stuttgart|2026-12-06|Elversberg",
@@ -156,7 +156,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Rennes|Brest|2026-12-06|Brest",
@@ -187,7 +187,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Everton|Fulham|2026-12-06|Menos de 2.5 goles",
@@ -219,7 +219,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Lazio|Atalanta BC|2026-12-06|Menos de 3 goles",
@@ -251,7 +251,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Newcastle United|Sunderland|2026-12-06|Empate",
@@ -282,7 +282,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T13:58+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|CA Osasuna|Elche CF|2026-12-06|Elche CF",
@@ -313,7 +313,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NCAAB|UCLA|Gonzaga|2026-12-06|UCLA Bruins -1.5",
@@ -328,8 +328,8 @@
 "apuesta": "UCLA Bruins -1.5",
 "casa": "BetAnything",
 "cuota": 1.91,
-"p": 0.5446,
-"ev": 0.0401,
+"p": 0.5434,
+"ev": 0.0378,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -345,38 +345,71 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
-"id": "NCAAB|Southern Utah|Weber State|2026-12-05|Southern Utah Thunderbirds",
-"juego": "NCAAB|Southern Utah|Weber State|2026-12-05",
+"id": "NCAAB|Howard|Hampton|2026-12-05|Howard Bison -7.5",
+"juego": "NCAAB|Howard|Hampton|2026-12-05",
 "deporte": "NCAAB",
 "liga": "NCAAB",
 "inicio": "2026-12-05T21:30-04:00",
 "sin_hora": false,
-"partido": "Weber State Wildcats @ Southern Utah Thunderbirds",
-"local": "Southern Utah Thunderbirds",
-"visita": "Weber State Wildcats",
-"apuesta": "Southern Utah Thunderbirds",
-"casa": "BetAnything",
-"cuota": 1.61,
-"p": 0.6406,
-"ev": 0.0312,
+"partido": "Hampton Pirates @ Howard Bison",
+"local": "Howard Bison",
+"visita": "Hampton Pirates",
+"apuesta": "Howard Bison -7.5",
+"casa": "888sport",
+"cuota": 2.0,
+"p": 0.5278,
+"ev": 0.0556,
 "meta": {
-"m": "ml",
-"lado": "l"
+"m": "hcp",
+"lado": "l",
+"linea": -7.5
 },
 "res": [
 "NCAAB",
-"253",
-"2692",
+"47",
+"2261",
 "2026-12-05"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
+},
+{
+"id": "NCAAB|Oregon St|Southern Miss Golden|2026-12-05|Over 158",
+"juego": "NCAAB|Oregon St|Southern Miss Golden|2026-12-05",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-05T21:30-04:00",
+"sin_hora": false,
+"partido": "Southern Miss Golden Eagles @ Oregon St Beavers",
+"local": "Oregon St Beavers",
+"visita": "Southern Miss Golden Eagles",
+"apuesta": "Over 158",
+"casa": "BetAnything",
+"cuota": 1.91,
+"p": 0.5393,
+"ev": 0.03,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 158.0
+},
+"res": [
+"NCAAB",
+"204",
+"2572",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NCAAF|UTSA|North Texas Mean|2026-12-05|Over 57",
@@ -408,7 +441,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
+},
+{
+"id": "NCAAB|Northern Arizona|Montana St|2026-12-05|Northern Arizona Lumberjacks +6.5",
+"juego": "NCAAB|Northern Arizona|Montana St|2026-12-05",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-05T21:00-04:00",
+"sin_hora": false,
+"partido": "Montana St Bobcats @ Northern Arizona Lumberjacks",
+"local": "Northern Arizona Lumberjacks",
+"visita": "Montana St Bobcats",
+"apuesta": "Northern Arizona Lumberjacks +6.5",
+"casa": "888sport",
+"cuota": 2.0,
+"p": 0.5285,
+"ev": 0.057,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": 6.5
+},
+"res": [
+"NCAAB",
+"2464",
+"147",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NCAAB|UNC Wilmington|Valparaiso|2026-12-05|Over 154.5",
@@ -440,7 +505,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NCAAB|Abilene Christian|South Dakota St|2026-12-05|Abilene Christian Wildcats -2.5",
@@ -455,8 +520,8 @@
 "apuesta": "Abilene Christian Wildcats -2.5",
 "casa": "888sport",
 "cuota": 2.0,
-"p": 0.5206,
-"ev": 0.0412,
+"p": 0.5196,
+"ev": 0.0392,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -472,7 +537,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NCAAB|Tennessee Tech Golden|Samford|2026-12-05|Tennessee Tech Golden Eagles -8.5",
@@ -486,9 +551,9 @@
 "visita": "Samford Bulldogs",
 "apuesta": "Tennessee Tech Golden Eagles -8.5",
 "casa": "Unibet (SE)",
-"cuota": 1.95,
+"cuota": 1.94,
 "p": 0.5345,
-"ev": 0.0423,
+"ev": 0.037,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -504,71 +569,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
-},
-{
-"id": "NCAAB|Pennsylvania|Temple|2026-12-05|Pennsylvania Quakers +1.5",
-"juego": "NCAAB|Pennsylvania|Temple|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T17:45-04:00",
-"sin_hora": false,
-"partido": "Temple Owls @ Pennsylvania Quakers",
-"local": "Pennsylvania Quakers",
-"visita": "Temple Owls",
-"apuesta": "Pennsylvania Quakers +1.5",
-"casa": "Unibet (SE)",
-"cuota": 2.0,
-"p": 0.5187,
-"ev": 0.0374,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": 1.5
-},
-"res": [
-"NCAAB",
-"219",
-"218",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
-},
-{
-"id": "NCAAB|Mercer|Wofford|2026-12-05|Mercer Bears -5",
-"juego": "NCAAB|Mercer|Wofford|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T17:00-04:00",
-"sin_hora": false,
-"partido": "Wofford Terriers @ Mercer Bears",
-"local": "Mercer Bears",
-"visita": "Wofford Terriers",
-"apuesta": "Mercer Bears -5",
-"casa": "MyBookie.ag",
-"cuota": 1.91,
-"p": 0.5406,
-"ev": 0.0326,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -5.0
-},
-"res": [
-"NCAAB",
-"2382",
-"2747",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NCAAB|Utah Valley|Sacramento St|2026-12-05|Over 153.5",
@@ -600,70 +601,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
-},
-{
-"id": "NCAAB|Oklahoma St|Saint Mary's|2026-12-05|Saint Mary's Gaels",
-"juego": "NCAAB|Oklahoma St|Saint Mary's|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T16:15-04:00",
-"sin_hora": false,
-"partido": "Saint Mary's Gaels @ Oklahoma St Cowboys",
-"local": "Oklahoma St Cowboys",
-"visita": "Saint Mary's Gaels",
-"apuesta": "Saint Mary's Gaels",
-"casa": "Unibet (NL)",
-"cuota": 3.75,
-"p": 0.275,
-"ev": 0.0314,
-"meta": {
-"m": "ml",
-"lado": "v"
-},
-"res": [
-"NCAAB",
-"197",
-"2608",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
-},
-{
-"id": "NCAAB|Pittsburgh|Tarleton State|2026-12-05|Tarleton State Texans +22.5",
-"juego": "NCAAB|Pittsburgh|Tarleton State|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T16:00-04:00",
-"sin_hora": false,
-"partido": "Tarleton State Texans @ Pittsburgh Panthers",
-"local": "Pittsburgh Panthers",
-"visita": "Tarleton State Texans",
-"apuesta": "Tarleton State Texans +22.5",
-"casa": "Unibet (SE)",
-"cuota": 1.93,
-"p": 0.537,
-"ev": 0.0364,
-"meta": {
-"m": "hcp",
-"lado": "v",
-"linea": -22.5
-},
-"res": [
-"NCAAB",
-"221",
-"2627",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Strasbourg|Lorient|2026-12-05|Lorient",
@@ -694,7 +632,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NCAAB|Fort Wayne|Cleveland St|2026-12-05|Fort Wayne Mastodons -5",
@@ -726,38 +664,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
-},
-{
-"id": "NCAAB|East Carolina|Radford|2026-12-05|Radford Highlanders",
-"juego": "NCAAB|East Carolina|Radford|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T15:00-04:00",
-"sin_hora": false,
-"partido": "Radford Highlanders @ East Carolina Pirates",
-"local": "East Carolina Pirates",
-"visita": "Radford Highlanders",
-"apuesta": "Radford Highlanders",
-"casa": "Unibet (NL)",
-"cuota": 2.35,
-"p": 0.4443,
-"ev": 0.0441,
-"meta": {
-"m": "ml",
-"lado": "v"
-},
-"res": [
-"NCAAB",
-"151",
-"2515",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "NCAAB|SE Louisiana|Incarnate Word|2026-12-05|Over 139.5",
@@ -789,7 +696,69 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
+},
+{
+"id": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05|PSV Eindhoven",
+"juego": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Países Bajos · Eredivisie",
+"inicio": "2026-12-05T15:00-04:00",
+"sin_hora": false,
+"partido": "PSV Eindhoven @ AZ Alkmaar",
+"local": "AZ Alkmaar",
+"visita": "PSV Eindhoven",
+"apuesta": "PSV Eindhoven",
+"casa": "BetAnything",
+"cuota": 2.23,
+"p": 0.4631,
+"ev": 0.0327,
+"meta": {
+"m": "1x2",
+"lado": "v"
+},
+"res": [
+"F",
+"AZ Alkmaar",
+"PSV Eindhoven",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
+},
+{
+"id": "NCAAB|Maryland-Eastern Shore|North Carolina A&T|2026-12-05|Maryland-Eastern Shore Hawks",
+"juego": "NCAAB|Maryland-Eastern Shore|North Carolina A&T|2026-12-05",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-05T15:00-04:00",
+"sin_hora": false,
+"partido": "North Carolina A&T Aggies @ Maryland-Eastern Shore Hawks",
+"local": "Maryland-Eastern Shore Hawks",
+"visita": "North Carolina A&T Aggies",
+"apuesta": "Maryland-Eastern Shore Hawks",
+"casa": "Unibet (NL)",
+"cuota": 3.2,
+"p": 0.3328,
+"ev": 0.0648,
+"meta": {
+"m": "ml",
+"lado": "l"
+},
+"res": [
+"NCAAB",
+"2379",
+"2448",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Juve Stabia|Benevento|2026-12-05|Juve Stabia",
@@ -820,7 +789,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
+},
+{
+"id": "NCAAB|VMI|East Tennessee St|2026-12-05|VMI Keydets",
+"juego": "NCAAB|VMI|East Tennessee St|2026-12-05",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-05T14:00-04:00",
+"sin_hora": false,
+"partido": "East Tennessee St Buccaneers @ VMI Keydets",
+"local": "VMI Keydets",
+"visita": "East Tennessee St Buccaneers",
+"apuesta": "VMI Keydets",
+"casa": "Unibet (NL)",
+"cuota": 2.55,
+"p": 0.4044,
+"ev": 0.0312,
+"meta": {
+"m": "ml",
+"lado": "l"
+},
+"res": [
+"NCAAB",
+"2678",
+"2193",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05|Empate",
@@ -835,8 +835,8 @@
 "apuesta": "Empate",
 "casa": "Unibet (SE)",
 "cuota": 3.5,
-"p": 0.2971,
-"ev": 0.04,
+"p": 0.2955,
+"ev": 0.0341,
 "meta": {
 "m": "1x2",
 "lado": "e"
@@ -851,10 +851,10 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T23:47+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
-"id": "NCAAB|St. Bonaventure|Florida Atlantic|2026-12-05|St. Bonaventure Bonnies -7",
+"id": "NCAAB|St. Bonaventure|Florida Atlantic|2026-12-05|St. Bonaventure Bonnies -6.5",
 "juego": "NCAAB|St. Bonaventure|Florida Atlantic|2026-12-05",
 "deporte": "NCAAB",
 "liga": "NCAAB",
@@ -863,15 +863,15 @@
 "partido": "Florida Atlantic Owls @ St. Bonaventure Bonnies",
 "local": "St. Bonaventure Bonnies",
 "visita": "Florida Atlantic Owls",
-"apuesta": "St. Bonaventure Bonnies -7",
+"apuesta": "St. Bonaventure Bonnies -6.5",
 "casa": "MyBookie.ag",
 "cuota": 1.91,
-"p": 0.5411,
-"ev": 0.0336,
+"p": 0.5596,
+"ev": 0.0689,
 "meta": {
 "m": "hcp",
 "lado": "l",
-"linea": -7.0
+"linea": -6.5
 },
 "res": [
 "NCAAB",
@@ -882,75 +882,43 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
-"id": "NCAAB|St. John's Red|Arizona|2026-12-05|St. John's Red Storm -3",
-"juego": "NCAAB|St. John's Red|Arizona|2026-12-05",
+"id": "NCAAB|Florida St|Dayton|2026-12-05|Over 151.5",
+"juego": "NCAAB|Florida St|Dayton|2026-12-05",
 "deporte": "NCAAB",
 "liga": "NCAAB",
 "inicio": "2026-12-05T13:00-04:00",
 "sin_hora": false,
-"partido": "Arizona Wildcats @ St. John's Red Storm",
-"local": "St. John's Red Storm",
-"visita": "Arizona Wildcats",
-"apuesta": "St. John's Red Storm -3",
-"casa": "MyBookie.ag",
-"cuota": 1.91,
-"p": 0.5395,
-"ev": 0.0304,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -3.0
-},
-"res": [
-"NCAAB",
-"2599",
-"12",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
-},
-{
-"id": "NCAAB|Oklahoma|Arizona St Sun|2026-12-05|Over 142.5",
-"juego": "NCAAB|Oklahoma|Arizona St Sun|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T13:00-04:00",
-"sin_hora": false,
-"partido": "Arizona St Sun Devils @ Oklahoma Sooners",
-"local": "Oklahoma Sooners",
-"visita": "Arizona St Sun Devils",
-"apuesta": "Over 142.5",
+"partido": "Dayton Flyers @ Florida St Seminoles",
+"local": "Florida St Seminoles",
+"visita": "Dayton Flyers",
+"apuesta": "Over 151.5",
 "casa": "Unibet (NL)",
 "cuota": 1.93,
-"p": 0.5379,
-"ev": 0.0381,
+"p": 0.5446,
+"ev": 0.051,
 "meta": {
 "m": "tot",
 "lado": "o",
-"linea": 142.5
+"linea": 151.5
 },
 "res": [
 "NCAAB",
-"201",
-"9",
+"52",
+"2168",
 "2026-12-05"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
-"id": "NCAAF|Miami|Wake Forest Demon|2026-12-05|Wake Forest Demon Deacons",
+"id": "NCAAF|Miami|Wake Forest Demon|2026-12-05|Under 59",
 "juego": "NCAAF|Miami|Wake Forest Demon|2026-12-05",
 "deporte": "NCAAF",
 "liga": "NCAAF",
@@ -959,14 +927,15 @@
 "partido": "Wake Forest Demon Deacons @ Miami Hurricanes",
 "local": "Miami Hurricanes",
 "visita": "Wake Forest Demon Deacons",
-"apuesta": "Wake Forest Demon Deacons",
-"casa": "BetAnything",
-"cuota": 2.35,
-"p": 0.4386,
-"ev": 0.0307,
+"apuesta": "Under 59",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5427,
+"ev": 0.0366,
 "meta": {
-"m": "ml",
-"lado": "v"
+"m": "tot",
+"lado": "u",
+"linea": 59.0
 },
 "res": [
 "NCAAF",
@@ -977,8 +946,8 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T15:37+00:00"
+"guardado": "2026-12-05T16:40+00:00",
+"actualizado": "2026-12-05T16:40+00:00"
 },
 {
 "id": "F|AGF Aarhus|Randers FC|2026-12-05|Menos de 3 goles",
@@ -1100,9 +1069,9 @@
 "Mainz",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.23,
+"marcador": "1-3",
 "guardado": "2026-12-05T13:58+00:00",
 "actualizado": "2026-12-05T13:58+00:00"
 },
