@@ -1043,12 +1043,12 @@
 "ventaja": 0.0499,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-02T17:39-04:00",
-"p_cierre": 0.2408,
-"clv": 0.0836,
+"p_cierre": 0.248,
+"clv": 0.116,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T23:43-04:00"
+"foto_cierre": "2026-12-05T00:44-04:00"
 },
 {
 "id": "23fc6dbae30708d768371ade17cb97e7|Nagoya Grampus",
@@ -1068,12 +1068,12 @@
 "ventaja": 0.044,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T17:39-04:00",
-"p_cierre": 0.3276,
-"clv": 0.0971,
+"p_cierre": 0.3153,
+"clv": 0.0559,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-04T23:43-04:00"
+"foto_cierre": "2026-12-05T00:44-04:00"
 },
 {
 "id": "d1c0ca9a5a1ccc50b9529a5b15c2c630|Hawai'i Rainbow Warriors",
