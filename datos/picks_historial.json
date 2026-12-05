@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T23:47+00:00"
+"actualizado": "2026-12-05T00:58+00:00"
 },
 {
 "id": "NCAAF|UTSA|North Texas Mean|2026-12-05|Over 57",
@@ -62,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T23:47+00:00",
-"actualizado": "2026-12-04T23:47+00:00"
+"actualizado": "2026-12-05T00:58+00:00"
 },
 {
 "id": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05|Empate",
@@ -93,7 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T23:47+00:00",
-"actualizado": "2026-12-04T23:47+00:00"
+"actualizado": "2026-12-05T00:58+00:00"
 },
 {
 "id": "NCAAF|Miami|Wake Forest Demon|2026-12-05|Under 57.5",
@@ -108,8 +108,8 @@
 "apuesta": "Under 57.5",
 "casa": "Coolbet",
 "cuota": 1.92,
-"p": 0.5433,
-"ev": 0.0431,
+"p": 0.5367,
+"ev": 0.0304,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -125,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T21:43+00:00",
-"actualizado": "2026-12-04T23:47+00:00"
+"actualizado": "2026-12-05T00:58+00:00"
 },
 {
 "id": "F|Augsburg|1. FC Köln|2026-12-05|Augsburg",
@@ -156,7 +156,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T04:08+00:00",
-"actualizado": "2026-12-04T23:47+00:00"
+"actualizado": "2026-12-05T00:58+00:00"
 },
 {
 "id": "F|Union Berlin|Hamburger SV|2026-12-05|Union Berlin",
@@ -187,7 +187,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T20:42+00:00",
-"actualizado": "2026-12-04T23:47+00:00"
+"actualizado": "2026-12-05T00:58+00:00"
 },
 {
 "id": "F|Cerezo Osaka|Mito HollyHock|2026-12-05|Mito HollyHock",
@@ -218,7 +218,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T11:54+00:00",
-"actualizado": "2026-12-04T23:47+00:00"
+"actualizado": "2026-12-05T00:58+00:00"
 },
 {
 "id": "F|V-Varen Nagasaki|Shimizu S Pulse|2026-12-05|V-Varen Nagasaki",
@@ -249,7 +249,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T23:47+00:00",
-"actualizado": "2026-12-04T23:47+00:00"
+"actualizado": "2026-12-05T00:58+00:00"
 },
 {
 "id": "NCAAB|Fairfield|Manhattan|2026-12-04|Fairfield Stags -8",
