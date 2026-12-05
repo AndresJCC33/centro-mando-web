@@ -636,7 +636,7 @@ def claves(L, h, js):
     return out
 
 
-def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False):
+def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False, plantel=None):
     """Lista de bajas: reporte de lesiones + jugadores clave que no jugaron los últimos partidos + alineación."""
     n = len(js)
     cl = claves(L, h, js)
@@ -680,6 +680,8 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False):
         for pid, (papel, txt) in cl.items():
             if pid in vistos:
                 continue
+            if plantel and str(pid) not in plantel:
+                continue   # ya no está en el equipo (traspaso o cortado): no es una baja
             x = h[pid]
             idx = {i for i, _, _ in x["apar"]}
             if L.dep in AMER and papel == "QB":
@@ -912,6 +914,22 @@ def armar(cache, js, ahora, errores=None):
                 rep[dep] = JD.lesiones(dep)
             except Exception as e:  # noqa: BLE001
                 errores.append(f"lesiones {dep}: {type(e).__name__}")
+    # plantel de hoy (NBA, NFL, NHL: los traspasos pasan en plena temporada)
+    PL = {}
+    for j in js:
+        if j["deporte"] not in ("NBA", "NFL", "NHL"):
+            continue
+        for tid in (j["tl"], j["tv"]):
+            k = (j["ruta"], str(tid))
+            if k in PL:
+                continue
+            try:
+                ids = JD.plantel(j["ruta"], tid)
+                PL[k] = ids if len(ids) >= 10 else None   # un plantel casi vacío es un error de la fuente: no se usa
+            except Exception as e:  # noqa: BLE001
+                PL[k] = None
+                errores.append(f"plantel {j['ruta']} {tid}: {type(e).__name__}")
+    print("planteles:", sum(1 for v in PL.values() if v), "de", len(PL))
     N = _noticias(cache, js, ahora, errores)
     ALI = _alineaciones(js, ahora, errores)
     salida = []
@@ -921,7 +939,10 @@ def armar(cache, js, ahora, errores=None):
         lados = {}
         for lado, tid, riv in (("l", j["tl"], j["tv"]), ("v", j["tv"], j["tl"])):
             h, jsx = historia(L, tid)
-            b, cl = bajas_equipo(L, h, jsx, (rep.get(L.dep) or {}).get(str(tid)), ALI.get((j["id"], str(tid))), L.dep in rep)
+            pl = PL.get((j["ruta"], str(tid)))
+            if pl:   # los que ya no están en el equipo no cuentan para bajas ni para props
+                h = {pid: x for pid, x in h.items() if str(pid) in pl}
+            b, cl = bajas_equipo(L, h, jsx, (rep.get(L.dep) or {}).get(str(tid)), ALI.get((j["id"], str(tid))), L.dep in rep, pl)
             pr = props_equipo(L, M, h, jsx, riv, Q.get(g, {}), b, cl, j.get("abr_" + lado)) if jsx else []
             lados[lado] = {"bajas": b[:12], "props": pr, "partidos": len(jsx),
                            "noticias": (N.get(f"{j['ruta']}|{tid}") or {}).get("a", [])[:3],

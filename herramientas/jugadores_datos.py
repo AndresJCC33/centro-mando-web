@@ -393,6 +393,17 @@ ESTADO = {"out": "Fuera", "injured reserve": "Lista de lesionados", "doubtful": 
           "injured reserve - designated for return": "Lesionado (puede volver)"}
 
 
+def plantel(ruta, tid):
+    """Ids de ESPN de los jugadores que HOY están en el equipo (para no contar como baja a uno que ya se fue)."""
+    d = _j(f"{ESPN}/{ruta}/teams/{tid}/roster")
+    ids = set()
+    for a in d.get("athletes") or []:
+        for x in (a.get("items") or []) if isinstance(a, dict) and "items" in a else [a]:   # NFL agrupa por posición
+            if isinstance(x, dict) and x.get("id"):
+                ids.add(str(x["id"]))
+    return ids
+
+
 def lesiones(deporte):
     """{team_id: [{id, nombre, pos, estado, estado_en, nota, fecha}]} del reporte de ESPN (fuente: RotoWire)."""
     d = _j(f"{ESPN}/{LESIONES[deporte]}/injuries")
