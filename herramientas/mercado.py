@@ -69,6 +69,9 @@ RUTAS = {
     "soccer/eng.fa": ("Fútbol", "Inglaterra · FA Cup"),
     "soccer/esp.copa_del_rey": ("Fútbol", "España · Copa del Rey"),
     "soccer/ger.dfb_pokal": ("Fútbol", "Alemania · DFB-Pokal"),
+    "soccer/eng.league_cup": ("Fútbol", "Inglaterra · EFL Cup"),
+    "soccer/ita.coppa_italia": ("Fútbol", "Italia · Coppa Italia"),
+    "soccer/fra.coupe_de_france": ("Fútbol", "Francia · Coupe de France"),
 }
 # Umbrales para llamar «fuerte» a un movimiento (puntos de probabilidad del ganador; puntos de hándicap)
 FUERTE_P = 0.04

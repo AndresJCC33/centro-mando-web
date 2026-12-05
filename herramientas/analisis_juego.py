@@ -35,11 +35,16 @@ SALIDA = os.path.join(DATOS, "juegos_analisis.json")
 PESO_MOTORES = 0.2
 VALOR_MIN = 0.03
 SD_NBA = (12.66, 17.93)
+# Copas nacionales: el motor se arma con las divisiones del país juntas (football-data no trae las copas).
+# Cada equipo tiene su nivel de división y su fuerza dentro de ella; el salto entre divisiones lo dan los que subieron o bajaron.
+COPAS = {"soccer_fa_cup": ("E0", "E1", "E2", "E3"), "soccer_england_efl_cup": ("E0", "E1", "E2", "E3"),
+         "soccer_spain_copa_del_rey": ("SP1", "SP2"), "soccer_germany_dfb_pokal": ("D1", "D2"),
+         "soccer_italy_coppa_italia": ("I1", "I2"), "soccer_france_coupe_de_france": ("F1", "F2")}
 LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas del vigilante con datos en football-data
              # sin motor (no están en football-data): solo precio, como la Champions
-             "soccer_uefa_europa_league": None, "soccer_uefa_europa_conference_league": None, "soccer_fa_cup": None,
-             "soccer_spain_copa_del_rey": None, "soccer_saudi_arabia_pro_league": None,
-             "soccer_germany_dfb_pokal": None}
+             "soccer_uefa_europa_league": None, "soccer_uefa_europa_conference_league": None,
+             "soccer_saudi_arabia_pro_league": None,
+             **{k: "COPA:" + "+".join(v) for k, v in COPAS.items()}}
 PRE = {}   # (deporte, fecha) -> partidos de precios.json con hándicap y total de Pinnacle (EE. UU. y NBA)
 NBA_NOMBRES = {"ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets", "CHA": "Charlotte Hornets",
                "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers", "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets",
@@ -661,6 +666,48 @@ def _poisson_ratings(g, fecha, vida=240.0, ancla=8.0):
     return {"mu": x[0], "h": x[1], "r": {e: (x[2 + k], x[2 + n + k]) for k, e in enumerate(eq)}}
 
 
+def _poisson_div(g, fecha, vida=240.0, ancla=8.0):
+    """Como _poisson_ratings, con varias divisiones juntas: fuerza = nivel de su división (libre) + fuerza propia (anclada a 0).
+    La división de cada equipo es la de su último partido; el nivel se aprende de los que cambiaron de división."""
+    from scipy.optimize import minimize
+    g = g[g.fecha < fecha].sort_values("fecha")
+    w = 0.5 ** ((fecha - g.fecha).dt.days.values / vida)
+    eq = pd.Index(sorted(set(g.local) | set(g.visita)))
+    n = len(eq)
+    ult = {}
+    for r in g.itertuples():
+        ult[r.local] = r.div
+        ult[r.visita] = r.div
+    divs = sorted(set(ult.values()))
+    nd = len(divs)
+    dv_eq = np.array([divs.index(ult[e]) for e in eq])
+    il, iv = eq.get_indexer(g.local), eq.get_indexer(g.visita)
+    gl, gv = g.gl.values.astype(float), g.gv.values.astype(float)
+
+    def f(x):
+        mu, h = x[0], x[1]
+        A = np.concatenate([[0.0], x[2:1 + nd]])          # nivel de ataque por división (la primera = 0)
+        D = np.concatenate([[0.0], x[1 + nd:nd + nd]])    # nivel de defensa por división
+        a, d = x[2 * nd:2 * nd + n], x[2 * nd + n:]
+        at, de = A[dv_eq] + a, D[dv_eq] + d
+        ll_ = mu + h + at[il] - de[iv]
+        lv_ = mu + at[iv] - de[il]
+        el, ev = np.exp(ll_), np.exp(lv_)
+        rl, rv = w * (el - gl), w * (ev - gv)
+        val = np.sum(w * (el - gl * ll_)) + np.sum(w * (ev - gv * lv_)) + ancla * (a @ a + d @ d)
+        g_at = np.bincount(il, rl, n) + np.bincount(iv, rv, n)
+        g_de = -np.bincount(iv, rl, n) - np.bincount(il, rv, n)
+        gA = np.bincount(dv_eq, g_at, nd)[1:]
+        gD = np.bincount(dv_eq, g_de, nd)[1:]
+        return val, np.concatenate([[rl.sum() + rv.sum(), rl.sum()], gA, gD, g_at + 2 * ancla * a, g_de + 2 * ancla * d])
+    x = minimize(f, np.concatenate([[0.3, 0.2], np.zeros(2 * (nd - 1) + 2 * n)]), jac=True, method="L-BFGS-B").x
+    A = np.concatenate([[0.0], x[2:1 + nd]])
+    D = np.concatenate([[0.0], x[1 + nd:nd + nd]])
+    a, d = x[2 * nd:2 * nd + n], x[2 * nd + n:]
+    return {"mu": x[0], "h": x[1], "r": {e: (A[dv_eq[k]] + a[k], D[dv_eq[k]] + d[k]) for k, e in enumerate(eq)},
+            "niveles": {dv: (round(float(A[i]), 3), round(float(D[i]), 3)) for i, dv in enumerate(divs)}}
+
+
 def _esperados(R, l, v):
     al, dl = R["r"][l]
     av, dv = R["r"][v]
@@ -686,21 +733,36 @@ def futbol(partidos, hoy):
     temps = [f"{str(a - 1)[2:]}{str(a)[2:]}", f"{str(a)[2:]}{str(a + 1)[2:]}"]
     modelos = {}
     d = pd.Timestamp(hoy)
-    for cod in {c for c in LIGAS_FUT.values() if c}:
-        filas = []
-        try:
-            for r in filas_fd(cod, temps, dias=730):
-                dd = r["Date"]
-                f = datetime.strptime(dd, "%d/%m/%Y" if len(dd) == 10 else "%d/%m/%y")
-                filas.append((f, r["HomeTeam"], r["AwayTeam"], int(float(r["FTHG"])), int(float(r["FTAG"]))))
-        except Exception as e:  # noqa: BLE001
-            AVISOS.append(f"football-data {cod}: {e}")
+    cache_fd = {}
+
+    def bajar_fd(c):
+        if c not in cache_fd:
+            filas = []
+            try:
+                for r in filas_fd(c, temps, dias=730):
+                    dd = r["Date"]
+                    f = datetime.strptime(dd, "%d/%m/%Y" if len(dd) == 10 else "%d/%m/%y")
+                    filas.append((f, r["HomeTeam"], r["AwayTeam"], int(float(r["FTHG"])), int(float(r["FTAG"])), c))
+            except Exception as e:  # noqa: BLE001
+                AVISOS.append(f"football-data {c}: {e}")
+            cache_fd[c] = filas
+        return cache_fd[c]
+    # solo se arman las copas que tienen partido en la lista (cada copa junta varias divisiones)
+    usados = {LIGAS_FUT.get(p["_clave"]) for p in partidos}
+    for cod in {c for c in LIGAS_FUT.values() if c and (not c.startswith("COPA:") or c in usados)}:
+        partes = cod[5:].split("+") if cod.startswith("COPA:") else [cod]
+        filas = [x for c in partes for x in bajar_fd(c)]
         if not filas:
             continue
-        g = pd.DataFrame(filas, columns=["fecha", "local", "visita", "gl", "gv"])
-        for r_ in g.itertuples():
-            RES[("F", r_.local, r_.visita, r_.fecha.strftime("%Y-%m-%d"))] = (int(r_.gl), int(r_.gv))
-        R = _poisson_ratings(g, d)
+        g = pd.DataFrame(filas, columns=["fecha", "local", "visita", "gl", "gv", "div"])
+        if not cod.startswith("COPA:"):
+            for r_ in g.itertuples():
+                RES[("F", r_.local, r_.visita, r_.fecha.strftime("%Y-%m-%d"))] = (int(r_.gl), int(r_.gv))
+        if cod.startswith("COPA:"):
+            R = _poisson_div(g, d)
+            print(f"motor copa {cod}: {len(R['r'])} equipos, niveles (ataque, defensa) {R['niveles']}")
+        else:
+            R = _poisson_ratings(g, d)
         # empates: cociente real / Poisson en los partidos del último año (sirve igual para ligas de año calendario)
         act = g[g.fecha >= d - pd.Timedelta(days=365)]
         pe = [np.trace(_matriz(*_esperados(R, r.local, r.visita), 1.0)) for r in act.itertuples()
