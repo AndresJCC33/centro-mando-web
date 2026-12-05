@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T12:32+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NFL|ARI|PHI|2026-12-06|Over 38",
@@ -43,10 +43,10 @@
 "local": "Arizona Cardinals",
 "visita": "Philadelphia Eagles",
 "apuesta": "Over 38",
-"casa": "Coolbet",
-"cuota": 1.92,
+"casa": "MyBookie.ag",
+"cuota": 1.91,
 "p": 0.5395,
-"ev": 0.0359,
+"ev": 0.0305,
 "meta": {
 "m": "tot",
 "lado": "o",
@@ -62,7 +62,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
+},
+{
+"id": "NFL|TEN|WAS|2026-12-06|Over 42.5",
+"juego": "NFL|TEN|WAS|2026-12-06",
+"deporte": "NFL",
+"liga": "NFL",
+"inicio": "2026-12-06T14:00-04:00",
+"sin_hora": false,
+"partido": "Washington Commanders @ Tennessee Titans",
+"local": "Tennessee Titans",
+"visita": "Washington Commanders",
+"apuesta": "Over 42.5",
+"casa": "Marathon Bet",
+"cuota": 1.95,
+"p": 0.5282,
+"ev": 0.03,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 42.5
+},
+"res": [
+"NFL",
+"TEN",
+"WAS",
+"2026-12-06"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T20:40+00:00",
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "F|Tottenham Hotspur|Arsenal|2026-12-06|Menos de 2.5 goles",
@@ -94,7 +126,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "F|Elversberg|VfB Stuttgart|2026-12-06|Elversberg",
@@ -125,7 +157,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "F|Everton|Fulham|2026-12-06|Menos de 2.5 goles",
@@ -157,7 +189,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "F|Lazio|Atalanta BC|2026-12-06|Menos de 3 goles",
@@ -171,9 +203,9 @@
 "visita": "Atalanta BC",
 "apuesta": "Menos de 3 goles",
 "casa": "Coolbet",
-"cuota": 2.14,
-"p": 0.4842,
-"ev": 0.0362,
+"cuota": 2.17,
+"p": 0.4864,
+"ev": 0.0555,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -189,10 +221,10 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
-"id": "F|Newcastle United|Sunderland|2026-12-06|Empate",
+"id": "F|Newcastle United|Sunderland|2026-12-06|Menos de 2.5 goles",
 "juego": "F|Newcastle United|Sunderland|2026-12-06",
 "deporte": "Fútbol",
 "liga": "Inglaterra · Premier League",
@@ -201,14 +233,15 @@
 "partido": "Sunderland @ Newcastle United",
 "local": "Newcastle United",
 "visita": "Sunderland",
-"apuesta": "Empate",
-"casa": "Unibet (SE)",
-"cuota": 3.95,
-"p": 0.2675,
-"ev": 0.0567,
+"apuesta": "Menos de 2.5 goles",
+"casa": "1xBet",
+"cuota": 2.05,
+"p": 0.5101,
+"ev": 0.0458,
 "meta": {
-"m": "1x2",
-"lado": "e"
+"m": "tot",
+"lado": "u",
+"linea": 2.5
 },
 "res": [
 "F",
@@ -219,8 +252,39 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-05T13:58+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"guardado": "2026-12-05T20:40+00:00",
+"actualizado": "2026-12-05T20:40+00:00"
+},
+{
+"id": "F|Troyes|Lyon|2026-12-06|Troyes",
+"juego": "F|Troyes|Lyon|2026-12-06",
+"deporte": "Fútbol",
+"liga": "Francia · Ligue 1",
+"inicio": "2026-12-06T10:00-04:00",
+"sin_hora": false,
+"partido": "Lyon @ Troyes",
+"local": "Troyes",
+"visita": "Lyon",
+"apuesta": "Troyes",
+"casa": "Unibet (SE)",
+"cuota": 3.95,
+"p": 0.262,
+"ev": 0.0349,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Troyes",
+"Lyon",
+"2026-12-06"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T20:40+00:00",
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "F|CA Osasuna|Elche CF|2026-12-06|Elche CF",
@@ -251,7 +315,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "F|FC Machida Zelvia|Fagiano Okayama|2026-12-06|FC Machida Zelvia",
@@ -265,9 +329,9 @@
 "visita": "Fagiano Okayama",
 "apuesta": "FC Machida Zelvia",
 "casa": "LeoVegas (SE)",
-"cuota": 1.93,
-"p": 0.547,
-"ev": 0.0535,
+"cuota": 1.89,
+"p": 0.5512,
+"ev": 0.0434,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -282,7 +346,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|UCLA|Gonzaga|2026-12-06|UCLA Bruins -1.5",
@@ -297,8 +361,8 @@
 "apuesta": "UCLA Bruins -1.5",
 "casa": "BetAnything",
 "cuota": 1.91,
-"p": 0.5412,
-"ev": 0.0337,
+"p": 0.5468,
+"ev": 0.0444,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -314,7 +378,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
+},
+{
+"id": "NHL|Vancouver|Dallas|2026-12-05|Vancouver Canucks +1.5",
+"juego": "NHL|Vancouver|Dallas|2026-12-05",
+"deporte": "NHL",
+"liga": "NHL",
+"inicio": "2026-12-05T23:10-04:00",
+"sin_hora": false,
+"partido": "Dallas Stars @ Vancouver Canucks",
+"local": "Vancouver Canucks",
+"visita": "Dallas Stars",
+"apuesta": "Vancouver Canucks +1.5",
+"casa": "Unibet (SE)",
+"cuota": 2.23,
+"p": 0.4657,
+"ev": 0.0385,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": 1.5
+},
+"res": [
+"NHL",
+"VAN",
+"DAL",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T20:40+00:00",
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|Howard|Hampton|2026-12-05|Howard Bison -7.5",
@@ -346,7 +442,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T16:40+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|Oregon St|Southern Miss Golden|2026-12-05|Over 158",
@@ -378,7 +474,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T16:40+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|UNC Wilmington|Valparaiso|2026-12-05|Over 154.5",
@@ -410,39 +506,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
-},
-{
-"id": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05|Marshall Thundering Herd -6.5",
-"juego": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T20:00-04:00",
-"sin_hora": false,
-"partido": "Bethune-Cookman Wildcats @ Marshall Thundering Herd",
-"local": "Marshall Thundering Herd",
-"visita": "Bethune-Cookman Wildcats",
-"apuesta": "Marshall Thundering Herd -6.5",
-"casa": "888sport",
-"cuota": 2.0,
-"p": 0.5285,
-"ev": 0.0569,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -6.5
-},
-"res": [
-"NCAAB",
-"276",
-"2065",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|DePaul Blue|SMU|2026-12-05|Over 143.5",
@@ -474,7 +538,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|Tennessee Tech Golden|Samford|2026-12-05|Tennessee Tech Golden Eagles -8.5",
@@ -489,8 +553,8 @@
 "apuesta": "Tennessee Tech Golden Eagles -8.5",
 "casa": "Unibet (SE)",
 "cuota": 1.94,
-"p": 0.5313,
-"ev": 0.0307,
+"p": 0.5357,
+"ev": 0.0392,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -506,7 +570,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|SIU-Edwardsville|Denver|2026-12-05|SIU-Edwardsville Cougars -1.5",
@@ -521,8 +585,8 @@
 "apuesta": "SIU-Edwardsville Cougars -1.5",
 "casa": "888sport",
 "cuota": 2.0,
-"p": 0.5196,
-"ev": 0.0391,
+"p": 0.5207,
+"ev": 0.0414,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -538,7 +602,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T18:40+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|Utah Valley|Sacramento St|2026-12-05|Utah Valley Wolverines -7.5",
@@ -551,10 +615,10 @@
 "local": "Utah Valley Wolverines",
 "visita": "Sacramento St Hornets",
 "apuesta": "Utah Valley Wolverines -7.5",
-"casa": "MyBookie.ag",
-"cuota": 1.91,
-"p": 0.5512,
-"ev": 0.0528,
+"casa": "Unibet (SE)",
+"cuota": 1.89,
+"p": 0.5609,
+"ev": 0.0601,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -570,7 +634,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T19:46+00:00",
-"actualizado": "2026-12-05T19:46+00:00"
+"actualizado": "2026-12-05T20:40+00:00"
+},
+{
+"id": "NCAAB|Mercer|Wofford|2026-12-05|Mercer Bears -4.5",
+"juego": "NCAAB|Mercer|Wofford|2026-12-05",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-05T17:00-04:00",
+"sin_hora": false,
+"partido": "Wofford Terriers @ Mercer Bears",
+"local": "Mercer Bears",
+"visita": "Wofford Terriers",
+"apuesta": "Mercer Bears -4.5",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5441,
+"ev": 0.0393,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -4.5
+},
+"res": [
+"NCAAB",
+"2382",
+"2747",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T20:40+00:00",
+"actualizado": "2026-12-05T20:40+00:00"
 },
 {
 "id": "NCAAB|Utah|Washington|2026-12-05|Washington Huskies",
@@ -692,9 +788,9 @@
 "Benevento",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 2.4,
+"marcador": "2-1",
 "guardado": "2026-12-05T15:37+00:00",
 "actualizado": "2026-12-05T17:39+00:00"
 },
@@ -755,9 +851,9 @@
 "2226",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "77-72",
 "guardado": "2026-12-05T16:40+00:00",
 "actualizado": "2026-12-05T16:40+00:00"
 },
@@ -819,9 +915,9 @@
 "Wake Forest",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "31-34",
 "guardado": "2026-12-05T16:40+00:00",
 "actualizado": "2026-12-05T16:40+00:00"
 },
