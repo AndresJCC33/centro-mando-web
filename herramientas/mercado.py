@@ -16,6 +16,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -289,31 +290,27 @@ def _sin_tilde(t):
     return "".join(c for c in unicodedata.normalize("NFD", t or "") if unicodedata.category(c) != "Mn").lower()
 
 
-def escudos_sportsdb(logos, avisos):
+def escudos_sportsdb(logos, avisos, nuestros):
+    """Escudo de la liga y de sus equipos (buscados uno por uno por el nombre que usa la página)."""
     for liga, lid in SPORTSDB.items():
-        if liga in logos["ligas"] and logos.get("equipos_ok", {}).get(liga):
-            continue   # ya están: no se vuelve a pedir
         for clave in ("123", "3"):
             try:
-                lg = (json.loads(bajar(f"https://www.thesportsdb.com/api/v1/json/{clave}/lookupleague.php?id={lid}")).get("leagues") or [{}])[0] or {}
-                eqs = json.loads(bajar(f"https://www.thesportsdb.com/api/v1/json/{clave}/lookup_all_teams.php?id={lid}")).get("teams") or []
+                if liga not in logos["ligas"]:
+                    lg = (json.loads(bajar(f"https://www.thesportsdb.com/api/v1/json/{clave}/lookupleague.php?id={lid}")).get("leagues") or [{}])[0] or {}
+                    if str(lg.get("idLeague")) == lid and (lg.get("strBadge") or lg.get("strLogo")):
+                        logos["ligas"][liga] = lg.get("strBadge") or lg.get("strLogo")
+                faltan = sorted({n for (dep, _i, a, b) in nuestros if dep == liga for n in (a, b)} - set(logos["equipos"]))
+                n = 0
+                for nombre in faltan:
+                    r = json.loads(bajar(f"https://www.thesportsdb.com/api/v1/json/{clave}/searchteams.php?t={urllib.parse.quote(nombre)}")).get("teams") or []
+                    t = next((t for t in r if str(t.get("idLeague")) == lid or (t.get("strSport") == "Baseball" and "Venezuela" in (t.get("strCountry") or ""))), None)
+                    if t and t.get("strBadge"):
+                        logos["equipos"][nombre] = t["strBadge"]
+                        n += 1
+                print(f"TheSportsDB {liga}: escudo de liga {'sí' if liga in logos['ligas'] else 'no'}; equipos nuevos {n} de {len(faltan)}")
+                break
             except Exception as e:  # noqa: BLE001
                 avisos.append(f"TheSportsDB {liga} ({clave}): {type(e).__name__}")
-                continue
-            if lg.get("strBadge") or lg.get("strLogo"):
-                logos["ligas"][liga] = lg.get("strBadge") or lg.get("strLogo")
-            n = 0
-            for t in eqs:
-                if t.get("strBadge") and t.get("strTeam"):
-                    logos["equipos"][t["strTeam"]] = t["strBadge"]
-                    sin = _sin_tilde(t["strTeam"])
-                    if sin != t["strTeam"].lower():   # «Águilas del Zulia» también como «Aguilas del Zulia»
-                        logos["equipos"][unicodedata.normalize("NFD", t["strTeam"]).encode("ascii", "ignore").decode()] = t["strBadge"]
-                    n += 1
-            print(f"TheSportsDB {liga}: escudo de liga {'sí' if liga in logos['ligas'] else 'no'}, {n} equipos")
-            if n:
-                logos.setdefault("equipos_ok", {})[liga] = True
-                break
 
 
 def correr():
@@ -436,7 +433,7 @@ def correr():
     with open(FOTOS, "w", encoding="utf-8") as fh:
         json.dump(fotos, fh, ensure_ascii=False, separators=(",", ":"))
     try:
-        escudos_sportsdb(logos, avisos)
+        escudos_sportsdb(logos, avisos, nuestros)
     except Exception as e:  # noqa: BLE001
         avisos.append(f"TheSportsDB: {type(e).__name__}")
     with open(LOGOS, "w", encoding="utf-8") as fh:
