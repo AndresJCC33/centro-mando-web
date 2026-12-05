@@ -319,7 +319,7 @@ def correr():
                 avisos.append(f"{liga} {f}: {type(e).__name__}")
                 continue
             lg = ((d.get("leagues") or [{}])[0] or {}).get("logos") or []
-            href = next((x.get("href") for x in lg if "dark" in (x.get("rel") or [])), None) or (lg[0].get("href") if lg else None)
+            href = next((x.get("href") for x in lg if "dark" not in (x.get("rel") or [])), None) or (lg[0].get("href") if lg else None)   # la página los pone sobre un círculo blanco
             if href:
                 logos["ligas"][liga] = href
             for ev in d.get("events", []):
