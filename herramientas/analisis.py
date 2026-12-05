@@ -32,7 +32,7 @@ MAX_NUEVOS = 150  # cajas nuevas por corrida (la primera vez se pone al día en 
 LIGAS_FD = {"E0": "Premier", "E1": "Championship", "SP1": "LaLiga", "SP2": "LaLiga 2", "D1": "Bundesliga",
             "D2": "2. Bundesliga", "I1": "Serie A", "I2": "Serie B", "F1": "Ligue 1", "F2": "Ligue 2",
             "N1": "Eredivisie", "P1": "Portugal", "T1": "Turquia", "B1": "Belgica", "G1": "Grecia", "SC0": "Escocia",
-            "E3": "League Two",
+            "E2": "League One", "E3": "League Two",
             # ligas «extra» de football-data (archivo new/<país>.csv: solo goles, sin tiros ni tarjetas)
             "ARG": "Argentina", "BRA": "Brasil", "AUT": "Austria", "DNK": "Dinamarca", "MEX": "Mexico", "JPN": "Japon"}
 # liga principal dentro del archivo extra (el de Argentina trae también la Copa de la Liga)
