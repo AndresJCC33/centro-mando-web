@@ -1487,5 +1487,35 @@
 11.174,
 "Venezia",
 "Italia"
+],
+"Sevilla|Spain": [
+37.383,
+-5.973,
+"Sevilla",
+"España"
+],
+"Firenze|Italy": [
+43.801,
+11.234,
+"Firenze Nova",
+"Italia"
+],
+"Alverca do Ribatejo|Portugal": [
+38.899,
+-9.039,
+"Alverca do Ribatejo",
+"Portugal"
+],
+"Edinburgh|Scotland": [
+55.952,
+-3.196,
+"Edimburgo",
+"Reino Unido"
+],
+"Guiseley|England": [
+53.876,
+-1.712,
+"Guiseley",
+"Reino Unido"
 ]
 }
