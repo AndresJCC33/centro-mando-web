@@ -1,6 +1,38 @@
 {
 "picks": [
 {
+"id": "NBA|DEN|SAC|2026-12-06|Over 228.5",
+"juego": "NBA|DEN|SAC|2026-12-06",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-12-06T22:00-04:00",
+"sin_hora": false,
+"partido": "Sacramento Kings @ Denver Nuggets",
+"local": "Denver Nuggets",
+"visita": "Sacramento Kings",
+"apuesta": "Over 228.5",
+"casa": "cuota típica",
+"cuota": 1.91,
+"p": 0.5412,
+"ev": 0.0331,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 228.5
+},
+"res": [
+"NBA",
+"DEN",
+"SAC",
+"2026-12-06"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T12:32+00:00",
+"actualizado": "2026-12-05T13:58+00:00"
+},
+{
 "id": "NFL|PIT|HOU|2026-12-06|Over 37",
 "juego": "NFL|PIT|HOU|2026-12-06",
 "deporte": "NFL",
@@ -30,39 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
-},
-{
-"id": "NBA|DEN|SAC|2026-12-06|Over 228.5",
-"juego": "NBA|DEN|SAC|2026-12-06",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-12-06T19:00-04:00",
-"sin_hora": true,
-"partido": "Sacramento Kings @ Denver Nuggets",
-"local": "Denver Nuggets",
-"visita": "Sacramento Kings",
-"apuesta": "Over 228.5",
-"casa": "cuota típica",
-"cuota": 1.91,
-"p": 0.5412,
-"ev": 0.0331,
-"meta": {
-"m": "tot",
-"lado": "o",
-"linea": 228.5
-},
-"res": [
-"NBA",
-"DEN",
-"SAC",
-"2026-12-06"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T12:32+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NFL|MIN|CAR|2026-12-06|Carolina Panthers gana",
@@ -93,7 +93,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NFL|ARI|PHI|2026-12-06|Over 38",
@@ -125,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Tottenham Hotspur|Arsenal|2026-12-06|Menos de 2.5 goles",
@@ -157,7 +157,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Elversberg|VfB Stuttgart|2026-12-06|Elversberg",
@@ -188,7 +188,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Rennes|Brest|2026-12-06|Brest",
@@ -219,7 +219,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Everton|Fulham|2026-12-06|Menos de 2.5 goles",
@@ -251,39 +251,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
-},
-{
-"id": "F|Newcastle United|Sunderland|2026-12-06|Menos de 2.5 goles",
-"juego": "F|Newcastle United|Sunderland|2026-12-06",
-"deporte": "Fútbol",
-"liga": "Inglaterra · Premier League",
-"inicio": "2026-12-06T10:00-04:00",
-"sin_hora": false,
-"partido": "Sunderland @ Newcastle United",
-"local": "Newcastle United",
-"visita": "Sunderland",
-"apuesta": "Menos de 2.5 goles",
-"casa": "1xBet",
-"cuota": 2.05,
-"p": 0.5101,
-"ev": 0.0458,
-"meta": {
-"m": "tot",
-"lado": "u",
-"linea": 2.5
-},
-"res": [
-"F",
-"Newcastle",
-"Sunderland",
-"2026-12-06"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Lazio|Atalanta BC|2026-12-06|Menos de 3 goles",
@@ -315,7 +283,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Troyes|Lyon|2026-12-06|Troyes",
@@ -346,7 +314,38 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
+},
+{
+"id": "F|Newcastle United|Sunderland|2026-12-06|Empate",
+"juego": "F|Newcastle United|Sunderland|2026-12-06",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Premier League",
+"inicio": "2026-12-06T10:00-04:00",
+"sin_hora": false,
+"partido": "Sunderland @ Newcastle United",
+"local": "Newcastle United",
+"visita": "Sunderland",
+"apuesta": "Empate",
+"casa": "Unibet (SE)",
+"cuota": 3.95,
+"p": 0.2675,
+"ev": 0.0567,
+"meta": {
+"m": "1x2",
+"lado": "e"
+},
+"res": [
+"F",
+"Newcastle",
+"Sunderland",
+"2026-12-06"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T13:58+00:00",
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|CA Osasuna|Elche CF|2026-12-06|Elche CF",
@@ -377,7 +376,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|Northern Arizona|Montana St|2026-12-05|Northern Arizona Lumberjacks +7.5",
@@ -409,7 +408,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|UNC Wilmington|Valparaiso|2026-12-05|Over 154.5",
@@ -441,7 +440,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|Pennsylvania|Temple|2026-12-05|Pennsylvania Quakers +1.5",
@@ -473,7 +472,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|San Diego St|UNLV|2026-12-05|San Diego St Aztecs -8.5",
@@ -505,7 +504,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|Utah Valley|Sacramento St|2026-12-05|Utah Valley Wolverines -7.5",
@@ -537,7 +536,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|Northern Illinois|Milwaukee|2026-12-05|Over 144.5",
@@ -569,7 +568,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
+},
+{
+"id": "F|Brentford|Manchester City|2026-12-05|Menos de 3 goles",
+"juego": "F|Brentford|Manchester City|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Premier League",
+"inicio": "2026-12-05T16:00-04:00",
+"sin_hora": false,
+"partido": "Manchester City @ Brentford",
+"local": "Brentford",
+"visita": "Manchester City",
+"apuesta": "Menos de 3 goles",
+"casa": "Coolbet",
+"cuota": 2.1,
+"p": 0.5032,
+"ev": 0.0567,
+"meta": {
+"m": "tot",
+"lado": "u",
+"linea": 3.0
+},
+"res": [
+"F",
+"Brentford",
+"Man City",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T13:58+00:00",
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|AZ Alkmaar|PSV Eindhoven|2026-12-05|PSV Eindhoven",
@@ -600,7 +631,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|Fort Wayne|Cleveland St|2026-12-05|Fort Wayne Mastodons -5",
@@ -632,7 +663,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|Old Dominion|Richmond|2026-12-05|Old Dominion Monarchs -1.5",
@@ -664,7 +695,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|VMI|East Tennessee St|2026-12-05|VMI Keydets +3",
@@ -696,7 +727,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Sparta Rotterdam|NEC Nijmegen|2026-12-05|NEC Nijmegen",
@@ -727,7 +758,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Nottingham Forest|Brighton and Hove Albion|2026-12-05|Empate",
@@ -742,8 +773,8 @@
 "apuesta": "Empate",
 "casa": "Unibet (SE)",
 "cuota": 3.5,
-"p": 0.2986,
-"ev": 0.045,
+"p": 0.2976,
+"ev": 0.0417,
 "meta": {
 "m": "1x2",
 "lado": "e"
@@ -758,7 +789,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-04T23:47+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|Oklahoma|Arizona St Sun|2026-12-05|Over 141.5",
@@ -790,7 +821,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "NCAAB|St. John's Red|Arizona|2026-12-05|St. John's Red Storm -3",
@@ -822,7 +853,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Charlton Athletic|Birmingham City|2026-12-05|Charlton Athletic",
@@ -837,8 +868,8 @@
 "apuesta": "Charlton Athletic",
 "casa": "LeoVegas (SE)",
 "cuota": 4.1,
-"p": 0.2582,
-"ev": 0.0586,
+"p": 0.259,
+"ev": 0.0619,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -853,7 +884,70 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T12:48+00:00"
+"actualizado": "2026-12-05T13:58+00:00"
+},
+{
+"id": "F|Portsmouth|West Bromwich Albion|2026-12-05|Portsmouth",
+"juego": "F|Portsmouth|West Bromwich Albion|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Championship",
+"inicio": "2026-12-05T11:00-04:00",
+"sin_hora": false,
+"partido": "West Bromwich Albion @ Portsmouth",
+"local": "Portsmouth",
+"visita": "West Bromwich Albion",
+"apuesta": "Portsmouth",
+"casa": "Tipico",
+"cuota": 3.7,
+"p": 0.2792,
+"ev": 0.033,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Portsmouth",
+"West Brom",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T13:58+00:00",
+"actualizado": "2026-12-05T13:58+00:00"
+},
+{
+"id": "F|RB Leipzig|FSV Mainz 05|2026-12-05|Más de 3.5 goles",
+"juego": "F|RB Leipzig|FSV Mainz 05|2026-12-05",
+"deporte": "Fútbol",
+"liga": "Alemania · Bundesliga",
+"inicio": "2026-12-05T10:30-04:00",
+"sin_hora": false,
+"partido": "FSV Mainz 05 @ RB Leipzig",
+"local": "RB Leipzig",
+"visita": "FSV Mainz 05",
+"apuesta": "Más de 3.5 goles",
+"casa": "1xBet",
+"cuota": 2.23,
+"p": 0.4735,
+"ev": 0.0558,
+"meta": {
+"m": "tot",
+"lado": "o",
+"linea": 3.5
+},
+"res": [
+"F",
+"RB Leipzig",
+"Mainz",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T13:58+00:00",
+"actualizado": "2026-12-05T13:58+00:00"
 },
 {
 "id": "F|Real Sociedad B|Leganés|2026-12-05|Menos de 2.5 goles",
