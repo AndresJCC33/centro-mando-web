@@ -38,6 +38,10 @@ LIGAS_FD = {"E0": "Premier", "E1": "Championship", "SP1": "LaLiga", "SP2": "LaLi
 # liga principal dentro del archivo extra (el de Argentina trae también la Copa de la Liga)
 EXTRA_FD = {"ARG": "Liga Profesional", "BRA": "Serie A", "AUT": "Bundesliga", "DNK": "Superliga", "MEX": "Liga MX",
             "JPN": "J1 League", "SWZ": "Super League"}
+# copas nacionales -> divisiones del país en football-data (el motor de copa las junta; los nombres se buscan ahí)
+COPAS = {"soccer_fa_cup": ("E0", "E1", "E2", "E3"), "soccer_england_efl_cup": ("E0", "E1", "E2", "E3"),
+         "soccer_spain_copa_del_rey": ("SP1", "SP2"), "soccer_germany_dfb_pokal": ("D1", "D2"),
+         "soccer_italy_coppa_italia": ("I1", "I2"), "soccer_france_coupe_de_france": ("F1", "F2")}
 # deporte de The Odds API -> liga de football-data (para buscar el nombre solo dentro de esa liga)
 API_FD = {"soccer_epl": "E0", "soccer_spain_la_liga": "SP1", "soccer_germany_bundesliga": "D1",
           "soccer_italy_serie_a": "I1", "soccer_france_ligue_one": "F1", "soccer_netherlands_eredivisie": "N1",
@@ -203,7 +207,7 @@ def _buscar(n, cand):
 def unir_nombres(nombres, equipos, por_liga):
     """nombres: {(nombre, liga_fd o None)}. Devuelve {nombre: nombre en football-data} solo si hay confianza."""
     sal, sin = {}, []
-    for n, cod in sorted(nombres, key=lambda x: (x[0], x[1] or "")):
+    for n, cod in sorted(nombres, key=lambda x: (x[0], str(x[1] or ""))):
         if n in sal:
             continue
         if n in equipos:
@@ -213,7 +217,8 @@ def unir_nombres(nombres, equipos, por_liga):
             sal[n] = ALIAS[n]
             continue
         hallado = None
-        for cand in ([por_liga.get(cod)] if cod and por_liga.get(cod) else []) + [list(equipos)]:
+        pl = ([e for c in cod for e in por_liga.get(c, [])] if isinstance(cod, tuple) else por_liga.get(cod)) if cod else None
+        for cand in ([pl] if pl else []) + [list(equipos)]:
             hallado = _buscar(n, cand)
             if hallado:
                 break
@@ -231,7 +236,7 @@ def nombres_futbol():
         for l in pr.get("ligas", []):
             if l.get("deporte") != "Fútbol":
                 continue
-            cod = API_FD.get(l.get("clave"))
+            cod = API_FD.get(l.get("clave")) or COPAS.get(l.get("clave"))
             for p in l.get("partidos", []):
                 nombres.add((p["local"], cod))
                 nombres.add((p["visita"], cod))

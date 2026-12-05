@@ -26,7 +26,7 @@ from scipy.stats import norm, poisson
 sys.path.insert(0, os.path.dirname(__file__))
 import motores_eeuu as ME  # noqa: E402  (descargas, TMP, nombres)
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
-from analisis import API_FD, filas_fd  # noqa: E402
+from analisis import API_FD, COPAS, filas_fd  # noqa: E402
 from emparejar import Resultados  # noqa: E402
 import historial_motor as HM  # noqa: E402
 from eeuu import nfl_motor, nfl_qb, nfl_series, nombres  # noqa: E402
@@ -35,11 +35,7 @@ SALIDA = os.path.join(DATOS, "juegos_analisis.json")
 PESO_MOTORES = 0.2
 VALOR_MIN = 0.03
 SD_NBA = (12.66, 17.93)
-# Copas nacionales: el motor se arma con las divisiones del país juntas (football-data no trae las copas).
-# Cada equipo tiene su nivel de división y su fuerza dentro de ella; el salto entre divisiones lo dan los que subieron o bajaron.
-COPAS = {"soccer_fa_cup": ("E0", "E1", "E2", "E3"), "soccer_england_efl_cup": ("E0", "E1", "E2", "E3"),
-         "soccer_spain_copa_del_rey": ("SP1", "SP2"), "soccer_germany_dfb_pokal": ("D1", "D2"),
-         "soccer_italy_coppa_italia": ("I1", "I2"), "soccer_france_coupe_de_france": ("F1", "F2")}
+# Copas nacionales (COPAS, en analisis.py): el motor junta las divisiones del país (football-data no trae las copas).
 LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas del vigilante con datos en football-data
              # sin motor (no están en football-data): solo precio, como la Champions
              "soccer_uefa_europa_league": None, "soccer_uefa_europa_conference_league": None,
