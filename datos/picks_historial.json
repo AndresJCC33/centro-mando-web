@@ -1,38 +1,6 @@
 {
 "picks": [
 {
-"id": "NBA|DEN|SAC|2026-12-06|Over 228.5",
-"juego": "NBA|DEN|SAC|2026-12-06",
-"deporte": "NBA",
-"liga": "NBA",
-"inicio": "2026-12-06T22:00-04:00",
-"sin_hora": false,
-"partido": "Sacramento Kings @ Denver Nuggets",
-"local": "Denver Nuggets",
-"visita": "Sacramento Kings",
-"apuesta": "Over 228.5",
-"casa": "cuota típica",
-"cuota": 1.91,
-"p": 0.5412,
-"ev": 0.0331,
-"meta": {
-"m": "tot",
-"lado": "o",
-"linea": 228.5
-},
-"res": [
-"NBA",
-"DEN",
-"SAC",
-"2026-12-06"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T12:32+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
-},
-{
 "id": "NFL|ARI|PHI|2026-12-06|Over 38",
 "juego": "NFL|ARI|PHI|2026-12-06",
 "deporte": "NFL",
@@ -62,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "NFL|TEN|WAS|2026-12-06|Over 42.5",
@@ -94,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T20:40+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "F|Tottenham Hotspur|Arsenal|2026-12-06|Menos de 2.5 goles",
@@ -126,7 +94,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "F|Elversberg|VfB Stuttgart|2026-12-06|Elversberg",
@@ -157,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "F|Everton|Fulham|2026-12-06|Menos de 2.5 goles",
@@ -189,7 +157,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "F|Lazio|Atalanta BC|2026-12-06|Menos de 3 goles",
@@ -221,7 +189,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "F|Newcastle United|Sunderland|2026-12-06|Menos de 2.5 goles",
@@ -253,7 +221,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T20:40+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "F|Troyes|Lyon|2026-12-06|Troyes",
@@ -284,7 +252,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T20:40+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "F|CA Osasuna|Elche CF|2026-12-06|Elche CF",
@@ -315,7 +283,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "F|FC Machida Zelvia|Fagiano Okayama|2026-12-06|FC Machida Zelvia",
@@ -346,7 +314,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "NCAAB|UCLA|Gonzaga|2026-12-06|UCLA Bruins -1.5",
@@ -359,7 +327,7 @@
 "local": "UCLA Bruins",
 "visita": "Gonzaga Bulldogs",
 "apuesta": "UCLA Bruins -1.5",
-"casa": "BetAnything",
+"casa": "MyBookie.ag",
 "cuota": 1.91,
 "p": 0.5434,
 "ev": 0.0378,
@@ -378,7 +346,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "NHL|Vancouver|Dallas|2026-12-05|Vancouver Canucks +1.5",
@@ -410,103 +378,71 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T20:40+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
-"id": "NCAAB|Howard|Hampton|2026-12-05|Howard Bison -7.5",
-"juego": "NCAAB|Howard|Hampton|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T21:30-04:00",
-"sin_hora": false,
-"partido": "Hampton Pirates @ Howard Bison",
-"local": "Howard Bison",
-"visita": "Hampton Pirates",
-"apuesta": "Howard Bison -7.5",
-"casa": "888sport",
-"cuota": 2.0,
-"p": 0.5256,
-"ev": 0.0511,
-"meta": {
-"m": "hcp",
-"lado": "l",
-"linea": -7.5
-},
-"res": [
-"NCAAB",
-"47",
-"2261",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T16:40+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
-},
-{
-"id": "NCAAB|Oregon St|Southern Miss Golden|2026-12-05|Over 158",
-"juego": "NCAAB|Oregon St|Southern Miss Golden|2026-12-05",
-"deporte": "NCAAB",
-"liga": "NCAAB",
-"inicio": "2026-12-05T21:30-04:00",
-"sin_hora": false,
-"partido": "Southern Miss Golden Eagles @ Oregon St Beavers",
-"local": "Oregon St Beavers",
-"visita": "Southern Miss Golden Eagles",
-"apuesta": "Over 158",
-"casa": "BetAnything",
-"cuota": 1.91,
-"p": 0.5393,
-"ev": 0.03,
-"meta": {
-"m": "tot",
-"lado": "o",
-"linea": 158.0
-},
-"res": [
-"NCAAB",
-"204",
-"2572",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T16:40+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
-},
-{
-"id": "NCAAB|UNC Wilmington|Valparaiso|2026-12-05|Over 154.5",
-"juego": "NCAAB|UNC Wilmington|Valparaiso|2026-12-05",
+"id": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05|Marshall Thundering Herd -6.5",
+"juego": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05",
 "deporte": "NCAAB",
 "liga": "NCAAB",
 "inicio": "2026-12-05T20:00-04:00",
 "sin_hora": false,
-"partido": "Valparaiso Beacons @ UNC Wilmington Seahawks",
-"local": "UNC Wilmington Seahawks",
-"visita": "Valparaiso Beacons",
-"apuesta": "Over 154.5",
-"casa": "Unibet (NL)",
-"cuota": 1.93,
-"p": 0.5428,
-"ev": 0.0475,
+"partido": "Bethune-Cookman Wildcats @ Marshall Thundering Herd",
+"local": "Marshall Thundering Herd",
+"visita": "Bethune-Cookman Wildcats",
+"apuesta": "Marshall Thundering Herd -6.5",
+"casa": "Unibet (SE)",
+"cuota": 1.96,
+"p": 0.5285,
+"ev": 0.0358,
 "meta": {
-"m": "tot",
-"lado": "o",
-"linea": 154.5
+"m": "hcp",
+"lado": "l",
+"linea": -6.5
 },
 "res": [
 "NCAAB",
-"350",
-"2674",
+"276",
+"2065",
 "2026-12-05"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T21:38+00:00"
+"guardado": "2026-12-05T22:37+00:00",
+"actualizado": "2026-12-05T22:37+00:00"
+},
+{
+"id": "NCAAB|Wichita St|Boise State|2026-12-05|Wichita St Shockers -4.5",
+"juego": "NCAAB|Wichita St|Boise State|2026-12-05",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-05T20:00-04:00",
+"sin_hora": false,
+"partido": "Boise State Broncos @ Wichita St Shockers",
+"local": "Wichita St Shockers",
+"visita": "Boise State Broncos",
+"apuesta": "Wichita St Shockers -4.5",
+"casa": "MyBookie.ag",
+"cuota": 1.91,
+"p": 0.5589,
+"ev": 0.0674,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -4.5
+},
+"res": [
+"NCAAB",
+"2724",
+"68",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T22:37+00:00",
+"actualizado": "2026-12-05T22:37+00:00"
 },
 {
 "id": "NCAAB|DePaul Blue|SMU|2026-12-05|Over 143.5",
@@ -693,9 +629,9 @@
 "264",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "76-67",
 "guardado": "2026-12-05T19:46+00:00",
 "actualizado": "2026-12-05T19:46+00:00"
 },
@@ -757,9 +693,9 @@
 "2405",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 1.0,
+"marcador": "74-71",
 "guardado": "2026-12-05T18:40+00:00",
 "actualizado": "2026-12-05T18:40+00:00"
 },
