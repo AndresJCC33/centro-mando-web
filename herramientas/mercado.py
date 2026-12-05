@@ -284,6 +284,8 @@ def lectura(j):
 
 # Escudos que ESPN no tiene (LVBP): TheSportsDB, liga 5112 (Liga Venezolana de Béisbol Profesional)
 SPORTSDB = {"LVBP": "5112"}
+# ESPN solo da un icono genérico para la NCAA, que en fondo oscuro no se ve: se usa el de TheSportsDB (se comprueba que sea NCAA)
+SPORTSDB_FORZAR = {"NCAAB": "4607", "NCAAF": "4479"}
 
 
 def _sin_tilde(t):
@@ -311,6 +313,22 @@ def escudos_sportsdb(logos, avisos, nuestros):
                 break
             except Exception as e:  # noqa: BLE001
                 avisos.append(f"TheSportsDB {liga} ({clave}): {type(e).__name__}")
+
+
+def escudos_ncaa(logos, avisos):
+    for liga, lid in SPORTSDB_FORZAR.items():
+        for clave in ("123", "3"):
+            try:
+                lg = (json.loads(bajar(f"https://www.thesportsdb.com/api/v1/json/{clave}/lookupleague.php?id={lid}")).get("leagues") or [{}])[0] or {}
+            except Exception as e:  # noqa: BLE001
+                avisos.append(f"TheSportsDB {liga} ({clave}): {type(e).__name__}")
+                continue
+            url = lg.get("strBadge") or lg.get("strLogo")
+            print(f"TheSportsDB {liga}: id {lg.get('idLeague')} «{lg.get('strLeague')}» escudo {'sí' if url else 'no'}")
+            if url and str(lg.get("idLeague")) == lid and "NCAA" in (lg.get("strLeague") or "").upper():
+                logos["ligas"][liga] = url
+                logos.setdefault("ligas_osc", {}).pop(liga, None)
+            break
 
 
 def correr():
@@ -434,6 +452,7 @@ def correr():
         json.dump(fotos, fh, ensure_ascii=False, separators=(",", ":"))
     try:
         escudos_sportsdb(logos, avisos, nuestros)
+        escudos_ncaa(logos, avisos)
     except Exception as e:  # noqa: BLE001
         avisos.append(f"TheSportsDB: {type(e).__name__}")
     with open(LOGOS, "w", encoding="utf-8") as fh:
