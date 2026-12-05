@@ -30,7 +30,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T12:32+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NFL|ARI|PHI|2026-12-06|Over 38",
@@ -62,7 +62,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "F|Tottenham Hotspur|Arsenal|2026-12-06|Menos de 2.5 goles",
@@ -94,7 +94,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "F|Elversberg|VfB Stuttgart|2026-12-06|Elversberg",
@@ -125,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "F|Everton|Fulham|2026-12-06|Menos de 2.5 goles",
@@ -157,7 +157,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "F|Lazio|Atalanta BC|2026-12-06|Menos de 3 goles",
@@ -189,7 +189,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "F|Newcastle United|Sunderland|2026-12-06|Empate",
@@ -220,7 +220,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T13:58+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "F|CA Osasuna|Elche CF|2026-12-06|Elche CF",
@@ -251,7 +251,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "F|FC Machida Zelvia|Fagiano Okayama|2026-12-06|FC Machida Zelvia",
@@ -282,7 +282,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|UCLA|Gonzaga|2026-12-06|UCLA Bruins -1.5",
@@ -297,8 +297,8 @@
 "apuesta": "UCLA Bruins -1.5",
 "casa": "BetAnything",
 "cuota": 1.91,
-"p": 0.5434,
-"ev": 0.0378,
+"p": 0.5412,
+"ev": 0.0337,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -314,7 +314,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|Howard|Hampton|2026-12-05|Howard Bison -7.5",
@@ -329,8 +329,8 @@
 "apuesta": "Howard Bison -7.5",
 "casa": "888sport",
 "cuota": 2.0,
-"p": 0.5278,
-"ev": 0.0556,
+"p": 0.5245,
+"ev": 0.0491,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -346,7 +346,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T16:40+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|Oregon St|Southern Miss Golden|2026-12-05|Over 158",
@@ -361,8 +361,8 @@
 "apuesta": "Over 158",
 "casa": "BetAnything",
 "cuota": 1.91,
-"p": 0.5405,
-"ev": 0.0323,
+"p": 0.5437,
+"ev": 0.0385,
 "meta": {
 "m": "tot",
 "lado": "o",
@@ -378,7 +378,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T16:40+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|UNC Wilmington|Valparaiso|2026-12-05|Over 154.5",
@@ -410,7 +410,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T02:50+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05|Marshall Thundering Herd -6.5",
@@ -442,7 +442,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|DePaul Blue|SMU|2026-12-05|Over 143.5",
@@ -474,7 +474,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|Tennessee Tech Golden|Samford|2026-12-05|Tennessee Tech Golden Eagles -8.5",
@@ -506,7 +506,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|Utah Valley|Sacramento St|2026-12-05|Over 153.5",
@@ -538,7 +538,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|Mercer|Wofford|2026-12-05|Mercer Bears -4",
@@ -570,101 +570,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
-"id": "F|Strasbourg|Lorient|2026-12-05|Lorient",
-"juego": "F|Strasbourg|Lorient|2026-12-05",
-"deporte": "Fútbol",
-"liga": "Francia · Ligue 1",
-"inicio": "2026-12-05T15:45-04:00",
-"sin_hora": false,
-"partido": "Lorient @ Strasbourg",
-"local": "Strasbourg",
-"visita": "Lorient",
-"apuesta": "Lorient",
-"casa": "Unibet (SE)",
-"cuota": 3.75,
-"p": 0.2851,
-"ev": 0.0693,
-"meta": {
-"m": "1x2",
-"lado": "v"
-},
-"res": [
-"F",
-"Strasbourg",
-"Lorient",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
-},
-{
-"id": "F|Hannover 96|Hertha Berlin|2026-12-05|Hannover 96",
-"juego": "F|Hannover 96|Hertha Berlin|2026-12-05",
-"deporte": "Fútbol",
-"liga": "Alemania · 2. Bundesliga",
-"inicio": "2026-12-05T15:30-04:00",
-"sin_hora": false,
-"partido": "Hertha Berlin @ Hannover 96",
-"local": "Hannover 96",
-"visita": "Hertha Berlin",
-"apuesta": "Hannover 96",
-"casa": "Tipico",
-"cuota": 3.4,
-"p": 0.3031,
-"ev": 0.0304,
-"meta": {
-"m": "1x2",
-"lado": "l"
-},
-"res": [
-"F",
-"Hannover",
-"Hertha",
-"2026-12-05"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
-},
-{
-"id": "NCAAB|SE Louisiana|Incarnate Word|2026-12-05|Over 139.5",
-"juego": "NCAAB|SE Louisiana|Incarnate Word|2026-12-05",
+"id": "NCAAB|SIU-Edwardsville|Denver|2026-12-05|SIU-Edwardsville Cougars -1.5",
+"juego": "NCAAB|SIU-Edwardsville|Denver|2026-12-05",
 "deporte": "NCAAB",
 "liga": "NCAAB",
-"inicio": "2026-12-05T15:00-04:00",
+"inicio": "2026-12-05T17:00-04:00",
 "sin_hora": false,
-"partido": "Incarnate Word Cardinals @ SE Louisiana Lions",
-"local": "SE Louisiana Lions",
-"visita": "Incarnate Word Cardinals",
-"apuesta": "Over 139.5",
-"casa": "Unibet (NL)",
-"cuota": 1.92,
-"p": 0.5386,
-"ev": 0.0342,
+"partido": "Denver Pioneers @ SIU-Edwardsville Cougars",
+"local": "SIU-Edwardsville Cougars",
+"visita": "Denver Pioneers",
+"apuesta": "SIU-Edwardsville Cougars -1.5",
+"casa": "888sport",
+"cuota": 2.0,
+"p": 0.5196,
+"ev": 0.0391,
 "meta": {
-"m": "tot",
-"lado": "o",
-"linea": 139.5
+"m": "hcp",
+"lado": "l",
+"linea": -1.5
 },
 "res": [
 "NCAAB",
-"2545",
-"2916",
+"2565",
+"2172",
 "2026-12-05"
 ],
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"guardado": "2026-12-05T18:40+00:00",
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "NCAAB|Maryland-Eastern Shore|North Carolina A&T|2026-12-05|Maryland-Eastern Shore Hawks +5.5",
@@ -696,7 +634,39 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T17:39+00:00",
-"actualizado": "2026-12-05T17:39+00:00"
+"actualizado": "2026-12-05T18:40+00:00"
+},
+{
+"id": "NCAAB|Lehigh Mountain|Monmouth|2026-12-05|Lehigh Mountain Hawks -1.5",
+"juego": "NCAAB|Lehigh Mountain|Monmouth|2026-12-05",
+"deporte": "NCAAB",
+"liga": "NCAAB",
+"inicio": "2026-12-05T15:00-04:00",
+"sin_hora": false,
+"partido": "Monmouth Hawks @ Lehigh Mountain Hawks",
+"local": "Lehigh Mountain Hawks",
+"visita": "Monmouth Hawks",
+"apuesta": "Lehigh Mountain Hawks -1.5",
+"casa": "888sport",
+"cuota": 2.0,
+"p": 0.5167,
+"ev": 0.0335,
+"meta": {
+"m": "hcp",
+"lado": "l",
+"linea": -1.5
+},
+"res": [
+"NCAAB",
+"2329",
+"2405",
+"2026-12-05"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-05T18:40+00:00",
+"actualizado": "2026-12-05T18:40+00:00"
 },
 {
 "id": "F|Juve Stabia|Benevento|2026-12-05|Juve Stabia",
@@ -882,9 +852,9 @@
 "Randers FC",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "2-2",
 "guardado": "2026-12-05T15:37+00:00",
 "actualizado": "2026-12-05T15:37+00:00"
 },
