@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Nice",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "93deed2cc6f80d75270abbb13437c51c|Draw",
@@ -248,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "59e9722830fbf906910c1526eddf110c|Athletic Bilbao",
@@ -298,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "ab69b4103cc49d598c7608d48c77ce26|FC Utrecht",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "e16ca74d26d0cc7836959df77eb59649|Go Ahead Eagles",
@@ -348,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "b3ecf4f05571a5c613459857c9b3f7b0|CA Osasuna",
@@ -468,12 +468,12 @@
 "ventaja": 0.0993,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.1805,
-"clv": -0.0074,
+"p_cierre": 0.182,
+"clv": 0.0008,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "10779f897a0eba5e7c3d5805ba179cdf|Texas Longhorns",
@@ -543,12 +543,12 @@
 "ventaja": 0.0656,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T08:46-04:00",
-"p_cierre": 0.2749,
-"clv": -0.0241,
+"p_cierre": 0.2864,
+"clv": 0.0167,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "0914c4bf6d6a0d17ddd946b34b4e8912|Manchester City",
@@ -568,12 +568,12 @@
 "ventaja": 0.0411,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-03T00:14-04:00",
-"p_cierre": 0.4748,
-"clv": 0.0066,
+"p_cierre": 0.4609,
+"clv": -0.0229,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "fa3db722f03c13fb73e6042d689e9c23|FC Zwolle",
@@ -598,7 +598,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "ebe354c9e9e99226e30939d97baeca99|Le Mans FC",
@@ -618,12 +618,12 @@
 "ventaja": 0.0669,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.138,
-"clv": 0.0347,
+"p_cierre": 0.1378,
+"clv": 0.0332,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "7d32e6e9bbd769e7d505467971c4d7ca|Lecce",
@@ -718,12 +718,12 @@
 "ventaja": 0.0403,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.3298,
-"clv": 0.0224,
+"p_cierre": 0.323,
+"clv": 0.0013,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "922f2373793fb578917166ba213f4291|Radford Highlanders",
@@ -767,12 +767,12 @@
 "ventaja": 0.0308,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T19:36-04:00",
-"p_cierre": 0.4339,
-"clv": -0.002,
+"p_cierre": 0.4304,
+"clv": -0.0101,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "eec20b5e9fc4a8160b3e5833d4c7674f|NEC Nijmegen",
@@ -792,12 +792,12 @@
 "ventaja": 0.0316,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T14:37-04:00",
-"p_cierre": 0.4443,
-"clv": 0.0219,
+"p_cierre": 0.4406,
+"clv": 0.0134,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "378d4432ce400c83859123281c1189de|Real Sociedad",
@@ -842,12 +842,12 @@
 "ventaja": 0.0403,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2928,
-"clv": 0.0834,
+"p_cierre": 0.2922,
+"clv": 0.0811,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "4ba4e54c3b1b8f062b018f0269025dd7|Basaksehir",
@@ -867,12 +867,12 @@
 "ventaja": 0.0444,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2112,
-"clv": -0.2186,
+"p_cierre": 0.2173,
+"clv": -0.196,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "69aa141b233fae9be6e462098250a8ad|Willem II",
@@ -892,12 +892,12 @@
 "ventaja": 0.0873,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-04T10:49-04:00",
-"p_cierre": 0.0702,
-"clv": 0.0528,
+"p_cierre": 0.063,
+"clv": -0.0552,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "6cbde05289c15c4d196f0654a5a9dbf6|Draw",
@@ -967,12 +967,12 @@
 "ventaja": 0.0443,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2229,
-"clv": 0.1816,
+"p_cierre": 0.2452,
+"clv": 0.2998,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "79bd0d859c55622d70299089ee2d8d78|Draw",
@@ -1067,12 +1067,12 @@
 "ventaja": 0.0464,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-04T16:28-04:00",
-"p_cierre": 0.1767,
-"clv": 0.0602,
+"p_cierre": 0.1719,
+"clv": 0.0314,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-05T10:29-04:00"
+"foto_cierre": "2026-12-05T11:28-04:00"
 },
 {
 "id": "47b25d2b3edf82a1a3bdbf41648b98ac|Tranmere Rovers",
