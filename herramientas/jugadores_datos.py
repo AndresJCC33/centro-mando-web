@@ -405,14 +405,14 @@ def plantel(ruta, tid):
 
 
 def sleeper(deporte):
-    """Segunda fuente (Sleeper, independiente de ESPN): {nombre normalizado: equipo o None si no tiene equipo}."""
+    """Segunda fuente (Sleeper, independiente de ESPN): {nombre: {equipos}} (None = sin equipo)."""
     lg = {"NFL": "nfl", "NBA": "nba"}[deporte]
     d = _j(f"https://api.sleeper.app/v1/players/{lg}")
     out = {}
     for x in d.values():
         nom = x.get("full_name") or " ".join(filter(None, (x.get("first_name"), x.get("last_name"))))
         if nom:
-            out[nom] = x.get("team")
+            out.setdefault(nom, set()).add(x.get("team"))   # hay nombres repetidos: se guardan todos los equipos
     return out
 
 

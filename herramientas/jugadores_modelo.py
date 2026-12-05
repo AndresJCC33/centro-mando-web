@@ -938,7 +938,9 @@ def armar(cache, js, ahora, errores=None):
     for dep in ("NFL", "NBA"):
         if dep in dep_de.values():
             try:
-                SL[dep] = {_n(k): v for k, v in JD.sleeper(dep).items()}
+                SL[dep] = {}
+                for k, v in JD.sleeper(dep).items():
+                    SL[dep].setdefault(_n(k), set()).update(v)
             except Exception as e:  # noqa: BLE001
                 errores.append(f"sleeper {dep}: {type(e).__name__}")
     print("planteles:", sum(1 for v in PL.values() if v), "de", len(PL), "| Sleeper:", {k: len(v) for k, v in SL.items()})
@@ -959,13 +961,16 @@ def armar(cache, js, ahora, errores=None):
             if sl and jsx:
                 # el equipo según Sleeper = el más común entre los que jugaron el último partido (así no hace falta traducir siglas)
                 from collections import Counter
-                ult = Counter(sl.get(_n(x["nombre"])) for x in h.values() if any(i == len(jsx) - 1 for i, _, _ in x["apar"]))
-                ult.pop(None, None)
+                ult = Counter(t for x in h.values() if any(i == len(jsx) - 1 for i, _, _ in x["apar"])
+                              for t in (sl.get(_n(x["nombre"])) or set()) if t)
                 if ult:
                     mio, cuantos = ult.most_common(1)[0]
                     if cuantos >= 5:
-                        fuera = {pid for pid, x in h.items() if _n(x["nombre"]) in sl and sl[_n(x["nombre"])] != mio}
-                        SALIDOS.extend(f"{h[p]['nombre']} ({j['local'] if lado == 'l' else j['visita']} → {sl[_n(h[p]['nombre'])] or 'sin equipo'})" for p in fuera)
+                        # fuera solo si Sleeper lo pone en OTRO equipo («sin equipo» no basta: para eso está el plantel de ESPN)
+                        fuera = {pid for pid, x in h.items()
+                                 if (ts := sl.get(_n(x["nombre"]))) and mio not in ts and any(t for t in ts)}
+                        SALIDOS.extend(f"{h[p]['nombre']} ({j['local'] if lado == 'l' else j['visita']} → "
+                                       f"{'/'.join(sorted(t for t in sl[_n(h[p]['nombre'])] if t))})" for p in fuera)
                         h = {pid: x for pid, x in h.items() if pid not in fuera}
             b, cl = bajas_equipo(L, h, jsx, (rep.get(L.dep) or {}).get(str(tid)), ALI.get((j["id"], str(tid))), L.dep in rep, pl)
             pr = props_equipo(L, M, h, jsx, riv, Q.get(g, {}), b, cl, j.get("abr_" + lado)) if jsx else []
