@@ -404,6 +404,18 @@ def plantel(ruta, tid):
     return ids
 
 
+def sleeper(deporte):
+    """Segunda fuente (Sleeper, independiente de ESPN): {nombre normalizado: equipo o None si no tiene equipo}."""
+    lg = {"NFL": "nfl", "NBA": "nba"}[deporte]
+    d = _j(f"https://api.sleeper.app/v1/players/{lg}")
+    out = {}
+    for x in d.values():
+        nom = x.get("full_name") or " ".join(filter(None, (x.get("first_name"), x.get("last_name"))))
+        if nom:
+            out[nom] = x.get("team")
+    return out
+
+
 def lesiones(deporte):
     """{team_id: [{id, nombre, pos, estado, estado_en, nota, fecha}]} del reporte de ESPN (fuente: RotoWire)."""
     d = _j(f"{ESPN}/{LESIONES[deporte]}/injuries")

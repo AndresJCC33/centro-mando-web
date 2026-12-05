@@ -933,7 +933,16 @@ def armar(cache, js, ahora, errores=None):
             except Exception as e:  # noqa: BLE001
                 PL[k] = None
                 errores.append(f"plantel {j['ruta']} {tid}: {type(e).__name__}")
-    print("planteles:", sum(1 for v in PL.values() if v), "de", len(PL))
+    # segunda fuente (Sleeper): a qué equipo pertenece hoy cada jugador; sirve aunque ESPN tarde en actualizar el plantel
+    SL = {}
+    for dep in ("NFL", "NBA"):
+        if dep in dep_de.values():
+            try:
+                SL[dep] = {_n(k): v for k, v in JD.sleeper(dep).items()}
+            except Exception as e:  # noqa: BLE001
+                errores.append(f"sleeper {dep}: {type(e).__name__}")
+    print("planteles:", sum(1 for v in PL.values() if v), "de", len(PL), "| Sleeper:", {k: len(v) for k, v in SL.items()})
+    SALIDOS = []
     N = _noticias(cache, js, ahora, errores)
     ALI = _alineaciones(js, ahora, errores)
     salida = []
@@ -946,6 +955,18 @@ def armar(cache, js, ahora, errores=None):
             pl = PL.get((j["ruta"], str(tid)))
             if pl:   # los que ya no están en el equipo no cuentan para bajas ni para props
                 h = {pid: x for pid, x in h.items() if str(pid) in pl}
+            sl = SL.get(L.dep)
+            if sl and jsx:
+                # el equipo según Sleeper = el más común entre los que jugaron el último partido (así no hace falta traducir siglas)
+                from collections import Counter
+                ult = Counter(sl.get(_n(x["nombre"])) for x in h.values() if any(i == len(jsx) - 1 for i, _, _ in x["apar"]))
+                ult.pop(None, None)
+                if ult:
+                    mio, cuantos = ult.most_common(1)[0]
+                    if cuantos >= 5:
+                        fuera = {pid for pid, x in h.items() if _n(x["nombre"]) in sl and sl[_n(x["nombre"])] != mio}
+                        SALIDOS.extend(f"{h[p]['nombre']} ({j['local'] if lado == 'l' else j['visita']} → {sl[_n(h[p]['nombre'])] or 'sin equipo'})" for p in fuera)
+                        h = {pid: x for pid, x in h.items() if pid not in fuera}
             b, cl = bajas_equipo(L, h, jsx, (rep.get(L.dep) or {}).get(str(tid)), ALI.get((j["id"], str(tid))), L.dep in rep, pl)
             pr = props_equipo(L, M, h, jsx, riv, Q.get(g, {}), b, cl, j.get("abr_" + lado)) if jsx else []
             lados[lado] = {"bajas": b[:12], "props": pr, "partidos": len(jsx),
@@ -980,4 +1001,5 @@ def armar(cache, js, ahora, errores=None):
     npr = sum(len(x[l]["props"]) for x in salida for l in ("l", "v"))
     print(f"jugadores: {len(salida)} juegos | bajas graves {nb} | jugadores con props {npr} | "
           f"calidad: {{{', '.join(f'{g}: {len(v)}' for g, v in CAL.items())}}} | avisos {len(errores)}")
+    print("ya no están en su equipo según Sleeper:", len(SALIDOS), SALIDOS[:12])
     return doc
