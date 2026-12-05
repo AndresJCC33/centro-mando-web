@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261201b">
+<link rel="stylesheet" href="estilos.css?v=20261205a">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
@@ -16,6 +16,7 @@
   <div class="ancho cancha-contenido">
     <p class="marca">Centro de Mando</p>
     <h1 id="titular">Cargando la jornada…</h1>
+    <div class="portada" id="portada"></div>
     <p class="bajada" id="bajada"></p>
     <div class="deportes" role="group" aria-label="Deporte">
       <button type="button" data-dep="Todos" aria-pressed="true">Todos</button>
@@ -41,23 +42,31 @@
     <button type="button" role="tab" data-tab="historial">Historial</button>
     <button type="button" role="tab" data-tab="mas">Cómo funciona</button>
   </div>
+  <div class="ancho filtros" id="filtros" role="group" aria-label="Filtrar por día y liga" hidden>
+    <div class="f-dia" id="f-dia" role="group" aria-label="Día"></div>
+    <select id="f-liga" aria-label="Liga"></select>
+  </div>
+  <nav class="ancho pk-saltos" id="pk-saltos" aria-label="Secciones de picks" hidden></nav>
 </nav>
 
 <main class="ancho">
   <p class="aviso" id="error" hidden></p>
 
   <section id="picks" data-tab="picks">
-    <div class="an-cabeza"><p class="nota" id="pk-nota"></p></div>
-    <nav class="pk-saltos" id="pk-saltos" aria-label="Secciones de picks"></nav>
     <div id="pk-dale" class="pk-sec"></div>
     <div id="pk-ahora" class="pk-sec"></div>
     <div id="pk-precio"></div>
     <div id="pk-bata" class="pk-sec"></div>
     <div id="pk-caidos"></div>
-    <h3 class="pk-tit">Resultados</h3>
-    <div class="chips" id="pk-res-chips"></div>
-    <p class="pk-record" id="pk-record"></p>
-    <div class="pk-lista" id="pk-hist"></div>
+    <div id="pk-res" class="pk-sec">
+      <h2 class="pk-tit">Resultados</h2>
+      <p class="nota" id="pk-res-nota"></p>
+      <div class="chips" id="pk-res-chips" role="group" aria-label="Tipo de pick"></div>
+      <div class="pk-kpis" id="pk-kpis"></div>
+      <p class="nota" id="pk-record"></p>
+      <div id="pk-hist"></div>
+      <button type="button" class="mas-btn" id="pk-mas" hidden>Ver días anteriores</button>
+    </div>
   </section>
 
   <section id="mercado" data-tab="mercado">
@@ -71,10 +80,7 @@
   </section>
 
   <section id="analisis" data-tab="analisis">
-    <div class="an-cabeza">
-      <div class="chips" id="an-dias" role="group" aria-label="Día"></div>
-      <p class="nota" id="an-nota"></p>
-    </div>
+    <div class="an-cabeza"><p class="nota" id="an-nota"></p></div>
     <div id="an-juegos"></div>
   </section>
 
@@ -96,18 +102,18 @@
 
   <section id="precios" data-tab="precios">
     <h2>Precios: pronóstico y cuota mínima</h2>
-    <p class="nota">Pronóstico = probabilidad justa de Pinnacle, la casa más precisa, sin su margen. Si tu casa paga la <b>cuota mínima</b> o más, esa apuesta tiene al menos 4 % de valor.</p>
-    <div class="chips" id="pre-ligas" role="group" aria-label="Liga"></div>
+    <p class="nota">Si tu casa paga la <b>cuota mínima</b> o más, esa apuesta tiene al menos 4 % de valor.</p>
+    <details class="nota-mas"><summary>Cómo se lee</summary><p>Pronóstico = probabilidad justa de Pinnacle, la casa más precisa, sin su margen. La cuota mínima es la que deja 4 % de valor sobre ese precio justo.</p></details>
     <p class="nota" id="pre-nota"></p>
     <div id="pre-picks"></div>
     <div class="juegos" id="pre-juegos"></div>
     <button type="button" class="mas-btn" id="pre-mas" hidden>Ver más partidos</button>
     <h3>Historial del vigilante</h3>
-    <p class="nota">Cada pick se guarda con la mejor cuota de una casa blanda. CLV = cuánto le ganó esa cuota al último precio de Pinnacle antes del partido: positivo de forma sostenida es la señal de que el método funciona.</p>
-    <p class="resumen" id="pre-resumen"></p>
+    <details class="nota-mas"><summary>Cómo se lee</summary><p>Cada pick se guarda con la mejor cuota de una casa blanda. CLV = cuánto le ganó esa cuota al último precio de Pinnacle antes del partido: positivo de forma sostenida es la señal de que el método funciona.</p></details>
+    <div id="pre-resumen"></div>
     <div class="caja"><table id="pre-hist"><thead><tr><th>Fecha</th><th>Juego</th><th>Pick</th><th class="n">Cuota</th><th class="n">Ventaja</th><th class="n">CLV</th><th>Resultado</th><th>Tipo</th></tr></thead><tbody></tbody></table></div>
-    <h3>Dónde se paga mejor que el precio justo</h3>
-    <p class="nota">Cada lado compara la cuota ofrecida con el precio sin margen de una casa de referencia. Positivo es bueno para quien apuesta.</p>
+    <h3>Dónde la cartelera paga más que el precio justo</h3>
+    <p class="nota">Lados de la cartelera de los motores con ventaja positiva contra el precio sin margen de una casa de referencia.</p>
     <div class="caja"><table id="hoy-precio"><thead><tr><th>Juego</th><th>Lado</th><th class="n">Cuota</th><th class="n">Ventaja</th><th>Referencia</th></tr></thead><tbody></tbody></table></div>
   </section>
 
@@ -284,6 +290,6 @@
     <p>Esto es un registro de modelos estadísticos, no una recomendación de apuesta. Las cuotas son las del momento en que se tomaron y pueden haber cambiado. Solo para mayores de 18 años: apuesta solo lo que puedas perder.</p>
   </div>
 </footer>
-<script src="app.js?v=20261201b"></script>
+<script src="app.js?v=20261205a"></script>
 </body>
 </html>
