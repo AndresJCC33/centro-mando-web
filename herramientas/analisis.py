@@ -204,6 +204,11 @@ def _buscar(n, cand):
     return None
 
 
+RELLENO = {"fc", "afc", "cf", "sc", "ac", "cd", "ud", "sd", "rc", "rcd", "ca", "club", "de", "del", "la", "city", "town", "united",
+           "utd", "athletic", "ath", "county", "rovers", "wanderers", "albion", "hotspur", "orient", "alexandra", "argyle", "stanley",
+           "1", "fsv", "vfb", "vfl", "tsg", "sv", "bsc", "calcio", "us", "ss", "ssc", "olympique", "stade", "as", "og", "rb"}
+
+
 def unir_nombres(nombres, equipos, por_liga):
     """nombres: {(nombre, liga_fd o None)}. Devuelve {nombre: nombre en football-data} solo si hay confianza."""
     sal, sin = {}, []
@@ -222,10 +227,28 @@ def unir_nombres(nombres, equipos, por_liga):
             hallado = _buscar(n, cand)
             if hallado:
                 break
+        if hallado and isinstance(cod, tuple):
+            # copa: «Plymouth Parkway FC» no es «Plymouth». Si el nombre de football-data está contenido en el de la casa,
+            # lo que sobra solo puede ser relleno de nombre de club (FC, City, United, Athletic…)
+            kn, ke = set(_norm(n).split()), set(_norm(hallado).split())
+            if ke < kn and (kn - ke) - RELLENO:
+                hallado = None
         if hallado:
             sal[n] = hallado
         else:
             sin.append(n)
+    # dos nombres de la casa al mismo equipo (p. ej. «Plymouth Parkway FC» y «Plymouth Argyle» → Plymouth): solo vale el más
+    # parecido; el otro queda sin unir (en las copas juegan equipos de ligas menores con nombres que se parecen)
+    por_dest = {}
+    for n, e in sal.items():
+        por_dest.setdefault(e, []).append(n)
+    for e, ns in por_dest.items():
+        if len(ns) > 1:
+            mejor = max(ns, key=lambda n: (n == e, difflib.SequenceMatcher(None, _norm(n), _norm(e)).ratio()))
+            for n in ns:
+                if n != mejor:
+                    del sal[n]
+                    sin.append(n)
     return sal, sin
 
 
