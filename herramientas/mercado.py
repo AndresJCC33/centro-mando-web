@@ -281,6 +281,41 @@ def lectura(j):
     return out
 
 
+# Escudos que ESPN no tiene (LVBP): TheSportsDB, liga 5112 (Liga Venezolana de Béisbol Profesional)
+SPORTSDB = {"LVBP": "5112"}
+
+
+def _sin_tilde(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t or "") if unicodedata.category(c) != "Mn").lower()
+
+
+def escudos_sportsdb(logos, avisos):
+    for liga, lid in SPORTSDB.items():
+        if liga in logos["ligas"] and logos.get("equipos_ok", {}).get(liga):
+            continue   # ya están: no se vuelve a pedir
+        for clave in ("123", "3"):
+            try:
+                lg = (json.loads(bajar(f"https://www.thesportsdb.com/api/v1/json/{clave}/lookupleague.php?id={lid}")).get("leagues") or [{}])[0] or {}
+                eqs = json.loads(bajar(f"https://www.thesportsdb.com/api/v1/json/{clave}/lookup_all_teams.php?id={lid}")).get("teams") or []
+            except Exception as e:  # noqa: BLE001
+                avisos.append(f"TheSportsDB {liga} ({clave}): {type(e).__name__}")
+                continue
+            if lg.get("strBadge") or lg.get("strLogo"):
+                logos["ligas"][liga] = lg.get("strBadge") or lg.get("strLogo")
+            n = 0
+            for t in eqs:
+                if t.get("strBadge") and t.get("strTeam"):
+                    logos["equipos"][t["strTeam"]] = t["strBadge"]
+                    sin = _sin_tilde(t["strTeam"])
+                    if sin != t["strTeam"].lower():   # «Águilas del Zulia» también como «Aguilas del Zulia»
+                        logos["equipos"][unicodedata.normalize("NFD", t["strTeam"]).encode("ascii", "ignore").decode()] = t["strBadge"]
+                    n += 1
+            print(f"TheSportsDB {liga}: escudo de liga {'sí' if liga in logos['ligas'] else 'no'}, {n} equipos")
+            if n:
+                logos.setdefault("equipos_ok", {})[liga] = True
+                break
+
+
 def correr():
     ahora = datetime.now(timezone.utc)
     hoy = ahora.astimezone(CARACAS).date()
@@ -400,6 +435,10 @@ def correr():
         json.dump(doc, fh, ensure_ascii=False, separators=(",", ":"))
     with open(FOTOS, "w", encoding="utf-8") as fh:
         json.dump(fotos, fh, ensure_ascii=False, separators=(",", ":"))
+    try:
+        escudos_sportsdb(logos, avisos)
+    except Exception as e:  # noqa: BLE001
+        avisos.append(f"TheSportsDB: {type(e).__name__}")
     with open(LOGOS, "w", encoding="utf-8") as fh:
         json.dump(logos, fh, ensure_ascii=False, separators=(",", ":"))
     from collections import Counter

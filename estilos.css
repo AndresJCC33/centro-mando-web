@@ -737,3 +737,4 @@ section, .pk-sec, .mh-tipo-lista, #mh-lista-tit, .an-juego { scroll-margin-top: 
 .cancha-contenido { position: relative; z-index: 1; }
 body.con-logos .cancha-fondo::before { content: none; }
 @media (max-width: 640px) { .cancha-logos { width: 58%; opacity: 0.26; } .cancha-logo { max-height: 7rem; } .cancha-logos[data-n="1"] .cancha-logo { max-height: 10rem; } }
+.cancha-logo.claro { background: #fff; border-radius: 1rem; padding: 0.6rem; width: auto; max-width: 100%; }

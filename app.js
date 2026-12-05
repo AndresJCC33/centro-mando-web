@@ -1169,7 +1169,7 @@
     return i;
   };
   // cabecera: los escudos reales de la liga elegida (o de las ligas del deporte) sobre la cancha
-  const LIGA_DEP = { NBA: ['NBA'], NFL: ['NFL'], NHL: ['NHL'], NCAAB: ['NCAAB'], NCAAF: ['NCAAF'] };
+  const LIGA_DEP = { NBA: ['NBA'], NFL: ['NFL'], NHL: ['NHL'], NCAAB: ['NCAAB'], NCAAF: ['NCAAF'], LVBP: ['LVBP'] };
   const PRINCIPALES = ['Champions League', 'Inglaterra · Premier League', 'España · LaLiga', 'Italia · Serie A', 'Alemania · Bundesliga', 'Francia · Ligue 1', 'Europa League'];
   const pintarFondoLiga = () => {
     const caja = $('#cancha-logos');
@@ -1189,7 +1189,7 @@
     document.body.classList.toggle('con-logos', ls.length > 0);
     caja.dataset.n = String(ls.length);
     for (const l of ls) {
-      const i = escudoImg(url(l), 'cancha-logo');
+      const i = escudoImg(url(l), 'cancha-logo' + (LG.ligas_osc && LG.ligas_osc[l] ? '' : ' claro'));   // sin versión oscura: sobre placa blanca
       i.addEventListener('error', () => { i.remove(); if (!caja.childElementCount) document.body.classList.remove('con-logos'); });
       caja.append(i);
     }
