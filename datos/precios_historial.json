@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
 },
 {
 "id": "cfcc80c16b9b15c3e694cf8468b177b0|West Bromwich Albion",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
 },
 {
 "id": "ba59a38c920baa3a944056d346f645ba|Mantova",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T14:27-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
 },
 {
 "id": "e14f8c52d44db0f33abb0c108145fb09|Cagliari",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T15:38-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
 },
 {
 "id": "b179b898dfd55412a2e75dfe42752adc|Venezia",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T15:38-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
 },
 {
 "id": "d84bf17ca31482b6b20feaa5aa30a394|Al-Kholood",
@@ -198,7 +198,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
+},
+{
+"id": "4116dbff75ab7957b69c2152f204b74d|New England Patriots",
+"evento": "4116dbff75ab7957b69c2152f204b74d",
+"deporte_api": "americanfootball_nfl",
+"liga": "NFL",
+"deporte": "NFL",
+"fecha": "2026-12-06",
+"inicio": "2026-12-06T17:25-04:00",
+"partido": "New England Patriots vs Buffalo Bills",
+"seleccion": "New England Patriots",
+"clave": "New England Patriots",
+"cuota": 375,
+"cuota_dec": 4.749,
+"casa": "Unibet (SE)",
+"p_justa": 0.2293,
+"ventaja": 0.089,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-06T16:29-04:00",
+"p_cierre": 0.2293,
+"clv": 0.089,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "68818e5f8db8ba9590e7afd67bf92cf5|Draw",
@@ -218,12 +242,12 @@
 "ventaja": 0.0499,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.3091,
-"clv": 0.0757,
+"p_cierre": 0.305,
+"clv": 0.0614,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T15:38-04:00"
+"foto_cierre": "2026-12-06T16:29-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Nice",
@@ -394,9 +418,9 @@
 "detectado": "2026-12-03T08:58-04:00",
 "p_cierre": 0.1251,
 "clv": 0.063,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
@@ -419,9 +443,9 @@
 "detectado": "2026-12-03T08:58-04:00",
 "p_cierre": 0.3031,
 "clv": 0.1669,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "5-2",
+"unidades": 2.85,
 "foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
@@ -444,9 +468,9 @@
 "detectado": "2026-12-03T20:23-04:00",
 "p_cierre": 0.5035,
 "clv": 0.0473,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
@@ -469,9 +493,9 @@
 "detectado": "2026-12-06T11:29-04:00",
 "p_cierre": 0.2329,
 "clv": 0.0692,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
