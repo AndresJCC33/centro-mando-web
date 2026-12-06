@@ -642,11 +642,12 @@
 "ventaja": 0.0677,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-05T23:41-04:00",
-"p_cierre": 0.281,
-"clv": 0.0677,
+"p_cierre": 0.273,
+"clv": 0.0374,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-06T00:48-04:00"
 },
 {
 "id": "bcab0ecf011bec23dc733a76c7619e63|Cal Baptist Lancers",
