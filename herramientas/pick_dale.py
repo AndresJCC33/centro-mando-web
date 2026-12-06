@@ -1,13 +1,18 @@
-"""«Pick Dale» y «Batacazo» → datos/pick_dale.json (lo de ahora y su historial, calificado).
+"""«Pick dorado», «Pick CTF», «Batacazo» y «Props» → datos/pick_dale.json (lo de ahora y su historial, calificado).
 
-Pick Dale (cuota 1.70 a 4.00, nada de favoritos a -500):
-  · precio: una casa paga entre 3 y 6 % más que la probabilidad justa (Pinnacle), el motor no lo contradice, no hay baja grave
-    en ese lado y Pinnacle no se ha movido más de 1 punto en contra desde que apareció;
+Desde el 5-dic-2026 (auditoría con backtest) el valor se mide SOLO contra Pinnacle sin margen; el motor no pesa ni se exige.
+Pick dorado (en prueba, sin dinero hasta tener 30 picks con CLV positivo): valor de 6 a 15 % contra Pinnacle en la última
+  corrida antes del juego (a 2 horas o menos), cuota 1.70 a 4.00, sin baja grave en ese lado; se toma la cuota de esa corrida.
+  Backtest fútbol 2011-2026: +7,4 % (entrenamiento) y +9,9 % (prueba), CLV +8,4 %.
+Pick CTF (cuota 1.70 a 4.00, nada de favoritos a -500):
+  · precio: una casa paga entre 3 y 15 % más que la probabilidad justa de Pinnacle, no hay baja grave en ese lado y
+    Pinnacle no se ha movido más de 1 punto en contra desde que apareció;
   · viento: NFL al aire libre con viento pronosticado de 10 a 19 mph (16 a 32 km/h) → baja del total
-    (backtest 2010-2026, cuota real de cierre: 55,9 % de aciertos, +8,9 % en 953 juegos);
-  · jugador: línea «X o más» de DraftKings donde nuestra probabilidad calibrada le saca ≥ 8 %, en estadísticas con
-    buena calibración y jugadores sin bajas; solo puntos y P+R+A (en prueba desde el 29-nov).
-Batacazo: valor ≥ 3 % con cuota mayor a 4.00 (sin baja grave en ese lado). Apuesta chica: pierde la mayoría de las veces.
+    (backtest 2010-2026, cuota real de cierre: 55,9 % de aciertos, +8,9 % en 953 juegos).
+Solo informativos (no cuentan en el encabezado ni se recomiendan): Batacazo (valor de 3 a 15 % con cuota de 4.00 a 10;
+  en el histórico de fútbol pierde −7,5 % / −8,9 %) y Props de jugador (DraftKings, «X o más» con 8 % o más según el modelo;
+  la regla reproducida con todas las capturas dio −17,7 % en 30 apuestas).
+Totales de NHL: fuera (las casas europeas suelen dar el total a 60 minutos y Pinnacle cuenta la prórroga).
 
 Cada pick se guarda con el primer precio en que apareció y el último antes del juego (CLV) y se califica con el resultado.
 """
@@ -21,9 +26,11 @@ PROPS = os.path.join(os.path.dirname(DATOS), "datos_pickdale")
 SALIDA = os.path.join(DATOS, "pick_dale.json")
 CARACAS = timezone(timedelta(hours=-4))
 EV_MIN, C_MIN, C_MAX = 0.03, 1.70, 4.00
-EV_MAX_CTF = 0.06          # 29-nov: en el CTF por precio, valor de 3-6 % ganó y de más de 6 % perdió (dato malo, no ventaja)
+EV_MAX_CTF = 0.15          # 5-dic: con valor puro contra Pinnacle el tope sube de 6 a 15 % (el 6 % venía de medir contra la mezcla)
+EV_ORO = 0.06              # Pick dorado: 6 a 15 % de valor puro en la última corrida antes del juego
+ORO_HORAS = 2.0
 STATS_JUG = ("pts", "pra")
-BATA_CUOTA_MAX, BATA_EV_MAX = 10.0, 0.15   # 29-nov: cuotas de más de 10 o valor de más de 15 % casi siempre son un dato malo  # 29-nov: solo puntos y P+R+A; asistencias, rebotes y triples fueron mal contra DraftKings
+BATA_CUOTA_MAX, BATA_EV_MAX = 10.0, 0.15   # 29-nov: cuotas de más de 10 o valor de más de 15 % casi siempre son un dato malo
 EV_JUG = 0.08
 VIENTO = (16.1, 32.2)            # km/h = 10 a 19.9 mph
 P_VIENTO = 0.559                 # acierto histórico de la baja con ese viento
@@ -79,34 +86,43 @@ def candidatos(ahora):
                 "local": g["local"], "visita": g["visita"]}
         bg = g.get("bajas_graves") or {}
         mk = MK.get((g["local"], g["visita"])) or {}
-        # ---- precio
+        faltan = (_ini(g["inicio"]) - ahora).total_seconds() / 3600
+        # ---- precio (solo contra Pinnacle)
         for o in g.get("valor") or []:
             c, ev, m = o.get("cuota"), o.get("ev"), o.get("meta") or {}
-            if not c or ev is None or ev < EV_MIN or m.get("m") not in ("ml", "1x2", "hcp", "tot"):
+            if not c or ev is None or ev < EV_MIN or m.get("m") not in ("ml", "1x2", "hcp", "tot") or not o.get("mercado_ok"):
                 continue
+            if g["deporte"] == "NHL" and m.get("m") == "tot":
+                continue   # total a 60 minutos en casas europeas contra el de Pinnacle con prórroga: no se comparan
             lado = m.get("lado")
             if lado in ("l", "v") and bg.get(lado):
                 continue   # baja grave en ese lado
-            cat = "dale" if C_MIN <= c <= C_MAX and o.get("motor_ok") and ev < EV_MAX_CTF else "bata" if C_MAX < c <= BATA_CUOTA_MAX and ev <= BATA_EV_MAX else None
-            if not cat:
-                continue
-            pq = [f"{o.get('casa') or 'Una casa'} paga {c:.2f}; el precio justo (80 % Pinnacle y 20 % motor) es {1 / o['p']:.2f}: {ev:+.1%} de valor."]
-            if o.get("motor_ok"):
-                pq.append("El motor está de acuerdo con ese lado.")
-            hacia = mk.get("hacia")
-            if hacia and lado in ("l", "v"):
-                pq.append("El mercado se viene moviendo hacia este lado." if hacia == lado else "Ojo: el mercado se viene moviendo hacia el otro lado.")
-            if cat == "bata":
-                pq.append(f"Gana {o['p']:.0%} de las veces: apuesta chica.")
-            out.append(dict(base, id=f"{g['id']}|{o['apuesta']}", cat=cat, tipo="precio", apuesta=o["apuesta"], casa=o.get("casa"),
-                            cuota=c, p=o["p"], ev=ev, meta=m, por_que=pq))
+            cats = []
+            if C_MIN <= c <= C_MAX and ev <= EV_MAX_CTF:
+                cats.append("dale")
+                if ev >= EV_ORO and not g.get("sin_hora") and 0 < faltan <= ORO_HORAS:
+                    cats.append("oro")
+            elif C_MAX < c <= BATA_CUOTA_MAX and ev <= BATA_EV_MAX:
+                cats.append("bata")
+            for cat in cats:
+                pq = [f"{o.get('casa') or 'Una casa'} paga {c:.2f}; el precio justo de Pinnacle (sin margen) es {1 / o['p']:.2f}: {ev:+.1%} de valor."]
+                hacia = mk.get("hacia")
+                if hacia and lado in ("l", "v"):
+                    pq.append("El mercado se viene moviendo hacia este lado." if hacia == lado else "Ojo: el mercado se viene moviendo hacia el otro lado.")
+                if cat == "oro":
+                    pq.append(f"Faltan {faltan:.1f} h: es la última foto de precios antes del juego, la que vale para el dorado.")
+                    pq.append("En prueba: se registra sin dinero hasta tener 30 picks con CLV positivo.")
+                if cat == "bata":
+                    pq.append(f"Gana {o['p']:.0%} de las veces. Solo informativo: en el histórico esta zona de cuotas pierde.")
+                out.append(dict(base, id=f"{g['id']}|{o['apuesta']}" + ("|oro" if cat == "oro" else ""), cat=cat, tipo="precio",
+                                apuesta=o["apuesta"], casa=o.get("casa"), cuota=c, p=o["p"], ev=ev, meta=m, por_que=pq, v=2))
         # ---- viento (NFL)
         cl = CL.get(f"{g['deporte']}|{g['local']}|{g['visita']}|{g['inicio'][:10]}")
         lt = (g.get("total") or {}).get("linea")
+        u = next((o for o in g.get("valor") or [] if (o.get("meta") or {}).get("m") == "tot" and o["meta"].get("lado") == "u"), None)
+        if u and u["meta"].get("linea") is not None:
+            lt = u["meta"]["linea"]   # la línea de la cuota que se toma (con Pinnacle puede no ser la de ESPN)
         if g["deporte"] == "NFL" and cl and not cl.get("techado") and lt and VIENTO[0] <= cl["viento"] < VIENTO[1]:
-            u = next((o for o in g.get("valor") or [] if (o.get("meta") or {}).get("m") == "tot" and o["meta"].get("lado") == "u"), None)
-            if u and u["meta"].get("linea") is not None:
-                lt = u["meta"]["linea"]   # la línea de la cuota que se toma (con Pinnacle puede no ser la de ESPN)
             c = u["cuota"] if u else 1.91
             casa = (u or {}).get("casa") or "cuota típica"
             if "nflverse" in casa:
@@ -160,12 +176,12 @@ def candidatos_jugador(ahora):
             for ev, clave, l, dec, p, k, linea in sorted(filas, reverse=True)[:1]:   # como mucho 1 por juego
                 umbral = int(linea + 0.5)
                 out.append({"id": f"J|{gid}|{clave}", "juego": None, "espn": gid, "deporte": g["deporte"], "liga": g["deporte"], "inicio": g["inicio"],
-                            "sin_hora": False, "local": g["local"], "visita": g["visita"], "cat": "dale", "tipo": "jugador",
+                            "sin_hora": False, "local": g["local"], "visita": g["visita"], "cat": "prop", "tipo": "jugador",
                             "apuesta": f"{l['jugador']}: {umbral} o más {CORTO.get(k, k)}", "casa": "DraftKings", "cuota": dec, "p": p,
                             "ev": round(ev, 4), "meta": {"m": "prop", "clave": clave, "linea": linea},
                             "por_que": [f"Proyección {l['media']:g}; DraftKings paga {dec:.2f} por {umbral}+ y nuestro modelo le da {p:.0%} (justo: {1 / p:.2f}).",
                                         "Estadística con buena calibración en la prueba y jugador sin bajas.",
-                                        "En prueba desde el 29-nov: se mide pick por pick en el historial."]})
+                                        "Solo informativo: no hay ventaja demostrada en props; se siguen midiendo en el historial."]})
     out.sort(key=lambda x: -x["ev"])
     return out[:6]
 
@@ -192,6 +208,11 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
         if len(partes) > 1 and partes[1] not in STATS_JUG:
             return "desde el 29-nov el CTF de jugador solo toma puntos y puntos + rebotes + asistencias"
         return "DraftKings movió o quitó la línea, o el valor salió del rango de 8 a 20 %"
+    if h["cat"] == "oro":
+        g = cartas.get(h.get("juego"))
+        o = next((o for o in (g or {}).get("valor") or [] if o.get("apuesta") == h["apuesta"]), None)
+        if o and o["ev"] < EV_ORO:
+            return f"en la última corrida antes del juego el valor quedó en {o['ev']:+.1%} (el dorado pide 6 %)"
     if h["cat"] == "bata" and (any(x.get("cat") == "dale" for x in vivos_por_juego.get(h.get("juego"), []))
                                or any(x.get("cat") == "dale" and x.get("juego") == h.get("juego") for x in HIST_ACTUAL.values())):
         return "el juego ya es Pick CTF: un juego va en una sola sección"
@@ -215,9 +236,9 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
         mov = f"la mejor cuota bajó de {c0:.2f} a {o['cuota']:.2f} ({o['casa']})" if o["cuota"] < c0 - 0.005 else f"la cuota sigue en {o['cuota']:.2f} pero el precio justo se movió"
         return f"{mov} y el valor quedó en {o['ev']:+.1%} (hace falta 3 %)"
     if h["cat"] == "dale" and o["ev"] >= EV_MAX_CTF:
-        return f"el valor subió a {o['ev']:+.1%}: más de 6 % casi siempre es un dato malo"
-    if not o.get("motor_ok"):
-        return "el motor dejó de respaldar ese lado"
+        return f"el valor subió a {o['ev']:+.1%}: más de 15 % casi siempre es un dato malo"
+    if not o.get("mercado_ok", True):
+        return "Pinnacle dejó de publicar ese mercado: sin su precio no hay pick"
     if graves:
         return f"baja grave en ese lado: {graves[0]}"
     if not (C_MIN <= o["cuota"] <= C_MAX) and h["cat"] == "dale":
@@ -238,6 +259,9 @@ def correr(ahora=None):
         if nk not in hist or h["primero"]["t"] < hist[nk]["primero"]["t"]:
             hist[nk] = dict(h, id=nk, estado="vivo" if not _empezo(h, ahora) else h["estado"], resultado=h.get("resultado", "PENDIENTE"))
             hist[nk].pop("motivo", None)
+    for h in hist.values():
+        if h.get("tipo") == "jugador" and h.get("cat") == "dale":
+            h["cat"] = "prop"   # 5-dic: los props salen del CTF (solo informativos)
     vivos = candidatos(ahora) + candidatos_jugador(ahora)
     # señales contrarias en el mismo total (viento dice baja y el precio dice alta, o al revés): no se da ninguna
     tots = {}
@@ -252,7 +276,7 @@ def correr(ahora=None):
         h = hist.get(c["id"])
         if h and h.get("estado") != "vivo":
             continue
-        if h and c["tipo"] != "viento" and c["p"] < h["primero"]["p"] - 0.01:
+        if h and c["tipo"] != "viento" and c["cat"] != "oro" and c["p"] < h["primero"]["p"] - 0.01:
             # Pinnacle (o el modelo) se movió en contra desde que apareció: se retira
             h.update(estado="retirado", retirado_t=t, motivo=f"el precio justo se movió en contra: la probabilidad pasó de {h['primero']['p']:.0%} a {c['p']:.0%} (más de 1 punto)")
             continue
@@ -301,7 +325,8 @@ def correr(ahora=None):
             h["marcador"] = f"{gl}-{gv}" + (" (prórroga)" if pr else "")
             h["resultado"] = _calificar(h["meta"], gl, gv, pr)
         if h["resultado"] in ("GANADO", "PERDIDO", "PUSH", "NULO"):
-            c = h["primero"]["cuota"]   # se toma al primer precio en que apareció
+            # se toma al primer precio en que apareció; el dorado, al de la última corrida antes del juego
+            c = h["ultimo"]["cuota"] if h["cat"] == "oro" else h["primero"]["cuota"]
             h["unidades"] = round(c - 1, 3) if h["resultado"] == "GANADO" else -1.0 if h["resultado"] == "PERDIDO" else 0.0
             h["clv"] = round(c * h["ultimo"]["p"] - 1, 4) if h["tipo"] != "viento" else None
     # 60 días
@@ -309,11 +334,13 @@ def correr(ahora=None):
     hist = {k: v for k, v in hist.items() if v["inicio"] >= lim[:10]}
     ahora_l = [h for h in hist.values() if h.get("estado") == "vivo"]
     ahora_l.sort(key=lambda h: (h["cat"], -h["ev"]))
-    out = {"generado": t, "reglas": {"ev_min": EV_MIN, "cuota_min": C_MIN, "cuota_max": C_MAX, "ev_jugador": EV_JUG, "ev_max_ctf": EV_MAX_CTF, "stats_jugador": list(STATS_JUG)},
+    out = {"generado": t, "reglas": {"ev_min": EV_MIN, "cuota_min": C_MIN, "cuota_max": C_MAX, "ev_jugador": EV_JUG, "ev_max_ctf": EV_MAX_CTF,
+                                    "ev_oro": EV_ORO, "oro_horas": ORO_HORAS, "stats_jugador": list(STATS_JUG), "desde_v2": "2026-12-05"},
            "ahora": ahora_l, "hist": hist}
     with open(SALIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
-    print(f"pick dale: {sum(h['cat'] == 'dale' for h in ahora_l)} Pick Dale, {sum(h['cat'] == 'bata' for h in ahora_l)} batacazos ahora | historial {len(hist)}")
+    n = lambda k: sum(h["cat"] == k for h in ahora_l)  # noqa: E731
+    print(f"pick dale: {n('oro')} dorados, {n('dale')} CTF, {n('bata')} batacazos, {n('prop')} props ahora | historial {len(hist)}")
 
 
 if __name__ == "__main__":

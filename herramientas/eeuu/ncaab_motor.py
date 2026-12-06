@@ -20,6 +20,10 @@ REGRESO = 0.95          # cuánto del rating del año anterior se conserva de ba
 TOPE = 40              # recorte de palizas en pts/100 posesiones
 NUEVO_PCT = 5          # percentil del rating inicial para equipos nuevos
 LOCAL_EF = 1.6          # valor inicial; se estima con los datos (pts/100 pos a favor del local)
+# 5-dic-2026 (auditoría): con los juegos de noviembre (casi todos «buy games»: el local gana 80 %) la ventaja de local
+# estimada salía en 7-8 pts de margen; el hándicap de Pinnacle implica ~4 y en 2016-2021 era ~5 en noviembre. El motor
+# le daba al local 4 pts de más (26 de 29 picks NCAAB fueron al local). Tope: 4 pts de margen.
+LOCAL_PTS_MAX = 4.0
 
 
 def ajustar(g, fecha, previo=None, vida=VIDA_MEDIA, ancla=ANCLA):
@@ -79,7 +83,9 @@ def ajustar(g, fecha, previo=None, vida=VIDA_MEDIA, ancla=ANCLA):
     sol_t = lsqr(vstack([Xt, At]), np.concatenate([g.pos.values * sw, np.sqrt(ancla) * t0]), atol=1e-8, btol=1e-8)[0]
     # juegos por equipo (para saber cuánto confiar)
     pj = pd.Series(np.concatenate([g.local.values, g.visita.values])).value_counts()
-    return {"media": media, "local": local, "media_ritmo": sol_t[0],
+    # la ventaja (pts/100 posesiones para cada equipo) vale 2 × local × posesiones / 100 en el margen
+    local_max = LOCAL_PTS_MAX / (2 * max(sol_t[0], 50.0) / 100)
+    return {"media": media, "local": min(local, local_max), "local_crudo": local, "media_ritmo": sol_t[0],
             "r": {e: (O[k], D[k], sol_t[1 + k]) for k, e in enumerate(eq)}, "pj": pj.to_dict()}
 
 

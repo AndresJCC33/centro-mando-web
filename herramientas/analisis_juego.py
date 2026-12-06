@@ -1,9 +1,11 @@
 """Análisis a fondo por juego para la página (datos/juegos_analisis.json): NFL, NBA y fútbol de las ligas principales.
 
 Para cada juego de hoy y mañana (hora de Caracas) arma lo mismo que el resumen del cuaderno de Colab:
-  - ¿quién gana? según el mercado (Pinnacle sin margen), cada motor y la probabilidad final (80 % mercado, 20 % motores);
+  - ¿quién gana? según el mercado (Pinnacle sin margen) y cada motor; la probabilidad final es la de Pinnacle (desde el
+    5-dic-2026 el motor no pesa: el backtest mostró que restaba) y el motor queda como opinión;
   - cómo termina el margen contra el hándicap y la distribución del total;
-  - valor esperado de cada apuesta con la mejor cuota disponible; veredicto (verde solo si valor >= 3 % y motores de acuerdo);
+  - valor esperado de cada apuesta con la mejor cuota contra Pinnacle; veredicto (verde: 3 a 15 % de valor, cuota menor a
+    1.70, sin baja clave en ese lado);
   - datos clave de los dos equipos y un «en pocas palabras».
 Motores:
   NFL: Motor 1 (ratings EPA + puntos + mariscal) y Motor 2 (Monte Carlo serie por serie), como el cuaderno.
@@ -17,7 +19,7 @@ import math
 import os
 import sys
 import zlib
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
@@ -32,8 +34,14 @@ import historial_motor as HM  # noqa: E402
 from eeuu import nfl_motor, nfl_qb, nfl_series, nombres  # noqa: E402
 
 SALIDA = os.path.join(DATOS, "juegos_analisis.json")
-PESO_MOTORES = 0.2
+# 5-dic-2026, auditoría con backtest: ningún motor le gana al cierre de Pinnacle. En fútbol (47.584 partidos 2020-2026,
+# sin mirar el futuro) el peso óptimo del motor fue 0 en las 6 temporadas y el 20 % empeoraba 24 de 25 ligas; en NCAAB en
+# vivo, igual. El motor queda como opinión en la tarjeta; el precio justo es el de Pinnacle sin margen.
+PESO_MOTORES = 0.0
 VALOR_MIN = 0.03
+VALOR_MAX = 0.15     # más de 15 % de valor contra Pinnacle casi siempre es un dato malo (línea distinta, casa desfasada)
+C_PICK_MAX = 1.70    # Pick (verde): cuota menor a 1.70; de 1.70 a 4.00 es Pick CTF (pick_dale.py); más de 4.00, Batacazo (informativo)
+SIN_PINNACLE = ("cuota típica", "cierre nflverse")   # opciones cuyo precio justo no es el de Pinnacle: nunca son pick
 SD_NBA = (12.66, 17.93)
 # Copas nacionales (COPAS, en analisis.py): el motor junta las divisiones del país (football-data no trae las copas).
 LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas del vigilante con datos en football-data
@@ -63,6 +71,17 @@ def am_dec(a):
 def lo(p):
     p = min(max(p, 1e-4), 1 - 1e-4)
     return math.log(p / (1 - p))
+
+
+def sin_nan(x):
+    """NaN o infinito → None, en todo el documento: el navegador no acepta NaN en un JSON y la página entera dejaría de cargar."""
+    if isinstance(x, float):
+        return x if math.isfinite(x) else None
+    if isinstance(x, dict):
+        return {k: sin_nan(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [sin_nan(v) for v in x]
+    return x
 
 
 def sg(x):
@@ -125,8 +144,18 @@ def valor(apuestas, tope=0.20):
         ok = bool(pm is not None and pk is not None and pk <= pm <= pk + tope)
         out.append({"apuesta": a, "casa": c, "cuota": round(d, 2), "p": round(p, 4), "ev": round(p * d - 1, 4),
                     "motor_ok": ok, "lejos": bool(pm is not None and pk is not None and pm > pk + tope),
+                    # el valor solo cuenta si se mide contra Pinnacle (sin Pinnacle no hay pick)
+                    "mercado_ok": bool(pk is not None and c not in SIN_PINNACLE),
                     "meta": x[6] if len(x) >= 7 else None})
     return sorted(out, key=lambda x: -x["ev"])
+
+
+def es_pick(o, dep):
+    """Pick (verde): valor de 3 a 15 % contra Pinnacle, cuota menor a 1.70, sin baja grave en ese lado.
+    Los totales de NHL de otras casas no se comparan (a veces son a 60 minutos y Pinnacle cuenta la prórroga)."""
+    m = (o.get("meta") or {}).get("m")
+    return bool(o.get("mercado_ok") and VALOR_MIN <= o["ev"] <= VALOR_MAX and o["cuota"] < C_PICK_MAX
+                and not o.get("freno_baja") and not (dep == "NHL" and m == "tot"))
 
 
 def lado_precio(p, nombre):
@@ -214,24 +243,29 @@ def nfl(partidos, hoy, ahora):
             a, b = 1 / am_dec(x.home_moneyline), 1 / am_dec(x.away_moneyline)
             pk = a / (a + b)
         pfin = mezcla2(pmot, pk)
-        hcp = -float(x.spread_line)
-        cub = float((MARG + hcp > 0).mean() / max(1e-9, (MARG + hcp != 0).mean()))
-        hk = 1 / am_dec(x.home_spread_odds), 1 / am_dec(x.away_spread_odds)
-        p_hcp = mezcla2(cub, hk[0] / sum(hk))
-        ovm = float((TOT > x.total_line).mean() / max(1e-9, (TOT != x.total_line).mean()))
-        ok = 1 / am_dec(x.over_odds), 1 / am_dec(x.under_odds)
-        p_ov = mezcla2(ovm, ok[0] / sum(ok))
-        hm, om = hk[0] / sum(hk), ok[0] / sum(ok)
+        # nflverse a veces no trae la línea o la cuota de un juego (vacío = NaN): sin ella no hay hándicap ni total de esa fuente
+        con_h = all(pd.notna(z) for z in (x.spread_line, x.home_spread_odds, x.away_spread_odds))
+        con_t = all(pd.notna(z) for z in (x.total_line, x.over_odds, x.under_odds))
+        hcp = -float(x.spread_line) if con_h else None
+        lt_nfl = float(x.total_line) if con_t else None
         pk_ = pk if pk is not None else 0.5
         ml_ok_l = pk is not None and p1 >= pk and p2 >= pk
         ml_ok_v = pk is not None and p1 <= pk and p2 <= pk
         # moneyline: los dos motores tienen que ver ese lado por encima del mercado (se usa el más prudente)
         ap = [(f"{p['local']} gana", ll["casa"] if ll else "", dec_de(ll), pfin, min(p1, p2), pk_, {"m": "ml", "lado": "l"}),
-              (f"{p['visita']} gana", lv["casa"] if lv else "", dec_de(lv), 1 - pfin, 1 - max(p1, p2), 1 - pk_, {"m": "ml", "lado": "v"}),
-              (f"{p['local']} {hcp:+g}", "cierre nflverse", am_dec(x.home_spread_odds), p_hcp, cub, hm, {"m": "hcp", "lado": "l", "linea": hcp}),
-              (f"{p['visita']} {-hcp:+g}", "cierre nflverse", am_dec(x.away_spread_odds), 1 - p_hcp, 1 - cub, 1 - hm, {"m": "hcp", "lado": "v", "linea": hcp}),
-              (f"Over {x.total_line:g}", "cierre nflverse", am_dec(x.over_odds), p_ov, ovm, om, {"m": "tot", "lado": "o", "linea": float(x.total_line)}),
-              (f"Under {x.total_line:g}", "cierre nflverse", am_dec(x.under_odds), 1 - p_ov, 1 - ovm, 1 - om, {"m": "tot", "lado": "u", "linea": float(x.total_line)})]
+              (f"{p['visita']} gana", lv["casa"] if lv else "", dec_de(lv), 1 - pfin, 1 - max(p1, p2), 1 - pk_, {"m": "ml", "lado": "v"})]
+        if con_h:
+            cub = float((MARG + hcp > 0).mean() / max(1e-9, (MARG + hcp != 0).mean()))
+            hk = 1 / am_dec(x.home_spread_odds), 1 / am_dec(x.away_spread_odds)
+            p_hcp, hm = mezcla2(cub, hk[0] / sum(hk)), hk[0] / sum(hk)
+            ap += [(f"{p['local']} {hcp:+g}", "cierre nflverse", am_dec(x.home_spread_odds), p_hcp, cub, hm, {"m": "hcp", "lado": "l", "linea": hcp}),
+                   (f"{p['visita']} {-hcp:+g}", "cierre nflverse", am_dec(x.away_spread_odds), 1 - p_hcp, 1 - cub, 1 - hm, {"m": "hcp", "lado": "v", "linea": hcp})]
+        if con_t:
+            ovm = float((TOT > lt_nfl).mean() / max(1e-9, (TOT != lt_nfl).mean()))
+            ok = 1 / am_dec(x.over_odds), 1 / am_dec(x.under_odds)
+            p_ov, om = mezcla2(ovm, ok[0] / sum(ok)), ok[0] / sum(ok)
+            ap += [(f"Over {lt_nfl:g}", "cierre nflverse", am_dec(x.over_odds), p_ov, ovm, om, {"m": "tot", "lado": "o", "linea": lt_nfl}),
+                   (f"Under {lt_nfl:g}", "cierre nflverse", am_dec(x.under_odds), 1 - p_ov, 1 - ovm, 1 - om, {"m": "tot", "lado": "u", "linea": lt_nfl})]
         V = valor(ap)
         acuerdo = pk is not None and (p1 - pk) * (p2 - pk) > 0
         datos = []
@@ -252,7 +286,7 @@ def nfl(partidos, hoy, ahora):
         datos.append({"t": "Cómo termina cada serie (Motor 2)", "cab": ["", "TD", "gol de campo", "sin puntos", "pérdida"], "filas": tabla_series})
         sal.append(_tarjeta(
             "NFL", "NFL", p, al, av, pk, [("Motor 1 (ratings)", p1), ("Motor 2 (series)", p2)], pfin,
-            MARG, TOT, hcp, float(x.total_line), V, acuerdo, datos,
+            MARG, TOT, hcp, lt_nfl, V, acuerdo, datos,
             extra=[f"Mariscales: {x.home_qb_name} y {x.away_qb_name}" + (f" (ajuste {aj:+.1f} pts)" if abs(aj) >= 0.5 else ""),
                    f"Puntos medios: {al} {(sa.mean() + (tot1 + mu1) / 2) / 2:.1f}, {av} {(sb.mean() + (tot1 - mu1) / 2) / 2:.1f}"]))
         sal[-1]["res"] = ["NFL", al, av, str(x.gameday)]
@@ -355,9 +389,11 @@ def nba(hoy, ahora):
              {(_norm(NBA_NOMBRES.get(r["local"], r["local"])), _norm(NBA_NOMBRES.get(r["visitante"], r["visitante"])), r["fecha"]) for r in rows if r["deporte"] == "NBA"}
     for f in sorted(fechas):
         for x in PRE.get(("NBA", f), []):
-            if x.get("empezado") or (_norm(x["local"]), _norm(x["visita"]), f) in hechos:
+            # la fecha del motor (hora del Este) y la de Caracas pueden diferir en un día (juegos del Oeste pasada la medianoche)
+            f_cerca = {f, (date.fromisoformat(f) - timedelta(days=1)).isoformat(), (date.fromisoformat(f) + timedelta(days=1)).isoformat()}
+            if x.get("empezado") or any((_norm(x["local"]), _norm(x["visita"]), ff) in hechos for ff in f_cerca):
                 continue
-            if any(_norm(x["local"]).split()[-1:] == k[0].split()[-1:] and _norm(x["visita"]).split()[-1:] == k[1].split()[-1:] and k[2] == f for k in hechos):
+            if any(_norm(x["local"]).split()[-1:] == k[0].split()[-1:] and _norm(x["visita"]).split()[-1:] == k[1].split()[-1:] and k[2] in f_cerca for k in hechos):
                 continue
             ll, lv = lado_precio(x, x["local"]), lado_precio(x, x["visita"])
             pk = float(ll["p"]) if ll else None
@@ -842,18 +878,23 @@ def futbol(partidos, hoy):
 def _razon(m, apostar, futbol=False):
     if not m or apostar or m["ev"] < VALOR_MIN:
         return ""
-    if futbol and m["p"] < 0.25:
-        return "llega a 3 % pero es un batacazo (menos de 25 %): no se apuesta"
-    if m.get("lejos"):
-        return "el motor se separa demasiado del mercado (casi siempre una lesión o noticia que no ve): no se apuesta"
-    if not m["motor_ok"]:
-        return "llega a 3 % solo por la cuota: el motor no respalda ese lado"
+    if not m.get("mercado_ok"):
+        return "no hay precio de Pinnacle para compararlo: no se apuesta"
+    if m["ev"] > VALOR_MAX:
+        return "más de 15 % de valor casi siempre es un dato malo: no se apuesta"
+    if m.get("freno_baja"):
+        return f"baja clave en ese lado ({m['freno_baja']}): no se apuesta"
+    if m["cuota"] > 4.0:
+        return "cuota de más de 4.00: va como Batacazo, solo informativo"
+    if m["cuota"] >= C_PICK_MAX:
+        return "cuota de 1.70 a 4.00: se evalúa como Pick CTF"
     return ""
 
 
 def _tarjeta_futbol(liga, p, pk, mot, pfin, goles, ex, V, acuerdo, datos):
-    mejor = V[0] if V else None
-    apostar = bool(mejor and mejor["ev"] >= VALOR_MIN and mejor["p"] >= 0.25 and mejor["motor_ok"])
+    pick = next((o for o in V if es_pick(o, "Fútbol")), None)
+    mejor = pick or (V[0] if V else None)
+    apostar = bool(pick)
     razon = _razon(mejor, apostar, futbol=True)
     fav_i = int(np.argmax(pfin))
     fav = [p["local"], "Empate", p["visita"]][fav_i]
@@ -940,6 +981,15 @@ def opciones_pinnacle(dep, p, MARG, TOT, l, v, pm_ml=None, sin_motor=False):
 
 
 def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuerdo, datos, extra=()):
+    if dep == "NBA":
+        try:
+            x = _precio_de(dep, p)
+            ld = lado_precio(x, x["local"]) if x and x.get("lados") else None
+            if ld and ld.get("p") is not None:
+                pk = float(ld["p"])
+                pfin = mezcla2(float(np.mean([z[1] for z in motores])) if motores else None, pk)
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"NBA Pinnacle {p.get('local')}: {type(e).__name__}")
     if dep in ("NFL", "NBA", "NCAAB", "NHL", "NCAAF"):
         try:
             pm_ml = float(np.mean([z[1] for z in motores if z[1] is not None])) if motores and any(z[1] is not None for z in motores) else None
@@ -949,10 +999,18 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
             nuevas, mercs = [], set()
         if nuevas:   # con precio de Pinnacle, el hándicap y el total de otras fuentes se reemplazan
             V = sorted([o for o in V if (o.get("meta") or {}).get("m") not in mercs] + valor(nuevas), key=lambda o: -o["ev"])
-    mejor = V[0] if V else None
+            # si la otra fuente no traía línea, se usa la de Pinnacle para el reparto del hándicap y del total
+            for z in nuevas:
+                mz = z[6] if len(z) >= 7 else {}
+                if hcp is None and mz.get("m") == "hcp" and mz.get("lado") == "l":
+                    hcp = float(mz["linea"])
+                if not lt and mz.get("m") == "tot":
+                    lt = float(mz["linea"])
+    pick = next((o for o in V if es_pick(o, dep)), None)
+    mejor = pick or (V[0] if V else None)
     pmot = float(np.mean([x[1] for x in motores])) if motores else (pk if pk is not None else pfin)
     acuerdo_ok = acuerdo and (pk is None or (pmot - pk) * (motores[0][1] - pk) > 0)
-    apostar = bool(mejor and mejor["ev"] >= VALOR_MIN and mejor["motor_ok"])
+    apostar = bool(pick)
     razon = _razon(mejor, apostar)
     fav, pf = (p["local"], pfin) if pfin >= 0.5 else (p["visita"], 1 - pfin)
     fuentes = ([{"n": "Mercado", "p": [round(pk, 4)]}] if pk is not None else []) + \
@@ -962,8 +1020,8 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
     t = {"linea": lt, "over": round(float((TOT > lt).mean()), 4), "under": round(float((TOT < lt).mean()), 4)} if lt else {}
     rango = {"NFL": (3, (12, 84)), "NCAAF": (3, (12, 90)), "NBA": (4, (170, 280)), "NCAAB": (3, (100, 190)), "LVBP": (1, (0, 30)), "NHL": (1, (0, 14))}[dep]
     t["hist"] = hist(TOT, rango[0], rango[1])
-    pocas = [f"Gana {fav} con {pf:.0%}" + (f" (mercado {max(pk, 1 - pk):.0%}, motores {max(pmot, 1 - pmot):.0%})." if pk is not None and motores
-                                           else f" (solo mercado)." if pk is not None else ".")]
+    pocas = [f"Gana {fav} con {pf:.0%}" + (f" según Pinnacle (el motor le da {pmot if fav == p['local'] else 1 - pmot:.0%})." if pk is not None and motores
+                                           else " según Pinnacle." if pk is not None else " según el motor (sin precio de Pinnacle: no hay pick).")]
     if hcp is not None:
         L = -hcp
         pocas.append(f"Hándicap {l} {hcp:+g}: cubre {(MARG > L).mean():.0%}" + (f", push {(MARG == L).mean():.0%}" if float(L).is_integer() else "")
@@ -1100,7 +1158,7 @@ def picks_historial(juegos, ahora):
         if r is None and x.get("res"):
             dep, l, v, f = x["res"]
             f0 = datetime.strptime(f, "%Y-%m-%d").date()
-            for dd in (0, -1, 1):
+            for dd in ((0,) if dep == "LVBP" else (0, -1, 1)):   # LVBP: series de días seguidos, solo el mismo día
                 k = (dep, l, v, (f0 + timedelta(days=dd)).isoformat())
                 if k in RES:
                     r = RES[k]
@@ -1115,13 +1173,13 @@ def picks_historial(juegos, ahora):
             x["marcador"] = f"{gl}-{gv}" + (" (prórroga)" if pr else "")
     lista = sorted(H.values(), key=lambda x: x["inicio"], reverse=True)
     with open(HIST, "w", encoding="utf-8") as fh:
-        json.dump({"picks": lista}, fh, ensure_ascii=False, indent=0)
+        json.dump(sin_nan({"picks": lista}), fh, ensure_ascii=False, indent=0, allow_nan=False)
     return lista
 
 
 def frenar_por_bajas(juegos):
-    """Si el lado del pick tiene una baja grave (reporte de lesiones, mariscal o jugador clave que no jugó, alineación sin él)
-    y el motor lo ve mejor que el mercado, el motor no respalda el pick: casi seguro no tiene en cuenta esa baja."""
+    """Si el lado del pick tiene una baja grave (reporte de lesiones, mariscal o jugador clave que no jugó, alineación sin él),
+    ese lado no es pick: la cuota de otra casa puede no haberla descontado todavía. Se marca cada opción con freno_baja."""
     try:
         jd = json.load(open(os.path.join(DATOS, "jugadores.json"), encoding="utf-8"))["juegos"]
     except (OSError, ValueError, KeyError):
@@ -1139,27 +1197,20 @@ def frenar_por_bajas(juegos):
                 eq = g["local"] if lado == "l" else g["visita"]
                 g["pocas"].append(f"Baja importante en {eq}: " + "; ".join(f"{b['nombre']} ({b['estado'].lower()})" for b in bs[:2]) + ".")
         V = g.get("valor") or []
-        fu = {f["n"]: f["p"] for f in g.get("fuentes") or []}
-        pk = next((v for n, v in fu.items() if n.startswith("Mercado")), None)
-        mot = [v for n, v in fu.items() if not n.startswith("Mercado") and n != "FINAL"]
         for m in V:
-            meta = m.get("meta") or {}
-            lado = meta.get("lado")
-            if lado not in ("l", "v") or not graves.get(lado) or not m.get("motor_ok"):
-                continue
-            if pk is None or not mot:
-                continue
-            i = 0 if lado == "l" else (2 if len(pk) == 3 else None)
-            p_k = pk[i] if i is not None else 1 - pk[0]
-            p_m = float(np.mean([v[i] if i is not None else 1 - v[0] for v in mot if len(v) == len(pk)]))
-            if p_m - p_k >= 0.03:
-                m["motor_ok"] = False
+            lado = (m.get("meta") or {}).get("lado")
+            if lado in ("l", "v") and graves.get(lado):
                 m["freno_baja"] = graves[lado][0]["nombre"]
-        mejor = V[0] if V else None
-        if g.get("apostar") and mejor and not mejor.get("motor_ok"):
-            g["apostar"] = False
-            b = graves["l" if (mejor.get("meta") or {}).get("lado") == "l" else "v"][0]
-            g["razon"] = f"baja clave: {b['nombre']} ({b['estado'].lower()}) y el motor no la tiene en cuenta: no se apuesta"
+        mejor = g.get("mejor")
+        if g.get("apostar") and mejor and mejor.get("freno_baja"):
+            dep = g.get("deporte")
+            otro = next((o for o in V if es_pick(o, dep)), None)
+            if otro:
+                g["mejor"] = otro
+            else:
+                g["apostar"] = False
+                b = graves[(mejor.get("meta") or {}).get("lado")][0]
+                g["razon"] = f"baja clave: {b['nombre']} ({b['estado'].lower()}): no se apuesta"
             frenos += 1
     return frenos
 
@@ -1221,12 +1272,10 @@ def correr():
         def lvbp_res(s_):
             if s_["deporte"] != "LVBP":
                 return None
-            f0 = datetime.fromisoformat(s_["inicio"]).date()
-            for dd in (0, -1, 1):
-                k = ("LVBP", s_["local"], s_["visita"], (f0 + timedelta(days=dd)).isoformat())
-                if k in RES:
-                    return RES[k]
-            return None
+            # solo el marcador del MISMO día: en la LVBP los mismos equipos juegan días seguidos (serie) y buscar el de
+            # ayer le ponía al juego de hoy el resultado de ayer (7 de 18 mal calificados hasta el 5-dic)
+            k = ("LVBP", s_["local"], s_["visita"], datetime.fromisoformat(s_["inicio"]).date().isoformat())
+            return RES.get(k)
         HM.escribir(HM.actualizar(juegos, ahora, Resultados(), lvbp_res), picks)
     except Exception as e:  # noqa: BLE001
         import traceback
@@ -1235,7 +1284,7 @@ def correr():
     doc = {"generado": datetime.now(CARACAS).isoformat(timespec="minutes"), "dias": sorted(dias), "juegos": juegos,
            "picks": picks[:300], "avisos": AVISOS}
     with open(SALIDA, "w", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(sin_nan(doc), f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     try:   # Pick Dale y Batacazo (lee lo que se acaba de escribir)
         import pick_dale  # noqa: E402
         pick_dale.correr()

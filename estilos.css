@@ -739,3 +739,21 @@ body.con-logos .cancha-fondo::before { content: none; }
 @media (max-width: 640px) { .cancha-logos { width: 58%; opacity: 0.26; } .cancha-logo { max-height: 7rem; } .cancha-logos[data-n="1"] .cancha-logo { max-height: 10rem; } }
 .cancha-logo.claro { background: #fff; border-radius: 1rem; padding: 0.6rem; width: auto; max-width: 100%; }
 .pk-mer { margin: 0.9rem 0 0.2rem; }
+
+/* 5-dic: Pick dorado (en prueba) y Props (informativo) */
+#pk-oro { --cat: #f5c542; }
+#pk-oro > h2, #pk-oro .pk-sel { color: var(--cat); }
+#pk-oro .pk-sub { color: #f5d77a; }
+#pk-oro .pk { background: linear-gradient(160deg, #2c230a, #181304); border-color: #8a6a10; border-left: 4px solid #f5c542; }
+#pk-oro .pk-cifras .pos dd { color: #f5c542; }
+#pk-props { --cat: #93c5fd; }
+#pk-props > h2, #pk-props .pk-sel { color: var(--cat); }
+#pk-props .pk { border-left-color: var(--cat); }
+.pk-info .pk-sub { font-style: italic; }
+.pk-salto-oro, .pt-oro { background: rgba(245, 197, 66, 0.2); color: #f5c542; }
+.pk-salto-props { background: rgba(147, 197, 253, 0.14); color: #93c5fd; }
+.mh-tipo-oro td:first-child { color: #f5c542; font-weight: 700; }
+.mh-tipo-prop td:first-child { color: #93c5fd; font-weight: 700; }
+.mk-etq.mh-oro:not(.pos):not(.neg) { color: #f5c542; border-color: #b8901a; }
+.mk-etq.mh-prop:not(.pos):not(.neg) { color: #93c5fd; border-color: #93c5fd; }
+.an-chip.si.an-oro { color: #f5c542; border-color: #b8901a; background: #2c230a; }

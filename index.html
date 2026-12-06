@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261205e">
+<link rel="stylesheet" href="estilos.css?v=20261206a">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
@@ -55,10 +55,12 @@
 
   <section id="picks" data-tab="picks">
     <div class="chips pk-mer" id="pk-mer" role="group" aria-label="Tipo de mercado"></div>
+    <div id="pk-oro" class="pk-sec"></div>
     <div id="pk-dale" class="pk-sec"></div>
     <div id="pk-ahora" class="pk-sec"></div>
     <div id="pk-precio"></div>
-    <div id="pk-bata" class="pk-sec"></div>
+    <div id="pk-bata" class="pk-sec pk-info"></div>
+    <div id="pk-props" class="pk-sec pk-info"></div>
     <div id="pk-caidos"></div>
     <div id="pk-res" class="pk-sec">
       <h2 class="pk-tit">Resultados</h2>
@@ -208,8 +210,8 @@
       <ol class="pasos">
         <li><b>Mercado:</b> la probabilidad de Pinnacle sin su margen (la referencia más precisa).</li>
         <li><b>Motores:</b> NFL con dos motores (ratings EPA + mariscal, y Monte Carlo serie por serie); NBA con el motor NBA del Centro de Mando; fútbol con un modelo de goles de Poisson por equipo (temporada actual y anterior).</li>
-        <li><b>Probabilidad final:</b> 80 % mercado y 20 % motores. En las pruebas con temporadas pasadas ningún motor le ganó al cierre por sí solo, por eso el mercado pesa más.</li>
-        <li><b>Valor esperado:</b> probabilidad final × la mejor cuota de las casas − 1. Verde (apostar) solo si llega a 3 % y el motor respalda ese lado; en fútbol, además, 25 % o más de probabilidad.</li>
+        <li><b>Probabilidad final:</b> la de Pinnacle sin margen. Desde el 5 de diciembre el motor no pesa: en el backtest (fútbol 2020-2026, 47.584 partidos, y NCAAB en vivo) mezclarlo empeoraba el pronóstico. Su opinión se sigue mostrando en cada juego.</li>
+        <li><b>Valor esperado:</b> probabilidad de Pinnacle × la mejor cuota de las casas − 1. Sin precio de Pinnacle no hay pick. Pick (cuota menor a 1.70) y Pick CTF (1.70 a 4.00): de 3 a 15 % de valor y sin bajas graves de ese lado. Pick dorado (en prueba): de 6 a 15 % en la última corrida antes del juego. Batacazo y Props: solo informativos.</li>
         <li><b>Datos de los equipos:</b> los números que explican el pronóstico (EPA, series, mariscales, tiros, córners, tarjetas, rebotes, jugadores, forma).</li>
       </ol>
     </div>
@@ -292,6 +294,6 @@
     <p>Esto es un registro de modelos estadísticos, no una recomendación de apuesta. Las cuotas son las del momento en que se tomaron y pueden haber cambiado. Solo para mayores de 18 años: apuesta solo lo que puedas perder.</p>
   </div>
 </footer>
-<script src="app.js?v=20261205e"></script>
+<script src="app.js?v=20261206a"></script>
 </body>
 </html>

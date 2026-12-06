@@ -10,6 +10,7 @@ ANTES de empezar, y lo que pasó. Sirve para evaluar si el motor le gana al merc
 Archivo: datos/analisis_historial.json = {"generado", "desde", "juegos": [...], "resumen": {...}}
 """
 import json
+import math
 import os
 import subprocess
 import sys
@@ -182,6 +183,12 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
 def calificar_pendientes(H, ahora, R=None, res_extra=None):
     R = R or Resultados()
     for s in H.values():
+        # LVBP: hasta el 5-dic se calificaba con el marcador de ayer si el de hoy no estaba; se corrige con el del mismo día
+        if s.get("res") and s["deporte"] == "LVBP" and res_extra:
+            r = res_extra(s)
+            if r is not None and list(r) != list(s["res"]):
+                calificar(s, *r)
+            continue
         revisar = s.get("res") and s["deporte"] == "Fútbol" and not s.get("prorroga")  # los ya calificados antes de la regla de 90'
         if (s.get("res") and not revisar) or not _empezo(s, ahora):
             continue
@@ -298,12 +305,43 @@ def resumen(fotos, picks):
     return r
 
 
+def _sin_nan(x):
+    """NaN → None: un NaN en el JSON rompe la página entera (JSON.parse no lo acepta)."""
+    if isinstance(x, float):
+        return x if math.isfinite(x) else None
+    if isinstance(x, dict):
+        return {k: _sin_nan(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_sin_nan(v) for v in x]
+    return x
+
+
+def sin_duplicados(lista):
+    """El mismo partido dos veces (fecha de la vitrina contra la de Caracas, o un partido que Pinnacle movió de día y se
+    calificó con el resultado del otro): queda una sola foto, la que tiene motor y, si no, la más reciente.
+    La LVBP no se toca: allí los mismos equipos juegan series de días seguidos."""
+    por = {}
+    for s in lista:
+        por.setdefault((s["deporte"], s["local"], s["visita"]), []).append(s)
+    fuera = set()
+    for k, xs in por.items():
+        if k[0] == "LVBP" or len(xs) < 2:
+            continue
+        xs = sorted(xs, key=lambda s: s["inicio"])
+        for a, b in zip(xs, xs[1:]):
+            if a["id"] in fuera or abs(_ini(b["inicio"]) - _ini(a["inicio"])) >= timedelta(hours=36):
+                continue
+            prio = lambda s: (bool(s.get("mot")), s.get("t", ""))  # noqa: E731
+            fuera.add((a if prio(a) < prio(b) else b)["id"])
+    return [s for s in lista if s["id"] not in fuera]
+
+
 def escribir(lista, picks, ruta=HIST):
-    lista = [s for s in lista if str(s["inicio"])[:10] >= DESDE]
+    lista = sin_duplicados([s for s in lista if str(s["inicio"])[:10] >= DESDE])
     doc = {"generado": datetime.now(CARACAS).isoformat(timespec="minutes"), "desde": DESDE,
            "juegos": lista, "resumen": resumen(lista, [p for p in picks if str(p["inicio"])[:10] >= DESDE])}
     with open(ruta, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump(_sin_nan(doc), fh, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     return doc
 
 
@@ -361,12 +399,11 @@ if __name__ == "__main__":
         def extra(s):
             if s["deporte"] != "LVBP":
                 return None
-            for d in (0, -1, 1):
-                f = (_ini(s["inicio"]).date() + timedelta(days=d)).isoformat()
-                m = lv.get((s["local"], s["visita"], f))
-                if m and "-" in str(m):
-                    v_, l_ = (int(z) for z in str(m).split("-")[:2])
-                    return (l_, v_)
+            # solo el mismo día (series de días seguidos entre los mismos equipos: el de ayer no es este juego)
+            m = lv.get((s["local"], s["visita"], _ini(s["inicio"]).date().isoformat()))
+            if m and "-" in str(m):
+                v_, l_ = (int(z) for z in str(m).split("-")[:2])
+                return (l_, v_)
             return None
         calificar_pendientes(H, ahora, Resultados(), extra)
         try:

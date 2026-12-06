@@ -32,7 +32,7 @@ HIST = os.path.join(DATOS, "motores_eeuu_historial.json")
 SDV = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
 NFLV = "https://github.com/nflverse/nflverse-data/releases/download"
 # peso del motor en la probabilidad final (el resto es el mercado). Solo NCAAB mejoró al cierre en el backtest.
-MEZCLA = {"NCAAB": 0.1, "NHL": 0.0, "NFL": 0.0, "NCAAF": 0.0}
+MEZCLA = {"NCAAB": 0.0, "NHL": 0.0, "NFL": 0.0, "NCAAF": 0.0}   # 5-dic: auditoría, el motor NCAAB restaba en vivo (−3,7/1000)
 CFB = "https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/parquet"
 # NCAAF (backtest 2023-2026, 3.090 juegos FBS, cada semana con lo jugado antes): margen = a*modelo_puntos + b*dif_Elo
 # (error medio 15,95 pts; solo puntos 16,52; el cierre en 2014-2023 rondó 15,9); total = c*modelo_total + d (16,1).
@@ -101,8 +101,22 @@ def motor_ncaab(partidos, hoy):
             sin.append(p["local"] if il is None else p["visita"])
             continue
         fecha = p["inicio"][:10]
-        neu = neutral.get((int(il), int(iv), fecha), False)
-        pl, pv, pos = ncaab_motor.predecir(R, il, iv, neu)
+        # 5-dic: en cancha neutral la casa a veces pone local y visita al revés que ESPN, y la fecha de ESPN puede ser
+        # la del día siguiente (UTC). Antes esos juegos se simulaban con ventaja de local para el equipo equivocado.
+        neu, al_reves = False, False
+        f0 = datetime.strptime(fecha, "%Y-%m-%d").date()
+        for dd in (0, 1, -1):
+            f = (f0 + timedelta(days=dd)).isoformat()
+            if (int(il), int(iv), f) in neutral:
+                neu = neutral[(int(il), int(iv), f)]
+                break
+            if (int(iv), int(il), f) in neutral:
+                neu, al_reves = neutral[(int(iv), int(il), f)], True
+                break
+        if al_reves and not neu:   # para ESPN el local es el otro equipo: la ventaja de local va para él
+            pv, pl, pos = ncaab_motor.predecir(R, iv, il, False)
+        else:
+            pl, pv, pos = ncaab_motor.predecir(R, il, iv, neu)
         L, V = ncaab_motor.simular(pl, pv, pos, *SD_NCAAB, n=20000, rng=np.random.default_rng(zlib.crc32(f'{il}{iv}{fecha}'.encode())))
         r = ncaab_motor.resumen_sim(L, V)
         sal.append(dict(p_local=r["p_local"], pts_local=r["pts_local"], pts_visita=r["pts_visita"], posesiones=float(pos),
@@ -112,6 +126,8 @@ def motor_ncaab(partidos, hoy):
         AVISOS.append("NCAAB sin equipo en los datos: " + ", ".join(sorted(set(sin))))
     # resultados para calificar: juegos terminados de la temporada (por ids y fecha)
     res = {(int(r.local), int(r.visita), r.fecha.strftime("%Y-%m-%d")): (int(r.pl), int(r.pv)) for r in G1.itertuples()}
+    for r in G1.itertuples():   # por si la casa los puso al revés (cancha neutral): el marcador se da vuelta
+        res.setdefault((int(r.visita), int(r.local), r.fecha.strftime("%Y-%m-%d")), (int(r.pv), int(r.pl)))
     return sal, res
 
 
