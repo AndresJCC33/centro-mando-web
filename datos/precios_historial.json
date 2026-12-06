@@ -143,12 +143,12 @@
 "ventaja": 0.0855,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-05T14:29-04:00",
-"p_cierre": 0.1934,
-"clv": 0.0832,
+"p_cierre": 0.1932,
+"clv": 0.0821,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T14:27-04:00"
+"foto_cierre": "2026-12-06T15:38-04:00"
 },
 {
 "id": "b179b898dfd55412a2e75dfe42752adc|Venezia",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T14:27-04:00"
+"foto_cierre": "2026-12-06T15:38-04:00"
 },
 {
 "id": "d84bf17ca31482b6b20feaa5aa30a394|Al-Kholood",
@@ -218,12 +218,12 @@
 "ventaja": 0.0499,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.3121,
-"clv": 0.0861,
+"p_cierre": 0.3091,
+"clv": 0.0757,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T15:38-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Nice",
@@ -243,12 +243,12 @@
 "ventaja": 0.0541,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2644,
-"clv": 0.0179,
+"p_cierre": 0.2677,
+"clv": 0.0306,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T14:27-04:00"
+"foto_cierre": "2026-12-06T15:38-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Draw",
@@ -268,12 +268,12 @@
 "ventaja": 0.0311,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.2614,
-"clv": 0.0195,
+"p_cierre": 0.2692,
+"clv": 0.0499,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T14:27-04:00"
+"foto_cierre": "2026-12-06T15:38-04:00"
 },
 {
 "id": "cd67126739aba270c411f512e4e082cb|Navy Midshipmen",
