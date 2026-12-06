@@ -1662,6 +1662,11 @@
       } else if (x.res) {
         de.append(el('span', 'mk-etq ' + (favk === x.gano ? 'pos' : 'neg'), favk === x.gano ? 'Favorito acertó' : 'Favorito falló'));
       }
+      const qa = queAcerto(x);
+      if (qa) {
+        if (qa.mot != null) de.append(el('span', 'mk-etq ' + (qa.mot ? 'pos' : 'neg'), qa.mot ? 'Motor acertó' : 'Motor falló'));
+        if (!conPick(x) && qa.val && qa.val !== 'N') de.append(el('span', 'mk-etq ' + (qa.val === 'G' ? 'pos' : 'neg'), qa.val === 'G' ? 'Mejor valor ganó' : 'Mejor valor perdió'));
+      }
       s2.append(iz, de);
       d.append(s2);
       // detalle: quién gana según cada fuente
@@ -1689,6 +1694,25 @@
         const fr = fotoRec(h);
         det.append(el('p', 'mh-extra fuerte', `${NOM_CAT[catDe(h)] || h.cat} (${TIPO_PD[h.tipo].toLowerCase()}): ${h.apuesta} a ${fr.cuota.toFixed(2)} en ${h.casa} · prob. ${pct0(fr.p)} · valor ${F.pcts(fr.ev)}${h.unidades != null ? ` · ${F.u(h.unidades)} u` : ''}`));
       }
+      if (qa) {
+        const mp = motorP(x);
+        const nomL = (k3) => ({ l: x.local, v: x.visita, e: 'empate' })[k3];
+        const ok = (b) => (b ? '✓' : '✗');
+        const ls = [];
+        if (qa.mer != null) ls.push(`${ok(qa.mer)} Pinnacle: ${nomL(favDe(x, x.pm))}`);
+        if (qa.mot != null) ls.push(`${ok(qa.mot)} Motor: ${nomL(favDe(x, mp))}`);
+        if (qa.tot != null) ls.push(`${ok(qa.tot)} Total según el motor: ${qa.totDijo}`);
+        if (qa.hcp != null) ls.push(`${ok(qa.hcp)} Hándicap según el motor: ${qa.hcpDijo}`);
+        if (qa.val) ls.push(`${qa.val === 'N' ? '·' : ok(qa.val === 'G')} Mejor valor: ${x.mejor.apuesta}${qa.val === 'N' ? ' (nulo)' : ` (${F.u(qa.valU)} u)`}`);
+        if (ls.length) {
+          const bq = el('div', 'mh-acerto-j');
+          bq.append(el('b', '', 'Qué acertó el análisis'));
+          const ul = el('ul', '');
+          for (const t2 of ls) ul.append(el('li', t2.startsWith('✓') ? 'pos' : t2.startsWith('✗') ? 'neg' : '', t2));
+          bq.append(ul);
+          det.append(bq);
+        }
+      }
       det.append(el('p', 'mh-extra', `Foto tomada ${new Date(x.t).toLocaleString('es-VE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })}, antes del juego.`));
       d.append(det);
       box.append(d);
@@ -1708,6 +1732,77 @@
     const ms = (x.mot || []).map((m) => m[1]).filter((p) => p && p.length === (x.pm || x.pf || []).length);
     if (!ms.length) return null;
     return ms[0].map((_, i) => ms.reduce((s2, p) => s2 + p[i], 0) / ms.length);
+  };
+  // qué acertó el análisis de un juego jugado: favorito de Pinnacle, favorito del motor, total y hándicap según el motor
+  // (su marcador esperado contra la línea) y la opción de más valor (1 u a su cuota, se apostara o no)
+  const queAcerto = (x) => {
+    if (!x.res) return null;
+    const o = { mer: null, mot: null, tot: null, hcp: null, val: null, valU: 0 };
+    if (x.pm) o.mer = favDe(x, x.pm) === x.gano;
+    const mp = motorP(x);
+    if (mp) o.mot = favDe(x, mp) === x.gano;
+    const [gl, gv] = x.res;
+    const t = x.tot || (x.tot_linea != null ? { linea: x.tot_linea, esp: x.tot_esp } : null);
+    if (!x.prorroga && t && t.linea != null && t.esp != null && t.esp !== t.linea && gl + gv !== t.linea) {
+      o.tot = (t.esp > t.linea) === (gl + gv > t.linea);
+      o.totDijo = t.esp > t.linea ? 'alta' : 'baja';
+    }
+    if (!x.prorroga && x.hcp != null && x.marc) {
+      const dm = x.marc[0] - x.marc[1] + x.hcp, dr = gl - gv + x.hcp;
+      if (dm !== 0 && dr !== 0) { o.hcp = (dm > 0) === (dr > 0); o.hcpDijo = dm > 0 ? x.local : x.visita; }
+    }
+    if (x.mejor) {
+      o.val = resultadoPick(x);
+      o.valU = o.val === 'G' ? x.mejor.cuota - 1 : o.val === 'P' ? -1 : 0;
+    }
+    return o;
+  };
+  // cuadro «¿Qué acertó el análisis?» con los juegos jugados del filtro
+  const cuadroAcerto = (jf) => {
+    const qs = jf.filter((x) => x.res).map((x) => [x, queAcerto(x)]).filter(([, q]) => q);
+    if (!qs.length) return null;
+    const caja = el('section', 'mh-acerto');
+    caja.append(el('h3', 'pk-tit', '¿Qué acertó el análisis?'));
+    caja.append(notaH(`Con los ${qs.length} juegos jugados de este filtro, lo que decía la tarjeta de análisis antes del juego contra lo que pasó. «Mejor valor»: 1 unidad a la opción de más valor de cada juego, a su cuota, se apostara o no (los picks son solo las que pasan los filtros).`));
+    const t = el('table', 'pj-tabla');
+    const th = el('tr');
+    for (const [h, cl] of [['Qué decía', ''], ['Acertó', 'n'], ['%', 'n'], ['Unidades', 'n']]) th.append(el('th', cl, h));
+    const thead = el('thead'); thead.append(th); t.append(thead);
+    const tb = el('tbody');
+    const fila = (nom, ys, conU = false) => {
+      const val = ys.filter((y) => y != null);
+      if (!val.length) return;
+      const ok = val.filter((y) => y === true || y === 'G').length;
+      const malo = val.filter((y) => y === false || y === 'P').length;
+      const tr = el('tr');
+      tr.append(el('td', '', nom), el('td', 'n', `${ok} de ${ok + malo}`), el('td', 'n', ok + malo ? pct0(ok / (ok + malo)) : '—'), el('td', 'n', ''));
+      tb.append(tr);
+      return tr;
+    };
+    fila('Favorito de Pinnacle (mercado)', qs.map(([, q]) => q.mer));
+    fila('Favorito del motor', qs.map(([, q]) => q.mot));
+    fila('Total según el motor (alta o baja)', qs.map(([, q]) => q.tot));
+    fila('Hándicap según el motor', qs.map(([, q]) => q.hcp));
+    const filaU = (nom, sel) => {
+      const ys = qs.filter(([x, q]) => q.val && sel(x));
+      if (!ys.length) return;
+      const g = ys.filter(([, q]) => q.val === 'G').length, pp = ys.filter(([, q]) => q.val === 'P').length;
+      const u = ys.reduce((a, [, q]) => a + q.valU, 0);
+      const tr = el('tr', nom.startsWith('·') ? 'mh-liga' : '');
+      tr.append(el('td', '', nom), el('td', 'n', `${g} de ${g + pp}`), el('td', 'n', g + pp ? pct0(g / (g + pp)) : '—'), el('td', 'n ' + signo(u), `${F.u(u)} u`));
+      tb.append(tr);
+    };
+    const mk = (x) => (x.mejor.meta || {}).m;
+    filaU('Mejor valor (todas)', () => true);
+    filaU('· a ganador (1X2 / ML)', (x) => ['ml', '1x2'].includes(mk(x)));
+    filaU('· hándicap', (x) => mk(x) === 'hcp');
+    filaU('· totales', (x) => mk(x) === 'tot');
+    filaU('· con 3 % de valor o más', (x) => x.mejor.ev >= 0.03);
+    filaU('· con menos de 3 %', (x) => x.mejor.ev < 0.03);
+    t.append(tb);
+    caja.append(t);
+    caja.append(el('p', 'nota', 'Hasta el 4 de diciembre el «pronóstico final» mezclaba 80 % Pinnacle y 20 % motor; desde el 5, la probabilidad es la de Pinnacle y el motor queda como opinión (por eso su fila va aparte). Pocos juegos = mucho azar: mire la cifra con 100 o más.'));
+    return caja;
   };
   const statsGrupo = (xs) => {
     const pdJ = juegosPD();
@@ -2209,6 +2304,8 @@
     } else kpi('Juegos', 'Sin resultados', 'no hay juegos jugados con estos filtros');
     if (R.margen && !mhDia && !mhLiga) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
     caja.append(k);
+    const qa = cuadroAcerto(jf);
+    if (qa) caja.append(qa);
     listaMH(caja);
     // calibración
     const cal = (dep !== 'Todos' && R.calibracion) ? R.calibracion : null;
