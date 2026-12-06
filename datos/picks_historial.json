@@ -1,6 +1,37 @@
 {
 "picks": [
 {
+"id": "F|Athletic Bilbao|Real Madrid|2026-12-06|Real Madrid",
+"juego": "F|Athletic Bilbao|Real Madrid|2026-12-06",
+"deporte": "Fútbol",
+"liga": "España · LaLiga",
+"inicio": "2026-12-06T11:15-04:00",
+"sin_hora": false,
+"partido": "Real Madrid @ Athletic Bilbao",
+"local": "Athletic Bilbao",
+"visita": "Real Madrid",
+"apuesta": "Real Madrid",
+"casa": "1xBet",
+"cuota": 1.57,
+"p": 0.657,
+"ev": 0.0324,
+"meta": {
+"m": "1x2",
+"lado": "v"
+},
+"res": [
+"F",
+"Ath Bilbao",
+"Real Madrid",
+"2026-12-06"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-06T13:55+00:00",
+"actualizado": "2026-12-06T13:55+00:00"
+},
+{
 "id": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05|Marshall Thundering Herd -6.5",
 "juego": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05",
 "deporte": "NCAAB",
