@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T07:30-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T07:30-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T07:30-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "cfcc80c16b9b15c3e694cf8468b177b0|West Bromwich Albion",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T07:30-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "ba59a38c920baa3a944056d346f645ba|Mantova",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "e14f8c52d44db0f33abb0c108145fb09|Cagliari",
@@ -143,12 +143,12 @@
 "ventaja": 0.0855,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-05T14:29-04:00",
-"p_cierre": 0.1938,
-"clv": 0.0855,
+"p_cierre": 0.1934,
+"clv": 0.0832,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "b179b898dfd55412a2e75dfe42752adc|Venezia",
@@ -168,12 +168,12 @@
 "ventaja": 0.0449,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T07:39-04:00",
-"p_cierre": 0.4461,
-"clv": 0.0483,
+"p_cierre": 0.4481,
+"clv": 0.053,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "d84bf17ca31482b6b20feaa5aa30a394|Al-Kholood",
@@ -193,12 +193,12 @@
 "ventaja": 0.0609,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T10:49-04:00",
-"p_cierre": 0.408,
-"clv": -0.0249,
+"p_cierre": 0.4326,
+"clv": 0.0339,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T07:30-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "68818e5f8db8ba9590e7afd67bf92cf5|Draw",
@@ -218,12 +218,12 @@
 "ventaja": 0.0499,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.3064,
-"clv": 0.0663,
+"p_cierre": 0.3071,
+"clv": 0.0687,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T07:30-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Nice",
@@ -243,12 +243,12 @@
 "ventaja": 0.0541,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2712,
-"clv": 0.0441,
+"p_cierre": 0.2639,
+"clv": 0.016,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Draw",
@@ -268,12 +268,12 @@
 "ventaja": 0.0311,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.263,
-"clv": 0.0257,
+"p_cierre": 0.2617,
+"clv": 0.0206,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "93deed2cc6f80d75270abbb13437c51c|Draw",
@@ -298,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "12aa2cd1113967f2437ae258f8bf5700|Albacete",
@@ -318,12 +318,12 @@
 "ventaja": 0.0695,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T07:39-04:00",
-"p_cierre": 0.3805,
-"clv": 0.0464,
+"p_cierre": 0.3815,
+"clv": 0.0491,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "7c5bfc26c8bcf7406d9ef8aa7dda19f1|Udinese",
@@ -343,12 +343,12 @@
 "ventaja": 0.0485,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.1303,
-"clv": 0.1072,
+"p_cierre": 0.1299,
+"clv": 0.1038,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "a1b1684ab8d51cc6692d6337106459ce|Elversberg",
@@ -368,12 +368,12 @@
 "ventaja": 0.041,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2932,
-"clv": 0.1288,
+"p_cierre": 0.2829,
+"clv": 0.0892,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "cd691e8b28d5b604d02299341205b52c|Arsenal",
@@ -393,12 +393,12 @@
 "ventaja": 0.0441,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-03T20:23-04:00",
-"p_cierre": 0.4985,
-"clv": 0.0369,
+"p_cierre": 0.5038,
+"clv": 0.0479,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "59e9722830fbf906910c1526eddf110c|Athletic Bilbao",
@@ -418,12 +418,12 @@
 "ventaja": 0.0583,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-02T15:37-04:00",
-"p_cierre": 0.1495,
-"clv": -0.2226,
+"p_cierre": 0.1712,
+"clv": -0.1098,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "851775bfe5ff3050c930241ee4188562|CD Castellón",
@@ -443,12 +443,12 @@
 "ventaja": 0.0425,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.6137,
-"clv": 0.0494,
+"p_cierre": 0.6141,
+"clv": 0.0501,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T09:49-04:00"
+"foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
 "id": "e6ead961d2200d2a81bb31c2e3e4b09b|Draw",
@@ -792,9 +792,9 @@
 "detectado": "2026-12-03T08:58-04:00",
 "p_cierre": 0.192,
 "clv": 0.0558,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-05T22:37-04:00"
 },
 {
