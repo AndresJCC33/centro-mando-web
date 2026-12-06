@@ -1,6 +1,37 @@
 {
 "picks": [
 {
+"id": "NFL|MIN|CAR|2026-12-06|Carolina Panthers gana",
+"juego": "NFL|MIN|CAR|2026-12-06",
+"deporte": "NFL",
+"liga": "NFL",
+"inicio": "2026-12-06T17:25-04:00",
+"sin_hora": false,
+"partido": "Carolina Panthers @ Minnesota Vikings",
+"local": "Minnesota Vikings",
+"visita": "Carolina Panthers",
+"apuesta": "Carolina Panthers gana",
+"casa": "Tipico",
+"cuota": 3.7,
+"p": 0.28,
+"ev": 0.0359,
+"meta": {
+"m": "ml",
+"lado": "v"
+},
+"res": [
+"NFL",
+"MIN",
+"CAR",
+"2026-12-06"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-06T03:48+00:00",
+"actualizado": "2026-12-06T03:48+00:00"
+},
+{
 "id": "NFL|ARI|PHI|2026-12-06|Over 38",
 "juego": "NFL|ARI|PHI|2026-12-06",
 "deporte": "NFL",
@@ -30,10 +61,10 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
+"actualizado": "2026-12-06T03:48+00:00"
 },
 {
-"id": "NFL|TEN|WAS|2026-12-06|Over 42.5",
+"id": "NFL|TEN|WAS|2026-12-06|Over 41.5",
 "juego": "NFL|TEN|WAS|2026-12-06",
 "deporte": "NFL",
 "liga": "NFL",
@@ -42,15 +73,15 @@
 "partido": "Washington Commanders @ Tennessee Titans",
 "local": "Tennessee Titans",
 "visita": "Washington Commanders",
-"apuesta": "Over 42.5",
+"apuesta": "Over 41.5",
 "casa": "Marathon Bet",
-"cuota": 2.0,
-"p": 0.5185,
-"ev": 0.0371,
+"cuota": 1.89,
+"p": 0.5458,
+"ev": 0.0315,
 "meta": {
 "m": "tot",
 "lado": "o",
-"linea": 42.5
+"linea": 41.5
 },
 "res": [
 "NFL",
@@ -61,8 +92,8 @@
 "resultado": "PENDIENTE",
 "unidades": null,
 "marcador": null,
-"guardado": "2026-12-05T20:40+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
+"guardado": "2026-12-06T03:48+00:00",
+"actualizado": "2026-12-06T03:48+00:00"
 },
 {
 "id": "F|Tottenham Hotspur|Arsenal|2026-12-06|Menos de 2.5 goles",
@@ -77,8 +108,8 @@
 "apuesta": "Menos de 2.5 goles",
 "casa": "1xBet",
 "cuota": 2.03,
-"p": 0.5188,
-"ev": 0.0531,
+"p": 0.5166,
+"ev": 0.0487,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -94,7 +125,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
+"actualizado": "2026-12-06T03:48+00:00"
 },
 {
 "id": "F|Elversberg|VfB Stuttgart|2026-12-06|Elversberg",
@@ -125,7 +156,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
+"actualizado": "2026-12-06T03:48+00:00"
 },
 {
 "id": "F|Everton|Fulham|2026-12-06|Menos de 2.5 goles",
@@ -157,7 +188,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
+"actualizado": "2026-12-06T03:48+00:00"
 },
 {
 "id": "F|Lazio|Atalanta BC|2026-12-06|Menos de 3 goles",
@@ -172,8 +203,8 @@
 "apuesta": "Menos de 3 goles",
 "casa": "Coolbet",
 "cuota": 2.17,
-"p": 0.4851,
-"ev": 0.0527,
+"p": 0.4864,
+"ev": 0.0555,
 "meta": {
 "m": "tot",
 "lado": "u",
@@ -189,7 +220,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
+"actualizado": "2026-12-06T03:48+00:00"
 },
 {
 "id": "F|Troyes|Lyon|2026-12-06|Troyes",
@@ -220,69 +251,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T20:40+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
-},
-{
-"id": "F|Newcastle United|Sunderland|2026-12-06|Empate",
-"juego": "F|Newcastle United|Sunderland|2026-12-06",
-"deporte": "Fútbol",
-"liga": "Inglaterra · Premier League",
-"inicio": "2026-12-06T10:00-04:00",
-"sin_hora": false,
-"partido": "Sunderland @ Newcastle United",
-"local": "Newcastle United",
-"visita": "Sunderland",
-"apuesta": "Empate",
-"casa": "Unibet (SE)",
-"cuota": 3.9,
-"p": 0.266,
-"ev": 0.0374,
-"meta": {
-"m": "1x2",
-"lado": "e"
-},
-"res": [
-"F",
-"Newcastle",
-"Sunderland",
-"2026-12-06"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T23:24+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
-},
-{
-"id": "F|CA Osasuna|Elche CF|2026-12-06|Elche CF",
-"juego": "F|CA Osasuna|Elche CF|2026-12-06",
-"deporte": "Fútbol",
-"liga": "España · LaLiga",
-"inicio": "2026-12-06T09:00-04:00",
-"sin_hora": false,
-"partido": "Elche CF @ CA Osasuna",
-"local": "CA Osasuna",
-"visita": "Elche CF",
-"apuesta": "Elche CF",
-"casa": "Coolbet",
-"cuota": 4.05,
-"p": 0.2623,
-"ev": 0.0622,
-"meta": {
-"m": "1x2",
-"lado": "v"
-},
-"res": [
-"F",
-"Osasuna",
-"Elche",
-"2026-12-06"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-05T11:43+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
+"actualizado": "2026-12-06T03:48+00:00"
 },
 {
 "id": "NCAAB|UCLA|Gonzaga|2026-12-06|UCLA Bruins -1.5",
@@ -297,8 +266,8 @@
 "apuesta": "UCLA Bruins -1.5",
 "casa": "MyBookie.ag",
 "cuota": 1.91,
-"p": 0.5402,
-"ev": 0.0318,
+"p": 0.5456,
+"ev": 0.0421,
 "meta": {
 "m": "hcp",
 "lado": "l",
@@ -314,7 +283,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-05T15:37+00:00",
-"actualizado": "2026-12-06T02:04+00:00"
+"actualizado": "2026-12-06T03:48+00:00"
 },
 {
 "id": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05|Marshall Thundering Herd -6.5",
@@ -342,9 +311,9 @@
 "2065",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "GANADO",
+"unidades": 0.96,
+"marcador": "86-74",
 "guardado": "2026-12-05T22:37+00:00",
 "actualizado": "2026-12-05T23:35+00:00"
 },
@@ -374,9 +343,9 @@
 "2571",
 "2026-12-05"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "58-75",
 "guardado": "2026-12-05T23:24+00:00",
 "actualizado": "2026-12-05T23:35+00:00"
 },
