@@ -28,7 +28,7 @@ from scipy.stats import norm, poisson
 sys.path.insert(0, os.path.dirname(__file__))
 import motores_eeuu as ME  # noqa: E402  (descargas, TMP, nombres)
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
-from analisis import API_FD, COPAS, filas_fd  # noqa: E402
+from analisis import API_FD, COPAS, EXTRA_FD, filas_fd  # noqa: E402
 from emparejar import Resultados  # noqa: E402
 import historial_motor as HM  # noqa: E402
 import rachas  # noqa: E402
@@ -61,6 +61,8 @@ NBA_NOMBRES = {"ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn
                "UTA": "Utah Jazz", "WAS": "Washington Wizards"}
 AVISOS = []
 RES = {}   # (deporte, local, visita, fecha) -> (goles/puntos local, visita) de juegos terminados, para calificar picks
+FUENTE_FORMA = {}   # deporte -> [(fecha, local, visita, gl, gv)] para «últimos 5» y enfrentamientos directos
+FD_USADAS = set()   # divisiones de football-data con partido hoy (para los enfrentamientos de temporadas viejas)
 HIST = os.path.join(DATOS, "picks_historial.json")
 
 
@@ -214,6 +216,9 @@ def nfl(partidos, hoy, ahora):
     hist_cierre = g[g.season.between(2012, t - 1) & g.result.notna()]
     for r_ in G1[G1.result.notna()].itertuples():
         RES[("NFL", r_.home_team, r_.away_team, str(r_.gameday))] = (int(r_.home_score), int(r_.away_score))
+    gj = g[g.result.notna()]
+    FUENTE_FORMA["NFL"] = rachas.partidos({(r_.home_team, r_.away_team, str(r_.gameday)): (r_.home_score, r_.away_score)
+                                           for r_ in gj.itertuples()})
     sal = []
     for p in partidos:
         al, av = nombres.NFL.get(p["local"]), nombres.NFL.get(p["visita"])
@@ -619,6 +624,7 @@ def ncaab(hoy):
                                    "Pocos juegos esta temporada: el motor se apoya en la anterior." if (j.get("pj_local") or 0) < 5 or (j.get("pj_visita") or 0) < 5 else ""]))
         sal[-1]["res"] = ["NCAAB", str(il), str(iv), j["inicio"][:10]]
         sal[-1]["_rc"] = (j.get("rc_local"), j.get("rc_visita"))
+        sal[-1]["forma"] = j.get("forma")
     return sal
 
 
@@ -670,6 +676,7 @@ def nhl(hoy):
                                    "El motor NHL todavía pesa 0 en la probabilidad final: es opinión hasta probarse en vivo."]))
         sal[-1]["res"] = ["NHL", str(j.get("id_local")), str(j.get("id_visita")), j["inicio"][:10]]
         sal[-1]["_rc"] = (j.get("rc_local"), j.get("rc_visita"))
+        sal[-1]["forma"] = j.get("forma")
     return sal
 
 
@@ -874,6 +881,8 @@ def futbol(partidos, hoy):
             datos.append({"t": f"{p['local']} en casa y {p['visita']} fuera (promedios por partido)", "cab": ["", p["local"], p["visita"]], "filas": filas})
         liga = p["_liga"]
         sal.append(_tarjeta_futbol(liga, p, pk, mot, pfin, goles, extras, V, acuerdo, datos))
+        if cod:
+            FD_USADAS.update(cod[5:].split("+") if cod.startswith("COPA:") else [cod])
         sal[-1]["res"] = ["F", l, v, p["inicio"][:10]]
     return sal
 
@@ -1101,6 +1110,7 @@ def ncaaf(hoy):
                             M, T, hcp, lt, V, True, datos, extra=extra))
         sal[-1]["res"] = ["NCAAF", str(j["id_local"]), str(j["id_visita"]), j["inicio"][:10]]
         sal[-1]["_rc"] = (j.get("rc_local"), j.get("rc_visita"))
+        sal[-1]["forma"] = j.get("forma")
     return sal
 
 
@@ -1179,6 +1189,85 @@ def picks_historial(juegos, ahora):
     with open(HIST, "w", encoding="utf-8") as fh:
         json.dump(sin_nan({"picks": lista}), fh, ensure_ascii=False, indent=0, allow_nan=False)
     return lista
+
+
+def _fd_viejo(cods, hoy):
+    """Partidos de liga de 3 temporadas más atrás (football-data), solo para enfrentamientos directos. Esas temporadas ya
+    no cambian: se guardan en datos/cache/fd_h2h.json y se bajan una vez por temporada."""
+    ruta = os.path.join(DATOS, "cache", "fd_h2h.json")
+    try:
+        C = json.load(open(ruta, encoding="utf-8"))
+    except (OSError, ValueError):
+        C = {}
+    a = hoy.year if hoy.month >= 7 else hoy.year - 1
+    viejas = [f"{str(a - k)[2:]}{str(a - k + 1)[2:]}" for k in (2, 3, 4)]
+    clave, corte = "+".join(viejas), (hoy - timedelta(days=730)).isoformat()
+    cambio, out = False, []
+    for c in sorted(cods):
+        if (C.get(c) or {}).get("t") != clave:
+            try:
+                filas = filas_fd(c, [], dias=1825) if c in EXTRA_FD else filas_fd(c, viejas)
+                rows = []
+                for r in filas:
+                    dd = r["Date"]
+                    f = datetime.strptime(dd, "%d/%m/%Y" if len(dd) == 10 else "%d/%m/%y").date().isoformat()
+                    if f < corte:
+                        rows.append([f, r["HomeTeam"], r["AwayTeam"], int(float(r["FTHG"])), int(float(r["FTAG"]))])
+                C[c] = {"t": clave, "f": rows}
+                cambio = True
+            except Exception as e:  # noqa: BLE001
+                AVISOS.append(f"enfrentamientos {c}: {type(e).__name__}: {e}")
+                continue
+        out += [tuple(x) for x in C[c]["f"]]
+    if cambio:
+        with open(ruta, "w", encoding="utf-8") as fh:
+            json.dump(C, fh, ensure_ascii=False, separators=(",", ":"))
+    return out
+
+
+def poner_forma(juegos, hoy):
+    """Últimos 5 juegos de cada equipo y últimos 5 enfrentamientos directos, con lo que hay de cada deporte (antes del
+    partido). NCAAB, NHL y NCAAF ya vienen de motores_eeuu (esta temporada y la anterior)."""
+    nota = {"Fútbol": "Liga (football-data): últimos 5 de esta temporada y la anterior; enfrentamientos de hasta 5 temporadas.",
+            "NFL": "nflverse; enfrentamientos desde 1999.", "NBA": "Esta temporada.", "LVBP": "Esta temporada (statsapi).",
+            "NCAAB": "Esta temporada y la anterior.", "NHL": "Esta temporada y la anterior.", "NCAAF": "Esta temporada y la anterior."}
+    try:
+        viejo = _fd_viejo(FD_USADAS, hoy) if FD_USADAS else []
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"enfrentamientos fútbol: {type(e).__name__}: {e}")
+        viejo = []
+    FUENTE_FORMA["Fútbol"] = rachas.partidos({**{(l, v, f): (gl, gv) for f, l, v, gl, gv in viejo},
+                                              **{(l, v, f): r for (d, l, v, f), r in RES.items() if d == "F"}})
+    for dep, archivo in (("NBA", "nba_cajas.json"), ("LVBP", "lvbp_cajas.json")):
+        try:
+            cj = json.load(open(os.path.join(DATOS, "cache", archivo), encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        r_ = {}
+        for c in cj.values():
+            eqs = list(c.get("eq", {}).items())
+            if len(eqs) != 2:
+                continue
+            (a, da), (b, db) = eqs
+            (lo_, dl), (vi_, dv) = ((a, da), (b, db)) if da.get("local") else ((b, db), (a, da))
+            k = "pts" if dep == "NBA" else "carreras"
+            if dl.get(k) is not None and dv.get(k) is not None:
+                r_[(lo_, vi_, c["f"])] = (dl[k], dv[k])
+        FUENTE_FORMA[dep] = rachas.partidos(r_)
+    nom_nfl = {v: k for k, v in nombres.NFL.items()}
+    n = 0
+    for g in juegos:
+        dep, dia = g["deporte"], g["inicio"][:10]
+        if g.get("forma") is None and dep in FUENTE_FORMA:
+            res = g.get("res") or [None] * 4
+            a, b = (g.get("cod") or [None, None]) if dep == "NBA" else (g["local"], g["visita"]) if dep == "LVBP" else (res[1], res[2])
+            nm = {"NBA": lambda k: NBA_NOMBRES.get(k, k), "LVBP": _corto, "NFL": lambda k: nom_nfl.get(k, k)}.get(dep, str)
+            if a and b:
+                g["forma"] = rachas.forma(FUENTE_FORMA[dep], a, b, dia, nom=nm)
+        if g.get("forma"):
+            g["forma_nota"] = nota.get(dep, "")
+            n += 1
+    return n
 
 
 def poner_rachas(juegos):
@@ -1309,6 +1398,10 @@ def correr():
         print("rachas de 5 o más:", n_rachas, "juegos")
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"rachas: {type(e).__name__}: {e}")
+    try:
+        print("últimos 5 y enfrentamientos:", poner_forma(juegos, hoy), "juegos")
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"forma: {type(e).__name__}: {e}")
     if n_frenos:
         print("picks frenados por bajas:", n_frenos)
     try:

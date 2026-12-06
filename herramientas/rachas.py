@@ -59,3 +59,41 @@ def por_equipo(res):
 def antes_de(seq, fecha):
     """Cuentas con los juegos anteriores a la fecha (AAAA-MM-DD) del partido."""
     return cuentas([r for f, r in seq if f < str(fecha)[:10]]) if seq else None
+
+
+# ---------------------------------------------------------------- últimos 5 y enfrentamientos directos
+def partidos(res):
+    """{(local, visita, fecha): (gl, gv)} → [(fecha, local, visita, gl, gv)] en orden cronológico, sin repetidos
+    (el mismo juego guardado con local y visita al revés cuenta una vez: queda el primero que se guardó)."""
+    vistos, out = set(), []
+    for (l, v, f), (gl, gv) in sorted(res.items(), key=lambda kv: str(kv[0][2])):
+        k = (frozenset((l, v)), str(f)[:10])
+        if k in vistos:
+            continue
+        vistos.add(k)
+        out.append((str(f)[:10], l, v, int(gl), int(gv)))
+    return out
+
+
+def forma(lista, a, b, fecha, nom=str, n=5):
+    """Últimos n juegos de a y de b, y los últimos n enfrentamientos entre ellos, todos antes de la fecha del partido.
+    lista: [(fecha, local, visita, gl, gv)] cronológica. nom: clave → nombre para mostrar."""
+    antes = [x for x in lista if x[0] < str(fecha)[:10]]
+
+    def ult(eq):
+        out = []
+        for f, l, v, gl, gv in [x for x in antes if eq in (x[1], x[2])][-n:][::-1]:
+            casa = l == eq
+            gf, gc = (gl, gv) if casa else (gv, gl)
+            out.append({"f": f, "rival": nom(v if casa else l), "casa": casa, "m": f"{gf}-{gc}",
+                        "r": "G" if gf > gc else "P" if gf < gc else "E"})
+        return out
+    h2h = []
+    for f, l, v, gl, gv in [x for x in antes if {x[1], x[2]} == {a, b}][-n:][::-1]:
+        gana = "e" if gl == gv else ("l" if gl > gv else "v")
+        quien = None if gana == "e" else (l if gana == "l" else v)
+        h2h.append({"f": f, "local": nom(l), "visita": nom(v), "m": f"{gl}-{gv}", "la": l == a,
+                    "g": "e" if quien is None else ("a" if quien == a else "b")})
+    if not antes or (a is None and b is None):
+        return None
+    return {"l": ult(a), "v": ult(b), "h2h": h2h}

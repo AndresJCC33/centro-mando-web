@@ -76,6 +76,10 @@ def mezclar(pm, pk, w):
     return 1 / (1 + math.exp(-(w * _logit(pm) + (1 - w) * _logit(pk))))
 
 
+PREV = {}    # deporte -> resultados de la temporada anterior (para enfrentamientos directos)
+NOMID = {}   # deporte -> {clave del motor: nombre para mostrar}
+
+
 # ---------------------------------------------------------------- NCAAB
 def motor_ncaab(partidos, hoy):
     t = temporada_actual(hoy)
@@ -95,6 +99,8 @@ def motor_ncaab(partidos, hoy):
     for k, v in zip(b.team_display_name, b.team_id):
         espn.setdefault(k, v)
     neutral = {(int(h), int(a), str(d)[:10]): bool(n) for h, a, d, n in zip(pd.to_numeric(cal.home_id), pd.to_numeric(cal.away_id), cal.game_date, cal.neutral_site)}
+    NOMID["NCAAB"] = {int(v): k for k, v in espn.items() if pd.notna(v)}
+    PREV["NCAAB"] = {(int(r.local), int(r.visita), r.fecha.strftime("%Y-%m-%d")): (int(r.pl), int(r.pv)) for r in G0.itertuples()}
     sal, sin = [], []
     for p in partidos:
         il, iv = nombres.ncaab(p["local"], espn), nombres.ncaab(p["visita"], espn)
@@ -190,6 +196,8 @@ def motor_nhl(partidos, hoy):
     if sin:
         AVISOS.append("NHL sin equipo: " + ", ".join(sorted(set(sin))))
     res = {(r.local, r.visita, r.fecha.strftime("%Y-%m-%d")): (int(r.gl), int(r.gv)) for r in J1.itertuples()}
+    PREV["NHL"] = {(r.local, r.visita, r.fecha.strftime("%Y-%m-%d")): (int(r.gl), int(r.gv)) for r in J0.itertuples()}
+    NOMID["NHL"] = {ab: full for full, ab in nombres.NHL.items()}
     return sal, res
 
 
@@ -281,6 +289,8 @@ def motor_ncaaf(partidos, hoy):
         f = r.fecha.tz_convert("America/Caracas").strftime("%Y-%m-%d")
         res[(r.local, r.visita, f)] = (int(r.pl), int(r.pv))
         res[(r.visita, r.local, f)] = (int(r.pv), int(r.pl))   # por si la casa los puso al revés
+    PREV["NCAAF"] = {(r.local, r.visita, r.fecha.tz_convert("America/Caracas").strftime("%Y-%m-%d")): (int(r.pl), int(r.pv))
+                     for r in G0[G0.jugado].itertuples()}
     return sal, res
 
 
@@ -319,6 +329,14 @@ def correr():
                 s_["rc_visita"] = rachas.antes_de(forma.get(s_["id_visita"]), f_)
         except Exception as e:  # noqa: BLE001
             AVISOS.append(f"rachas {dep}: {type(e).__name__}: {e}")
+        # últimos 5 de cada uno y enfrentamientos directos (esta temporada y la anterior)
+        try:
+            lista = rachas.partidos({**PREV.get(dep, {}), **res})
+            nm = NOMID.get(dep, {})
+            for s_ in sal:
+                s_["forma"] = rachas.forma(lista, s_["id_local"], s_["id_visita"], s_["_p"]["inicio"][:10], nom=lambda k: nm.get(k, str(k)))
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"forma {dep}: {type(e).__name__}: {e}")
         juegos = []
         for s in sal:
             p = s.pop("_p")

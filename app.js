@@ -1003,6 +1003,63 @@
     return sec;
   };
 
+  // últimos 5 de cada equipo y enfrentamientos directos (antes del partido)
+  const bloqueForma = (g) => {
+    const fo = g.forma;
+    if (!fo || (!(fo.l || []).length && !(fo.v || []).length && !(fo.h2h || []).length)) return null;
+    const RT = { G: 'G', P: 'P', E: 'E' };
+    const sec = el('section', 'an-forma');
+    sec.append(el('h4', '', 'Últimos 5 y enfrentamientos'));
+    const fecha = (f) => F.dia(f);
+    const equipo = (nom, xs) => {
+      const b = el('div', 'an-forma-eq');
+      const res = xs.map((x) => x.r);
+      const cab = el('div', 'an-forma-cab');
+      cab.append(el('b', '', nom), el('span', 'an-forma-res', `${res.filter((r) => r === 'G').length}G ${res.filter((r) => r === 'E').length ? res.filter((r) => r === 'E').length + 'E ' : ''}${res.filter((r) => r === 'P').length}P`));
+      b.append(cab);
+      if (!xs.length) { b.append(el('p', 'nota', 'Sin juegos en los datos.')); return b; }
+      const t = el('table', 'an-forma-t');
+      const tb = el('tbody');
+      for (const x of xs) {
+        const tr = el('tr');
+        tr.append(el('td', 'f', fecha(x.f)), el('td', 'r', `${x.casa ? 'vs' : '@'} ${x.rival}`), el('td', 'n', x.m),
+          el('td', 'rr'));
+        tr.lastChild.append(el('span', 'an-gpe ' + x.r, RT[x.r] || x.r));
+        tb.append(tr);
+      }
+      t.append(tb);
+      b.append(t);
+      return b;
+    };
+    const dos = el('div', 'an-forma-dos');
+    dos.append(equipo(g.local, fo.l || []), equipo(g.visita, fo.v || []));
+    sec.append(dos);
+    const h = fo.h2h || [];
+    const hb = el('div', 'an-forma-eq an-h2h');
+    const cab = el('div', 'an-forma-cab');
+    const ga = h.filter((x) => x.g === 'a').length, gb = h.filter((x) => x.g === 'b').length, ge = h.filter((x) => x.g === 'e').length;
+    const sig = (i) => { const c = (g.cod || [])[i]; const n = i ? g.visita : g.local; return c && c.length <= 4 ? c : n.replace(/^(FC|CF|AC|AS|SC|CD|RC|UD|SD|CA|1\.)\s+/i, '').slice(0, 3).toUpperCase(); };
+    cab.append(el('b', '', 'Enfrentamientos directos'), el('span', 'an-forma-res', h.length ? `${sig(0)} ${ga}${ge || g.tres ? ` · E ${ge}` : ''} · ${sig(1)} ${gb}` : ''));
+    hb.append(cab);
+    if (!h.length) hb.append(el('p', 'nota', 'No se enfrentaron en el periodo que cubren los datos.'));
+    else {
+      const t = el('table', 'an-forma-t');
+      const tb = el('tbody');
+      for (const x of h) {
+        const tr = el('tr');
+        const la = x.la != null ? x.la : x.local === g.local;
+        const [d_, m_, a_] = [x.f.slice(8, 10), x.f.slice(5, 7), x.f.slice(2, 4)];
+        tr.append(el('td', 'f', `${d_}/${m_}/${a_}`), el('td', 'r', `${sig(la ? 0 : 1)} ${x.m} ${sig(la ? 1 : 0)}`), el('td', 'rr'));
+        tr.lastChild.append(el('span', 'an-gpe ' + (x.g === 'a' ? 'A' : x.g === 'b' ? 'B' : 'E'), x.g === 'e' ? 'E' : sig(x.g === 'a' ? 0 : 1)));
+        tb.append(tr);
+      }
+      t.append(tb);
+      hb.append(t);
+    }
+    sec.append(hb);
+    if (g.forma_nota) sec.append(el('p', 'nota', g.forma_nota));
+    return sec;
+  };
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
     const hora = g.sin_hora ? 'hora por confirmar' : hora_(g.inicio);
@@ -1028,6 +1085,8 @@
       b.append(ul, el('p', 'nota', `${g.rachas_nota ? g.rachas_nota + ' ' : ''}Señal adicional: no decide el pick.`));
       a.append(b);
     }
+    const fb = bloqueForma(g);
+    if (fb) a.append(fb);
     const grid = el('div', 'an-grid');
     // 1. quién gana
     const q = el('section', 'an-bloque');
@@ -1274,6 +1333,39 @@
     }
     const xs = delDep.filter((g) => pasaF(g));
     if (!xs.length) { vacioFiltro(caja, `No hay juegos${conFiltro()}.`, delDep); return; }
+    // rachas de 5 o más de los juegos por jugar (con el filtro de día y liga): toca una para abrir su juego
+    const conRacha = xs.filter((g) => !yaEmpezoG(g) && (g.rachas || []).length)
+      .flatMap((g) => g.rachas.map((r) => ({ g, r }))).sort((a, b) => b.r.n - a.r.n || new Date(a.g.inicio) - new Date(b.g.inicio));
+    if (conRacha.length) {
+      const d = el('details', 'pk-expl an-rachas-lista');
+      d.open = true;
+      d.append(el('summary', '', `Rachas de 5 o más · ${conRacha.length}`));
+      d.append(el('p', 'nota', 'Victorias o derrotas seguidas (en fútbol también sin perder o sin ganar). Señal adicional: no decide el pick. Toca una para abrir el juego.'));
+      const lista = el('div', 'pk-lista');
+      const TOPE_R = 8;
+      for (const [i, { g, r }] of conRacha.entries()) {
+        const f = el('div', 'pk-fila mh-clic');
+        f.tabIndex = 0;
+        const iz = el('div', '');
+        const t1 = el('div', 'pk-f1');
+        t1.append(el('span', 'an-racha ' + (r.signo > 0 ? 'pos' : 'neg'), `${r.signo > 0 ? '▲' : '▼'}${r.n}`), document.createTextNode(` ${r.eq}: ${r.n} ${r.tipo}`));
+        const rival = r.eq === g.local ? `vs ${g.visita}` : `@ ${g.local}`;
+        iz.append(t1, el('div', 'pk-f2', `${rival} · ${g.liga} · ${g.sin_hora ? F.dia(String(g.inicio).slice(0, 10)) : hora_(g.inicio)}`));
+        f.append(iz);
+        f.addEventListener('click', () => abrirJuego(g.id));
+        f.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrirJuego(g.id); });
+        if (i >= TOPE_R) f.hidden = true;
+        lista.append(f);
+      }
+      d.append(lista);
+      if (conRacha.length > TOPE_R) {
+        const b = el('button', 'mas-btn', `Ver todas (${conRacha.length})`);
+        b.type = 'button';
+        b.addEventListener('click', () => { lista.querySelectorAll('.pk-fila[hidden]').forEach((x) => { x.hidden = false; }); b.remove(); });
+        d.append(b);
+      }
+      caja.append(d);
+    }
     // cada día uno debajo del otro (hoy primero) y, dentro del día, por liga; las ligas con algo para apostar van arriba
     for (const [dia, todosDia] of porDia(xs)) {
       // los que ya empezaron o terminaron van aparte, abajo y plegados: arriba solo lo que se puede apostar
