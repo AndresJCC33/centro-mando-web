@@ -2379,10 +2379,11 @@
     }
     altoBarra();
     // 0. Pick dorado (en prueba)
-    seccionPicks($('#pk-oro'), 'Pick dorado', 'En prueba · 6 a 15 % de valor contra Pinnacle a 2 horas o menos del juego', explicacion('Cómo se elige', [
-      'Una casa paga entre 6 y 15 % más que el precio justo de Pinnacle (sin su margen), en la última corrida antes del juego (a 2 horas o menos), con cuota de 1.70 a 4.00 y sin bajas graves de ese lado. Se toma la cuota de esa última corrida.',
+    seccionPicks($('#pk-oro'), 'Pick dorado', 'En prueba · 46 % o más de probabilidad y 6 a 15 % de valor, a 2 horas o menos del juego', explicacion('Cómo se elige', [
+      'Pinnacle (sin su margen) le da 46 % o más y una casa paga entre 6 y 15 % más que ese precio justo, en la última corrida antes del juego (a 2 horas o menos), con cuota de 1.70 a 4.00 (nada de favoritos a −500) y sin bajas graves de ese lado. Se toma la cuota de esa última corrida.',
       'El motor no se exige: en la revisión del 5 de diciembre ningún motor le ganó a Pinnacle y pedir su acuerdo no mejoraba nada.',
-      'Backtest con fútbol 2011-2026 (sin mirar el futuro): +7,4 % en la parte de entrenamiento y +9,9 % en la de prueba (1.180 apuestas), con la cuota 8 % mejor que el cierre de Pinnacle. 13 de 15 temporadas positivas.',
+      'Backtest con fútbol 2011-2026 (cierre de Pinnacle y la mejor cuota del mercado): 2.662 apuestas, +9,3 % de rendimiento, acertó 53 % con cuota media de 2.06 y 13 de 15 temporadas en positivo. Unas 5 por semana en las ligas de la página; con las casas que vemos, menos.',
+      'No es seguro: pierde casi la mitad de las veces. Lo que lo hace el más confiable es que se cobra bastante más de lo que vale.',
       'En prueba: se registra sin dinero hasta tener al menos 30 picks con «Al cierre» positivo. Solo vale si la cuota se puede tomar de verdad en esa casa.',
       'Un Dorado también es Pick CTF: aquí sale una sola vez.',
     ]), oro, tarjetaPD, 'Ningún juego cumple ahora. Aparecen a 2 horas o menos del inicio; se revisa cada hora.');

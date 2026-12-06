@@ -2,8 +2,9 @@
 
 Desde el 5-dic-2026 (auditoría con backtest) el valor se mide SOLO contra Pinnacle sin margen; el motor no pesa ni se exige.
 Pick dorado (en prueba, sin dinero hasta tener 30 picks con CLV positivo): valor de 6 a 15 % contra Pinnacle en la última
-  corrida antes del juego (a 2 horas o menos), cuota 1.70 a 4.00, sin baja grave en ese lado; se toma la cuota de esa corrida.
-  Backtest fútbol 2011-2026: +7,4 % (entrenamiento) y +9,9 % (prueba), CLV +8,4 %.
+  corrida antes del juego (a 2 horas o menos), probabilidad de Pinnacle de 46 % o más, cuota 1.70 a 4.00, sin baja grave en
+  ese lado; se toma la cuota de esa corrida. Backtest fútbol 2011-2026 (cierre de Pinnacle, cuota máxima): 2.662 apuestas,
+  +9,3 % (IC 90 % +5,9 a +12,6), acierto 53 %, cuota media 2,06, 13 de 15 temporadas positivas; unas 5 por semana.
 Pick CTF (cuota 1.70 a 4.00, nada de favoritos a -500):
   · precio: una casa paga entre 3 y 15 % más que la probabilidad justa de Pinnacle, no hay baja grave en ese lado y
     Pinnacle no se ha movido más de 1 punto en contra desde que apareció;
@@ -28,6 +29,7 @@ CARACAS = timezone(timedelta(hours=-4))
 EV_MIN, C_MIN, C_MAX = 0.03, 1.70, 4.00
 EV_MAX_CTF = 0.15          # 5-dic: con valor puro contra Pinnacle el tope sube de 6 a 15 % (el 6 % venía de medir contra la mezcla)
 EV_ORO = 0.06              # Pick dorado: 6 a 15 % de valor puro en la última corrida antes del juego
+P_ORO = 0.46               # 6-dic (pedido de Andrés): y que Pinnacle le dé 46 % o más (nada de batacazos en el dorado)
 ORO_HORAS = 2.0
 STATS_JUG = ("pts", "pra")
 BATA_CUOTA_MAX, BATA_EV_MAX = 10.0, 0.15   # 29-nov: cuotas de más de 10 o valor de más de 15 % casi siempre son un dato malo
@@ -100,7 +102,7 @@ def candidatos(ahora):
             cats = []
             if C_MIN <= c <= C_MAX and ev <= EV_MAX_CTF:
                 cats.append("dale")
-                if ev >= EV_ORO and not g.get("sin_hora") and 0 < faltan <= ORO_HORAS:
+                if ev >= EV_ORO and o["p"] >= P_ORO and not g.get("sin_hora") and 0 < faltan <= ORO_HORAS:
                     cats.append("oro")
             elif C_MAX < c <= BATA_CUOTA_MAX and ev <= BATA_EV_MAX:
                 cats.append("bata")
@@ -213,6 +215,8 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
         o = next((o for o in (g or {}).get("valor") or [] if o.get("apuesta") == h["apuesta"]), None)
         if o and o["ev"] < EV_ORO:
             return f"en la última corrida antes del juego el valor quedó en {o['ev']:+.1%} (el dorado pide 6 %)"
+        if o and o["p"] < P_ORO:
+            return f"Pinnacle le da {o['p']:.0%} y el dorado pide 46 % o más"
     if h["cat"] == "bata" and (any(x.get("cat") == "dale" for x in vivos_por_juego.get(h.get("juego"), []))
                                or any(x.get("cat") == "dale" and x.get("juego") == h.get("juego") for x in HIST_ACTUAL.values())):
         return "el juego ya es Pick CTF: un juego va en una sola sección"
@@ -262,6 +266,10 @@ def correr(ahora=None):
     for h in hist.values():
         if h.get("tipo") == "jugador" and h.get("cat") == "dale":
             h["cat"] = "prop"   # 5-dic: los props salen del CTF (solo informativos)
+        # 6-dic: el dorado pide 46 % o más; los que salieron antes con menos no cuentan
+        if h.get("cat") == "oro" and h.get("estado") != "retirado" and (h.get("ultimo") or h)["p"] < P_ORO:
+            h.update(estado="retirado", retirado_t=h.get("retirado_t") or "2026-12-06T00:30-04:00",
+                     motivo=f"Pinnacle le daba {(h.get('ultimo') or h)['p']:.0%} y desde el 6-dic el dorado pide 46 % o más")
     vivos = candidatos(ahora) + candidatos_jugador(ahora)
     # señales contrarias en el mismo total (viento dice baja y el precio dice alta, o al revés): no se da ninguna
     tots = {}
@@ -335,7 +343,7 @@ def correr(ahora=None):
     ahora_l = [h for h in hist.values() if h.get("estado") == "vivo"]
     ahora_l.sort(key=lambda h: (h["cat"], -h["ev"]))
     out = {"generado": t, "reglas": {"ev_min": EV_MIN, "cuota_min": C_MIN, "cuota_max": C_MAX, "ev_jugador": EV_JUG, "ev_max_ctf": EV_MAX_CTF,
-                                    "ev_oro": EV_ORO, "oro_horas": ORO_HORAS, "stats_jugador": list(STATS_JUG), "desde_v2": "2026-12-05"},
+                                    "ev_oro": EV_ORO, "p_oro": P_ORO, "oro_horas": ORO_HORAS, "stats_jugador": list(STATS_JUG), "desde_v2": "2026-12-05"},
            "ahora": ahora_l, "hist": hist}
     with open(SALIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
