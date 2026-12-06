@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "cfcc80c16b9b15c3e694cf8468b177b0|West Bromwich Albion",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "ba59a38c920baa3a944056d346f645ba|Mantova",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T11:29-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "e14f8c52d44db0f33abb0c108145fb09|Cagliari",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T12:29-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "b179b898dfd55412a2e75dfe42752adc|Venezia",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T12:29-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "d84bf17ca31482b6b20feaa5aa30a394|Al-Kholood",
@@ -193,12 +193,12 @@
 "ventaja": 0.0609,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T10:49-04:00",
-"p_cierre": 0.4326,
-"clv": 0.0339,
+"p_cierre": 0.4247,
+"clv": 0.015,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "68818e5f8db8ba9590e7afd67bf92cf5|Draw",
@@ -218,12 +218,12 @@
 "ventaja": 0.0499,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.3071,
-"clv": 0.0687,
+"p_cierre": 0.3121,
+"clv": 0.0861,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T11:29-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Nice",
@@ -243,12 +243,12 @@
 "ventaja": 0.0541,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2644,
-"clv": 0.0179,
+"p_cierre": 0.2653,
+"clv": 0.0214,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T11:29-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Draw",
@@ -268,12 +268,60 @@
 "ventaja": 0.0311,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.2614,
-"clv": 0.0195,
+"p_cierre": 0.2602,
+"clv": 0.0148,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T11:29-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
+},
+{
+"id": "cd67126739aba270c411f512e4e082cb|Navy Midshipmen",
+"evento": "cd67126739aba270c411f512e4e082cb",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-06",
+"inicio": "2026-12-06T15:00-04:00",
+"partido": "Air Force Falcons vs Navy Midshipmen",
+"seleccion": "Navy Midshipmen",
+"clave": "Navy Midshipmen",
+"cuota": 350,
+"cuota_dec": 4.5,
+"casa": "Unibet (NL)",
+"p_justa": 0.2332,
+"ventaja": 0.0495,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-06T13:27-04:00",
+"p_cierre": 0.2332,
+"clv": 0.0495,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "f8a92363386bd337975650879086cca6|Los Angeles Chargers",
+"evento": "f8a92363386bd337975650879086cca6",
+"deporte_api": "americanfootball_nfl",
+"liga": "NFL",
+"deporte": "NFL",
+"fecha": "2026-12-06",
+"inicio": "2026-12-06T14:00-04:00",
+"partido": "Tampa Bay Buccaneers vs Los Angeles Chargers",
+"seleccion": "Los Angeles Chargers",
+"clave": "Los Angeles Chargers",
+"cuota": 265,
+"cuota_dec": 3.651,
+"casa": "Coolbet",
+"p_justa": 0.2823,
+"ventaja": 0.0306,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-06T13:27-04:00",
+"p_cierre": 0.2823,
+"clv": 0.0306,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "93deed2cc6f80d75270abbb13437c51c|Draw",
@@ -293,12 +341,12 @@
 "ventaja": 0.0354,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T14:34-04:00",
-"p_cierre": 0.3345,
-"clv": 0.057,
+"p_cierre": 0.3342,
+"clv": 0.0561,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T12:29-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "12aa2cd1113967f2437ae258f8bf5700|Albacete",
@@ -318,12 +366,12 @@
 "ventaja": 0.0695,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T07:39-04:00",
-"p_cierre": 0.3744,
-"clv": 0.0296,
+"p_cierre": 0.3879,
+"clv": 0.0667,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T12:29-04:00"
+"foto_cierre": "2026-12-06T13:27-04:00"
 },
 {
 "id": "7c5bfc26c8bcf7406d9ef8aa7dda19f1|Udinese",
@@ -445,9 +493,9 @@
 "detectado": "2026-12-02T15:37-04:00",
 "p_cierre": 0.1712,
 "clv": -0.1098,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
@@ -470,9 +518,9 @@
 "detectado": "2026-12-06T07:30-04:00",
 "p_cierre": 0.6141,
 "clv": 0.0501,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-0",
+"unidades": 0.71,
 "foto_cierre": "2026-12-06T10:26-04:00"
 },
 {
@@ -495,9 +543,9 @@
 "detectado": "2026-12-05T09:54-04:00",
 "p_cierre": 0.2566,
 "clv": 0.0136,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
@@ -520,9 +568,9 @@
 "detectado": "2026-12-06T07:30-04:00",
 "p_cierre": 0.2515,
 "clv": 0.0686,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-2",
+"unidades": 3.249,
 "foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
@@ -545,9 +593,9 @@
 "detectado": "2026-12-06T07:30-04:00",
 "p_cierre": 0.3239,
 "clv": -0.0121,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-4",
+"unidades": 2.05,
 "foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
@@ -570,9 +618,9 @@
 "detectado": "2026-12-06T09:49-04:00",
 "p_cierre": 0.2522,
 "clv": 0.0341,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0
 },
 {
 "id": "f518a80f5839eb0ed1dbb7a3a786b5ce|Troyes",
@@ -594,9 +642,9 @@
 "detectado": "2026-12-06T09:49-04:00",
 "p_cierre": 0.2592,
 "clv": 0.0368,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "1-2",
+"unidades": -1.0
 },
 {
 "id": "ab69b4103cc49d598c7608d48c77ce26|FC Utrecht",
@@ -618,9 +666,9 @@
 "detectado": "2026-12-03T08:58-04:00",
 "p_cierre": 0.1055,
 "clv": 0.0025,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T08:37-04:00"
 },
 {
@@ -643,9 +691,9 @@
 "detectado": "2026-12-04T10:49-04:00",
 "p_cierre": 0.1694,
 "clv": -0.0176,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "3-2",
+"unidades": 4.799,
 "foto_cierre": "2026-12-06T08:37-04:00"
 },
 {
@@ -668,9 +716,9 @@
 "detectado": "2026-12-04T07:39-04:00",
 "p_cierre": 0.5343,
 "clv": 0.1541,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-0",
+"unidades": 1.16,
 "foto_cierre": "2026-12-06T08:37-04:00"
 },
 {
@@ -693,9 +741,9 @@
 "detectado": "2026-12-04T07:39-04:00",
 "p_cierre": 0.2458,
 "clv": 0.1307,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T08:37-04:00"
 },
 {
@@ -718,9 +766,9 @@
 "detectado": "2026-12-06T07:30-04:00",
 "p_cierre": 0.3503,
 "clv": 0.0684,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "3-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T08:37-04:00"
 },
 {
@@ -743,9 +791,9 @@
 "detectado": "2026-12-04T07:39-04:00",
 "p_cierre": 0.2134,
 "clv": -0.0613,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T07:30-04:00"
 },
 {
@@ -768,9 +816,9 @@
 "detectado": "2026-12-03T08:58-04:00",
 "p_cierre": 0.2045,
 "clv": 0.0838,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-06T07:30-04:00"
 },
 {
@@ -793,9 +841,9 @@
 "detectado": "2026-12-05T22:37-04:00",
 "p_cierre": 0.3113,
 "clv": 0.043,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "2-2",
+"unidades": 2.35
 },
 {
 "id": "77532da89d3808d31296c0cb40c1e936|SC Cambuur",
