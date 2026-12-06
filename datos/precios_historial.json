@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
 "id": "b179b898dfd55412a2e75dfe42752adc|Venezia",
@@ -168,12 +168,12 @@
 "ventaja": 0.0449,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T07:39-04:00",
-"p_cierre": 0.4481,
-"clv": 0.053,
+"p_cierre": 0.4359,
+"clv": 0.0244,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
 "id": "d84bf17ca31482b6b20feaa5aa30a394|Al-Kholood",
@@ -293,12 +293,12 @@
 "ventaja": 0.0354,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T14:34-04:00",
-"p_cierre": 0.3367,
-"clv": 0.064,
+"p_cierre": 0.3345,
+"clv": 0.057,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
 "id": "12aa2cd1113967f2437ae258f8bf5700|Albacete",
@@ -318,12 +318,12 @@
 "ventaja": 0.0695,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T07:39-04:00",
-"p_cierre": 0.3815,
-"clv": 0.0491,
+"p_cierre": 0.3744,
+"clv": 0.0296,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
 "id": "7c5bfc26c8bcf7406d9ef8aa7dda19f1|Udinese",
@@ -343,12 +343,12 @@
 "ventaja": 0.0485,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.1299,
-"clv": 0.1038,
+"p_cierre": 0.1251,
+"clv": 0.063,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
 "id": "a1b1684ab8d51cc6692d6337106459ce|Elversberg",
@@ -368,12 +368,12 @@
 "ventaja": 0.041,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.291,
-"clv": 0.1203,
+"p_cierre": 0.3031,
+"clv": 0.1669,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T11:29-04:00"
+"foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
 "id": "cd691e8b28d5b604d02299341205b52c|Arsenal",
@@ -393,12 +393,12 @@
 "ventaja": 0.0441,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-03T20:23-04:00",
-"p_cierre": 0.4965,
-"clv": 0.0327,
+"p_cierre": 0.5035,
+"clv": 0.0473,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T11:29-04:00"
+"foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
 "id": "cd691e8b28d5b604d02299341205b52c|Tottenham Hotspur",
@@ -418,11 +418,12 @@
 "ventaja": 0.0545,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-06T11:29-04:00",
-"p_cierre": 0.2297,
-"clv": 0.0545,
+"p_cierre": 0.2329,
+"clv": 0.0692,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-06T12:29-04:00"
 },
 {
 "id": "59e9722830fbf906910c1526eddf110c|Athletic Bilbao",
