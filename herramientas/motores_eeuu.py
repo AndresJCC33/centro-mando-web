@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 TMP = os.environ.setdefault("EEUU_DATOS", "/tmp/eeuu_datos")
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 from eeuu import ncaab_datos, ncaab_motor, ncaaf_motor, nhl_motor, nhl2, nfl_motor, nfl_qb, nombres  # noqa: E402
+import rachas  # noqa: E402
 
 SALIDA = os.path.join(DATOS, "motores_eeuu.json")
 HIST = os.path.join(DATOS, "motores_eeuu_historial.json")
@@ -309,6 +310,15 @@ def correr():
         except Exception as e:  # noqa: BLE001 — un deporte roto no tumba a los demás
             AVISOS.append(f"{dep}: {type(e).__name__}: {e}")
             continue
+        # rachas (señal del análisis, no filtro): con los juegos de la temporada anteriores al partido
+        try:
+            forma = rachas.por_equipo(res)
+            for s_ in sal:
+                f_ = s_["_p"]["inicio"][:10]
+                s_["rc_local"] = rachas.antes_de(forma.get(s_["id_local"]), f_)
+                s_["rc_visita"] = rachas.antes_de(forma.get(s_["id_visita"]), f_)
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"rachas {dep}: {type(e).__name__}: {e}")
         juegos = []
         for s in sal:
             p = s.pop("_p")

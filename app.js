@@ -1016,6 +1016,18 @@
       a.append(v);
     }
     if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.aviso));
+    if ((g.rachas || []).length) {
+      const b = el('div', 'an-rachas');
+      b.append(el('h4', '', 'Rachas'));
+      const ul = el('ul', '');
+      for (const r of g.rachas) {
+        const li = el('li', r.signo > 0 ? 'pos' : 'neg');
+        li.append(el('b', '', r.eq), document.createTextNode(`: ${r.n} ${r.tipo}`));
+        ul.append(li);
+      }
+      b.append(ul, el('p', 'nota', `${g.rachas_nota ? g.rachas_nota + ' ' : ''}Señal adicional: no decide el pick.`));
+      a.append(b);
+    }
     const grid = el('div', 'an-grid');
     // 1. quién gana
     const q = el('section', 'an-bloque');
@@ -1219,6 +1231,13 @@
       const e = escudoEq(n);
       if (e) w.append(e);
       w.append(document.createTextNode(n));
+      // racha de 5 o más: flecha con el número (el detalle va en la tarjeta)
+      for (const r of (g.rachas || []).filter((x) => x.eq === n)) {
+        const m = el('span', 'an-racha ' + (r.signo > 0 ? 'pos' : 'neg'), `${r.signo > 0 ? '▲' : '▼'}${r.n}`);
+        m.title = `${r.n} ${r.tipo}`;
+        m.setAttribute('aria-label', `${r.n} ${r.tipo}`);
+        w.append(m);
+      }
       eq.append(w);
     }
     s.append(eq);

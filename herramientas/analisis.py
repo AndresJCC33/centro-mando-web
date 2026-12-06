@@ -21,6 +21,7 @@ import unicodedata
 from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
+import rachas  # noqa: E402
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 
 SALIDA = os.path.join(DATOS, "analisis.json")
@@ -181,6 +182,9 @@ def futbol(avisos):
             sal["ambos"] = round(sum(1 for p in ps if p[3] > 0 and p[4] > 0) / len(ps), 3) if ps else None
             sal["ultimos"] = [{"f": p[0], "rival": p[1], "casa": p[2], "m": f"{p[3]}-{p[4]}",
                                "r": "G" if p[3] > p[4] else "E" if p[3] == p[4] else "P"} for p in ps[-5:]][::-1]
+            # racha actual en liga esta temporada: [victorias, derrotas, sin perder, sin ganar] seguidos (rachas.py)
+            sal["rc"] = rachas.cuentas(["G" if p[3] > p[4] else "E" if p[3] == p[4] else "P" for p in ps])
+            sal["rc_f"] = ps[-1][0] if ps else None
             equipos[eq] = sal
             por_liga.setdefault(cod, []).append(eq)
     return equipos, por_liga
@@ -353,6 +357,8 @@ def nba(avisos):
                        "pts_c": round(sum(x[4]["pts"] for x in L) / len(L), 1) if L else None}
         r["ultimos"] = [{"f": x[0], "rival": x[1], "casa": x[2], "m": f"{x[3]['pts']}-{x[4]['pts']}",
                          "r": "G" if x[3]["pts"] > x[4]["pts"] else "P"} for x in J[-5:]][::-1]
+        r["rc"] = rachas.cuentas(["G" if x[3]["pts"] > x[4]["pts"] else "P" for x in J])
+        r["rc_f"] = J[-1][0] if J else None
         jug = [(nom, v) for nom, v in e["jug"].items() if v[0] >= 3]
         jug.sort(key=lambda x: -x[1][1] / x[1][0])
         r["jugadores"] = [{"n": nom, "pj": v[0], "min": round(v[1] / v[0], 1), "pts": round(v[2] / v[0], 1),
@@ -405,6 +411,9 @@ def lvbp(avisos):
         r["total_prom"] = round(sum(tot) / len(tot), 2) if tot else None
         r["ultimos"] = [{"f": x[0], "rival": x[1], "casa": x[2], "m": f"{x[3]['carreras']}-{x[4]['carreras']}",
                          "r": "G" if x[3]["carreras"] > x[4]["carreras"] else "P"} for x in J[-5:]][::-1]
+        r["rc"] = rachas.cuentas(["G" if x[3]["carreras"] > x[4]["carreras"] else "P" for x in J
+                                  if x[3].get("carreras") is not None and x[4].get("carreras") is not None])
+        r["rc_f"] = J[-1][0] if J else None
         sal[eq] = r
     return sal
 

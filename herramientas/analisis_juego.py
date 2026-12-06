@@ -31,6 +31,7 @@ from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 from analisis import API_FD, COPAS, filas_fd  # noqa: E402
 from emparejar import Resultados  # noqa: E402
 import historial_motor as HM  # noqa: E402
+import rachas  # noqa: E402
 from eeuu import nfl_motor, nfl_qb, nfl_series, nombres  # noqa: E402
 
 SALIDA = os.path.join(DATOS, "juegos_analisis.json")
@@ -617,6 +618,7 @@ def ncaab(hoy):
                             extra=[f"Posesiones esperadas: {j.get('posesiones', 0):.0f}" + (" · cancha neutral" if j.get("neutral") else ""),
                                    "Pocos juegos esta temporada: el motor se apoya en la anterior." if (j.get("pj_local") or 0) < 5 or (j.get("pj_visita") or 0) < 5 else ""]))
         sal[-1]["res"] = ["NCAAB", str(il), str(iv), j["inicio"][:10]]
+        sal[-1]["_rc"] = (j.get("rc_local"), j.get("rc_visita"))
     return sal
 
 
@@ -667,6 +669,7 @@ def nhl(hoy):
                                    f"Marcadores más probables: {j['marcadores']}." if j.get("marcadores") else "",
                                    "El motor NHL todavía pesa 0 en la probabilidad final: es opinión hasta probarse en vivo."]))
         sal[-1]["res"] = ["NHL", str(j.get("id_local")), str(j.get("id_visita")), j["inicio"][:10]]
+        sal[-1]["_rc"] = (j.get("rc_local"), j.get("rc_visita"))
     return sal
 
 
@@ -1097,6 +1100,7 @@ def ncaaf(hoy):
         sal.append(_tarjeta("NCAAF", "NCAAF", p, _sigla(j["local"]), _sigla(j["visita"]), pk, motores, pfin,
                             M, T, hcp, lt, V, True, datos, extra=extra))
         sal[-1]["res"] = ["NCAAF", str(j["id_local"]), str(j["id_visita"]), j["inicio"][:10]]
+        sal[-1]["_rc"] = (j.get("rc_local"), j.get("rc_visita"))
     return sal
 
 
@@ -1175,6 +1179,45 @@ def picks_historial(juegos, ahora):
     with open(HIST, "w", encoding="utf-8") as fh:
         json.dump(sin_nan({"picks": lista}), fh, ensure_ascii=False, indent=0, allow_nan=False)
     return lista
+
+
+def poner_rachas(juegos):
+    """Rachas de 5 o más (señal adicional del análisis, no un filtro): victorias o derrotas seguidas y, en fútbol, también
+    partidos sin perder o sin ganar. Solo con juegos anteriores al partido. Devuelve cuántas tarjetas tienen alguna."""
+    try:
+        A = json.load(open(os.path.join(DATOS, "analisis.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        A = {}
+    eq_f = (A.get("futbol") or {}).get("equipos") or {}
+    eq_nba, eq_lv = A.get("nba") or {}, A.get("lvbp") or {}
+    forma_nfl = rachas.por_equipo({(l, v, f): r for (d, l, v, f), r in RES.items() if d == "NFL"})
+    nota = {"Fútbol": "En liga, esta temporada (football-data).", "LVBP": "Esta temporada (statsapi).", "NBA": "Esta temporada."}
+    n = 0
+    for g in juegos:
+        dep, dia = g["deporte"], g["inicio"][:10]
+        res = g.get("res") or [None, None, None, None]
+
+        def de_tabla(tabla, k):
+            e = tabla.get(k) or {}
+            return e.get("rc") if e.get("rc_f") and str(e["rc_f"]) < dia else None
+        rl = rv = None
+        if dep == "Fútbol":
+            rl, rv = de_tabla(eq_f, res[1]), de_tabla(eq_f, res[2])
+        elif dep == "NBA":
+            rl, rv = de_tabla(eq_nba, (g.get("cod") or [None, None])[0]), de_tabla(eq_nba, (g.get("cod") or [None, None])[1])
+        elif dep == "LVBP":
+            rl, rv = de_tabla(eq_lv, g["local"]), de_tabla(eq_lv, g["visita"])
+        elif dep == "NFL":
+            rl, rv = rachas.antes_de(forma_nfl.get(res[1]), dia), rachas.antes_de(forma_nfl.get(res[2]), dia)
+        else:
+            rl, rv = g.get("_rc") or (None, None)
+        g.pop("_rc", None)
+        fut = dep == "Fútbol"
+        g["rachas"] = rachas.describir(g["local"], rl, fut) + rachas.describir(g["visita"], rv, fut)
+        if g["rachas"]:
+            g["rachas_nota"] = nota.get(dep, "Esta temporada.")
+            n += 1
+    return n
 
 
 def frenar_por_bajas(juegos):
@@ -1258,10 +1301,16 @@ def correr():
     juegos.sort(key=lambda j: j["inicio"])
     try:
         n_frenos = frenar_por_bajas(juegos)
-        if n_frenos:
-            print("picks frenados por bajas:", n_frenos)
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"bajas: {type(e).__name__}: {e}")
+        n_frenos = 0
+    try:
+        n_rachas = poner_rachas(juegos)
+        print("rachas de 5 o más:", n_rachas, "juegos")
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"rachas: {type(e).__name__}: {e}")
+    if n_frenos:
+        print("picks frenados por bajas:", n_frenos)
     try:
         picks = picks_historial(juegos, ahora)
     except Exception as e:  # noqa: BLE001
