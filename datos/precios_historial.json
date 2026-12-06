@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "e14f8c52d44db0f33abb0c108145fb09|Cagliari",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "b179b898dfd55412a2e75dfe42752adc|Venezia",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "d84bf17ca31482b6b20feaa5aa30a394|Al-Kholood",
@@ -243,12 +243,12 @@
 "ventaja": 0.0541,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2727,
-"clv": 0.0499,
+"p_cierre": 0.2712,
+"clv": 0.0441,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Draw",
@@ -268,12 +268,12 @@
 "ventaja": 0.0311,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.2615,
-"clv": 0.0198,
+"p_cierre": 0.263,
+"clv": 0.0257,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "93deed2cc6f80d75270abbb13437c51c|Draw",
@@ -293,12 +293,12 @@
 "ventaja": 0.0354,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-02T14:34-04:00",
-"p_cierre": 0.3386,
-"clv": 0.07,
+"p_cierre": 0.3367,
+"clv": 0.064,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "12aa2cd1113967f2437ae258f8bf5700|Albacete",
@@ -318,12 +318,12 @@
 "ventaja": 0.0695,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-04T07:39-04:00",
-"p_cierre": 0.3824,
-"clv": 0.0516,
+"p_cierre": 0.3805,
+"clv": 0.0464,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "7c5bfc26c8bcf7406d9ef8aa7dda19f1|Udinese",
@@ -343,12 +343,12 @@
 "ventaja": 0.0485,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.1281,
-"clv": 0.0885,
+"p_cierre": 0.1303,
+"clv": 0.1072,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "a1b1684ab8d51cc6692d6337106459ce|Elversberg",
@@ -368,12 +368,12 @@
 "ventaja": 0.041,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.284,
-"clv": 0.0934,
+"p_cierre": 0.2932,
+"clv": 0.1288,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T07:30-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "cd691e8b28d5b604d02299341205b52c|Arsenal",
@@ -393,12 +393,12 @@
 "ventaja": 0.0441,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-03T20:23-04:00",
-"p_cierre": 0.4964,
-"clv": 0.0325,
+"p_cierre": 0.4985,
+"clv": 0.0369,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "59e9722830fbf906910c1526eddf110c|Athletic Bilbao",
@@ -418,12 +418,12 @@
 "ventaja": 0.0583,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-02T15:37-04:00",
-"p_cierre": 0.1527,
-"clv": -0.206,
+"p_cierre": 0.1495,
+"clv": -0.2226,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "851775bfe5ff3050c930241ee4188562|CD Castellón",
@@ -443,12 +443,12 @@
 "ventaja": 0.0425,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.6102,
-"clv": 0.0434,
+"p_cierre": 0.6137,
+"clv": 0.0494,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "e6ead961d2200d2a81bb31c2e3e4b09b|Draw",
@@ -468,12 +468,12 @@
 "ventaja": 0.0302,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-05T09:54-04:00",
-"p_cierre": 0.2666,
-"clv": 0.0531,
+"p_cierre": 0.2566,
+"clv": 0.0136,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "7b643abf36a551631acaae1f1a8e01f6|Draw",
@@ -493,12 +493,12 @@
 "ventaja": 0.0559,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.2411,
-"clv": 0.0244,
+"p_cierre": 0.2515,
+"clv": 0.0686,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
 },
 {
 "id": "6009000d8a609dee89abded3dc97944d|AE Kifisia FC",
@@ -518,12 +518,60 @@
 "ventaja": 0.0304,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.3482,
-"clv": 0.062,
+"p_cierre": 0.3239,
+"clv": -0.0121,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T08:37-04:00"
+"foto_cierre": "2026-12-06T09:49-04:00"
+},
+{
+"id": "7b643abf36a551631acaae1f1a8e01f6|Atalanta BC",
+"evento": "7b643abf36a551631acaae1f1a8e01f6",
+"deporte_api": "soccer_italy_serie_a",
+"liga": "Italia · Serie A",
+"deporte": "Fútbol",
+"fecha": "2026-12-06",
+"inicio": "2026-12-06T10:00-04:00",
+"partido": "Lazio vs Atalanta BC",
+"seleccion": "Atalanta BC",
+"clave": "Atalanta BC",
+"cuota": 310,
+"cuota_dec": 4.1,
+"casa": "Unibet (SE)",
+"p_justa": 0.2522,
+"ventaja": 0.0341,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-06T09:49-04:00",
+"p_cierre": 0.2522,
+"clv": 0.0341,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "f518a80f5839eb0ed1dbb7a3a786b5ce|Troyes",
+"evento": "f518a80f5839eb0ed1dbb7a3a786b5ce",
+"deporte_api": "soccer_france_ligue_one",
+"liga": "Francia · Ligue 1",
+"deporte": "Fútbol",
+"fecha": "2026-12-06",
+"inicio": "2026-12-06T10:00-04:00",
+"partido": "Troyes vs Lyon",
+"seleccion": "Troyes",
+"clave": "Troyes",
+"cuota": 300,
+"cuota_dec": 4.0,
+"casa": "Unibet (SE)",
+"p_justa": 0.2592,
+"ventaja": 0.0368,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-06T09:49-04:00",
+"p_cierre": 0.2592,
+"clv": 0.0368,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "ab69b4103cc49d598c7608d48c77ce26|FC Utrecht",
