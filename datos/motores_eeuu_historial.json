@@ -23,8 +23,8 @@
 "k_local": "NYI",
 "k_visita": "COL",
 "p_motor": 0.3024,
-"p_mercado": 0.4169,
-"p_final": 0.4169,
+"p_mercado": 0.4224,
+"p_final": 0.4224,
 "pts_local": 2.6,
 "pts_visita": 3.4,
 "marcador": null,
@@ -38,8 +38,8 @@
 "k_local": "TBL",
 "k_visita": "CBJ",
 "p_motor": 0.6573,
-"p_mercado": 0.5977,
-"p_final": 0.5977,
+"p_mercado": 0.5913,
+"p_final": 0.5913,
 "pts_local": 3.2,
 "pts_visita": 2.5,
 "marcador": null,
@@ -87,8 +87,8 @@
 "p_final": 0.2752,
 "pts_local": 21.4,
 "pts_visita": 27.4,
-"marcador": null,
-"gano_local": null
+"marcador": "12-20",
+"gano_local": false
 },
 {
 "id": "NFL|CHI|JAX|2026-12-06",
@@ -102,8 +102,8 @@
 "p_final": 0.6095,
 "pts_local": 22.7,
 "pts_visita": 25.3,
-"marcador": null,
-"gano_local": null
+"marcador": "27-9",
+"gano_local": true
 },
 {
 "id": "NFL|CLE|CIN|2026-12-06",
@@ -117,8 +117,8 @@
 "p_final": 0.2479,
 "pts_local": 18.0,
 "pts_visita": 26.7,
-"marcador": null,
-"gano_local": null
+"marcador": "27-10",
+"gano_local": true
 },
 {
 "id": "NFL|NO|GB|2026-12-06",
@@ -132,8 +132,8 @@
 "p_final": 0.2752,
 "pts_local": 18.5,
 "pts_visita": 25.1,
-"marcador": null,
-"gano_local": null
+"marcador": "20-33",
+"gano_local": false
 },
 {
 "id": "NFL|TB|LAC|2026-12-06",
@@ -147,8 +147,8 @@
 "p_final": 0.7177,
 "pts_local": 25.6,
 "pts_visita": 18.2,
-"marcador": null,
-"gano_local": null
+"marcador": "20-12",
+"gano_local": true
 },
 {
 "id": "NFL|NYG|SF|2026-12-06",
@@ -162,8 +162,8 @@
 "p_final": 0.2477,
 "pts_local": 20.6,
 "pts_visita": 27.6,
-"marcador": null,
-"gano_local": null
+"marcador": "23-33",
+"gano_local": false
 },
 {
 "id": "NFL|TEN|WAS|2026-12-06",
@@ -177,8 +177,8 @@
 "p_final": 0.3398,
 "pts_local": 21.0,
 "pts_visita": 25.9,
-"marcador": null,
-"gano_local": null
+"marcador": "27-20",
+"gano_local": true
 },
 {
 "id": "NFL|ARI|PHI|2026-12-06",
@@ -278,8 +278,8 @@
 "k_local": "CHI",
 "k_visita": "EDM",
 "p_motor": 0.299,
-"p_mercado": 0.335,
-"p_final": 0.335,
+"p_mercado": 0.3345,
+"p_final": 0.3345,
 "pts_local": 2.5,
 "pts_visita": 3.3,
 "marcador": null,
@@ -308,8 +308,8 @@
 "k_local": "STL",
 "k_visita": "NSH",
 "p_motor": 0.5267,
-"p_mercado": 0.5904,
-"p_final": 0.5904,
+"p_mercado": 0.5721,
+"p_final": 0.5721,
 "pts_local": 3.0,
 "pts_visita": 2.9,
 "marcador": null,
@@ -668,8 +668,8 @@
 "k_local": 142,
 "k_visita": 2305,
 "p_motor": 0.2152,
-"p_mercado": 0.3076,
-"p_final": 0.3076,
+"p_mercado": 0.3107,
+"p_final": 0.3107,
 "pts_local": 73.5,
 "pts_visita": 82.4,
 "marcador": null,
@@ -698,8 +698,8 @@
 "k_local": 2633,
 "k_visita": 152,
 "p_motor": 0.6032,
-"p_mercado": 0.6602,
-"p_final": 0.6602,
+"p_mercado": 0.6645,
+"p_final": 0.6645,
 "pts_local": 74.3,
 "pts_visita": 71.5,
 "marcador": null,
@@ -713,8 +713,8 @@
 "k_local": 25,
 "k_visita": 238,
 "p_motor": 0.2717,
-"p_mercado": 0.2005,
-"p_final": 0.2005,
+"p_mercado": 0.1998,
+"p_final": 0.1998,
 "pts_local": 73.1,
 "pts_visita": 80.0,
 "marcador": null,
