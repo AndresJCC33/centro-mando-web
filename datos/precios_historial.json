@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T14:27-04:00"
 },
 {
 "id": "e14f8c52d44db0f33abb0c108145fb09|Cagliari",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T14:27-04:00"
 },
 {
 "id": "b179b898dfd55412a2e75dfe42752adc|Venezia",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T14:27-04:00"
 },
 {
 "id": "d84bf17ca31482b6b20feaa5aa30a394|Al-Kholood",
@@ -243,12 +243,12 @@
 "ventaja": 0.0541,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2653,
-"clv": 0.0214,
+"p_cierre": 0.2644,
+"clv": 0.0179,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T14:27-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Draw",
@@ -268,12 +268,12 @@
 "ventaja": 0.0311,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.2602,
-"clv": 0.0148,
+"p_cierre": 0.2614,
+"clv": 0.0195,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T13:27-04:00"
+"foto_cierre": "2026-12-06T14:27-04:00"
 },
 {
 "id": "cd67126739aba270c411f512e4e082cb|Navy Midshipmen",
@@ -294,10 +294,11 @@
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-06T13:27-04:00",
 "p_cierre": 0.2332,
-"clv": 0.0495,
+"clv": 0.0494,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-06T14:27-04:00"
 },
 {
 "id": "f8a92363386bd337975650879086cca6|Los Angeles Chargers",
