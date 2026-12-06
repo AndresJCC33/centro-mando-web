@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T11:29-04:00"
 },
 {
 "id": "e14f8c52d44db0f33abb0c108145fb09|Cagliari",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T11:29-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Nice",
@@ -243,12 +243,12 @@
 "ventaja": 0.0541,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2639,
-"clv": 0.016,
+"p_cierre": 0.2644,
+"clv": 0.0179,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T11:29-04:00"
 },
 {
 "id": "2c07c0c3ca22cd045e140f4054b91323|Draw",
@@ -268,12 +268,12 @@
 "ventaja": 0.0311,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-06T07:30-04:00",
-"p_cierre": 0.2617,
-"clv": 0.0206,
+"p_cierre": 0.2614,
+"clv": 0.0195,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T11:29-04:00"
 },
 {
 "id": "93deed2cc6f80d75270abbb13437c51c|Draw",
@@ -368,12 +368,12 @@
 "ventaja": 0.041,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-03T08:58-04:00",
-"p_cierre": 0.2829,
-"clv": 0.0892,
+"p_cierre": 0.291,
+"clv": 0.1203,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T11:29-04:00"
 },
 {
 "id": "cd691e8b28d5b604d02299341205b52c|Arsenal",
@@ -393,12 +393,36 @@
 "ventaja": 0.0441,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-03T20:23-04:00",
-"p_cierre": 0.5038,
-"clv": 0.0479,
+"p_cierre": 0.4965,
+"clv": 0.0327,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-06T10:26-04:00"
+"foto_cierre": "2026-12-06T11:29-04:00"
+},
+{
+"id": "cd691e8b28d5b604d02299341205b52c|Tottenham Hotspur",
+"evento": "cd691e8b28d5b604d02299341205b52c",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-06",
+"inicio": "2026-12-06T12:30-04:00",
+"partido": "Tottenham Hotspur vs Arsenal",
+"seleccion": "Tottenham Hotspur",
+"clave": "Tottenham Hotspur",
+"cuota": 359,
+"cuota_dec": 4.591,
+"casa": "BetAnything",
+"p_justa": 0.2297,
+"ventaja": 0.0545,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-06T11:29-04:00",
+"p_cierre": 0.2297,
+"clv": 0.0545,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "59e9722830fbf906910c1526eddf110c|Athletic Bilbao",
