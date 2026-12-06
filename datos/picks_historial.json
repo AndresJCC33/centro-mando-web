@@ -1,37 +1,6 @@
 {
 "picks": [
 {
-"id": "F|FC Schalke 04|Borussia Dortmund|2026-12-06|Borussia Dortmund",
-"juego": "F|FC Schalke 04|Borussia Dortmund|2026-12-06",
-"deporte": "Fútbol",
-"liga": "Alemania · Bundesliga",
-"inicio": "2026-12-06T10:30-04:00",
-"sin_hora": false,
-"partido": "Borussia Dortmund @ FC Schalke 04",
-"local": "FC Schalke 04",
-"visita": "Borussia Dortmund",
-"apuesta": "Borussia Dortmund",
-"casa": "Unibet (SE)",
-"cuota": 1.68,
-"p": 0.6139,
-"ev": 0.0315,
-"meta": {
-"m": "1x2",
-"lado": "v"
-},
-"res": [
-"F",
-"Schalke 04",
-"Dortmund",
-"2026-12-06"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-06T04:23+00:00",
-"actualizado": "2026-12-06T04:58+00:00"
-},
-{
 "id": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05|Marshall Thundering Herd -6.5",
 "juego": "NCAAB|Marshall Thundering|Bethune-Cookman|2026-12-05",
 "deporte": "NCAAB",
