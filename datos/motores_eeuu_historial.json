@@ -7,11 +7,11 @@
 "partido": "Minnesota Vikings @ New England Patriots",
 "k_local": "NE",
 "k_visita": "MIN",
-"p_motor": 0.3943,
-"p_mercado": 0.3102,
-"p_final": 0.3102,
-"pts_local": 18.7,
-"pts_visita": 22.5,
+"p_motor": 0.4223,
+"p_mercado": 0.3089,
+"p_final": 0.3089,
+"pts_local": 19.2,
+"pts_visita": 22.3,
 "marcador": null,
 "gano_local": null
 },
@@ -22,11 +22,11 @@
 "partido": "Dallas Cowboys @ Seattle Seahawks",
 "k_local": "SEA",
 "k_visita": "DAL",
-"p_motor": 0.7069,
-"p_mercado": 0.7394,
-"p_final": 0.7394,
-"pts_local": 28.3,
-"pts_visita": 21.6,
+"p_motor": 0.7264,
+"p_mercado": 0.7248,
+"p_final": 0.7248,
+"pts_local": 28.5,
+"pts_visita": 21.2,
 "marcador": null,
 "gano_local": null
 },
@@ -37,9 +37,9 @@
 "partido": "Colorado Avalanche @ New York Islanders",
 "k_local": "NYI",
 "k_visita": "COL",
-"p_motor": 0.3024,
-"p_mercado": 0.4224,
-"p_final": 0.4224,
+"p_motor": 0.3023,
+"p_mercado": 0.4051,
+"p_final": 0.4051,
 "pts_local": 2.6,
 "pts_visita": 3.4,
 "marcador": null,
@@ -52,9 +52,9 @@
 "partido": "Columbus Blue Jackets @ Tampa Bay Lightning",
 "k_local": "TBL",
 "k_visita": "CBJ",
-"p_motor": 0.6573,
-"p_mercado": 0.5913,
-"p_final": 0.5913,
+"p_motor": 0.6571,
+"p_mercado": 0.5848,
+"p_final": 0.5848,
 "pts_local": 3.2,
 "pts_visita": 2.5,
 "marcador": null,
@@ -67,9 +67,9 @@
 "partido": "New Jersey Devils @ New York Rangers",
 "k_local": "NYR",
 "k_visita": "NJD",
-"p_motor": 0.3811,
-"p_mercado": 0.4197,
-"p_final": 0.4197,
+"p_motor": 0.3816,
+"p_mercado": 0.4067,
+"p_final": 0.4067,
 "pts_local": 2.8,
 "pts_visita": 3.2,
 "marcador": null,
@@ -82,9 +82,9 @@
 "partido": "Washington Capitals @ Vancouver Canucks",
 "k_local": "VAN",
 "k_visita": "WSH",
-"p_motor": 0.2054,
-"p_mercado": 0.2755,
-"p_final": 0.2755,
+"p_motor": 0.2057,
+"p_mercado": 0.2598,
+"p_final": 0.2598,
 "pts_local": 2.6,
 "pts_visita": 3.9,
 "marcador": null,
@@ -97,9 +97,9 @@
 "partido": "Indiana Hoosiers @ Iowa Hawkeyes",
 "k_local": 2294,
 "k_visita": 84,
-"p_motor": 0.6272,
-"p_mercado": 0.5928,
-"p_final": 0.5928,
+"p_motor": 0.6273,
+"p_mercado": 0.5569,
+"p_final": 0.5569,
 "pts_local": 73.7,
 "pts_visita": 70.1,
 "marcador": null,
@@ -112,9 +112,9 @@
 "partido": "William & Mary Tribe @ Ole Miss Rebels",
 "k_local": 145,
 "k_visita": 2729,
-"p_motor": 0.9026,
+"p_motor": 0.9024,
 "p_mercado": null,
-"p_final": 0.9026,
+"p_final": 0.9024,
 "pts_local": 83.6,
 "pts_visita": 69.2,
 "marcador": null,
@@ -297,8 +297,8 @@
 "p_final": 0.4618,
 "pts_local": 21.5,
 "pts_visita": 22.3,
-"marcador": null,
-"gano_local": null
+"marcador": "13-10",
+"gano_local": true
 },
 {
 "id": "NCAAB|26|2250|2026-12-06",
@@ -327,8 +327,8 @@
 "p_final": 0.3393,
 "pts_local": 2.5,
 "pts_visita": 3.3,
-"marcador": null,
-"gano_local": null
+"marcador": "2-4",
+"gano_local": false
 },
 {
 "id": "NHL|PIT|SJS|2026-12-06",
@@ -342,8 +342,8 @@
 "p_final": 0.5611,
 "pts_local": 3.7,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "3-2",
+"gano_local": true
 },
 {
 "id": "NHL|STL|NSH|2026-12-06",
@@ -357,8 +357,8 @@
 "p_final": 0.5721,
 "pts_local": 3.0,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "5-4",
+"gano_local": true
 },
 {
 "id": "NHL|SEA|BUF|2026-12-06",
@@ -372,8 +372,8 @@
 "p_final": 0.4059,
 "pts_local": 2.9,
 "pts_visita": 3.3,
-"marcador": null,
-"gano_local": null
+"marcador": "5-3",
+"gano_local": true
 },
 {
 "id": "NCAAB|194|120|2026-12-06",
@@ -777,8 +777,8 @@
 "p_final": 0.5317,
 "pts_local": 3.0,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "1-2",
+"gano_local": false
 },
 {
 "id": "NHL|ANA|WPG|2026-12-06",
@@ -792,8 +792,8 @@
 "p_final": 0.584,
 "pts_local": 3.3,
 "pts_visita": 3.0,
-"marcador": null,
-"gano_local": null
+"marcador": "4-3",
+"gano_local": true
 },
 {
 "id": "NCAAB|57|261|2026-12-06",
