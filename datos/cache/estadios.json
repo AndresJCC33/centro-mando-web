@@ -1601,5 +1601,41 @@
 17.107,
 "Bratislava",
 "Eslovaquia"
+],
+"Derby|England": [
+52.923,
+-1.477,
+"Derby",
+"Reino Unido"
+],
+"Lincoln|England": [
+53.227,
+-0.538,
+"Lincoln",
+"Reino Unido"
+],
+"Southampton|England": [
+50.904,
+-1.404,
+"Southampton",
+"Reino Unido"
+],
+"Linz|Austria": [
+48.306,
+14.286,
+"Linz",
+"Austria"
+],
+"Eindhoven|Netherlands": [
+51.441,
+5.478,
+"Eindhoven",
+"Holanda"
+],
+"Stuttgart|Germany": [
+48.782,
+9.177,
+"Stuttgart",
+"Alemania"
 ]
 }
