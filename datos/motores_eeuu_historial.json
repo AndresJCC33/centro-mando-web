@@ -76,6 +76,21 @@
 "gano_local": null
 },
 {
+"id": "NCAAB|2294|84|2026-12-07",
+"deporte": "NCAAB",
+"fecha": "2026-12-07",
+"partido": "Indiana Hoosiers @ Iowa Hawkeyes",
+"k_local": 2294,
+"k_visita": 84,
+"p_motor": 0.6272,
+"p_mercado": 0.5941,
+"p_final": 0.5941,
+"pts_local": 73.7,
+"pts_visita": 70.1,
+"marcador": null,
+"gano_local": null
+},
+{
 "id": "NFL|ATL|DET|2026-12-06",
 "deporte": "NFL",
 "fecha": "2026-12-06",
@@ -192,8 +207,8 @@
 "p_final": 0.3393,
 "pts_local": 20.9,
 "pts_visita": 23.1,
-"marcador": null,
-"gano_local": null
+"marcador": "39-38",
+"gano_local": true
 },
 {
 "id": "NFL|DEN|MIA|2026-12-06",
@@ -207,8 +222,8 @@
 "p_final": 0.9266,
 "pts_local": 26.3,
 "pts_visita": 16.0,
-"marcador": null,
-"gano_local": null
+"marcador": "41-10",
+"gano_local": true
 },
 {
 "id": "NFL|NE|BUF|2026-12-06",
@@ -222,8 +237,8 @@
 "p_final": 0.2293,
 "pts_local": 20.0,
 "pts_visita": 27.6,
-"marcador": null,
-"gano_local": null
+"marcador": "26-24",
+"gano_local": true
 },
 {
 "id": "NFL|MIN|CAR|2026-12-06",
@@ -237,8 +252,8 @@
 "p_final": 0.7301,
 "pts_local": 23.9,
 "pts_visita": 19.3,
-"marcador": null,
-"gano_local": null
+"marcador": "30-17",
+"gano_local": true
 },
 {
 "id": "NFL|PIT|HOU|2026-12-06",
@@ -248,8 +263,8 @@
 "k_local": "PIT",
 "k_visita": "HOU",
 "p_motor": 0.4667,
-"p_mercado": 0.4592,
-"p_final": 0.4592,
+"p_mercado": 0.4618,
+"p_final": 0.4618,
 "pts_local": 21.5,
 "pts_visita": 22.3,
 "marcador": null,
@@ -323,8 +338,8 @@
 "k_local": "SEA",
 "k_visita": "BUF",
 "p_motor": 0.3911,
-"p_mercado": 0.3905,
-"p_final": 0.3905,
+"p_mercado": 0.4059,
+"p_final": 0.4059,
 "pts_local": 2.9,
 "pts_visita": 3.3,
 "marcador": null,
@@ -743,8 +758,8 @@
 "k_local": "ANA",
 "k_visita": "WPG",
 "p_motor": 0.5379,
-"p_mercado": 0.5767,
-"p_final": 0.5767,
+"p_mercado": 0.584,
+"p_final": 0.584,
 "pts_local": 3.3,
 "pts_visita": 3.0,
 "marcador": null,
