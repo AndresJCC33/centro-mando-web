@@ -1,37 +1,6 @@
 {
 "picks": [
 {
-"id": "F|Birmingham City|Watford|2026-12-08|Birmingham City",
-"juego": "F|Birmingham City|Watford|2026-12-08",
-"deporte": "Fútbol",
-"liga": "Inglaterra · Championship",
-"inicio": "2026-12-08T16:00-04:00",
-"sin_hora": false,
-"partido": "Watford @ Birmingham City",
-"local": "Birmingham City",
-"visita": "Watford",
-"apuesta": "Birmingham City",
-"casa": "LeoVegas (SE)",
-"cuota": 1.54,
-"p": 0.6726,
-"ev": 0.0362,
-"meta": {
-"m": "1x2",
-"lado": "l"
-},
-"res": [
-"F",
-"Birmingham",
-"Watford",
-"2026-12-08"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-07T17:56+00:00",
-"actualizado": "2026-12-07T20:27+00:00"
-},
-{
 "id": "F|Athletic Bilbao|Real Madrid|2026-12-06|Real Madrid",
 "juego": "F|Athletic Bilbao|Real Madrid|2026-12-06",
 "deporte": "Fútbol",
