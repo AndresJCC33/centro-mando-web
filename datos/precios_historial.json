@@ -292,12 +292,12 @@
 "ventaja": 0.0855,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-05T14:29-04:00",
-"p_cierre": 0.1838,
-"clv": 0.0295,
+"p_cierre": 0.1756,
+"clv": -0.0165,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T14:44-04:00"
 },
 {
 "id": "b179b898dfd55412a2e75dfe42752adc|Venezia",
