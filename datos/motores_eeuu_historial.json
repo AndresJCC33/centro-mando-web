@@ -1,6 +1,21 @@
 {
 "juegos": [
 {
+"id": "NFL|NE|MIN|2026-12-10",
+"deporte": "NFL",
+"fecha": "2026-12-10",
+"partido": "Minnesota Vikings @ New England Patriots",
+"k_local": "NE",
+"k_visita": "MIN",
+"p_motor": 0.3943,
+"p_mercado": 0.3102,
+"p_final": 0.3102,
+"pts_local": 18.7,
+"pts_visita": 22.5,
+"marcador": null,
+"gano_local": null
+},
+{
 "id": "NFL|SEA|DAL|2026-12-07",
 "deporte": "NFL",
 "fecha": "2026-12-07",
@@ -83,10 +98,25 @@
 "k_local": 2294,
 "k_visita": 84,
 "p_motor": 0.6272,
-"p_mercado": 0.5941,
-"p_final": 0.5941,
+"p_mercado": 0.5928,
+"p_final": 0.5928,
 "pts_local": 73.7,
 "pts_visita": 70.1,
+"marcador": null,
+"gano_local": null
+},
+{
+"id": "NCAAB|145|2729|2026-12-07",
+"deporte": "NCAAB",
+"fecha": "2026-12-07",
+"partido": "William & Mary Tribe @ Ole Miss Rebels",
+"k_local": 145,
+"k_visita": 2729,
+"p_motor": 0.9026,
+"p_mercado": null,
+"p_final": 0.9026,
+"pts_local": 83.6,
+"pts_visita": 69.2,
 "marcador": null,
 "gano_local": null
 },
