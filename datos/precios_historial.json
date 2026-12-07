@@ -18,12 +18,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.3142,
-"clv": -0.026,
+"p_cierre": 0.314,
+"clv": -0.0266,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "9aeb221243f84003c1857479e76c7c09|Draw",
@@ -143,12 +143,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2672,
-"clv": 0.0528,
+"p_cierre": 0.2676,
+"clv": 0.0543,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "c37eddcccf96c6e365db48d92361243e|Aston Villa",
@@ -169,10 +169,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T13:39-04:00",
 "p_cierre": 0.2697,
-"clv": 0.0385,
+"clv": 0.0386,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
@@ -192,12 +193,12 @@
 "ventaja": 0.0942,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-05T09:54-04:00",
-"p_cierre": 0.1987,
-"clv": -0.0063,
+"p_cierre": 0.1998,
+"clv": -0.0008,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "cfcc80c16b9b15c3e694cf8468b177b0|West Bromwich Albion",
@@ -217,12 +218,12 @@
 "ventaja": 0.0547,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-05T13:28-04:00",
-"p_cierre": 0.601,
-"clv": 0.0878,
+"p_cierre": 0.6006,
+"clv": 0.0871,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "3b759854643eef665dffbb113e1cd755|Draw",
@@ -242,12 +243,12 @@
 "ventaja": 0.0315,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2841,
-"clv": 0.0228,
+"p_cierre": 0.284,
+"clv": 0.0224,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "ba59a38c920baa3a944056d346f645ba|Mantova",
@@ -272,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T13:39-04:00"
+"foto_cierre": "2026-12-07T16:44-04:00"
 },
 {
 "id": "e14f8c52d44db0f33abb0c108145fb09|Cagliari",
@@ -319,9 +320,9 @@
 "detectado": "2026-12-04T07:39-04:00",
 "p_cierre": 0.4066,
 "clv": -0.0445,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-1",
+"unidades": 1.35,
 "foto_cierre": "2026-12-07T10:49-04:00"
 },
 {
@@ -344,9 +345,9 @@
 "detectado": "2026-12-06T22:43-04:00",
 "p_cierre": 0.2948,
 "clv": 0.0908,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-07T10:49-04:00"
 },
 {
@@ -369,9 +370,9 @@
 "detectado": "2026-12-07T07:40-04:00",
 "p_cierre": 0.2897,
 "clv": 0.031,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-1",
+"unidades": 2.559,
 "foto_cierre": "2026-12-07T11:49-04:00"
 },
 {
