@@ -18,12 +18,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.3204,
-"clv": -0.0068,
+"p_cierre": 0.3192,
+"clv": -0.0105,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T12:51-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T12:51-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -68,12 +68,12 @@
 "ventaja": 0.0355,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2595,
-"clv": 0.0328,
+"p_cierre": 0.2601,
+"clv": 0.0352,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T12:51-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -93,12 +93,12 @@
 "ventaja": 0.0664,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-05T16:28-04:00",
-"p_cierre": 0.3829,
-"clv": 0.1296,
+"p_cierre": 0.3645,
+"clv": 0.0753,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -123,7 +123,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
+},
+{
+"id": "de1026d5bb95fdd396613d0fd3d06826|Portsmouth",
+"evento": "de1026d5bb95fdd396613d0fd3d06826",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-09",
+"inicio": "2026-12-09T15:45-04:00",
+"partido": "Preston North End vs Portsmouth",
+"seleccion": "Portsmouth",
+"clave": "Portsmouth",
+"cuota": 140,
+"cuota_dec": 2.4,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.4309,
+"ventaja": 0.0341,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-08T13:35-04:00",
+"p_cierre": 0.4309,
+"clv": 0.0341,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "8742d72bd33f03a724809542a766f7d4|Real Betis",
@@ -147,7 +171,8 @@
 "clv": 0.0378,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "ccff338277b780f655e21df475c466bc|Hofstra Pride",
@@ -167,12 +192,12 @@
 "ventaja": 0.0536,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T22:42-04:00",
-"p_cierre": 0.3306,
-"clv": 0.1406,
+"p_cierre": 0.341,
+"clv": 0.1765,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "9aeb221243f84003c1857479e76c7c09|Draw",
@@ -192,12 +217,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2753,
-"clv": 0.0847,
+"p_cierre": 0.2747,
+"clv": 0.0823,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T12:51-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "c37eddcccf96c6e365db48d92361243e|Aston Villa",
@@ -217,12 +242,12 @@
 "ventaja": 0.0385,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T13:39-04:00",
-"p_cierre": 0.2624,
-"clv": 0.0105,
+"p_cierre": 0.2608,
+"clv": 0.0043,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T12:51-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "c9c3058395e023c35505d79c505f7c23|Sporting Lisbon",
@@ -247,7 +272,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T12:51-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "afc6d69dfe736e86d3cab235f91c2c27|RB Leipzig",
@@ -272,7 +297,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T12:51-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "3bda297b51104eabf24efdd5e7760345|Birmingham City",
@@ -292,11 +317,12 @@
 "ventaja": 0.0405,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.6936,
-"clv": 0.0405,
+"p_cierre": 0.6981,
+"clv": 0.0472,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "2d1a4524f5a01ba0fc111de996203378|West Ham United",
@@ -316,11 +342,12 @@
 "ventaja": 0.0313,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.4244,
-"clv": 0.0313,
+"p_cierre": 0.4223,
+"clv": 0.0262,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
@@ -340,12 +367,12 @@
 "ventaja": 0.0942,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-05T09:54-04:00",
-"p_cierre": 0.1746,
-"clv": -0.1268,
+"p_cierre": 0.1801,
+"clv": -0.0993,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "cfcc80c16b9b15c3e694cf8468b177b0|West Bromwich Albion",
@@ -365,12 +392,12 @@
 "ventaja": 0.0547,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-05T13:28-04:00",
-"p_cierre": 0.6214,
-"clv": 0.1247,
+"p_cierre": 0.6305,
+"clv": 0.1412,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
 },
 {
 "id": "3b759854643eef665dffbb113e1cd755|Draw",
@@ -390,12 +417,36 @@
 "ventaja": 0.0315,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2868,
-"clv": 0.0325,
+"p_cierre": 0.2905,
+"clv": 0.0458,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T13:35-04:00"
+},
+{
+"id": "2015587e6e21c65fdda2bdf16ffe276b|Charlton Athletic",
+"evento": "2015587e6e21c65fdda2bdf16ffe276b",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-08",
+"inicio": "2026-12-08T15:45-04:00",
+"partido": "Wrexham AFC vs Charlton Athletic",
+"seleccion": "Charlton Athletic",
+"clave": "Charlton Athletic",
+"cuota": 410,
+"cuota_dec": 5.1,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.2088,
+"ventaja": 0.0649,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-08T13:35-04:00",
+"p_cierre": 0.2088,
+"clv": 0.0649,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "ba59a38c920baa3a944056d346f645ba|Mantova",
@@ -417,9 +468,9 @@
 "detectado": "2026-12-05T13:28-04:00",
 "p_cierre": 0.459,
 "clv": 0.1016,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-4",
+"unidades": 1.4,
 "foto_cierre": "2026-12-08T08:49-04:00"
 },
 {
