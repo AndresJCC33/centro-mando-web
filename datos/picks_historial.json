@@ -1,6 +1,38 @@
 {
 "picks": [
 {
+"id": "F|Swansea City|Bolton Wanderers|2026-12-08|Swansea City",
+"juego": "F|Swansea City|Bolton Wanderers|2026-12-08",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Championship",
+"inicio": "2026-12-08T15:45-04:00",
+"sin_hora": false,
+"partido": "Bolton Wanderers @ Swansea City",
+"local": "Swansea City",
+"visita": "Bolton Wanderers",
+"apuesta": "Swansea City",
+"casa": "LeoVegas (SE)",
+"cuota": 1.68,
+"p": 0.6142,
+"ev": 0.032,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Swansea",
+"Bolton",
+"2026-12-08"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-08T11:52+00:00",
+"actualizado": "2026-12-08T11:52+00:00",
+"avisado": "2026-12-08T11:52+00:00"
+},
+{
 "id": "F|Athletic Bilbao|Real Madrid|2026-12-06|Real Madrid",
 "juego": "F|Athletic Bilbao|Real Madrid|2026-12-06",
 "deporte": "Fútbol",
