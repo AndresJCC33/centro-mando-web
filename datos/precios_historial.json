@@ -18,12 +18,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.3088,
-"clv": -0.0427,
+"p_cierre": 0.3084,
+"clv": -0.044,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "a0b196dc9126e2ff5b24e07f0b7cbad1|Bodø/Glimt",
@@ -97,6 +97,31 @@
 "clv": 0.0362,
 "resultado": "PENDIENTE",
 "marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-08T15:50-04:00"
+},
+{
+"id": "035ff956c73ea2a9700fef5aaa880268|Borussia Dortmund",
+"evento": "035ff956c73ea2a9700fef5aaa880268",
+"deporte_api": "soccer_uefa_champs_league",
+"liga": "Champions League",
+"deporte": "Fútbol",
+"fecha": "2026-12-09",
+"inicio": "2026-12-09T16:00-04:00",
+"partido": "Borussia Dortmund vs Inter Milan",
+"seleccion": "Borussia Dortmund",
+"clave": "Borussia Dortmund",
+"cuota": 164,
+"cuota_dec": 2.64,
+"casa": "1xBet",
+"p_justa": 0.3911,
+"ventaja": 0.0324,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-08T15:50-04:00",
+"p_cierre": 0.3911,
+"clv": 0.0324,
+"resultado": "PENDIENTE",
+"marcador": "",
 "unidades": null
 },
 {
@@ -117,12 +142,12 @@
 "ventaja": 0.0664,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-05T16:28-04:00",
-"p_cierre": 0.3645,
-"clv": 0.0753,
+"p_cierre": 0.3642,
+"clv": 0.0744,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -147,7 +172,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "de1026d5bb95fdd396613d0fd3d06826|Portsmouth",
@@ -167,12 +192,12 @@
 "ventaja": 0.0341,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T13:35-04:00",
-"p_cierre": 0.4309,
-"clv": 0.0342,
+"p_cierre": 0.4133,
+"clv": -0.0081,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "8742d72bd33f03a724809542a766f7d4|Real Betis",
@@ -197,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "ccff338277b780f655e21df475c466bc|Hofstra Pride",
@@ -242,12 +267,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2774,
-"clv": 0.093,
+"p_cierre": 0.2698,
+"clv": 0.063,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "c37eddcccf96c6e365db48d92361243e|Aston Villa",
@@ -267,12 +292,12 @@
 "ventaja": 0.0385,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T13:39-04:00",
-"p_cierre": 0.258,
-"clv": -0.0064,
+"p_cierre": 0.2531,
+"clv": -0.0253,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "c9c3058395e023c35505d79c505f7c23|Sporting Lisbon",
@@ -292,12 +317,12 @@
 "ventaja": 0.0606,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.1672,
-"clv": 0.0866,
+"p_cierre": 0.1384,
+"clv": -0.1005,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "afc6d69dfe736e86d3cab235f91c2c27|RB Leipzig",
@@ -317,12 +342,12 @@
 "ventaja": 0.0339,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.2968,
-"clv": 0.0091,
+"p_cierre": 0.2962,
+"clv": 0.0071,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "3bda297b51104eabf24efdd5e7760345|Birmingham City",
@@ -342,12 +367,12 @@
 "ventaja": 0.0405,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.6978,
-"clv": 0.0467,
+"p_cierre": 0.6512,
+"clv": -0.0232,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
 },
 {
 "id": "2d1a4524f5a01ba0fc111de996203378|West Ham United",
@@ -367,12 +392,36 @@
 "ventaja": 0.0313,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.4208,
-"clv": 0.0225,
+"p_cierre": 0.4066,
+"clv": -0.012,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T14:38-04:00"
+"foto_cierre": "2026-12-08T15:50-04:00"
+},
+{
+"id": "87632464088d5ba058a6778feb2dc1a7|Slavia Praha",
+"evento": "87632464088d5ba058a6778feb2dc1a7",
+"deporte_api": "soccer_uefa_champs_league",
+"liga": "Champions League",
+"deporte": "Fútbol",
+"fecha": "2026-12-08",
+"inicio": "2026-12-08T16:00-04:00",
+"partido": "Bayern Munich vs Slavia Praha",
+"seleccion": "Slavia Praha",
+"clave": "Slavia Praha",
+"cuota": 2000,
+"cuota_dec": 20.982,
+"casa": "Nordic Bet",
+"p_justa": 0.0503,
+"ventaja": 0.0554,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-08T15:50-04:00",
+"p_cierre": 0.0503,
+"clv": 0.0554,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
