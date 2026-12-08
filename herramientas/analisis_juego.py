@@ -839,6 +839,20 @@ def estadisticas(l, v, fecha):
     return {"l": A, "v": B, "proy": pr, "misma_liga": misma}
 
 
+def _reparto(pk, T):
+    """Con el total de goles esperado T fijo, el reparto local/visita que reproduce la diferencia del 1X2 de Pinnacle."""
+    objetivo = pk[0] - pk[2]
+    a_, b_ = 0.05, 0.95
+    for _ in range(30):
+        s_ = (a_ + b_) / 2
+        M = _matriz(T * s_, T * (1 - s_), 1.0)
+        i, j = np.indices(M.shape)
+        d = M[i > j].sum() - M[i < j].sum()
+        a_, b_ = (s_, b_) if d < objetivo else (a_, s_)
+    s_ = (a_ + b_) / 2
+    return T * s_, T * (1 - s_), _matriz(T * s_, T * (1 - s_), 1.0)
+
+
 def _goles_mercado(pk, t):
     """Goles según Pinnacle (para partidos sin modelo, como la Champions): Poisson con los goles esperados de cada lado que
     reproducen el 1X2 y la línea de total de Pinnacle. Devuelve (lh, la, matriz) o None."""
@@ -930,6 +944,22 @@ def futbol(partidos, hoy):
         if c not in cache_fd:
             for r_ in bajar_fd(c):
                 RES[("F", r_[1], r_[2], r_[0].strftime("%Y-%m-%d"))] = (int(r_[3]), int(r_[4]))
+    # goles esperados de cada equipo en su liga (para Champions y Europa, donde no hay modelo propio): equipo -> (R, liga)
+    R_EQ = {}
+    for c in [c for c in LIGAS_FUT.values() if c and not c.startswith("COPA:")] + list(LIGAS_SOLO_EST):
+        if c in modelos:
+            Rc = modelos[c][0]
+        else:
+            fil = cache_fd.get(c) or []
+            if len(fil) < 60:
+                continue
+            try:
+                Rc = _poisson_ratings(pd.DataFrame(fil, columns=["fecha", "local", "visita", "gl", "gv", "div"]), d)
+            except Exception as e:  # noqa: BLE001
+                AVISOS.append(f"ratings {c}: {type(e).__name__}: {e}")
+                continue
+        for eq_ in Rc["r"]:
+            R_EQ.setdefault(eq_, Rc)
     todos_fd = list(EST)
 
     def nombre_fd(n, con_liga):
@@ -974,6 +1004,17 @@ def futbol(partidos, hoy):
         else:
             goles, extras = None, {}
             gm = _goles_mercado(pk, p.get("tot"))
+            fuente_g = "Pinnacle"
+            if gm is None and pk is not None and l in R_EQ and v in R_EQ:
+                # sin línea de total de Pinnacle: el total sale de los goles que hace y recibe cada uno en su liga
+                # (ataque y defensa del modelo de cada liga) y el reparto, del 1X2 de Pinnacle
+                RL, RV = R_EQ[l], R_EQ[v]
+                al_, dl_ = RL["r"][l]
+                av_, dv_ = RV["r"][v]
+                mu_ = (RL["mu"] + RV["mu"]) / 2
+                T = math.exp(mu_ + RL["h"] + al_ - dv_) + math.exp(mu_ + av_ - dl_)
+                gm = _reparto(pk, T)
+                fuente_g = "ligas"
             if gm:
                 lh_, la_, Mm = gm
                 i, j = np.indices(Mm.shape)
@@ -983,7 +1024,7 @@ def futbol(partidos, hoy):
                           "ambos": float(Mm[(i > 0) & (j > 0)].sum()),
                           "marcadores": [[f"{a_}-{b_}", round(float(Mm[a_, b_]), 4)] for a_, b_ in
                                          sorted(((a_, b_) for a_ in range(6) for b_ in range(6)), key=lambda x: -Mm[x])[:6]],
-                          "xg": [round(lh_, 2), round(la_, 2)], "fuente": "Pinnacle"}
+                          "xg": [round(lh_, 2), round(la_, 2)], "fuente": fuente_g}
         pmm = mot[3] if mot else [None] * 3
         pkk = pk if pk is not None else [None] * 3
         ap = [(f"{p['local']}", ll["casa"] if ll else "", dec_de(ll), pfin[0], pmm[0], pkk[0], {"m": "1x2", "lado": "l"}),
@@ -1077,6 +1118,7 @@ def _tarjeta_futbol(liga, p, pk, mot, pfin, goles, ex, V, acuerdo, datos):
             "goles": goles, "extras": ex, "valor": V, "apostar": apostar, "razon": razon, "mejor": mejor, "datos": datos, "pocas": pocas,
             "sub": (f"xG {ex['xg'][0]:.2f} – {ex['xg'][1]:.2f}" if mot else
                     f"sin modelo propio: goles esperados según Pinnacle {ex['xg'][0]:.2f} – {ex['xg'][1]:.2f}" if ex.get("fuente") == "Pinnacle"
+                    else f"goles esperados {ex['xg'][0]:.2f} – {ex['xg'][1]:.2f} (total según la liga de cada uno, reparto según Pinnacle)" if ex.get("fuente") == "ligas"
                     else "sin modelo para este partido: solo mercado")}
 
 

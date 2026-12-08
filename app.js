@@ -1193,7 +1193,7 @@
     // 3. total
     const t = el('section', 'an-bloque');
     if (g.tres && g.goles) {
-      t.append(el('h4', '', `Goles totales del partido (${g.extras && g.extras.fuente === 'Pinnacle' ? 'según Pinnacle' : 'motor'})`));
+      t.append(el('h4', '', `Goles totales del partido (${g.extras && g.extras.fuente === 'Pinnacle' ? 'según Pinnacle' : g.extras && g.extras.fuente === 'ligas' ? 'según las ligas de cada uno y Pinnacle' : 'motor'})`));
       t.append(histograma(g.goles, 2.5, 'goles'));
       t.append(el('p', 'an-ley', `Rojo: 2 goles o menos (${pct0(1 - g.extras.o25)}) · azul: 3 o más (${pct0(g.extras.o25)})`));
     } else if (g.total && g.total.hist) {
