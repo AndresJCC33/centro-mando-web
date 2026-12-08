@@ -83,6 +83,19 @@ def apuesta_txt(h):
     return a
 
 
+def razon_txt(h):
+    """Por qué salió el pick, en una línea."""
+    if h.get("tipo") == "viento":
+        pq = (h.get("por_que") or [""])[0]
+        return "Por qué: viento en estadio abierto (NFL) → baja del total" + (f". {pq}" if pq else "")
+    p = h.get("p")
+    justa = americana(1 / p) if p else "—"
+    base = f"Por qué: precio. La cuota paga más de lo que vale según Pinnacle (cuota justa {justa})"
+    if h.get("cat") == "oro":
+        return base + "; además Pinnacle le da 46 % o más y es la última revisión antes del juego"
+    return base
+
+
 def aviso_pick(h, prueba=False):
     """Aviso de un pick nuevo: cat «oro» (dorado), «dale» (CTF) o «verde» (Pick de cuota corta)."""
     oro = h.get("cat") == "oro"
@@ -90,7 +103,8 @@ def aviso_pick(h, prueba=False):
     titulo = ("PRUEBA (no es pick) · " if prueba else "") + NOMBRE.get(h.get("cat"), "Pick") + f" · {h.get('deporte', '')}"
     texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
              f"{apuesta_txt(h)}\n"
-             f"Cuota {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f}) · probabilidad {h.get('p', 0):.0%} · valor {h.get('ev', 0):+.1%}"
+             f"Cuota {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f}) · probabilidad {h.get('p', 0):.0%} · valor {h.get('ev', 0):+.1%}\n"
+             f"{razon_txt(h)}"
              + ("\nEn prueba: sin dinero hasta 30 picks." if oro else ""))
     return enviar(titulo, texto, prioridad=5 if oro else 4,
                   tags=["1st_place_medal"] if oro else ["green_circle"] if h.get("cat") == "dale" else ["white_check_mark"])
