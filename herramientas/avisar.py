@@ -26,20 +26,38 @@ def enviar(titulo, texto, prioridad=3, tags=None):
         return False
 
 
-def aviso_pick(h, prueba=False):
-    """Texto del aviso de un pick nuevo (cat oro o dale)."""
+NOMBRE = {"oro": "Pick dorado", "dale": "Pick CTF", "verde": "Pick"}
+
+
+def _hora(h):
     from datetime import datetime
-    oro = h.get("cat") == "oro"
     try:
-        hora = datetime.fromisoformat(h["inicio"]).strftime("%d/%m %I:%M %p").lower()
+        return datetime.fromisoformat(h["inicio"]).strftime("%d/%m %I:%M %p").lower()
     except (KeyError, ValueError):
-        hora = ""
-    titulo = ("PRUEBA (no es pick) · " if prueba else "") + ("Pick dorado" if oro else "Pick CTF") + f" · {h.get('deporte', '')}"
+        return ""
+
+
+def aviso_pick(h, prueba=False):
+    """Aviso de un pick nuevo: cat «oro» (dorado), «dale» (CTF) o «verde» (Pick de cuota corta)."""
+    oro = h.get("cat") == "oro"
+    hora = _hora(h)
+    titulo = ("PRUEBA (no es pick) · " if prueba else "") + NOMBRE.get(h.get("cat"), "Pick") + f" · {h.get('deporte', '')}"
     texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
              f"{h.get('apuesta')} a {h.get('cuota', 0):.2f} en {h.get('casa')}\n"
              f"Valor {h.get('ev', 0):+.1%} contra Pinnacle · prob. {h.get('p', 0):.0%}"
              + ("\nEn prueba: sin dinero hasta 30 picks." if oro else ""))
-    return enviar(titulo, texto, prioridad=5 if oro else 4, tags=["1st_place_medal"] if oro else ["green_circle"])
+    return enviar(titulo, texto, prioridad=5 if oro else 4,
+                  tags=["1st_place_medal"] if oro else ["green_circle"] if h.get("cat") == "dale" else ["white_check_mark"])
+
+
+def aviso_caida(h, razon):
+    """Aviso de que un pick ya avisado se cayó antes del juego, con la razón."""
+    hora = _hora(h)
+    titulo = f"Se cayó el {NOMBRE.get(h.get('cat'), 'pick')} · {h.get('deporte', '')}"
+    texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
+             f"Era: {h.get('apuesta')} a {h.get('cuota', 0):.2f} en {h.get('casa')}\n"
+             f"Razón: {razon}\nYa no es pick: si no la tomaste, no la tomes.")
+    return enviar(titulo, texto, prioridad=4, tags=["x"])
 
 
 if __name__ == "__main__":

@@ -1283,6 +1283,27 @@ def calificar(meta, gl, gv, prorroga=False):
     return "GANADO" if d > 0 else "PUSH" if d == 0 else "PERDIDO"
 
 
+def _razon_caida_verde(x, g, pid_nuevo):
+    """Por qué un Pick (verde) dejó de serlo, con lo que dice la tarjeta de ahora."""
+    if pid_nuevo:
+        return f"el Pick del juego pasó a otra apuesta ({pid_nuevo.split('|')[-1]})"
+    o = next((v for v in g.get("valor") or [] if v.get("apuesta") == x["apuesta"]), None)
+    if not o:
+        return "esa apuesta ya no tiene precio de Pinnacle o salió del análisis"
+    if o.get("freno_baja"):
+        return f"baja clave en ese lado ({o['freno_baja']})"
+    if not o.get("mercado_ok"):
+        return "Pinnacle dejó de publicar ese mercado"
+    if o["ev"] < VALOR_MIN:
+        mov = f"la mejor cuota bajó de {x['cuota']:.2f} a {o['cuota']:.2f}" if o["cuota"] < x["cuota"] - 0.005 else "el precio de Pinnacle se movió"
+        return f"{mov}: el valor quedó en {o['ev']:+.1%} (hace falta 3 %)"
+    if o["ev"] > VALOR_MAX:
+        return f"el valor subió a {o['ev']:+.1%}: más de 15 % casi siempre es un dato malo"
+    if o["cuota"] >= C_PICK_MAX:
+        return f"la cuota subió a {o['cuota']:.2f}: ahora se evalúa como Pick CTF"
+    return g.get("razon") or "dejó de cumplir las reglas"
+
+
 def picks_historial(juegos, ahora):
     try:
         H = {x["id"]: x for x in json.load(open(HIST, encoding="utf-8"))["picks"]}
@@ -1300,12 +1321,28 @@ def picks_historial(juegos, ahora):
             vivos.add(pid)
             if not empezo:
                 prev = H.get(pid, {})
+                nuevo = pid not in H
                 H[pid] = dict(id=pid, juego=g["id"], deporte=g["deporte"], liga=g["liga"], inicio=g["inicio"], sin_hora=g.get("sin_hora", False),
                               partido=f"{g['visita']} @ {g['local']}", local=g["local"], visita=g["visita"], apuesta=m["apuesta"], casa=m["casa"], cuota=m["cuota"], p=m["p"],
                               ev=m["ev"], meta=m["meta"], res=g.get("res"), resultado="PENDIENTE", unidades=None, marcador=None,
-                              guardado=prev.get("guardado") or ahora.isoformat(timespec="minutes"), actualizado=ahora.isoformat(timespec="minutes"))
+                              guardado=prev.get("guardado") or ahora.isoformat(timespec="minutes"), actualizado=ahora.isoformat(timespec="minutes"),
+                              avisado=prev.get("avisado"))
+                # aviso al teléfono (ntfy) la primera vez que sale el Pick
+                if nuevo or not H[pid].get("avisado"):
+                    try:
+                        import avisar
+                        if avisar.aviso_pick(dict(H[pid], cat="verde")):
+                            H[pid]["avisado"] = ahora.isoformat(timespec="minutes")
+                    except Exception as e:  # noqa: BLE001
+                        print("aviso pick:", type(e).__name__, e)
         if not empezo:  # un pick que dejó de ser verde antes de empezar se retira
             for k in [k for k, x in H.items() if x["juego"] == g["id"] and x["resultado"] == "PENDIENTE" and k != pid]:
+                if H[k].get("avisado"):
+                    try:
+                        import avisar
+                        avisar.aviso_caida(dict(H[k], cat="verde"), _razon_caida_verde(H[k], g, pid))
+                    except Exception as e:  # noqa: BLE001
+                        print("aviso caída:", type(e).__name__, e)
                 del H[k]
     R = Resultados()
     for x in H.values():

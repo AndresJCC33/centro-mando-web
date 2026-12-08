@@ -252,6 +252,18 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
     return "dejó de cumplir antes del juego"
 
 
+def _avisar_caida(h):
+    """Si el pick ya se había avisado al teléfono, se avisa que se cayó y por qué (una sola vez)."""
+    if not h.get("avisado") or h.get("aviso_caida"):
+        return
+    try:
+        import avisar
+        if avisar.aviso_caida(h, h.get("motivo") or "dejó de cumplir las reglas"):
+            h["aviso_caida"] = h.get("retirado_t") or True
+    except Exception as e:  # noqa: BLE001
+        print("aviso caída:", type(e).__name__, e)
+
+
 def correr(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     doc = _leer(SALIDA, {"hist": {}})
@@ -287,6 +299,7 @@ def correr(ahora=None):
         if h and c["tipo"] != "viento" and c["cat"] != "oro" and c["p"] < h["primero"]["p"] - 0.01:
             # Pinnacle (o el modelo) se movió en contra desde que apareció: se retira
             h.update(estado="retirado", retirado_t=t, motivo=f"el precio justo se movió en contra: la probabilidad pasó de {h['primero']['p']:.0%} a {c['p']:.0%} (más de 1 punto)")
+            _avisar_caida(h)
             continue
         ids.add(c["id"])
         ult = {"t": t, "cuota": c["cuota"], "p": c["p"], "ev": c["ev"]}
@@ -316,6 +329,7 @@ def correr(ahora=None):
     for k, h in hist.items():
         if h.get("estado") == "vivo" and k not in ids and not _empezo(h, ahora):
             h.update(estado="retirado", motivo=_por_que_se_cayo(h, cartas, vivos_por_juego, choque), retirado_t=t)
+            _avisar_caida(h)
         elif h.get("estado") == "retirado" and h.get("motivo", "").startswith(("dejó de cumplir", "el juego salió del análisis")) and not _empezo(h, ahora):
             # los retirados antes de que se guardara la razón: las reglas fijas son seguras; lo demás se dice como «según los precios de ahora»
             m = _por_que_se_cayo(h, cartas, vivos_por_juego, choque)
