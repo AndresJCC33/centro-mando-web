@@ -53,14 +53,33 @@ def _hora(h):
         return ""
 
 
+def apuesta_txt(h):
+    """«Ganador (ML): Hofstra Pride», «Hándicap: Hofstra Pride +5.5», «Total: Alta (Over) 145.5»…"""
+    m = (h.get("meta") or {})
+    tipo, lado, ln = m.get("m"), m.get("lado"), m.get("linea")
+    a = h.get("apuesta") or ""
+    if tipo == "ml":
+        return f"Ganador (ML): {a.replace(' gana', '')}"
+    if tipo == "1x2":
+        return "Resultado 1X2: Empate" if lado == "e" else f"Resultado 1X2: gana {a}"
+    if tipo == "hcp":
+        return f"Hándicap: {a}"
+    if tipo == "tot":
+        unidad = " goles" if h.get("deporte") == "Fútbol" else ""
+        return (f"Total: Alta (Over) {ln:g}{unidad}" if lado == "o" else f"Total: Baja (Under) {ln:g}{unidad}") if ln is not None else f"Total: {a}"
+    if h.get("tipo") == "jugador":
+        return f"Jugador: {a}"
+    return a
+
+
 def aviso_pick(h, prueba=False):
     """Aviso de un pick nuevo: cat «oro» (dorado), «dale» (CTF) o «verde» (Pick de cuota corta)."""
     oro = h.get("cat") == "oro"
     hora = _hora(h)
     titulo = ("PRUEBA (no es pick) · " if prueba else "") + NOMBRE.get(h.get("cat"), "Pick") + f" · {h.get('deporte', '')}"
     texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
-             f"{h.get('apuesta')} a {h.get('cuota', 0):.2f} en {h.get('casa')}\n"
-             f"Valor {h.get('ev', 0):+.1%} contra Pinnacle · prob. {h.get('p', 0):.0%}"
+             f"{apuesta_txt(h)}\n"
+             f"Cuota {h.get('cuota', 0):.2f} · probabilidad {h.get('p', 0):.0%} · valor {h.get('ev', 0):+.1%}"
              + ("\nEn prueba: sin dinero hasta 30 picks." if oro else ""))
     return enviar(titulo, texto, prioridad=5 if oro else 4,
                   tags=["1st_place_medal"] if oro else ["green_circle"] if h.get("cat") == "dale" else ["white_check_mark"])
@@ -71,7 +90,7 @@ def aviso_caida(h, razon):
     hora = _hora(h)
     titulo = f"Se cayó el {NOMBRE.get(h.get('cat'), 'pick')} · {h.get('deporte', '')}"
     texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
-             f"Era: {h.get('apuesta')} a {h.get('cuota', 0):.2f} en {h.get('casa')}\n"
+             f"Era: {apuesta_txt(h)} a {h.get('cuota', 0):.2f}\n"
              f"Razón: {razon}\nYa no es pick: si no la tomaste, no la tomes.")
     return enviar(titulo, texto, prioridad=4, tags=["x"])
 
