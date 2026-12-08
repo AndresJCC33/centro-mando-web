@@ -1684,7 +1684,9 @@
     const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
     const pdDe = pdDeJuego();
     const conCat = (x, k) => (pdDe[x.id] || []).some((h) => h.cat === k);
-    const FILTRO = { todos: () => true, oro: (x) => conCat(x, 'oro'), pick: conPick, dale: (x) => conCat(x, 'dale'), bata: (x) => conCat(x, 'bata'), sin: (x) => !conPick(x) && !(pdDe[x.id] || []).length };
+    const valR = (x) => (x.res && x.mejor ? resultadoPick(x) : null);
+    const FILTRO = { todos: () => true, oro: (x) => conCat(x, 'oro'), pick: conPick, dale: (x) => conCat(x, 'dale'), bata: (x) => conCat(x, 'bata'), sin: (x) => !conPick(x) && !(pdDe[x.id] || []).length,
+      valg: (x) => valR(x) === 'G', valp: (x) => valR(x) === 'P' };
     if (!FILTRO[mhFiltro]) mhFiltro = 'todos';
     const lista = fuente.filter(FILTRO[mhFiltro]);
     const tl = el('h3', 'pk-tit', mhLiga ? `Juegos evaluados · ${mhLiga}` : 'Juegos evaluados por el motor');
@@ -1699,7 +1701,8 @@
     caja.append(seg);
     const chips = el('div', 'chips');
     const n = (k) => fuente.filter(FILTRO[k]).length;
-    for (const [v, t] of [['todos', `Todos (${fuente.length})`], ['oro', `Dorado (${n('oro')})`], ['dale', `Pick CTF (${n('dale')})`], ['pick', `Pick (${n('pick')})`], ['bata', `Batacazo (${n('bata')})`], ['sin', `Sin pick (${n('sin')})`]].filter(([v2]) => v2 !== 'oro' || n('oro'))) {
+    for (const [v, t] of [['todos', `Todos (${fuente.length})`], ['oro', `Dorado (${n('oro')})`], ['dale', `Pick CTF (${n('dale')})`], ['pick', `Pick (${n('pick')})`], ['bata', `Batacazo (${n('bata')})`], ['sin', `Sin pick (${n('sin')})`], ['valg', `Mejor valor ganó (${n('valg')})`], ['valp', `Mejor valor perdió (${n('valp')})`]]
+      .filter(([v2]) => (v2 !== 'oro' || n('oro')) && (!['valg', 'valp'].includes(v2) || mhEstado === 'jugados'))) {
       const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhFiltro));
       b.addEventListener('click', () => { mhFiltro = v; mhTope = 40; pintarMotorHist(); });
       chips.append(b);
@@ -1715,6 +1718,13 @@
         const g = pk.filter(([, r]) => r === 'G').length, pp = pk.filter(([, r]) => r === 'P').length;
         const u = pk.reduce((s2, [x, r]) => s2 + (r === 'G' ? x.mejor.cuota - 1 : r === 'P' ? -1 : 0), 0);
         txt += ` Picks (aparte: suelen ir al que paga más, no al favorito): ${g} ganados, ${pp} perdidos, ${F.u(u)} u.`;
+      }
+      // la opción de más valor de cada juego (se apostara o no), 1 u a su cuota
+      const mv = lista.map((x) => [x, valR(x)]).filter(([, r]) => r);
+      if (mv.length) {
+        const g2 = mv.filter(([, r]) => r === 'G').length, p2 = mv.filter(([, r]) => r === 'P').length;
+        const u2 = mv.reduce((a, [x, r]) => a + (r === 'G' ? x.mejor.cuota - 1 : r === 'P' ? -1 : 0), 0);
+        txt += ` Mejor valor del análisis: ${g2}-${p2}, ${F.u(u2)} u (1 u a cada uno, se apostara o no).`;
       }
       caja.append(el('p', 'mh-resumen', txt));
     }
@@ -2390,9 +2400,10 @@
     } else kpi('Juegos', 'Sin resultados', 'no hay juegos jugados con estos filtros');
     if (R.margen && !mhDia && !mhLiga) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
     caja.append(k);
+    listaMH(caja);
+    // al final de la lista: qué acertó el análisis (con los filtros de liga y día)
     const qa = cuadroAcerto(jf);
     if (qa) caja.append(qa);
-    listaMH(caja);
     // calibración
     const cal = (dep !== 'Todos' && R.calibracion) ? R.calibracion : null;
     if (cal && cal.length) {
