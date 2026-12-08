@@ -18,12 +18,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.3192,
-"clv": -0.0105,
+"p_cierre": 0.3088,
+"clv": -0.0427,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -43,12 +43,12 @@
 "ventaja": 0.0456,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2795,
-"clv": 0.0065,
+"p_cierre": 0.2796,
+"clv": 0.0068,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -73,7 +73,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
+},
+{
+"id": "a0b196dc9126e2ff5b24e07f0b7cbad1|Bodø/Glimt",
+"evento": "a0b196dc9126e2ff5b24e07f0b7cbad1",
+"deporte_api": "soccer_uefa_champs_league",
+"liga": "Champions League",
+"deporte": "Fútbol",
+"fecha": "2026-12-09",
+"inicio": "2026-12-09T16:00-04:00",
+"partido": "RC Lens vs Bodø/Glimt",
+"seleccion": "Bodø/Glimt",
+"clave": "Bodø/Glimt",
+"cuota": 188,
+"cuota_dec": 2.88,
+"casa": "1xBet",
+"p_justa": 0.3598,
+"ventaja": 0.0362,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-08T14:38-04:00",
+"p_cierre": 0.3598,
+"clv": 0.0362,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -98,7 +122,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -123,7 +147,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "de1026d5bb95fdd396613d0fd3d06826|Portsmouth",
@@ -144,10 +168,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T13:35-04:00",
 "p_cierre": 0.4309,
-"clv": 0.0341,
+"clv": 0.0342,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "8742d72bd33f03a724809542a766f7d4|Real Betis",
@@ -172,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "ccff338277b780f655e21df475c466bc|Hofstra Pride",
@@ -217,12 +242,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2747,
-"clv": 0.0823,
+"p_cierre": 0.2774,
+"clv": 0.093,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "c37eddcccf96c6e365db48d92361243e|Aston Villa",
@@ -242,12 +267,12 @@
 "ventaja": 0.0385,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T13:39-04:00",
-"p_cierre": 0.2608,
-"clv": 0.0043,
+"p_cierre": 0.258,
+"clv": -0.0064,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "c9c3058395e023c35505d79c505f7c23|Sporting Lisbon",
@@ -267,12 +292,12 @@
 "ventaja": 0.0606,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.1689,
-"clv": 0.0977,
+"p_cierre": 0.1672,
+"clv": 0.0866,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "afc6d69dfe736e86d3cab235f91c2c27|RB Leipzig",
@@ -292,12 +317,12 @@
 "ventaja": 0.0339,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.2927,
-"clv": -0.0048,
+"p_cierre": 0.2968,
+"clv": 0.0091,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "3bda297b51104eabf24efdd5e7760345|Birmingham City",
@@ -317,12 +342,12 @@
 "ventaja": 0.0405,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.6981,
-"clv": 0.0472,
+"p_cierre": 0.6978,
+"clv": 0.0467,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "2d1a4524f5a01ba0fc111de996203378|West Ham United",
@@ -342,12 +367,12 @@
 "ventaja": 0.0313,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.4223,
-"clv": 0.0262,
+"p_cierre": 0.4208,
+"clv": 0.0225,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
@@ -367,12 +392,12 @@
 "ventaja": 0.0942,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-05T09:54-04:00",
-"p_cierre": 0.1801,
-"clv": -0.0993,
+"p_cierre": 0.1793,
+"clv": -0.1033,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "cfcc80c16b9b15c3e694cf8468b177b0|West Bromwich Albion",
@@ -392,12 +417,12 @@
 "ventaja": 0.0547,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-05T13:28-04:00",
-"p_cierre": 0.6305,
-"clv": 0.1412,
+"p_cierre": 0.635,
+"clv": 0.1494,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "3b759854643eef665dffbb113e1cd755|Draw",
@@ -417,12 +442,12 @@
 "ventaja": 0.0315,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2905,
-"clv": 0.0458,
+"p_cierre": 0.2884,
+"clv": 0.0382,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "2015587e6e21c65fdda2bdf16ffe276b|Charlton Athletic",
@@ -442,11 +467,12 @@
 "ventaja": 0.0649,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-08T13:35-04:00",
-"p_cierre": 0.2088,
-"clv": 0.0649,
+"p_cierre": 0.18,
+"clv": -0.082,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-08T14:38-04:00"
 },
 {
 "id": "ba59a38c920baa3a944056d346f645ba|Mantova",
