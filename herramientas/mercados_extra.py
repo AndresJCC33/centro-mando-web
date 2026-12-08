@@ -15,7 +15,7 @@ SALIDA = os.path.join(P.DATOS, "mercados_extra.json")
 MERCADOS = "double_chance,btts,alternate_totals_corners,alternate_totals_cards"
 # 7-dic: NFL y NHL. Pinnacle (región eu) da el precio justo; las casas que los tienen son de EE. UU. (región us):
 # se piden las dos regiones (cuesta mercados × 2). NBA queda fuera: Pinnacle no da mitades ni cuartos.
-EEUU = {"NFL": "team_totals,totals_h1,spreads_h1", "NHL": "totals_p1,h2h_p1"}
+EEUU = {"NFL": "team_totals,totals_h1,spreads_h1", "NHL": "totals_p1,h2h_p1", "NBA": "team_totals"}
 REGIONES_EEUU = "eu,us"
 HORAS = 3.0
 TOPE_DIA = 250          # créditos por día como máximo para esto
@@ -73,7 +73,11 @@ def analizar(ev, local, visita, p1x2=None):
                 sel = f"{local} o empate (1X)" if con_l and con_e else f"{visita} o empate (X2)" if con_v and con_e else f"{local} o {visita} (12)"
             else:
                 sel = "Ambos anotan: sí" if n.lower() == "yes" else "Ambos anotan: no"
-            filas.append(_fila(sel, pj[n], ofertas, o["price"]))
+            if key == "double_chance":
+                combo = "1X" if "(1X)" in sel else "X2" if "(X2)" in sel else "12"
+                filas.append(dict(_fila(sel, pj[n], ofertas, o["price"]), k="dc", combo=combo))
+            else:
+                filas.append(dict(_fila(sel, pj[n], ofertas, o["price"]), k="btts", si=n.lower() == "yes"))
         sal[nombre] = filas
     # córners y tarjetas: alta/baja por línea
     for key, nombre, unidad in (("alternate_totals_corners", "corners", "córners"), ("alternate_totals_cards", "tarjetas", "tarjetas")):
@@ -95,7 +99,7 @@ def analizar(ev, local, visita, p1x2=None):
             for lado, txt in (("Over", "Más de"), ("Under", "Menos de")):
                 ofertas = [(x["price"], b["title"]) for b in blandas if (mb := mk(b, key))
                            for x in mb["outcomes"] if x["name"] == lado and x.get("point") == ln]
-                filas.append(dict(_fila(f"{txt} {ln:g} {unidad}", pj[lado], ofertas, d[lado]), linea=ln))
+                filas.append(dict(_fila(f"{txt} {ln:g} {unidad}", pj[lado], ofertas, d[lado]), linea=ln, k=nombre, lado=lado[0].lower()))
         if filas:
             sal[nombre] = sorted(filas, key=lambda f: (f["linea"], f["sel"]))
     return sal or None
@@ -128,7 +132,7 @@ def analizar_eeuu(ev, local, visita):
             for lado, t in (("Over", "Más de"), ("Under", "Menos de")):
                 ofertas = [(x["price"], b["title"]) for b in blandas if (mb := mk(b, key)) for x in mb["outcomes"]
                            if x["name"] == lado and x.get("point") == ln]
-                filas.append(dict(_fila(f"{t} {ln:g} ({txt})", pj[lado], ofertas, d[lado]), linea=ln))
+                filas.append(dict(_fila(f"{t} {ln:g} ({txt})", pj[lado], ofertas, d[lado]), linea=ln, k=nombre, lado=lado[0].lower()))
         if filas:
             sal[nombre] = filas
     # total por equipo
@@ -145,7 +149,7 @@ def analizar_eeuu(ev, local, visita):
             for lado, t in (("Over", "más de"), ("Under", "menos de")):
                 ofertas = [(x["price"], b["title"]) for b in blandas if (mb := mk(b, "team_totals")) for x in mb["outcomes"]
                            if x["name"] == lado and x.get("point") == ln and x.get("description") == eq]
-                filas.append(dict(_fila(f"{eq}: {t} {ln:g}", pj[lado], ofertas, d[lado]), linea=ln))
+                filas.append(dict(_fila(f"{eq}: {t} {ln:g}", pj[lado], ofertas, d[lado]), linea=ln, k="tt", eq=eq, lado=lado[0].lower()))
         if filas:
             sal["tt"] = filas
     # hándicap de 1.ª mitad y ganador del 1.er periodo
@@ -162,9 +166,32 @@ def analizar_eeuu(ev, local, visita):
             ofertas = [(x["price"], b["title"]) for b in blandas if (mb := mk(b, key)) for x in mb["outcomes"]
                        if x["name"] == n and x.get("point") == pt]
             sel = ("Empate" if n == "Draw" else n) + (f" {pt:+g}" if pt is not None else "") + f" ({txt})"
-            filas.append(_fila(sel, pj[(n, pt)], ofertas, o["price"]))
+            filas.append(dict(_fila(sel, pj[(n, pt)], ofertas, o["price"]), k=nombre, eq=n, punto=pt))
         sal[nombre] = filas
     return sal or None
+
+
+HIST = os.path.join(P.DATOS, "mercados_extra_hist.json")
+EV_MIN = 0.03
+
+
+def registrar(ps):
+    """Prueba en vivo sin dinero: cada opción con 3 % o más de valor contra Pinnacle queda registrada a la cuota de la
+    foto; analisis_juego.py la califica con el resultado. Así se sabrá si estos mercados sirven como pick."""
+    h = P.leer(HIST, {"filas": {}})
+    filas = h.setdefault("filas", {})
+    for ev_id, v in ps.items():
+        for k, xs in (v.get("mercados") or {}).items():
+            for f in xs:
+                if f.get("ev") is None or f["ev"] < EV_MIN or f["ev"] > 0.25 or not f.get("mejor"):
+                    continue
+                fid = f"{ev_id}|{k}|{f['sel']}"
+                if fid in filas:
+                    continue
+                filas[fid] = dict(f, id=fid, evento=ev_id, deporte=v.get("deporte") or "Fútbol", local=v["local"],
+                                  visita=v["visita"], inicio=v["inicio"], t=v.get("t"), mercado=k, resultado="PENDIENTE")
+    with open(HIST, "w", encoding="utf-8") as fh:
+        json.dump(h, fh, ensure_ascii=False, separators=(",", ":"))
 
 
 def correr(clave, ligas, ahora=None):
@@ -203,6 +230,7 @@ def correr(clave, ligas, ahora=None):
                            "t": ahora.astimezone(P.CARACAS).isoformat(timespec="minutes"), "mercados": a or {}}
             if restantes is not None and float(restantes) < P.RESERVA_CREDITOS:
                 break
+    registrar(ps)
     out = {"generado": ahora.astimezone(P.CARACAS).isoformat(timespec="minutes"), "gastado": {hoy: gastado},
            "creditos_restantes": restantes, "partidos": ps}
     with open(SALIDA, "w", encoding="utf-8") as f:

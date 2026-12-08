@@ -1902,6 +1902,35 @@
     caja.append(el('p', 'nota', 'Hasta el 4 de diciembre el «pronóstico final» mezclaba 80 % Pinnacle y 20 % motor; desde el 5, la probabilidad es la de Pinnacle y el motor queda como opinión (por eso su fila va aparte). Pocos juegos = mucho azar: mire la cifra con 100 o más.'));
     return caja;
   };
+  // otros mercados (doble oportunidad, ambos anotan, córners, tarjetas, total por equipo…): prueba en vivo sin dinero
+  const cuadroOtrosMercados = () => {
+    const fs = Object.values((MXH && MXH.filas) || {}).filter((f) => (dep === 'Todos' || f.deporte === dep) && (!mhDia || diaCcs(f.inicio) === mhDia));
+    if (!fs.length) return null;
+    const NOM = { dc: 'Doble oportunidad', btts: 'Ambos anotan', corners: 'Córners', tarjetas: 'Tarjetas', tt: 'Total por equipo',
+      h1tot: 'Total 1.ª mitad', h1hcp: 'Hándicap 1.ª mitad', p1tot: 'Total 1.er periodo', p1ml: 'Ganador 1.er periodo' };
+    const caja = el('section', 'mh-acerto');
+    caja.append(el('h3', 'pk-tit', 'Otros mercados: prueba en vivo'));
+    caja.append(notaH('Cada opción de «Otros mercados» con 3 % de valor o más contra Pinnacle se registra sola, a la mejor cuota de la foto (unas 3 horas antes), y se califica con el resultado. Es una prueba sin dinero para saber si estos mercados sirven como pick: no se juzga antes de unas 100 por mercado. Tarjetas: amarillas + rojas según football-data. Mitades y periodos todavía no se califican (falta la fuente).'));
+    const t = el('table', 'pj-tabla');
+    const th = el('tr');
+    for (const [h, cl] of [['Mercado', ''], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Pend.', 'n']]) th.append(el('th', cl, h));
+    const thead = el('thead'); thead.append(th); t.append(thead);
+    const tb = el('tbody');
+    const fila = (nom, xs, cl = '') => {
+      const j = xs.filter((f) => ['GANADO', 'PERDIDO', 'NULO'].includes(f.resultado));
+      const g = j.filter((f) => f.resultado === 'GANADO').length, p = j.filter((f) => f.resultado === 'PERDIDO').length;
+      const u = j.reduce((a, f) => a + (f.unidades || 0), 0);
+      const tr = el('tr', cl);
+      tr.append(el('td', '', nom), el('td', 'n', `${g}-${p}`), el('td', 'n ' + signo(u), j.length ? `${F.u(u)} u` : '—'),
+        el('td', 'n ' + signo(u), j.length ? F.pcts(u / j.length) : '—'), el('td', 'n', String(xs.filter((f) => f.resultado === 'PENDIENTE').length)));
+      tb.append(tr);
+    };
+    for (const k of Object.keys(NOM)) { const xs = fs.filter((f) => f.mercado === k); if (xs.length) fila(NOM[k], xs); }
+    fila('Total', fs, 'mh-total');
+    t.append(tb);
+    caja.append(t);
+    return caja;
+  };
   const statsGrupo = (xs) => {
     const pdJ = juegosPD();
     const o = { n: xs.length, fin: 0, nm: 0, mer: 0, nmo: 0, mot: 0, pk: 0, g: 0, p: 0, u: 0 };
@@ -2406,6 +2435,8 @@
     // al final de la lista: qué acertó el análisis (con los filtros de liga y día)
     const qa = cuadroAcerto(jf);
     if (qa) caja.append(qa);
+    const om = cuadroOtrosMercados();
+    if (om) caja.append(om);
     // calibración
     const cal = (dep !== 'Todos' && R.calibracion) ? R.calibracion : null;
     if (cal && cal.length) {
@@ -2515,6 +2546,7 @@
 
   // ---------------------------------------------------------------- Picks
   const cuotaTxt = (d) => `${d.toFixed(2)} (${F.am(decAm(d))})`;
+  let MXH = null;            // prueba en vivo de otros mercados (datos/mercados_extra_hist.json)
   let PD = null;             // Pick dorado, Pick CTF, Batacazo y Props (datos/pick_dale.json)
   let pkCat = 'dale';        // resultados: oro | dale | pick | bata | prop
   const TIPO_PD = { precio: 'Precio', viento: 'Viento', jugador: 'Jugador' };
@@ -3291,8 +3323,10 @@
 
   const leer = leerJSON;
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
-    leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg]) => {
+    leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
+    leer('datos/mercados_extra_hist.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh]) => {
+      MXH = mxh;
       PD = pd;
       LG = lg;
       PRS = prs;

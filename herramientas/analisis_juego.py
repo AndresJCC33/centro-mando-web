@@ -1508,16 +1508,89 @@ def poner_forma(juegos, hoy):
     return n
 
 
+def _est_partido(nombre, fecha):
+    """Fila de football-data (EST) del partido de ese equipo en esa fecha (± 1 día), con el nombre de The Odds API."""
+    cand = [nombre, ALIAS.get(nombre)]
+    try:
+        nom = json.load(open(os.path.join(DATOS, "analisis.json"), encoding="utf-8")).get("futbol", {}).get("nombres", {})
+        cand.insert(0, nom.get(nombre))
+    except (OSError, ValueError):
+        pass
+    eq = next((c for c in cand if c and c in EST), None) or (_buscar(nombre, list(EST)) if EST else None)
+    if not eq:
+        return None
+    f0 = datetime.strptime(fecha[:10], "%Y-%m-%d").date()
+    dias = {(f0 + timedelta(days=d)).isoformat() for d in (0, -1, 1)}
+    return next((x for x in EST.get(eq, []) if x[0] in dias), None)
+
+
+def calificar_extra(ahora):
+    """Califica la prueba en vivo de otros mercados (mercados_extra_hist.json): doble oportunidad y ambos anotan con el
+    marcador a los 90'; córners y tarjetas con football-data (tarjetas = amarillas + rojas); total por equipo (NBA, NFL)
+    con el marcador final. Mitades y periodos todavía no tienen fuente: quedan «sin dato» a los 3 días."""
+    ruta = os.path.join(DATOS, "mercados_extra_hist.json")
+    try:
+        h = json.load(open(ruta, encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    R = Resultados()
+    n = 0
+    for f in h.get("filas", {}).values():
+        if f.get("resultado") != "PENDIENTE":
+            continue
+        ini = datetime.fromisoformat(f["inicio"])
+        if ini > ahora - timedelta(hours=3):
+            continue
+        k, res = f.get("mercado"), None
+        try:
+            if k in ("dc", "btts", "tt"):
+                r = R.buscar(f["deporte"], f["local"], f["visita"], f["inicio"])
+                if r is not None:
+                    gl, gv = r
+                    pr = getattr(r, "prorroga", False)
+                    if k == "dc":
+                        a90 = (0, 0) if pr else (gl, gv)   # con prórroga, a los 90' fue empate
+                        ok = {"1X": a90[0] >= a90[1], "X2": a90[1] >= a90[0], "12": a90[0] != a90[1]}[f["combo"]]
+                        res = "GANADO" if ok else "PERDIDO"
+                    elif k == "btts":
+                        res = "NULO" if pr else ("GANADO" if (gl > 0 and gv > 0) == f["si"] else "PERDIDO")
+                    else:
+                        pts = gl if f.get("eq") == f["local"] else gv if f.get("eq") == f["visita"] else None
+                        if pts is not None:
+                            d = (pts - f["linea"]) * (1 if f["lado"] == "o" else -1)
+                            res = "GANADO" if d > 0 else "PERDIDO" if d < 0 else "NULO"
+            elif k in ("corners", "tarjetas"):
+                x = _est_partido(f["local"], f["inicio"])
+                if x is not None:
+                    tot = (x[8] + x[9]) if k == "corners" and x[8] is not None and x[9] is not None else \
+                          (x[12] + x[13] + (x[14] or 0) + (x[15] or 0)) if k == "tarjetas" and x[12] is not None and x[13] is not None else None
+                    if tot is not None:
+                        d = (tot - f["linea"]) * (1 if f["lado"] == "o" else -1)
+                        res = "GANADO" if d > 0 else "PERDIDO" if d < 0 else "NULO"
+                        f["total_real"] = tot
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"calificar {f.get('id')}: {type(e).__name__}: {e}")
+        if res is None and ini < ahora - timedelta(days=3):
+            res = "SIN_DATO"
+        if res:
+            f["resultado"] = res
+            f["unidades"] = round(f["mejor"] - 1, 3) if res == "GANADO" else -1.0 if res == "PERDIDO" else 0.0
+            n += 1
+    with open(ruta, "w", encoding="utf-8") as fh:
+        json.dump(h, fh, ensure_ascii=False, separators=(",", ":"))
+    return n
+
+
 def poner_mercados_extra(juegos):
     """NFL y NHL: otros mercados (total por equipo, 1.ª mitad, 1.er periodo) de mercados_extra.json, por nombres y fecha."""
     try:
         MX = json.load(open(os.path.join(DATOS, "mercados_extra.json"), encoding="utf-8")).get("partidos", {})
     except (OSError, ValueError):
         return 0
-    idx = {(v.get("local"), v.get("visita"), str(v.get("inicio"))[:10]): v for v in MX.values() if v.get("deporte") in ("NFL", "NHL")}
+    idx = {(v.get("local"), v.get("visita"), str(v.get("inicio"))[:10]): v for v in MX.values() if v.get("deporte") in ("NFL", "NHL", "NBA")}
     n = 0
     for g in juegos:
-        if g["deporte"] not in ("NFL", "NHL") or g.get("mk_extra"):
+        if g["deporte"] not in ("NFL", "NHL", "NBA") or g.get("mk_extra"):
             continue
         v = idx.get((g["local"], g["visita"], g["inicio"][:10]))
         if v and v.get("mercados"):
@@ -1669,6 +1742,10 @@ def correr():
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"historial de picks: {type(e).__name__}: {e}")
         picks = []
+    try:
+        print("otros mercados calificados:", calificar_extra(ahora))
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"otros mercados (calificar): {type(e).__name__}: {e}")
     # historial del motor: foto previa de cada juego y su calificación
     try:
         def lvbp_res(s_):
