@@ -53,6 +53,17 @@ def _hora(h):
         return ""
 
 
+def americana(d):
+    """Cuota decimal → americana: 3.45 → +245, 1.62 → -161."""
+    try:
+        d = float(d)
+    except (TypeError, ValueError):
+        return "—"
+    if d <= 1:
+        return "—"
+    return f"+{round((d - 1) * 100)}" if d >= 2 else f"-{round(100 / (d - 1))}"
+
+
 def apuesta_txt(h):
     """«Ganador (ML): Hofstra Pride», «Hándicap: Hofstra Pride +5.5», «Total: Alta (Over) 145.5»…"""
     m = (h.get("meta") or {})
@@ -79,7 +90,7 @@ def aviso_pick(h, prueba=False):
     titulo = ("PRUEBA (no es pick) · " if prueba else "") + NOMBRE.get(h.get("cat"), "Pick") + f" · {h.get('deporte', '')}"
     texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
              f"{apuesta_txt(h)}\n"
-             f"Cuota {h.get('cuota', 0):.2f} · probabilidad {h.get('p', 0):.0%} · valor {h.get('ev', 0):+.1%}"
+             f"Cuota {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f}) · probabilidad {h.get('p', 0):.0%} · valor {h.get('ev', 0):+.1%}"
              + ("\nEn prueba: sin dinero hasta 30 picks." if oro else ""))
     return enviar(titulo, texto, prioridad=5 if oro else 4,
                   tags=["1st_place_medal"] if oro else ["green_circle"] if h.get("cat") == "dale" else ["white_check_mark"])
@@ -90,7 +101,7 @@ def aviso_caida(h, razon):
     hora = _hora(h)
     titulo = f"Se cayó el {NOMBRE.get(h.get('cat'), 'pick')} · {h.get('deporte', '')}"
     texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
-             f"Era: {apuesta_txt(h)} a {h.get('cuota', 0):.2f}\n"
+             f"Era: {apuesta_txt(h)} a {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})\n"
              f"Razón: {razon}\nYa no es pick: si no la tomaste, no la tomes.")
     return enviar(titulo, texto, prioridad=4, tags=["x"])
 
