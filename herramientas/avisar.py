@@ -26,7 +26,7 @@ def enviar(titulo, texto, prioridad=3, tags=None):
         return False
 
 
-def aviso_pick(h):
+def aviso_pick(h, prueba=False):
     """Texto del aviso de un pick nuevo (cat oro o dale)."""
     from datetime import datetime
     oro = h.get("cat") == "oro"
@@ -34,7 +34,7 @@ def aviso_pick(h):
         hora = datetime.fromisoformat(h["inicio"]).strftime("%d/%m %I:%M %p").lower()
     except (KeyError, ValueError):
         hora = ""
-    titulo = ("Pick dorado" if oro else "Pick CTF") + f" · {h.get('deporte', '')}"
+    titulo = ("PRUEBA (no es pick) · " if prueba else "") + ("Pick dorado" if oro else "Pick CTF") + f" · {h.get('deporte', '')}"
     texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
              f"{h.get('apuesta')} a {h.get('cuota', 0):.2f} en {h.get('casa')}\n"
              f"Valor {h.get('ev', 0):+.1%} contra Pinnacle · prob. {h.get('p', 0):.0%}"
@@ -43,6 +43,13 @@ def aviso_pick(h):
 
 
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["ejemplo"]:   # así se ve un aviso de Pick CTF, con un juego de ahora (marcado como prueba)
+        d = json.load(open(os.path.join(os.path.dirname(__file__), "..", "datos", "pick_dale.json"), encoding="utf-8"))
+        h = next((x for x in d.get("ahora", []) if x.get("cat") in ("oro", "dale")), None) or (d.get("ahora") or [None])[0]
+        print("ejemplo con:", h and (h.get("cat"), h.get("apuesta")))
+        print("enviado:", bool(h) and aviso_pick(dict(h, cat="dale" if h.get("cat") != "oro" else "oro"), prueba=True))
+        sys.exit(0)
     ok = enviar("Prueba del Centro de Mando", "Si ves esto, los avisos de Pick dorado y Pick CTF van a llegar aquí.",
                 prioridad=4, tags=["white_check_mark"])
     print("secreto NTFY_TOPIC:", "sí" if os.environ.get("NTFY_TOPIC") else "NO ESTÁ")
