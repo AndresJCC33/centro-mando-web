@@ -1,5 +1,7 @@
 """Sondeo (solo lectura): mercados extra de NBA, NHL y NFL en The Odds API (totales por equipo y del primer
 tiempo/periodo) y qué casas los tienen. Gasta pocos créditos. No imprime la clave."""
+import sys
+
 import precios as P
 
 PRUEBAS = {"basketball_nba": "team_totals,totals_h1,spreads_h1,totals_q1",
@@ -22,7 +24,7 @@ for dep, merc in PRUEBAS.items():
         print(dep, "sin partidos futuros")
         continue
     ev = sorted(fut, key=lambda e: e["commence_time"])[0]
-    datos, info = P.api(f"/sports/{dep}/events/{ev['id']}/odds", clave, regions=P.REGIONES, markets=merc, oddsFormat="decimal")
+    datos, info = P.api(f"/sports/{dep}/events/{ev['id']}/odds", clave, regions=(sys.argv[1] if len(sys.argv) > 1 else P.REGIONES), markets=merc, oddsFormat="decimal")
     por = {}
     for b in datos.get("bookmakers", []):
         for m in b.get("markets", []):
