@@ -802,3 +802,8 @@ body.con-logos .cancha-fondo::before { content: none; }
 .mh-acerto-j li.pos { color: #4ade80; }
 .mh-acerto-j li.neg { color: #f87171; }
 .mh-acerto .pj-tabla td:first-child { white-space: normal; }
+
+/* 7-dic: estadísticas de liga en la tarjeta */
+.an-estad-t th:nth-child(2), .an-estad-t th:nth-child(3) { max-width: 7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-estad-t td:first-child { white-space: normal; }
+.an-estad-t td.n { white-space: nowrap; }

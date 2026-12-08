@@ -1060,6 +1060,59 @@
     if (g.forma_nota) sec.append(el('p', 'nota', g.forma_nota));
     return sec;
   };
+  // estadísticas de liga (football-data): últimos 10 de cada equipo y proyección del partido; sin cuotas, solo información
+  const bloqueEstad = (g) => {
+    const e = g.estad;
+    if (!e || (!e.l && !e.v)) return null;
+    const A = e.l || {}, B = e.v || {};
+    const sec = el('section', 'an-forma an-estad');
+    sec.append(el('h4', '', 'Estadísticas: goles, tiros, córners, faltas y tarjetas'));
+    const n1 = (x) => (x == null ? '—' : nf(1).format(x));
+    const par = (o, k) => (o[k] == null && o[k + '_c'] == null ? '—' : `${n1(o[k])} / ${n1(o[k + '_c'])}`);
+    const pc = (o, k) => (o[k] == null ? '—' : pct0(o[k]));
+    const t = el('table', 'pj-tabla an-estad-t');
+    const th = el('tr');
+    for (const [h, cl] of [['Últimos 10 de liga', ''], [g.local, 'n'], [g.visita, 'n']]) th.append(el('th', cl, h));
+    const thead = el('thead'); thead.append(th); t.append(thead);
+    const tb = el('tbody');
+    const fila = (nom, a, b, cl = '') => { const tr = el('tr', cl); tr.append(el('td', '', nom), el('td', 'n', a), el('td', 'n', b)); tb.append(tr); };
+    fila('Liga', A.liga || 'sin datos', B.liga || 'sin datos', 'mh-liga');
+    fila('Goles a favor / en contra', par({ g: A.gf, g_c: A.gc }, 'g'), par({ g: B.gf, g_c: B.gc }, 'g'));
+    fila('Partidos con más de 1.5 goles', pc(A, 'o15'), pc(B, 'o15'));
+    fila('Partidos con más de 2.5 goles', pc(A, 'o25'), pc(B, 'o25'));
+    fila('Partidos con más de 3.5 goles', pc(A, 'o35'), pc(B, 'o35'));
+    fila('Ambos anotan', pc(A, 'ambos'), pc(B, 'ambos'));
+    fila('Tiros al arco (a favor / en contra)', par(A, 'arco'), par(B, 'arco'));
+    fila('Tiros (a favor / en contra)', par(A, 'tiros'), par(B, 'tiros'));
+    fila('Córners (a favor / en contra)', par(A, 'corners'), par(B, 'corners'));
+    fila('Partidos con más de 9.5 córners', pc(A, 'c95'), pc(B, 'c95'));
+    fila('Faltas (hechas / recibidas)', par(A, 'faltas'), par(B, 'faltas'));
+    fila('Amarillas (propias / del rival)', par(A, 'amarillas'), par(B, 'amarillas'));
+    fila('Partidos con más de 4.5 amarillas', pc(A, 't45'), pc(B, 't45'));
+    fila('Rojas (propias / del rival)', par(A, 'rojas'), par(B, 'rojas'));
+    t.append(tb);
+    sec.append(t);
+    // proyección: lo que hace uno y lo que permite el otro, promediado
+    const pr = e.proy || {};
+    const ls = [];
+    const txt = (k, nom) => { const x = pr[k]; if (x) ls.push(`${nom}: ${n1(x[0])} – ${n1(x[1])} (total ${n1(x[0] + x[1])})`); };
+    txt('goles', 'Goles'); txt('arco', 'Tiros al arco'); txt('tiros', 'Tiros'); txt('corners', 'Córners'); txt('faltas', 'Faltas'); txt('amarillas', 'Amarillas');
+    if (ls.length) {
+      const bq = el('div', 'mh-acerto-j');
+      bq.append(el('b', '', `Proyección del partido (${g.local} – ${g.visita})`));
+      const ul = el('ul', '');
+      for (const x of ls) ul.append(el('li', '', x));
+      bq.append(ul);
+      sec.append(bq);
+    }
+    const notas = [];
+    if (!e.l || !e.v) notas.push(`Sin datos de ${!e.l ? g.local : g.visita}: su liga no está en football-data.`);
+    else if (!e.misma_liga) notas.push('Equipos de ligas distintas: los promedios no se comparan uno a uno (cada liga tiene su nivel); la proyección es solo orientativa.');
+    if ((A.liga && A.arco == null) || (B.liga && B.arco == null)) notas.push('Algunas ligas (Noruega, Suecia, Suiza, México, Brasil…) solo traen goles en football-data.');
+    notas.push('Es información para leer el partido: no hay cuotas de córners, tarjetas ni tiros, así que no da pick.');
+    sec.append(el('p', 'nota', notas.join(' ')));
+    return sec;
+  };
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
     const hora = g.sin_hora ? 'hora por confirmar' : hora_(g.inicio);
@@ -1087,6 +1140,8 @@
     }
     const fb = bloqueForma(g);
     if (fb) a.append(fb);
+    const eb = bloqueEstad(g);
+    if (eb) a.append(eb);
     const grid = el('div', 'an-grid');
     // 1. quién gana
     const q = el('section', 'an-bloque');
@@ -1138,7 +1193,7 @@
     // 3. total
     const t = el('section', 'an-bloque');
     if (g.tres && g.goles) {
-      t.append(el('h4', '', 'Goles totales del partido (motor)'));
+      t.append(el('h4', '', `Goles totales del partido (${g.extras && g.extras.fuente === 'Pinnacle' ? 'según Pinnacle' : 'motor'})`));
       t.append(histograma(g.goles, 2.5, 'goles'));
       t.append(el('p', 'an-ley', `Rojo: 2 goles o menos (${pct0(1 - g.extras.o25)}) · azul: 3 o más (${pct0(g.extras.o25)})`));
     } else if (g.total && g.total.hist) {

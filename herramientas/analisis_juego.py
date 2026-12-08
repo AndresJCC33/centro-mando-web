@@ -28,7 +28,7 @@ from scipy.stats import norm, poisson
 sys.path.insert(0, os.path.dirname(__file__))
 import motores_eeuu as ME  # noqa: E402  (descargas, TMP, nombres)
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
-from analisis import API_FD, COPAS, EXTRA_FD, filas_fd  # noqa: E402
+from analisis import ALIAS, API_FD, COPAS, EXTRA_FD, LIGAS_FD, _buscar, filas_fd  # noqa: E402
 from emparejar import Resultados  # noqa: E402
 import historial_motor as HM  # noqa: E402
 import rachas  # noqa: E402
@@ -63,6 +63,11 @@ AVISOS = []
 RES = {}   # (deporte, local, visita, fecha) -> (goles/puntos local, visita) de juegos terminados, para calificar picks
 FUENTE_FORMA = {}   # deporte -> [(fecha, local, visita, gl, gv)] para «últimos 5» y enfrentamientos directos
 FD_USADAS = set()   # divisiones de football-data con partido hoy (para los enfrentamientos de temporadas viejas)
+# 7-dic: estadísticas por equipo (football-data, liga): equipo -> [(fecha, casa, gf, gc, tiros f/c, al arco f/c, córners f/c,
+# faltas f/c, amarillas f/c, rojas f/c)]; las ligas «extra» solo traen goles (lo demás va en None)
+EST = {}
+EST_LIGA = {}   # equipo -> código de liga de football-data
+LIGAS_SOLO_EST = ("NOR", "SWE", "POL", "ROU", "SWZ")   # para los equipos de Champions / Europa de esas ligas
 HIST = os.path.join(DATOS, "picks_historial.json")
 
 
@@ -762,6 +767,115 @@ def _matriz(lh, la, emp, mx=10):
     return M / M.sum()
 
 
+def _n(r, k):
+    try:
+        x = r.get(k)
+        return None if x in (None, "") else float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def _guardar_est(r, f, c):
+    """Una fila de football-data → una fila por equipo en EST (a favor / en contra)."""
+    hg, ag = int(float(r["FTHG"])), int(float(r["FTAG"]))
+    par = [(_n(r, "HS"), _n(r, "AS")), (_n(r, "HST"), _n(r, "AST")), (_n(r, "HC"), _n(r, "AC")),
+           (_n(r, "HF"), _n(r, "AF")), (_n(r, "HY"), _n(r, "AY")), (_n(r, "HR"), _n(r, "AR"))]
+    fs = f.strftime("%Y-%m-%d")
+    for eq, casa in ((r["HomeTeam"], True), (r["AwayTeam"], False)):
+        fila = [fs, casa, hg if casa else ag, ag if casa else hg]
+        for a_, b_ in par:
+            fila += [a_, b_] if casa else [b_, a_]
+        EST.setdefault(eq, []).append(tuple(fila))
+        EST_LIGA.setdefault(eq, c)
+
+
+def _resumen_eq(eq, fecha, n=10):
+    """Promedios de los últimos n partidos de liga antes de la fecha."""
+    xs = sorted({x for x in EST.get(eq, []) if x[0] < fecha})[-n:]
+    if not xs:
+        return None
+
+    def prom(i):
+        v = [x[i] for x in xs if x[i] is not None]
+        return round(sum(v) / len(v), 2) if v else None
+
+    def pct(cond):
+        v = [cond(x) for x in xs]
+        v = [b for b in v if b is not None]
+        return round(sum(v) / len(v), 3) if v else None
+
+    def sumv(x, i, j):
+        return None if x[i] is None or x[j] is None else x[i] + x[j]
+    NOM_L = {**LIGAS_FD, "NOR": "Noruega", "SWE": "Suecia", "POL": "Polonia", "ROU": "Rumania", "SWZ": "Suiza"}
+    return {"n": len(xs), "liga": NOM_L.get(EST_LIGA.get(eq), EST_LIGA.get(eq)), "desde": xs[0][0], "hasta": xs[-1][0],
+            "gf": prom(2), "gc": prom(3), "tiros": prom(4), "tiros_c": prom(5), "arco": prom(6), "arco_c": prom(7),
+            "corners": prom(8), "corners_c": prom(9), "faltas": prom(10), "faltas_c": prom(11),
+            "amarillas": prom(12), "amarillas_c": prom(13), "rojas": prom(14), "rojas_c": prom(15),
+            "o15": pct(lambda x: x[2] + x[3] > 1.5), "o25": pct(lambda x: x[2] + x[3] > 2.5), "o35": pct(lambda x: x[2] + x[3] > 3.5),
+            "ambos": pct(lambda x: x[2] > 0 and x[3] > 0),
+            "c95": pct(lambda x: None if sumv(x, 8, 9) is None else sumv(x, 8, 9) > 9.5),
+            "t45": pct(lambda x: None if sumv(x, 12, 13) is None else sumv(x, 12, 13) > 4.5)}
+
+
+def estadisticas(l, v, fecha):
+    """Últimos 10 de liga de cada equipo y la proyección del partido (promedio de lo que hace uno y lo que permite el otro).
+    Sin cuotas: es información, no pick."""
+    A, B = _resumen_eq(l, fecha), _resumen_eq(v, fecha)
+    if not A and not B:
+        return None
+
+    def cruz(k):
+        if not A or not B or A.get(k) is None or B.get(k + "_c") is None or B.get(k) is None or A.get(k + "_c") is None:
+            return None
+        return [round((A[k] + B[k + "_c"]) / 2, 2), round((B[k] + A[k + "_c"]) / 2, 2)]
+    pr = {}
+    for k, kk in (("goles", "gf"), ("arco", "arco"), ("tiros", "tiros"), ("corners", "corners"), ("faltas", "faltas"),
+                  ("amarillas", "amarillas")):
+        if kk == "gf":
+            pr[k] = None if not A or not B or None in (A["gf"], A["gc"], B["gf"], B["gc"]) else [round((A["gf"] + B["gc"]) / 2, 2), round((B["gf"] + A["gc"]) / 2, 2)]
+        else:
+            pr[k] = cruz(kk)
+    misma = bool(A and B and A["liga"] == B["liga"])
+    return {"l": A, "v": B, "proy": pr, "misma_liga": misma}
+
+
+def _goles_mercado(pk, t):
+    """Goles según Pinnacle (para partidos sin modelo, como la Champions): Poisson con los goles esperados de cada lado que
+    reproducen el 1X2 y la línea de total de Pinnacle. Devuelve (lh, la, matriz) o None."""
+    if pk is None or not t or t.get("linea") is None or t.get("p_over") is None:
+        return None
+    ln, po = float(t["linea"]), float(t["p_over"])
+
+    def p_over(lh, la):
+        M = _matriz(lh, la, 1.0)
+        i, j = np.indices(M.shape)
+        o = M[(i + j) > ln].sum()
+        if float(ln).is_integer():
+            o = o / max(1 - M[(i + j) == ln].sum(), 1e-9)
+        return o, M
+
+    def total_para(s):
+        lo_, hi_ = 0.3, 7.0
+        for _ in range(40):
+            T = (lo_ + hi_) / 2
+            o, _ = p_over(T * s, T * (1 - s))
+            lo_, hi_ = (T, hi_) if o < po else (lo_, T)
+        return (lo_ + hi_) / 2
+    objetivo = pk[0] - pk[2]
+    a_, b_ = 0.05, 0.95
+    for _ in range(30):
+        s_ = (a_ + b_) / 2
+        T = total_para(s_)
+        _, M = p_over(T * s_, T * (1 - s_))
+        i, j = np.indices(M.shape)
+        d = M[i > j].sum() - M[i < j].sum()
+        a_, b_ = (s_, b_) if d < objetivo else (a_, s_)
+    s_ = (a_ + b_) / 2
+    T = total_para(s_)
+    lh, la = T * s_, T * (1 - s_)
+    return lh, la, _matriz(lh, la, 1.0)
+
+
 def futbol(partidos, hoy):
     if not partidos:
         return []
@@ -785,6 +899,7 @@ def futbol(partidos, hoy):
                     dd = r["Date"]
                     f = datetime.strptime(dd, "%d/%m/%Y" if len(dd) == 10 else "%d/%m/%y")
                     filas.append((f, r["HomeTeam"], r["AwayTeam"], int(float(r["FTHG"])), int(float(r["FTAG"])), c))
+                    _guardar_est(r, f, c)
             except Exception as e:  # noqa: BLE001
                 AVISOS.append(f"football-data {c}: {e}")
             cache_fd[c] = filas
@@ -811,10 +926,28 @@ def futbol(partidos, hoy):
               if r.local in R["r"] and r.visita in R["r"]]
         emp = float(np.clip((act.gl == act.gv).mean() / np.mean(pe), 0.85, 1.35)) if len(pe) >= 30 else 1.0
         modelos[cod] = (R, emp)
+    for c in LIGAS_SOLO_EST:
+        if c not in cache_fd:
+            for r_ in bajar_fd(c):
+                RES[("F", r_[1], r_[2], r_[0].strftime("%Y-%m-%d"))] = (int(r_[3]), int(r_[4]))
+    todos_fd = list(EST)
+
+    def nombre_fd(n, con_liga):
+        """Nombre de The Odds API → football-data. En ligas y copas manda el mapa de analisis.json; en Champions y Europa
+        (sin liga) se busca también en todas las ligas descargadas."""
+        if n in nom:
+            return nom[n]
+        if con_liga:
+            return n
+        if n in EST:
+            return n
+        if ALIAS.get(n) in EST:
+            return ALIAS[n]
+        return _buscar(n, todos_fd) or n
     sal = []
     for p in partidos:
         cod = LIGAS_FUT.get(p["_clave"])
-        l, v = nom.get(p["local"], p["local"]), nom.get(p["visita"], p["visita"])
+        l, v = nombre_fd(p["local"], bool(cod)), nombre_fd(p["visita"], bool(cod))
         ll, le, lv = lado_precio(p, p["local"]), next((x for x in p["lados"] if x["clave"] == "Draw"), None), lado_precio(p, p["visita"])
         pk = np.array([ll["p"], le["p"], lv["p"]]) if ll and le and lv else None
         mot = None
@@ -840,6 +973,17 @@ def futbol(partidos, hoy):
                       "xg": [round(lh, 2), round(la, 2)]}
         else:
             goles, extras = None, {}
+            gm = _goles_mercado(pk, p.get("tot"))
+            if gm:
+                lh_, la_, Mm = gm
+                i, j = np.indices(Mm.shape)
+                tot = i + j
+                goles = [[float(k), round(float(Mm[tot == k].sum()), 5)] for k in range(0, 9)]
+                extras = {"o15": float(Mm[tot > 1.5].sum()), "o25": float(Mm[tot > 2.5].sum()), "o35": float(Mm[tot > 3.5].sum()),
+                          "ambos": float(Mm[(i > 0) & (j > 0)].sum()),
+                          "marcadores": [[f"{a_}-{b_}", round(float(Mm[a_, b_]), 4)] for a_, b_ in
+                                         sorted(((a_, b_) for a_ in range(6) for b_ in range(6)), key=lambda x: -Mm[x])[:6]],
+                          "xg": [round(lh_, 2), round(la_, 2)], "fuente": "Pinnacle"}
         pmm = mot[3] if mot else [None] * 3
         pkk = pk if pk is not None else [None] * 3
         ap = [(f"{p['local']}", ll["casa"] if ll else "", dec_de(ll), pfin[0], pmm[0], pkk[0], {"m": "1x2", "lado": "l"}),
@@ -884,6 +1028,12 @@ def futbol(partidos, hoy):
         if cod:
             FD_USADAS.update(cod[5:].split("+") if cod.startswith("COPA:") else [cod])
         sal[-1]["res"] = ["F", l, v, p["inicio"][:10]]
+        try:
+            e_ = estadisticas(l, v, p["inicio"][:10])
+            if e_:
+                sal[-1]["estad"] = e_
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"estadísticas {l}-{v}: {type(e).__name__}: {e}")
     return sal
 
 
@@ -925,7 +1075,9 @@ def _tarjeta_futbol(liga, p, pk, mot, pfin, goles, ex, V, acuerdo, datos):
     return {"id": f"F|{p['local']}|{p['visita']}|{p['inicio'][:10]}", "deporte": "Fútbol", "liga": liga, "inicio": p["inicio"],
             "local": p["local"], "visita": p["visita"], "tres": True, "fuentes": fuentes, "favorito": fav, "p_fav": round(float(pfin[fav_i]), 4),
             "goles": goles, "extras": ex, "valor": V, "apostar": apostar, "razon": razon, "mejor": mejor, "datos": datos, "pocas": pocas,
-            "sub": (f"xG {ex['xg'][0]:.2f} – {ex['xg'][1]:.2f}" if mot else "sin modelo para este partido: solo mercado")}
+            "sub": (f"xG {ex['xg'][0]:.2f} – {ex['xg'][1]:.2f}" if mot else
+                    f"sin modelo propio: goles esperados según Pinnacle {ex['xg'][0]:.2f} – {ex['xg'][1]:.2f}" if ex.get("fuente") == "Pinnacle"
+                    else "sin modelo para este partido: solo mercado")}
 
 
 def _norm(n):

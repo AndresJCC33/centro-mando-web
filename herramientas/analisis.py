@@ -38,7 +38,9 @@ LIGAS_FD = {"E0": "Premier", "E1": "Championship", "SP1": "LaLiga", "SP2": "LaLi
             "ARG": "Argentina", "BRA": "Brasil", "AUT": "Austria", "DNK": "Dinamarca", "MEX": "Mexico", "JPN": "Japon"}
 # liga principal dentro del archivo extra (el de Argentina trae también la Copa de la Liga)
 EXTRA_FD = {"ARG": "Liga Profesional", "BRA": "Serie A", "AUT": "Bundesliga", "DNK": "Superliga", "MEX": "Liga MX",
-            "JPN": "J1 League", "SWZ": "Super League"}
+            "JPN": "J1 League", "SWZ": "Super League",
+            # 7-dic: para los equipos de Champions / Europa que juegan en estas ligas (solo goles)
+            "NOR": "Eliteserien", "SWE": "Allsvenskan", "POL": "Ekstraklasa", "ROU": "Liga 1"}
 # copas nacionales -> divisiones del país en football-data (el motor de copa las junta; los nombres se buscan ahí)
 COPAS = {"soccer_fa_cup": ("E0", "E1", "E2", "E3"), "soccer_england_efl_cup": ("E0", "E1", "E2", "E3"),
          "soccer_spain_copa_del_rey": ("SP1", "SP2"), "soccer_germany_dfb_pokal": ("D1", "D2"),
@@ -81,6 +83,7 @@ ALIAS = {
     "Union Saint-Gilloise": "St. Gilloise", "Union St. Gilloise": "St. Gilloise", "Tokyo Verdy": "Verdy",
     "Urawa Red Diamonds": "Urawa Reds", "West Bromwich Albion": "West Brom", "Sporting Gijón": "Sp Gijon",
     "Sporting Gijon": "Sp Gijon", "Volos FC": "Volos NFC",
+    "Queens Park Rangers": "QPR", "Viking FK": "Viking", "Bodø/Glimt": "Bodo/Glimt", "FK Bodø/Glimt": "Bodo/Glimt",
 }
 QUITAR = {"fc", "cf", "afc", "ac", "sc", "ssc", "as", "ud", "cd", "rc", "sv", "vfb", "vfl", "tsg", "bsc", "fsv",
           "club", "de", "the", "1", "calcio", "sk", "fk", "cp", "sad", "and", "hotspur"}
@@ -126,9 +129,14 @@ def filas_fd(cod, temporadas, dias=None):
     except UnicodeDecodeError:
         txt = crudo.decode("latin-1")
     filas = []
-    for r in csv.DictReader(io.StringIO(txt)):
-        r = {(k or "").replace("\ufeff", "").replace("ï»¿", "").strip(): v for k, v in r.items()}
-        if (r.get("League") or "").strip() != EXTRA_FD[cod] or not r.get("Home") or _num(r, "HG") is None:
+    todas = [{(k or "").replace("\ufeff", "").replace("ï»¿", "").strip(): v for k, v in r.items()} for r in csv.DictReader(io.StringIO(txt))]
+    ligas_ = {}
+    for r in todas:
+        ligas_[(r.get("League") or "").strip()] = ligas_.get((r.get("League") or "").strip(), 0) + 1
+    # si el nombre de la liga dentro del archivo no es el esperado, se toma la que más partidos tiene
+    lg = EXTRA_FD[cod] if EXTRA_FD[cod] in ligas_ else (max(ligas_, key=ligas_.get) if ligas_ else EXTRA_FD[cod])
+    for r in todas:
+        if (r.get("League") or "").strip() != lg or not r.get("Home") or _num(r, "HG") is None:
             continue
         filas.append({"Date": r["Date"], "HomeTeam": r["Home"].strip(), "AwayTeam": r["Away"].strip(),
                       "FTHG": r["HG"], "FTAG": r["AG"], "Season": (r.get("Season") or "").strip()})
@@ -227,7 +235,7 @@ def unir_nombres(nombres, equipos, por_liga):
             continue
         hallado = None
         pl = ([e for c in cod for e in por_liga.get(c, [])] if isinstance(cod, tuple) else por_liga.get(cod)) if cod else None
-        for cand in ([pl] if pl else []) + [list(equipos)]:
+        for cand in ([pl] if pl else [list(equipos)]):
             hallado = _buscar(n, cand)
             if hallado:
                 break
