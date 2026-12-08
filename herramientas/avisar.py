@@ -8,6 +8,19 @@ import os
 import urllib.request
 
 PAGINA = "https://andresjcc33.github.io/centro-mando-web/#picks"
+SILENCIO = (23, 7)   # de 11 pm a 7 am (Caracas) no suena nada: lo de esas horas llega a las 7:00 am
+
+
+def _entrega_diferida(ahora=None):
+    """Si es hora de silencio, devuelve el momento (unix) de las 7:00 am de Caracas para que ntfy lo entregue entonces."""
+    from datetime import datetime, timedelta, timezone
+    cc = timezone(timedelta(hours=-4))
+    ahora = ahora or datetime.now(cc)
+    h = ahora.hour
+    if SILENCIO[1] <= h < SILENCIO[0]:
+        return None
+    dia = ahora.date() if h < SILENCIO[1] else ahora.date() + timedelta(days=1)
+    return int(datetime(dia.year, dia.month, dia.day, SILENCIO[1], 0, tzinfo=cc).timestamp())
 
 
 def enviar(titulo, texto, prioridad=3, tags=None):
@@ -15,8 +28,11 @@ def enviar(titulo, texto, prioridad=3, tags=None):
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
         return False
-    cuerpo = json.dumps({"topic": topic, "title": titulo, "message": texto, "priority": prioridad,
-                         "tags": tags or [], "click": PAGINA}).encode("utf-8")
+    msg = {"topic": topic, "title": titulo, "message": texto, "priority": prioridad, "tags": tags or [], "click": PAGINA}
+    dif = _entrega_diferida()
+    if dif:
+        msg["delay"] = str(dif)   # ntfy lo guarda y lo entrega a las 7:00 am
+    cuerpo = json.dumps(msg).encode("utf-8")
     try:
         req = urllib.request.Request("https://ntfy.sh/", data=cuerpo, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=15) as r:
