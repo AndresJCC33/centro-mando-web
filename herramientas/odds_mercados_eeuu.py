@@ -15,7 +15,13 @@ for dep, merc in PRUEBAS.items():
     if not evs:
         print(dep, "sin partidos")
         continue
-    ev = sorted(evs, key=lambda e: e["commence_time"])[0]
+    from datetime import datetime, timedelta, timezone
+    ahora = datetime.now(timezone.utc)
+    fut = [e for e in evs if datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) > ahora + timedelta(hours=6)]
+    if not fut:
+        print(dep, "sin partidos futuros")
+        continue
+    ev = sorted(fut, key=lambda e: e["commence_time"])[0]
     datos, info = P.api(f"/sports/{dep}/events/{ev['id']}/odds", clave, regions=P.REGIONES, markets=merc, oddsFormat="decimal")
     por = {}
     for b in datos.get("bookmakers", []):
