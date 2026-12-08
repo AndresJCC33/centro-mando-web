@@ -1113,6 +1113,35 @@
     sec.append(el('p', 'nota', notas.join(' ')));
     return sec;
   };
+  // otros mercados de fútbol: precio justo de Pinnacle contra la mejor casa (informativo)
+  const bloqueOtrosMercados = (g) => {
+    const m = g.mk_extra;
+    if (!m) return null;
+    const grupos = [['dc', 'Doble oportunidad'], ['btts', 'Ambos anotan'], ['corners', 'Córners'], ['tarjetas', 'Tarjetas']].filter(([k]) => (m[k] || []).length);
+    if (!grupos.length) return null;
+    const sec = el('section', 'an-forma an-otros');
+    sec.append(el('h4', '', 'Otros mercados: Pinnacle contra la mejor casa'));
+    const am = (d) => (d == null ? '—' : d >= 2 ? `+${Math.round((d - 1) * 100)}` : `-${Math.round(100 / (d - 1))}`);
+    for (const [k, nom] of grupos) {
+      const t = el('table', 'pj-tabla an-estad-t');
+      const th = el('tr');
+      for (const [h, cl] of [[nom, ''], ['Prob.', 'n'], ['Justa', 'n'], ['Mejor', 'n'], ['Valor', 'n']]) th.append(el('th', cl, h));
+      const thead = el('thead'); thead.append(th); t.append(thead);
+      const tb = el('tbody');
+      for (const f of m[k]) {
+        const tr = el('tr', f.ev != null && f.ev >= 0.03 ? 'an-valor-si' : '');
+        const tdM = el('td', 'n', f.mejor ? am(f.mejor) : '—');
+        if (f.mejor) tdM.append(el('small', 'an-casa', String(f.casa || '').replace(/\.ag$/, '')));
+        tr.append(el('td', '', f.sel), el('td', 'n', pct0(f.p)), el('td', 'n', am(f.justa)), tdM,
+          el('td', 'n ' + (f.ev == null ? '' : f.ev >= 0.03 ? 'pos' : f.ev < 0 ? 'neg' : ''), f.ev == null ? '—' : F.pcts(f.ev)));
+        tb.append(tr);
+      }
+      t.append(tb);
+      sec.append(t);
+    }
+    sec.append(el('p', 'nota', `Justa: Pinnacle sin su margen. Mejor: la casa que más paga (MyBookie, 1xBet, William Hill…). Verde: 3 % de valor o más. Solo informativo (sin récord ni pick todavía).${m.t ? ` Precios de ${m.t.slice(11, 16)}, una sola foto unas 3 horas antes del juego.` : ''}`));
+    return sec;
+  };
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
     const hora = g.sin_hora ? 'hora por confirmar' : hora_(g.inicio);
@@ -1142,6 +1171,8 @@
     if (fb) a.append(fb);
     const eb = bloqueEstad(g);
     if (eb) a.append(eb);
+    const om = bloqueOtrosMercados(g);
+    if (om) a.append(om);
     const grid = el('div', 'an-grid');
     // 1. quién gana
     const q = el('section', 'an-bloque');

@@ -409,6 +409,12 @@ def correr(ventana=None):
                creditos_restantes=creditos, avisos=avisos, ligas=ligas, picks=lista[:400])
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+    # otros mercados de fútbol (doble oportunidad, ambos anotan, córners, tarjetas): una vez por partido, 3 h antes
+    try:
+        import mercados_extra
+        mercados_extra.correr(clave, ligas, ahora)
+    except Exception as ex:  # noqa: BLE001
+        print("mercados extra:", type(ex).__name__, ex)
     print("créditos restantes:", creditos, "| ligas:", [(l["nombre"], len(l["partidos"])) for l in ligas],
           "| picks guardados:", len(lista), "| avisos:", avisos)
 

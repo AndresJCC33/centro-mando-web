@@ -807,3 +807,8 @@ body.con-logos .cancha-fondo::before { content: none; }
 .an-estad-t th:nth-child(2), .an-estad-t th:nth-child(3) { max-width: 7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .an-estad-t td:first-child { white-space: normal; }
 .an-estad-t td.n { white-space: nowrap; }
+.an-otros table + table { margin-top: 0.5rem; }
+.an-otros tr.an-valor-si td:first-child { color: #4ade80; font-weight: 700; }
+.an-otros .an-estad-t { table-layout: auto; }
+.an-otros .an-estad-t td, .an-otros .an-estad-t th { padding-left: 0.25rem; padding-right: 0.25rem; }
+.an-otros small.an-casa { display: block; font-size: 0.7rem; color: var(--tinta-suave); white-space: nowrap; }

@@ -904,6 +904,10 @@ def futbol(partidos, hoy):
     modelos = {}
     d = pd.Timestamp(hoy)
     cache_fd = {}
+    try:   # otros mercados de fútbol (precios.py → mercados_extra.py): por id de evento de The Odds API
+        MX = json.load(open(os.path.join(DATOS, "mercados_extra.json"), encoding="utf-8")).get("partidos", {})
+    except (OSError, ValueError):
+        MX = {}
 
     def bajar_fd(c):
         if c not in cache_fd:
@@ -1069,6 +1073,9 @@ def futbol(partidos, hoy):
         if cod:
             FD_USADAS.update(cod[5:].split("+") if cod.startswith("COPA:") else [cod])
         sal[-1]["res"] = ["F", l, v, p["inicio"][:10]]
+        mx_ = MX.get(p.get("id")) if p.get("id") else None
+        if mx_ and mx_.get("mercados"):
+            sal[-1]["mk_extra"] = dict(mx_["mercados"], t=mx_.get("t"))
         try:
             e_ = estadisticas(l, v, p["inicio"][:10])
             if e_:
