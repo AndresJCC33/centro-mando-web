@@ -18,12 +18,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.3206,
-"clv": -0.0061,
+"p_cierre": 0.3204,
+"clv": -0.0068,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T12:51-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -43,12 +43,12 @@
 "ventaja": 0.0456,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2806,
-"clv": 0.0104,
+"p_cierre": 0.2795,
+"clv": 0.0065,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T12:51-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -68,12 +68,12 @@
 "ventaja": 0.0355,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2602,
-"clv": 0.1056,
+"p_cierre": 0.2595,
+"clv": 0.0328,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T12:51-04:00"
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -126,6 +126,30 @@
 "foto_cierre": "2026-12-08T10:45-04:00"
 },
 {
+"id": "8742d72bd33f03a724809542a766f7d4|Real Betis",
+"evento": "8742d72bd33f03a724809542a766f7d4",
+"deporte_api": "soccer_uefa_champs_league",
+"liga": "Champions League",
+"deporte": "Fútbol",
+"fecha": "2026-12-09",
+"inicio": "2026-12-09T13:45-04:00",
+"partido": "Real Betis vs Como",
+"seleccion": "Real Betis",
+"clave": "Real Betis",
+"cuota": 175,
+"cuota_dec": 2.75,
+"casa": "1xBet",
+"p_justa": 0.3774,
+"ventaja": 0.0378,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-08T12:51-04:00",
+"p_cierre": 0.3774,
+"clv": 0.0378,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "ccff338277b780f655e21df475c466bc|Hofstra Pride",
 "evento": "ccff338277b780f655e21df475c466bc",
 "deporte_api": "basketball_ncaab",
@@ -168,12 +192,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.275,
-"clv": 0.0835,
+"p_cierre": 0.2753,
+"clv": 0.0847,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T12:51-04:00"
 },
 {
 "id": "c37eddcccf96c6e365db48d92361243e|Aston Villa",
@@ -193,12 +217,12 @@
 "ventaja": 0.0385,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T13:39-04:00",
-"p_cierre": 0.2638,
-"clv": 0.0159,
+"p_cierre": 0.2624,
+"clv": 0.0105,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T10:45-04:00"
+"foto_cierre": "2026-12-08T12:51-04:00"
 },
 {
 "id": "c9c3058395e023c35505d79c505f7c23|Sporting Lisbon",
@@ -218,11 +242,12 @@
 "ventaja": 0.0606,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.1632,
-"clv": 0.0606,
+"p_cierre": 0.1689,
+"clv": 0.0977,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-08T12:51-04:00"
 },
 {
 "id": "afc6d69dfe736e86d3cab235f91c2c27|RB Leipzig",
@@ -242,11 +267,12 @@
 "ventaja": 0.0339,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T10:45-04:00",
-"p_cierre": 0.3041,
-"clv": 0.0339,
+"p_cierre": 0.2927,
+"clv": -0.0048,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-08T12:51-04:00"
 },
 {
 "id": "3bda297b51104eabf24efdd5e7760345|Birmingham City",
