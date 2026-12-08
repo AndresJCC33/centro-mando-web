@@ -62,6 +62,14 @@ def aviso_caida(h, razon):
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:] == ["simulacro"]:   # los tres tipos de aviso con un juego inventado, marcados como prueba
+        h = {"deporte": "Fútbol", "local": "Equipo A", "visita": "Equipo B", "inicio": "2026-12-08T15:00-04:00",
+             "apuesta": "Equipo A", "cuota": 1.62, "casa": "Casa de prueba", "ev": 0.05, "p": 0.65}
+        print("pick:", aviso_pick(dict(h, cat="verde"), prueba=True))
+        print("ctf:", aviso_pick(dict(h, cat="dale", apuesta="Equipo B", cuota=2.40, ev=0.045, p=0.44), prueba=True))
+        print("caída:", aviso_caida(dict(h, cat="dale", apuesta="Equipo B", cuota=2.40, local="PRUEBA · Equipo A"),
+                                     "la mejor cuota bajó de 2.40 a 2.25: el valor quedó en +0,9 % (hace falta 3 %)"))
+        sys.exit(0)
     if sys.argv[1:] == ["ejemplo"]:   # así se ve un aviso de Pick CTF, con un juego de ahora (marcado como prueba)
         d = json.load(open(os.path.join(os.path.dirname(__file__), "..", "datos", "pick_dale.json"), encoding="utf-8"))
         h = next((x for x in d.get("ahora", []) if x.get("cat") in ("oro", "dale")), None) or (d.get("ahora") or [None])[0]
