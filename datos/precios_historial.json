@@ -1,6 +1,78 @@
 {
 "picks": [
 {
+"id": "6fb96e16be971464e556f512e0941572|Wolverhampton Wanderers",
+"evento": "6fb96e16be971464e556f512e0941572",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-12",
+"inicio": "2026-12-12T11:00-04:00",
+"partido": "Wolverhampton Wanderers vs Millwall",
+"seleccion": "Wolverhampton Wanderers",
+"clave": "Wolverhampton Wanderers",
+"cuota": -179,
+"cuota_dec": 1.56,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.6738,
+"ventaja": 0.0512,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-08T16:31-04:00",
+"p_cierre": 0.6738,
+"clv": 0.0512,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "7fd23ab13f7ad1d3f392e42c97dc0049|Queens Park Rangers",
+"evento": "7fd23ab13f7ad1d3f392e42c97dc0049",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-12",
+"inicio": "2026-12-12T08:30-04:00",
+"partido": "Queens Park Rangers vs Watford",
+"seleccion": "Queens Park Rangers",
+"clave": "Queens Park Rangers",
+"cuota": -164,
+"cuota_dec": 1.61,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.6466,
+"ventaja": 0.041,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-08T16:31-04:00",
+"p_cierre": 0.6466,
+"clv": 0.041,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "b33fa812848bb6e14c4524862fbeb6c0|Bolton Wanderers",
+"evento": "b33fa812848bb6e14c4524862fbeb6c0",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-11",
+"inicio": "2026-12-11T16:00-04:00",
+"partido": "Bolton Wanderers vs Wrexham AFC",
+"seleccion": "Bolton Wanderers",
+"clave": "Bolton Wanderers",
+"cuota": 195,
+"cuota_dec": 2.95,
+"casa": "Nordic Bet",
+"p_justa": 0.3636,
+"ventaja": 0.0726,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-08T16:31-04:00",
+"p_cierre": 0.3636,
+"clv": 0.0726,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "90941f0ac4b961cf3e119d5dce65ccfa|Real Madrid",
 "evento": "90941f0ac4b961cf3e119d5dce65ccfa",
 "deporte_api": "soccer_uefa_champs_league",
@@ -18,12 +90,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.3084,
-"clv": -0.044,
+"p_cierre": 0.3078,
+"clv": -0.0458,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T15:50-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -43,12 +115,12 @@
 "ventaja": 0.0456,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2796,
-"clv": 0.0068,
+"p_cierre": 0.2791,
+"clv": 0.005,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T15:50-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -68,12 +140,12 @@
 "ventaja": 0.0355,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2601,
-"clv": 0.0352,
+"p_cierre": 0.26,
+"clv": 0.0348,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T15:50-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "a0b196dc9126e2ff5b24e07f0b7cbad1|Bodø/Glimt",
@@ -93,12 +165,12 @@
 "ventaja": 0.0362,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T14:38-04:00",
-"p_cierre": 0.3598,
-"clv": 0.0362,
+"p_cierre": 0.3588,
+"clv": 0.0333,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T15:50-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "035ff956c73ea2a9700fef5aaa880268|Borussia Dortmund",
@@ -118,11 +190,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T15:50-04:00",
-"p_cierre": 0.3911,
-"clv": 0.0324,
+"p_cierre": 0.3898,
+"clv": 0.0291,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -147,7 +220,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T15:50-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -172,7 +245,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T15:50-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "de1026d5bb95fdd396613d0fd3d06826|Portsmouth",
@@ -192,12 +265,12 @@
 "ventaja": 0.0341,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T13:35-04:00",
-"p_cierre": 0.4133,
-"clv": -0.0081,
+"p_cierre": 0.4134,
+"clv": -0.0078,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T15:50-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "8742d72bd33f03a724809542a766f7d4|Real Betis",
@@ -217,12 +290,12 @@
 "ventaja": 0.0378,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T12:51-04:00",
-"p_cierre": 0.3774,
-"clv": 0.0378,
+"p_cierre": 0.3785,
+"clv": 0.0409,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T15:50-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "ccff338277b780f655e21df475c466bc|Hofstra Pride",
@@ -242,12 +315,12 @@
 "ventaja": 0.0536,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T22:42-04:00",
-"p_cierre": 0.341,
-"clv": 0.1765,
+"p_cierre": 0.336,
+"clv": 0.1592,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-08T13:35-04:00"
+"foto_cierre": "2026-12-08T16:31-04:00"
 },
 {
 "id": "9aeb221243f84003c1857479e76c7c09|Draw",
