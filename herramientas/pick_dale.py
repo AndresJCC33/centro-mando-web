@@ -297,6 +297,15 @@ def correr(ahora=None):
                 h["por_que"] = c["por_que"] + [f"Apareció con la línea en {h['meta']['linea']:g}; ahora está en {c['meta']['linea']:g}. El récord cuenta {h['meta']['linea']:g}."]
         else:
             hist[c["id"]] = dict(c, primero=ult, ultimo=ult, estado="vivo", resultado="PENDIENTE")
+        # aviso al teléfono (ntfy) la primera vez que sale un Pick dorado o un Pick CTF
+        hh = hist[c["id"]]
+        if hh.get("cat") in ("oro", "dale") and not hh.get("avisado") and hh.get("estado") == "vivo":
+            try:
+                import avisar
+                if avisar.aviso_pick(hh):
+                    hh["avisado"] = t
+            except Exception as e:  # noqa: BLE001
+                print("aviso:", type(e).__name__, e)
     # lo que dejó de cumplir antes de empezar: se retira (no cuenta en el récord), diciendo por qué
     HIST_ACTUAL.clear()
     HIST_ACTUAL.update(hist)
