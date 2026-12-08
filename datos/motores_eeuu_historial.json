@@ -157,11 +157,11 @@
 "partido": "Alabama Crimson Tide @ Houston Cougars",
 "k_local": 248,
 "k_visita": 333,
-"p_motor": 0.8694,
+"p_motor": 0.8683,
 "p_mercado": 0.8654,
 "p_final": 0.8654,
-"pts_local": 86.4,
-"pts_visita": 74.0,
+"pts_local": 86.5,
+"pts_visita": 74.1,
 "marcador": null,
 "gano_local": null
 },
@@ -172,7 +172,7 @@
 "partido": "Evansville Purple Aces @ Ball State Cardinals",
 "k_local": 2050,
 "k_visita": 339,
-"p_motor": 0.6276,
+"p_motor": 0.6269,
 "p_mercado": 0.5778,
 "p_final": 0.5778,
 "pts_local": 71.2,
@@ -187,11 +187,11 @@
 "partido": "Belmont Bruins @ UAB Blazers",
 "k_local": 5,
 "k_visita": 2057,
-"p_motor": 0.5661,
+"p_motor": 0.5645,
 "p_mercado": 0.6845,
 "p_final": 0.6845,
 "pts_local": 76.1,
-"pts_visita": 74.2,
+"pts_visita": 74.3,
 "marcador": null,
 "gano_local": null
 },
@@ -217,11 +217,11 @@
 "partido": "Fairfield Stags @ Providence Friars",
 "k_local": 2507,
 "k_visita": 2217,
-"p_motor": 0.8448,
+"p_motor": 0.846,
 "p_mercado": null,
-"p_final": 0.8448,
-"pts_local": 74.6,
-"pts_visita": 63.4,
+"p_final": 0.846,
+"pts_local": 74.7,
+"pts_visita": 63.5,
 "marcador": null,
 "gano_local": null
 },
@@ -232,11 +232,11 @@
 "partido": "Hampton Pirates @ Wake Forest Demon Deacons",
 "k_local": 154,
 "k_visita": 2261,
-"p_motor": 0.9557,
+"p_motor": 0.9574,
 "p_mercado": null,
-"p_final": 0.9557,
-"pts_local": 77.6,
-"pts_visita": 58.6,
+"p_final": 0.9574,
+"pts_local": 77.7,
+"pts_visita": 58.5,
 "marcador": null,
 "gano_local": null
 },
@@ -247,11 +247,11 @@
 "partido": "Illinois Fighting Illini @ Minnesota Golden Gophers",
 "k_local": 135,
 "k_visita": 356,
-"p_motor": 0.2762,
+"p_motor": 0.2723,
 "p_mercado": 0.1417,
 "p_final": 0.1417,
-"pts_local": 78.3,
-"pts_visita": 85.0,
+"pts_local": 78.1,
+"pts_visita": 84.9,
 "marcador": null,
 "gano_local": null
 },
@@ -262,11 +262,11 @@
 "partido": "La Salle Explorers @ Monmouth Hawks",
 "k_local": 2405,
 "k_visita": 2325,
-"p_motor": 0.6646,
+"p_motor": 0.6627,
 "p_mercado": 0.4714,
 "p_final": 0.4714,
-"pts_local": 77.2,
-"pts_visita": 72.4,
+"pts_local": 77.0,
+"pts_visita": 72.3,
 "marcador": null,
 "gano_local": null
 },
@@ -277,10 +277,10 @@
 "partido": "Omaha Mavericks @ Texas Tech Red Raiders",
 "k_local": 2641,
 "k_visita": 2437,
-"p_motor": 0.9493,
+"p_motor": 0.949,
 "p_mercado": null,
-"p_final": 0.9493,
-"pts_local": 76.3,
+"p_final": 0.949,
+"pts_local": 76.2,
 "pts_visita": 58.1,
 "marcador": null,
 "gano_local": null
@@ -292,11 +292,11 @@
 "partido": "Green Bay Phoenix @ Bradley Braves",
 "k_local": 71,
 "k_visita": 2739,
-"p_motor": 0.5389,
+"p_motor": 0.5375,
 "p_mercado": 0.5219,
 "p_final": 0.5219,
-"pts_local": 66.2,
-"pts_visita": 65.0,
+"pts_local": 66.0,
+"pts_visita": 64.9,
 "marcador": null,
 "gano_local": null
 },
@@ -307,7 +307,7 @@
 "partido": "Milwaukee Panthers @ South Dakota St Jackrabbits",
 "k_local": 2571,
 "k_visita": 270,
-"p_motor": 0.7945,
+"p_motor": 0.7947,
 "p_mercado": 0.6928,
 "p_final": 0.6928,
 "pts_local": 79.9,
@@ -322,11 +322,11 @@
 "partido": "Nebraska Cornhuskers @ Penn State Nittany Lions",
 "k_local": 213,
 "k_visita": 158,
-"p_motor": 0.2763,
+"p_motor": 0.2815,
 "p_mercado": 0.2266,
 "p_final": 0.2266,
 "pts_local": 73.1,
-"pts_visita": 79.7,
+"pts_visita": 79.5,
 "marcador": null,
 "gano_local": null
 },
@@ -337,11 +337,11 @@
 "partido": "UTSA Roadrunners @ SMU Mustangs",
 "k_local": 2567,
 "k_visita": 2636,
-"p_motor": 0.9578,
+"p_motor": 0.9576,
 "p_mercado": null,
-"p_final": 0.9578,
-"pts_local": 90.7,
-"pts_visita": 71.3,
+"p_final": 0.9576,
+"pts_local": 90.8,
+"pts_visita": 71.5,
 "marcador": null,
 "gano_local": null
 },
@@ -352,11 +352,11 @@
 "partido": "Oakland Golden Grizzlies @ Arkansas Razorbacks",
 "k_local": 8,
 "k_visita": 2473,
-"p_motor": 0.9469,
+"p_motor": 0.9488,
 "p_mercado": null,
-"p_final": 0.9469,
+"p_final": 0.9488,
 "pts_local": 89.9,
-"pts_visita": 71.9,
+"pts_visita": 71.7,
 "marcador": null,
 "gano_local": null
 },
@@ -367,10 +367,10 @@
 "partido": "Georgia Bulldogs @ Duke Blue Devils",
 "k_local": 150,
 "k_visita": 61,
-"p_motor": 0.7994,
+"p_motor": 0.8012,
 "p_mercado": 0.8659,
 "p_final": 0.8659,
-"pts_local": 83.4,
+"pts_local": 83.5,
 "pts_visita": 74.1,
 "marcador": null,
 "gano_local": null
@@ -397,11 +397,11 @@
 "partido": "South Dakota Coyotes @ Montana Grizzlies",
 "k_local": 149,
 "k_visita": 233,
-"p_motor": 0.7902,
+"p_motor": 0.7911,
 "p_mercado": 0.6078,
 "p_final": 0.6078,
 "pts_local": 75.9,
-"pts_visita": 67.1,
+"pts_visita": 67.0,
 "marcador": null,
 "gano_local": null
 },
@@ -412,10 +412,10 @@
 "partido": "Purdue Boilermakers @ Wisconsin Badgers",
 "k_local": 275,
 "k_visita": 2509,
-"p_motor": 0.577,
+"p_motor": 0.5839,
 "p_mercado": 0.573,
 "p_final": 0.573,
-"pts_local": 73.7,
+"pts_local": 73.9,
 "pts_visita": 71.6,
 "marcador": null,
 "gano_local": null
@@ -427,10 +427,10 @@
 "partido": "USC Trojans @ San Diego Toreros",
 "k_local": 301,
 "k_visita": 30,
-"p_motor": 0.3327,
+"p_motor": 0.3306,
 "p_mercado": 0.1494,
 "p_final": 0.1494,
-"pts_local": 74.9,
+"pts_local": 74.7,
 "pts_visita": 79.6,
 "marcador": null,
 "gano_local": null
@@ -442,9 +442,9 @@
 "partido": "Mercer Bears @ Arizona St Sun Devils",
 "k_local": 9,
 "k_visita": 2382,
-"p_motor": 0.8037,
+"p_motor": 0.8053,
 "p_mercado": null,
-"p_final": 0.8037,
+"p_final": 0.8053,
 "pts_local": 83.3,
 "pts_visita": 73.8,
 "marcador": null,
@@ -457,11 +457,11 @@
 "partido": "Southern Utah Thunderbirds @ Washington Huskies",
 "k_local": 264,
 "k_visita": 253,
-"p_motor": 0.8868,
+"p_motor": 0.8879,
 "p_mercado": null,
-"p_final": 0.8868,
+"p_final": 0.8879,
 "pts_local": 83.4,
-"pts_visita": 69.9,
+"pts_visita": 69.8,
 "marcador": null,
 "gano_local": null
 },
@@ -552,8 +552,8 @@
 "p_final": 0.5408,
 "pts_local": 73.7,
 "pts_visita": 70.1,
-"marcador": null,
-"gano_local": null
+"marcador": "71-91",
+"gano_local": false
 },
 {
 "id": "NCAAB|145|2729|2026-12-07",
@@ -567,8 +567,8 @@
 "p_final": 0.9056,
 "pts_local": 83.9,
 "pts_visita": 69.2,
-"marcador": null,
-"gano_local": null
+"marcador": "93-72",
+"gano_local": true
 },
 {
 "id": "NCAAB|344|2010|2026-12-07",
@@ -582,8 +582,8 @@
 "p_final": 0.8384,
 "pts_local": 80.1,
 "pts_visita": 68.9,
-"marcador": null,
-"gano_local": null
+"marcador": "89-57",
+"gano_local": true
 },
 {
 "id": "NCAAB|2154|2385|2026-12-07",
@@ -597,8 +597,8 @@
 "p_final": 0.467,
 "pts_local": 64.2,
 "pts_visita": 63.4,
-"marcador": null,
-"gano_local": null
+"marcador": "87-89",
+"gano_local": false
 },
 {
 "id": "NCAAB|2320|2837|2026-12-07",
@@ -612,8 +612,8 @@
 "p_final": 0.8572,
 "pts_local": 84.8,
 "pts_visita": 71.7,
-"marcador": null,
-"gano_local": null
+"marcador": "90-74",
+"gano_local": true
 },
 {
 "id": "NCAAB|2230|161|2026-12-07",
@@ -627,8 +627,8 @@
 "p_final": 0.8208,
 "pts_local": 73.6,
 "pts_visita": 63.2,
-"marcador": null,
-"gano_local": null
+"marcador": "89-88",
+"gano_local": true
 },
 {
 "id": "NCAAB|2545|2277|2026-12-07",
@@ -642,8 +642,8 @@
 "p_final": 0.4986,
 "pts_local": 71.4,
 "pts_visita": 73.3,
-"marcador": null,
-"gano_local": null
+"marcador": "84-77",
+"gano_local": true
 },
 {
 "id": "NCAAB|322|219|2026-12-07",
@@ -657,8 +657,8 @@
 "p_final": 0.3498,
 "pts_local": 77.7,
 "pts_visita": 78.7,
-"marcador": null,
-"gano_local": null
+"marcador": "75-82",
+"gano_local": false
 },
 {
 "id": "NCAAB|2550|2885|2026-12-07",
@@ -672,8 +672,8 @@
 "p_final": 0.9731,
 "pts_local": 77.3,
 "pts_visita": 55.8,
-"marcador": null,
-"gano_local": null
+"marcador": "70-33",
+"gano_local": true
 },
 {
 "id": "NCAAB|2670|2428|2026-12-07",
@@ -687,8 +687,8 @@
 "p_final": 0.9444,
 "pts_local": 81.7,
 "pts_visita": 63.6,
-"marcador": null,
-"gano_local": null
+"marcador": "93-63",
+"gano_local": true
 },
 {
 "id": "NCAAB|2351|526|2026-12-07",
@@ -702,8 +702,8 @@
 "p_final": 0.7421,
 "pts_local": 76.6,
 "pts_visita": 73.6,
-"marcador": null,
-"gano_local": null
+"marcador": "73-69",
+"gano_local": true
 },
 {
 "id": "NCAAB|2377|2916|2026-12-07",
@@ -717,8 +717,8 @@
 "p_final": 0.9203,
 "pts_local": 86.3,
 "pts_visita": 70.5,
-"marcador": null,
-"gano_local": null
+"marcador": "70-64",
+"gano_local": true
 },
 {
 "id": "NCAAB|2443|357|2026-12-07",
@@ -732,8 +732,8 @@
 "p_final": 0.363,
 "pts_local": 72.5,
 "pts_visita": 78.0,
-"marcador": null,
-"gano_local": null
+"marcador": "77-86",
+"gano_local": false
 },
 {
 "id": "NCAAB|201|2011|2026-12-07",
@@ -747,8 +747,8 @@
 "p_final": 0.9046,
 "pts_local": 77.7,
 "pts_visita": 63.1,
-"marcador": null,
-"gano_local": null
+"marcador": "86-45",
+"gano_local": true
 },
 {
 "id": "NFL|ATL|DET|2026-12-06",
