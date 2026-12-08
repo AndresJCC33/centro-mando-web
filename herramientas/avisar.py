@@ -7,7 +7,7 @@ import json
 import os
 import urllib.request
 
-PAGINA = "https://andresjcc33.github.io/#picks"
+PAGINA = "https://andresjcc33.github.io/centro-mando-web/#picks"
 
 
 def enviar(titulo, texto, prioridad=3, tags=None):
