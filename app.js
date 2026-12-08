@@ -1117,7 +1117,9 @@
   const bloqueOtrosMercados = (g) => {
     const m = g.mk_extra;
     if (!m) return null;
-    const grupos = [['dc', 'Doble oportunidad'], ['btts', 'Ambos anotan'], ['corners', 'Córners'], ['tarjetas', 'Tarjetas']].filter(([k]) => (m[k] || []).length);
+    const grupos = [['dc', 'Doble oportunidad'], ['btts', 'Ambos anotan'], ['corners', 'Córners'], ['tarjetas', 'Tarjetas'],
+      ['tt', 'Total por equipo'], ['h1tot', 'Total 1.ª mitad'], ['h1hcp', 'Hándicap 1.ª mitad'], ['p1tot', 'Total 1.er periodo'], ['p1ml', 'Ganador 1.er periodo']]
+      .filter(([k]) => (m[k] || []).length);
     if (!grupos.length) return null;
     const sec = el('section', 'an-forma an-otros');
     sec.append(el('h4', '', 'Otros mercados: Pinnacle contra la mejor casa'));
@@ -1139,7 +1141,7 @@
       t.append(tb);
       sec.append(t);
     }
-    sec.append(el('p', 'nota', `Justa: Pinnacle sin su margen. Mejor: la casa que más paga (MyBookie, 1xBet, William Hill…). Verde: 3 % de valor o más. Solo informativo (sin récord ni pick todavía).${m.t ? ` Precios de ${m.t.slice(11, 16)}, una sola foto unas 3 horas antes del juego.` : ''}`));
+    sec.append(el('p', 'nota', `Justa: Pinnacle sin su margen. Mejor: la casa que más paga (MyBookie, 1xBet, Bovada, BetOnline…; algunas de EE. UU. solo aceptan clientes de allá). Verde: 3 % de valor o más. Solo informativo (sin récord ni pick todavía).${m.t ? ` Precios de ${m.t.slice(11, 16)}, una sola foto unas 3 horas antes del juego.` : ''}`));
     return sec;
   };
   const tarjetaAnalisis = (g) => {

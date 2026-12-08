@@ -13,6 +13,10 @@ import precios as P
 
 SALIDA = os.path.join(P.DATOS, "mercados_extra.json")
 MERCADOS = "double_chance,btts,alternate_totals_corners,alternate_totals_cards"
+# 7-dic: NFL y NHL. Pinnacle (región eu) da el precio justo; las casas que los tienen son de EE. UU. (región us):
+# se piden las dos regiones (cuesta mercados × 2). NBA queda fuera: Pinnacle no da mitades ni cuartos.
+EEUU = {"NFL": "team_totals,totals_h1,spreads_h1", "NHL": "totals_p1,h2h_p1"}
+REGIONES_EEUU = "eu,us"
 HORAS = 3.0
 TOPE_DIA = 250          # créditos por día como máximo para esto
 LINEAS = 3              # líneas de córners y tarjetas que se guardan (las más parejas según Pinnacle)
@@ -97,6 +101,72 @@ def analizar(ev, local, visita, p1x2=None):
     return sal or None
 
 
+def analizar_eeuu(ev, local, visita):
+    """Total por equipo, total y hándicap de 1.ª mitad (NFL), total y ganador del 1.er periodo (NHL)."""
+    libros = ev.get("bookmakers", [])
+    pin = next((b for b in libros if b["key"] == P.SHARP), None)
+    if not pin:
+        return None
+    blandas = [b for b in libros if b["key"] not in P.NO_BLANDAS]
+
+    def mk(b, key):
+        return next((m for m in b.get("markets", []) if m["key"] == key), None)
+    sal = {}
+    # totales (1.ª mitad / 1.er periodo): alta/baja por línea
+    for key, nombre, txt in (("totals_h1", "h1tot", "1.ª mitad"), ("totals_p1", "p1tot", "1.er periodo")):
+        m = mk(pin, key)
+        if not m:
+            continue
+        por = {}
+        for o in m["outcomes"]:
+            por.setdefault(o.get("point"), {})[o["name"]] = o["price"]
+        filas = []
+        for ln, d in por.items():
+            if ln is None or "Over" not in d or "Under" not in d:
+                continue
+            pj = _justas(d)
+            for lado, t in (("Over", "Más de"), ("Under", "Menos de")):
+                ofertas = [(x["price"], b["title"]) for b in blandas if (mb := mk(b, key)) for x in mb["outcomes"]
+                           if x["name"] == lado and x.get("point") == ln]
+                filas.append(dict(_fila(f"{t} {ln:g} ({txt})", pj[lado], ofertas, d[lado]), linea=ln))
+        if filas:
+            sal[nombre] = filas
+    # total por equipo
+    m = mk(pin, "team_totals")
+    if m:
+        por = {}
+        for o in m["outcomes"]:
+            por.setdefault((o.get("description"), o.get("point")), {})[o["name"]] = o["price"]
+        filas = []
+        for (eq, ln), d in por.items():
+            if ln is None or "Over" not in d or "Under" not in d:
+                continue
+            pj = _justas(d)
+            for lado, t in (("Over", "más de"), ("Under", "menos de")):
+                ofertas = [(x["price"], b["title"]) for b in blandas if (mb := mk(b, "team_totals")) for x in mb["outcomes"]
+                           if x["name"] == lado and x.get("point") == ln and x.get("description") == eq]
+                filas.append(dict(_fila(f"{eq}: {t} {ln:g}", pj[lado], ofertas, d[lado]), linea=ln))
+        if filas:
+            sal["tt"] = filas
+    # hándicap de 1.ª mitad y ganador del 1.er periodo
+    for key, nombre, txt in (("spreads_h1", "h1hcp", "1.ª mitad"), ("h2h_p1", "p1ml", "1.er periodo")):
+        m = mk(pin, key)
+        if not m:
+            continue
+        pj = _justas({(o["name"], o.get("point")): o["price"] for o in m["outcomes"]})
+        if not pj:
+            continue
+        filas = []
+        for o in m["outcomes"]:
+            n, pt = o["name"], o.get("point")
+            ofertas = [(x["price"], b["title"]) for b in blandas if (mb := mk(b, key)) for x in mb["outcomes"]
+                       if x["name"] == n and x.get("point") == pt]
+            sel = ("Empate" if n == "Draw" else n) + (f" {pt:+g}" if pt is not None else "") + f" ({txt})"
+            filas.append(_fila(sel, pj[(n, pt)], ofertas, o["price"]))
+        sal[nombre] = filas
+    return sal or None
+
+
 def correr(clave, ligas, ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     doc = P.leer(SALIDA, {"partidos": {}})
@@ -106,8 +176,9 @@ def correr(clave, ligas, ahora=None):
     gastado = doc.get("gastado", {}).get(hoy, 0) if isinstance(doc.get("gastado"), dict) else 0
     restantes = None
     for l in ligas:
-        if l.get("deporte") != "Fútbol":
+        if l.get("deporte") != "Fútbol" and l.get("deporte") not in EEUU:
             continue
+        futbol = l.get("deporte") == "Fútbol"
         for p in l.get("partidos", []):
             ini = datetime.fromisoformat(p["inicio"])
             if p.get("id") in ps or not (ahora < ini <= ahora + timedelta(hours=HORAS)):
@@ -116,8 +187,9 @@ def correr(clave, ligas, ahora=None):
                 print("mercados extra: tope diario alcanzado")
                 break
             try:
-                ev, info = P.api(f"/sports/{l['clave']}/events/{p['id']}/odds", clave, regions=P.REGIONES,
-                                 markets=MERCADOS, oddsFormat="decimal")
+                ev, info = P.api(f"/sports/{l['clave']}/events/{p['id']}/odds", clave,
+                                 regions=P.REGIONES if futbol else REGIONES_EEUU,
+                                 markets=MERCADOS if futbol else EEUU[l["deporte"]], oddsFormat="decimal")
             except Exception as e:  # noqa: BLE001
                 print("mercados extra:", p.get("local"), type(e).__name__, e)
                 continue
@@ -125,8 +197,9 @@ def correr(clave, ligas, ahora=None):
             restantes = info.get("x-requests-remaining")
             ld = {x.get("clave"): x.get("p") for x in p.get("lados", [])}
             p1x2 = (ld.get(p["local"]), ld.get("Draw"), ld.get(p["visita"]))
-            a = analizar(ev, p["local"], p["visita"], p1x2 if None not in p1x2 else None)
-            ps[p["id"]] = {"local": p["local"], "visita": p["visita"], "inicio": p["inicio"],
+            a = (analizar(ev, p["local"], p["visita"], p1x2 if None not in p1x2 else None) if futbol
+                 else analizar_eeuu(ev, p["local"], p["visita"]))
+            ps[p["id"]] = {"local": p["local"], "visita": p["visita"], "inicio": p["inicio"], "deporte": l.get("deporte"),
                            "t": ahora.astimezone(P.CARACAS).isoformat(timespec="minutes"), "mercados": a or {}}
             if restantes is not None and float(restantes) < P.RESERVA_CREDITOS:
                 break

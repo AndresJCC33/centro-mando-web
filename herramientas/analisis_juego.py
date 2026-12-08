@@ -1508,6 +1508,24 @@ def poner_forma(juegos, hoy):
     return n
 
 
+def poner_mercados_extra(juegos):
+    """NFL y NHL: otros mercados (total por equipo, 1.ª mitad, 1.er periodo) de mercados_extra.json, por nombres y fecha."""
+    try:
+        MX = json.load(open(os.path.join(DATOS, "mercados_extra.json"), encoding="utf-8")).get("partidos", {})
+    except (OSError, ValueError):
+        return 0
+    idx = {(v.get("local"), v.get("visita"), str(v.get("inicio"))[:10]): v for v in MX.values() if v.get("deporte") in ("NFL", "NHL")}
+    n = 0
+    for g in juegos:
+        if g["deporte"] not in ("NFL", "NHL") or g.get("mk_extra"):
+            continue
+        v = idx.get((g["local"], g["visita"], g["inicio"][:10]))
+        if v and v.get("mercados"):
+            g["mk_extra"] = dict(v["mercados"], t=v.get("t"))
+            n += 1
+    return n
+
+
 def poner_rachas(juegos):
     """Rachas de 5 o más (señal adicional del análisis, no un filtro): victorias o derrotas seguidas y, en fútbol, también
     partidos sin perder o sin ganar. Solo con juegos anteriores al partido. Devuelve cuántas tarjetas tienen alguna."""
@@ -1636,6 +1654,10 @@ def correr():
         print("rachas de 5 o más:", n_rachas, "juegos")
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"rachas: {type(e).__name__}: {e}")
+    try:
+        print("otros mercados NFL/NHL:", poner_mercados_extra(juegos), "juegos")
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"otros mercados: {type(e).__name__}: {e}")
     try:
         print("últimos 5 y enfrentamientos:", poner_forma(juegos, hoy), "juegos")
     except Exception as e:  # noqa: BLE001
