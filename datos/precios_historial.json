@@ -18,12 +18,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.3152,
-"clv": -0.0229,
+"p_cierre": 0.3203,
+"clv": -0.0071,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -43,12 +43,12 @@
 "ventaja": 0.0456,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2874,
-"clv": 0.0349,
+"p_cierre": 0.286,
+"clv": 0.0299,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -68,12 +68,12 @@
 "ventaja": 0.0496,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2369,
-"clv": 0.0066,
+"p_cierre": 0.2402,
+"clv": 0.0206,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -93,12 +93,12 @@
 "ventaja": 0.0664,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-05T16:28-04:00",
-"p_cierre": 0.3751,
-"clv": 0.1065,
+"p_cierre": 0.3829,
+"clv": 0.1296,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "ccff338277b780f655e21df475c466bc|Hofstra Pride",
@@ -168,12 +168,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2687,
-"clv": 0.0587,
+"p_cierre": 0.2763,
+"clv": 0.0886,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "c37eddcccf96c6e365db48d92361243e|Aston Villa",
@@ -193,12 +193,12 @@
 "ventaja": 0.0385,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T13:39-04:00",
-"p_cierre": 0.2634,
-"clv": 0.0144,
+"p_cierre": 0.2652,
+"clv": 0.0213,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
@@ -218,12 +218,12 @@
 "ventaja": 0.0942,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-05T09:54-04:00",
-"p_cierre": 0.1994,
-"clv": -0.0028,
+"p_cierre": 0.1766,
+"clv": -0.1168,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "cfcc80c16b9b15c3e694cf8468b177b0|West Bromwich Albion",
@@ -243,12 +243,12 @@
 "ventaja": 0.0547,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-05T13:28-04:00",
-"p_cierre": 0.5968,
-"clv": 0.0802,
+"p_cierre": 0.6061,
+"clv": 0.097,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "3b759854643eef665dffbb113e1cd755|Draw",
@@ -268,12 +268,12 @@
 "ventaja": 0.0315,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2819,
-"clv": 0.0148,
+"p_cierre": 0.2822,
+"clv": 0.0159,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "ba59a38c920baa3a944056d346f645ba|Mantova",
@@ -293,12 +293,12 @@
 "ventaja": 0.0846,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-05T13:28-04:00",
-"p_cierre": 0.4567,
-"clv": 0.0961,
+"p_cierre": 0.461,
+"clv": 0.1064,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T23:46-04:00"
+"foto_cierre": "2026-12-08T07:39-04:00"
 },
 {
 "id": "940d19d7badf9ce2d7ed05d9a8554024|Indiana Pacers",
