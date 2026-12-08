@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -43,12 +43,12 @@
 "ventaja": 0.0456,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2904,
-"clv": 0.0457,
+"p_cierre": 0.2874,
+"clv": 0.0349,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -68,12 +68,12 @@
 "ventaja": 0.0496,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2367,
-"clv": 0.0057,
+"p_cierre": 0.2369,
+"clv": 0.0066,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -93,12 +93,12 @@
 "ventaja": 0.0664,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-05T16:28-04:00",
-"p_cierre": 0.3747,
-"clv": 0.1054,
+"p_cierre": 0.3752,
+"clv": 0.1068,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -123,7 +123,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
+},
+{
+"id": "ccff338277b780f655e21df475c466bc|Hofstra Pride",
+"evento": "ccff338277b780f655e21df475c466bc",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-08",
+"inicio": "2026-12-08T20:00-04:00",
+"partido": "Columbia Lions vs Hofstra Pride",
+"seleccion": "Hofstra Pride",
+"clave": "Hofstra Pride",
+"cuota": 245,
+"cuota_dec": 3.45,
+"casa": "Unibet (NL)",
+"p_justa": 0.3054,
+"ventaja": 0.0536,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-07T22:42-04:00",
+"p_cierre": 0.3054,
+"clv": 0.0536,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "9aeb221243f84003c1857479e76c7c09|Draw",
@@ -143,12 +167,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.268,
-"clv": 0.0559,
+"p_cierre": 0.2686,
+"clv": 0.0583,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "c37eddcccf96c6e365db48d92361243e|Aston Villa",
@@ -168,12 +192,12 @@
 "ventaja": 0.0385,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T13:39-04:00",
-"p_cierre": 0.2584,
-"clv": -0.0049,
+"p_cierre": 0.2586,
+"clv": -0.0041,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "eb5f38fa6074b27a098b8c534dba4347|Bolton Wanderers",
@@ -193,12 +217,12 @@
 "ventaja": 0.0942,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-05T09:54-04:00",
-"p_cierre": 0.1998,
-"clv": -0.0008,
+"p_cierre": 0.1994,
+"clv": -0.0028,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "cfcc80c16b9b15c3e694cf8468b177b0|West Bromwich Albion",
@@ -218,12 +242,12 @@
 "ventaja": 0.0547,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-05T13:28-04:00",
-"p_cierre": 0.6047,
-"clv": 0.0945,
+"p_cierre": 0.5968,
+"clv": 0.0802,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "3b759854643eef665dffbb113e1cd755|Draw",
@@ -243,12 +267,12 @@
 "ventaja": 0.0315,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.284,
-"clv": 0.0224,
+"p_cierre": 0.2819,
+"clv": 0.0148,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "ba59a38c920baa3a944056d346f645ba|Mantova",
@@ -268,12 +292,12 @@
 "ventaja": 0.0846,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-05T13:28-04:00",
-"p_cierre": 0.4574,
-"clv": 0.0978,
+"p_cierre": 0.457,
+"clv": 0.0968,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-07T19:36-04:00"
+"foto_cierre": "2026-12-07T22:42-04:00"
 },
 {
 "id": "940d19d7badf9ce2d7ed05d9a8554024|Indiana Pacers",
