@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "6174916c7e2df8d1b80a88cfbd259d44|Los Angeles Rams",
+"evento": "6174916c7e2df8d1b80a88cfbd259d44",
+"deporte_api": "americanfootball_nfl",
+"liga": "NFL",
+"deporte": "NFL",
+"fecha": "2026-12-13",
+"inicio": "2026-12-13T17:25-04:00",
+"partido": "San Francisco 49ers vs Los Angeles Rams",
+"seleccion": "Los Angeles Rams",
+"clave": "Los Angeles Rams",
+"cuota": 250,
+"cuota_dec": 3.5,
+"casa": "Unibet (SE)",
+"p_justa": 0.2993,
+"ventaja": 0.0476,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-09T19:42-04:00",
+"p_cierre": 0.2993,
+"clv": 0.0476,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "6fb96e16be971464e556f512e0941572|Wolverhampton Wanderers",
 "evento": "6fb96e16be971464e556f512e0941572",
 "deporte_api": "soccer_efl_champ",
@@ -23,7 +47,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "60f451039cddfb79a57c480b1f9b4d06|Derby County",
@@ -48,7 +72,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "7fd23ab13f7ad1d3f392e42c97dc0049|Queens Park Rangers",
@@ -73,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "163a6afd12f192b494588d0d0fee75d8|West Bromwich Albion",
@@ -93,12 +117,12 @@
 "ventaja": 0.0501,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T19:38-04:00",
-"p_cierre": 0.3706,
-"clv": 0.0377,
+"p_cierre": 0.3923,
+"clv": 0.0984,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "b33fa812848bb6e14c4524862fbeb6c0|Bolton Wanderers",
@@ -123,7 +147,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "41c7087b2fc732932a7f4fb1fbe9c949|Draw",
@@ -143,12 +167,12 @@
 "ventaja": 0.042,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.2741,
-"clv": 0.0416,
+"p_cierre": 0.2717,
+"clv": 0.0325,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "a2614561a38a29c8859dcae8f942833f|Sint Truiden",
@@ -173,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "125a811d4892638eccd0ef01051664c9|Bayer Leverkusen",
@@ -193,11 +217,12 @@
 "ventaja": 0.0422,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-09T16:49-04:00",
-"p_cierre": 0.6768,
-"clv": 0.0422,
+"p_cierre": 0.668,
+"clv": 0.0287,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "e0d66b08ece6e41c8f1ee2690db3947f|FC Thun",
@@ -218,7 +243,104 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T16:49-04:00",
 "p_cierre": 0.2611,
-"clv": 0.0443,
+"clv": 0.0444,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-09T19:42-04:00"
+},
+{
+"id": "1d860010d70f018a5ea87b50f00d44de|OFI Crete",
+"evento": "1d860010d70f018a5ea87b50f00d44de",
+"deporte_api": "soccer_uefa_europa_league",
+"liga": "Europa League",
+"deporte": "Fútbol",
+"fecha": "2026-12-10",
+"inicio": "2026-12-10T16:00-04:00",
+"partido": "Benfica vs OFI Crete",
+"seleccion": "OFI Crete",
+"clave": "OFI Crete",
+"cuota": 2200,
+"cuota_dec": 23.021,
+"casa": "Nordic Bet",
+"p_justa": 0.0468,
+"ventaja": 0.0774,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-09T19:42-04:00",
+"p_cierre": 0.0468,
+"clv": 0.0774,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "d62405187df08a62c8248b1e99618f92|Viktoria Plzeň",
+"evento": "d62405187df08a62c8248b1e99618f92",
+"deporte_api": "soccer_uefa_europa_league",
+"liga": "Europa League",
+"deporte": "Fútbol",
+"fecha": "2026-12-10",
+"inicio": "2026-12-10T16:00-04:00",
+"partido": "Bournemouth vs Viktoria Plzeň",
+"seleccion": "Viktoria Plzeň",
+"clave": "Viktoria Plzeň",
+"cuota": 1200,
+"cuota_dec": 12.995,
+"casa": "Unibet (SE)",
+"p_justa": 0.0801,
+"ventaja": 0.0409,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-09T19:42-04:00",
+"p_cierre": 0.0801,
+"clv": 0.0409,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "41c7087b2fc732932a7f4fb1fbe9c949|Union Saint-Gilloise",
+"evento": "41c7087b2fc732932a7f4fb1fbe9c949",
+"deporte_api": "soccer_uefa_europa_league",
+"liga": "Europa League",
+"deporte": "Fútbol",
+"fecha": "2026-12-10",
+"inicio": "2026-12-10T16:00-04:00",
+"partido": "Lyon vs Union Saint-Gilloise",
+"seleccion": "Union Saint-Gilloise",
+"clave": "Union Saint-Gilloise",
+"cuota": 215,
+"cuota_dec": 3.15,
+"casa": "Unibet (SE)",
+"p_justa": 0.3353,
+"ventaja": 0.0562,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-09T19:42-04:00",
+"p_cierre": 0.3353,
+"clv": 0.0562,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "53c0f3973337086defe6726f48f1cd98|AGF Aarhus",
+"evento": "53c0f3973337086defe6726f48f1cd98",
+"deporte_api": "soccer_uefa_europa_conference_league",
+"liga": "Conference League",
+"deporte": "Fútbol",
+"fecha": "2026-12-10",
+"inicio": "2026-12-10T16:00-04:00",
+"partido": "AGF Aarhus vs FC Twente Enschede",
+"seleccion": "AGF Aarhus",
+"clave": "AGF Aarhus",
+"cuota": 260,
+"cuota_dec": 3.6,
+"casa": "Unibet (NL)",
+"p_justa": 0.2863,
+"ventaja": 0.0306,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-09T19:42-04:00",
+"p_cierre": 0.2863,
+"clv": 0.0306,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -241,12 +363,12 @@
 "ventaja": 0.0689,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.1433,
-"clv": 0.0749,
+"p_cierre": 0.1533,
+"clv": 0.1499,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "d7f2662c36686eba478012abd04ebb5d|Lincoln Red Imps FC",
@@ -266,12 +388,12 @@
 "ventaja": 0.1338,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.1057,
-"clv": 0.0995,
+"p_cierre": 0.1008,
+"clv": 0.0485,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "161d35ff6d6df7a6b38137769b10291a|FK Jablonec",
@@ -296,7 +418,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "ff290d105ac20027e8c132d11dda88b3|Panathinaikos FC",
@@ -321,7 +443,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
 },
 {
 "id": "2e5ea90c709ce99730ba75eede871274|Celta Vigo",
@@ -341,12 +463,36 @@
 "ventaja": 0.0549,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T14:00-04:00",
-"p_cierre": 0.3395,
-"clv": 0.0525,
+"p_cierre": 0.3339,
+"clv": 0.0351,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T16:49-04:00"
+"foto_cierre": "2026-12-09T19:42-04:00"
+},
+{
+"id": "3c293caf5f59afaaa0c7c75137297798|Draw",
+"evento": "3c293caf5f59afaaa0c7c75137297798",
+"deporte_api": "soccer_uefa_europa_conference_league",
+"liga": "Conference League",
+"deporte": "Fútbol",
+"fecha": "2026-12-10",
+"inicio": "2026-12-10T11:30-04:00",
+"partido": "FC Kairat vs Universitatea Craiova",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 240,
+"cuota_dec": 3.4,
+"casa": "Unibet (NL)",
+"p_justa": 0.3045,
+"ventaja": 0.0352,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-09T19:42-04:00",
+"p_cierre": 0.3045,
+"clv": 0.0352,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "90941f0ac4b961cf3e119d5dce65ccfa|Arsenal",
@@ -368,9 +514,9 @@
 "detectado": "2026-12-09T15:57-04:00",
 "p_cierre": 0.4413,
 "clv": 0.0325,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "2-4",
+"unidades": -1.0
 },
 {
 "id": "1acb765b628f5ee04071df556d5fe842|Draw",
@@ -392,9 +538,9 @@
 "detectado": "2026-12-09T15:57-04:00",
 "p_cierre": 0.2612,
 "clv": 0.0316,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "2-2",
+"unidades": 2.949
 },
 {
 "id": "2135c982bba3ab1c80689ae647fdd117|Burnley",
@@ -416,9 +562,9 @@
 "detectado": "2026-12-09T15:57-04:00",
 "p_cierre": 0.2217,
 "clv": 0.064,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0
 },
 {
 "id": "90941f0ac4b961cf3e119d5dce65ccfa|Real Madrid",
@@ -440,9 +586,9 @@
 "detectado": "2026-12-07T07:40-04:00",
 "p_cierre": 0.3218,
 "clv": -0.0024,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-4",
+"unidades": 2.1,
 "foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
@@ -465,9 +611,9 @@
 "detectado": "2026-12-07T07:40-04:00",
 "p_cierre": 0.2376,
 "clv": -0.1444,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
@@ -490,9 +636,9 @@
 "detectado": "2026-12-07T07:40-04:00",
 "p_cierre": 0.259,
 "clv": 0.0308,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-1",
+"unidades": 2.98,
 "foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
@@ -515,9 +661,9 @@
 "detectado": "2026-12-08T14:38-04:00",
 "p_cierre": 0.3375,
 "clv": -0.028,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
@@ -540,9 +686,9 @@
 "detectado": "2026-12-08T15:50-04:00",
 "p_cierre": 0.3219,
 "clv": -0.1502,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-1",
+"unidades": 1.64,
 "foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
@@ -565,9 +711,9 @@
 "detectado": "2026-12-09T15:57-04:00",
 "p_cierre": 0.2308,
 "clv": 0.0618,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "1-2",
+"unidades": -1.0
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -589,9 +735,9 @@
 "detectado": "2026-12-05T16:28-04:00",
 "p_cierre": 0.366,
 "clv": 0.0797,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "3-0",
+"unidades": 1.95,
 "foto_cierre": "2026-12-09T14:44-04:00"
 },
 {
@@ -614,9 +760,9 @@
 "detectado": "2026-12-05T16:28-04:00",
 "p_cierre": 0.4265,
 "clv": 0.1089,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-09T14:44-04:00"
 },
 {
@@ -639,9 +785,9 @@
 "detectado": "2026-12-08T13:35-04:00",
 "p_cierre": 0.3634,
 "clv": -0.1278,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-1",
+"unidades": 1.4,
 "foto_cierre": "2026-12-09T14:44-04:00"
 },
 {
@@ -664,9 +810,9 @@
 "detectado": "2026-12-09T08:13-04:00",
 "p_cierre": 0.3375,
 "clv": 0.0631,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-09T14:44-04:00"
 },
 {
