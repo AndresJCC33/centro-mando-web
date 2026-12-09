@@ -298,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T11:21-04:00"
+"foto_cierre": "2026-12-09T12:23-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T11:21-04:00"
+"foto_cierre": "2026-12-09T12:23-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -348,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T11:21-04:00"
+"foto_cierre": "2026-12-09T12:23-04:00"
 },
 {
 "id": "a0b196dc9126e2ff5b24e07f0b7cbad1|Bodø/Glimt",
@@ -368,12 +368,12 @@
 "ventaja": 0.0362,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T14:38-04:00",
-"p_cierre": 0.3515,
-"clv": 0.0123,
+"p_cierre": 0.3523,
+"clv": 0.0146,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T11:21-04:00"
+"foto_cierre": "2026-12-09T12:23-04:00"
 },
 {
 "id": "035ff956c73ea2a9700fef5aaa880268|Borussia Dortmund",
@@ -393,12 +393,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T15:50-04:00",
-"p_cierre": 0.339,
-"clv": -0.105,
+"p_cierre": 0.3389,
+"clv": -0.1053,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T11:21-04:00"
+"foto_cierre": "2026-12-09T12:23-04:00"
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -518,12 +518,12 @@
 "ventaja": 0.0378,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T12:51-04:00",
-"p_cierre": 0.3577,
-"clv": -0.0163,
+"p_cierre": 0.3592,
+"clv": -0.0122,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T11:21-04:00"
+"foto_cierre": "2026-12-09T12:23-04:00"
 },
 {
 "id": "4a93af598c64d556089452d6ffeb3752|South Dakota Coyotes",
