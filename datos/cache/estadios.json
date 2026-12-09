@@ -1643,5 +1643,114 @@
 45.357,
 "Al Majma‘ah",
 "Arabia Saudí"
+],
+"Al-Rass|Saudi Arabia": null,
+"Leicester|England": [
+52.639,
+-1.132,
+"Leicester",
+"Reino Unido"
+],
+"Brussels|Belgium": [
+50.85,
+4.349,
+"Bruselas",
+"Bélgica"
+],
+"Yerevan|Armenia": [
+40.178,
+44.513,
+"Ereván",
+"Armenia"
+],
+"Bucuresti|Romania": [
+44.491,
+26.035,
+"Bucureştii Noi",
+"Rumanía"
+],
+"Bialystok|Poland": [
+53.133,
+23.164,
+"Białystok",
+"Polonia"
+],
+"Lisbon|Portugal": [
+38.725,
+-9.15,
+"Lisboa",
+"Portugal"
+],
+"Poznan|Poland": [
+52.407,
+16.93,
+"Posnania",
+"Polonia"
+],
+"Sofia|Bulgaria": [
+42.698,
+23.324,
+"Sofía",
+"Bulgaria"
+],
+"Almaty|Kazakhstan": [
+43.252,
+76.912,
+"Almatý",
+"Kazajstán"
+],
+"Tbilisi|Georgia": [
+41.691,
+44.834,
+"Tiflis",
+"Georgia"
+],
+"Tampere|Finland": [
+61.499,
+23.787,
+"Tampere",
+"Finlandia"
+],
+"Riga|Latvia": [
+56.946,
+24.106,
+"Riga",
+"Letonia"
+],
+"Bergen|Norway": [
+60.393,
+5.324,
+"Bergen",
+"Noruega"
+],
+"Tirana|Albania": [
+41.327,
+19.819,
+"Tirana",
+"Albania"
+],
+"Thun|Switzerland": [
+46.751,
+7.622,
+"Thun",
+"Suiza"
+],
+"Split|Croatia": [
+43.509,
+16.439,
+"Split",
+"Croacia"
+],
+"Helsingborg|Sweden": [
+56.047,
+12.694,
+"Helsingborg",
+"Suecia"
+],
+"Sint-Truiden|Belgium": [
+50.817,
+5.186,
+"Sint-Truiden",
+"Bélgica"
 ]
 }
