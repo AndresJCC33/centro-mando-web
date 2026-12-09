@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "60f451039cddfb79a57c480b1f9b4d06|Derby County",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "7fd23ab13f7ad1d3f392e42c97dc0049|Queens Park Rangers",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "163a6afd12f192b494588d0d0fee75d8|West Bromwich Albion",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "b33fa812848bb6e14c4524862fbeb6c0|Bolton Wanderers",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "41c7087b2fc732932a7f4fb1fbe9c949|Draw",
@@ -300,6 +300,78 @@
 "unidades": null
 },
 {
+"id": "90941f0ac4b961cf3e119d5dce65ccfa|Arsenal",
+"evento": "90941f0ac4b961cf3e119d5dce65ccfa",
+"deporte_api": "soccer_uefa_champs_league",
+"liga": "Champions League",
+"deporte": "Fútbol",
+"fecha": "2026-12-09",
+"inicio": "2026-12-09T16:05-04:00",
+"partido": "Arsenal vs Real Madrid",
+"seleccion": "Arsenal",
+"clave": "Arsenal",
+"cuota": 134,
+"cuota_dec": 2.34,
+"casa": "1xBet",
+"p_justa": 0.4413,
+"ventaja": 0.0325,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-09T15:57-04:00",
+"p_cierre": 0.4413,
+"clv": 0.0325,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "1acb765b628f5ee04071df556d5fe842|Draw",
+"evento": "1acb765b628f5ee04071df556d5fe842",
+"deporte_api": "soccer_uefa_champs_league",
+"liga": "Champions League",
+"deporte": "Fútbol",
+"fecha": "2026-12-09",
+"inicio": "2026-12-09T16:05-04:00",
+"partido": "LASK vs Fenerbahce",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 295,
+"cuota_dec": 3.949,
+"casa": "Unibet (SE)",
+"p_justa": 0.2612,
+"ventaja": 0.0316,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-09T15:57-04:00",
+"p_cierre": 0.2612,
+"clv": 0.0316,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "2135c982bba3ab1c80689ae647fdd117|Burnley",
+"evento": "2135c982bba3ab1c80689ae647fdd117",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-09",
+"inicio": "2026-12-09T16:05-04:00",
+"partido": "Southampton vs Burnley",
+"seleccion": "Burnley",
+"clave": "Burnley",
+"cuota": 380,
+"cuota_dec": 4.799,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.2217,
+"ventaja": 0.064,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-09T15:57-04:00",
+"p_cierre": 0.2217,
+"clv": 0.064,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "90941f0ac4b961cf3e119d5dce65ccfa|Real Madrid",
 "evento": "90941f0ac4b961cf3e119d5dce65ccfa",
 "deporte_api": "soccer_uefa_champs_league",
@@ -317,12 +389,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.3221,
-"clv": -0.0015,
+"p_cierre": 0.3218,
+"clv": -0.0024,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -342,12 +414,12 @@
 "ventaja": 0.0456,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2217,
-"clv": -0.2017,
+"p_cierre": 0.2376,
+"clv": -0.1444,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -367,12 +439,12 @@
 "ventaja": 0.0355,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2906,
-"clv": 0.1566,
+"p_cierre": 0.259,
+"clv": 0.0308,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "a0b196dc9126e2ff5b24e07f0b7cbad1|Bodø/Glimt",
@@ -392,12 +464,12 @@
 "ventaja": 0.0362,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T14:38-04:00",
-"p_cierre": 0.3422,
-"clv": -0.0145,
+"p_cierre": 0.3375,
+"clv": -0.028,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
 },
 {
 "id": "035ff956c73ea2a9700fef5aaa880268|Borussia Dortmund",
@@ -417,12 +489,36 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T15:50-04:00",
-"p_cierre": 0.3399,
-"clv": -0.1027,
+"p_cierre": 0.3219,
+"clv": -0.1502,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:44-04:00"
+"foto_cierre": "2026-12-09T15:57-04:00"
+},
+{
+"id": "d4ac366d8f949adc772695474ea5487e|Draw",
+"evento": "d4ac366d8f949adc772695474ea5487e",
+"deporte_api": "soccer_uefa_champs_league",
+"liga": "Champions League",
+"deporte": "Fútbol",
+"fecha": "2026-12-09",
+"inicio": "2026-12-09T16:00-04:00",
+"partido": "Liverpool vs Porto",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 360,
+"cuota_dec": 4.601,
+"casa": "Coolbet",
+"p_justa": 0.2308,
+"ventaja": 0.0618,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-09T15:57-04:00",
+"p_cierre": 0.2308,
+"clv": 0.0618,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
