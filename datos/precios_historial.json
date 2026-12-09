@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T15:57-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "60f451039cddfb79a57c480b1f9b4d06|Derby County",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T15:57-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "7fd23ab13f7ad1d3f392e42c97dc0049|Queens Park Rangers",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T15:57-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "163a6afd12f192b494588d0d0fee75d8|West Bromwich Albion",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T15:57-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "b33fa812848bb6e14c4524862fbeb6c0|Bolton Wanderers",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T15:57-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "41c7087b2fc732932a7f4fb1fbe9c949|Draw",
@@ -143,12 +143,12 @@
 "ventaja": 0.042,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.2742,
-"clv": 0.042,
+"p_cierre": 0.2741,
+"clv": 0.0416,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:00-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "a2614561a38a29c8859dcae8f942833f|Sint Truiden",
@@ -168,12 +168,60 @@
 "ventaja": 0.1012,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.2686,
-"clv": 0.1013,
+"p_cierre": 0.2695,
+"clv": 0.1049,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:00-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
+},
+{
+"id": "125a811d4892638eccd0ef01051664c9|Bayer Leverkusen",
+"evento": "125a811d4892638eccd0ef01051664c9",
+"deporte_api": "soccer_uefa_europa_league",
+"liga": "Europa League",
+"deporte": "Fútbol",
+"fecha": "2026-12-10",
+"inicio": "2026-12-10T16:00-04:00",
+"partido": "Bayer Leverkusen vs Besiktas JK",
+"seleccion": "Bayer Leverkusen",
+"clave": "Bayer Leverkusen",
+"cuota": -185,
+"cuota_dec": 1.54,
+"casa": "Unibet (SE)",
+"p_justa": 0.6768,
+"ventaja": 0.0422,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-09T16:49-04:00",
+"p_cierre": 0.6768,
+"clv": 0.0422,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "e0d66b08ece6e41c8f1ee2690db3947f|FC Thun",
+"evento": "e0d66b08ece6e41c8f1ee2690db3947f",
+"deporte_api": "soccer_uefa_europa_conference_league",
+"liga": "Conference League",
+"deporte": "Fútbol",
+"fecha": "2026-12-10",
+"inicio": "2026-12-10T16:00-04:00",
+"partido": "FC Thun vs Gent",
+"seleccion": "FC Thun",
+"clave": "FC Thun",
+"cuota": 300,
+"cuota_dec": 4.0,
+"casa": "Unibet (NL)",
+"p_justa": 0.2611,
+"ventaja": 0.0443,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-09T16:49-04:00",
+"p_cierre": 0.2611,
+"clv": 0.0443,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "edbdd61fe8779811320eb3fccbaa7c04|FC Ararat-Armenia",
@@ -193,12 +241,12 @@
 "ventaja": 0.0689,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.1425,
-"clv": 0.0689,
+"p_cierre": 0.1433,
+"clv": 0.0749,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:00-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "d7f2662c36686eba478012abd04ebb5d|Lincoln Red Imps FC",
@@ -223,7 +271,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:00-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "161d35ff6d6df7a6b38137769b10291a|FK Jablonec",
@@ -243,12 +291,12 @@
 "ventaja": 0.0837,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.1501,
-"clv": 0.0354,
+"p_cierre": 0.1505,
+"clv": 0.0381,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:00-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "ff290d105ac20027e8c132d11dda88b3|Panathinaikos FC",
@@ -273,7 +321,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T14:00-04:00"
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "2e5ea90c709ce99730ba75eede871274|Celta Vigo",
@@ -293,11 +341,12 @@
 "ventaja": 0.0549,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T14:00-04:00",
-"p_cierre": 0.3403,
-"clv": 0.0549,
+"p_cierre": 0.3395,
+"clv": 0.0525,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T16:49-04:00"
 },
 {
 "id": "90941f0ac4b961cf3e119d5dce65ccfa|Arsenal",
@@ -640,9 +689,9 @@
 "detectado": "2026-12-08T12:51-04:00",
 "p_cierre": 0.3592,
 "clv": -0.0122,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-09T12:23-04:00"
 },
 {
