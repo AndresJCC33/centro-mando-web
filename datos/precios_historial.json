@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "60f451039cddfb79a57c480b1f9b4d06|Derby County",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "7fd23ab13f7ad1d3f392e42c97dc0049|Queens Park Rangers",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "163a6afd12f192b494588d0d0fee75d8|West Bromwich Albion",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "b33fa812848bb6e14c4524862fbeb6c0|Bolton Wanderers",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "41c7087b2fc732932a7f4fb1fbe9c949|Draw",
@@ -147,7 +147,8 @@
 "clv": 0.042,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "a2614561a38a29c8859dcae8f942833f|Sint Truiden",
@@ -168,10 +169,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T08:13-04:00",
 "p_cierre": 0.2686,
-"clv": 0.1012,
+"clv": 0.1013,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "edbdd61fe8779811320eb3fccbaa7c04|FC Ararat-Armenia",
@@ -195,7 +197,8 @@
 "clv": 0.0689,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "d7f2662c36686eba478012abd04ebb5d|Lincoln Red Imps FC",
@@ -219,7 +222,8 @@
 "clv": 0.1338,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "161d35ff6d6df7a6b38137769b10291a|FK Jablonec",
@@ -239,11 +243,12 @@
 "ventaja": 0.0837,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.1571,
-"clv": 0.0837,
+"p_cierre": 0.1497,
+"clv": 0.0326,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "ff290d105ac20027e8c132d11dda88b3|Panathinaikos FC",
@@ -267,7 +272,8 @@
 "clv": 0.0716,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "90941f0ac4b961cf3e119d5dce65ccfa|Real Madrid",
@@ -287,12 +293,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.325,
-"clv": 0.0075,
+"p_cierre": 0.3261,
+"clv": 0.0109,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "30e99708798a975dc6d3c7ae8f72062f|PSV Eindhoven",
@@ -312,12 +318,12 @@
 "ventaja": 0.0456,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2446,
-"clv": -0.1192,
+"p_cierre": 0.2314,
+"clv": -0.1667,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "2de9daab886f1298c62e23c7439b5a81|Lille",
@@ -337,12 +343,12 @@
 "ventaja": 0.0355,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-07T07:40-04:00",
-"p_cierre": 0.2792,
-"clv": 0.1112,
+"p_cierre": 0.2819,
+"clv": 0.122,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "a0b196dc9126e2ff5b24e07f0b7cbad1|Bodø/Glimt",
@@ -362,12 +368,12 @@
 "ventaja": 0.0362,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T14:38-04:00",
-"p_cierre": 0.3674,
-"clv": 0.0581,
+"p_cierre": 0.3515,
+"clv": 0.0123,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "035ff956c73ea2a9700fef5aaa880268|Borussia Dortmund",
@@ -387,12 +393,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T15:50-04:00",
-"p_cierre": 0.3446,
-"clv": -0.0903,
+"p_cierre": 0.339,
+"clv": -0.105,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "bdd5511f130bf459ee4a74d191392b99|Derby County",
@@ -412,12 +418,12 @@
 "ventaja": 0.0664,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-05T16:28-04:00",
-"p_cierre": 0.3534,
-"clv": 0.0425,
+"p_cierre": 0.3445,
+"clv": 0.0163,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "76c28d54d1a9c7270b272ca9de1889ac|Stoke City",
@@ -437,12 +443,12 @@
 "ventaja": 0.065,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-05T16:28-04:00",
-"p_cierre": 0.4303,
-"clv": 0.1188,
+"p_cierre": 0.4284,
+"clv": 0.1138,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "de1026d5bb95fdd396613d0fd3d06826|Portsmouth",
@@ -462,12 +468,12 @@
 "ventaja": 0.0341,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T13:35-04:00",
-"p_cierre": 0.3689,
-"clv": -0.1146,
+"p_cierre": 0.3676,
+"clv": -0.1178,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "de1026d5bb95fdd396613d0fd3d06826|Preston North End",
@@ -487,11 +493,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T08:13-04:00",
-"p_cierre": 0.3303,
-"clv": 0.0404,
+"p_cierre": 0.3304,
+"clv": 0.0408,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "8742d72bd33f03a724809542a766f7d4|Real Betis",
@@ -511,12 +518,12 @@
 "ventaja": 0.0378,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T12:51-04:00",
-"p_cierre": 0.3549,
-"clv": -0.024,
+"p_cierre": 0.3577,
+"clv": -0.0163,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-09T08:13-04:00"
+"foto_cierre": "2026-12-09T11:21-04:00"
 },
 {
 "id": "4a93af598c64d556089452d6ffeb3752|South Dakota Coyotes",
