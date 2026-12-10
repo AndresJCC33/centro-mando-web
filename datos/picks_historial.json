@@ -1,6 +1,38 @@
 {
 "picks": [
 {
+"id": "NHL|Seattle|Washington|2026-12-10|Washington Capitals",
+"juego": "NHL|Seattle|Washington|2026-12-10",
+"deporte": "NHL",
+"liga": "NHL",
+"inicio": "2026-12-10T22:40-04:00",
+"sin_hora": false,
+"partido": "Washington Capitals @ Seattle Kraken",
+"local": "Seattle Kraken",
+"visita": "Washington Capitals",
+"apuesta": "Washington Capitals",
+"casa": "MyBookie.ag",
+"cuota": 1.65,
+"p": 0.6254,
+"ev": 0.0315,
+"meta": {
+"m": "ml",
+"lado": "v"
+},
+"res": [
+"NHL",
+"SEA",
+"WSH",
+"2026-12-10"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-10T03:32+00:00",
+"actualizado": "2026-12-10T03:32+00:00",
+"avisado": "2026-12-10T03:32+00:00"
+},
+{
 "id": "F|Athletic Bilbao|Real Madrid|2026-12-06|Real Madrid",
 "juego": "F|Athletic Bilbao|Real Madrid|2026-12-06",
 "deporte": "Fútbol",
