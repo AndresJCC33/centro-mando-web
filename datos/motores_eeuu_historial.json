@@ -7,7 +7,7 @@
 "partido": "Atlanta Falcons @ Cleveland Browns",
 "k_local": "CLE",
 "k_visita": "ATL",
-"p_motor": 0.5737,
+"p_motor": 0.5719,
 "p_mercado": 0.6116,
 "p_final": 0.6116,
 "pts_local": 22.1,
@@ -22,7 +22,7 @@
 "partido": "Tampa Bay Buccaneers @ Baltimore Ravens",
 "k_local": "BAL",
 "k_visita": "TB",
-"p_motor": 0.4423,
+"p_motor": 0.4442,
 "p_mercado": 0.5702,
 "p_final": 0.5702,
 "pts_local": 21.7,
@@ -37,7 +37,7 @@
 "partido": "New Orleans Saints @ Carolina Panthers",
 "k_local": "CAR",
 "k_visita": "NO",
-"p_motor": 0.6932,
+"p_motor": 0.6946,
 "p_mercado": 0.7007,
 "p_final": 0.7007,
 "pts_local": 26.7,
@@ -86,7 +86,7 @@
 "p_mercado": 0.4047,
 "p_final": 0.4047,
 "pts_local": 19.6,
-"pts_visita": 25.4,
+"pts_visita": 25.3,
 "marcador": null,
 "gano_local": null
 },
@@ -143,8 +143,8 @@
 "k_local": "LV",
 "k_visita": "LAC",
 "p_motor": 0.4939,
-"p_mercado": 0.5749,
-"p_final": 0.5749,
+"p_mercado": 0.5777,
+"p_final": 0.5777,
 "pts_local": 23.3,
 "pts_visita": 23.0,
 "marcador": null,
@@ -172,11 +172,11 @@
 "partido": "New York Giants @ Seattle Seahawks",
 "k_local": "SEA",
 "k_visita": "NYG",
-"p_motor": 0.75,
-"p_mercado": 0.7616,
-"p_final": 0.7616,
+"p_motor": 0.7505,
+"p_mercado": 0.7684,
+"p_final": 0.7684,
 "pts_local": 25.8,
-"pts_visita": 17.3,
+"pts_visita": 17.4,
 "marcador": null,
 "gano_local": null
 },
@@ -202,7 +202,7 @@
 "partido": "Minnesota Vikings @ New England Patriots",
 "k_local": "NE",
 "k_visita": "MIN",
-"p_motor": 0.4265,
+"p_motor": 0.4259,
 "p_mercado": 0.3166,
 "p_final": 0.3166,
 "pts_local": 19.3,
@@ -217,9 +217,9 @@
 "partido": "Anaheim Ducks @ Montréal Canadiens",
 "k_local": "MTL",
 "k_visita": "ANA",
-"p_motor": 0.5996,
-"p_mercado": 0.5985,
-"p_final": 0.5985,
+"p_motor": 0.6007,
+"p_mercado": 0.5949,
+"p_final": 0.5949,
 "pts_local": 3.3,
 "pts_visita": 2.8,
 "marcador": null,
@@ -232,9 +232,9 @@
 "partido": "Boston Bruins @ Tampa Bay Lightning",
 "k_local": "TBL",
 "k_visita": "BOS",
-"p_motor": 0.5913,
-"p_mercado": 0.5876,
-"p_final": 0.5876,
+"p_motor": 0.5926,
+"p_mercado": 0.5831,
+"p_final": 0.5831,
 "pts_local": 3.2,
 "pts_visita": 2.8,
 "marcador": null,
@@ -247,9 +247,9 @@
 "partido": "Edmonton Oilers @ Buffalo Sabres",
 "k_local": "BUF",
 "k_visita": "EDM",
-"p_motor": 0.4831,
-"p_mercado": 0.4867,
-"p_final": 0.4867,
+"p_motor": 0.4842,
+"p_mercado": 0.4763,
+"p_final": 0.4763,
 "pts_local": 3.1,
 "pts_visita": 3.1,
 "marcador": null,
@@ -262,9 +262,9 @@
 "partido": "Calgary Flames @ New York Islanders",
 "k_local": "NYI",
 "k_visita": "CGY",
-"p_motor": 0.6004,
-"p_mercado": 0.6175,
-"p_final": 0.6175,
+"p_motor": 0.6016,
+"p_mercado": 0.6102,
+"p_final": 0.6102,
 "pts_local": 3.0,
 "pts_visita": 2.5,
 "marcador": null,
@@ -277,9 +277,9 @@
 "partido": "Chicago Blackhawks @ Winnipeg Jets",
 "k_local": "WPG",
 "k_visita": "CHI",
-"p_motor": 0.6689,
-"p_mercado": 0.6792,
-"p_final": 0.6792,
+"p_motor": 0.6699,
+"p_mercado": 0.683,
+"p_final": 0.683,
 "pts_local": 3.3,
 "pts_visita": 2.5,
 "marcador": null,
@@ -292,7 +292,7 @@
 "partido": "Minnesota Wild @ Columbus Blue Jackets",
 "k_local": "CBJ",
 "k_visita": "MIN",
-"p_motor": 0.3874,
+"p_motor": 0.3884,
 "p_mercado": 0.4169,
 "p_final": 0.4169,
 "pts_local": 2.6,
@@ -307,9 +307,9 @@
 "partido": "Pittsburgh Penguins @ Florida Panthers",
 "k_local": "FLA",
 "k_visita": "PIT",
-"p_motor": 0.5693,
-"p_mercado": 0.6138,
-"p_final": 0.6138,
+"p_motor": 0.5704,
+"p_mercado": 0.6304,
+"p_final": 0.6304,
 "pts_local": 3.3,
 "pts_visita": 2.9,
 "marcador": null,
@@ -322,9 +322,9 @@
 "partido": "Vegas Golden Knights @ Ottawa Senators",
 "k_local": "OTT",
 "k_visita": "VGK",
-"p_motor": 0.526,
-"p_mercado": 0.5435,
-"p_final": 0.5435,
+"p_motor": 0.5274,
+"p_mercado": 0.5408,
+"p_final": 0.5408,
 "pts_local": 3.0,
 "pts_visita": 2.8,
 "marcador": null,
@@ -337,9 +337,9 @@
 "partido": "Nashville Predators @ Vancouver Canucks",
 "k_local": "VAN",
 "k_visita": "NSH",
-"p_motor": 0.2766,
-"p_mercado": 0.3166,
-"p_final": 0.3166,
+"p_motor": 0.2778,
+"p_mercado": 0.3071,
+"p_final": 0.3071,
 "pts_local": 2.6,
 "pts_visita": 3.6,
 "marcador": null,
@@ -352,9 +352,9 @@
 "partido": "St Louis Blues @ Utah Mammoth",
 "k_local": "UTA",
 "k_visita": "STL",
-"p_motor": 0.5449,
-"p_mercado": 0.5462,
-"p_final": 0.5462,
+"p_motor": 0.5467,
+"p_mercado": 0.551,
+"p_final": 0.551,
 "pts_local": 3.2,
 "pts_visita": 2.9,
 "marcador": null,
@@ -367,9 +367,9 @@
 "partido": "Washington Capitals @ Seattle Kraken",
 "k_local": "SEA",
 "k_visita": "WSH",
-"p_motor": 0.3243,
-"p_mercado": 0.3746,
-"p_final": 0.3746,
+"p_motor": 0.3249,
+"p_mercado": 0.3586,
+"p_final": 0.3586,
 "pts_local": 2.8,
 "pts_visita": 3.5,
 "marcador": null,
@@ -382,11 +382,11 @@
 "partido": "William & Mary Tribe @ Delaware Blue Hens",
 "k_local": 48,
 "k_visita": 2729,
-"p_motor": 0.5927,
-"p_mercado": 0.4491,
-"p_final": 0.4491,
-"pts_local": 78.0,
-"pts_visita": 75.4,
+"p_motor": 0.5914,
+"p_mercado": 0.4403,
+"p_final": 0.4403,
+"pts_local": 78.1,
+"pts_visita": 75.6,
 "marcador": null,
 "gano_local": null
 },
@@ -397,9 +397,9 @@
 "partido": "Iowa State Cyclones @ Iowa Hawkeyes",
 "k_local": 2294,
 "k_visita": 66,
-"p_motor": 0.5591,
-"p_mercado": 0.4694,
-"p_final": 0.4694,
+"p_motor": 0.5604,
+"p_mercado": 0.4793,
+"p_final": 0.4793,
 "pts_local": 67.9,
 "pts_visita": 66.2,
 "marcador": null,
@@ -412,10 +412,10 @@
 "partido": "Air Force Falcons @ Austin Peay Governors",
 "k_local": 2046,
 "k_visita": 2005,
-"p_motor": 0.832,
-"p_mercado": 0.7402,
-"p_final": 0.7402,
-"pts_local": 88.7,
+"p_motor": 0.8348,
+"p_mercado": 0.7323,
+"p_final": 0.7323,
+"pts_local": 88.8,
 "pts_visita": 77.9,
 "marcador": null,
 "gano_local": null
@@ -427,9 +427,9 @@
 "partido": "CSU Fullerton Titans @ Idaho State Bengals",
 "k_local": 304,
 "k_visita": 2239,
-"p_motor": 0.5749,
-"p_mercado": 0.4519,
-"p_final": 0.4519,
+"p_motor": 0.578,
+"p_mercado": 0.4659,
+"p_final": 0.4659,
 "pts_local": 87.1,
 "pts_visita": 84.9,
 "marcador": null,
@@ -447,8 +447,8 @@
 "p_final": 0.6334,
 "pts_local": 3.4,
 "pts_visita": 2.6,
-"marcador": null,
-"gano_local": null
+"marcador": "7-1",
+"gano_local": true
 },
 {
 "id": "NHL|DAL|TOR|2026-12-09",
@@ -462,8 +462,8 @@
 "p_final": 0.6304,
 "pts_local": 3.2,
 "pts_visita": 2.5,
-"marcador": null,
-"gano_local": null
+"marcador": "3-0",
+"gano_local": true
 },
 {
 "id": "NHL|LAK|SJS|2026-12-09",
@@ -477,8 +477,8 @@
 "p_final": 0.6682,
 "pts_local": 3.3,
 "pts_visita": 2.8,
-"marcador": null,
-"gano_local": null
+"marcador": "6-3",
+"gano_local": true
 },
 {
 "id": "NCAAB|2692|265|2026-12-09",
@@ -492,8 +492,8 @@
 "p_final": 0.2337,
 "pts_local": 79.9,
 "pts_visita": 84.6,
-"marcador": null,
-"gano_local": null
+"marcador": "76-75",
+"gano_local": true
 },
 {
 "id": "NCAAB|2747|290|2026-12-09",
@@ -507,8 +507,8 @@
 "p_final": 0.6787,
 "pts_local": 88.7,
 "pts_visita": 82.6,
-"marcador": null,
-"gano_local": null
+"marcador": "71-76",
+"gano_local": false
 },
 {
 "id": "NCAAB|221|277|2026-12-09",
@@ -522,8 +522,8 @@
 "p_final": 0.4109,
 "pts_local": 68.8,
 "pts_visita": 67.4,
-"marcador": null,
-"gano_local": null
+"marcador": "59-93",
+"gano_local": false
 },
 {
 "id": "NCAAB|46|2520|2026-12-09",
@@ -537,8 +537,8 @@
 "p_final": 0.9418,
 "pts_local": 84.9,
 "pts_visita": 67.3,
-"marcador": null,
-"gano_local": null
+"marcador": "119-87",
+"gano_local": true
 },
 {
 "id": "NCAAB|164|130|2026-12-09",
@@ -552,8 +552,8 @@
 "p_final": 0.2953,
 "pts_local": 85.3,
 "pts_visita": 85.0,
-"marcador": null,
-"gano_local": null
+"marcador": "83-73",
+"gano_local": true
 },
 {
 "id": "NCAAB|2117|2309|2026-12-09",
@@ -567,8 +567,8 @@
 "p_final": 0.3809,
 "pts_local": 76.8,
 "pts_visita": 77.9,
-"marcador": null,
-"gano_local": null
+"marcador": "71-86",
+"gano_local": false
 },
 {
 "id": "NCAAB|151|324|2026-12-09",
@@ -582,8 +582,8 @@
 "p_final": 0.6889,
 "pts_local": 74.6,
 "pts_visita": 68.8,
-"marcador": null,
-"gano_local": null
+"marcador": "53-59",
+"gano_local": false
 },
 {
 "id": "NCAAB|2649|2199|2026-12-09",
@@ -597,8 +597,8 @@
 "p_final": 0.5806,
 "pts_local": 75.4,
 "pts_visita": 68.4,
-"marcador": null,
-"gano_local": null
+"marcador": "80-67",
+"gano_local": true
 },
 {
 "id": "NCAAB|2752|2870|2026-12-09",
@@ -612,8 +612,8 @@
 "p_final": 0.8788,
 "pts_local": 85.5,
 "pts_visita": 72.6,
-"marcador": null,
-"gano_local": null
+"marcador": "95-55",
+"gano_local": true
 },
 {
 "id": "NCAAB|2247|338|2026-12-09",
@@ -627,8 +627,8 @@
 "p_final": 0.4849,
 "pts_local": 77.8,
 "pts_visita": 76.3,
-"marcador": null,
-"gano_local": null
+"marcador": "73-75",
+"gano_local": false
 },
 {
 "id": "NCAAB|59|2643|2026-12-09",
@@ -642,8 +642,8 @@
 "p_final": 0.9249,
 "pts_local": 81.4,
 "pts_visita": 75.0,
-"marcador": null,
-"gano_local": null
+"marcador": "71-62",
+"gano_local": true
 },
 {
 "id": "NCAAB|2448|256|2026-12-09",
@@ -657,8 +657,8 @@
 "p_final": 0.358,
 "pts_local": 73.9,
 "pts_visita": 72.6,
-"marcador": null,
-"gano_local": null
+"marcador": "65-78",
+"gano_local": false
 },
 {
 "id": "NCAAB|113|2711|2026-12-09",
@@ -672,8 +672,8 @@
 "p_final": 0.5815,
 "pts_local": 70.2,
 "pts_visita": 71.9,
-"marcador": null,
-"gano_local": null
+"marcador": "77-74",
+"gano_local": true
 },
 {
 "id": "NCAAB|2565|155|2026-12-09",
@@ -687,8 +687,8 @@
 "p_final": 0.5882,
 "pts_local": 73.7,
 "pts_visita": 71.1,
-"marcador": null,
-"gano_local": null
+"marcador": "72-62",
+"gano_local": true
 },
 {
 "id": "NCAAB|2561|179|2026-12-09",
@@ -702,8 +702,8 @@
 "p_final": 0.4564,
 "pts_local": 84.3,
 "pts_visita": 82.8,
-"marcador": null,
-"gano_local": null
+"marcador": "92-90",
+"gano_local": true
 },
 {
 "id": "NCAAB|2166|2097|2026-12-09",
@@ -717,8 +717,8 @@
 "p_final": 0.8653,
 "pts_local": 76.8,
 "pts_visita": 64.7,
-"marcador": null,
-"gano_local": null
+"marcador": "80-70",
+"gano_local": true
 },
 {
 "id": "NCAAB|79|2546|2026-12-09",
@@ -732,8 +732,8 @@
 "p_final": 0.8501,
 "pts_local": 85.0,
 "pts_visita": 74.7,
-"marcador": null,
-"gano_local": null
+"marcador": "77-55",
+"gano_local": true
 },
 {
 "id": "NCAAB|120|127|2026-12-09",
@@ -747,8 +747,8 @@
 "p_final": 0.3839,
 "pts_local": 72.5,
 "pts_visita": 78.6,
-"marcador": null,
-"gano_local": null
+"marcador": "66-76",
+"gano_local": false
 },
 {
 "id": "NCAAB|103|111|2026-12-09",
@@ -762,8 +762,8 @@
 "p_final": 0.926,
 "pts_local": 80.3,
 "pts_visita": 68.1,
-"marcador": null,
-"gano_local": null
+"marcador": "80-58",
+"gano_local": true
 },
 {
 "id": "NCAAB|254|2856|2026-12-09",
@@ -777,8 +777,8 @@
 "p_final": 0.9081,
 "pts_local": 70.6,
 "pts_visita": 64.4,
-"marcador": null,
-"gano_local": null
+"marcador": "77-80",
+"gano_local": false
 },
 {
 "id": "NCAAB|252|328|2026-12-09",
@@ -792,8 +792,8 @@
 "p_final": 0.6782,
 "pts_local": 85.5,
 "pts_visita": 85.3,
-"marcador": null,
-"gano_local": null
+"marcador": "82-95",
+"gano_local": false
 },
 {
 "id": "NCAAB|2440|2351|2026-12-09",
@@ -807,8 +807,8 @@
 "p_final": 0.8991,
 "pts_local": 81.3,
 "pts_visita": 67.1,
-"marcador": null,
-"gano_local": null
+"marcador": "78-68",
+"gano_local": true
 },
 {
 "id": "NCAAB|2608|166|2026-12-09",
@@ -822,8 +822,8 @@
 "p_final": 0.9472,
 "pts_local": 85.1,
 "pts_visita": 67.2,
-"marcador": null,
-"gano_local": null
+"marcador": "77-73",
+"gano_local": true
 },
 {
 "id": "NCAAB|2529|2349|2026-12-09",
@@ -837,8 +837,8 @@
 "p_final": 0.3624,
 "pts_local": 79.8,
 "pts_visita": 83.1,
-"marcador": null,
-"gano_local": null
+"marcador": "62-63",
+"gano_local": false
 },
 {
 "id": "NCAAB|2534|2172|2026-12-09",
@@ -852,8 +852,8 @@
 "p_final": 0.7496,
 "pts_local": 76.2,
 "pts_visita": 71.2,
-"marcador": null,
-"gano_local": null
+"marcador": "77-64",
+"gano_local": true
 },
 {
 "id": "NCAAB|58|294|2026-12-09",
@@ -867,8 +867,8 @@
 "p_final": 0.9673,
 "pts_local": 89.3,
 "pts_visita": 68.7,
-"marcador": null,
-"gano_local": null
+"marcador": "85-82",
+"gano_local": true
 },
 {
 "id": "NCAAB|2441|2885|2026-12-09",
@@ -882,8 +882,8 @@
 "p_final": 0.4904,
 "pts_local": 67.6,
 "pts_visita": 59.3,
-"marcador": null,
-"gano_local": null
+"marcador": "60-63",
+"gano_local": false
 },
 {
 "id": "NCAAB|269|160|2026-12-09",
@@ -897,8 +897,8 @@
 "p_final": 0.8969,
 "pts_local": 71.2,
 "pts_visita": 57.0,
-"marcador": null,
-"gano_local": null
+"marcador": "96-45",
+"gano_local": true
 },
 {
 "id": "NCAAB|2453|2630|2026-12-09",
@@ -912,8 +912,8 @@
 "p_final": 0.3498,
 "pts_local": 71.5,
 "pts_visita": 77.4,
-"marcador": null,
-"gano_local": null
+"marcador": "67-83",
+"gano_local": false
 },
 {
 "id": "NCAAB|2617|250|2026-12-09",
@@ -927,8 +927,8 @@
 "p_final": 0.7482,
 "pts_local": 80.1,
 "pts_visita": 73.1,
-"marcador": null,
-"gano_local": null
+"marcador": "90-79",
+"gano_local": true
 },
 {
 "id": "NCAAB|93|2029|2026-12-09",
@@ -942,8 +942,8 @@
 "p_final": 0.9933,
 "pts_local": 93.4,
 "pts_visita": 65.9,
-"marcador": null,
-"gano_local": null
+"marcador": "103-67",
+"gano_local": true
 },
 {
 "id": "NCAAB|239|2511|2026-12-09",
@@ -957,8 +957,8 @@
 "p_final": 0.8575,
 "pts_local": 91.1,
 "pts_visita": 79.1,
-"marcador": null,
-"gano_local": null
+"marcador": "85-60",
+"gano_local": true
 },
 {
 "id": "NCAAB|2184|2523|2026-12-09",
@@ -972,8 +972,8 @@
 "p_final": 0.8276,
 "pts_local": 70.4,
 "pts_visita": 66.1,
-"marcador": null,
-"gano_local": null
+"marcador": "66-43",
+"gano_local": true
 },
 {
 "id": "NCAAB|278|2463|2026-12-09",
@@ -987,8 +987,8 @@
 "p_final": 0.5569,
 "pts_local": 89.0,
 "pts_visita": 85.8,
-"marcador": null,
-"gano_local": null
+"marcador": "89-75",
+"gano_local": true
 },
 {
 "id": "NCAAB|2250|2916|2026-12-09",
@@ -1002,8 +1002,8 @@
 "p_final": 0.979,
 "pts_local": 90.3,
 "pts_visita": 67.5,
-"marcador": null,
-"gano_local": null
+"marcador": "88-55",
+"gano_local": true
 },
 {
 "id": "NCAAB|2492|2504|2026-12-09",
@@ -1017,8 +1017,8 @@
 "p_final": 0.7633,
 "pts_local": 79.8,
 "pts_visita": 71.8,
-"marcador": null,
-"gano_local": null
+"marcador": "75-68",
+"gano_local": true
 },
 {
 "id": "NHL|OTT|ANA|2026-12-08",
