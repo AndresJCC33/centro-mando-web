@@ -23,7 +23,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
+},
+{
+"id": "5f1e91629baa58dae637cf7083427401|TSG Hoffenheim",
+"evento": "5f1e91629baa58dae637cf7083427401",
+"deporte_api": "soccer_germany_bundesliga",
+"liga": "Alemania · Bundesliga",
+"deporte": "Fútbol",
+"fecha": "2026-12-13",
+"inicio": "2026-12-13T12:30-04:00",
+"partido": "TSG Hoffenheim vs Bayern Munich",
+"seleccion": "TSG Hoffenheim",
+"clave": "TSG Hoffenheim",
+"cuota": 380,
+"cuota_dec": 4.801,
+"casa": "Unibet (SE)",
+"p_justa": 0.2275,
+"ventaja": 0.0922,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-10T16:54-04:00",
+"p_cierre": 0.2275,
+"clv": 0.0922,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "1500f530acbfb0418a5b192d23c0fb31|Rennes",
@@ -44,10 +68,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T14:09-04:00",
 "p_cierre": 0.4082,
-"clv": 0.0328,
+"clv": 0.0327,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "8905149fcbbe7b0fe6a708ea21e34f91|Greuther Fürth",
@@ -72,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "52a005e23716872fc40b6471bdfcc80f|Real Racing Club de Santander",
@@ -97,7 +122,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "937d5d2a271843f9e36240ad5adde19d|Angers",
@@ -122,7 +147,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "6fb96e16be971464e556f512e0941572|Wolverhampton Wanderers",
@@ -147,7 +172,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "60f451039cddfb79a57c480b1f9b4d06|Derby County",
@@ -172,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "d8cb57580af2597eaa8fff65dce6c22f|Augsburg",
@@ -192,12 +217,12 @@
 "ventaja": 0.0683,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-10T08:16-04:00",
-"p_cierre": 0.1701,
-"clv": 0.1053,
+"p_cierre": 0.1719,
+"clv": 0.117,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "86f732609723b7b8d7aceda97a57073f|Union Berlin",
@@ -217,12 +242,12 @@
 "ventaja": 0.0604,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-10T08:16-04:00",
-"p_cierre": 0.132,
-"clv": 0.0564,
+"p_cierre": 0.1328,
+"clv": 0.0628,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "e7d99229906cb5415e41b96f3e1319bc|Draw",
@@ -247,7 +272,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "7fd23ab13f7ad1d3f392e42c97dc0049|Queens Park Rangers",
@@ -272,7 +297,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "163a6afd12f192b494588d0d0fee75d8|West Bromwich Albion",
@@ -297,7 +322,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "b33fa812848bb6e14c4524862fbeb6c0|Bolton Wanderers",
@@ -317,12 +342,12 @@
 "ventaja": 0.0726,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T16:31-04:00",
-"p_cierre": 0.3444,
-"clv": 0.016,
+"p_cierre": 0.3449,
+"clv": 0.0175,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "dd58d91fd38ea068041fc37be366c5eb|FC Schalke 04",
@@ -342,12 +367,12 @@
 "ventaja": 0.0345,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T11:25-04:00",
-"p_cierre": 0.3211,
-"clv": 0.0115,
+"p_cierre": 0.3124,
+"clv": -0.0159,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-10T14:09-04:00"
+"foto_cierre": "2026-12-10T16:54-04:00"
 },
 {
 "id": "41c7087b2fc732932a7f4fb1fbe9c949|Draw",
@@ -668,9 +693,9 @@
 "detectado": "2026-12-09T08:13-04:00",
 "p_cierre": 0.1557,
 "clv": 0.1679,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-10T12:21-04:00"
 },
 {
@@ -693,9 +718,9 @@
 "detectado": "2026-12-09T08:13-04:00",
 "p_cierre": 0.0882,
 "clv": -0.0825,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-4",
+"unidades": -1.0,
 "foto_cierre": "2026-12-10T12:21-04:00"
 },
 {
@@ -718,9 +743,9 @@
 "detectado": "2026-12-09T08:13-04:00",
 "p_cierre": 0.132,
 "clv": -0.0895,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-10T12:21-04:00"
 },
 {
@@ -743,9 +768,9 @@
 "detectado": "2026-12-09T08:13-04:00",
 "p_cierre": 0.1881,
 "clv": -0.0783,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-10T12:21-04:00"
 },
 {
@@ -768,9 +793,9 @@
 "detectado": "2026-12-09T14:00-04:00",
 "p_cierre": 0.3085,
 "clv": -0.0436,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-10T12:21-04:00"
 },
 {
@@ -793,9 +818,9 @@
 "detectado": "2026-12-09T23:22-04:00",
 "p_cierre": 0.0772,
 "clv": -0.0737,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-5",
+"unidades": -1.0,
 "foto_cierre": "2026-12-10T12:21-04:00"
 },
 {
@@ -818,9 +843,9 @@
 "detectado": "2026-12-10T08:16-04:00",
 "p_cierre": 0.4156,
 "clv": 0.0099,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-10T12:21-04:00"
 },
 {
@@ -843,9 +868,9 @@
 "detectado": "2026-12-10T12:21-04:00",
 "p_cierre": 0.5929,
 "clv": 0.0791,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "0-1",
+"unidades": 0.82
 },
 {
 "id": "3c293caf5f59afaaa0c7c75137297798|Draw",
@@ -867,9 +892,9 @@
 "detectado": "2026-12-09T19:42-04:00",
 "p_cierre": 0.2947,
 "clv": 0.002,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-10T11:25-04:00"
 },
 {
