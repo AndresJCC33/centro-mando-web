@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "db66ca98c55cc867b1bec7b9522dd070|Draw",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "547d4be26857a5298eebdcb3e90b2ffa|Crystal Palace",
@@ -147,7 +147,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "df7807df6be2c01cc46b590122c1cd7c|Draw",
@@ -197,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "3d8e4e5f6b6a90c79e1e86e54903c972|NEC Nijmegen",
@@ -317,12 +317,12 @@
 "ventaja": 0.0413,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.0961,
-"clv": 0.019,
+"p_cierre": 0.096,
+"clv": 0.018,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "8905149fcbbe7b0fe6a708ea21e34f91|Greuther Fürth",
@@ -372,7 +372,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "95b2d56301ee4e365a9b5f96542a9c80|FC Zwolle",
@@ -422,7 +422,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "6f104e29ae14ebba34d3b1059afbb51b|Chelsea",
@@ -472,7 +472,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "a0779dbc294bff027431b9ab20c1ef45|Málaga",
@@ -492,11 +492,12 @@
 "ventaja": 0.1456,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.0498,
-"clv": 0.1456,
+"p_cierre": 0.0496,
+"clv": 0.141,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "166db6ba8941c633428ab08252bd9803|Cádiz CF",
@@ -521,7 +522,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "166db6ba8941c633428ab08252bd9803|Draw",
@@ -545,7 +546,8 @@
 "clv": 0.0348,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "6fb96e16be971464e556f512e0941572|Wolverhampton Wanderers",
@@ -570,7 +572,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "60f451039cddfb79a57c480b1f9b4d06|Derby County",
@@ -595,7 +597,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "67eb42cce580173b2aa477135c74b576|Draw",
@@ -645,7 +647,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "6531f078db2bf0b53d3ea3c067f0ea9d|Leeds United",
@@ -689,12 +691,12 @@
 "ventaja": 0.0683,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-10T08:16-04:00",
-"p_cierre": 0.1712,
-"clv": 0.1125,
+"p_cierre": 0.1717,
+"clv": 0.1157,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "86f732609723b7b8d7aceda97a57073f|Union Berlin",
@@ -719,7 +721,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "d99f5a9ff1888d50bbdd89c9f4ea22b2|Elversberg",
@@ -740,10 +742,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T14:05-04:00",
 "p_cierre": 0.3482,
-"clv": 0.0447,
+"clv": 0.0446,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "e7d99229906cb5415e41b96f3e1319bc|Draw",
@@ -763,12 +766,12 @@
 "ventaja": 0.033,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T08:16-04:00",
-"p_cierre": 0.2967,
-"clv": 0.0382,
+"p_cierre": 0.2977,
+"clv": 0.0417,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "7fd23ab13f7ad1d3f392e42c97dc0049|Queens Park Rangers",
@@ -793,7 +796,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "163a6afd12f192b494588d0d0fee75d8|West Bromwich Albion",
@@ -813,12 +816,12 @@
 "ventaja": 0.0501,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T19:38-04:00",
-"p_cierre": 0.3799,
-"clv": 0.0637,
+"p_cierre": 0.3831,
+"clv": 0.0727,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "163a6afd12f192b494588d0d0fee75d8|Draw",
@@ -843,7 +846,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "b33fa812848bb6e14c4524862fbeb6c0|Bolton Wanderers",
@@ -863,12 +866,12 @@
 "ventaja": 0.0726,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-08T16:31-04:00",
-"p_cierre": 0.3458,
-"clv": 0.0201,
+"p_cierre": 0.3497,
+"clv": 0.0316,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "b33fa812848bb6e14c4524862fbeb6c0|Draw",
@@ -893,7 +896,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "1b63a3566be0565c98f62582f98a34e3|Draw",
@@ -913,8 +916,33 @@
 "ventaja": 0.0412,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.267,
-"clv": 0.0412,
+"p_cierre": 0.2677,
+"clv": 0.044,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-11T14:54-04:00"
+},
+{
+"id": "1b63a3566be0565c98f62582f98a34e3|Udinese",
+"evento": "1b63a3566be0565c98f62582f98a34e3",
+"deporte_api": "soccer_italy_serie_a",
+"liga": "Italia · Serie A",
+"deporte": "Fútbol",
+"fecha": "2026-12-11",
+"inicio": "2026-12-11T15:45-04:00",
+"partido": "Udinese vs Frosinone",
+"seleccion": "Udinese",
+"clave": "Udinese",
+"cuota": 220,
+"cuota_dec": 3.2,
+"casa": "Unibet (SE)",
+"p_justa": 0.3279,
+"ventaja": 0.0492,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-11T14:54-04:00",
+"p_cierre": 0.3279,
+"clv": 0.0492,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -937,12 +965,12 @@
 "ventaja": 0.0345,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T11:25-04:00",
-"p_cierre": 0.2902,
-"clv": -0.0859,
+"p_cierre": 0.2916,
+"clv": -0.0815,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "09aa4e210af3ea2998add303d84af93f|Albacete",
@@ -962,12 +990,12 @@
 "ventaja": 0.1071,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.2299,
-"clv": 0.0231,
+"p_cierre": 0.2337,
+"clv": 0.04,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-11T14:05-04:00"
+"foto_cierre": "2026-12-11T14:54-04:00"
 },
 {
 "id": "41c7087b2fc732932a7f4fb1fbe9c949|Draw",
