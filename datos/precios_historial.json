@@ -118,12 +118,12 @@
 "ventaja": 0.0408,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.1182,
-"clv": 0.0051,
+"p_cierre": 0.1212,
+"clv": 0.0306,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T14:38-04:00"
+"foto_cierre": "2026-12-12T16:00-04:00"
 },
 {
 "id": "5f1e91629baa58dae637cf7083427401|TSG Hoffenheim",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T14:38-04:00"
+"foto_cierre": "2026-12-12T16:00-04:00"
 },
 {
 "id": "34d1c7380c6c304f12e434c3c87e430f|Nottingham Forest",
@@ -318,12 +318,12 @@
 "ventaja": 0.0328,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.3384,
-"clv": 0.0321,
+"p_cierre": 0.3305,
+"clv": 0.008,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T14:38-04:00"
+"foto_cierre": "2026-12-12T16:00-04:00"
 },
 {
 "id": "98c234aac7b1dda0450f78a892f1e986|Feyenoord",
@@ -348,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T14:38-04:00"
+"foto_cierre": "2026-12-12T16:00-04:00"
 },
 {
 "id": "98c234aac7b1dda0450f78a892f1e986|Groningen",
@@ -373,7 +373,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T14:38-04:00"
+"foto_cierre": "2026-12-12T16:00-04:00"
 },
 {
 "id": "6bcb14fbbc5d27f1c5554eacb02fb46e|Valencia",
@@ -423,7 +423,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T14:38-04:00"
+"foto_cierre": "2026-12-12T16:00-04:00"
 },
 {
 "id": "8905149fcbbe7b0fe6a708ea21e34f91|Greuther Fürth",
@@ -518,12 +518,12 @@
 "ventaja": 0.0333,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T11:15-04:00",
-"p_cierre": 0.3928,
-"clv": -0.0534,
+"p_cierre": 0.4078,
+"clv": -0.0172,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T14:38-04:00"
+"foto_cierre": "2026-12-12T16:00-04:00"
 },
 {
 "id": "95b2d56301ee4e365a9b5f96542a9c80|Excelsior",
@@ -543,12 +543,12 @@
 "ventaja": 0.0324,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-12T13:40-04:00",
-"p_cierre": 0.3275,
-"clv": 0.0316,
+"p_cierre": 0.3152,
+"clv": -0.0071,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T14:38-04:00"
+"foto_cierre": "2026-12-12T16:00-04:00"
 },
 {
 "id": "937d5d2a271843f9e36240ad5adde19d|Angers",
