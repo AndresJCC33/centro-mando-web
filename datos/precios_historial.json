@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "547d4be26857a5298eebdcb3e90b2ffa|Crystal Palace",
@@ -198,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "3d8e4e5f6b6a90c79e1e86e54903c972|NEC Nijmegen",
@@ -273,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "b16e0c6ab2e156fd65b3d09740a82282|Lincoln City",
@@ -448,7 +448,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "52a005e23716872fc40b6471bdfcc80f|Real Racing Club de Santander",
@@ -518,12 +518,12 @@
 "ventaja": 0.0412,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-10T08:16-04:00",
-"p_cierre": 0.2428,
-"clv": 0.0443,
+"p_cierre": 0.2409,
+"clv": 0.0361,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "937d5d2a271843f9e36240ad5adde19d|Draw",
@@ -543,11 +543,12 @@
 "ventaja": 0.0394,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-12T10:50-04:00",
-"p_cierre": 0.2631,
-"clv": 0.0394,
+"p_cierre": 0.2632,
+"clv": 0.0399,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "8c0641fec0c62f210b271f1014121057|Go Ahead Eagles",
@@ -692,11 +693,12 @@
 "ventaja": 0.0415,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-12T10:50-04:00",
-"p_cierre": 0.2967,
-"clv": 0.0415,
+"p_cierre": 0.2948,
+"clv": 0.0347,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "8355d2b362515c39c6512b7ae68a9ee1|Paris FC",
@@ -716,12 +718,12 @@
 "ventaja": 0.0492,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T16:50-04:00",
-"p_cierre": 0.1722,
-"clv": 0.2052,
+"p_cierre": 0.1618,
+"clv": 0.1324,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "8355d2b362515c39c6512b7ae68a9ee1|Draw",
@@ -741,11 +743,12 @@
 "ventaja": 0.0428,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-12T10:50-04:00",
-"p_cierre": 0.2005,
-"clv": 0.0428,
+"p_cierre": 0.199,
+"clv": 0.035,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-12T11:43-04:00"
 },
 {
 "id": "c2929499f0a1369e4fafb0a4a4b40a96|Draw",
