@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T07:45-04:00"
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "db66ca98c55cc867b1bec7b9522dd070|Draw",
@@ -268,12 +268,12 @@
 "ventaja": 0.0417,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.3096,
-"clv": 0.0375,
+"p_cierre": 0.3128,
+"clv": 0.0482,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T07:45-04:00"
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "b16e0c6ab2e156fd65b3d09740a82282|Lincoln City",
@@ -392,12 +392,12 @@
 "ventaja": 0.0413,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.1048,
-"clv": 0.1113,
+"p_cierre": 0.105,
+"clv": 0.1134,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T07:45-04:00"
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "8905149fcbbe7b0fe6a708ea21e34f91|Greuther Fürth",
@@ -443,10 +443,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-12T07:45-04:00",
 "p_cierre": 0.2652,
-"clv": 0.0342,
+"clv": 0.0343,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "52a005e23716872fc40b6471bdfcc80f|Real Racing Club de Santander",
@@ -471,7 +472,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T07:45-04:00"
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "95b2d56301ee4e365a9b5f96542a9c80|FC Zwolle",
@@ -615,12 +616,12 @@
 "ventaja": 0.1456,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.0562,
-"clv": 0.2928,
+"p_cierre": 0.0564,
+"clv": 0.2974,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T07:45-04:00"
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "8355d2b362515c39c6512b7ae68a9ee1|Paris FC",
@@ -689,12 +690,12 @@
 "ventaja": 0.0525,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T11:15-04:00",
-"p_cierre": 0.3395,
-"clv": -0.0698,
+"p_cierre": 0.341,
+"clv": -0.0657,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T07:45-04:00"
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "166db6ba8941c633428ab08252bd9803|Draw",
@@ -714,12 +715,12 @@
 "ventaja": 0.0348,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.321,
-"clv": 0.0433,
+"p_cierre": 0.3192,
+"clv": 0.0374,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T07:45-04:00"
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "6fb96e16be971464e556f512e0941572|Wolverhampton Wanderers",
@@ -963,12 +964,12 @@
 "ventaja": 0.033,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T08:16-04:00",
-"p_cierre": 0.2975,
-"clv": 0.041,
+"p_cierre": 0.3124,
+"clv": 0.0931,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T07:45-04:00"
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "e7d99229906cb5415e41b96f3e1319bc|Venezia",
@@ -988,11 +989,12 @@
 "ventaja": 0.068,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-12T07:45-04:00",
-"p_cierre": 0.3884,
-"clv": 0.068,
+"p_cierre": 0.3678,
+"clv": 0.0114,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-12T08:39-04:00"
 },
 {
 "id": "7fd23ab13f7ad1d3f392e42c97dc0049|Queens Park Rangers",
