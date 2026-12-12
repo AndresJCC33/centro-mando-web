@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "db66ca98c55cc867b1bec7b9522dd070|Draw",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "0fd25d85589a571a7fa15bd76f9f6c2a|SC Cambuur",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "5f1e91629baa58dae637cf7083427401|TSG Hoffenheim",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "df7807df6be2c01cc46b590122c1cd7c|Draw",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "1500f530acbfb0418a5b192d23c0fb31|Rennes",
@@ -218,12 +218,12 @@
 "ventaja": 0.1108,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.2011,
-"clv": 0.1058,
+"p_cierre": 0.2026,
+"clv": 0.1141,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "34d1c7380c6c304f12e434c3c87e430f|Nottingham Forest",
@@ -248,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "03808e0888a186aa4ca65f7b4e05192c|Draw",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "98c234aac7b1dda0450f78a892f1e986|Feyenoord",
@@ -348,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "98c234aac7b1dda0450f78a892f1e986|Groningen",
@@ -373,7 +373,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "6bcb14fbbc5d27f1c5554eacb02fb46e|Valencia",
@@ -393,12 +393,36 @@
 "ventaja": 0.0413,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.105,
-"clv": 0.1134,
+"p_cierre": 0.1064,
+"clv": 0.1283,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
+},
+{
+"id": "0b4ddf306f33fb8a847d427dd07b68f0|Sporting Gijón",
+"evento": "0b4ddf306f33fb8a847d427dd07b68f0",
+"deporte_api": "soccer_spain_segunda_division",
+"liga": "España · LaLiga 2",
+"deporte": "Fútbol",
+"fecha": "2026-12-13",
+"inicio": "2026-12-13T09:00-04:00",
+"partido": "SD Eibar vs Sporting Gijón",
+"seleccion": "Sporting Gijón",
+"clave": "Sporting Gijón",
+"cuota": 320,
+"cuota_dec": 4.199,
+"casa": "Unibet (SE)",
+"p_justa": 0.2501,
+"ventaja": 0.0502,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-12T12:48-04:00",
+"p_cierre": 0.2501,
+"clv": 0.0502,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "8905149fcbbe7b0fe6a708ea21e34f91|Greuther Fürth",
@@ -448,7 +472,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T11:43-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "52a005e23716872fc40b6471bdfcc80f|Real Racing Club de Santander",
@@ -468,12 +492,12 @@
 "ventaja": 0.0566,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-10T11:25-04:00",
-"p_cierre": 0.1619,
-"clv": 0.1979,
+"p_cierre": 0.1566,
+"clv": 0.1587,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "95b2d56301ee4e365a9b5f96542a9c80|FC Zwolle",
@@ -493,12 +517,12 @@
 "ventaja": 0.0333,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T11:15-04:00",
-"p_cierre": 0.3963,
-"clv": -0.0449,
+"p_cierre": 0.3978,
+"clv": -0.0413,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "937d5d2a271843f9e36240ad5adde19d|Angers",
@@ -568,12 +592,12 @@
 "ventaja": 0.0614,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-12T07:45-04:00",
-"p_cierre": 0.1983,
-"clv": 0.0113,
+"p_cierre": 0.1924,
+"clv": -0.0188,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "6f104e29ae14ebba34d3b1059afbb51b|Chelsea",
@@ -593,12 +617,12 @@
 "ventaja": 0.042,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-10T23:19-04:00",
-"p_cierre": 0.1974,
-"clv": 0.0958,
+"p_cierre": 0.1927,
+"clv": 0.0697,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "0ee7d2de961840b4b4d87dbb1ba3655f|Eintracht Frankfurt",
@@ -618,12 +642,12 @@
 "ventaja": 0.0331,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T23:19-04:00",
-"p_cierre": 0.4398,
-"clv": 0.0379,
+"p_cierre": 0.4438,
+"clv": 0.0474,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "a0779dbc294bff027431b9ab20c1ef45|Málaga",
@@ -643,12 +667,12 @@
 "ventaja": 0.1456,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.0526,
-"clv": 0.21,
+"p_cierre": 0.0455,
+"clv": 0.0467,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "a0779dbc294bff027431b9ab20c1ef45|Barcelona",
@@ -668,12 +692,12 @@
 "ventaja": 0.0409,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-12T10:06-04:00",
-"p_cierre": 0.8603,
-"clv": 0.041,
+"p_cierre": 0.8693,
+"clv": 0.0519,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T10:50-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
 },
 {
 "id": "56d607f7a2c1f59158ac8ebddcad0d49|Draw",
@@ -693,12 +717,36 @@
 "ventaja": 0.0415,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-12T10:50-04:00",
-"p_cierre": 0.2948,
-"clv": 0.0347,
+"p_cierre": 0.2941,
+"clv": 0.0323,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-12T11:43-04:00"
+"foto_cierre": "2026-12-12T12:48-04:00"
+},
+{
+"id": "56d607f7a2c1f59158ac8ebddcad0d49|Lecce",
+"evento": "56d607f7a2c1f59158ac8ebddcad0d49",
+"deporte_api": "soccer_italy_serie_a",
+"liga": "Italia · Serie A",
+"deporte": "Fútbol",
+"fecha": "2026-12-12",
+"inicio": "2026-12-12T13:00-04:00",
+"partido": "Lecce vs Sassuolo",
+"seleccion": "Lecce",
+"clave": "Lecce",
+"cuota": 200,
+"cuota_dec": 3.0,
+"casa": "Unibet (SE)",
+"p_justa": 0.349,
+"ventaja": 0.0471,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-12T12:48-04:00",
+"p_cierre": 0.349,
+"clv": 0.0471,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "8355d2b362515c39c6512b7ae68a9ee1|Paris FC",
