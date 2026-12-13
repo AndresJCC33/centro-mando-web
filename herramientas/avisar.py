@@ -46,9 +46,11 @@ NOMBRE = {"oro": "Pick dorado", "dale": "Pick CTF", "verde": "Pick"}
 
 
 def _hora(h):
-    from datetime import datetime
+    from datetime import datetime, timedelta, timezone
     try:
-        return datetime.fromisoformat(h["inicio"]).strftime("%d/%m %I:%M %p").lower()
+        d = datetime.fromisoformat(h["inicio"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=-4)))
+        dia = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"][d.weekday()]
+        return f"{dia} {d.day}, {d.hour % 12 or 12}:{d.minute:02d} {'am' if d.hour < 12 else 'pm'}"
     except (KeyError, ValueError):
         return ""
 
@@ -83,45 +85,72 @@ def apuesta_txt(h):
     return a
 
 
+def liga_txt(h):
+    """«Inglaterra · Premier League» → «Premier League»; NFL, NBA… quedan igual."""
+    return str(h.get("liga") or h.get("deporte") or "").split(" · ")[-1]
+
+
 def razon_txt(h):
-    """Por qué salió el pick, en una línea."""
+    """Por qué salió el pick, en una línea corta."""
     if h.get("tipo") == "viento":
+        import re
         pq = (h.get("por_que") or [""])[0]
-        return "Por qué: viento en estadio abierto (NFL) → baja del total" + (f". {pq}" if pq else "")
+        m = re.search(r"(\d+) mph", pq)
+        return f"Viento de {m.group(1)} mph en estadio abierto" if m else "Viento en estadio abierto"
     p = h.get("p")
-    justa = americana(1 / p) if p else "—"
-    base = f"Por qué: precio. La cuota paga más de lo que vale según Pinnacle (cuota justa {justa})"
-    if h.get("cat") == "oro":
-        return base + "; además Pinnacle le da 46 % o más y es la última revisión antes del juego"
-    return base
+    base = f"Paga más que Pinnacle (justa {americana(1 / p)})" if p else "Paga más que Pinnacle"
+    return base + (" · última revisión" if h.get("cat") == "oro" else "")
+
+
+# emoji de color al inicio del título (ntfy no deja cambiar colores; el emoji hace de color)
+MARCA = {"oro": "🟡", "dale": "🟢", "verde": "✅"}
+
+
+def texto_pick(h, prueba=False):
+    hora = _hora(h)
+    titulo = ("PRUEBA · " if prueba else "") + f"{MARCA.get(h.get('cat'), '🟢')} {NOMBRE.get(h.get('cat'), 'Pick')} · {liga_txt(h)}"
+    texto = "\n".join([
+        f"{h.get('visita')} @ {h.get('local')}" + (f" · {hora}" if hora else ""),
+        f"🎯 {apuesta_txt(h)}",
+        f"💵 {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})",
+        f"💡 {razon_txt(h)}",
+    ])
+    return titulo, texto
 
 
 def aviso_pick(h, prueba=False):
     """Aviso de un pick nuevo: cat «oro» (dorado), «dale» (CTF) o «verde» (Pick de cuota corta)."""
-    oro = h.get("cat") == "oro"
-    hora = _hora(h)
-    titulo = ("PRUEBA (no es pick) · " if prueba else "") + NOMBRE.get(h.get("cat"), "Pick") + f" · {h.get('deporte', '')}"
-    texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
-             f"{apuesta_txt(h)}\n"
-             f"Cuota {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f}) · probabilidad {h.get('p', 0):.0%} · valor {h.get('ev', 0):+.1%}\n"
-             f"{razon_txt(h)}"
-             + ("\nEn prueba: sin dinero hasta 30 picks." if oro else ""))
-    return enviar(titulo, texto, prioridad=5 if oro else 4,
-                  tags=["1st_place_medal"] if oro else ["green_circle"] if h.get("cat") == "dale" else ["white_check_mark"])
+    titulo, texto = texto_pick(h, prueba)
+    return enviar(titulo, texto, prioridad=5 if h.get("cat") == "oro" else 4)
+
+
+def texto_caida(h, razon):
+    titulo = f"🔴 Se cayó · {NOMBRE.get(h.get('cat'), 'pick')} · {liga_txt(h)}"
+    texto = "\n".join([
+        f"{h.get('visita')} @ {h.get('local')}",
+        f"🎯 {apuesta_txt(h)} · {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})",
+        f"💡 {razon[:1].upper() + razon[1:]}",
+        "Si ya la tomaste, mantenla.",
+    ])
+    return titulo, texto
 
 
 def aviso_caida(h, razon):
     """Aviso de que un pick ya avisado se cayó antes del juego, con la razón."""
-    hora = _hora(h)
-    titulo = f"Se cayó el {NOMBRE.get(h.get('cat'), 'pick')} · {h.get('deporte', '')}"
-    texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
-             f"Era: {apuesta_txt(h)} a {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})\n"
-             f"Razón: {razon}\nSi no la tomaste, ya no la tomes. Si ya la tomaste, mantenla.")
-    return enviar(titulo, texto, prioridad=4, tags=["x"])
+    titulo, texto = texto_caida(h, razon)
+    return enviar(titulo, texto, prioridad=3)
 
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:] == ["vista"]:   # cómo se ven los avisos con los picks de ahora (no manda nada)
+        d = json.load(open(os.path.join(os.path.dirname(__file__), "..", "datos", "pick_dale.json"), encoding="utf-8"))
+        for h in [x for x in d.get("ahora", []) if x.get("cat") in ("oro", "dale")][:4]:
+            print("\n".join(texto_pick(h)), "\n")
+        h = next((x for x in d["hist"].values() if x.get("estado") == "retirado" and x.get("cat") == "dale" and x.get("motivo")), None)
+        if h:
+            print("\n".join(texto_caida(h, h["motivo"])))
+        sys.exit(0)
     if sys.argv[1:] == ["simulacro"]:   # los tres tipos de aviso con un juego inventado, marcados como prueba
         h = {"deporte": "Fútbol", "local": "Equipo A", "visita": "Equipo B", "inicio": "2026-12-08T15:00-04:00",
              "apuesta": "Equipo A", "cuota": 1.62, "casa": "Casa de prueba", "ev": 0.05, "p": 0.65}
