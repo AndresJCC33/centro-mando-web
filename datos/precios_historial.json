@@ -18,12 +18,12 @@
 "ventaja": 0.0476,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-09T19:42-04:00",
-"p_cierre": 0.2997,
-"clv": 0.049,
+"p_cierre": 0.308,
+"clv": 0.078,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "b0e098cb07f4916a905fbc0863b15492|Real Madrid",
@@ -43,12 +43,12 @@
 "ventaja": 0.0433,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-11T11:15-04:00",
-"p_cierre": 0.8857,
-"clv": 0.0451,
+"p_cierre": 0.8774,
+"clv": 0.0353,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T08:45-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "db66ca98c55cc867b1bec7b9522dd070|Draw",
@@ -68,12 +68,12 @@
 "ventaja": 0.0394,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.279,
-"clv": 0.0602,
+"p_cierre": 0.2791,
+"clv": 0.0606,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T08:45-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "547d4be26857a5298eebdcb3e90b2ffa|Crystal Palace",
@@ -93,12 +93,12 @@
 "ventaja": 0.0409,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.2941,
-"clv": -0.0027,
+"p_cierre": 0.3,
+"clv": 0.0173,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T08:45-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "0fd25d85589a571a7fa15bd76f9f6c2a|SC Cambuur",
@@ -118,12 +118,12 @@
 "ventaja": 0.0408,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.1107,
-"clv": -0.0587,
+"p_cierre": 0.1038,
+"clv": -0.1174,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T08:45-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "9f2ed730bc7870201a0c8ca0a00741a9|Volos FC",
@@ -143,11 +143,12 @@
 "ventaja": 0.0524,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-13T07:52-04:00",
-"p_cierre": 0.0458,
-"clv": 0.0524,
+"p_cierre": 0.0474,
+"clv": 0.0892,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "5f1e91629baa58dae637cf7083427401|TSG Hoffenheim",
@@ -167,12 +168,12 @@
 "ventaja": 0.0641,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T16:54-04:00",
-"p_cierre": 0.2848,
-"clv": 0.1959,
+"p_cierre": 0.27,
+"clv": 0.1337,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "df7807df6be2c01cc46b590122c1cd7c|Draw",
@@ -192,12 +193,12 @@
 "ventaja": 0.0981,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T23:19-04:00",
-"p_cierre": 0.2597,
-"clv": -0.0002,
+"p_cierre": 0.2589,
+"clv": -0.0032,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T08:45-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "1500f530acbfb0418a5b192d23c0fb31|Rennes",
@@ -217,12 +218,12 @@
 "ventaja": 0.0328,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T14:09-04:00",
-"p_cierre": 0.4206,
-"clv": 0.0641,
+"p_cierre": 0.417,
+"clv": 0.055,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T08:45-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
 "id": "3d8e4e5f6b6a90c79e1e86e54903c972|NEC Nijmegen",
@@ -242,12 +243,36 @@
 "ventaja": 0.1108,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.1894,
-"clv": 0.0415,
+"p_cierre": 0.19,
+"clv": 0.0448,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T08:45-04:00"
+"foto_cierre": "2026-12-13T10:51-04:00"
+},
+{
+"id": "fa2083aa036ed501e5e8290041f38046|Draw",
+"evento": "fa2083aa036ed501e5e8290041f38046",
+"deporte_api": "soccer_spain_la_liga",
+"liga": "España · LaLiga",
+"deporte": "Fútbol",
+"fecha": "2026-12-13",
+"inicio": "2026-12-13T11:15-04:00",
+"partido": "Deportivo La Coruña vs Athletic Bilbao",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 260,
+"cuota_dec": 3.6,
+"casa": "Unibet (SE)",
+"p_justa": 0.2879,
+"ventaja": 0.0363,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-13T10:51-04:00",
+"p_cierre": 0.2879,
+"clv": 0.0363,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "34d1c7380c6c304f12e434c3c87e430f|Nottingham Forest",
@@ -569,9 +594,9 @@
 "detectado": "2026-12-12T07:45-04:00",
 "p_cierre": 0.2654,
 "clv": 0.0351,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-12T23:24-04:00"
 },
 {
