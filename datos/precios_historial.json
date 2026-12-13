@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T10:51-04:00"
+"foto_cierre": "2026-12-13T13:39-04:00"
 },
 {
 "id": "b0e098cb07f4916a905fbc0863b15492|Real Madrid",
@@ -43,12 +43,12 @@
 "ventaja": 0.0433,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-11T11:15-04:00",
-"p_cierre": 0.8774,
-"clv": 0.0353,
+"p_cierre": 0.8851,
+"clv": 0.0444,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T10:51-04:00"
+"foto_cierre": "2026-12-13T13:39-04:00"
 },
 {
 "id": "db66ca98c55cc867b1bec7b9522dd070|Draw",
@@ -68,12 +68,12 @@
 "ventaja": 0.0394,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.276,
-"clv": 0.0488,
+"p_cierre": 0.2785,
+"clv": 0.0583,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T11:47-04:00"
+"foto_cierre": "2026-12-13T13:39-04:00"
 },
 {
 "id": "547d4be26857a5298eebdcb3e90b2ffa|Crystal Palace",
@@ -93,12 +93,12 @@
 "ventaja": 0.0409,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.298,
-"clv": 0.0105,
+"p_cierre": 0.309,
+"clv": 0.0478,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T11:47-04:00"
+"foto_cierre": "2026-12-13T13:39-04:00"
 },
 {
 "id": "0fd25d85589a571a7fa15bd76f9f6c2a|SC Cambuur",
@@ -118,12 +118,12 @@
 "ventaja": 0.0408,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.1038,
-"clv": -0.1174,
+"p_cierre": 0.0997,
+"clv": -0.1523,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T10:51-04:00"
+"foto_cierre": "2026-12-13T13:39-04:00"
 },
 {
 "id": "9f2ed730bc7870201a0c8ca0a00741a9|Volos FC",
@@ -245,9 +245,9 @@
 "detectado": "2026-12-11T08:02-04:00",
 "p_cierre": 0.19,
 "clv": 0.0448,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-1",
+"unidades": 4.499,
 "foto_cierre": "2026-12-13T10:51-04:00"
 },
 {
@@ -270,9 +270,9 @@
 "detectado": "2026-12-13T10:51-04:00",
 "p_cierre": 0.2879,
 "clv": 0.0363,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "1-1",
+"unidades": 2.6
 },
 {
 "id": "34d1c7380c6c304f12e434c3c87e430f|Nottingham Forest",
@@ -294,9 +294,9 @@
 "detectado": "2026-12-10T23:19-04:00",
 "p_cierre": 0.4587,
 "clv": 0.1238,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -319,9 +319,9 @@
 "detectado": "2026-12-11T08:02-04:00",
 "p_cierre": 0.2986,
 "clv": 0.0006,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-2",
+"unidades": 2.351,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -344,9 +344,9 @@
 "detectado": "2026-12-11T16:50-04:00",
 "p_cierre": 0.2773,
 "clv": -0.0156,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -369,9 +369,9 @@
 "detectado": "2026-12-12T19:38-04:00",
 "p_cierre": 0.0883,
 "clv": 0.0778,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "3-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -394,9 +394,9 @@
 "detectado": "2026-12-13T07:52-04:00",
 "p_cierre": 0.1827,
 "clv": 0.0595,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -419,9 +419,9 @@
 "detectado": "2026-12-13T07:52-04:00",
 "p_cierre": 0.4172,
 "clv": 0.043,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -444,9 +444,9 @@
 "detectado": "2026-12-11T08:02-04:00",
 "p_cierre": 0.3013,
 "clv": -0.081,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -469,9 +469,9 @@
 "detectado": "2026-12-11T19:41-04:00",
 "p_cierre": 0.4846,
 "clv": 0.0177,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "6-5",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -494,9 +494,9 @@
 "detectado": "2026-12-12T07:45-04:00",
 "p_cierre": 0.2775,
 "clv": 0.0129,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "6-5",
+"unidades": 2.65,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -519,9 +519,9 @@
 "detectado": "2026-12-11T08:02-04:00",
 "p_cierre": 0.102,
 "clv": 0.0816,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -544,9 +544,9 @@
 "detectado": "2026-12-12T12:48-04:00",
 "p_cierre": 0.2529,
 "clv": 0.0619,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
@@ -569,9 +569,9 @@
 "detectado": "2026-12-10T08:16-04:00",
 "p_cierre": 0.319,
 "clv": 0.2763,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T07:52-04:00"
 },
 {
