@@ -151,7 +151,7 @@ if __name__ == "__main__":
         d = json.load(open(os.path.join(os.path.dirname(__file__), "..", "datos", "pick_dale.json"), encoding="utf-8"))
         for h in [x for x in d.get("ahora", []) if x.get("cat") in ("oro", "dale")][:4]:
             print("\n".join(texto_pick(h)), "\n")
-        h = next((x for x in d["hist"].values() if x.get("estado") == "retirado" and x.get("cat") == "dale" and x.get("motivo")), None)
+        h = next((x for x in d["hist"].values() if x.get("estado") == "retirado" and x.get("cat") == "dale" and x.get("avisado") and x.get("motivo")), None)
         if h:
             print("\n".join(texto_caida(h, h["motivo"])))
         sys.exit(0)
