@@ -95,9 +95,9 @@
 "detectado": "2026-12-13T15:59-04:00",
 "p_cierre": 0.1876,
 "clv": 0.0487,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0
 },
 {
 "id": "b0e098cb07f4916a905fbc0863b15492|Real Madrid",
@@ -119,9 +119,9 @@
 "detectado": "2026-12-11T11:15-04:00",
 "p_cierre": 0.8624,
 "clv": 0.0176,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "5-0",
+"unidades": 0.18,
 "foto_cierre": "2026-12-13T15:59-04:00"
 },
 {
@@ -144,9 +144,9 @@
 "detectado": "2026-12-11T08:02-04:00",
 "p_cierre": 0.2778,
 "clv": 0.0556,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T14:40-04:00"
 },
 {
@@ -169,9 +169,9 @@
 "detectado": "2026-12-11T08:02-04:00",
 "p_cierre": 0.3133,
 "clv": 0.0624,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-1",
+"unidades": 2.391,
 "foto_cierre": "2026-12-13T14:40-04:00"
 },
 {
@@ -194,9 +194,9 @@
 "detectado": "2026-12-11T14:05-04:00",
 "p_cierre": 0.0952,
 "clv": -0.1905,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T14:40-04:00"
 },
 {
