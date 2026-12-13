@@ -102,6 +102,10 @@ def razon_txt(h):
     return base + (" · última revisión" if h.get("cat") == "oro" else "")
 
 
+def equipos_txt(h):
+    return f"{h.get('visita')} @ {h.get('local')}" if h.get("local") and h.get("visita") else str(h.get("partido") or "")
+
+
 # emoji de color al inicio del título (ntfy no deja cambiar colores; el emoji hace de color)
 MARCA = {"oro": "🟡", "dale": "🟢", "verde": "✅"}
 
@@ -110,7 +114,7 @@ def texto_pick(h, prueba=False):
     hora = _hora(h)
     titulo = ("PRUEBA · " if prueba else "") + f"{MARCA.get(h.get('cat'), '🟢')} {NOMBRE.get(h.get('cat'), 'Pick')} · {liga_txt(h)}"
     texto = "\n".join([
-        f"{h.get('visita')} @ {h.get('local')}" + (f" · {hora}" if hora else ""),
+        equipos_txt(h) + (f" · {hora}" if hora else ""),
         f"🎯 {apuesta_txt(h)}",
         f"💵 {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})",
         f"💡 {razon_txt(h)}",
@@ -127,7 +131,7 @@ def aviso_pick(h, prueba=False):
 def texto_caida(h, razon):
     titulo = f"🔴 Se cayó · {NOMBRE.get(h.get('cat'), 'pick')} · {liga_txt(h)}"
     texto = "\n".join([
-        f"{h.get('visita')} @ {h.get('local')}",
+        equipos_txt(h),
         f"🎯 {apuesta_txt(h)} · {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})",
         f"💡 {razon[:1].upper() + razon[1:]}",
         "Si ya la tomaste, mantenla.",
