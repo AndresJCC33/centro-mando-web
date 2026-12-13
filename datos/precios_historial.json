@@ -43,12 +43,12 @@
 "ventaja": 0.0433,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-11T11:15-04:00",
-"p_cierre": 0.8851,
-"clv": 0.0444,
+"p_cierre": 0.8859,
+"clv": 0.0454,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T13:39-04:00"
+"foto_cierre": "2026-12-13T14:40-04:00"
 },
 {
 "id": "db66ca98c55cc867b1bec7b9522dd070|Draw",
@@ -68,12 +68,12 @@
 "ventaja": 0.0394,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.2785,
-"clv": 0.0583,
+"p_cierre": 0.2778,
+"clv": 0.0556,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T13:39-04:00"
+"foto_cierre": "2026-12-13T14:40-04:00"
 },
 {
 "id": "547d4be26857a5298eebdcb3e90b2ffa|Crystal Palace",
@@ -93,12 +93,12 @@
 "ventaja": 0.0409,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.309,
-"clv": 0.0478,
+"p_cierre": 0.3133,
+"clv": 0.0624,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T13:39-04:00"
+"foto_cierre": "2026-12-13T14:40-04:00"
 },
 {
 "id": "0fd25d85589a571a7fa15bd76f9f6c2a|SC Cambuur",
@@ -118,12 +118,12 @@
 "ventaja": 0.0408,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.0997,
-"clv": -0.1523,
+"p_cierre": 0.0952,
+"clv": -0.1905,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T13:39-04:00"
+"foto_cierre": "2026-12-13T14:40-04:00"
 },
 {
 "id": "9f2ed730bc7870201a0c8ca0a00741a9|Volos FC",
