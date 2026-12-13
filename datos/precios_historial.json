@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "da1f721bc9aa6db90dd73d1f7796417b|Detroit Pistons",
+"evento": "da1f721bc9aa6db90dd73d1f7796417b",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2026-12-13",
+"inicio": "2026-12-13T18:10-04:00",
+"partido": "Indiana Pacers vs Detroit Pistons",
+"seleccion": "Detroit Pistons",
+"clave": "Detroit Pistons",
+"cuota": 106,
+"cuota_dec": 2.06,
+"casa": "1xBet",
+"p_justa": 0.5067,
+"ventaja": 0.0438,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-13T16:35-04:00",
+"p_cierre": 0.5067,
+"clv": 0.0438,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "6174916c7e2df8d1b80a88cfbd259d44|Los Angeles Rams",
 "evento": "6174916c7e2df8d1b80a88cfbd259d44",
 "deporte_api": "americanfootball_nfl",
@@ -23,7 +47,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T15:59-04:00"
+"foto_cierre": "2026-12-13T16:35-04:00"
 },
 {
 "id": "61b7d7b7751ca34c201d398804342eea|Toronto Raptors",
@@ -43,11 +67,12 @@
 "ventaja": 0.0558,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-13T15:59-04:00",
-"p_cierre": 0.4015,
-"clv": 0.0558,
+"p_cierre": 0.4051,
+"clv": 0.0654,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-13T16:35-04:00"
 },
 {
 "id": "c915859ca33b0fcdeab9aaf80d57dff6|Tenerife",
@@ -193,9 +218,9 @@
 "detectado": "2026-12-13T07:52-04:00",
 "p_cierre": 0.0472,
 "clv": 0.0846,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T11:47-04:00"
 },
 {
@@ -218,9 +243,9 @@
 "detectado": "2026-12-10T16:54-04:00",
 "p_cierre": 0.2799,
 "clv": 0.1753,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "3-1",
+"unidades": 3.199,
 "foto_cierre": "2026-12-13T11:47-04:00"
 },
 {
@@ -243,9 +268,9 @@
 "detectado": "2026-12-10T23:19-04:00",
 "p_cierre": 0.2662,
 "clv": 0.0249,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-6",
+"unidades": -1.0,
 "foto_cierre": "2026-12-13T11:47-04:00"
 },
 {
@@ -268,9 +293,9 @@
 "detectado": "2026-12-10T14:09-04:00",
 "p_cierre": 0.4099,
 "clv": 0.037,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "4-2",
+"unidades": 1.53,
 "foto_cierre": "2026-12-13T11:47-04:00"
 },
 {
