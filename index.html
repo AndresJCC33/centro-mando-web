@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261207c">
+<link rel="stylesheet" href="estilos.css?v=20261213a">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
@@ -36,12 +36,11 @@
 <nav class="indice" aria-label="Secciones">
   <div class="ancho pestanas" role="tablist">
     <button type="button" role="tab" data-tab="picks">Picks</button>
+    <button type="button" role="tab" data-tab="analisis">Análisis</button>
+    <button type="button" role="tab" data-tab="historial">Historial</button>
     <button type="button" role="tab" data-tab="mercado">Mercado</button>
     <button type="button" role="tab" data-tab="bajas">Bajas</button>
-    <button type="button" role="tab" data-tab="analisis">Análisis</button>
-    <button type="button" role="tab" data-tab="precios">Precios</button>
-    <button type="button" role="tab" data-tab="historial">Historial</button>
-    <button type="button" role="tab" data-tab="mas">Cómo funciona</button>
+    <button type="button" role="tab" data-tab="mas">Guía</button>
   </div>
   <div class="ancho filtros" id="filtros" role="group" aria-label="Filtrar por día y liga" hidden>
     <div class="f-dia" id="f-dia" role="group" aria-label="Día"></div>
@@ -59,8 +58,7 @@
     <div id="pk-dale" class="pk-sec"></div>
     <div id="pk-ahora" class="pk-sec"></div>
     <div id="pk-precio"></div>
-    <div id="pk-bata" class="pk-sec pk-info"></div>
-    <div id="pk-props" class="pk-sec pk-info"></div>
+    <div id="pk-info" class="pk-sec pk-info"></div>
     <div id="pk-caidos"></div>
     <div id="pk-res" class="pk-sec">
       <h2 class="pk-tit">Resultados</h2>
@@ -141,7 +139,7 @@
   </section>
 
   <section id="motor-hist" data-tab="historial">
-    <h2>Cómo le ha ido al motor</h2>
+    <h2>Historial</h2>
     <p class="nota" id="mh-nota"></p>
     <div id="mh-cuerpo"></div>
   </section>
@@ -205,86 +203,42 @@
   </section>
 
   <section id="como" data-tab="mas">
-    <div class="como-motor">
-      <h2>Cómo se arma el análisis de cada juego</h2>
-      <ol class="pasos">
-        <li><b>Mercado:</b> la probabilidad de Pinnacle sin su margen (la referencia más precisa).</li>
-        <li><b>Motores:</b> NFL con dos motores (ratings EPA + mariscal, y Monte Carlo serie por serie); NBA con el motor NBA del Centro de Mando; fútbol con un modelo de goles de Poisson por equipo (temporada actual y anterior).</li>
-        <li><b>Probabilidad final:</b> la de Pinnacle sin margen. Desde el 5 de diciembre el motor no pesa: en el backtest (fútbol 2020-2026, 47.584 partidos, y NCAAB en vivo) mezclarlo empeoraba el pronóstico. Su opinión se sigue mostrando en cada juego.</li>
-        <li><b>Valor esperado:</b> probabilidad de Pinnacle × la mejor cuota de las casas − 1. Sin precio de Pinnacle no hay pick. Pick (cuota menor a 1.70) y Pick CTF (1.70 a 4.00): de 3 a 15 % de valor y sin bajas graves de ese lado. Pick dorado (en prueba): de 6 a 15 % en la última corrida antes del juego. Batacazo y Props: solo informativos.</li>
-        <li><b>Datos de los equipos:</b> los números que explican el pronóstico (EPA, series, mariscales, tiros, córners, tarjetas, rebotes, jugadores, forma).</li>
-      </ol>
-    </div>
-    <div class="como-motor">
-      <h2 id="motor-titulo">Cómo trabaja el motor</h2>
-      <ol class="pasos" id="motor-pasos"></ol>
-      <p class="nota" id="motor-nota"></p>
-    </div>
-    <h2>Cómo se elige un pick confiable</h2>
-    <p class="nota">Acertar al ganador no es ganar plata. Un pick solo es confiable cuando la cuota paga más de lo que vale y los datos del juego están completos.</p>
-    <div class="reglas">
-      <article class="regla" data-regla="NBA">
-        <h3>NBA</h3>
-        <ol>
-          <li><b>Precio:</b> la cuota paga al menos 4 % más que el precio justo de Pinnacle (su cuota sin margen).</li>
-          <li><b>El motor está de acuerdo:</b> su probabilidad para ese lado es mayor que la de la referencia.</li>
-          <li><b>Cuota razonable:</b> en moneyline, hasta +250.</li>
-          <li><b>Referencia fresca:</b> tomada a menos de 45 minutos de las cuotas evaluadas.</li>
-          <li><b>Datos completos:</b> plantillas oficiales, reporte de lesiones de los dos equipos y ningún jugador clave en duda.</li>
-        </ol>
-        <p class="nota">Vigente desde el 14 de noviembre de 2026. Antes: probabilidad de 55 % o más y valor esperado entre 2 % y 12 %.</p>
+    <h2>Guía</h2>
+    <div class="guia">
+      <article class="guia-b">
+        <h3>De dónde sale un pick</h3>
+        <p>Pinnacle es la referencia: su cuota sin margen es el <b>precio justo</b>. Hay pick cuando otra casa paga más que ese precio.</p>
+        <p><b>Valor</b> = probabilidad de Pinnacle × cuota de la casa − 1. Hace falta de 3 a 15 %: más de 15 % casi siempre es un dato malo. Sin precio de Pinnacle no hay pick.</p>
       </article>
-      <article class="regla" data-regla="LVBP">
-        <h3>LVBP</h3>
-        <ol>
-          <li><b>Confianza:</b> el motor le da 56 % o más a ese lado.</li>
-          <li><b>Valor:</b> valor esperado de 2 % o más, usando la probabilidad combinada del motor y del mercado.</li>
-          <li><b>Abridores conocidos:</b> los dos anunciados y con historial suficiente. Sin abridor no hay pick.</li>
-          <li><b>Antes del juego:</b> una vez iniciado, nada cuenta.</li>
-        </ol>
-        <p class="nota">La LVBP no tiene casa de referencia, así que hoy el motor está en seguimiento: sus señales se registran como simuladas, sin dinero, hasta demostrar ventaja.</p>
+      <article class="guia-b">
+        <h3>Tipos de pick</h3>
+        <dl class="glosario">
+          <dt class="g-oro">Pick dorado</dt><dd>En prueba. 6 a 15 % de valor, 46 % o más de probabilidad y cuota de 1.70 a 4.00, en la última revisión antes del juego (2 horas o menos).</dd>
+          <dt class="g-ctf">Pick CTF</dt><dd>3 a 15 % de valor, cuota de 1.70 a 4.00 y sin bajas graves de ese lado. En la NFL también: viento de 10 a 19 mph → baja del total.</dd>
+          <dt class="g-pick">Pick</dt><dd>3 a 15 % de valor con cuota menor a 1.70.</dd>
+          <dt>Informativos</dt><dd>Batacazo (cuota de más de 4.00), Props (jugadores) y En prueba (NCAAB, desde el 13-dic): se muestran y se miden, pero no se apuestan.</dd>
+        </dl>
       </article>
-      <article class="regla" data-regla="Precios">
-        <h3>Precios (vigilante: Champions, Premier, LaLiga, Bundesliga, Serie A, Ligue 1, Grecia, Eredivisie, LaLiga 2, 2. Bundesliga, NCAAB, NHL y NFL)</h3>
-        <ol>
-          <li><b>Pronóstico:</b> la probabilidad justa de Pinnacle, sin su margen (método de potencia, que no infla a los batacazos).</li>
-          <li><b>Valor:</b> una casa blanda paga al menos 4 % más que ese precio justo. En cualquier casa vale lo mismo: apuesta solo si paga la cuota mínima o más.</li>
-          <li><b>Probabilidad:</b> 45 % o más para el lado elegido: pick confiable.</li>
-          <li><b>Valor probado:</b> probabilidad de 25 % a 45 % y la casa paga 3 % o más sobre el precio justo. En 7 temporadas de 22 ligas de fútbol ese tramo ganó (ROI ≈ +4 % en unas 3.800 apuestas). Se lleva con su propio historial.</li>
-          <li><b>Batacazos:</b> menos de 25 % no se apuesta aunque pague mucho; en el mismo estudio perdieron.</li>
-        </ol>
-        <p class="nota">Basado en el estudio de 38 ligas: cuando una casa blanda pagó 4 % o más sobre Pinnacle, esas apuestas le ganaron al cierre en promedio. El historial del vigilante mide si se repite.</p>
+      <article class="guia-b">
+        <h3>Avisos al teléfono</h3>
+        <p>Llega uno con cada Pick dorado, Pick CTF y Pick, y otro si un pick avisado se cae antes del juego, con la razón. De 11 pm a 7 am no suenan: llegan a las 7.</p>
+        <p>Tómalo cuando llega el aviso. Si se cae después y ya lo tomaste, mantenlo: los CTF que se cayeron han rendido igual que los que siguieron.</p>
       </article>
-      <article class="regla" data-regla="MLB">
-        <h3>MLB</h3>
-        <ol>
-          <li><b>En stand-by:</b> no hay juegos hasta la temporada 2027.</li>
-          <li><b>PRO V5 y V5 base:</b> sus picks de 2026 quedan como historial; el PRO V5 perdió contra el V3 en el backtest.</li>
-          <li><b>V3:</b> sus señales van con monto 0 hasta validar 300 señales que le ganen al cierre (CLV positivo).</li>
-        </ol>
+      <article class="guia-b como-motor">
+        <h3 id="motor-titulo">Cómo trabaja el motor</h3>
+        <ol class="pasos" id="motor-pasos"></ol>
+        <p class="nota" id="motor-nota"></p>
       </article>
-      <article class="regla" data-regla="Fútbol">
-        <h3>Fútbol</h3>
-        <ol>
-          <li><b>Valor:</b> valor esperado de 2 % o más contra la cuota evaluada.</li>
-          <li><b>Probabilidad:</b> 45 % o más para el resultado elegido.</li>
-          <li><b>Referencia fresca:</b> cuotas de otras casas tomadas al mismo momento que las evaluadas.</li>
-        </ol>
-        <p class="nota">Champions y ligas de clubes. En partidos de selecciones el motor solo opina si hay referencia.</p>
+      <article class="guia-b">
+        <h3>Palabras que se repiten</h3>
+        <dl class="glosario">
+          <dt>Al cierre</dt><dd>La cuota tomada contra el precio justo de Pinnacle al empezar el juego. Positivo: se tomó buen precio.</dd>
+          <dt>Unidad</dt><dd>La apuesta base. Ganada: cuota decimal − 1. Perdida: −1.</dd>
+          <dt>Se cayó</dt><dd>Dejó de cumplir antes del juego (la casa bajó la cuota, Pinnacle se movió o apareció una baja). No cuenta en el récord.</dd>
+          <dt>Muestra chica</dt><dd>Menos de 100 picks (30 en el Dorado): el resultado todavía puede ser suerte.</dd>
+        </dl>
       </article>
     </div>
-    <h3>Lo que significa cada decisión</h3>
-    <dl class="glosario">
-      <dt>Pick confiable</dt><dd>Cumple todas las reglas de su deporte. Es lo único que se apuesta.</dd>
-      <dt>Valor sin confianza</dt><dd>La cuota paga bien, pero el motor no está lo bastante seguro.</dd>
-      <dt>Confianza sin valor</dt><dd>El motor ve un ganador claro, pero la cuota no paga lo que vale.</dd>
-      <dt>Frenado por el motor</dt><dd>Cumplía las reglas, pero faltaba un dato (lesiones, abridor) o el juego ya había empezado.</dd>
-      <dt>Sin señal</dt><dd>Ni confianza ni valor.</dd>
-      <dt>Valor esperado (EV)</dt><dd>Lo que se espera ganar por cada unidad apostada a esa cuota, según la probabilidad estimada.</dd>
-      <dt>Precio justo</dt><dd>La probabilidad que queda al quitarle el margen a la cuota de una casa de referencia.</dd>
-      <dt>CLV</dt><dd>Diferencia entre la cuota tomada y la de cierre. Positivo es buena señal a largo plazo.</dd>
-      <dt>Unidad</dt><dd>La apuesta base. Ganado: cuota decimal menos uno. Perdido: menos una.</dd>
-    </dl>
   </section>
 </main>
 
@@ -294,6 +248,6 @@
     <p>Esto es un registro de modelos estadísticos, no una recomendación de apuesta. Las cuotas son las del momento en que se tomaron y pueden haber cambiado. Solo para mayores de 18 años: apuesta solo lo que puedas perder.</p>
   </div>
 </footer>
-<script src="app.js?v=20261207f"></script>
+<script src="app.js?v=20261213a"></script>
 </body>
 </html>

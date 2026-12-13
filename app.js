@@ -586,6 +586,7 @@
   let CL = null;             // clima por juego            // resumen del historial de altas y bajas (props)
   const PDIA = {};           // detalle por día, se baja al abrirlo
   let mhVista = 'juegos';    // juegos | altas
+  let mhSec = 'picks';       // historial: picks | ligas | juegos | acierto
   const jugadoresDe = (local, visita) => {
     if (!JG || !JG.juegos) return null;
     return JG.juegos.find((x) => x.local === local && x.visita === visita) || null;
@@ -928,7 +929,7 @@
       if (c) notas.push(c === 'a favor' ? `El mercado va a favor del pick (${g.mejor.apuesta}): buena señal.` : `Ojo: el mercado va en contra del pick (${g.mejor.apuesta}).`);
     }
     for (const n of notas) b.append(el('p', 'mk-nota', n));
-    b.append(el('p', 'an-ley', `Líneas de ${j.casa || 'DraftKings'} vía ESPN. Una línea se mueve por dinero fuerte o por noticias (lesiones, alineaciones).`));
+    b.append(el('p', 'an-ley', `Líneas de ${j.casa || 'DraftKings'}`));
     return b;
   };
   const pct0 = (p) => `${Math.round(p * 100)} %`;
@@ -985,10 +986,7 @@
     if (!c && !alAire) return null;
     const sec = el('section', 'an-bloque cl-sec');
     sec.append(el('h4', '', 'Clima a la hora del juego'));
-    if (!c) {   // deporte al aire libre sin pronóstico: se dice, no se esconde
-      sec.append(el('p', 'cl-techo', 'Todavía sin pronóstico para este juego: sale hasta 50 h antes y se revisa cada hora.'));
-      return sec;
-    }
+    if (!c) return null;   // sin pronóstico todavía (sale hasta 50 h antes): no ocupa lugar
     if (c.techado) {
       sec.append(el('p', 'cl-techo', `${c.estadio ? c.estadio + ': e' : 'E'}stadio techado, el clima no cuenta.`));
       return sec;
@@ -1057,7 +1055,6 @@
       hb.append(t);
     }
     sec.append(hb);
-    if (g.forma_nota) sec.append(el('p', 'nota', g.forma_nota));
     return sec;
   };
   // estadísticas de liga (football-data): últimos 10 de cada equipo y proyección del partido; sin cuotas, solo información
@@ -1066,30 +1063,33 @@
     if (!e || (!e.l && !e.v)) return null;
     const A = e.l || {}, B = e.v || {};
     const sec = el('section', 'an-forma an-estad');
-    sec.append(el('h4', '', 'Estadísticas: goles, tiros, córners, faltas y tarjetas'));
+    sec.append(el('h4', '', 'Últimos 10 de liga'));
     const n1 = (x) => (x == null ? '—' : nf(1).format(x));
     const par = (o, k) => (o[k] == null && o[k + '_c'] == null ? '—' : `${n1(o[k])} / ${n1(o[k + '_c'])}`);
     const pc = (o, k) => (o[k] == null ? '—' : pct0(o[k]));
-    const t = el('table', 'pj-tabla an-estad-t');
+    const t = el('table', 'pj-tabla an-estad-t an-estad-ult');
     const th = el('tr');
-    for (const [h, cl] of [['Últimos 10 de liga', ''], [g.local, 'n'], [g.visita, 'n']]) th.append(el('th', cl, h));
+    for (const [h, cl] of [['', ''], [g.local, 'n'], [g.visita, 'n']]) th.append(el('th', cl, h));
     const thead = el('thead'); thead.append(th); t.append(thead);
     const tb = el('tbody');
     const fila = (nom, a, b, cl = '') => { const tr = el('tr', cl); tr.append(el('td', '', nom), el('td', 'n', a), el('td', 'n', b)); tb.append(tr); };
-    fila('Liga', A.liga || 'sin datos', B.liga || 'sin datos', 'mh-liga');
-    fila('Goles a favor / en contra', par({ g: A.gf, g_c: A.gc }, 'g'), par({ g: B.gf, g_c: B.gc }, 'g'));
-    fila('Partidos con más de 1.5 goles', pc(A, 'o15'), pc(B, 'o15'));
-    fila('Partidos con más de 2.5 goles', pc(A, 'o25'), pc(B, 'o25'));
-    fila('Partidos con más de 3.5 goles', pc(A, 'o35'), pc(B, 'o35'));
+    const grupo = (nom) => { const tr = el('tr', 'an-estad-g'); const td = el('td', '', nom); td.colSpan = 3; tr.append(td); tb.append(tr); };
+    if (!e.misma_liga) fila('Liga', A.liga || 'sin datos', B.liga || 'sin datos', 'mh-liga');
+    grupo('Promedio por partido · a favor / en contra');
+    fila('Goles', par({ g: A.gf, g_c: A.gc }, 'g'), par({ g: B.gf, g_c: B.gc }, 'g'));
+    fila('Tiros al arco', par(A, 'arco'), par(B, 'arco'));
+    fila('Tiros', par(A, 'tiros'), par(B, 'tiros'));
+    fila('Córners', par(A, 'corners'), par(B, 'corners'));
+    fila('Faltas', par(A, 'faltas'), par(B, 'faltas'));
+    fila('Amarillas', par(A, 'amarillas'), par(B, 'amarillas'));
+    fila('Rojas', par(A, 'rojas'), par(B, 'rojas'));
+    grupo('Partidos que pasaron la línea');
+    fila('Más de 1.5 goles', pc(A, 'o15'), pc(B, 'o15'));
+    fila('Más de 2.5 goles', pc(A, 'o25'), pc(B, 'o25'));
+    fila('Más de 3.5 goles', pc(A, 'o35'), pc(B, 'o35'));
     fila('Ambos anotan', pc(A, 'ambos'), pc(B, 'ambos'));
-    fila('Tiros al arco (a favor / en contra)', par(A, 'arco'), par(B, 'arco'));
-    fila('Tiros (a favor / en contra)', par(A, 'tiros'), par(B, 'tiros'));
-    fila('Córners (a favor / en contra)', par(A, 'corners'), par(B, 'corners'));
-    fila('Partidos con más de 9.5 córners', pc(A, 'c95'), pc(B, 'c95'));
-    fila('Faltas (hechas / recibidas)', par(A, 'faltas'), par(B, 'faltas'));
-    fila('Amarillas (propias / del rival)', par(A, 'amarillas'), par(B, 'amarillas'));
-    fila('Partidos con más de 4.5 amarillas', pc(A, 't45'), pc(B, 't45'));
-    fila('Rojas (propias / del rival)', par(A, 'rojas'), par(B, 'rojas'));
+    fila('Más de 9.5 córners', pc(A, 'c95'), pc(B, 'c95'));
+    fila('Más de 4.5 amarillas', pc(A, 't45'), pc(B, 't45'));
     t.append(tb);
     sec.append(t);
     // proyección: lo que hace uno y lo que permite el otro, promediado
@@ -1099,18 +1099,17 @@
     txt('goles', 'Goles'); txt('arco', 'Tiros al arco'); txt('tiros', 'Tiros'); txt('corners', 'Córners'); txt('faltas', 'Faltas'); txt('amarillas', 'Amarillas');
     if (ls.length) {
       const bq = el('div', 'mh-acerto-j');
-      bq.append(el('b', '', `Proyección del partido (${g.local} – ${g.visita})`));
+      bq.append(el('b', '', 'Proyección del partido'));
       const ul = el('ul', '');
       for (const x of ls) ul.append(el('li', '', x));
       bq.append(ul);
       sec.append(bq);
     }
     const notas = [];
-    if (!e.l || !e.v) notas.push(`Sin datos de ${!e.l ? g.local : g.visita}: su liga no está en football-data.`);
-    else if (!e.misma_liga) notas.push('Equipos de ligas distintas: los promedios no se comparan uno a uno (cada liga tiene su nivel); la proyección es solo orientativa.');
-    if ((A.liga && A.arco == null) || (B.liga && B.arco == null)) notas.push('Algunas ligas (Noruega, Suecia, Suiza, México, Brasil…) solo traen goles en football-data.');
-    notas.push('Es información para leer el partido: no hay cuotas de córners, tarjetas ni tiros, así que no da pick.');
-    sec.append(el('p', 'nota', notas.join(' ')));
+    if (!e.l || !e.v) notas.push(`Sin datos de ${!e.l ? g.local : g.visita}.`);
+    else if (!e.misma_liga) notas.push('Ligas distintas: comparar con cuidado.');
+    if ((A.liga && A.arco == null) || (B.liga && B.arco == null)) notas.push('Esa liga solo trae goles.');
+    if (notas.length) sec.append(el('p', 'nota', notas.join(' ')));
     return sec;
   };
   // otros mercados de fútbol: precio justo de Pinnacle contra la mejor casa (informativo)
@@ -1122,7 +1121,7 @@
       .filter(([k]) => (m[k] || []).length);
     if (!grupos.length) return null;
     const sec = el('section', 'an-forma an-otros');
-    sec.append(el('h4', '', 'Otros mercados: Pinnacle contra la mejor casa'));
+    sec.append(el('h4', '', 'Otros mercados'));
     const am = (d) => (d == null ? '—' : d >= 2 ? `+${Math.round((d - 1) * 100)}` : `-${Math.round(100 / (d - 1))}`);
     for (const [k, nom] of grupos) {
       const t = el('table', 'pj-tabla an-estad-t');
@@ -1141,41 +1140,24 @@
       t.append(tb);
       sec.append(t);
     }
-    sec.append(el('p', 'nota', `Justa: Pinnacle sin su margen. Mejor: la casa que más paga (MyBookie, 1xBet, Bovada, BetOnline…; algunas de EE. UU. solo aceptan clientes de allá). Verde: 3 % de valor o más. Solo informativo (sin récord ni pick todavía).${m.t ? ` Precios de ${m.t.slice(11, 16)}, una sola foto unas 3 horas antes del juego.` : ''}`));
+    sec.append(el('p', 'nota', `Justa: Pinnacle sin margen · Mejor: la casa que más paga · informativo${m.t ? ` · precios de las ${m.t.slice(11, 16)}` : ''}`));
     return sec;
   };
+  // pestaña abierta en las tarjetas de análisis: se recuerda al abrir otro juego
+  let anTab = 'res';
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
-    const hora = g.sin_hora ? 'hora por confirmar' : hora_(g.inicio);
     const sub = g.tres ? `Favorito: ${g.favorito} ${pct0(g.p_fav)} · ${g.sub}` : `Favorito: ${g.favorito} ${pct0(g.p_fav)} · Marcador medio ${g.cod[0]} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.cod[1]} · Total esperado ${nf(1).format(g.total_esp)}`;
     a.append(el('p', 'an-sub', sub));
     const m = g.mejor;
     if (m) {
-      const v = el('p', 'an-veredicto ' + (g.apostar ? 'si' : 'no'), g.apostar
+      a.append(el('p', 'an-veredicto ' + (g.apostar ? 'si' : 'no'), g.apostar
         ? `Apuesta con valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (valor ${F.pcts(m.ev)})`
-        : `Mejor valor esperado: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (${F.pcts(m.ev)})${g.razon ? ` · ${g.razon}` : ''}`);
-      a.append(v);
+        : `Mejor valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (${F.pcts(m.ev)})${g.razon ? ` · ${g.razon}` : ''}`));
     }
     if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.aviso));
-    if ((g.rachas || []).length) {
-      const b = el('div', 'an-rachas');
-      b.append(el('h4', '', 'Rachas'));
-      const ul = el('ul', '');
-      for (const r of g.rachas) {
-        const li = el('li', r.signo > 0 ? 'pos' : 'neg');
-        li.append(el('b', '', r.eq), document.createTextNode(`: ${r.n} ${r.tipo}`));
-        ul.append(li);
-      }
-      b.append(ul, el('p', 'nota', `${g.rachas_nota ? g.rachas_nota + ' ' : ''}Señal adicional: no decide el pick.`));
-      a.append(b);
-    }
-    const fb = bloqueForma(g);
-    if (fb) a.append(fb);
-    const eb = bloqueEstad(g);
-    if (eb) a.append(eb);
-    const om = bloqueOtrosMercados(g);
-    if (om) a.append(om);
-    const grid = el('div', 'an-grid');
+    const paneles = [];   // [clave, nombre, nodo]
+    const panel = (k, nom, ...hijos) => { const xs = hijos.filter(Boolean); if (xs.length) paneles.push([k, nom, xs]); };
     // 1. quién gana
     const q = el('section', 'an-bloque');
     q.append(el('h4', '', '¿Quién gana?'));
@@ -1189,17 +1171,37 @@
       q.append(fila);
     }
     if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
-    grid.append(q);
-    const mk = mercadoDe(g.local, g.visita);
     const mv = movimientoTxt(g.local, g.visita);
-    if (mk || mv) {
-      const sm = el('section', 'an-bloque mk-sec');
-      sm.append(el('h4', '', '¿A dónde va el mercado?'));
-      if (mk) sm.append(bloqueMercado(mk, g));
-      if (mv) sm.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
-      grid.append(sm);
+    if (mv) q.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
+    // 2. valor esperado
+    const ve = el('section', 'an-bloque');
+    ve.append(el('h4', '', 'Valor esperado · mínimo 3 %'));
+    const lim = Math.max(0.08, ...g.valor.map((x) => Math.abs(x.ev)));
+    for (const x of g.valor) {
+      const fila = el('div', 'an-ev');
+      fila.append(el('span', 'an-et', `${x.apuesta} · ${x.casa} ${x.cuota.toFixed(2)}`));
+      const pista = el('div', 'an-pista');
+      const barra = el('span', x.ev >= 0.03 ? 'si' : x.ev > 0 ? 'casi' : 'no');
+      const w = (Math.abs(x.ev) / lim) * 50;
+      barra.style.width = w + '%';
+      barra.style.left = x.ev >= 0 ? '50%' : (50 - w) + '%';
+      const meta = el('i', 'meta'); meta.style.left = (50 + (0.03 / lim) * 50) + '%';
+      pista.append(barra, meta);
+      fila.append(pista, el('b', x.ev >= 0.03 ? 'pos' : x.ev > 0 ? 'casi' : 'neg', F.pcts(x.ev)));
+      ve.append(fila);
     }
-    // 2. hándicap (NBA/NFL) o goles (fútbol)
+    if (!g.valor.length) ve.append(el('p', 'nota', 'Sin cuotas cargadas todavía.'));
+    // 3. en pocas palabras
+    let pocas = null;
+    if ((g.pocas || []).length) {
+      const ul = el('ul', 'an-pocas');
+      for (const l of g.pocas) ul.append(el('li', '', l));
+      pocas = el('div', 'an-resumen');
+      pocas.append(el('h4', '', 'En pocas palabras'), ul);
+    }
+    const gr1 = el('div', 'an-grid'); gr1.append(q, ve);
+    panel('res', 'Resumen', gr1, pocas);
+    // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {
       h.append(el('h4', '', `Hándicap ${g.cod[0]} ${g.hcp.linea > 0 ? '+' : ''}${g.hcp.linea}: cómo termina el margen`));
@@ -1218,17 +1220,12 @@
         h.append(fila);
       }
       h.append(el('p', 'an-ley', 'Marcadores más probables: ' + x.marcadores.map((m2) => `${m2[0]} (${pct0(m2[1])})`).join(' · ')));
-    } else {
-      h.append(el('h4', '', 'Hándicap'));
-      h.append(el('p', 'nota', 'Sin línea de hándicap cargada para este juego.'));
     }
-    grid.append(h);
-    // 3. total
     const t = el('section', 'an-bloque');
     if (g.tres && g.goles) {
-      t.append(el('h4', '', `Goles totales del partido (${g.extras && g.extras.fuente === 'Pinnacle' ? 'según Pinnacle' : g.extras && g.extras.fuente === 'ligas' ? 'según las ligas de cada uno y Pinnacle' : 'motor'})`));
+      t.append(el('h4', '', `Goles totales${g.extras && g.extras.fuente === 'Pinnacle' ? ' (según Pinnacle)' : g.extras && g.extras.fuente === 'ligas' ? ' (ligas y Pinnacle)' : ' (motor)'}`));
       t.append(histograma(g.goles, 2.5, 'goles'));
-      t.append(el('p', 'an-ley', `Rojo: 2 goles o menos (${pct0(1 - g.extras.o25)}) · azul: 3 o más (${pct0(g.extras.o25)})`));
+      t.append(el('p', 'an-ley', `2 o menos: ${pct0(1 - g.extras.o25)} · 3 o más: ${pct0(g.extras.o25)}`));
     } else if (g.total && g.total.hist) {
       t.append(el('h4', '', g.total.linea ? `Total de puntos: línea ${g.total.linea}` : 'Total de puntos'));
       t.append(histograma(g.total.hist, g.total.linea, 'puntos'));
@@ -1238,47 +1235,79 @@
         t.append(r);
       }
     }
-    grid.append(t);
-    // 4. valor esperado
-    const ve = el('section', 'an-bloque');
-    ve.append(el('h4', '', 'Valor esperado (línea verde = mínimo 3 % para apostar)'));
-    const lim = Math.max(0.08, ...g.valor.map((x) => Math.abs(x.ev)));
-    for (const x of g.valor) {
-      const fila = el('div', 'an-ev');
-      fila.append(el('span', 'an-et', `${x.apuesta} · ${x.casa} ${x.cuota.toFixed(2)}`));
-      const pista = el('div', 'an-pista');
-      const barra = el('span', x.ev >= 0.03 ? 'si' : x.ev > 0 ? 'casi' : 'no');
-      const w = (Math.abs(x.ev) / lim) * 50;
-      barra.style.width = w + '%';
-      barra.style.left = x.ev >= 0 ? '50%' : (50 - w) + '%';
-      const meta = el('i', 'meta'); meta.style.left = (50 + (0.03 / lim) * 50) + '%';
-      pista.append(barra, meta);
-      fila.append(pista, el('b', x.ev >= 0.03 ? 'pos' : x.ev > 0 ? 'casi' : 'neg', F.pcts(x.ev)));
-      ve.append(fila);
+    const gr2 = el('div', 'an-grid');
+    for (const b of [h, t]) if (b.childElementCount) gr2.append(b);
+    panel('gol', g.tres ? 'Goles' : 'Puntos', gr2.childElementCount ? gr2 : null, bloqueClima(g));
+    // forma: rachas, últimos 5 y enfrentamientos
+    let rachas = null;
+    if ((g.rachas || []).length) {
+      rachas = el('div', 'an-rachas');
+      rachas.append(el('h4', '', 'Rachas'));
+      const ul = el('ul', '');
+      for (const r of g.rachas) {
+        const li = el('li', r.signo > 0 ? 'pos' : 'neg');
+        li.append(el('b', '', r.eq), document.createTextNode(`: ${r.n} ${r.tipo}`));
+        ul.append(li);
+      }
+      rachas.append(ul);
     }
-    if (!g.valor.length) ve.append(el('p', 'nota', 'Sin cuotas cargadas todavía.'));
-    grid.append(ve);
-    a.append(grid);
-    const ul = el('ul', 'an-pocas');
-    for (const l of g.pocas) ul.append(el('li', '', l));
-    const pocas = el('div', 'an-resumen');
-    pocas.append(el('h4', '', 'En pocas palabras'), ul);
-    a.append(pocas);
-    const cl = bloqueClima(g);
-    if (cl) a.append(cl);
-    const jx = jugadoresDe(g.local, g.visita);
-    if (jx) {
-      const bb = bloqueBajas(jx);
-      if (bb) a.append(bb);
-      const bj = bloqueJugadores(jx, g.deporte);
-      if (bj) a.append(bj);
-    }
+    panel('for', 'Forma', rachas, bloqueForma(g));
+    // estadísticas: las de liga (fútbol) o los datos de los equipos
+    let datos = null;
     if (g.datos && g.datos.length) {
-      const d = el('details', 'analisis');
-      d.append(el('summary', '', 'Datos de los equipos'));
-      for (const x of g.datos) d.append(...tablaDatos(x));
-      a.append(d);
+      datos = el('div', 'an-datos');
+      for (const x of g.datos) datos.append(...tablaDatos(x));
     }
+    panel('est', 'Estadísticas', bloqueEstad(g), datos);
+    // mercado: hacia dónde se mueve y otros mercados
+    const mk = mercadoDe(g.local, g.visita);
+    let smk = null;
+    if (mk) {
+      smk = el('section', 'an-bloque mk-sec');
+      smk.append(el('h4', '', '¿A dónde va el mercado?'), bloqueMercado(mk, g));
+    }
+    panel('mer', 'Mercado', smk, bloqueOtrosMercados(g));
+    // jugadores: bajas y líneas por jugador
+    const jx = jugadoresDe(g.local, g.visita);
+    panel('jug', 'Jugadores', jx ? bloqueBajas(jx) : null, jx ? bloqueJugadores(jx, g.deporte) : null);
+    // barra de pestañas: la última elegida queda abierta al abrir otro juego
+    const barra = el('div', 'an-tabs');
+    barra.setAttribute('role', 'tablist');
+    barra.setAttribute('aria-label', 'Partes del análisis');
+    const cuerpo = el('div', 'an-paneles');
+    const abrir = (k) => {
+      for (const b of barra.children) b.setAttribute('aria-selected', String(b.dataset.k === k));
+      for (const pn of cuerpo.children) pn.hidden = pn.dataset.k !== k;
+    };
+    const ini = paneles.some(([k]) => k === anTab) ? anTab : 'res';
+    for (const [k, nom, hijos] of paneles) {
+      const b = el('button', 'an-tab', nom);
+      b.type = 'button';
+      b.dataset.k = k;
+      b.setAttribute('role', 'tab');
+      b.addEventListener('click', () => {
+        anTab = k;
+        abrir(k);
+        // si la barra quedó arriba de la pantalla, se vuelve al inicio de la tarjeta
+        const r = barra.getBoundingClientRect();
+        const alto = ($('.indice') || {}).offsetHeight || 0;
+        if (r.top < alto) window.scrollTo({ top: window.scrollY + r.top - alto - 8, behavior: 'instant' });
+      });
+      barra.append(b);
+      const pn = el('div', 'an-panel');
+      pn.dataset.k = k;
+      pn.setAttribute('role', 'tabpanel');
+      pn.append(...hijos);
+      cuerpo.append(pn);
+    }
+    if (paneles.length > 1) a.append(barra);
+    a.append(cuerpo);
+    abrir(ini);
+    // la pestaña abierta queda a la vista dentro de la barra (si está más a la derecha)
+    requestAnimationFrame(() => {
+      const b = barra.querySelector('[aria-selected="true"]');
+      if (b && b.offsetLeft + b.offsetWidth > barra.clientWidth) barra.scrollLeft = b.offsetLeft - 8;
+    });
     return a;
   };
   // Movimiento de Pinnacle desde la primera foto (el dinero fuerte mueve esa línea)
@@ -1328,7 +1357,22 @@
     return i;
   };
   // cabecera: los escudos reales de la liga elegida (o de las ligas del deporte) sobre la cancha
-  const LIGA_DEP = { NBA: ['NBA'], NFL: ['NFL'], NHL: ['NHL'], NCAAB: ['NCAAB'], NCAAF: ['NCAAF'], LVBP: ['LVBP'] };
+  const LIGA_DEP = { NBA: ['NBA'], NFL: ['NFL'], NHL: ['NHL'], NCAAB: ['NCAAB'], NCAAF: ['NCAAF'], LVBP: ['LVBP'], MLB: ['MLB'] };
+  // botones de deporte: el escudo de la liga (sobre círculo blanco) en vez del emoji, cuando carga
+  const LOGO_DEP = { NBA: 'NBA', LVBP: 'LVBP', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'NFL', NCAAF: 'NCAAF', MLB: 'MLB' };
+  const logosDeportes = () => {
+    document.querySelectorAll('.deportes button').forEach((b) => {
+      const k = LOGO_DEP[b.dataset.dep];
+      const ic = b.querySelector('.dep-ic');
+      const u = k && LG && LG.ligas ? LG.ligas[k] : null;
+      if (!u || !ic || b.querySelector('.dep-logo')) return;
+      const i = escudoImg(u, 'dep-logo');
+      i.hidden = true;
+      i.addEventListener('load', () => { i.hidden = false; ic.hidden = true; });
+      i.addEventListener('error', () => i.remove());
+      ic.before(i);
+    });
+  };
   const PRINCIPALES = ['Champions League', 'Inglaterra · Premier League', 'España · LaLiga', 'Italia · Serie A', 'Alemania · Bundesliga', 'Francia · Ligue 1', 'Europa League'];
   const pintarFondoLiga = () => {
     const caja = $('#cancha-logos');
@@ -1412,7 +1456,8 @@
     if (!JA || !JA.juegos) { CUENTAS.analisis = []; caja.append(el('p', 'vacio', 'Todavía no hay análisis cargados.')); return; }
     const delDep = JA.juegos.filter((g) => dep === 'Todos' || g.deporte === dep);
     anotar('analisis', delDep);
-    $('#an-nota').textContent = `Actualizado ${JA.generado.slice(11, 16)}. Toca un juego para ver su análisis; la etiqueta dice en qué sección de Picks está.`;
+    $('#an-nota').textContent = actTxt(JA.generado);
+    if (dep === 'MLB') { fueraDeTemporada(caja); return; }
     if (!delDep.length) {
       caja.append(el('p', 'vacio', ['NBA', 'NFL', 'Fútbol', 'LVBP', 'NCAAB', 'NCAAF', 'NHL', 'Todos'].includes(dep)
         ? 'No hay juegos analizados de este deporte para hoy ni mañana. Los de NBA y LVBP aparecen cuando corren sus motores con la cartelera (desde las 10:30 am).'
@@ -1426,9 +1471,7 @@
       .flatMap((g) => g.rachas.map((r) => ({ g, r }))).sort((a, b) => b.r.n - a.r.n || new Date(a.g.inicio) - new Date(b.g.inicio));
     if (conRacha.length) {
       const d = el('details', 'pk-expl an-rachas-lista');
-      d.open = true;
       d.append(el('summary', '', `Rachas de 5 o más · ${conRacha.length}`));
-      d.append(el('p', 'nota', 'Victorias o derrotas seguidas (en fútbol también sin perder o sin ganar). Señal adicional: no decide el pick. Toca una para abrir el juego.'));
       const lista = el('div', 'pk-lista');
       const TOPE_R = 8;
       for (const [i, { g, r }] of conRacha.entries()) {
@@ -1528,12 +1571,13 @@
     p.after(d);
   };
   // ---------------------------------------------------------------- Pestaña Bajas
+  // «Actualizado 11:56», o con la fecha si no es de hoy (así se nota cuando un dato se quedó viejo)
+  const actTxt = (gen) => (!gen ? '' : String(gen).slice(0, 10) === hoy() ? `Actualizado ${String(gen).slice(11, 16)}` : `Actualizado el ${F.dia(String(gen).slice(0, 10) + 'T12:00-04:00')}, ${String(gen).slice(11, 16)} (sin datos nuevos)`);
   const pintarBajas = () => {
     const caja = $('#bj-cuerpo');
     caja.replaceChildren();
     if (!JG || !JG.juegos) { caja.append(el('p', 'vacio', 'Todavía no hay datos de bajas.')); return; }
-    notaPlegada('#bj-nota', `Actualizado ${JG.generado.slice(11, 16)} · se revisa cada hora.`,
-      'NBA, NFL y NHL con su reporte de lesiones; NCAAF, NCAAB y fútbol con los jugadores clave que no jugaron sus últimos partidos, las alineaciones confirmadas (fútbol, desde 3 h antes) y titulares de noticias; la LVBP con los titulares que no jugaron sus últimos juegos (boxscores oficiales; en béisbol un bateador no frena un pick).');
+    notaPlegada('#bj-nota', actTxt(JG.generado), 'Reportes de lesiones (NBA, NFL, NHL), jugadores clave que no jugaron sus últimos partidos y alineaciones confirmadas (fútbol, desde 3 h antes).');
     const ahora = new Date();
     const peso = (x) => ['l', 'v'].reduce((s2, k) => s2 + x[k].bajas.filter((b) => b.sev === 'alta').length * 10 + x[k].bajas.filter((b) => b.sev === 'media').length, 0);
     const conBajas = JG.juegos.filter((x) => (dep === 'Todos' || x.deporte === dep) && new Date(x.inicio) > new Date(ahora - 3 * 3600e3) && peso(x) > 0);
@@ -1646,7 +1690,7 @@
       caj.append(b);
     }
     caja.append(caj);
-    caja.append(el('p', 'nota', (mhLiga || mhDia || fMer) ? `Los cuadros y la lista usan el filtro${fMer ? ' (el de mercado vale para los picks)' : ''}; los «Totales» son de todo el historial. Toca una liga en los cuadros para ver sus juegos.` : 'Toca una liga en los cuadros para ver sus juegos.'));
+
   };
   let mhEstado = 'jugados'; // jugados | pendientes
   const resultadoPick = (x) => {
@@ -1861,7 +1905,7 @@
     if (!qs.length) return null;
     const caja = el('section', 'mh-acerto');
     caja.append(el('h3', 'pk-tit', '¿Qué acertó el análisis?'));
-    caja.append(notaH(`Con los ${qs.length} juegos jugados de este filtro, lo que decía la tarjeta de análisis antes del juego contra lo que pasó. «Mejor valor»: 1 unidad a la opción de más valor de cada juego, a su cuota, se apostara o no (los picks son solo las que pasan los filtros).`));
+    caja.append(el('p', 'nota', `${qs.length} juegos · lo que decía el análisis antes del juego · «Mejor valor»: 1 u a la opción de más valor, se apostara o no.`));
     const t = el('table', 'pj-tabla');
     const th = el('tr');
     for (const [h, cl] of [['Qué decía', ''], ['Acertó', 'n'], ['%', 'n'], ['Unidades', 'n']]) th.append(el('th', cl, h));
@@ -1910,7 +1954,7 @@
       h1tot: 'Total 1.ª mitad', h1hcp: 'Hándicap 1.ª mitad', p1tot: 'Total 1.er periodo', p1ml: 'Ganador 1.er periodo' };
     const caja = el('section', 'mh-acerto');
     caja.append(el('h3', 'pk-tit', 'Otros mercados: prueba en vivo'));
-    caja.append(notaH('Cada opción de «Otros mercados» con 3 % de valor o más contra Pinnacle se registra sola, a la mejor cuota de la foto (unas 3 horas antes), y se califica con el resultado. Es una prueba sin dinero para saber si estos mercados sirven como pick: no se juzga antes de unas 100 por mercado. Tarjetas: amarillas + rojas según football-data. Mitades y periodos todavía no se califican (falta la fuente).'));
+    caja.append(el('p', 'nota', 'Cada opción con 3 % o más de valor contra Pinnacle se registra sola y se califica. Sin dinero.'));
     const t = el('table', 'pj-tabla');
     const th = el('tr');
     for (const [h, cl] of [['Mercado', ''], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Pend.', 'n']]) th.append(el('th', cl, h));
@@ -1972,8 +2016,8 @@
   };
   const cuadroPorDia = (caja) => {
     const xs = apuestasCalificadas();
-    caja.append(el('h3', 'pk-tit', '2 · Por día'));
-    caja.append(notaH('Récord y unidades de cada día (hora de Caracas), con 1 unidad por apuesta. El total suma Pick CTF y Pick; el Dorado va aparte porque está en prueba (y también cuenta dentro del CTF). Batacazo y Props son solo informativos: están en el cuadro 1.'));
+    caja.append(el('h3', 'pk-tit', 'Por día'));
+    caja.append(el('p', 'nota', 'El total suma Pick CTF y Pick (el Dorado también cuenta dentro del CTF).'));
     if (!xs.length) { caja.append(el('p', 'vacio', 'Todavía no hay apuestas calificadas con estos filtros.')); return; }
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Día', ''], ['Dorado', 'n'], ['CTF', 'n'], ['Pick', 'n'], ['Total', 'n'], ['Unidades', 'n']]) tr0.append(el('th', cl, h));
@@ -2035,8 +2079,8 @@
     // los que se cayeron antes del juego: no cuentan, pero se muestra qué habría pasado (solo el neto)
     const CA = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado === 'retirado' && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
     if (CA.length) filas.push({ ...fila('Caídos (no cuentan)', CA), clave: null, caidos: true });
-    caja.append(el('h3', 'pk-tit', `1 · Por tipo de pick${fMer ? ` · ${MERCADOS.find(([v]) => v === fMer)[1]}` : ''}`));
-    caja.append(notaH('Una unidad por pick, con la cuota a la que apareció (el Dorado, con la de la última corrida antes del juego). «Cierre»: cuánto mejor fue esa cuota que el precio justo de Pinnacle justo antes del juego (positivo = se tomó buen precio). Pick CTF y Batacazo se registran desde el 29 de noviembre; el Dorado, desde el 5 de diciembre, y también cuenta dentro del CTF. Desde el 5 de diciembre el valor se mide solo contra Pinnacle (antes, contra una mezcla con el motor). Batacazo y Props son solo informativos. «Caídos»: picks sugeridos que se retiraron antes del juego; no cuentan, se muestra qué habría pasado con la cuota a la que aparecieron.'));
+    caja.append(el('h3', 'pk-tit', `Por tipo de pick${fMer ? ` · ${MERCADOS.find(([v]) => v === fMer)[1]}` : ''}`));
+    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle al empezar · «Caídos»: no cuentan.'));
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Tipo', ''], ['Picks', 'n'], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Cierre', 'n']]) tr0.append(el('th', cl, h));
     th.append(tr0); t.append(th);
@@ -2100,9 +2144,9 @@
     if (!n) box.append(el('p', 'vacio', 'No hay apuestas de este tipo con estos filtros.'));
     caja.append(box);
   };
-  const tablasResumen = (caja) => {
+  const tablasResumen = (caja, parte = 'picks') => {
     const jug = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep) && mhPasa(x));
-    if (!jug.length) { cuadroTipos(caja, []); cuadroPorDia(caja); caja.append(el('p', 'vacio', 'No hay juegos jugados con estos filtros.')); return; }
+    if (!jug.length) { if (parte === 'picks') { cuadroTipos(caja, []); cuadroPorDia(caja); } caja.append(el('p', 'vacio', 'No hay juegos jugados con estos filtros.')); return; }
     // filas: cada deporte; el fútbol se abre por liga
     const grupos = [];
     for (const d2 of DEP_ORDEN) {
@@ -2142,7 +2186,7 @@
           tr.setAttribute('role', 'button');
           tr.title = 'Ver los juegos de esta liga';
           const ir = () => {
-            mhLiga = g.clave; mhTope = 40; pintarMotorHist();
+            mhLiga = g.clave; mhTope = 40; mhSec = 'juegos'; pintarMotorHist();
             const dest = $('#mh-lista-tit');
             if (dest) dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
           };
@@ -2163,11 +2207,10 @@
       ['Rend.', (o) => (o.pk ? F.pcts(o.u / o.pk) : '—'), (o) => signo(o.u)]];
     const pdJ = juegosPD();
     const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
-    cuadroTipos(caja, jug.filter(conPick));
-    cuadroPorDia(caja);
-    cuadro('3 · Picks', 'Solo los juegos donde hubo pick (apuesta verde) que no fueron Pick CTF ni Batacazo. Unidades a 1 u por pick con la cuota del momento.', (x) => conPick(x) && pasaMer(x), colsPicks);
-    cuadro('4 · Solo análisis del motor', 'Juegos que el motor evaluó sin dar pick. «Final», «Mercado» y «Motor»: cuántas veces acertó el favorito de cada uno. Entre paréntesis, en cuántos juegos hubo dato (algunas ligas solo tienen precio, sin motor).', (x) => !conPick(x), colsAciertos);
-    cuadro('5 · Todos juntos', 'Los dos anteriores sumados.', () => true, [...colsAciertos, ['Picks', (o) => (o.pk ? `${o.g}-${o.p}` : '—')], ['Unid.', (o) => (o.pk ? F.u(o.u) : '—'), (o) => (o.pk ? signo(o.u) : '')]]);
+    if (parte === 'picks') { cuadroTipos(caja, jug.filter(conPick)); cuadroPorDia(caja); return; }
+    cuadro('Pick por liga', 'Solo el Pick verde (cuota menor a 1.70).', (x) => conPick(x) && pasaMer(x), colsPicks);
+    cuadro('Favorito acertado por liga', 'Juegos sin pick · entre paréntesis, en cuántos hubo dato.', (x) => !conPick(x), colsAciertos);
+    cuadro('Todos los juegos', '', () => true, [...colsAciertos, ['Picks', (o) => (o.pk ? `${o.g}-${o.p}` : '—')], ['Unid.', (o) => (o.pk ? F.u(o.u) : '—'), (o) => (o.pk ? signo(o.u) : '')]]);
   };
 
   // ---------------------------------------------------------------- Historial de altas y bajas (props y totales)
@@ -2381,35 +2424,40 @@
     if (!AH || !AH.resumen) { caja.append(el('p', 'vacio', 'El historial del motor se está armando.')); return; }
     const R = dep === 'Todos' ? AH.resumen.todos : AH.resumen.deportes[dep];
     const juegos = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep));
-    notaPlegada('#mh-nota', `Desde el ${F.dia(AH.desde)} · actualizado ${AH.generado.slice(11, 16)}.`,
-      'La plataforma nueva empezó el 26 de noviembre. Cada juego se guarda con lo que decían el mercado, los motores y el final ANTES de empezar, y se califica con el marcador final.', 'Cómo se lee');
+    notaPlegada('#mh-nota', `Desde el ${F.dia(AH.desde)} · actualizado ${AH.generado.slice(11, 16)}`, '');
     if (!R || !R.n) {
       caja.append(el('p', 'vacio', 'Todavía no hay juegos calificados de este deporte.'));
       return;
     }
     filtrosMH(caja);
-    // primero los cuadros por deporte y liga (picks, solo análisis, todos)
-    tablasResumen(caja);
-    caja.append(el('h3', 'pk-tit', mhDia ? `Totales del ${F.dia(mhDia + 'T12:00-04:00')}` : 'Totales'));
-    // días a la mano para los totales (mismo filtro de día que arriba)
-    const diasT = [...new Set((AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep)).map((x) => diaCcs(x.inicio)))].sort().reverse();
-    const chT = el('div', 'chips mh-dias-tot');
-    chT.setAttribute('role', 'group'); chT.setAttribute('aria-label', 'Día de los totales');
-    for (const [v, t] of [['', 'Todos'], ...diasT.map((d2) => [d2, F.dia(d2 + 'T12:00-04:00')])]) {
-      const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(mhDia === v));
-      b.addEventListener('click', () => { mhDia = v; mhTope = 40; pintarMotorHist(); const h = [...document.querySelectorAll('#mh-cuerpo h3.pk-tit, h3.pk-tit')].find((x) => x.textContent.startsWith('Totales')); if (h) h.scrollIntoView({ block: 'start' }); });
-      chT.append(b);
+    // secciones del historial: una a la vez
+    const sb = el('div', 'chips mh-secs');
+    sb.setAttribute('role', 'group'); sb.setAttribute('aria-label', 'Parte del historial');
+    for (const [v, t] of [['picks', 'Picks'], ['ligas', 'Por liga'], ['juegos', 'Juegos'], ['acierto', '¿Qué acertó?']]) {
+      const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhSec));
+      b.addEventListener('click', () => { mhSec = v; pintarMotorHist(); });
+      sb.append(b);
     }
-    caja.append(chT);
-    // KPIs (con los filtros de liga y día)
+    caja.append(sb);
+    if (mhSec === 'picks' || mhSec === 'ligas') { tablasResumen(caja, mhSec); return; }
     const jf = juegos.filter(mhPasa);
+    if (mhSec === 'acierto') {
+      const qa = cuadroAcerto(jf);
+      if (qa) caja.append(qa);
+      const om = cuadroOtrosMercados();
+      if (om) caja.append(om);
+      if (!qa && !om) caja.append(el('p', 'vacio', 'Sin juegos jugados con estos filtros.'));
+      return;
+    }
+    caja.append(el('h3', 'pk-tit', mhDia ? `Totales del ${F.dia(mhDia + 'T12:00-04:00')}` : 'Totales'));
+    // KPIs (con los filtros de liga y día)
     const k = el('div', 'mh-kpis');
     const kpi = (t, v, d, cl = '') => { const b = el('div', 'mh-kpi ' + cl); b.append(el('span', 'mh-k-t', t), el('b', '', v), el('span', 'mh-k-d', d)); k.append(b); };
-    const ap = apuestasCalificadas();
+    const ap = apuestasCalificadas().filter((y) => y.tipo === 'dale' || y.tipo === 'pick');
     if (ap.length) {
       const g = ap.filter((y) => y.r === 'G').length, p = ap.filter((y) => y.r === 'P').length, u = ap.reduce((a, y) => a + y.u, 0);
-      kpi('Todas las apuestas (CTF + Pick + Batacazo)', `${g}-${p}`, `${F.u(u)} u · rendimiento ${F.pcts(u / ap.length)} · ${ap.length} calificadas`, u >= 0 ? 'pos' : 'neg');
-    } else kpi('Apuestas', 'Sin resultados', 'todavía no hay apuestas calificadas');
+      kpi('Picks que cuentan (CTF + Pick)', `${g}-${p}`, `${F.u(u)} u · rendimiento ${F.pcts(u / ap.length)} · ${ap.length} calificados`, u >= 0 ? 'pos' : 'neg');
+    } else kpi('Picks', 'Sin resultados', 'todavía no hay picks calificados');
     if (jf.length) {
       const o = statsGrupo(jf);
       kpi('Aciertos del favorito', pct0(o.fin / o.n), `${o.n} juegos · mercado ${o.nm ? pct0(o.mer / o.nm) : '—'} · motor ${o.nmo ? pct0(o.mot / o.nmo) : '—'}`);
@@ -2432,11 +2480,6 @@
     if (R.margen && !mhDia && !mhLiga) kpi('Error del margen', `${nf(1).format(R.margen.motor)} pts`, `motor · la línea de la casa ${nf(1).format(R.margen.linea)} pts (${R.margen.n} juegos)`, R.margen.motor <= R.margen.linea ? 'pos' : 'neg');
     caja.append(k);
     listaMH(caja);
-    // al final de la lista: qué acertó el análisis (con los filtros de liga y día)
-    const qa = cuadroAcerto(jf);
-    if (qa) caja.append(qa);
-    const om = cuadroOtrosMercados();
-    if (om) caja.append(om);
     // calibración
     const cal = (dep !== 'Todos' && R.calibracion) ? R.calibracion : null;
     if (cal && cal.length) {
@@ -2453,7 +2496,7 @@
         g.append(f);
       }
       caja.append(g);
-      caja.append(notaH('Barra clara: lo que decía el pronóstico final para su favorito. Barra de color: lo que pasó. Si se parecen, las probabilidades son honestas.'));
+      caja.append(el('p', 'nota', 'Barra clara: lo que decía · de color: lo que pasó.'));
     }
     // picks por nivel
     const niv = AH.resumen.niveles || {};
@@ -2516,12 +2559,11 @@
     // en la cuenta del filtro entra lo que se lista (lo que se movió), no todos los juegos
     anotar('mercado', xs0.filter((j) => (j.fuerte && j.hacia) || j.reciente || (j.dtot && Math.abs(j.dtot) >= (UMBRAL_TOT[j.deporte] || 99))));
     const xs = xs0.filter((j) => pasaF(j));
-    notaPlegada('#mk-nota', `Actualizado ${MK.generado.slice(11, 16)} · se revisa cada media hora.`,
-      'Líneas de DraftKings (vía ESPN): apertura contra ahora, y nuestras fotos de cada media hora para lo que se mueve en las últimas 3 horas.');
+    notaPlegada('#mk-nota', `${actTxt(MK.generado)} · líneas de DraftKings`, '');
     const seccion = (titulo, nota, lista, detalle) => {
       if (!lista.length) return;
       caja.append(el('h3', 'pk-tit', `${titulo} · ${lista.length}`));
-      if (nota) caja.append(notaH(nota, 'Qué muestra'));
+      if (nota) caja.append(el('p', 'nota', nota));
       const g = el('div', 'an-grupo');
       // lo que toca un pick va primero
       for (const j of [...lista].sort((a, b) => (pickDe(juegoMK(b)) ? 1 : 0) - (pickDe(juegoMK(a)) ? 1 : 0))) g.append(filaMercado(j, detalle(j)));
@@ -2529,19 +2571,19 @@
     };
     const conDir = (j) => `Se fue con ${nomLado(j, j.hacia)}${j.p0 && j.p ? `: ${pct0(j.p0[j.hacia])} → ${pct0(j.p[j.hacia])}` : ''}${j.dhcp ? ` · hándicap ${hcpTxt(j.hcp0)} → ${hcpTxt(j.hcp)}` : ''}`;
     const fuertes = xs.filter((j) => j.fuerte && j.hacia).sort((a, b) => (b.dp || 0) - (a.dp || 0));
-    seccion('Movimientos fuertes', 'Donde más se movió la línea desde que abrió: cambió el favorito, 4 puntos o más de probabilidad o un salto grande del hándicap. Es la mejor pista gratis de dónde entró el dinero fuerte (o una noticia).', fuertes, conDir);
+    seccion('Movimientos fuertes', 'Desde la apertura: cambió el favorito, 4 puntos o más, o un salto grande del hándicap.', fuertes, conDir);
     const ahoraMov = xs.filter((j) => j.reciente).sort((a, b) => Math.abs(b.d3h) - Math.abs(a.d3h));
-    seccion('Se está moviendo ahora', 'Cambios de 2 puntos o más en las últimas 3 horas, según nuestras fotos de cada media hora.', ahoraMov,
+    seccion('Se está moviendo ahora', '2 puntos o más en las últimas 3 horas.', ahoraMov,
       (j) => `${Math.round(Math.abs(j.d3h) * 100)} pts hacia ${j.d3h > 0 ? nomLado(j, 'l') : nomLado(j, 'v')} en 3 horas`);
     const tots = xs.filter((j) => j.dtot && Math.abs(j.dtot) >= (UMBRAL_TOT[j.deporte] || 99)).sort((a, b) => Math.abs(b.dtot) - Math.abs(a.dtot));
-    seccion('Totales que se movieron', 'El total sube cuando el mercado espera más puntos o goles (y baja con lesiones de anotadores, clima o ritmo lento).', tots,
+    seccion('Totales que se movieron', '', tots,
       (j) => `Total ${j.tot0} → ${j.tot} (${j.dtot > 0 ? 'sube' : 'baja'} ${Math.abs(j.dtot)})`);
     if (!fuertes.length && !ahoraMov.length && !tots.length) {
       if ((CUENTAS.mercado || []).length) vacioFiltro(caja, `Nada se movió con fuerza${conFiltro()}.`, xs0.filter((j) => (j.fuerte && j.hacia) || j.reciente));
       else caja.append(el('p', 'vacio', 'Nada se ha movido con fuerza en los juegos de hoy y mañana de este deporte.'));
     }
     const resto = xs.filter((j) => !j.fuerte && !j.reciente);
-    if (resto.length) caja.append(el('p', 'nota', `${resto.length} juegos más sin movimientos fuertes (su detalle está en la tarjeta de Análisis de cada juego).`));
+    if (resto.length) caja.append(el('p', 'nota', `${resto.length} juegos más sin movimientos fuertes.`));
   };
 
   // ---------------------------------------------------------------- Picks
@@ -2550,7 +2592,7 @@
   let PD = null;             // Pick dorado, Pick CTF, Batacazo y Props (datos/pick_dale.json)
   let pkCat = 'dale';        // resultados: oro | dale | pick | bata | prop
   const TIPO_PD = { precio: 'Precio', viento: 'Viento', jugador: 'Jugador' };
-  const NOM_CAT = { oro: 'Pick dorado', dale: 'Pick CTF', bata: 'Batacazo', prop: 'Props' };
+  const NOM_CAT = { oro: 'Pick dorado', dale: 'Pick CTF', bata: 'Batacazo', prop: 'Props', prueba: 'En prueba' };
   const catDe = (h) => (h.tipo === 'jugador' ? 'prop' : h.cat);   // los props viejos venían como CTF
   const tipoEtq = (x) => (x.tipo === 'jugador' ? 'Jugador · informativo' : TIPO_PD[x.tipo] || x.tipo);
   // la foto que vale en el récord: el Dorado se toma en la última corrida antes del juego; lo demás, al aparecer
@@ -2565,7 +2607,7 @@
   // lo que se espera que acierte: para que un mal día no confunda
   const esperado = (p) => {
     const n = Math.max(1, Math.min(9, Math.round(p * 10)));
-    return `Se espera que gane unas ${n} de cada 10 veces${p < 0.5 ? ': perder varias seguidas es normal' : ''}.`;
+    return `Gana unas ${n} de cada 10 veces${p < 0.5 ? ': perder varias seguidas es normal' : ''}.`;
   };
   // avisos en contra (mercado moviéndose al otro lado, depende del clima, etc.): van en rojo y siempre a la vista
   const esAlerta = (t) => /^ojo|en contra|al otro lado|si el viento baja|pierde la mayoría|no lo ve/i.test(t);
@@ -2673,20 +2715,25 @@
     return { oro, dale: vivos.filter((x) => x.cat === 'dale' && x.tipo !== 'jugador' && !oroJ.has(x.juego)).sort(porHora),
       bata: vivos.filter((x) => x.cat === 'bata' && !verdesJ.has(x.juego) && !pdJ.has(x.juego)).sort(porHora),
       prop: vivos.filter((x) => x.cat === 'prop' || (x.tipo === 'jugador' && x.cat === 'dale')).sort(porHora),
+      prueba: vivos.filter((x) => x.cat === 'prueba').sort(porHora),
       verdes: verdes.sort(porHora), pdJ, delDep, yaEmpezo };
   };
   // una sección de picks: título, explicación plegada y tarjetas (por día cuando se ven todos los días)
   const seccionPicks = (cont, titulo, sub, como, base, tarjeta, vacio) => {
     cont.replaceChildren();
     const xs = base.filter((x) => pasaF(x));
-    cont.append(el('h2', 'pk-tit', xs.length ? `${titulo} · ${xs.length}` : titulo));
-    if (sub) cont.append(el('p', 'pk-sub', sub));
-    if (como) cont.append(como);
+    cont.classList.toggle('pk-sec-vacia', !xs.length);
     if (!xs.length) {
-      if (base.length) vacioFiltro(cont, `Ningún ${titulo}${conFiltro()}.`, base);
-      else cont.append(el('p', 'vacio', vacio));
+      // sin nada que mostrar: una sola línea (título y estado), sin bloques vacíos
+      const f = el('div', 'pk-vacia');
+      f.append(el('b', 'pk-vacia-t', titulo), el('span', '', base.length ? `nada${conFiltro()}` : vacio));
+      cont.append(f);
+      if (base.length) vacioFiltro(cont, '', base);
       return;
     }
+    cont.append(el('h2', 'pk-tit', `${titulo} · ${xs.length}`));
+    if (sub) cont.append(el('p', 'pk-sub', sub));
+    if (como) cont.append(como);
     for (const [d, ys] of porDia(xs)) {
       if (fDia === 'todos') { const h = el('h3', 'pk-dia'); h.append(el('span', '', etqDia(d)), el('span', 'pk-dia-n', String(ys.length))); cont.append(h); }
       const gd = el('div', 'pk-rejilla');
@@ -2694,97 +2741,69 @@
       cont.append(gd);
     }
   };
+  // MLB fuera de temporada: una tarjeta con su logo en vez de secciones vacías
+  const fueraDeTemporada = (cont) => {
+    cont.replaceChildren();
+    cont.classList.remove('pk-sec-vacia');
+    const c = el('div', 'fuera-temp');
+    const u = LG && LG.ligas ? LG.ligas.MLB : null;   // sobre placa blanca: la versión clara
+    if (u) { const i = escudoImg(u, 'fuera-logo'); i.addEventListener('error', () => i.remove()); c.append(i); }
+    const t = el('div', 'fuera-txt');
+    t.append(el('b', '', 'MLB vuelve con la temporada 2027'), el('span', '', 'Sin juegos por ahora. Los picks de 2026 están en Historial.'));
+    c.append(t);
+    cont.append(c);
+  };
   let pkDias = 3;            // resultados: cuántos días se muestran
   const pintarPicks = () => {
     const ahora = new Date();
     const vivosP = picksVivos();
     const { pdJ, delDep, yaEmpezo } = vivosP;
     // botones Side / Totales / Props (cuentan lo que pasa el filtro de día y liga)
-    const todosVivos = [...vivosP.oro, ...vivosP.dale, ...vivosP.verdes, ...vivosP.bata, ...vivosP.prop];
+    const todosVivos = [...vivosP.oro, ...vivosP.dale, ...vivosP.verdes, ...vivosP.bata, ...vivosP.prop, ...vivosP.prueba];
     botonesMer($('#pk-mer'), (v) => todosVivos.filter((x) => pasaF(x) && (!v || merDe(x) === v)).length, () => { seguro(pintarPicks); seguro(pintarMotorHist); });
     const oro = vivosP.oro.filter(pasaMer), dale = vivosP.dale.filter(pasaMer), bata = vivosP.bata.filter(pasaMer), verdes = vivosP.verdes.filter(pasaMer),
-      prop = vivosP.prop.filter(pasaMer);
-    anotar('picks', [...oro, ...dale, ...verdes, ...bata, ...prop]);
-    // saltos rápidos a cada sección (con el filtro)
-    const sal = $('#pk-saltos');
-    sal.replaceChildren();
-    const nF = (xs) => xs.filter((x) => pasaF(x)).length;
-    for (const [dest, t, n] of [['pk-oro', 'Dorado', nF(oro)], ['pk-dale', 'Pick CTF', nF(dale)], ['pk-ahora', 'Pick', nF(verdes)],
-      ['pk-bata', 'Batacazo', nF(bata)], ['pk-props', 'Props', nF(prop)], ['pk-res', 'Resultados', null]]) {
-      const a = el('a', 'pk-salto pk-salto-' + dest.slice(3), n == null ? t : `${t} · ${n}`);
-      a.href = '#' + dest;
-      a.addEventListener('click', (e) => { e.preventDefault(); const d = document.getElementById(dest); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-      sal.append(a);
-    }
+      prop = vivosP.prop.filter(pasaMer), prueba = vivosP.prueba.filter(pasaMer);
+    anotar('picks', [...oro, ...dale, ...verdes, ...bata, ...prop, ...prueba]);
+    $('#pk-saltos').replaceChildren();   // los saltos ya no hacen falta: las secciones vacías ocupan una línea
     altoBarra();
-    // 0. Pick dorado (en prueba)
-    seccionPicks($('#pk-oro'), 'Pick dorado', 'En prueba · 46 % o más de probabilidad y 6 a 15 % de valor, a 2 horas o menos del juego', explicacion('Cómo se elige', [
-      'Pinnacle (sin su margen) le da 46 % o más y una casa paga entre 6 y 15 % más que ese precio justo, en la última corrida antes del juego (a 2 horas o menos), con cuota de 1.70 a 4.00 (nada de favoritos a −500) y sin bajas graves de ese lado. Se toma la cuota de esa última corrida.',
-      'El motor no se exige: en la revisión del 5 de diciembre ningún motor le ganó a Pinnacle y pedir su acuerdo no mejoraba nada.',
-      'Backtest con fútbol 2011-2026 (cierre de Pinnacle y la mejor cuota del mercado): 2.662 apuestas, +9,3 % de rendimiento, acertó 53 % con cuota media de 2.06 y 13 de 15 temporadas en positivo. Unas 5 por semana en las ligas de la página; con las casas que vemos, menos.',
-      'No es seguro: pierde casi la mitad de las veces. Lo que lo hace el más confiable es que se cobra bastante más de lo que vale.',
-      'En prueba: se registra sin dinero hasta tener al menos 30 picks con «Al cierre» positivo. Solo vale si la cuota se puede tomar de verdad en esa casa.',
-      'Un Dorado también es Pick CTF: aquí sale una sola vez.',
-    ]), oro, tarjetaPD, 'Ningún juego cumple ahora. Aparecen a 2 horas o menos del inicio; se revisa cada hora.');
-    // 1. Pick CTF
-    seccionPicks($('#pk-dale'), 'Pick CTF', '3 a 15 % de valor contra Pinnacle · cuotas de 1.70 a 4.00', explicacion('Cómo se eligen', [
-      'La ventaja sale de una casa que paga más que Pinnacle; nada de favoritos a −500.',
-      'Precio: una casa paga entre 3 y 15 % más que el precio justo de Pinnacle (sin su margen) y no hay bajas graves de ese lado. Más de 15 % casi siempre es un dato malo: queda fuera. Se toma al primer precio; si Pinnacle se mueve más de 1 punto en contra, se retira y no cuenta.',
-      'Desde el 5 de diciembre el valor se mide solo contra Pinnacle y el motor no se exige. Antes se medía contra una mezcla 80 % Pinnacle y 20 % motor: con Pinnacle solo, 2 de cada 3 de esos picks no tenían valor.',
-      'Viento (NFL): estadio abierto con viento pronosticado de 10 a 19 mph → baja del total. Desde 2010: 953 juegos, la baja acertó 55,9 % (+8,9 % con la cuota de cierre).',
-      'Totales de NHL fuera: las casas europeas suelen darlos a 60 minutos y Pinnacle cuenta la prórroga.',
-      'Pagan en promedio cerca de 3.0: se acierta menos de la mitad. No se juzga antes de unas 100 jugadas: el récord de abajo dirá.',
-    ]), dale, tarjetaPD, 'Nada cumple ahora mismo. Se revisa cada hora.');
-    // 2. Pick (cuota corta)
-    seccionPicks($('#pk-ahora'), 'Pick', '3 a 15 % de valor contra Pinnacle · cuota menor a 1.70', explicacion('Cómo se eligen', [
-      'Lo mismo que el Pick CTF pero con cuotas cortas (menos de 1.70): una casa paga de 3 a 15 % más que el precio justo de Pinnacle, sin bajas graves de ese lado.',
-      'Desde el 5 de diciembre el motor no pesa ni se exige: en el backtest (fútbol 47.584 partidos, NCAAB en vivo) la mezcla con el motor empeoraba el pronóstico. El motor queda como opinión en cada análisis.',
-      'Con cuotas cortas es raro que una casa le gane a Pinnacle por 3 %: habrá días sin Pick.',
-      'Si el mismo juego ya es Dorado o Pick CTF, sale solo allá: un juego va en una sola sección.',
-    ]), verdes, tarjetaVerde, 'Ningún juego llega ahora a 3 % de valor contra Pinnacle con cuota corta. Se revisa cada hora.');
-    // 2b. solo por precio (vigilante), plegado
-    const cp = $('#pk-precio');
-    cp.replaceChildren();
-    const tomados = new Set(verdes.map((g) => `${g.local}|${g.visita}`));
-    const porPrecio = ligasPrecio().flatMap((l) => l.partidos.filter((p) => new Date(p.inicio) > ahora && !tomados.has(`${p.local}|${p.visita}`))
-      .flatMap((p) => p.lados.filter((x) => APOSTABLE.has(x.tipo)).map((x) => ({ ...x, p_: p, liga: l.nombre, inicio: p.inicio }))))
-      .filter((x) => pasaF(x) && (!fMer || fMer === 'side'));   // el vigilante solo mira ganador del partido
-    if (porPrecio.length) {
-      const d = el('details', 'pk-expl pk-solo');
-      d.append(el('summary', '', `Solo por precio · ${porPrecio.length}: el motor no los respalda (o no tiene modelo para esa liga). Más cautela.`));
-      const lista = el('div', 'pk-lista');
-      for (const l of porPrecio.sort((a, b) => new Date(a.inicio) - new Date(b.inicio))) {
-        const f = el('div', 'pk-fila');
-        const iz = el('div', '');
-        iz.append(el('div', 'pk-f1', `${l.nombre} · ${F.am(l.mejor)} en ${l.casa}`), el('div', 'pk-f2', `${l.p_.local} vs ${l.p_.visita} · ${l.liga} · ${hora(l.p_.inicio)}`));
-        const de = el('div', 'pk-de');
-        de.append(el('div', 'pos', F.pcts(l.ventaja)), el('div', 'pk-f2', `hasta ${F.am(minimaDe(l))} · ${F.pct(l.p)}`));
-        f.append(iz, de);
-        lista.append(f);
+    if (dep === 'MLB') { fueraDeTemporada($('#pk-oro')); for (const id of ['#pk-dale', '#pk-ahora', '#pk-precio', '#pk-info', '#pk-caidos']) $(id).replaceChildren(); }
+    else {
+      seccionPicks($('#pk-oro'), 'Pick dorado', 'En prueba · 6 a 15 % de valor, 46 % o más de probabilidad, a 2 horas del juego', null, oro, tarjetaPD, 'ninguno ahora');
+      seccionPicks($('#pk-dale'), 'Pick CTF', '3 a 15 % de valor contra Pinnacle · cuota de 1.70 a 4.00', null, dale, tarjetaPD, 'ninguno ahora');
+      seccionPicks($('#pk-ahora'), 'Pick', '3 a 15 % de valor contra Pinnacle · cuota menor a 1.70', null, verdes, tarjetaVerde, 'ninguno ahora');
+      $('#pk-precio').replaceChildren();   // «Solo por precio» (reglas viejas del vigilante) se quitó el 13-dic
+      // informativos: no se apuestan; cada grupo plegado con su cuenta
+      const ci = $('#pk-info');
+      ci.replaceChildren();
+      const grupos = [['Batacazo', 'cuota de más de 4.00', bata, 'bata'], ['Props', 'jugadores, líneas de DraftKings', prop, 'prop'],
+        ['En prueba', 'NCAAB: con valor, sin ventaja demostrada todavía', prueba, 'prueba']].map(([t, sub, xs, k]) => [t, sub, xs.filter((x) => pasaF(x)), k]).filter(([, , xs]) => xs.length);
+      if (grupos.length) {
+        ci.append(el('h2', 'pk-tit pk-info-tit', 'Informativos'));
+        ci.append(el('p', 'pk-sub pk-info-sub', 'No se apuestan: se muestran y se miden.'));
+        for (const [t, sub, xs, k] of grupos) {
+          const d = el('details', 'pk-grupo pk-g-' + k);
+          const sm = el('summary', '');
+          sm.append(el('b', '', `${t} · ${xs.length}`), el('span', '', sub));
+          d.append(sm);
+          for (const [dia, ys] of porDia(xs)) {
+            if (fDia === 'todos') { const h = el('h3', 'pk-dia'); h.append(el('span', '', etqDia(dia)), el('span', 'pk-dia-n', String(ys.length))); d.append(h); }
+            const gd = el('div', 'pk-rejilla');
+            for (const x of ys) gd.append(tarjetaPD(x));
+            d.append(gd);
+          }
+          ci.append(d);
+        }
       }
-      d.append(lista);
-      cp.append(d);
     }
-    // 3. Batacazo (informativo)
-    seccionPicks($('#pk-bata'), 'Batacazo', 'Solo informativo · cuota de más de 4.00', explicacion('Por qué es informativo', [
-      'Cuota de 4.00 a 10 con 3 a 15 % de valor contra Pinnacle, sin bajas graves de ese lado.',
-      'En el histórico de fútbol 2011-2026 esta zona de cuotas pierde (−7,5 % y −8,9 % en las dos mitades del backtest). En vivo va en positivo, pero con muy pocos aciertos eso todavía es ruido. No se recomienda apostarlo; se sigue mostrando y midiendo.',
-      'No cuenta en el encabezado ni en los totales del historial.',
-    ]), bata, tarjetaPD, 'Ningún batacazo con valor ahora mismo.');
-    // 3a. Props de jugador (informativo)
-    seccionPicks($('#pk-props'), 'Props', 'Solo informativo · líneas de jugador en DraftKings', explicacion('Por qué es informativo', [
-      'Nuestro modelo contra las líneas «X o más» de DraftKings (8 a 20 % de valor), solo puntos y puntos + rebotes + asistencias, con el jugador sin bajas.',
-      'Reproduciendo la regla con todas las capturas de props: 30 apuestas, −17,7 %. El registro de la página va un poco arriba, pero con 20 apuestas es ruido. No hay ventaja demostrada: no se recomienda apostarlos; se siguen midiendo.',
-    ]), prop, tarjetaPD, 'Ningún prop ahora mismo.');
     // 3b. los que eran pick (CTF o Batacazo) y se cayeron antes de empezar, con la razón
     const cc = $('#pk-caidos');
     cc.replaceChildren();
     const hoyC = hoy();
     const caidos = pdLista().filter((h) => h.estado === 'retirado' && delDep(h) && diaDe(h) >= hoyC && pasaF(h) && pasaMer(h))
       .sort((a, b) => String(b.retirado_t || '').localeCompare(String(a.retirado_t || '')) || new Date(a.inicio) - new Date(b.inicio));
-    if (caidos.length) {
+    if (caidos.length && dep !== 'MLB') {
       const d = el('details', 'pk-expl pk-caidos');
-      d.append(el('summary', '', `Ya no son picks · ${caidos.length}: se cayeron antes del juego (no cuentan en el récord).`));
+      d.append(el('summary', '', `Se cayeron antes del juego · ${caidos.length}`));
       const lista = el('div', 'pk-lista');
       for (const h of caidos) {
         const f = el('div', 'pk-fila pk-caido');
@@ -2820,21 +2839,23 @@
       inicio: x.inicio, sin_hora: x.sin_hora, f1: `${x.apuesta} · ${fotoRec(x).cuota.toFixed(2)} en ${x.casa}`,
       f2: `${TIPO_PD[x.tipo]} · ${x.visita} @ ${x.local}${x.marcador ? ' · ' + x.marcador.split('-').reverse().join('-') : x.real != null ? ` · hizo ${x.real}` : ''}`,
       r: x.resultado, u: x.unidades, clv: x.clv }));
-    const LISTAS = { oro: jugadosPD('oro'), dale: jugadosPD('dale'), pick: jugadosPick, bata: jugadosPD('bata'), prop: jugadosPD('prop') };
+    const LISTAS = { oro: jugadosPD('oro'), dale: jugadosPD('dale'), pick: jugadosPick, bata: jugadosPD('bata'), prop: jugadosPD('prop'), prueba: jugadosPD('prueba') };
     const ch = $('#pk-res-chips');
     ch.replaceChildren();
-    for (const [v, t] of [['oro', 'Dorado'], ['dale', 'Pick CTF'], ['pick', 'Pick'], ['bata', 'Batacazo'], ['prop', 'Props']]) {
+    if (!LISTAS[pkCat]) pkCat = 'dale';
+    for (const [v, t] of [['oro', 'Dorado'], ['dale', 'Pick CTF'], ['pick', 'Pick'], ['bata', 'Batacazo'], ['prop', 'Props'], ['prueba', 'En prueba']]) {
+      if (v === 'prueba' && !LISTAS.prueba.length) continue;
       const b = el('button', '', `${t} (${LISTAS[v].length})`); b.type = 'button'; b.setAttribute('aria-pressed', String(v === pkCat));
       b.addEventListener('click', () => { pkCat = v; pkDias = 3; pintarPicks(); });
       ch.append(b);
     }
-    const nom = { oro: 'Pick dorado', dale: 'Pick CTF', pick: 'Pick', bata: 'Batacazo', prop: 'Props' }[pkCat];
+    const nom = { oro: 'Pick dorado', dale: 'Pick CTF', pick: 'Pick', bata: 'Batacazo', prop: 'Props', prueba: 'En prueba' }[pkCat];
     const xs = LISTAS[pkCat];
     const liq = xs.filter((x) => ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(x.r));
     const g_ = liq.filter((x) => x.r === 'GANADO').length, p_ = liq.filter((x) => x.r === 'PERDIDO').length, e_ = liq.length - g_ - p_;
     const u = liq.reduce((s, x) => s + (x.u || 0), 0);
     const cl = liq.filter((x) => x.clv != null);
-    $('#pk-res-nota').textContent = `Todas las fechas${fLiga ? `, solo ${fLiga}` : ''}${fMer ? `, solo ${MERCADOS.find(([v]) => v === fMer)[1]}` : ''}, desde el ${pkCat === 'pick' ? '26 de noviembre' : pkCat === 'oro' ? '5 de diciembre' : '29 de noviembre'}. Una unidad por pick, ${pkCat === 'oro' ? 'a la cuota de la última corrida antes del juego' : 'a la cuota con la que apareció'}.${pkCat === 'bata' || pkCat === 'prop' ? ' Solo informativo: no se recomienda apostarlo.' : ''}${pkCat === 'oro' ? ' En prueba, sin dinero.' : ''}`;
+    $('#pk-res-nota').textContent = `Desde el ${pkCat === 'pick' ? '26-nov' : pkCat === 'oro' ? '5-dic' : pkCat === 'prueba' ? '13-dic' : '29-nov'}${fLiga ? ` · ${ligaCorta(fLiga)}` : ''}${fMer ? ` · ${MERCADOS.find(([v]) => v === fMer)[1]}` : ''} · 1 u por pick, ${pkCat === 'oro' ? 'a la cuota de la última corrida' : 'a la cuota del aviso'}${['bata', 'prop', 'prueba'].includes(pkCat) ? ' · informativo' : ''}`;
     const kp = $('#pk-kpis');
     kp.replaceChildren();
     if (liq.length) {
@@ -2848,14 +2869,12 @@
     const esperando = xs.length - liq.length;
     const ret = pkCat === 'pick' ? 0 : PDh.filter((x) => catDe(x) === pkCat && x.estado === 'retirado').length;
     const partes = [];
-    if (liq.length && cl.length) partes.push('«Al cierre»: la cuota tomada contra el precio justo de Pinnacle al empezar.');
-    if (['dale', 'bata', 'prop'].includes(pkCat) && liq.some((x) => String(x.inicio) < '2026-12-05')) partes.push('Hasta el 4 de diciembre el valor y «Al cierre» se medían contra una mezcla 80 % Pinnacle y 20 % motor; desde el 5, solo contra Pinnacle (más exigente).');
-    if (!liq.length) partes.push(`${nom}: todavía no hay jugadas calificadas${fLiga ? ` en ${fLiga}` : ''}.`);
-    if (esperando) partes.push(`${esperando} esperando resultado.`);
-    if (ret) partes.push(`${ret} se retiraron antes del juego (no cuentan).`);
+    if (!liq.length) partes.push(`${nom}: todavía sin jugadas calificadas.`);
+    if (esperando) partes.push(`${esperando} esperando resultado`);
+    if (ret) partes.push(`${ret} se cayeron antes del juego (no cuentan)`);
     const meta = pkCat === 'oro' ? 30 : 100;
-    if (pkCat !== 'pick' && liq.length < meta) partes.push(`Muestra chica (${liq.length} de ${meta}): todavía no dice si la regla funciona.`);
-    $('#pk-record').textContent = partes.join(' ');
+    if (pkCat !== 'pick' && liq.length && liq.length < meta) partes.push(`muestra chica (${liq.length} de ${meta})`);
+    $('#pk-record').textContent = partes.join(' · ');
     const lh = $('#pk-hist');
     lh.replaceChildren();
     const dias = porDia(xs, true);
@@ -3190,8 +3209,8 @@
   $('#pk-mas').addEventListener('click', () => { pkDias += 5; seguro(pintarPicks); });
 
   // ---------------------------------------------------------------- Pestañas
-  const PESTANAS = ['picks', 'mercado', 'bajas', 'analisis', 'precios', 'historial', 'mas'];
-  const tabVisible = (tab) => (tab === 'precios' ? !['MLB', 'LVBP'].includes(dep) : true);
+  const PESTANAS = ['picks', 'analisis', 'historial', 'mercado', 'bajas', 'mas'];
+  const tabVisible = () => true;   // 13-dic: «Precios» (reglas viejas del vigilante) salió de la barra
   let tabActual = 'picks';
   const ajustarTabs = () => {
     document.querySelectorAll('.pestanas button').forEach((b) => { b.hidden = !tabVisible(b.dataset.tab); });
@@ -3218,34 +3237,34 @@
       ['Historia', 'Baja los resultados y las estadísticas de cada temporada de cada liga.'],
       ['Plantillas del día', 'Revisa quién juega: alineaciones, abridores y reporte de lesiones.'],
       ['Simulación', 'Juega cada partido miles de veces y de ahí saca la probabilidad de cada resultado, de los totales y de los marcadores.'],
-      ['Precio', 'Compara esa probabilidad con la cuota y con el precio justo de Pinnacle. Solo marca pick confiable cuando la cuota paga más de lo que vale y pasa todos los filtros.']],
+      ['Opinión', 'Su probabilidad se muestra en cada análisis junto a la de Pinnacle. El pick no lo decide el motor: Pinnacle pronostica mejor, así que manda el precio.']],
       n: 'Toca un deporte arriba para ver cómo trabaja su motor.' },
     NBA: { t: 'Cómo trabaja el motor de la NBA', p: [
       ['Jugada por jugada', 'Baja el play-by-play oficial de nba.com de toda la temporada y arma, posesión por posesión, el ritmo y la eficiencia de cada equipo y de cada quinteto.'],
       ['Plantillas y lesiones', 'Usa las plantillas oficiales del día y el reporte de lesiones de la NBA: si falta un jugador clave, el equipo se recalcula sin él.'],
       ['Simulación', 'Juega el partido miles de veces y saca la probabilidad de ganar, de cubrir el hándicap y del total de puntos.'],
-      ['Precio contra Pinnacle', 'Pick confiable solo si la cuota paga al menos 4 % más que el precio justo de Pinnacle, el motor está de acuerdo y la línea no pasa de +250.']] },
+      ['Opinión', 'Su probabilidad se muestra en cada análisis; el pick lo decide el valor contra Pinnacle (3 a 15 %).']] },
     LVBP: { t: 'Cómo trabaja el motor de la LVBP', p: [
       ['Turno por turno', 'Baja del calendario oficial cada juego de la temporada y arma el perfil de cada bateador y lanzador: ponches, boletos, sencillos, dobles, jonrones y outs.'],
       ['Abridores', 'Toma los abridores anunciados. Sin abridor anunciado usa uno promedio y no da pick.'],
       ['Simulación', 'Juega el partido turno al bate por turno al bate miles de veces y saca la probabilidad de ganar, del total de carreras y del run line.'],
-      ['Filtros', 'Confianza de 56 % o más y valor esperado de 2 % o más. Como la LVBP no tiene casa de referencia, hoy sus señales van como simuladas.']] },
+      ['Sin precio de referencia', 'La LVBP no tiene cuota de Pinnacle en la página: el motor da su pronóstico, pero no sale pick.']] },
     'Fútbol': { t: 'Cómo trabaja el motor de fútbol', p: [
       ['Historia', 'Baja los resultados de las ligas europeas (football-data) y de la Champions, y mide la fuerza de ataque y de defensa de cada equipo.'],
       ['Goles esperados', 'Calcula cuántos goles debería marcar cada equipo en ese partido, según su fuerza y si juega en casa.'],
       ['Simulación', 'Juega cada partido 200 000 veces: probabilidad de local, empate y visita, de más o menos goles, de que anoten los dos y los marcadores más repetidos.'],
-      ['Precio', 'Mezcla su probabilidad con el mercado y la compara con Pinnacle. Pick confiable: valor de 2 % o más y probabilidad de 45 % o más.']] },
+      ['Opinión', 'Su pronóstico se muestra junto al de Pinnacle; el pick lo decide el valor contra Pinnacle (3 a 15 %).']] },
     NCAAB: { t: 'Cómo trabaja el motor de la NCAAB', p: [
       ['Posesiones', 'Con las cajas de ESPN de cada juego cuenta las posesiones y mide los puntos por cada 100 posesiones que anota y que permite cada equipo, ajustados por rival, y su ritmo.'],
       ['Temporada anterior', 'Al inicio del año parte del rating de la temporada pasada y lo va soltando a medida que hay juegos; las palizas se recortan para que no inflen a nadie.'],
       ['Simulación', 'Juega el partido 20 000 veces con el ritmo y la eficiencia de los dos (con prórroga si empatan) y saca la probabilidad de ganar y el marcador proyectado.'],
-      ['Mezcla con el mercado', 'En el backtest 2016-2021 el motor quedó muy cerca del cierre (error medio del margen 8,7 contra 8,6 con 15 juegos o más) y mezclado al 10 % lo iguala o lo mejora apenas. Por eso la probabilidad final es 90 % Pinnacle y 10 % motor, y solo cuando los dos equipos llevan 4 juegos o más.']],
+      ['Opinión', 'Desde el 5-dic la probabilidad final es la de Pinnacle y el motor queda como opinión. Desde el 13-dic los picks de NCAAB están en prueba: en vivo no mostraron ventaja.']],
       n: 'Con pocos juegos el motor se equivoca más que el mercado: diferencias grandes al inicio de la temporada no son valor.' },
     NHL: { t: 'Cómo trabaja el motor de la NHL', p: [
       ['Tiros y goles', 'Con esta temporada y la anterior mide cuántos tiros a puerta genera y permite cada equipo, y cuántos goles, ajustado por rival (los juegos recientes pesan más).'],
       ['Porteros', 'Toma el portero probable de cada equipo (el que más juegos empezó últimamente; en el segundo de dos días seguidos, el suplente) y su % de atajadas, ajustado a la media de la liga. Goles esperados = tiros esperados x (1 − atajadas del portero rival).'],
       ['Simulación', 'Juega el partido 20 000 veces: tiempo regular y, si empatan, prórroga 3 contra 3 y shootout. De ahí salen la probabilidad de ganar, de la prórroga, de ganar por 2 o más (−1.5) y los marcadores más repetidos.'],
-      ['Precio', 'Compara con Pinnacle sin margen y con más de 20 casas: pick confiable con 4 % o más de ventaja y 45 % o más de probabilidad; valor probado con 3 % o más entre 25 % y 45 %.'],
+      ['Precio', 'El pick lo decide el valor contra Pinnacle sin margen (3 a 15 %). Los totales no se comparan: las casas europeas los dan a 60 minutos y Pinnacle cuenta la prórroga.'],
       ['En prueba', 'Con tiros y porteros el motor mejoró en el backtest 2016-2023 (log-loss de 0,671 a 0,667), pero el cierre sigue un poco mejor (0,662): decide el precio y el motor se mide aparte hasta demostrar que suma.']] },
     NFL: { t: 'Cómo trabaja el motor de la NFL', p: [
       ['EPA', 'Con cada jugada de nflverse mide cuántos puntos esperados gana o pierde cada ataque y cada defensa por jugada, ajustado por rival, sin los minutos de la basura.'],
@@ -3258,7 +3277,7 @@
       ['Puntos', 'Con todos los marcadores de la temporada (y la anterior como punto de partida) calcula cuánto anota y cuánto permite cada equipo, ajustado por la fuerza de cada rival y la ventaja de local.'],
       ['Elo', 'Lo combina con el Elo de CFBD de cada equipo antes del juego. Juntos fallan el margen por 15,95 puntos de media (2023-2026), parecido al cierre de las casas.'],
       ['Simulación', 'Juega el partido 200.000 veces con ese margen y ese total para sacar ganador, hándicap y total.'],
-      ['Precio', 'Valor contra el precio justo de Pinnacle. Si el motor se aparta más de 10 puntos del mercado no respalda la apuesta: casi siempre es una lesión (sobre todo del mariscal) que el motor no ve.']],
+      ['Precio', 'El pick lo decide el valor contra el precio justo de Pinnacle (3 a 15 %); el motor no se exige.']],
       n: 'Sábado es la jornada grande: los juegos salen desde el jueves. El motor no sabe de lesiones.' },
     MLB: { t: 'Cómo trabaja el motor de MLB', p: [
       ['Statcast', 'Baja cada lanzamiento de la temporada: velocidad de bate, ángulo y velocidad de salida, giro de la bola. Con eso mide la calidad real del contacto (xwOBA), la tendencia al jonrón y al ponche de cada bateador y lanzador.'],
@@ -3294,6 +3313,7 @@
     $('#explorar').hidden = SOLO_PRECIO.has(dep);
     document.querySelectorAll('.deportes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dep === dep)));
     seguro(pintarComoMotor);
+    seguro(logosDeportes);
     if (!fDiaTocado) seguro(() => { fDia = diaAuto(); });
     const dia = seguro(pintarCabecera);
     seguro(pintarHoy, dia);

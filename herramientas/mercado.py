@@ -334,6 +334,34 @@ def escudos_ncaa(logos, avisos):
             break
 
 
+def escudos_fuera_de_temporada(logos, avisos):
+    """Ligas sin juegos ahora (MLB hasta 2027): el escudo de la liga y de sus equipos, una sola vez, para la página."""
+    for ruta, liga in (("baseball/mlb", "MLB"),):
+        if liga in logos["ligas"]:
+            continue
+        try:
+            d = json.loads(bajar(f"{ESPN}/{ruta}/scoreboard"))
+            lg = ((d.get("leagues") or [{}])[0] or {}).get("logos") or []
+            href = next((x.get("href") for x in lg if "dark" not in (x.get("rel") or [])), None) or (lg[0].get("href") if lg else None)
+            osc = next((x.get("href") for x in lg if "dark" in (x.get("rel") or [])), None)
+            eqs = 0
+            t = json.loads(bajar(f"{ESPN}/{ruta}/teams"))
+            for x in (((t.get("sports") or [{}])[0].get("leagues") or [{}])[0].get("teams") or []):
+                tm = (x or {}).get("team") or {}
+                ls = tm.get("logos") or []
+                u = next((y.get("href") for y in ls if "default" in (y.get("rel") or [])), None) or (ls[0].get("href") if ls else None)
+                if u and tm.get("displayName"):
+                    logos["equipos"][tm["displayName"]] = u
+                    eqs += 1
+            if href:
+                logos["ligas"][liga] = href
+            if osc:
+                logos.setdefault("ligas_osc", {})[liga] = osc
+            print(f"escudos {liga}: liga {'sí' if href else 'no'} (oscuro {'sí' if osc else 'no'}), equipos {eqs}")
+        except Exception as e:  # noqa: BLE001
+            avisos.append(f"escudos {liga}: {type(e).__name__}")
+
+
 def correr():
     ahora = datetime.now(timezone.utc)
     hoy = ahora.astimezone(CARACAS).date()
@@ -456,6 +484,7 @@ def correr():
     try:
         escudos_sportsdb(logos, avisos, nuestros)
         escudos_ncaa(logos, avisos)
+        escudos_fuera_de_temporada(logos, avisos)
     except Exception as e:  # noqa: BLE001
         avisos.append(f"TheSportsDB: {type(e).__name__}")
     with open(LOGOS, "w", encoding="utf-8") as fh:

@@ -158,12 +158,16 @@ def valor(apuestas, tope=0.20):
     return sorted(out, key=lambda x: -x["ev"])
 
 
+# 13-dic: la NCAAB pasa a «en prueba» (en vivo no mostró ventaja): su valor se sigue mostrando, pero no es pick
+EN_PRUEBA = {"NCAAB"}
+
+
 def es_pick(o, dep):
     """Pick (verde): valor de 3 a 15 % contra Pinnacle, cuota menor a 1.70, sin baja grave en ese lado.
     Los totales de NHL de otras casas no se comparan (a veces son a 60 minutos y Pinnacle cuenta la prórroga)."""
     m = (o.get("meta") or {}).get("m")
     return bool(o.get("mercado_ok") and VALOR_MIN <= o["ev"] <= VALOR_MAX and o["cuota"] < C_PICK_MAX
-                and not o.get("freno_baja") and not (dep == "NHL" and m == "tot"))
+                and not o.get("freno_baja") and not (dep == "NHL" and m == "tot") and dep not in EN_PRUEBA)
 
 
 def lado_precio(p, nombre):
@@ -1085,9 +1089,11 @@ def futbol(partidos, hoy):
     return sal
 
 
-def _razon(m, apostar, futbol=False):
+def _razon(m, apostar, futbol=False, dep=None):
     if not m or apostar or m["ev"] < VALOR_MIN:
         return ""
+    if dep in EN_PRUEBA and m.get("mercado_ok") and m["ev"] <= VALOR_MAX:
+        return f"{dep} en prueba: tiene valor, pero sus picks todavía no mostraron ventaja (informativo)"
     if not m.get("mercado_ok"):
         return "no hay precio de Pinnacle para compararlo: no se apuesta"
     if m["ev"] > VALOR_MAX:
@@ -1224,7 +1230,7 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
     pmot = float(np.mean([x[1] for x in motores])) if motores else (pk if pk is not None else pfin)
     acuerdo_ok = acuerdo and (pk is None or (pmot - pk) * (motores[0][1] - pk) > 0)
     apostar = bool(pick)
-    razon = _razon(mejor, apostar)
+    razon = _razon(mejor, apostar, dep=dep)
     fav, pf = (p["local"], pfin) if pfin >= 0.5 else (p["visita"], 1 - pfin)
     fuentes = ([{"n": "Mercado", "p": [round(pk, 4)]}] if pk is not None else []) + \
               [{"n": n, "p": [round(x, 4)]} for n, x in motores] + [{"n": "FINAL", "p": [round(pfin, 4)]}]

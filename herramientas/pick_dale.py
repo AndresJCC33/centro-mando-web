@@ -13,6 +13,7 @@ Pick CTF (cuota 1.70 a 4.00, nada de favoritos a -500):
 Solo informativos (no cuentan en el encabezado ni se recomiendan): Batacazo (valor de 3 a 15 % con cuota de 4.00 a 10;
   en el histórico de fútbol pierde −7,5 % / −8,9 %) y Props de jugador (DraftKings, «X o más» con 8 % o más según el modelo;
   la regla reproducida con todas las capturas dio −17,7 % en 30 apuestas).
+En prueba (desde el 13-dic): la NCAAB, que en vivo no mostró ventaja; sus picks se registran sin aviso y se siguen midiendo.
 Totales de NHL: fuera (las casas europeas suelen dar el total a 60 minutos y Pinnacle cuenta la prórroga).
 
 Cada pick se guarda con el primer precio en que apareció y el último antes del juego (CLV) y se califica con el resultado.
@@ -31,6 +32,10 @@ EV_MAX_CTF = 0.15          # 5-dic: con valor puro contra Pinnacle el tope sube 
 EV_ORO = 0.06              # Pick dorado: 6 a 15 % de valor puro en la última corrida antes del juego
 P_ORO = 0.46               # 6-dic (pedido de Andrés): y que Pinnacle le dé 46 % o más (nada de batacazos en el dorado)
 ORO_HORAS = 2.0
+# 13-dic (revisión de rendimiento): la NCAAB no mostró ventaja (CTF 95 picks, −1,6 %; hándicap −11,6 % en 64) mientras el
+# resto iba +30,7 % en 176. Desde PRUEBA_DESDE sus picks salen como «en prueba»: informativos, sin aviso, se siguen midiendo.
+EN_PRUEBA = {"NCAAB"}
+PRUEBA_DESDE = "2026-12-13T13:00-04:00"
 STATS_JUG = ("pts", "pra")
 BATA_CUOTA_MAX, BATA_EV_MAX = 10.0, 0.15   # 29-nov: cuotas de más de 10 o valor de más de 15 % casi siempre son un dato malo
 EV_JUG = 0.08
@@ -100,7 +105,9 @@ def candidatos(ahora):
             if lado in ("l", "v") and bg.get(lado):
                 continue   # baja grave en ese lado
             cats = []
-            if C_MIN <= c <= C_MAX and ev <= EV_MAX_CTF:
+            if C_MIN <= c <= C_MAX and ev <= EV_MAX_CTF and g["deporte"] in EN_PRUEBA:
+                cats.append("prueba")
+            elif C_MIN <= c <= C_MAX and ev <= EV_MAX_CTF:
                 cats.append("dale")
                 if ev >= EV_ORO and o["p"] >= P_ORO and not g.get("sin_hora") and 0 < faltan <= ORO_HORAS:
                     cats.append("oro")
@@ -116,6 +123,8 @@ def candidatos(ahora):
                     pq.append("En prueba: se registra sin dinero hasta tener 30 picks con CLV positivo.")
                 if cat == "bata":
                     pq.append(f"Gana {o['p']:.0%} de las veces. Solo informativo: en el histórico esta zona de cuotas pierde.")
+                if cat == "prueba":
+                    pq.append(f"{g['deporte']} en prueba: hasta ahora sus picks no mostraron ventaja; se registra sin aviso y se sigue midiendo.")
                 out.append(dict(base, id=f"{g['id']}|{o['apuesta']}" + ("|oro" if cat == "oro" else ""), cat=cat, tipo="precio",
                                 apuesta=o["apuesta"], casa=o.get("casa"), cuota=c, p=o["p"], ev=ev, meta=m, por_que=pq, v=2))
         # ---- viento (NFL)
@@ -145,7 +154,7 @@ def candidatos(ahora):
             mejor[k] = c
     out = [c for c in out if c["tipo"] != "precio" or mejor.get((c["juego"], c["cat"])) is c]
     # y excluyentes entre tipos: si el juego ya es Pick CTF, no sale también como Batacazo
-    con_ctf = {c["juego"] for c in out if c["cat"] == "dale"}
+    con_ctf = {c["juego"] for c in out if c["cat"] in ("dale", "prueba")}
     return [c for c in out if not (c["cat"] == "bata" and c["juego"] in con_ctf)]
 
 
@@ -239,13 +248,13 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
     if o["ev"] < EV_MIN:
         mov = f"la mejor cuota bajó de {c0:.2f} a {o['cuota']:.2f} ({o['casa']})" if o["cuota"] < c0 - 0.005 else f"la cuota sigue en {o['cuota']:.2f} pero el precio justo se movió"
         return f"{mov} y el valor quedó en {o['ev']:+.1%} (hace falta 3 %)"
-    if h["cat"] == "dale" and o["ev"] >= EV_MAX_CTF:
+    if h["cat"] in ("dale", "prueba") and o["ev"] >= EV_MAX_CTF:
         return f"el valor subió a {o['ev']:+.1%}: más de 15 % casi siempre es un dato malo"
     if not o.get("mercado_ok", True):
         return "Pinnacle dejó de publicar ese mercado: sin su precio no hay pick"
     if graves:
         return f"baja grave en ese lado: {graves[0]}"
-    if not (C_MIN <= o["cuota"] <= C_MAX) and h["cat"] == "dale":
+    if not (C_MIN <= o["cuota"] <= C_MAX) and h["cat"] in ("dale", "prueba"):
         return f"la cuota ({o['cuota']:.2f}) salió del rango 1.70-4.00"
     if otros:
         return f"otro pick del mismo juego tiene más valor: {otros[0]['apuesta']}"
@@ -302,6 +311,8 @@ def correr(ahora=None):
             _avisar_caida(h)
             continue
         ids.add(c["id"])
+        if h and c["cat"] == "prueba" and h.get("cat") == "dale" and not h.get("avisado"):
+            h["cat"] = "prueba"
         ult = {"t": t, "cuota": c["cuota"], "p": c["p"], "ev": c["ev"]}
         if h:
             h.update({k: c[k] for k in ("cuota", "p", "ev", "casa", "por_que")}, ultimo=ult)
@@ -366,12 +377,13 @@ def correr(ahora=None):
     ahora_l = [h for h in hist.values() if h.get("estado") == "vivo"]
     ahora_l.sort(key=lambda h: (h["cat"], -h["ev"]))
     out = {"generado": t, "reglas": {"ev_min": EV_MIN, "cuota_min": C_MIN, "cuota_max": C_MAX, "ev_jugador": EV_JUG, "ev_max_ctf": EV_MAX_CTF,
-                                    "ev_oro": EV_ORO, "p_oro": P_ORO, "oro_horas": ORO_HORAS, "stats_jugador": list(STATS_JUG), "desde_v2": "2026-12-05"},
+                                    "ev_oro": EV_ORO, "p_oro": P_ORO, "oro_horas": ORO_HORAS, "stats_jugador": list(STATS_JUG), "desde_v2": "2026-12-05",
+                                    "en_prueba": sorted(EN_PRUEBA), "prueba_desde": PRUEBA_DESDE},
            "ahora": ahora_l, "hist": hist}
     with open(SALIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
     n = lambda k: sum(h["cat"] == k for h in ahora_l)  # noqa: E731
-    print(f"pick dale: {n('oro')} dorados, {n('dale')} CTF, {n('bata')} batacazos, {n('prop')} props ahora | historial {len(hist)}")
+    print(f"pick dale: {n('oro')} dorados, {n('dale')} CTF, {n('prueba')} en prueba, {n('bata')} batacazos, {n('prop')} props ahora | historial {len(hist)}")
 
 
 if __name__ == "__main__":

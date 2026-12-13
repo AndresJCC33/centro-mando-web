@@ -812,3 +812,83 @@ body.con-logos .cancha-fondo::before { content: none; }
 .an-otros .an-estad-t { table-layout: auto; }
 .an-otros .an-estad-t td, .an-otros .an-estad-t th { padding-left: 0.25rem; padding-right: 0.25rem; }
 .an-otros small.an-casa { display: block; font-size: 0.7rem; color: var(--tinta-suave); white-space: nowrap; }
+
+/* =====================================================================
+   Orden y limpieza (13-dic-2026): menos texto, una cosa a la vista a la vez.
+   ===================================================================== */
+/* Deportes: una sola fila que se desliza, con el escudo de cada liga */
+.deportes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.15rem; }
+.deportes::-webkit-scrollbar { display: none; }
+.deportes button { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; }
+.dep-logo { width: 1.3rem; height: 1.3rem; object-fit: contain; background: #fff; border-radius: 50%; padding: 2px; flex: none; }
+@media (max-width: 640px) {
+  .cancha-contenido { padding: 1.1rem 0 0.9rem; }
+  .deportes { margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; }
+}
+
+/* Picks: una sección sin nada ocupa una línea */
+.pk-sec-vacia { margin: 0; }
+.pk-vacia { display: flex; align-items: baseline; gap: 0.7rem; padding: 0.6rem 0; border-bottom: 1px solid var(--linea); color: var(--tinta-suave); font-size: 0.9rem; }
+.pk-vacia-t { font: 800 1.1rem/1 "Big Shoulders Display", sans-serif; letter-spacing: 0.02em; color: var(--cat, var(--tinta)); min-width: 6.2rem; }
+.pk-sec-vacia .f-vacio { padding: 0.3rem 0 0.6rem; }
+#pk-oro.pk-sec-vacia + #pk-dale:not(.pk-sec-vacia) > h2, #pk-dale.pk-sec-vacia + #pk-ahora:not(.pk-sec-vacia) > h2 { margin-top: 1.2rem; }
+
+/* Informativos: plegados, cada uno con su color */
+.pk-info { margin-top: 1.4rem; }
+.pk-info-tit { color: var(--tinta); }
+.pk-info .pk-info-sub { color: var(--tinta-suave); font-weight: 500; font-style: normal; }
+.pk-grupo { border: 1px solid var(--linea); border-radius: 12px; background: var(--panel); margin: 0 0 0.6rem; }
+.pk-grupo > summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.7rem; padding: 0.75rem 0.9rem; cursor: pointer; list-style: none; }
+.pk-grupo > summary::-webkit-details-marker { display: none; }
+.pk-grupo > summary b { color: var(--cat); white-space: nowrap; }
+.pk-grupo > summary span { color: var(--tinta-suave); font-size: 0.85rem; flex: 1; }
+.pk-grupo > summary::after { content: "▸"; color: var(--tinta-suave); }
+.pk-grupo[open] > summary::after { content: "▾"; }
+.pk-grupo > summary:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; border-radius: 12px; }
+.pk-grupo > .pk-rejilla { padding: 0 0.7rem 0.8rem; }
+.pk-grupo > .pk-dia { padding: 0 0.9rem; }
+.pk-g-bata { --cat: #ff9233; }
+.pk-g-prop { --cat: #93c5fd; }
+.pk-g-prueba { --cat: #c4b5fd; }
+.pk-grupo .pk { border-left: 3px solid var(--cat); }
+.pk-grupo .pk-sel { color: var(--cat); }
+
+/* Análisis: pestañas dentro de cada juego (la barra queda a la vista al bajar) */
+.an-tabs { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; padding: 0.55rem 0; margin: -0.2rem 0 0.9rem;
+  position: sticky; top: calc(var(--alto-barra, 3.5rem) - 12px); z-index: 3; background: #08090b; border-bottom: 1px solid var(--linea); }
+.an-tabs::-webkit-scrollbar { display: none; }
+.an-tab { flex: none; font: 600 0.88rem/1 "Public Sans", system-ui, sans-serif; color: var(--tinta-suave); background: transparent; border: 1px solid #2c3039; border-radius: 999px; padding: 0.5rem 0.9rem; cursor: pointer; }
+.an-tab:hover { border-color: #4a505c; color: var(--tinta); }
+.an-tab[aria-selected="true"] { background: var(--tinta); color: #000; border-color: var(--tinta); }
+.an-tab:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.an-panel > * + * { margin-top: 1.1rem; }
+.an-panel > .an-forma, .an-panel > .an-rachas { margin-top: 0; }
+.an-panel > * + .an-forma { margin-top: 1.1rem; }
+.an-estad-g td { padding: 0.75rem 0.7rem 0.3rem; color: var(--tinta-suave); font-size: 0.76rem; font-weight: 600; border-top: 0; }
+.an-datos h5:first-child { margin-top: 0; }
+
+/* Historial: secciones */
+.mh-secs { margin: 0.9rem 0 0.4rem; }
+
+/* MLB fuera de temporada */
+.fuera-temp { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--panel); margin: 1rem 0; }
+.fuera-logo { width: 3.6rem; height: 3.6rem; object-fit: contain; background: #fff; border-radius: 12px; padding: 0.35rem; flex: none; }
+.fuera-txt { display: grid; gap: 0.25rem; }
+.fuera-txt b { font: 800 1.45rem/1.05 "Big Shoulders Display", sans-serif; letter-spacing: 0.01em; }
+.fuera-txt span { color: var(--tinta-suave); font-size: 0.92rem; }
+
+/* Guía */
+#como h2 { margin-bottom: 0.9rem; }
+.guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0.8rem; align-items: start; }
+.guia-b { background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; padding: 1rem 1.1rem; margin: 0; }
+.guia-b h3 { margin: 0 0 0.55rem; font-size: 1.05rem; }
+.guia-b p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.guia-b p:last-child { margin-bottom: 0; }
+.guia .glosario { margin: 0; }
+.glosario dt.g-oro { color: #f5c542; }
+.glosario dt.g-ctf { color: #22c55e; }
+.glosario dt.g-pick { color: #a7f3c4; }
+/* Estadísticas de liga: etiquetas en una línea, cifras compactas */
+.an-estad-ult th, .an-estad-ult td { padding: 0.42rem 0.45rem; font-size: 0.86rem; }
+.an-estad-ult th.n { white-space: normal; line-height: 1.15; vertical-align: bottom; }
+.an-estad-ult tbody td:first-child { white-space: nowrap; }

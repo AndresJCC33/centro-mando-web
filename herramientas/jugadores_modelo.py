@@ -434,20 +434,32 @@ class Empirica:
         self.x = a[:, 1] if len(a) else a
 
     def muestra(self, mu, minimo=80):
+        d = np.abs(np.log(self.mu / max(mu, 1e-3)))
         for ancho in (0.15, 0.25, 0.4, 0.7, 3.0):
-            m = np.abs(np.log(self.mu / max(mu, 1e-3))) < ancho
+            m = d < ancho
             if m.sum() >= minimo:
                 break
+        if m.sum() < 10 and len(d):
+            # 13-dic: una media fuera del rango de los datos (p. ej. 0,01) dejaba la muestra vacía, la mediana en NaN y
+            # tumbaba jugadores.py desde el 9-dic. Ahora toma los partidos con la media más cercana.
+            m = np.zeros(len(d), dtype=bool)
+            m[np.argsort(d)[:minimo]] = True
         return self.x[m] + (mu - self.mu[m])
 
     def p_mas(self, mu, linea):
         return float((self.muestra(mu) > linea).mean())
+
+    def cubre(self, mu):
+        """Hay partidos con una media parecida (a menos del doble): si no, la escalera sería un invento."""
+        return bool(len(self.mu)) and int((np.abs(np.log(self.mu / max(mu, 1e-3))) < 0.7).sum()) >= 10
 
     def mediana(self, mu):
         return float(np.median(self.muestra(mu)))
 
 
 def escalera_emp(E, k, mu):
+    if not E.cubre(mu) or not math.isfinite(E.mediana(mu)):
+        return []
     if ST[k][1] == "y":
         paso = 5 if mu < 60 else 10
         med = E.mediana(mu)

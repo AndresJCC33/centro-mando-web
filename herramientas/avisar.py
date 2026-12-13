@@ -116,7 +116,7 @@ def aviso_caida(h, razon):
     titulo = f"Se cayó el {NOMBRE.get(h.get('cat'), 'pick')} · {h.get('deporte', '')}"
     texto = (f"{h.get('local')} vs {h.get('visita')}" + (f" · {hora}" if hora else "") + "\n"
              f"Era: {apuesta_txt(h)} a {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})\n"
-             f"Razón: {razon}\nYa no es pick: si no la tomaste, no la tomes.")
+             f"Razón: {razon}\nSi no la tomaste, ya no la tomes. Si ya la tomaste, mantenla.")
     return enviar(titulo, texto, prioridad=4, tags=["x"])
 
 
