@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "db66ca98c55cc867b1bec7b9522dd070|Draw",
@@ -68,12 +68,12 @@
 "ventaja": 0.0394,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.2793,
-"clv": 0.0613,
+"p_cierre": 0.279,
+"clv": 0.0602,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "547d4be26857a5298eebdcb3e90b2ffa|Crystal Palace",
@@ -93,12 +93,12 @@
 "ventaja": 0.0409,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.2954,
-"clv": 0.0017,
+"p_cierre": 0.2941,
+"clv": -0.0027,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "0fd25d85589a571a7fa15bd76f9f6c2a|SC Cambuur",
@@ -118,12 +118,12 @@
 "ventaja": 0.0408,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T14:05-04:00",
-"p_cierre": 0.1137,
-"clv": -0.0332,
+"p_cierre": 0.1107,
+"clv": -0.0587,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "9f2ed730bc7870201a0c8ca0a00741a9|Volos FC",
@@ -192,12 +192,12 @@
 "ventaja": 0.0981,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T23:19-04:00",
-"p_cierre": 0.2579,
-"clv": -0.0071,
+"p_cierre": 0.2597,
+"clv": -0.0002,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "1500f530acbfb0418a5b192d23c0fb31|Rennes",
@@ -222,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "3d8e4e5f6b6a90c79e1e86e54903c972|NEC Nijmegen",
@@ -242,12 +242,12 @@
 "ventaja": 0.1108,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.1897,
-"clv": 0.0432,
+"p_cierre": 0.1894,
+"clv": 0.0415,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "34d1c7380c6c304f12e434c3c87e430f|Nottingham Forest",
@@ -267,12 +267,12 @@
 "ventaja": 0.0979,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-10T23:19-04:00",
-"p_cierre": 0.4485,
-"clv": 0.0988,
+"p_cierre": 0.4587,
+"clv": 0.1238,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "03808e0888a186aa4ca65f7b4e05192c|Draw",
@@ -292,12 +292,12 @@
 "ventaja": 0.0417,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.2988,
-"clv": 0.0013,
+"p_cierre": 0.2986,
+"clv": 0.0006,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "b16e0c6ab2e156fd65b3d09740a82282|Lincoln City",
@@ -317,12 +317,12 @@
 "ventaja": 0.0334,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-11T16:50-04:00",
-"p_cierre": 0.2778,
-"clv": -0.0138,
+"p_cierre": 0.2773,
+"clv": -0.0156,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "a58eaac8980a07528ed33f8cca1c581b|Torino",
@@ -342,12 +342,12 @@
 "ventaja": 0.0558,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-12T19:38-04:00",
-"p_cierre": 0.0858,
-"clv": 0.0473,
+"p_cierre": 0.0883,
+"clv": 0.0778,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "2c8e89da011b4cea07b855999e1af51d|Bournemouth",
@@ -367,11 +367,12 @@
 "ventaja": 0.067,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-13T07:52-04:00",
-"p_cierre": 0.184,
-"clv": 0.067,
+"p_cierre": 0.1827,
+"clv": 0.0595,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "3403ebd7d24ba00a0205b0cca08611cf|Lille",
@@ -392,10 +393,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-13T07:52-04:00",
 "p_cierre": 0.4172,
-"clv": 0.0431,
+"clv": 0.043,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "e3e887e9ac188830d5c0bdd0748355e7|Willem II",
@@ -420,7 +422,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "98c234aac7b1dda0450f78a892f1e986|Feyenoord",
@@ -440,12 +442,12 @@
 "ventaja": 0.0419,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-11T19:41-04:00",
-"p_cierre": 0.4798,
-"clv": 0.0076,
+"p_cierre": 0.4846,
+"clv": 0.0177,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "98c234aac7b1dda0450f78a892f1e986|Groningen",
@@ -465,12 +467,12 @@
 "ventaja": 0.0312,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-12T07:45-04:00",
-"p_cierre": 0.281,
-"clv": 0.0257,
+"p_cierre": 0.2775,
+"clv": 0.0129,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "6bcb14fbbc5d27f1c5554eacb02fb46e|Valencia",
@@ -490,12 +492,12 @@
 "ventaja": 0.0413,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-11T08:02-04:00",
-"p_cierre": 0.106,
-"clv": 0.124,
+"p_cierre": 0.102,
+"clv": 0.0816,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "0b4ddf306f33fb8a847d427dd07b68f0|Sporting Gijón",
@@ -515,12 +517,12 @@
 "ventaja": 0.0502,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-12T12:48-04:00",
-"p_cierre": 0.2493,
-"clv": 0.0468,
+"p_cierre": 0.2529,
+"clv": 0.0619,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-13T07:52-04:00"
+"foto_cierre": "2026-12-13T08:45-04:00"
 },
 {
 "id": "8905149fcbbe7b0fe6a708ea21e34f91|Greuther Fürth",
