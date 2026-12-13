@@ -1752,5 +1752,101 @@
 5.186,
 "Sint-Truiden",
 "Bélgica"
+],
+"Philadelphia|USA": [
+39.952,
+-75.164,
+"Filadelfia",
+"Estados Unidos"
+],
+"Landover|USA": [
+38.934,
+-76.897,
+"Landover",
+"Estados Unidos"
+],
+"Baltimore|USA": [
+39.29,
+-76.612,
+"Baltimore",
+"Estados Unidos"
+],
+"Green Bay|USA": [
+44.519,
+-88.02,
+"Green Bay",
+"Estados Unidos"
+],
+"Valladolid|Spain": [
+41.655,
+-4.724,
+"Valladolid",
+"España"
+],
+"Mainz|Germany": [
+49.982,
+8.28,
+"Maguncia",
+"Alemania"
+],
+"Bremen|Germany": [
+53.076,
+8.807,
+"Bremen",
+"Alemania"
+],
+"Brugge|Belgium": [
+51.209,
+3.224,
+"Brujas",
+"Bélgica"
+],
+"Mechelen|Belgium": [
+51.026,
+4.478,
+"Malinas",
+"Bélgica"
+],
+"Ghent|Belgium": [
+42.329,
+-73.616,
+"Ghent",
+"Estados Unidos"
+],
+"Rio Maior|Portugal": [
+39.337,
+-8.939,
+"Rio Maior",
+"Portugal"
+],
+"Moreira de Conegos|Portugal": [
+41.387,
+-8.339,
+"Moreira de Conegos",
+"Portugal"
+],
+"Guimarães|Portugal": [
+41.444,
+-8.296,
+"Guimarães",
+"Portugal"
+],
+"Porto|Portugal": [
+41.148,
+-8.611,
+"Oporto",
+"Portugal"
+],
+"Bergamo|Italy": [
+45.696,
+9.667,
+"Bérgamo",
+"Italia"
+],
+"Montbéliard|France": [
+47.51,
+6.798,
+"Montbéliard",
+"Francia"
 ]
 }
