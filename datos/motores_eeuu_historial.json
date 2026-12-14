@@ -7,11 +7,26 @@
 "partido": "San Francisco 49ers @ Los Angeles Chargers",
 "k_local": "LAC",
 "k_visita": "SF",
-"p_motor": 0.1959,
-"p_mercado": 0.1182,
-"p_final": 0.1182,
-"pts_local": 17.3,
-"pts_visita": 29.3,
+"p_motor": 0.2082,
+"p_mercado": 0.1191,
+"p_final": 0.1191,
+"pts_local": 17.7,
+"pts_visita": 29.0,
+"marcador": null,
+"gano_local": null
+},
+{
+"id": "NCAAF|Fresno State|South Alabama|2026-12-16",
+"deporte": "NCAAF",
+"fecha": "2026-12-16",
+"partido": "South Alabama Jaguars @ Fresno State Bulldogs",
+"k_local": "Fresno State",
+"k_visita": "South Alabama",
+"p_motor": 0.6565,
+"p_mercado": 0.6383,
+"p_final": 0.6383,
+"pts_local": 28.0,
+"pts_visita": 21.6,
 "marcador": null,
 "gano_local": null
 },
@@ -22,11 +37,11 @@
 "partido": "Kennesaw State Owls @ Tulsa Golden Hurricane",
 "k_local": "Tulsa",
 "k_visita": "Kennesaw State",
-"p_motor": 0.7335,
-"p_mercado": 0.698,
-"p_final": 0.698,
-"pts_local": 28.3,
-"pts_visita": 18.4,
+"p_motor": 0.7197,
+"p_mercado": 0.6877,
+"p_final": 0.6877,
+"pts_local": 28.0,
+"pts_visita": 18.7,
 "marcador": null,
 "gano_local": null
 },
@@ -37,11 +52,11 @@
 "partido": "North Texas Mean Green @ Buffalo Bulls",
 "k_local": "Buffalo",
 "k_visita": "North Texas",
-"p_motor": 0.2105,
-"p_mercado": 0.1972,
-"p_final": 0.1972,
-"pts_local": 20.5,
-"pts_visita": 33.4,
+"p_motor": 0.2414,
+"p_mercado": 0.1987,
+"p_final": 0.1987,
+"pts_local": 21.3,
+"pts_visita": 32.5,
 "marcador": null,
 "gano_local": null
 },
@@ -52,10 +67,10 @@
 "partido": "Pittsburgh Steelers @ Jacksonville Jaguars",
 "k_local": "JAX",
 "k_visita": "PIT",
-"p_motor": 0.673,
-"p_mercado": 0.7166,
-"p_final": 0.7166,
-"pts_local": 24.5,
+"p_motor": 0.6823,
+"p_mercado": 0.7103,
+"p_final": 0.7103,
+"pts_local": 24.7,
 "pts_visita": 18.9,
 "marcador": null,
 "gano_local": null
@@ -67,9 +82,9 @@
 "partido": "Buffalo Sabres @ Ottawa Senators",
 "k_local": "OTT",
 "k_visita": "BUF",
-"p_motor": 0.5831,
-"p_mercado": 0.6261,
-"p_final": 0.6261,
+"p_motor": 0.5827,
+"p_mercado": 0.6341,
+"p_final": 0.6341,
 "pts_local": 3.1,
 "pts_visita": 2.7,
 "marcador": null,
@@ -82,9 +97,9 @@
 "partido": "Florida Panthers @ Philadelphia Flyers",
 "k_local": "PHI",
 "k_visita": "FLA",
-"p_motor": 0.4214,
-"p_mercado": 0.4446,
-"p_final": 0.4446,
+"p_motor": 0.4219,
+"p_mercado": 0.4408,
+"p_final": 0.4408,
 "pts_local": 2.7,
 "pts_visita": 3.0,
 "marcador": null,
@@ -97,9 +112,9 @@
 "partido": "Edmonton Oilers @ Montréal Canadiens",
 "k_local": "MTL",
 "k_visita": "EDM",
-"p_motor": 0.5099,
-"p_mercado": 0.5344,
-"p_final": 0.5344,
+"p_motor": 0.5088,
+"p_mercado": 0.5093,
+"p_final": 0.5093,
 "pts_local": 3.0,
 "pts_visita": 2.9,
 "marcador": null,
@@ -112,9 +127,9 @@
 "partido": "Utah Mammoth @ Colorado Avalanche",
 "k_local": "COL",
 "k_visita": "UTA",
-"p_motor": 0.6288,
-"p_mercado": 0.5794,
-"p_final": 0.5794,
+"p_motor": 0.6284,
+"p_mercado": 0.5831,
+"p_final": 0.5831,
 "pts_local": 3.5,
 "pts_visita": 2.9,
 "marcador": null,
@@ -127,9 +142,9 @@
 "partido": "Vancouver Canucks @ San Jose Sharks",
 "k_local": "SJS",
 "k_visita": "VAN",
-"p_motor": 0.6427,
-"p_mercado": 0.6597,
-"p_final": 0.6597,
+"p_motor": 0.6412,
+"p_mercado": 0.683,
+"p_final": 0.683,
 "pts_local": 3.6,
 "pts_visita": 2.9,
 "marcador": null,
@@ -142,11 +157,11 @@
 "partido": "Charleston Cougars @ Belmont Bruins",
 "k_local": 2057,
 "k_visita": 232,
-"p_motor": 0.6822,
-"p_mercado": 0.5041,
-"p_final": 0.5041,
-"pts_local": 80.3,
-"pts_visita": 75.1,
+"p_motor": 0.6824,
+"p_mercado": 0.5,
+"p_final": 0.5,
+"pts_local": 80.1,
+"pts_visita": 74.9,
 "marcador": null,
 "gano_local": null
 },
@@ -157,10 +172,10 @@
 "partido": "Cal Baptist Lancers @ UC Davis Aggies",
 "k_local": 302,
 "k_visita": 2856,
-"p_motor": 0.6681,
-"p_mercado": 0.5882,
-"p_final": 0.5882,
-"pts_local": 73.6,
+"p_motor": 0.6656,
+"p_mercado": 0.5806,
+"p_final": 0.5806,
+"pts_local": 73.5,
 "pts_visita": 68.8,
 "marcador": null,
 "gano_local": null
@@ -172,10 +187,10 @@
 "partido": "Denver Pioneers @ Utah Tech Trailblazers",
 "k_local": 3101,
 "k_visita": 2172,
-"p_motor": 0.5213,
-"p_mercado": 0.5569,
-"p_final": 0.5569,
-"pts_local": 76.0,
+"p_motor": 0.5152,
+"p_mercado": 0.5597,
+"p_final": 0.5597,
+"pts_local": 75.9,
 "pts_visita": 75.5,
 "marcador": null,
 "gano_local": null
@@ -187,11 +202,26 @@
 "partido": "Arizona St Sun Devils @ Oregon St Beavers",
 "k_local": 204,
 "k_visita": 9,
-"p_motor": 0.6337,
-"p_mercado": 0.5262,
-"p_final": 0.5262,
-"pts_local": 81.8,
-"pts_visita": 78.1,
+"p_motor": 0.6312,
+"p_mercado": 0.5014,
+"p_final": 0.5014,
+"pts_local": 81.9,
+"pts_visita": 78.2,
+"marcador": null,
+"gano_local": null
+},
+{
+"id": "NCAAB|24|2458|2026-12-14",
+"deporte": "NCAAB",
+"fecha": "2026-12-14",
+"partido": "N Colorado Bears @ Stanford Cardinal",
+"k_local": 24,
+"k_visita": 2458,
+"p_motor": 0.8727,
+"p_mercado": null,
+"p_final": 0.8727,
+"pts_local": 76.0,
+"pts_visita": 63.3,
 "marcador": null,
 "gano_local": null
 },
@@ -387,8 +417,8 @@
 "p_final": 0.4124,
 "pts_local": 22.0,
 "pts_visita": 25.2,
-"marcador": null,
-"gano_local": null
+"marcador": "37-40",
+"gano_local": false
 },
 {
 "id": "NCAAB|2541|93|2026-12-13",
@@ -432,8 +462,8 @@
 "p_final": 0.9395,
 "pts_local": 84.4,
 "pts_visita": 67.2,
-"marcador": null,
-"gano_local": null
+"marcador": "92-54",
+"gano_local": true
 },
 {
 "id": "NCAAB|2026|151|2026-12-13",
@@ -447,8 +477,8 @@
 "p_final": 0.6645,
 "pts_local": 74.8,
 "pts_visita": 63.8,
-"marcador": null,
-"gano_local": null
+"marcador": "89-62",
+"gano_local": true
 },
 {
 "id": "NCAAB|2523|2405|2026-12-13",
@@ -462,8 +492,8 @@
 "p_final": 0.4876,
 "pts_local": 67.2,
 "pts_visita": 66.5,
-"marcador": null,
-"gano_local": null
+"marcador": "76-57",
+"gano_local": true
 },
 {
 "id": "NCAAB|2641|30|2026-12-13",
@@ -477,8 +507,8 @@
 "p_final": 0.7151,
 "pts_local": 69.4,
 "pts_visita": 68.5,
-"marcador": null,
-"gano_local": null
+"marcador": "63-69",
+"gano_local": false
 },
 {
 "id": "NCAAB|254|2000|2026-12-13",
@@ -492,8 +522,8 @@
 "p_final": 0.8813,
 "pts_local": 72.4,
 "pts_visita": 70.5,
-"marcador": null,
-"gano_local": null
+"marcador": "100-96",
+"gano_local": true
 },
 {
 "id": "NCAAB|248|99|2026-12-13",
@@ -507,8 +537,8 @@
 "p_final": 0.866,
 "pts_local": 79.4,
 "pts_visita": 70.1,
-"marcador": null,
-"gano_local": null
+"marcador": "63-76",
+"gano_local": false
 },
 {
 "id": "NCAAB|2501|331|2026-12-13",
@@ -522,8 +552,8 @@
 "p_final": 0.5995,
 "pts_local": 85.2,
 "pts_visita": 79.5,
-"marcador": null,
-"gano_local": null
+"marcador": "72-89",
+"gano_local": false
 },
 {
 "id": "NCAAB|249|326|2026-12-13",
@@ -537,8 +567,8 @@
 "p_final": 0.375,
 "pts_local": 64.9,
 "pts_visita": 72.2,
-"marcador": null,
-"gano_local": null
+"marcador": "73-83",
+"gano_local": false
 },
 {
 "id": "NCAAB|8|250|2026-12-13",
@@ -552,8 +582,8 @@
 "p_final": 0.8713,
 "pts_local": 85.3,
 "pts_visita": 72.6,
-"marcador": null,
-"gano_local": null
+"marcador": "101-71",
+"gano_local": true
 },
 {
 "id": "NCAAB|2287|2449|2026-12-13",
@@ -567,8 +597,8 @@
 "p_final": 0.8991,
 "pts_local": 84.5,
 "pts_visita": 71.0,
-"marcador": null,
-"gano_local": null
+"marcador": "94-73",
+"gano_local": true
 },
 {
 "id": "NCAAB|16|2492|2026-12-13",
@@ -582,8 +612,8 @@
 "p_final": 0.3914,
 "pts_local": 79.6,
 "pts_visita": 80.2,
-"marcador": null,
-"gano_local": null
+"marcador": "63-76",
+"gano_local": false
 },
 {
 "id": "NCAAB|2294|2710|2026-12-13",
@@ -597,8 +627,8 @@
 "p_final": 0.9531,
 "pts_local": 77.2,
 "pts_visita": 58.6,
-"marcador": null,
-"gano_local": null
+"marcador": "76-49",
+"gano_local": true
 },
 {
 "id": "NCAAB|264|26|2026-12-13",
@@ -612,8 +642,8 @@
 "p_final": 0.1792,
 "pts_local": 72.3,
 "pts_visita": 76.7,
-"marcador": null,
-"gano_local": null
+"marcador": "78-91",
+"gano_local": false
 },
 {
 "id": "NHL|CAR|BOS|2026-12-13",
@@ -627,8 +657,8 @@
 "p_final": 0.8025,
 "pts_local": 3.7,
 "pts_visita": 2.6,
-"marcador": null,
-"gano_local": null
+"marcador": "4-1",
+"gano_local": true
 },
 {
 "id": "NHL|NYR|CBJ|2026-12-13",
@@ -642,8 +672,8 @@
 "p_final": 0.5408,
 "pts_local": 2.8,
 "pts_visita": 2.8,
-"marcador": null,
-"gano_local": null
+"marcador": "2-1",
+"gano_local": true
 },
 {
 "id": "NHL|TOR|ANA|2026-12-13",
@@ -657,8 +687,8 @@
 "p_final": 0.5592,
 "pts_local": 3.2,
 "pts_visita": 3.3,
-"marcador": null,
-"gano_local": null
+"marcador": "3-4",
+"gano_local": false
 },
 {
 "id": "NHL|STL|TBL|2026-12-13",
@@ -672,8 +702,8 @@
 "p_final": 0.484,
 "pts_local": 2.8,
 "pts_visita": 3.3,
-"marcador": null,
-"gano_local": null
+"marcador": "2-7",
+"gano_local": false
 },
 {
 "id": "NCAAB|526|2016|2026-12-13",
@@ -687,8 +717,8 @@
 "p_final": 0.9241,
 "pts_local": 86.4,
 "pts_visita": 70.2,
-"marcador": null,
-"gano_local": null
+"marcador": "87-76",
+"gano_local": true
 },
 {
 "id": "NCAAB|2697|2426|2026-12-13",
@@ -702,8 +732,8 @@
 "p_final": 0.6464,
 "pts_local": 71.5,
 "pts_visita": 66.9,
-"marcador": null,
-"gano_local": null
+"marcador": "73-76",
+"gano_local": false
 },
 {
 "id": "NCAAB|259|2515|2026-12-13",
@@ -717,8 +747,8 @@
 "p_final": 0.838,
 "pts_local": 83.1,
 "pts_visita": 72.0,
-"marcador": null,
-"gano_local": null
+"marcador": "86-48",
+"gano_local": true
 },
 {
 "id": "NCAAB|61|2010|2026-12-13",
@@ -732,8 +762,8 @@
 "p_final": 0.9031,
 "pts_local": 85.2,
 "pts_visita": 70.6,
-"marcador": null,
-"gano_local": null
+"marcador": "92-56",
+"gano_local": true
 },
 {
 "id": "NCAAB|277|2154|2026-12-13",
@@ -747,8 +777,8 @@
 "p_final": 0.9858,
 "pts_local": 77.3,
 "pts_visita": 52.7,
-"marcador": null,
-"gano_local": null
+"marcador": "89-47",
+"gano_local": true
 },
 {
 "id": "NCAAB|2755|2443|2026-12-13",
@@ -762,8 +792,8 @@
 "p_final": 0.6596,
 "pts_local": 82.6,
 "pts_visita": 74.1,
-"marcador": null,
-"gano_local": null
+"marcador": "81-80",
+"gano_local": true
 },
 {
 "id": "NCAAB|2|2011|2026-12-13",
@@ -777,8 +807,8 @@
 "p_final": 0.9895,
 "pts_local": 85.8,
 "pts_visita": 60.0,
-"marcador": null,
-"gano_local": null
+"marcador": "88-44",
+"gano_local": true
 },
 {
 "id": "NCAAB|2885|2182|2026-12-13",
@@ -792,8 +822,8 @@
 "p_final": 0.3809,
 "pts_local": 67.0,
 "pts_visita": 69.1,
-"marcador": null,
-"gano_local": null
+"marcador": "50-62",
+"gano_local": false
 },
 {
 "id": "NCAAB|2198|288|2026-12-13",
@@ -807,8 +837,8 @@
 "p_final": 0.4931,
 "pts_local": 82.3,
 "pts_visita": 77.2,
-"marcador": null,
-"gano_local": null
+"marcador": "105-103",
+"gano_local": true
 },
 {
 "id": "NCAAB|261|111|2026-12-13",
@@ -822,8 +852,8 @@
 "p_final": 0.6154,
 "pts_local": 82.4,
 "pts_visita": 77.2,
-"marcador": null,
-"gano_local": null
+"marcador": "69-76",
+"gano_local": false
 },
 {
 "id": "NCAAB|2352|2115|2026-12-13",
@@ -837,8 +867,8 @@
 "p_final": 0.4365,
 "pts_local": 64.5,
 "pts_visita": 67.7,
-"marcador": null,
-"gano_local": null
+"marcador": "69-53",
+"gano_local": true
 },
 {
 "id": "NCAAB|2217|2330|2026-12-13",
@@ -852,8 +882,8 @@
 "p_final": 0.714,
 "pts_local": 74.2,
 "pts_visita": 65.2,
-"marcador": null,
-"gano_local": null
+"marcador": "75-63",
+"gano_local": true
 },
 {
 "id": "NCAAB|66|2428|2026-12-13",
@@ -867,8 +897,8 @@
 "p_final": 0.9851,
 "pts_local": 77.8,
 "pts_visita": 53.6,
-"marcador": null,
-"gano_local": null
+"marcador": "93-42",
+"gano_local": true
 },
 {
 "id": "NCAAB|2351|2377|2026-12-13",
@@ -882,8 +912,8 @@
 "p_final": 0.3719,
 "pts_local": 73.1,
 "pts_visita": 77.6,
-"marcador": null,
-"gano_local": null
+"marcador": "56-75",
+"gano_local": false
 },
 {
 "id": "NCAAF|Army|Navy|2026-12-12",
