@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
+"evento": "b34897a0368d570291d44e176c0c2331",
+"deporte_api": "americanfootball_nfl",
+"liga": "NFL",
+"deporte": "NFL",
+"fecha": "2026-12-20",
+"inicio": "2026-12-20T21:20-04:00",
+"partido": "Minnesota Vikings vs Detroit Lions",
+"seleccion": "Minnesota Vikings",
+"clave": "Minnesota Vikings",
+"cuota": -185,
+"cuota_dec": 1.54,
+"casa": "Unibet (SE)",
+"p_justa": 0.6763,
+"ventaja": 0.0415,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-15T19:03-04:00",
+"p_cierre": 0.6763,
+"clv": 0.0415,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
 "evento": "37e3874f7b3ccd942fd61504dbc7c6aa",
 "deporte_api": "soccer_england_league2",
@@ -23,7 +47,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T16:06-04:00"
+"foto_cierre": "2026-12-15T19:03-04:00"
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -48,7 +72,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T16:06-04:00"
+"foto_cierre": "2026-12-15T19:03-04:00"
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
@@ -73,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T16:06-04:00"
+"foto_cierre": "2026-12-15T19:03-04:00"
 },
 {
 "id": "f639a408825a6c9a3649f0f59a154166|Rayo Majadahonda",
@@ -93,12 +117,12 @@
 "ventaja": 0.0628,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2385,
-"clv": 0.0733,
+"p_cierre": 0.2282,
+"clv": 0.0269,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T16:06-04:00"
+"foto_cierre": "2026-12-15T19:03-04:00"
 },
 {
 "id": "856902312f0ebee237f30b6d052f1de8|CD Mirandés",
@@ -118,12 +142,12 @@
 "ventaja": 0.0436,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2589,
-"clv": -0.0395,
+"p_cierre": 0.2539,
+"clv": -0.058,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T16:06-04:00"
+"foto_cierre": "2026-12-15T19:03-04:00"
 },
 {
 "id": "a23ab2df6f8cb0197a261ad4d3d5d9a6|UE Sant Andreu",
@@ -136,19 +160,43 @@
 "partido": "UE Sant Andreu vs Valencia",
 "seleccion": "UE Sant Andreu",
 "clave": "UE Sant Andreu",
-"cuota": 317,
-"cuota_dec": 4.17,
+"cuota": 314,
+"cuota_dec": 4.14,
 "casa": "1xBet",
-"p_justa": 0.2497,
-"ventaja": 0.0412,
-"tipo": "VALOR SIN CONFIANZA",
+"p_justa": 0.2503,
+"ventaja": 0.0363,
+"tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2497,
-"clv": 0.0412,
+"p_cierre": 0.2503,
+"clv": 0.0438,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T16:06-04:00"
+"foto_cierre": "2026-12-15T19:03-04:00"
+},
+{
+"id": "74cf1b24b3733833e8559ceb41ad061f|Bournemouth",
+"evento": "74cf1b24b3733833e8559ceb41ad061f",
+"deporte_api": "soccer_england_efl_cup",
+"liga": "Inglaterra · EFL Cup",
+"deporte": "Fútbol",
+"fecha": "2026-12-16",
+"inicio": "2026-12-16T16:00-04:00",
+"partido": "Liverpool vs Bournemouth",
+"seleccion": "Bournemouth",
+"clave": "Bournemouth",
+"cuota": 312,
+"cuota_dec": 4.119,
+"casa": "1xBet",
+"p_justa": 0.2506,
+"ventaja": 0.0323,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-15T19:03-04:00",
+"p_cierre": 0.2506,
+"clv": 0.0323,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "fb79a90fb9fd381a5d8d65c8b5f23925|Reus FC Reddis",
@@ -173,7 +221,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T16:06-04:00"
+"foto_cierre": "2026-12-15T19:03-04:00"
 },
 {
 "id": "2bdfc1df763ab3de1015eb73a2a46619|UC San Diego Tritons",
@@ -193,11 +241,12 @@
 "ventaja": 0.1092,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T16:06-04:00",
-"p_cierre": 0.2808,
-"clv": 0.1092,
+"p_cierre": 0.2797,
+"clv": 0.1048,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-15T19:03-04:00"
 },
 {
 "id": "1d1a2c119065ac2e071edcbb245bed65|Espanyol",
