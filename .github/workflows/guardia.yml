@@ -1,0 +1,21 @@
+name: Guardia (relanza lo que el cron no corrió)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */4 * * *"   # respaldo por si se corta el relevo
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: guardia
+  cancel-in-progress: false
+jobs:
+  guardia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vigilar los flujos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python herramientas/guardia.py
