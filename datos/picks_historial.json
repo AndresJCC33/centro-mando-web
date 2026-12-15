@@ -1,38 +1,6 @@
 {
 "picks": [
 {
-"id": "F|Antequera CF|Villarreal|2026-12-15|Villarreal",
-"juego": "F|Antequera CF|Villarreal|2026-12-15",
-"deporte": "Fútbol",
-"liga": "España · Copa del Rey",
-"inicio": "2026-12-15T16:00-04:00",
-"sin_hora": false,
-"partido": "Villarreal @ Antequera CF",
-"local": "Antequera CF",
-"visita": "Villarreal",
-"apuesta": "Villarreal",
-"casa": "Unibet (SE)",
-"cuota": 1.38,
-"p": 0.7471,
-"ev": 0.0312,
-"meta": {
-"m": "1x2",
-"lado": "v"
-},
-"res": [
-"F",
-"Antequera CF",
-"Villarreal",
-"2026-12-15"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-15T12:59+00:00",
-"actualizado": "2026-12-15T16:56+00:00",
-"avisado": "2026-12-15T12:59+00:00"
-},
-{
 "id": "F|Athletic Bilbao|Real Madrid|2026-12-06|Real Madrid",
 "juego": "F|Athletic Bilbao|Real Madrid|2026-12-06",
 "deporte": "Fútbol",
