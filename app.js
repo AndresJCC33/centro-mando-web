@@ -3112,6 +3112,9 @@
     const xs = [...dale, ...bata, ...verdes];
     if (xs.some((x) => diaDe(x) === hoy())) return 'hoy';
     if (xs.some((x) => diaDe(x) === mananaDia())) return 'manana';
+    // 15-dic: un deporte sin juegos hoy ni mañana (la NFL entre semana) muestra los próximos días
+    const js = (JA && JA.juegos ? JA.juegos : []).filter((g) => dep === 'Todos' || g.deporte === dep);
+    if (dep !== 'Todos' && js.length && !js.some((g) => [hoy(), mananaDia()].includes(diaDe(g)))) return 'todos';
     return 'hoy';
   };
   const elegirDia = (v) => { fDia = v; fDiaTocado = true; repintarFiltrables(); };

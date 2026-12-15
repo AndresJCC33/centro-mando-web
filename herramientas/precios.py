@@ -77,6 +77,9 @@ LIGAS = {
 # Las cuotas de una liga solo se piden (1 crédito) si tiene partidos en las próximas HORAS_PEDIR horas; la lista de
 # partidos (/events) es gratis. Así se pueden seguir muchas ligas sin gastar créditos en días sin juegos.
 HORAS_PEDIR = 36
+# 15-dic: NFL y NCAAF juegan una vez por semana: se piden y se guardan los de los próximos 8 días
+SEMANALES = {"americanfootball_nfl", "americanfootball_ncaaf"}
+HORAS_SEMANA = 8 * 24
 # Si quedan menos créditos que esto, el vigilante se detiene para no dejar sin cuotas a la cartelera automática.
 RESERVA_CREDITOS = 300   # plan 20K: reserva para la cartelera automática de NBA (misma clave)
 SHARP = "pinnacle"
@@ -310,7 +313,7 @@ def correr(ventana=None):
         try:
             evs, _ = api(f"/sports/{k}/events", clave)  # gratis
             pronto = [e for e in evs if ahora < datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
-                      <= ahora + timedelta(hours=ventana or HORAS_PEDIR)]
+                      <= ahora + timedelta(hours=ventana or (HORAS_SEMANA if k in SEMANALES else HORAS_PEDIR))]
             # también si hay un pick guardado por jugar (para su foto de cierre)
             pend = ventana is None and any(p["deporte_api"] == k and p["resultado"] == "PENDIENTE"
                                            and datetime.fromisoformat(p["inicio"]) > ahora for p in picks.values())
@@ -349,7 +352,7 @@ def correr(ventana=None):
                         picks[pid]["p_cierre"] = l["p"]
                         picks[pid]["foto_cierre"] = ahora.astimezone(CARACAS).isoformat(timespec="minutes")
                         picks[pid]["clv"] = round(picks[pid]["cuota_dec"] * l["p"] - 1, 4)
-            if inicio > ahora + timedelta(hours=HORAS) or inicio <= ahora:
+            if inicio > ahora + timedelta(hours=HORAS_SEMANA if k in SEMANALES else HORAS) or inicio <= ahora:
                 continue
             m = mov.setdefault(e["id"], {"inicio": e["commence_time"], "t0": ahora.isoformat(timespec="minutes"),
                                          "p0": {l["clave"]: l["p"] for l in a["lados"]}})

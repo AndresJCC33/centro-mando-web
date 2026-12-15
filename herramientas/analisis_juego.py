@@ -1276,7 +1276,7 @@ def ncaaf(hoy):
                 RES[("NCAAF", str(x["k_local"]), str(x["k_visita"]), x["fecha"])] = (gl_, gv_)
     except (OSError, ValueError, KeyError):
         pass
-    dias = {(hoy + timedelta(days=k)).isoformat() for k in (0, 1, 2)}   # el sábado es la jornada grande: se ve desde el jueves
+    dias = {(hoy + timedelta(days=k)).isoformat() for k in range(8)}   # 15-dic: la semana completa (bowls y fines de semana)
     ahora = datetime.now(timezone.utc)
     sal = []
     for j in me:
@@ -1687,6 +1687,8 @@ def correr():
     ahora = datetime.now(timezone.utc)
     hoy = datetime.now(CARACAS).date()
     dias = {hoy.isoformat(), (hoy + timedelta(days=1)).isoformat()}
+    # 15-dic: la NFL juega jueves, sábado, domingo y lunes: se analiza la semana completa apenas hay cuotas
+    SEMANA = {(hoy + timedelta(days=k)).isoformat() for k in range(8)}
     pr = json.load(open(os.path.join(DATOS, "precios.json"), encoding="utf-8"))
     sel = {"NFL": [], "Fútbol": []}
     PRE.clear()
@@ -1695,7 +1697,8 @@ def correr():
             for p in l.get("partidos", []):
                 PRE.setdefault((l["deporte"], p["inicio"][:10]), []).append(p)
         for p in l.get("partidos", []):
-            if p["inicio"][:10] not in dias or datetime.fromisoformat(p["inicio"]) < ahora - timedelta(hours=3):
+            dias_l = SEMANA if l.get("deporte") == "NFL" else dias
+            if p["inicio"][:10] not in dias_l or datetime.fromisoformat(p["inicio"]) < ahora - timedelta(hours=3):
                 continue
             if l["deporte"] == "NFL":
                 sel["NFL"].append(p)
