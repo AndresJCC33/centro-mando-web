@@ -392,7 +392,8 @@ def correr():
     juegos, avisos = [], []
     for ruta, (dep, liga) in RUTAS.items():
         vistos = set()
-        for k in (-2, -1, 0, 1, 2):
+        # 15-dic: NFL y NCAAF juegan una vez por semana: se mira la semana completa (para mercado, bajas y análisis)
+        for k in (range(-2, 9) if dep in ("NFL", "NCAAF") else (-2, -1, 0, 1, 2)):
             f = (hoy + timedelta(days=k)).strftime("%Y%m%d")
             try:
                 d = json.loads(bajar(f"{ESPN}/{ruta}/scoreboard?dates={f}&limit=400" + GRUPOS.get(ruta, "")))

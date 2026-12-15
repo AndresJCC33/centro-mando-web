@@ -26,7 +26,8 @@ def juegos_proximos(ahora):
         if not j.get("ruta") or not j.get("tl") or not j.get("tv"):
             continue
         ini = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00"))
-        if ini < ahora - timedelta(hours=4) or ini > ahora + timedelta(hours=HORAS):   # en juego: se sigue mostrando
+        horas = 8 * 24 if j.get("deporte") in ("NFL", "NCAAF") else HORAS   # 15-dic: la NFL, la semana completa
+        if ini < ahora - timedelta(hours=4) or ini > ahora + timedelta(hours=horas):   # en juego: se sigue mostrando
             continue
         out.append(j)
     return out
