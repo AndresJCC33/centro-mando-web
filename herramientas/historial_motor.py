@@ -17,7 +17,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
-from emparejar import DATOS, Resultados  # noqa: E402
+from emparejar import unir, DATOS, Resultados  # noqa: E402
 
 HIST = os.path.join(DATOS, "analisis_historial.json")
 PICKS = os.path.join(DATOS, "picks_historial.json")
@@ -406,7 +406,32 @@ if __name__ == "__main__":
             lv = {(r["local"], r["visitante"], r["fecha"]): r["marcador"] for r in rows if r["deporte"] == "LVBP" and r.get("marcador")}
         except (OSError, ValueError, KeyError):
             lv = {}
+        # 15-dic: ligas que ESPN no trae (Suiza sale vacía, Polonia no existe): marcador de football-data
+        FD_RESPALDO = {"Suiza · Super League": "SWZ", "Polonia · Ekstraklasa": "POL"}
+        fd_cache = {}
+
+        def fd_marcador(s):
+            cod = FD_RESPALDO.get(s.get("liga"))
+            if not cod:
+                return None
+            if cod not in fd_cache:
+                try:
+                    from analisis import _fecha as fd_fecha, filas_fd
+                    fd_cache[cod] = [(i, r["HomeTeam"], r["AwayTeam"], fd_fecha(r["Date"]) + "T15:00Z", int(float(r["FTHG"])), int(float(r["FTAG"])))
+                                     for i, r in enumerate(filas_fd(cod, [], dias=90))]
+                except Exception as e:  # noqa: BLE001
+                    print(f"football-data {cod}: {type(e).__name__}: {e}")
+                    fd_cache[cod] = []
+            filas = fd_cache[cod]
+            u = unir(s["local"], s["visita"], s["inicio"], [f[:4] for f in filas], horas=36)
+            if not u:
+                return None
+            f = filas[u[0]]
+            return (f[5], f[4]) if u[1] else (f[4], f[5])
+
         def extra(s):
+            if s["deporte"] == "Fútbol":
+                return fd_marcador(s)
             if s["deporte"] != "LVBP":
                 return None
             # solo el mismo día (series de días seguidos entre los mismos equipos: el de ayer no es este juego)
