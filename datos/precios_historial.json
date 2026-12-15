@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
+"evento": "37e3874f7b3ccd942fd61504dbc7c6aa",
+"deporte_api": "soccer_england_league2",
+"liga": "Inglaterra · League Two",
+"deporte": "Fútbol",
+"fecha": "2026-12-19",
+"inicio": "2026-12-19T08:30-04:00",
+"partido": "Northampton Town vs Exeter City",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 215,
+"cuota_dec": 3.15,
+"casa": "Unibet (SE)",
+"p_justa": 0.3312,
+"ventaja": 0.0434,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-15T08:57-04:00",
+"p_cierre": 0.3312,
+"clv": 0.0434,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
 "evento": "c3c8b5c72e53fb3d2c14c80f663a40d7",
 "deporte_api": "soccer_japan_j_league",
@@ -23,7 +47,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T06:01-04:00"
+"foto_cierre": "2026-12-15T08:57-04:00"
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
@@ -48,7 +72,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T06:01-04:00"
+"foto_cierre": "2026-12-15T08:57-04:00"
 },
 {
 "id": "f639a408825a6c9a3649f0f59a154166|Rayo Majadahonda",
@@ -73,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T06:01-04:00"
+"foto_cierre": "2026-12-15T08:57-04:00"
 },
 {
 "id": "856902312f0ebee237f30b6d052f1de8|CD Mirandés",
@@ -93,12 +117,12 @@
 "ventaja": 0.0436,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2813,
-"clv": 0.0436,
+"p_cierre": 0.2807,
+"clv": 0.0414,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T06:01-04:00"
+"foto_cierre": "2026-12-15T08:57-04:00"
 },
 {
 "id": "a23ab2df6f8cb0197a261ad4d3d5d9a6|UE Sant Andreu",
@@ -111,19 +135,19 @@
 "partido": "UE Sant Andreu vs Valencia",
 "seleccion": "UE Sant Andreu",
 "clave": "UE Sant Andreu",
-"cuota": 320,
-"cuota_dec": 4.2,
-"casa": "Unibet (SE)",
-"p_justa": 0.2569,
-"ventaja": 0.079,
-"tipo": "VALOR PROBADO",
+"cuota": 317,
+"cuota_dec": 4.17,
+"casa": "1xBet",
+"p_justa": 0.2497,
+"ventaja": 0.0412,
+"tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2511,
-"clv": 0.0546,
+"p_cierre": 0.2497,
+"clv": 0.0487,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T06:01-04:00"
+"foto_cierre": "2026-12-15T08:57-04:00"
 },
 {
 "id": "fb79a90fb9fd381a5d8d65c8b5f23925|Reus FC Reddis",
@@ -143,12 +167,12 @@
 "ventaja": 0.1315,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.0905,
-"clv": 0.1315,
+"p_cierre": 0.0904,
+"clv": 0.1303,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T06:01-04:00"
+"foto_cierre": "2026-12-15T08:57-04:00"
 },
 {
 "id": "1d1a2c119065ac2e071edcbb245bed65|Espanyol",
