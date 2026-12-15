@@ -439,7 +439,8 @@ def correr():
                         juegos.append(v)
                     continue
                 ini = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00"))
-                if ini.astimezone(CARACAS).date().isoformat() not in dias or ini < ahora - timedelta(hours=4):
+                if (ini.astimezone(CARACAS).date() - hoy).days > (8 if dep in ("NFL", "NCAAF") else 2) \
+                        or (dep not in ("NFL", "NCAAF") and ini.astimezone(CARACAS).date().isoformat() not in dias) or ini < ahora - timedelta(hours=4):
                     continue
                 # foto propia (solo antes de empezar: en vivo la línea ya no es de apertura a cierre)
                 fs = fotos.setdefault(j["id"], {"inicio": j["inicio"], "f": []})
