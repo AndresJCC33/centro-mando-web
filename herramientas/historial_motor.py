@@ -395,6 +395,10 @@ if __name__ == "__main__":
                 if k in H and "tot" not in v and H[k].get("tot"):
                     v["tot"] = H[k]["tot"]   # las fotos viejas no tenían la alta/baja del partido
                 H[k] = v
+            elif v.get("res") and not H[k].get("res"):
+                # 15-dic: al reconstruir, un juego ya calificado no pierde su marcador (la vitrina nueva ya no trae
+                # los marcadores viejos de la LVBP y 35 juegos quedaron sin calificar)
+                calificar(H[k], *v["res"], prorroga=bool(v.get("prorroga")))
         # LVBP: marcadores de la vitrina
         try:
             vt = json.load(open(os.path.join(DATOS, "vitrina.json"), encoding="utf-8"))["tablas"]["previa"]
