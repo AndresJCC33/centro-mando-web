@@ -189,6 +189,12 @@ def calificar_pendientes(H, ahora, R=None, res_extra=None):
             if r is not None and list(r) != list(s["res"]):
                 calificar(s, *r)
             continue
+        # 15-dic: un calificado que no coincide con el marcador de ESPN enlazado antes del juego se corrige (Islanders 10-3)
+        if s.get("res") and s["deporte"] not in ("LVBP", "Fútbol"):
+            rx = R.buscar_exacto(s["deporte"], s["local"], s["visita"], s["inicio"])
+            if rx is not None and list(rx) != list(s["res"]):
+                calificar(s, *rx, prorroga=getattr(rx, "prorroga", False))
+            continue
         revisar = s.get("res") and s["deporte"] == "Fútbol" and not s.get("prorroga")  # los ya calificados antes de la regla de 90'
         if (s.get("res") and not revisar) or not _empezo(s, ahora):
             continue

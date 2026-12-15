@@ -52,10 +52,16 @@ def unir(local, visita, inicio, candidatos, horas=14, minimo=0.72):
         except ValueError:
             continue
         for inv, (a, b) in ((False, (l, v)), (True, (v, l))):
-            s = min(parecido(local, a), parecido(visita, b)) - (0.01 if inv else 0)
+            pa, pb = parecido(local, a), parecido(visita, b)
+            s = min(pa, pb)
+            # 15-dic: un lado igual y el otro solo parecido («Inter Milan» / «Internazionale», «1. FC Köln» / «FC Cologne»):
+            # en esas horas ese equipo juega un solo partido, así que basta con que el otro lado se parezca algo
+            if s < minimo and max(pa, pb) >= 0.9 and s >= 0.4:
+                s = minimo + (s - 0.4) * 0.05
+            s -= 0.01 if inv else 0
             if s > puntos:
                 mejor, puntos = (clave, inv), s
-    return mejor if puntos >= minimo else None
+    return mejor if puntos >= minimo - 0.01 else None
 
 
 class Marcador(tuple):
@@ -87,6 +93,18 @@ class Resultados:
     def _nuestro(self, x, inv):
         """Marcador ordenado como nuestro local/visita."""
         return _marcador(x, (x["gv"], x["gl"]) if inv else (x["gl"], x["gv"]))
+
+    def buscar_exacto(self, deporte, local, visita, inicio):
+        """Solo por el enlace guardado antes del juego (sin parecido de nombres)."""
+        try:
+            ini = _fecha(inicio)
+        except ValueError:
+            return None
+        for k in self.exacto.get((deporte, local, visita), []):
+            x = self.r[k]
+            if abs((_fecha(x["inicio"]) - ini).total_seconds()) <= 30 * 3600:
+                return self._nuestro(x, bool(x.get("invertido")))
+        return None
 
     def buscar(self, deporte, local, visita, inicio):
         """(puntos de nuestro local, de nuestra visita) o None. Primero por el enlace guardado antes del juego;
