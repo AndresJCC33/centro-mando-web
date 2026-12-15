@@ -18,12 +18,12 @@
 "ventaja": 0.0434,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T08:57-04:00",
-"p_cierre": 0.3171,
-"clv": -0.0011,
+"p_cierre": 0.3153,
+"clv": -0.0068,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T13:07-04:00"
+"foto_cierre": "2026-12-15T16:06-04:00"
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T13:07-04:00"
+"foto_cierre": "2026-12-15T16:06-04:00"
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T13:07-04:00"
+"foto_cierre": "2026-12-15T16:06-04:00"
 },
 {
 "id": "f639a408825a6c9a3649f0f59a154166|Rayo Majadahonda",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T13:07-04:00"
+"foto_cierre": "2026-12-15T16:06-04:00"
 },
 {
 "id": "856902312f0ebee237f30b6d052f1de8|CD Mirandés",
@@ -118,12 +118,12 @@
 "ventaja": 0.0436,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2807,
-"clv": 0.0414,
+"p_cierre": 0.2589,
+"clv": -0.0395,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T13:07-04:00"
+"foto_cierre": "2026-12-15T16:06-04:00"
 },
 {
 "id": "a23ab2df6f8cb0197a261ad4d3d5d9a6|UE Sant Andreu",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T13:07-04:00"
+"foto_cierre": "2026-12-15T16:06-04:00"
 },
 {
 "id": "fb79a90fb9fd381a5d8d65c8b5f23925|Reus FC Reddis",
@@ -168,12 +168,36 @@
 "ventaja": 0.1315,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.0904,
-"clv": 0.1303,
+"p_cierre": 0.0856,
+"clv": 0.0703,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T13:07-04:00"
+"foto_cierre": "2026-12-15T16:06-04:00"
+},
+{
+"id": "2bdfc1df763ab3de1015eb73a2a46619|UC San Diego Tritons",
+"evento": "2bdfc1df763ab3de1015eb73a2a46619",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-15",
+"inicio": "2026-12-15T21:00-04:00",
+"partido": "St. Thomas (MN) Tommies vs UC San Diego Tritons",
+"seleccion": "UC San Diego Tritons",
+"clave": "UC San Diego Tritons",
+"cuota": 295,
+"cuota_dec": 3.95,
+"casa": "Unibet (SE)",
+"p_justa": 0.2808,
+"ventaja": 0.1092,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-15T16:06-04:00",
+"p_cierre": 0.2808,
+"clv": 0.1092,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "1d1a2c119065ac2e071edcbb245bed65|Espanyol",
