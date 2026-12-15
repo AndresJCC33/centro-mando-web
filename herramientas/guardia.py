@@ -14,16 +14,16 @@ from datetime import datetime, timezone
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "AndresJCC33/centro-mando-web")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-TODO_EL_DIA = set(range(24))
 HORAS_MOTORES = set(range(10, 24)) | {0, 1, 2}   # UTC: de 6 am a 10:59 pm de Caracas
-# flujo: (minutos máximos sin correr, horas UTC en que debe correr)
+# flujo: (minutos máximos sin correr de día, de noche). Día = de 6 am a 10:59 pm de Caracas.
+# 15-dic: de noche también, con más margen: tras el corte del cron de GitHub no quedaron precios ni análisis de «mañana».
 FLUJOS = {
-    "actualizar.yml": (40, TODO_EL_DIA),
-    "mercado.yml": (40, TODO_EL_DIA),
-    "motores_eeuu.yml": (70, HORAS_MOTORES),
-    "jugadores.yml": (70, TODO_EL_DIA),
-    "pickdale_prueba.yml": (70, TODO_EL_DIA),
-    "precios.yml": (175, HORAS_MOTORES),   # gasta créditos de The Odds API: ~6 al día, como su cron
+    "actualizar.yml": (40, 40),
+    "mercado.yml": (40, 40),
+    "motores_eeuu.yml": (70, 360),
+    "jugadores.yml": (70, 70),
+    "pickdale_prueba.yml": (70, 70),
+    "precios.yml": (175, 360),   # gasta créditos de The Odds API: ~6 corridas de día y a lo más 1-2 de noche
 }
 DURACION_MIN = 340
 CADA_MIN = 5
@@ -41,9 +41,8 @@ def api(ruta, datos=None):
 
 def revisar(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
-    for wf, (maximo, horas) in FLUJOS.items():
-        if ahora.hour not in horas:
-            continue
+    for wf, (de_dia, de_noche) in FLUJOS.items():
+        maximo = de_dia if ahora.hour in HORAS_MOTORES else de_noche
         try:
             runs = api(f"actions/workflows/{wf}/runs?per_page=5").get("workflow_runs", [])
             if any(r["status"] in ("queued", "in_progress", "pending", "waiting", "requested") for r in runs):
