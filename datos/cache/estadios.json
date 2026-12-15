@@ -1879,5 +1879,23 @@
 -0.984,
 "Cartagena",
 "España"
+],
+"Montgomery|USA": [
+32.367,
+-86.3,
+"Montgomery",
+"Estados Unidos"
+],
+"San Juan|Puerto Rico": [
+18.466,
+-66.106,
+"San Juan",
+null
+],
+"Kashima|Japan": [
+33.106,
+130.091,
+"Kashima",
+"Japón"
 ]
 }
