@@ -423,8 +423,8 @@ def nba(hoy, ahora):
                 continue
             p = {"local": NBA_NOMBRES.get(cl_, x["local"]), "visita": NBA_NOMBRES.get(cv_, x["visita"]), "inicio": x["inicio"], "sin_hora": False}
             sal.append(_tarjeta("NBA", "NBA", p, cl_, cv_, pk, [], pk, M, T, h.get("linea"), t.get("linea"), [],
-                                False, [], extra=["Todavía sin motor NBA para este juego: corre después de la cartelera de la mañana. "
-                                                  "Por ahora solo el precio de Pinnacle; sin el motor no hay pick."]))
+                                False, [], extra=["Todavía sin la opinión del motor NBA (corre después de la cartelera de la mañana). "
+                                                  "No afecta los picks: los decide el precio contra Pinnacle."]))
     return sal
 
 
