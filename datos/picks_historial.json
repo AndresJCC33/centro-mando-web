@@ -1,38 +1,6 @@
 {
 "picks": [
 {
-"id": "F|Al-Ahli|Al-Ettifaq|2026-12-15|Al-Ahli",
-"juego": "F|Al-Ahli|Al-Ettifaq|2026-12-15",
-"deporte": "Fútbol",
-"liga": "Arabia Saudita · Pro League",
-"inicio": "2026-12-15T13:30-04:00",
-"sin_hora": false,
-"partido": "Al-Ettifaq @ Al-Ahli",
-"local": "Al-Ahli",
-"visita": "Al-Ettifaq",
-"apuesta": "Al-Ahli",
-"casa": "Unibet (SE)",
-"cuota": 1.35,
-"p": 0.7665,
-"ev": 0.0345,
-"meta": {
-"m": "1x2",
-"lado": "l"
-},
-"res": [
-"F",
-"Al-Ahli",
-"Al-Ettifaq",
-"2026-12-15"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-14T12:29+00:00",
-"actualizado": "2026-12-14T14:46+00:00",
-"avisado": "2026-12-14T12:29+00:00"
-},
-{
 "id": "F|Athletic Bilbao|Real Madrid|2026-12-06|Real Madrid",
 "juego": "F|Athletic Bilbao|Real Madrid|2026-12-06",
 "deporte": "Fútbol",
