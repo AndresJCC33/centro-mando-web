@@ -18,12 +18,12 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.6763,
-"clv": 0.0415,
+"p_cierre": 0.6758,
+"clv": 0.0407,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
 },
 {
 "id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
@@ -43,12 +43,36 @@
 "ventaja": 0.0434,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T08:57-04:00",
-"p_cierre": 0.3153,
-"clv": -0.0068,
+"p_cierre": 0.3131,
+"clv": -0.0137,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
+},
+{
+"id": "48d2b1af534ebfc20c250fda88abd2dd|Tokyo Verdy",
+"evento": "48d2b1af534ebfc20c250fda88abd2dd",
+"deporte_api": "soccer_japan_j_league",
+"liga": "Japón · J1 League",
+"deporte": "Fútbol",
+"fecha": "2026-12-19",
+"inicio": "2026-12-19T02:00-04:00",
+"partido": "Kashima Antlers vs Tokyo Verdy",
+"seleccion": "Tokyo Verdy",
+"clave": "Tokyo Verdy",
+"cuota": 575,
+"cuota_dec": 6.749,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.1544,
+"ventaja": 0.042,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-16T06:29-04:00",
+"p_cierre": 0.1544,
+"clv": 0.042,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -73,7 +97,55 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
+},
+{
+"id": "3c1656f648edd2a10ed8707c55655af2|Sint Truiden",
+"evento": "3c1656f648edd2a10ed8707c55655af2",
+"deporte_api": "soccer_uefa_europa_conference_league",
+"liga": "Conference League",
+"deporte": "Fútbol",
+"fecha": "2026-12-17",
+"inicio": "2026-12-17T16:00-04:00",
+"partido": "FC Lugano vs Sint Truiden",
+"seleccion": "Sint Truiden",
+"clave": "Sint Truiden",
+"cuota": 245,
+"cuota_dec": 3.45,
+"casa": "Unibet (NL)",
+"p_justa": 0.3012,
+"ventaja": 0.039,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-16T06:29-04:00",
+"p_cierre": 0.3012,
+"clv": 0.039,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "1540d70c35405743fea662bf56aecd3b|KF Egnatia",
+"evento": "1540d70c35405743fea662bf56aecd3b",
+"deporte_api": "soccer_uefa_europa_conference_league",
+"liga": "Conference League",
+"deporte": "Fútbol",
+"fecha": "2026-12-17",
+"inicio": "2026-12-17T16:00-04:00",
+"partido": "SC Braga vs KF Egnatia",
+"seleccion": "KF Egnatia",
+"clave": "KF Egnatia",
+"cuota": 1400,
+"cuota_dec": 15.01,
+"casa": "1xBet",
+"p_justa": 0.0698,
+"ventaja": 0.0477,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-16T06:29-04:00",
+"p_cierre": 0.0698,
+"clv": 0.0477,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
@@ -98,7 +170,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
+},
+{
+"id": "770069fe11019e352e1d0e73da77840c|Buffalo Bulls",
+"evento": "770069fe11019e352e1d0e73da77840c",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-16",
+"inicio": "2026-12-16T19:30-04:00",
+"partido": "Buffalo Bulls vs Akron Zips",
+"seleccion": "Buffalo Bulls",
+"clave": "Buffalo Bulls",
+"cuota": 175,
+"cuota_dec": 2.75,
+"casa": "Unibet (NL)",
+"p_justa": 0.3801,
+"ventaja": 0.0454,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-16T06:29-04:00",
+"p_cierre": 0.3801,
+"clv": 0.0454,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "f639a408825a6c9a3649f0f59a154166|Rayo Majadahonda",
@@ -118,12 +214,12 @@
 "ventaja": 0.0628,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2259,
-"clv": 0.0166,
+"p_cierre": 0.2005,
+"clv": -0.0978,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
 },
 {
 "id": "856902312f0ebee237f30b6d052f1de8|CD Mirandés",
@@ -143,12 +239,12 @@
 "ventaja": 0.0436,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2539,
-"clv": -0.058,
+"p_cierre": 0.2338,
+"clv": -0.1326,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
 },
 {
 "id": "a23ab2df6f8cb0197a261ad4d3d5d9a6|UE Sant Andreu",
@@ -168,12 +264,12 @@
 "ventaja": 0.0363,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2467,
-"clv": 0.0213,
+"p_cierre": 0.2206,
+"clv": -0.0867,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
 },
 {
 "id": "74cf1b24b3733833e8559ceb41ad061f|Bournemouth",
@@ -193,12 +289,12 @@
 "ventaja": 0.0323,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.2475,
-"clv": 0.0195,
+"p_cierre": 0.2768,
+"clv": 0.1401,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
 },
 {
 "id": "fb79a90fb9fd381a5d8d65c8b5f23925|Reus FC Reddis",
@@ -218,12 +314,12 @@
 "ventaja": 0.1315,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.0856,
-"clv": 0.0703,
+"p_cierre": 0.0848,
+"clv": 0.0603,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-15T21:59-04:00"
+"foto_cierre": "2026-12-16T06:29-04:00"
 },
 {
 "id": "2bdfc1df763ab3de1015eb73a2a46619|UC San Diego Tritons",
@@ -245,9 +341,9 @@
 "detectado": "2026-12-15T16:06-04:00",
 "p_cierre": 0.2797,
 "clv": 0.1048,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "81-63",
+"unidades": -1.0,
 "foto_cierre": "2026-12-15T19:03-04:00"
 },
 {
