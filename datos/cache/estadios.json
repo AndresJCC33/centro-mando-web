@@ -1946,5 +1946,11 @@ null
 "Belgrado",
 "Serbia"
 ],
-"Andorra la Vieja|Andorra": null
+"Andorra la Vieja|Andorra": null,
+"Boca Raton|USA": [
+26.359,
+-80.083,
+"Boca de Ratones",
+"Estados Unidos"
+]
 }
