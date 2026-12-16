@@ -18,12 +18,12 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.6758,
-"clv": 0.0407,
+"p_cierre": 0.6586,
+"clv": 0.0142,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "48d2b1af534ebfc20c250fda88abd2dd|Tokyo Verdy",
@@ -68,12 +68,12 @@
 "ventaja": 0.042,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.152,
-"clv": 0.0258,
+"p_cierre": 0.16,
+"clv": 0.0798,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "3c1656f648edd2a10ed8707c55655af2|Sint Truiden",
@@ -118,12 +118,12 @@
 "ventaja": 0.039,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.3012,
-"clv": 0.0391,
+"p_cierre": 0.3003,
+"clv": 0.036,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "1540d70c35405743fea662bf56aecd3b|KF Egnatia",
@@ -148,7 +148,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
+},
+{
+"id": "5d6ee5c808bd63367280e97a4d7c4c5a|Red Star Belgrade",
+"evento": "5d6ee5c808bd63367280e97a4d7c4c5a",
+"deporte_api": "soccer_uefa_europa_conference_league",
+"liga": "Conference League",
+"deporte": "Fútbol",
+"fecha": "2026-12-17",
+"inicio": "2026-12-17T16:00-04:00",
+"partido": "Red Star Belgrade vs Trabzonspor",
+"seleccion": "Red Star Belgrade",
+"clave": "Red Star Belgrade",
+"cuota": 140,
+"cuota_dec": 2.4,
+"casa": "Unibet (NL)",
+"p_justa": 0.4369,
+"ventaja": 0.0485,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-16T12:23-04:00",
+"p_cierre": 0.4369,
+"clv": 0.0485,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
@@ -168,12 +192,36 @@
 "ventaja": 0.0411,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-14T08:20-04:00",
-"p_cierre": 0.6674,
-"clv": 0.0411,
+"p_cierre": 0.6626,
+"clv": 0.0337,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
+},
+{
+"id": "8f086ea69c49c3442192198a95bc79e8|Toronto Raptors",
+"evento": "8f086ea69c49c3442192198a95bc79e8",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2026-12-16",
+"inicio": "2026-12-16T20:40-04:00",
+"partido": "Toronto Raptors vs San Antonio Spurs",
+"seleccion": "Toronto Raptors",
+"clave": "Toronto Raptors",
+"cuota": 102,
+"cuota_dec": 2.02,
+"casa": "1xBet",
+"p_justa": 0.5279,
+"ventaja": 0.0663,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-16T12:23-04:00",
+"p_cierre": 0.5279,
+"clv": 0.0663,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "770069fe11019e352e1d0e73da77840c|Buffalo Bulls",
@@ -193,12 +241,12 @@
 "ventaja": 0.0454,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.3801,
-"clv": 0.0453,
+"p_cierre": 0.3846,
+"clv": 0.0576,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "f639a408825a6c9a3649f0f59a154166|Rayo Majadahonda",
@@ -218,12 +266,12 @@
 "ventaja": 0.0628,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.1988,
-"clv": -0.1054,
+"p_cierre": 0.1872,
+"clv": -0.1576,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "856902312f0ebee237f30b6d052f1de8|CD Mirandés",
@@ -243,12 +291,12 @@
 "ventaja": 0.0436,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2375,
-"clv": -0.1189,
+"p_cierre": 0.2287,
+"clv": -0.1515,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "a23ab2df6f8cb0197a261ad4d3d5d9a6|UE Sant Andreu",
@@ -268,12 +316,12 @@
 "ventaja": 0.0363,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.2074,
-"clv": -0.1414,
+"p_cierre": 0.2047,
+"clv": -0.1525,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "74cf1b24b3733833e8559ceb41ad061f|Bournemouth",
@@ -293,12 +341,12 @@
 "ventaja": 0.0323,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.269,
-"clv": 0.108,
+"p_cierre": 0.251,
+"clv": 0.0339,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "fb79a90fb9fd381a5d8d65c8b5f23925|Reus FC Reddis",
@@ -318,12 +366,12 @@
 "ventaja": 0.1315,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.0855,
-"clv": 0.069,
+"p_cierre": 0.0864,
+"clv": 0.0803,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T09:26-04:00"
+"foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
 "id": "2bdfc1df763ab3de1015eb73a2a46619|UC San Diego Tritons",
