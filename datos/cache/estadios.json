@@ -1909,5 +1909,41 @@ null
 -3.011,
 "Fleetwood",
 "Reino Unido"
+],
+"Banja Luka|Bosnia and Herzegovina": [
+44.779,
+17.206,
+"Bania Luka",
+"Bosnia y Herzegovina"
+],
+"Lugano|Switzerland": [
+46.01,
+8.96,
+"Lugano",
+"Suiza"
+],
+"Enschede|Netherlands": [
+52.218,
+6.896,
+"Enschede",
+"Holanda"
+],
+"Jablonec|Czechia": [
+48.332,
+17.448,
+"Jablonec",
+"Eslovaquia"
+],
+"Kaunas|Lithuania": [
+54.902,
+23.909,
+"Kaunas",
+"Lituania"
+],
+"Belgrade|Serbia": [
+44.804,
+20.465,
+"Belgrado",
+"Serbia"
 ]
 }
