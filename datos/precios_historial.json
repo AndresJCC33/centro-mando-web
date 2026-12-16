@@ -18,12 +18,12 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.6586,
-"clv": 0.0142,
+"p_cierre": 0.658,
+"clv": 0.0133,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T12:23-04:00"
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T12:23-04:00"
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "48d2b1af534ebfc20c250fda88abd2dd|Tokyo Verdy",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T12:23-04:00"
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T12:23-04:00"
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "3c1656f648edd2a10ed8707c55655af2|Sint Truiden",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T12:23-04:00"
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "1540d70c35405743fea662bf56aecd3b|KF Egnatia",
@@ -143,12 +143,12 @@
 "ventaja": 0.0477,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.0698,
-"clv": 0.0477,
+"p_cierre": 0.0672,
+"clv": 0.0087,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T12:23-04:00"
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "5d6ee5c808bd63367280e97a4d7c4c5a|Red Star Belgrade",
@@ -169,10 +169,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-16T12:23-04:00",
 "p_cierre": 0.4369,
-"clv": 0.0485,
+"clv": 0.0486,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
@@ -197,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T12:23-04:00"
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "8f086ea69c49c3442192198a95bc79e8|Toronto Raptors",
@@ -217,11 +218,12 @@
 "ventaja": 0.0663,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-16T12:23-04:00",
-"p_cierre": 0.5279,
-"clv": 0.0663,
+"p_cierre": 0.5974,
+"clv": 0.2067,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "770069fe11019e352e1d0e73da77840c|Buffalo Bulls",
@@ -246,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T12:23-04:00"
+"foto_cierre": "2026-12-16T16:02-04:00"
 },
 {
 "id": "f639a408825a6c9a3649f0f59a154166|Rayo Majadahonda",
