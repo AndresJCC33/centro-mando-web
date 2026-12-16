@@ -1454,7 +1454,9 @@
     const caja = $('#an-juegos');
     caja.replaceChildren();
     if (!JA || !JA.juegos) { CUENTAS.analisis = []; caja.append(el('p', 'vacio', 'Todavía no hay análisis cargados.')); return; }
-    const delDep = JA.juegos.filter((g) => dep === 'Todos' || g.deporte === dep);
+    // 16-dic: hoy y mañana; la NFL y la NCAAF (una jornada por semana) muestran la semana cuando se eligen solas
+    const semanal = ['NFL', 'NCAAF'].includes(dep);
+    const delDep = JA.juegos.filter((g) => (dep === 'Todos' || g.deporte === dep) && (semanal || diaDe(g) <= mananaDia()));
     anotar('analisis', delDep);
     $('#an-nota').textContent = actTxt(JA.generado);
     if (dep === 'MLB') { fueraDeTemporada(caja); return; }
@@ -1664,8 +1666,10 @@
       cont.append(b);
     }
   };
+  // historial: hasta mañana (los juegos de la semana de la NFL que ya tienen foto no llenan los días futuros)
+  const enHistorial = (x) => diaCcs(x.inicio) <= mananaDia();
   const filtrosMH = (caja) => {
-    const base = (AH.juegos || []).filter((x) => dep === 'Todos' || x.deporte === dep);
+    const base = (AH.juegos || []).filter((x) => (dep === 'Todos' || x.deporte === dep) && enHistorial(x));
     const caj = el('div', 'mh-filtros');
     const sel = (etq, opciones, valor, cambiar) => {
       const l = el('label', 'mh-sel');
@@ -1721,7 +1725,7 @@
     return o;
   };
   const listaMH = (caja) => {
-    const base = (AH.juegos || []).filter((x) => (dep === 'Todos' || x.deporte === dep) && mhPasa(x));
+    const base = (AH.juegos || []).filter((x) => (dep === 'Todos' || x.deporte === dep) && mhPasa(x) && enHistorial(x));
     const jugados = base.filter((x) => x.res);
     const hace6 = Date.now() - 6 * 3600e3;   // sin marcador y empezado hace rato = sin resultado todavía: no es «por jugarse»
     const pend = base.filter((x) => !x.res && new Date(x.inicio) > hace6).sort((a, b) => a.inicio.localeCompare(b.inicio));
