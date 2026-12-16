@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
 "id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
@@ -43,12 +43,12 @@
 "ventaja": 0.0434,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T08:57-04:00",
-"p_cierre": 0.3131,
-"clv": -0.0137,
+"p_cierre": 0.3155,
+"clv": -0.0062,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
 "id": "48d2b1af534ebfc20c250fda88abd2dd|Tokyo Verdy",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
 "id": "3c1656f648edd2a10ed8707c55655af2|Sint Truiden",
@@ -118,12 +118,12 @@
 "ventaja": 0.039,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.3003,
-"clv": 0.036,
+"p_cierre": 0.301,
+"clv": 0.0385,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
 "id": "1540d70c35405743fea662bf56aecd3b|KF Egnatia",
@@ -143,12 +143,12 @@
 "ventaja": 0.0477,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.0672,
-"clv": 0.0087,
+"p_cierre": 0.0659,
+"clv": -0.0108,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
 "id": "5d6ee5c808bd63367280e97a4d7c4c5a|Red Star Belgrade",
@@ -168,12 +168,12 @@
 "ventaja": 0.0485,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-16T12:23-04:00",
-"p_cierre": 0.4369,
-"clv": 0.0486,
+"p_cierre": 0.4362,
+"clv": 0.0469,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
@@ -198,7 +198,55 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
+},
+{
+"id": "af8483d8a7159f73fddd74979251ea1a|Troy Trojans",
+"evento": "af8483d8a7159f73fddd74979251ea1a",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-16",
+"inicio": "2026-12-16T21:30-04:00",
+"partido": "Troy Trojans vs Louisiana Tech Bulldogs",
+"seleccion": "Troy Trojans",
+"clave": "Troy Trojans",
+"cuota": 148,
+"cuota_dec": 2.48,
+"casa": "Unibet (NL)",
+"p_justa": 0.4156,
+"ventaja": 0.0306,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-16T19:22-04:00",
+"p_cierre": 0.4156,
+"clv": 0.0306,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "17d31bfbbb6873458ab165e698b20714|Sacramento Kings",
+"evento": "17d31bfbbb6873458ab165e698b20714",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2026-12-16",
+"inicio": "2026-12-16T21:10-04:00",
+"partido": "Oklahoma City Thunder vs Sacramento Kings",
+"seleccion": "Sacramento Kings",
+"clave": "Sacramento Kings",
+"cuota": 700,
+"cuota_dec": 8.0,
+"casa": "1xBet",
+"p_justa": 0.1307,
+"ventaja": 0.0456,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-16T19:22-04:00",
+"p_cierre": 0.1307,
+"clv": 0.0456,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "8f086ea69c49c3442192198a95bc79e8|Toronto Raptors",
@@ -218,12 +266,36 @@
 "ventaja": 0.0663,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-16T12:23-04:00",
-"p_cierre": 0.5974,
-"clv": 0.2067,
+"p_cierre": 0.4804,
+"clv": -0.0296,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
+},
+{
+"id": "5ed4a21cc3de82f1403baa11bb6973d3|Ball State Cardinals",
+"evento": "5ed4a21cc3de82f1403baa11bb6973d3",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-16",
+"inicio": "2026-12-16T20:00-04:00",
+"partido": "Ball State Cardinals vs Ohio Bobcats",
+"seleccion": "Ball State Cardinals",
+"clave": "Ball State Cardinals",
+"cuota": 210,
+"cuota_dec": 3.1,
+"casa": "Unibet (NL)",
+"p_justa": 0.3492,
+"ventaja": 0.0825,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-16T19:22-04:00",
+"p_cierre": 0.3492,
+"clv": 0.0825,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "770069fe11019e352e1d0e73da77840c|Buffalo Bulls",
@@ -243,12 +315,12 @@
 "ventaja": 0.0454,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.3846,
-"clv": 0.0576,
+"p_cierre": 0.3801,
+"clv": 0.0453,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T16:02-04:00"
+"foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
 "id": "f639a408825a6c9a3649f0f59a154166|Rayo Majadahonda",
@@ -270,9 +342,9 @@
 "detectado": "2026-12-15T00:54-04:00",
 "p_cierre": 0.1872,
 "clv": -0.1576,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-1",
+"unidades": 3.5,
 "foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
@@ -295,9 +367,9 @@
 "detectado": "2026-12-15T00:54-04:00",
 "p_cierre": 0.2287,
 "clv": -0.1515,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
@@ -320,9 +392,9 @@
 "detectado": "2026-12-15T00:54-04:00",
 "p_cierre": 0.2047,
 "clv": -0.1525,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
@@ -345,9 +417,9 @@
 "detectado": "2026-12-15T19:03-04:00",
 "p_cierre": 0.251,
 "clv": 0.0339,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
@@ -370,9 +442,9 @@
 "detectado": "2026-12-15T00:54-04:00",
 "p_cierre": 0.0864,
 "clv": 0.0803,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-16T12:23-04:00"
 },
 {
