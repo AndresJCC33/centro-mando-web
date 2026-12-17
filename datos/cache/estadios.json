@@ -1989,5 +1989,35 @@ null
 139.717,
 "Kawasaki",
 "Japón"
+],
+"Frosinone|Italy": [
+41.64,
+13.341,
+"Frosinone",
+"Italia"
+],
+"Cambridge|England": [
+52.2,
+0.117,
+"Cambridge",
+"Reino Unido"
+],
+"Konya|Türkiye": [
+37.871,
+32.485,
+"Konya",
+"Turquía"
+],
+"Nice|France": [
+43.703,
+7.266,
+"Niza",
+"Francia"
+],
+"Besançon|France": [
+47.249,
+6.018,
+"Besanzón",
+"Francia"
 ]
 }
