@@ -29,8 +29,40 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-17T02:49+00:00",
-"actualizado": "2026-12-17T22:42+00:00",
+"actualizado": "2026-12-17T23:06+00:00",
 "avisado": "2026-12-17T02:49+00:00"
+},
+{
+"id": "F|Stade Bordelais|Lorient|2026-12-18|Lorient",
+"juego": "F|Stade Bordelais|Lorient|2026-12-18",
+"deporte": "Fútbol",
+"liga": "Francia · Coupe de France",
+"inicio": "2026-12-18T15:45-04:00",
+"sin_hora": false,
+"partido": "Lorient @ Stade Bordelais",
+"local": "Stade Bordelais",
+"visita": "Lorient",
+"apuesta": "Lorient",
+"casa": "1xBet",
+"cuota": 1.16,
+"p": 0.9009,
+"ev": 0.045,
+"meta": {
+"m": "1x2",
+"lado": "v"
+},
+"res": [
+"F",
+"Stade Bordelais",
+"Lorient",
+"2026-12-18"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-17T23:06+00:00",
+"actualizado": "2026-12-17T23:06+00:00",
+"avisado": "2026-12-17T23:06+00:00"
 },
 {
 "id": "F|Athletic Bilbao|Real Madrid|2026-12-06|Real Madrid",
