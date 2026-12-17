@@ -2031,5 +2031,35 @@ null
 4.029,
 "Reims",
 "Francia"
+],
+"Swindon|England": [
+51.558,
+-1.781,
+"Swindon",
+"Reino Unido"
+],
+"Augsburg|Germany": [
+48.372,
+10.899,
+"Augsburgo",
+"Alemania"
+],
+"Blackpool|England": [
+53.817,
+-3.05,
+"Blackpool",
+"Reino Unido"
+],
+"Bromley|England": [
+51.406,
+0.015,
+"Bromley",
+"Reino Unido"
+],
+"Stockport|England": [
+53.41,
+-2.158,
+"Stockport",
+"Reino Unido"
 ]
 }
