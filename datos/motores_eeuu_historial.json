@@ -687,8 +687,8 @@
 "p_final": 0.6383,
 "pts_local": 28.0,
 "pts_visita": 21.6,
-"marcador": null,
-"gano_local": null
+"marcador": "38-7",
+"gano_local": true
 },
 {
 "id": "NCAAF|South Alabama|Fresno State|2026-12-16",
@@ -702,8 +702,8 @@
 "p_final": 0.4169,
 "pts_local": 21.6,
 "pts_visita": 28.0,
-"marcador": null,
-"gano_local": null
+"marcador": "7-38",
+"gano_local": false
 },
 {
 "id": "NCAAB|61|2698|2026-12-16",
