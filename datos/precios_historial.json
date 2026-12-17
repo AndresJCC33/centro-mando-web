@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "552b63b2a82982737926242c050629ef|Atalanta BC",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "2876473402d898662157c4c2fbf7a033|Draw",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "e00b62b544ba4129ded230c9b0070d16|Draw",
@@ -93,12 +93,12 @@
 "ventaja": 0.0381,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3001,
-"clv": 0.0353,
+"p_cierre": 0.2997,
+"clv": 0.034,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "403d730a9de8f9a62d749c1d4e85edfa|US Castanet",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "3332f94bbeefbc2757081b37e8545774|1. FC Kaiserslautern",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "9b7216840bd754a6b32ad6d557bca8ea|SV Darmstadt 98",
@@ -168,12 +168,12 @@
 "ventaja": 0.03,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T10:51-04:00",
-"p_cierre": 0.4292,
-"clv": 0.0301,
+"p_cierre": 0.4254,
+"clv": 0.021,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7|Sparta Rotterdam",
@@ -198,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "4637f4f5a05e4894dfe3abf3f9fdfdff|SV Zulte-Waregem",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "6017e5d5feed92bce2181b86254d5d53|Châteaubriant",
@@ -243,12 +243,12 @@
 "ventaja": 0.0967,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.0731,
-"clv": 0.0967,
+"p_cierre": 0.0972,
+"clv": 0.4583,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "095c19f80bd35e205b1282593ac16f21|Racing Club de France",
@@ -273,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "02ace7616ffddd2ba9e6334067f28600|Blackburn Rovers",
@@ -298,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "716a71781cfd2a2fe8c573ce066ec64a|Stoke City",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "44106665948f3a384bbf2a244d2eef7a|Wrexham AFC",
@@ -348,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "d0a5ab1f9ad5c127ad57e33f522d59bc|Mansfield Town",
@@ -373,7 +373,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "642cc1cc4af12fd1c035d2032fb9e56b|FC Limonest",
@@ -398,7 +398,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "07ca7499be5410330e97fdfe8c1006fe|Saint-Pryvé Saint-Hilaire",
@@ -423,7 +423,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "5bafa1b758a20126ef088dbf3846ab74|Thaon",
@@ -448,7 +448,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
@@ -468,12 +468,12 @@
 "ventaja": 0.0434,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T08:57-04:00",
-"p_cierre": 0.3173,
-"clv": -0.0005,
+"p_cierre": 0.3149,
+"clv": -0.0081,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "48d2b1af534ebfc20c250fda88abd2dd|Tokyo Verdy",
@@ -498,7 +498,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -523,7 +523,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "13d45bffdf3c58f1504d344e68d2a919|FC Versailles",
@@ -548,7 +548,55 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
+},
+{
+"id": "5bc94b00c11fbbbb4bb7bc8e4f17685c|Aviron Bayonnais FC",
+"evento": "5bc94b00c11fbbbb4bb7bc8e4f17685c",
+"deporte_api": "soccer_france_coupe_de_france",
+"liga": "Francia · Coupe de France",
+"deporte": "Fútbol",
+"fecha": "2026-12-18",
+"inicio": "2026-12-18T15:45-04:00",
+"partido": "Aviron Bayonnais FC vs Angers",
+"seleccion": "Aviron Bayonnais FC",
+"clave": "Aviron Bayonnais FC",
+"cuota": 461,
+"cuota_dec": 5.609,
+"casa": "1xBet",
+"p_justa": 0.1856,
+"ventaja": 0.041,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-17T19:03-04:00",
+"p_cierre": 0.1856,
+"clv": 0.041,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "7f4c635944895fdc54597b4189201364|Lorient",
+"evento": "7f4c635944895fdc54597b4189201364",
+"deporte_api": "soccer_france_coupe_de_france",
+"liga": "Francia · Coupe de France",
+"deporte": "Fútbol",
+"fecha": "2026-12-18",
+"inicio": "2026-12-18T15:45-04:00",
+"partido": "Stade Bordelais vs Lorient",
+"seleccion": "Lorient",
+"clave": "Lorient",
+"cuota": -625,
+"cuota_dec": 1.16,
+"casa": "1xBet",
+"p_justa": 0.9009,
+"ventaja": 0.045,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-17T19:03-04:00",
+"p_cierre": 0.9009,
+"clv": 0.045,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "026080c40e97796947786400a5843ec9|Werder Bremen",
@@ -568,12 +616,12 @@
 "ventaja": 0.0693,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T12:56-04:00",
-"p_cierre": 0.1254,
-"clv": 0.0029,
+"p_cierre": 0.122,
+"clv": -0.0242,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "986482be02b11ae3818dd624e2463771|Willem II",
@@ -593,11 +641,12 @@
 "ventaja": 0.0665,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T16:20-04:00",
-"p_cierre": 0.2222,
-"clv": 0.0665,
+"p_cierre": 0.2253,
+"clv": 0.0814,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "a59c135ff20f24b122d68dc19653f8b5|Lazio",
@@ -617,12 +666,12 @@
 "ventaja": 0.0447,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-17T10:51-04:00",
-"p_cierre": 0.4654,
-"clv": 0.0332,
+"p_cierre": 0.457,
+"clv": 0.0145,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "81124b51924f3c37645c39f801e4c687|FC Rouen",
@@ -647,7 +696,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "cf8deff15fa1c82529ac3ea26c0a79cc|Nîmes Olympique",
@@ -668,10 +717,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T16:20-04:00",
 "p_cierre": 0.3955,
-"clv": 0.0757,
+"clv": 0.0758,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "1dd29cca19d34e7c3ce46c2f17be593f|Atlanta Hawks",
@@ -691,12 +741,12 @@
 "ventaja": 0.0338,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3789,
-"clv": 0.042,
+"p_cierre": 0.3752,
+"clv": 0.0318,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "790af233087803c297861901ffa271d7|Los Angeles Chargers",
@@ -716,12 +766,12 @@
 "ventaja": 0.0447,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T10:51-04:00",
-"p_cierre": 0.178,
-"clv": 0.2013,
+"p_cierre": 0.1783,
+"clv": 0.2033,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T16:20-04:00"
+"foto_cierre": "2026-12-17T19:03-04:00"
 },
 {
 "id": "3c1656f648edd2a10ed8707c55655af2|Sint Truiden",
@@ -743,9 +793,9 @@
 "detectado": "2026-12-16T06:29-04:00",
 "p_cierre": 0.3255,
 "clv": 0.123,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -768,9 +818,9 @@
 "detectado": "2026-12-16T06:29-04:00",
 "p_cierre": 0.0629,
 "clv": -0.0559,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -793,9 +843,9 @@
 "detectado": "2026-12-16T12:23-04:00",
 "p_cierre": 0.4661,
 "clv": 0.1186,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-1",
+"unidades": 1.4,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -818,9 +868,9 @@
 "detectado": "2026-12-16T22:48-04:00",
 "p_cierre": 0.3989,
 "clv": 0.1768,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-2",
+"unidades": 1.95,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -843,9 +893,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.2395,
 "clv": -0.0181,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-6",
+"unidades": 3.1,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -868,9 +918,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.2672,
 "clv": 0.2826,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -893,9 +943,9 @@
 "detectado": "2026-12-17T07:54-04:00",
 "p_cierre": 0.195,
 "clv": 0.0723,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -918,9 +968,9 @@
 "detectado": "2026-12-17T07:54-04:00",
 "p_cierre": 0.3458,
 "clv": -0.0663,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -943,9 +993,9 @@
 "detectado": "2026-12-17T10:51-04:00",
 "p_cierre": 0.1602,
 "clv": 0.2012,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-17T12:56-04:00"
 },
 {
@@ -968,9 +1018,9 @@
 "detectado": "2026-12-17T12:56-04:00",
 "p_cierre": 0.2685,
 "clv": 0.0337,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
