@@ -18,12 +18,12 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.658,
-"clv": 0.0133,
+"p_cierre": 0.672,
+"clv": 0.0349,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T19:22-04:00"
+"foto_cierre": "2026-12-16T22:48-04:00"
 },
 {
 "id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T19:22-04:00"
+"foto_cierre": "2026-12-16T22:48-04:00"
 },
 {
 "id": "48d2b1af534ebfc20c250fda88abd2dd|Tokyo Verdy",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T19:22-04:00"
+"foto_cierre": "2026-12-16T22:48-04:00"
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T19:22-04:00"
+"foto_cierre": "2026-12-16T22:48-04:00"
 },
 {
 "id": "3c1656f648edd2a10ed8707c55655af2|Sint Truiden",
@@ -118,12 +118,12 @@
 "ventaja": 0.039,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.301,
-"clv": 0.0385,
+"p_cierre": 0.3045,
+"clv": 0.0505,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T19:22-04:00"
+"foto_cierre": "2026-12-16T22:48-04:00"
 },
 {
 "id": "1540d70c35405743fea662bf56aecd3b|KF Egnatia",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T19:22-04:00"
+"foto_cierre": "2026-12-16T22:48-04:00"
 },
 {
 "id": "5d6ee5c808bd63367280e97a4d7c4c5a|Red Star Belgrade",
@@ -168,12 +168,36 @@
 "ventaja": 0.0485,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-16T12:23-04:00",
-"p_cierre": 0.4362,
-"clv": 0.0469,
+"p_cierre": 0.4406,
+"clv": 0.0574,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T19:22-04:00"
+"foto_cierre": "2026-12-16T22:48-04:00"
+},
+{
+"id": "41479351149319309a91b42fafd352b6|Hearts",
+"evento": "41479351149319309a91b42fafd352b6",
+"deporte_api": "soccer_uefa_europa_conference_league",
+"liga": "Conference League",
+"deporte": "Fútbol",
+"fecha": "2026-12-17",
+"inicio": "2026-12-17T16:00-04:00",
+"partido": "Pafos FC vs Hearts",
+"seleccion": "Hearts",
+"clave": "Hearts",
+"cuota": 195,
+"cuota_dec": 2.95,
+"casa": "Unibet (NL)",
+"p_justa": 0.3616,
+"ventaja": 0.0666,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-16T22:48-04:00",
+"p_cierre": 0.3616,
+"clv": 0.0666,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "8be5c07b8fbafa3b87b636b099cef26b|Al-Ittihad",
@@ -198,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-16T19:22-04:00"
+"foto_cierre": "2026-12-16T22:48-04:00"
 },
 {
 "id": "af8483d8a7159f73fddd74979251ea1a|Troy Trojans",
@@ -293,9 +317,9 @@
 "detectado": "2026-12-16T19:22-04:00",
 "p_cierre": 0.3492,
 "clv": 0.0825,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "78-83",
+"unidades": -1.0
 },
 {
 "id": "770069fe11019e352e1d0e73da77840c|Buffalo Bulls",
@@ -317,9 +341,9 @@
 "detectado": "2026-12-16T06:29-04:00",
 "p_cierre": 0.3801,
 "clv": 0.0453,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "73-85",
+"unidades": -1.0,
 "foto_cierre": "2026-12-16T19:22-04:00"
 },
 {
