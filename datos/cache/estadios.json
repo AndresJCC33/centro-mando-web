@@ -1958,5 +1958,36 @@ null
 -111.659,
 "Provo",
 "Estados Unidos"
+],
+"Kyoto|Japan": [
+35.021,
+135.754,
+"Kioto",
+"Japón"
+],
+"Nakatsu|Japan": [
+33.598,
+131.188,
+"Nakatsu",
+"Japón"
+],
+"Nagoya|Japan": [
+35.181,
+136.906,
+"Nagoya",
+"Japón"
+],
+"Hakata-ku, Fukuoka|Japan": null,
+"Kobe|Japan": [
+34.691,
+135.183,
+"Kōbe",
+"Japón"
+],
+"Kawasaki|Japan": [
+35.521,
+139.717,
+"Kawasaki",
+"Japón"
 ]
 }
