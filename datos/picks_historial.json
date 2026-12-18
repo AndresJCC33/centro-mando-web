@@ -1,38 +1,6 @@
 {
 "picks": [
 {
-"id": "NFL|MIN|DET|2026-12-20|Minnesota Vikings gana",
-"juego": "NFL|MIN|DET|2026-12-20",
-"deporte": "NFL",
-"liga": "NFL",
-"inicio": "2026-12-20T21:20-04:00",
-"sin_hora": false,
-"partido": "Detroit Lions @ Minnesota Vikings",
-"local": "Minnesota Vikings",
-"visita": "Detroit Lions",
-"apuesta": "Minnesota Vikings gana",
-"casa": "Unibet (SE)",
-"cuota": 1.54,
-"p": 0.672,
-"ev": 0.0352,
-"meta": {
-"m": "ml",
-"lado": "l"
-},
-"res": [
-"NFL",
-"MIN",
-"DET",
-"2026-12-20"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-17T02:49+00:00",
-"actualizado": "2026-12-18T00:29+00:00",
-"avisado": "2026-12-17T02:49+00:00"
-},
-{
 "id": "F|Stade Bordelais|Lorient|2026-12-18|Lorient",
 "juego": "F|Stade Bordelais|Lorient|2026-12-18",
 "deporte": "Fútbol",
@@ -61,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-17T23:06+00:00",
-"actualizado": "2026-12-18T00:29+00:00",
+"actualizado": "2026-12-18T01:09+00:00",
 "avisado": "2026-12-17T23:06+00:00"
 },
 {
