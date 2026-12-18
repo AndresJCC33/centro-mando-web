@@ -121,7 +121,7 @@ def tb_txt(h):
         t = f"🇻🇪 TriunfoBet: {tb.get('apuesta')} a {americana(c)} ({c:.2f})"
     ev, cmp = tb.get("ev"), tb.get("cmp")
     if ev is not None:
-        signo = {"≥": "al menos ", "≤": "a lo sumo "}.get(cmp, "")
+        signo = {"≥": "al menos ", "≤": "a lo sumo ", "≈": "≈ "}.get(cmp, "")
         t += f" · {signo}{ev:+.0%}" + (" ✔" if ev >= 0.03 and cmp != "≤" else "")
     return t
 

@@ -1145,7 +1145,7 @@
   };
   // TriunfoBet (18-dic): la cuota de cada mercado en la casa donde apuesta el usuario y su valor contra el precio justo
   const amTB = (d) => (d == null ? '—' : d >= 2 ? `+${Math.round((d - 1) * 100)}` : `-${Math.round(100 / (d - 1))}`);
-  const valorTB = (o) => (o.ev == null ? '—' : `${o.cmp === '≥' ? '≥ ' : o.cmp === '≤' ? '≤ ' : ''}${F.pcts(o.ev)}`);
+  const valorTB = (o) => (o.ev == null ? '—' : `${['≥', '≤', '≈'].includes(o.cmp) ? o.cmp + ' ' : ''}${F.pcts(o.ev)}`);
   const tbSirve = (o) => o.ev != null && o.ev >= 0.03 && o.cmp !== '≤';
   const tbDe = (g, meta) => {   // la opción de TriunfoBet de una apuesta (mismo mercado y lado; línea más cercana)
     if (!g || !g.tb || !meta) return null;
@@ -1191,7 +1191,7 @@
     t.append(tbody);
     sec.append(t);
     const ref = g.tb.ref === 'motor' ? 'el motor (la LVBP no tiene precio de Pinnacle)' : 'el precio justo de Pinnacle';
-    sec.append(el('p', 'nota', `Valor contra ${ref}; en verde, 3 % o más. «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese. Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
+    sec.append(el('p', 'nota', `Valor contra ${ref}; en verde, 3 % o más. «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese.${g.tb.op.some((o) => o.cmp === '≈') ? ' «≈»: estimado con los goles esperados según Pinnacle (no hay precio de Pinnacle para esa línea).' : ''} Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
     return sec;
   };
   // pestaña abierta en las tarjetas de análisis: se recuerda al abrir otro juego

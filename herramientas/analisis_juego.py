@@ -1767,7 +1767,7 @@ def correr():
                 if x:
                     return x
             return PRE_TODO.get((_norm(j["local"]), _norm(j["visita"]), j["inicio"][:10]))
-        print("TriunfoBet:", TB.anotar(juegos, doc_tb, _pre), "juegos con cuota de TriunfoBet")
+        print("TriunfoBet:", TB.anotar(juegos, doc_tb, _pre, guardar=True), "juegos con cuota de TriunfoBet")
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"TriunfoBet: {type(e).__name__}: {e}")
     try:

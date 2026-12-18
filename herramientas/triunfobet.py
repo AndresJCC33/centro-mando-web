@@ -218,6 +218,14 @@ def _p_justas(j, pre=None):
             P[("tot", "o", t["linea"])], P[("tot", "u", t["linea"])] = t["p_over"], 1 - t["p_over"]
         if h.get("linea") is not None and h.get("p_local") is not None:
             P[("hcp", "l", h["linea"])], P[("hcp", "v", h["linea"])] = h["p_local"], 1 - h["p_local"]
+    ex = j.get("extras") or {}
+    if j.get("tres") and j.get("goles") and ex.get("fuente") in ("Pinnacle", "ligas"):
+        # fútbol: goles esperados según Pinnacle (reparto de goles del análisis) para líneas sin precio de Pinnacle
+        tg = sum(p for _, p in j["goles"])
+        if tg > 0:
+            P["_goles"] = [(k, p / tg) for k, p in j["goles"]]
+        if ex.get("ambos") is not None:
+            P[("ambos", "si", None)], P[("ambos", "no", None)] = ex["ambos"], 1 - ex["ambos"]
     if j.get("deporte") == "LVBP":
         hist = (j.get("total") or {}).get("hist") or []
         tot_p = sum(p for _, p in hist)
@@ -279,8 +287,8 @@ def opciones(j, e, inv, pre=None):
                                 ("ev", f"Empate o {V}", cx2, None if None in (pe, pv) else pe + pv)):
             add("dc", lado, txt, c, p=p)
     if e.get("ambos"):
-        add("ambos", "si", "Ambos marcan: sí", e["ambos"][0])
-        add("ambos", "no", "Ambos marcan: no", e["ambos"][1])
+        add("ambos", "si", "Ambos marcan: sí", e["ambos"][0], p=P.get(("ambos", "si", None)), cmp="≈")
+        add("ambos", "no", "Ambos marcan: no", e["ambos"][1], p=P.get(("ambos", "no", None)), cmp="≈")
     ref_h = {(k[1], k[2]): p for k, p in P.items() if isinstance(k, tuple) and k[0] == "hcp"}
     for h in e.get("hcp") or []:
         if h["linea"] is None:
@@ -300,15 +308,20 @@ def opciones(j, e, inv, pre=None):
                         "ev": _ev(p, c), "cmp": cmp if p is not None else None, "linea_ref": ref})
     ref_t = {(k[1], k[2]): p for k, p in P.items() if isinstance(k, tuple) and k[0] == "tot"}
     hist = P.get("_hist")
+    goles = P.get("_goles")
     for t in e.get("tot") or []:
         if t["linea"] is None:
             continue
         for lado, nom, c in (("o", "Over", t["o"]), ("u", "Under", t["u"])):
             p, cmp, ref = None, None, None
             refs = [(ln, pp) for (ld, ln), pp in ref_t.items() if ld == lado and ln is not None]
+            exacta = next((pp for ln, pp in refs if abs(ln - t["linea"]) < 1e-9), None)
             if hist and not refs:   # LVBP: el total del motor a esa misma línea
                 po = sum(pp for v, pp in hist if v > t["linea"])
                 p, cmp, ref = (po if lado == "o" else 1 - po), "=", t["linea"]
+            elif goles and exacta is None:   # fútbol: estimado con los goles esperados según Pinnacle
+                po = sum(pp for k, pp in goles if k > t["linea"])
+                p, cmp, ref = (po if lado == "o" else 1 - po), "≈", None
             elif refs:
                 ref, p = min(refs, key=lambda x: abs(x[0] - t["linea"]))
                 if abs(ref - t["linea"]) < 1e-9:
@@ -321,12 +334,12 @@ def opciones(j, e, inv, pre=None):
     return ops
 
 
-def anotar(juegos, doc=None, precio_de=None):
+def anotar(juegos, doc=None, precio_de=None, guardar=False):
     """Pone j['tb'] en cada juego que está en TriunfoBet. precio_de(j) → el partido de Pinnacle en precios.json (o
     None). Devuelve cuántos."""
     doc = doc or cargar()
     evs = doc.get("eventos") or []
-    n = 0
+    n, usados = 0, set()
     for j in juegos:
         j.pop("tb", None)
         if j.get("en_juego"):
@@ -340,9 +353,14 @@ def anotar(juegos, doc=None, precio_de=None):
                 pre = precio_de(j)
             except Exception:  # noqa: BLE001
                 pre = None
+        usados.add(e["id"])
         j["tb"] = {"evento": f"{e['local']} vs. {e['visita']}", "torneo": e.get("torneo", ""), "act": doc.get("generado"),
                    "ref": "motor" if j.get("deporte") == "LVBP" else "Pinnacle", "op": opciones(j, e, inv, pre)}
         n += 1
+    if guardar and usados:
+        # se guardan solo los eventos de juegos del análisis (la cartelera completa pesa ~0,5 MB por corrida)
+        with open(SALIDA, "w", encoding="utf-8") as f:
+            json.dump(dict(doc, eventos=[e for e in evs if e["id"] in usados]), f, ensure_ascii=False, separators=(",", ":"))
     return n
 
 

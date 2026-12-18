@@ -164,6 +164,9 @@ def candidatos(ahora):
             o = triunfobet.para_pick(gm.get(c["juego"]), c.get("meta"))
             if o:
                 c["tb"] = {k: o.get(k) for k in ("apuesta", "cuota", "ev", "cmp", "linea", "misma_linea")}
+                if c["tipo"] == "viento":   # la ventaja del viento es la de la baja con viento, no la de Pinnacle
+                    c["tb"]["ev"] = round(P_VIENTO * o["cuota"] - 1, 4) if o["misma_linea"] else None
+                    c["tb"]["cmp"] = "=" if o["misma_linea"] else None
     except Exception as e:  # noqa: BLE001
         print("triunfobet en picks:", type(e).__name__, e)
     return out
