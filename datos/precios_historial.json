@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
@@ -43,12 +43,12 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.6618,
-"clv": 0.0192,
+"p_cierre": 0.6672,
+"clv": 0.0275,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "552b63b2a82982737926242c050629ef|Atalanta BC",
@@ -68,12 +68,12 @@
 "ventaja": 0.0364,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3942,
-"clv": 0.0801,
+"p_cierre": 0.388,
+"clv": 0.0631,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "e37452b3e3fadd50727efd890672c99b|Draw",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "b6df888a4e89e3e431437e7d5bc8c56b|Draw",
@@ -118,12 +118,12 @@
 "ventaja": 0.0332,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T10:45-04:00",
-"p_cierre": 0.2589,
-"clv": 0.0203,
+"p_cierre": 0.26,
+"clv": 0.0247,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "2876473402d898662157c4c2fbf7a033|Draw",
@@ -143,12 +143,12 @@
 "ventaja": 0.0371,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3159,
-"clv": 0.0456,
+"p_cierre": 0.315,
+"clv": 0.0427,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "7856123f02e7647d32815cd008d3967c|US Saint-Omer",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "ee0009f28c6f14f1b2a19ced97417757|Draw",
@@ -193,12 +193,12 @@
 "ventaja": 0.0554,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T07:48-04:00",
-"p_cierre": 0.2513,
-"clv": 0.0555,
+"p_cierre": 0.2544,
+"clv": 0.0685,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "e00b62b544ba4129ded230c9b0070d16|Draw",
@@ -218,12 +218,12 @@
 "ventaja": 0.0381,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.2956,
-"clv": 0.0198,
+"p_cierre": 0.2954,
+"clv": 0.0191,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "403d730a9de8f9a62d749c1d4e85edfa|US Castanet",
@@ -243,12 +243,12 @@
 "ventaja": 0.0502,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.0408,
-"clv": 0.3474,
+"p_cierre": 0.0237,
+"clv": -0.2173,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "eb74f4925b098c7942bba0bcfea08168|Nancy",
@@ -273,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "3332f94bbeefbc2757081b37e8545774|1. FC Kaiserslautern",
@@ -298,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "9b7216840bd754a6b32ad6d557bca8ea|SV Darmstadt 98",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "171aba127aaad3dcbe32a02fc194eb32|Philadelphia Eagles",
@@ -348,7 +348,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
+},
+{
+"id": "c12d606772a0fb6a8391f1fb99b89f91|Real Sociedad",
+"evento": "c12d606772a0fb6a8391f1fb99b89f91",
+"deporte_api": "soccer_spain_la_liga",
+"liga": "España · LaLiga",
+"deporte": "Fútbol",
+"fecha": "2026-12-19",
+"inicio": "2026-12-19T16:00-04:00",
+"partido": "Barcelona vs Real Sociedad",
+"seleccion": "Real Sociedad",
+"clave": "Real Sociedad",
+"cuota": 2200,
+"cuota_dec": 23.024,
+"casa": "Unibet (NL)",
+"p_justa": 0.0463,
+"ventaja": 0.066,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-18T16:48-04:00",
+"p_cierre": 0.0463,
+"clv": 0.066,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7|Sparta Rotterdam",
@@ -368,12 +392,12 @@
 "ventaja": 0.0389,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3775,
-"clv": 0.0381,
+"p_cierre": 0.3772,
+"clv": 0.0373,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "031ed5df797e224f00ff459e454c7013|Villarreal",
@@ -398,7 +422,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "97932228df42d4a81f22f3863058756c|Borussia Dortmund",
@@ -418,12 +442,36 @@
 "ventaja": 0.0323,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T03:06-04:00",
-"p_cierre": 0.2867,
-"clv": -0.0166,
+"p_cierre": 0.2786,
+"clv": -0.0444,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
+},
+{
+"id": "6a21bda9a4928a268d1cf1c325cc4c2e|Draw",
+"evento": "6a21bda9a4928a268d1cf1c325cc4c2e",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-19",
+"inicio": "2026-12-19T13:30-04:00",
+"partido": "Liverpool vs Tottenham Hotspur",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 312,
+"cuota_dec": 4.121,
+"casa": "1xBet",
+"p_justa": 0.253,
+"ventaja": 0.0425,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-18T16:48-04:00",
+"p_cierre": 0.253,
+"clv": 0.0425,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "4637f4f5a05e4894dfe3abf3f9fdfdff|SV Zulte-Waregem",
@@ -443,12 +491,12 @@
 "ventaja": 0.0403,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T07:54-04:00",
-"p_cierre": 0.3303,
-"clv": 0.0404,
+"p_cierre": 0.3377,
+"clv": 0.0638,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "6017e5d5feed92bce2181b86254d5d53|Châteaubriant",
@@ -468,12 +516,12 @@
 "ventaja": 0.0967,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.0884,
-"clv": 0.3263,
+"p_cierre": 0.0902,
+"clv": 0.3533,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "095c19f80bd35e205b1282593ac16f21|Racing Club de France",
@@ -486,19 +534,19 @@
 "partido": "Racing Club de France vs Le Havre",
 "seleccion": "Racing Club de France",
 "clave": "Racing Club de France",
-"cuota": 301,
-"cuota_dec": 4.01,
+"cuota": 338,
+"cuota_dec": 4.38,
 "casa": "1xBet",
-"p_justa": 0.2669,
-"ventaja": 0.0704,
-"tipo": "VALOR PROBADO",
+"p_justa": 0.2415,
+"ventaja": 0.0577,
+"tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.2341,
-"clv": -0.0613,
+"p_cierre": 0.2415,
+"clv": -0.0316,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "095c19f80bd35e205b1282593ac16f21|Le Havre",
@@ -518,12 +566,12 @@
 "ventaja": 0.1244,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-18T07:48-04:00",
-"p_cierre": 0.5518,
-"clv": 0.1202,
+"p_cierre": 0.5418,
+"clv": 0.0999,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "02ace7616ffddd2ba9e6334067f28600|Blackburn Rovers",
@@ -543,12 +591,12 @@
 "ventaja": 0.126,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.1791,
-"clv": 0.03,
+"p_cierre": 0.1746,
+"clv": 0.0041,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "716a71781cfd2a2fe8c573ce066ec64a|Stoke City",
@@ -573,7 +621,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "44106665948f3a384bbf2a244d2eef7a|Wrexham AFC",
@@ -593,12 +641,12 @@
 "ventaja": 0.0419,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.4064,
-"clv": -0.0124,
+"p_cierre": 0.4099,
+"clv": -0.0039,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "d0a5ab1f9ad5c127ad57e33f522d59bc|Mansfield Town",
@@ -623,7 +671,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "c2d02cf9298ecd38b3a1cb65e0363ec8|Levadiakos",
@@ -648,7 +696,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "071f9e0e91b0a046d4ea64ceb0634310|Hull City",
@@ -668,12 +716,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-18T12:29-04:00",
-"p_cierre": 0.0894,
-"clv": 0.0733,
+"p_cierre": 0.0782,
+"clv": -0.0611,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "642cc1cc4af12fd1c035d2032fb9e56b|FC Limonest",
@@ -693,12 +741,12 @@
 "ventaja": 0.0469,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.2201,
-"clv": 0.0455,
+"p_cierre": 0.2204,
+"clv": 0.0469,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "07ca7499be5410330e97fdfe8c1006fe|Saint-Pryvé Saint-Hilaire",
@@ -718,12 +766,12 @@
 "ventaja": 0.1013,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.196,
-"clv": 0.1213,
+"p_cierre": 0.1985,
+"clv": 0.1356,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "5bafa1b758a20126ef088dbf3846ab74|Thaon",
@@ -748,7 +796,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
+},
+{
+"id": "3add2b0849d274730c90f9efa0dbbfcb|SAS Épinal",
+"evento": "3add2b0849d274730c90f9efa0dbbfcb",
+"deporte_api": "soccer_france_coupe_de_france",
+"liga": "Francia · Coupe de France",
+"deporte": "Fútbol",
+"fecha": "2026-12-19",
+"inicio": "2026-12-19T10:30-04:00",
+"partido": "FC Chambly Oise vs SAS Épinal",
+"seleccion": "SAS Épinal",
+"clave": "SAS Épinal",
+"cuota": 295,
+"cuota_dec": 3.95,
+"casa": "Unibet (SE)",
+"p_justa": 0.2626,
+"ventaja": 0.0373,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-18T16:48-04:00",
+"p_cierre": 0.2626,
+"clv": 0.0373,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "4e063d889e9d5d8bc623315204500961|Real Racing Club de Santander",
@@ -768,12 +840,12 @@
 "ventaja": 0.0618,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-18T03:06-04:00",
-"p_cierre": 0.1628,
-"clv": -0.0294,
+"p_cierre": 0.165,
+"clv": -0.0163,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "37e3874f7b3ccd942fd61504dbc7c6aa|Draw",
@@ -798,7 +870,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "981c806c81bee58c0b0f6ee7fa041e1a|Les Ulis",
@@ -818,12 +890,12 @@
 "ventaja": 0.0396,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T07:48-04:00",
-"p_cierre": 0.3464,
-"clv": 0.1847,
+"p_cierre": 0.3483,
+"clv": 0.1912,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "48d2b1af534ebfc20c250fda88abd2dd|Tokyo Verdy",
@@ -843,12 +915,12 @@
 "ventaja": 0.042,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-16T06:29-04:00",
-"p_cierre": 0.161,
-"clv": 0.0866,
+"p_cierre": 0.1876,
+"clv": 0.2661,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "c3c8b5c72e53fb3d2c14c80f663a40d7|JEF United Chiba",
@@ -868,12 +940,12 @@
 "ventaja": 0.0431,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-15T00:54-04:00",
-"p_cierre": 0.3745,
-"clv": 0.0299,
+"p_cierre": 0.3821,
+"clv": 0.0508,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "d635602acc416b9ef25bd0c0fa032440|Milwaukee Bucks",
@@ -893,12 +965,36 @@
 "ventaja": 0.0316,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T10:45-04:00",
-"p_cierre": 0.3141,
-"clv": 0.0145,
+"p_cierre": 0.3146,
+"clv": 0.0162,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T13:00-04:00"
+"foto_cierre": "2026-12-18T16:48-04:00"
+},
+{
+"id": "23950bc108c9b904ab75e600724a82b9|Los Angeles Lakers",
+"evento": "23950bc108c9b904ab75e600724a82b9",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2026-12-18",
+"inicio": "2026-12-18T21:10-04:00",
+"partido": "Minnesota Timberwolves vs Los Angeles Lakers",
+"seleccion": "Los Angeles Lakers",
+"clave": "Los Angeles Lakers",
+"cuota": 114,
+"cuota_dec": 2.14,
+"casa": "MyBookie.ag",
+"p_justa": 0.4973,
+"ventaja": 0.0643,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-18T16:48-04:00",
+"p_cierre": 0.4973,
+"clv": 0.0643,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "3cecb31c2f804bcfeccaa6922b5fee91|Toronto Raptors",
@@ -918,11 +1014,12 @@
 "ventaja": 0.0692,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-18T13:00-04:00",
-"p_cierre": 0.4973,
-"clv": 0.0692,
+"p_cierre": 0.4326,
+"clv": -0.0699,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-18T16:48-04:00"
 },
 {
 "id": "96cbc54c1ea6c6e96fbd93cfab86b736|Sheffield United",
@@ -1144,9 +1241,9 @@
 "detectado": "2026-12-17T10:51-04:00",
 "p_cierre": 0.4235,
 "clv": -0.0598,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-6",
+"unidades": 1.22,
 "foto_cierre": "2026-12-18T13:00-04:00"
 },
 {
@@ -1169,9 +1266,9 @@
 "detectado": "2026-12-18T12:56-04:00",
 "p_cierre": 0.3359,
 "clv": 0.0581,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-6",
+"unidades": -1.0,
 "foto_cierre": "2026-12-18T13:00-04:00"
 },
 {
@@ -1194,9 +1291,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.182,
 "clv": 0.0212,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
@@ -1219,9 +1316,9 @@
 "detectado": "2026-12-17T16:20-04:00",
 "p_cierre": 0.3631,
 "clv": -0.0124,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
