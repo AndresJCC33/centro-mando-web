@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "e37452b3e3fadd50727efd890672c99b|Draw",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "7856123f02e7647d32815cd008d3967c|US Saint-Omer",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "ee0009f28c6f14f1b2a19ced97417757|Draw",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "403d730a9de8f9a62d749c1d4e85edfa|US Castanet",
@@ -248,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "eb74f4925b098c7942bba0bcfea08168|Nancy",
@@ -273,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "3332f94bbeefbc2757081b37e8545774|1. FC Kaiserslautern",
@@ -298,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "9b7216840bd754a6b32ad6d557bca8ea|SV Darmstadt 98",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "171aba127aaad3dcbe32a02fc194eb32|Philadelphia Eagles",
@@ -473,7 +473,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "095c19f80bd35e205b1282593ac16f21|Racing Club de France",
@@ -498,7 +498,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "095c19f80bd35e205b1282593ac16f21|Le Havre",
@@ -523,7 +523,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "02ace7616ffddd2ba9e6334067f28600|Blackburn Rovers",
@@ -697,7 +697,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "07ca7499be5410330e97fdfe8c1006fe|Saint-Pryvé Saint-Hilaire",
@@ -722,7 +722,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "5bafa1b758a20126ef088dbf3846ab74|Thaon",
@@ -747,7 +747,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "4e063d889e9d5d8bc623315204500961|Real Racing Club de Santander",
@@ -822,7 +822,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "48d2b1af534ebfc20c250fda88abd2dd|Tokyo Verdy",
@@ -972,7 +972,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "13d45bffdf3c58f1504d344e68d2a919|FC Versailles",
@@ -992,12 +992,12 @@
 "ventaja": 0.0377,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3231,
-"clv": 0.0985,
+"p_cierre": 0.3218,
+"clv": 0.0941,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "5bc94b00c11fbbbb4bb7bc8e4f17685c|Aviron Bayonnais FC",
@@ -1022,7 +1022,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "7f4c635944895fdc54597b4189201364|Lorient",
@@ -1047,7 +1047,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "026080c40e97796947786400a5843ec9|Werder Bremen",
@@ -1117,12 +1117,36 @@
 "ventaja": 0.0447,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-17T10:51-04:00",
-"p_cierre": 0.4525,
-"clv": 0.0046,
+"p_cierre": 0.4235,
+"clv": -0.0598,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
+},
+{
+"id": "a59c135ff20f24b122d68dc19653f8b5|Frosinone",
+"evento": "a59c135ff20f24b122d68dc19653f8b5",
+"deporte_api": "soccer_italy_serie_a",
+"liga": "Italia · Serie A",
+"deporte": "Fútbol",
+"fecha": "2026-12-18",
+"inicio": "2026-12-18T13:30-04:00",
+"partido": "Frosinone vs Lazio",
+"seleccion": "Frosinone",
+"clave": "Frosinone",
+"cuota": 215,
+"cuota_dec": 3.15,
+"casa": "Unibet (SE)",
+"p_justa": 0.3359,
+"ventaja": 0.058,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-18T12:56-04:00",
+"p_cierre": 0.3359,
+"clv": 0.058,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "81124b51924f3c37645c39f801e4c687|FC Rouen",
@@ -1142,12 +1166,12 @@
 "ventaja": 0.0402,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.1896,
-"clv": 0.0638,
+"p_cierre": 0.182,
+"clv": 0.0212,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "cf8deff15fa1c82529ac3ea26c0a79cc|Nîmes Olympique",
@@ -1167,12 +1191,12 @@
 "ventaja": 0.0757,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T16:20-04:00",
-"p_cierre": 0.3618,
-"clv": -0.0159,
+"p_cierre": 0.3631,
+"clv": -0.0124,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T12:29-04:00"
+"foto_cierre": "2026-12-18T12:56-04:00"
 },
 {
 "id": "1dd29cca19d34e7c3ce46c2f17be593f|Atlanta Hawks",
