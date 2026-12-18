@@ -18,12 +18,12 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.672,
-"clv": 0.0349,
+"p_cierre": 0.6618,
+"clv": 0.0192,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T19:03-04:00"
+"foto_cierre": "2026-12-17T21:01-04:00"
 },
 {
 "id": "552b63b2a82982737926242c050629ef|Atalanta BC",
@@ -174,6 +174,30 @@
 "marcador": "",
 "unidades": null,
 "foto_cierre": "2026-12-17T19:03-04:00"
+},
+{
+"id": "171aba127aaad3dcbe32a02fc194eb32|Philadelphia Eagles",
+"evento": "171aba127aaad3dcbe32a02fc194eb32",
+"deporte_api": "americanfootball_nfl",
+"liga": "NFL",
+"deporte": "NFL",
+"fecha": "2026-12-19",
+"inicio": "2026-12-19T18:00-04:00",
+"partido": "Philadelphia Eagles vs Seattle Seahawks",
+"seleccion": "Philadelphia Eagles",
+"clave": "Philadelphia Eagles",
+"cuota": 575,
+"cuota_dec": 6.752,
+"casa": "Unibet (SE)",
+"p_justa": 0.1563,
+"ventaja": 0.0553,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-17T21:01-04:00",
+"p_cierre": 0.1563,
+"clv": 0.0553,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7|Sparta Rotterdam",
@@ -741,12 +765,12 @@
 "ventaja": 0.0338,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3752,
-"clv": 0.0318,
+"p_cierre": 0.3855,
+"clv": 0.0601,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T19:03-04:00"
+"foto_cierre": "2026-12-17T21:01-04:00"
 },
 {
 "id": "790af233087803c297861901ffa271d7|Los Angeles Chargers",
@@ -766,12 +790,12 @@
 "ventaja": 0.0447,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T10:51-04:00",
-"p_cierre": 0.1783,
-"clv": 0.2033,
+"p_cierre": 0.205,
+"clv": 0.3835,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-17T19:03-04:00"
+"foto_cierre": "2026-12-17T21:01-04:00"
 },
 {
 "id": "3c1656f648edd2a10ed8707c55655af2|Sint Truiden",
