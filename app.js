@@ -1231,7 +1231,7 @@
     q.append(el('h4', '', '¿Quién gana?'));
     for (const f of g.fuentes) {
       const fila = el('div', 'an-fila' + (f.n === 'FINAL' ? ' final' : ''));
-      fila.append(el('span', 'an-et', f.n === 'Mercado (TriunfoBet)' ? 'TriunfoBet' : f.n));
+      fila.append(el('span', 'an-et', f.n === 'Mercado (TriunfoBet)' ? 'TriunfoBet' : f.n === 'Mercado (≈ por hándicap)' ? 'Mercado ≈' : f.n));
       const partes = f.p.length === 3
         ? [[f.p[0], C_LOC, `${pct0(f.p[0])}`], [f.p[1], C_EMP, `E ${pct0(f.p[1])}`], [f.p[2], C_VIS, `${pct0(f.p[2])}`]]
         : [[f.p[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(f.p[0])}`], [1 - f.p[0], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(1 - f.p[0])}`]];

@@ -1199,6 +1199,9 @@ def opciones_pinnacle(dep, p, MARG, TOT, l, v, pm_ml=None, sin_motor=False):
     return ap, mercados
 
 
+SD_MARGEN = {"NCAAB": 11.0, "NBA": 12.0, "NFL": 13.5, "NCAAF": 15.5}   # desviación típica del margen final (puntos)
+
+
 def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuerdo, datos, extra=()):
     if dep == "NBA":
         try:
@@ -1234,6 +1237,17 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
     fav, pf = (p["local"], pfin) if pfin >= 0.5 else (p["visita"], 1 - pfin)
     fuentes = ([{"n": "Mercado", "p": [round(pk, 4)]}] if pk is not None else []) + \
               [{"n": n, "p": [round(x, 4)]} for n, x in motores] + [{"n": "FINAL", "p": [round(pfin, 4)]}]
+    # 18-dic: en paliza anunciada (hándicap de 15 o más) Pinnacle no publica ganador; se estima desde su hándicap
+    # (margen normal con la desviación típica del deporte). Solo se muestra: no cambia FINAL ni da picks de ganador.
+    if pk is None and dep in SD_MARGEN:
+        try:
+            xh = (_precio_de(dep, p) or {}).get("hcp") or {}
+            if xh.get("linea") is not None and xh.get("p_local") is not None and 0.01 < xh["p_local"] < 0.99:
+                sd = SD_MARGEN[dep]
+                mu = -float(xh["linea"]) + sd * float(norm.ppf(xh["p_local"]))
+                fuentes.insert(0, {"n": "Mercado (≈ por hándicap)", "p": [round(float(norm.cdf(mu / sd)), 4)]})
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"mercado por hándicap {dep} {p.get('local')}: {type(e).__name__}")
     ml, tm = float(np.mean(MARG)), float(np.mean(TOT))
     pl_, pv_ = (tm + ml) / 2, (tm - ml) / 2
     t = {"linea": lt, "over": round(float((TOT > lt).mean()), 4), "under": round(float((TOT < lt).mean()), 4)} if lt else {}
