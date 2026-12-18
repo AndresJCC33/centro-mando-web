@@ -1922,7 +1922,7 @@
         const nomL = (k3) => ({ l: x.local, v: x.visita, e: 'empate' })[k3];
         const ok = (b) => (b ? '✓' : '✗');
         const ls = [];
-        if (qa.mer != null) ls.push(`${ok(qa.mer)} Pinnacle: ${nomL(favDe(x, x.pm))}`);
+        if (qa.mer != null) ls.push(`${ok(qa.mer)} ${x.deporte === 'LVBP' ? 'TriunfoBet' : 'Pinnacle'}: ${nomL(favDe(x, x.pm))}`);
         if (qa.mot != null) ls.push(`${ok(qa.mot)} Motor: ${nomL(favDe(x, mp))}`);
         if (qa.tot != null) ls.push(`${ok(qa.tot)} Total según el motor: ${qa.totDijo}`);
         if (qa.hcp != null) ls.push(`${ok(qa.hcp)} Hándicap según el motor: ${qa.hcpDijo}`);
