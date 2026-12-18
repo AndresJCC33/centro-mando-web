@@ -127,6 +127,19 @@ def candidatos(ahora):
                     pq.append(f"{g['deporte']} en prueba: hasta ahora sus picks no mostraron ventaja; se registra sin aviso y se sigue midiendo.")
                 out.append(dict(base, id=f"{g['id']}|{o['apuesta']}" + ("|oro" if cat == "oro" else ""), cat=cat, tipo="precio",
                                 apuesta=o["apuesta"], casa=o.get("casa"), cuota=c, p=o["p"], ev=ev, meta=m, por_que=pq, v=2))
+        # ---- LVBP contra TriunfoBet (18-dic, en prueba): sin Pinnacle, el valor es la probabilidad del motor contra la
+        # cuota de TriunfoBet. Mismas reglas del CTF (3-15 %, cuota 1.70-4.00); informativo y sin aviso hasta medirlo.
+        if g["deporte"] == "LVBP":
+            for o in (g.get("tb") or {}).get("op") or []:
+                c, ev = o.get("cuota"), o.get("ev")
+                if o["m"] not in ("ml", "tot") or ev is None or o.get("cmp") != "=" or not (EV_MIN <= ev <= EV_MAX_CTF) or not (C_MIN <= c <= C_MAX):
+                    continue
+                p = round((1 + ev) / c, 4)
+                meta = {"m": o["m"], "lado": o["lado"]} if o["m"] == "ml" else {"m": "tot", "lado": o["lado"], "linea": o["linea"]}
+                out.append(dict(base, id=f"{g['id']}|{o['apuesta']}|tb", cat="prueba", tipo="precio", apuesta=o["apuesta"],
+                                casa="TriunfoBet", cuota=c, p=p, ev=ev, meta=meta, v=2,
+                                por_que=[f"TriunfoBet paga {c:.2f}; el motor LVBP le da {p:.0%} (justa {1 / p:.2f}): {ev:+.1%} de valor.",
+                                         "LVBP en prueba: no hay precio de Pinnacle, así que el valor es contra el motor. Se registra sin aviso y se mide."]))
         # ---- viento (NFL)
         cl = CL.get(f"{g['deporte']}|{g['local']}|{g['visita']}|{g['inicio'][:10]}")
         lt = (g.get("total") or {}).get("linea")
@@ -252,6 +265,13 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
         return "el pronóstico de viento salió del rango de 10 a 19 mph, o el estadio no está abierto"
     if h.get("juego") in choque:
         return "el viento y el precio se contradicen en el total: no se da ninguno"
+    if h.get("casa") == "TriunfoBet":   # LVBP en prueba
+        o = next((o for o in (g.get("tb") or {}).get("op") or [] if o.get("apuesta") == h["apuesta"]), None)
+        if not o:
+            return f"TriunfoBet ya no ofrece «{h['apuesta']}»"
+        if o.get("ev") is not None and o["ev"] < EV_MIN:
+            return f"TriunfoBet paga {o['cuota']:.2f} y el valor según el motor quedó en {o['ev']:+.1%} (pide 3 %)"
+        return "la cuota de TriunfoBet salió del rango de 1.70 a 4.00 o el valor pasó de 15 %"
     o = next((o for o in g.get("valor") or [] if o.get("apuesta") == h["apuesta"]), None)
     if not o:
         return f"ninguna casa ofrece ya «{h['apuesta']}» con la misma línea que Pinnacle"
@@ -339,6 +359,8 @@ def correr(ahora=None):
                 h["por_que"] = c["por_que"] + [f"Apareció con la línea en {h['meta']['linea']:g}; ahora está en {c['meta']['linea']:g}. El récord cuenta {h['meta']['linea']:g}."]
         else:
             hist[c["id"]] = dict(c, primero=ult, ultimo=ult, estado="vivo", resultado="PENDIENTE")
+            if c.get("tb"):
+                hist[c["id"]]["tb_primero"] = dict(c["tb"], t=t)   # TriunfoBet al aparecer (para comparar con su cierre)
         # aviso al teléfono (ntfy) la primera vez que sale un Pick dorado o un Pick CTF
         hh = hist[c["id"]]
         if hh.get("cat") in ("oro", "dale") and not hh.get("avisado") and hh.get("estado") == "vivo":

@@ -285,6 +285,70 @@ def lectura(j):
     return out
 
 
+# ---------------------------------------------------------------- LVBP: el mercado de TriunfoBet (18-dic)
+def lvbp_triunfobet(ahora, hoy, fotos, previos, avisos):
+    """La LVBP no está en ESPN ni en The Odds API: su mercado sale de TriunfoBet (cuotas públicas, solo lectura).
+    Cada corrida (cada 30 min) guarda una foto; la «apertura» es la primera foto nuestra del día (TriunfoBet publica la
+    LVBP el mismo día). Devuelve entradas con la misma forma que las de ESPN, así la página las lee igual."""
+    import triunfobet as TB
+    try:
+        analisis = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
+    except (OSError, ValueError, KeyError):
+        return []
+    lv = [g for g in analisis if g["deporte"] == "LVBP"]
+    if not lv:
+        return []
+    try:
+        evs = TB.bajar(guardar=False, deportes=(76,)).get("eventos") or []
+    except Exception as e:  # noqa: BLE001
+        avisos.append(f"TriunfoBet LVBP: {type(e).__name__}")
+        evs = []
+    out = []
+    for g in lv:
+        ini = datetime.fromisoformat(g["inicio"])
+        if (ini.astimezone(CARACAS).date() - hoy).days > 1 or ini < ahora - timedelta(hours=5):
+            continue
+        e, inv = TB.buscar(g, evs)
+        clave = f"tb|{g['local']}|{g['visita']}|{g['inicio'][:10]}"
+        if not e or not e.get("ml"):
+            v = previos.get(clave)   # ya empezó (TriunfoBet lo quita): queda como estaba justo antes
+            if v and ini <= ahora:
+                out.append(dict(v, estado="in", congelado=True))
+            continue
+        a, _, b = e["ml"]
+        cl, cv = (b, a) if inv else (a, b)
+        pl = round(sin_margen([cl, cv])[0], 4)
+        t0 = (e.get("tot") or [{}])[0]
+        tot, po = t0.get("linea"), None
+        if tot is not None and t0.get("o") and t0.get("u"):
+            po = round(sin_margen([t0["o"], t0["u"]])[0], 4)
+        fs = fotos.setdefault(clave, {"inicio": ini.astimezone(timezone.utc).isoformat(timespec="minutes"), "f": []})
+        fs["f"].append([ahora.isoformat(timespec="minutes"), pl, None, tot, po, cl, cv])
+        fs["f"] = fs["f"][-60:]
+        f0 = fs["f"][0]
+        j = {"id": clave, "deporte": "LVBP", "liga": "LVBP", "inicio": g["inicio"], "estado": "pre",
+             "local": g["local"], "visita": g["visita"], "n_local": g["local"], "n_visita": g["visita"],
+             "casa": "TriunfoBet", "apertura_propia": f0[0],
+             "p0": {"l": f0[1], "v": round(1 - f0[1], 4)}, "p": {"l": pl, "v": round(1 - pl, 4)},
+             "hcp0": None, "hcp": None, "tot0": f0[3], "tot": tot, "po0": f0[4] if len(f0) > 4 else None, "po": po,
+             "ml0": f0[5:7] if len(f0) > 6 else None, "ml": [cl, cv],
+             "serie": [x[1] for x in fs["f"]]}
+        atras = [x for x in fs["f"] if datetime.fromisoformat(x[0]) <= ahora - timedelta(hours=RECIENTE_H)]
+        if atras:
+            j["d3h"] = round(pl - atras[-1][1], 4)
+        if len(fs["f"]) < 2:   # una sola foto: todavía no hay movimiento que medir
+            j.update(p0=None, tot0=None, po0=None, ml0=None)
+        j.update(lectura(j))
+        # misma línea de total pero el precio del over se movió 3 puntos o más: también es movimiento del total
+        if j.get("total") is None and j.get("po0") is not None and j.get("po") is not None and j["tot0"] == j["tot"]:
+            dpo = j["po"] - j["po0"]
+            if abs(dpo) >= 0.03:
+                j["total"] = "sube" if dpo > 0 else "baja"
+        j["reciente"] = bool(j.get("d3h") is not None and abs(j["d3h"]) >= RECIENTE_P)
+        out.append(j)
+    return out
+
+
 # Escudos que ESPN no tiene (LVBP): TheSportsDB, liga 5112 (Liga Venezolana de Béisbol Profesional)
 SPORTSDB = {"LVBP": "5112"}
 # ESPN solo da un icono genérico para la NCAA, que en fondo oscuro no se ve: se usa el de TheSportsDB (se comprueba que sea NCAA)
@@ -466,6 +530,10 @@ def correr():
                                         "inicio": j["inicio"], "ruta": ruta, "tl": j["tl"], "tv": j["tv"]}
                 j["ruta"] = ruta
                 juegos.append(j)
+    try:
+        juegos += lvbp_triunfobet(ahora, hoy, fotos, previos, avisos)
+    except Exception as e:  # noqa: BLE001
+        avisos.append(f"LVBP TriunfoBet: {type(e).__name__}: {e}")
     # fotos de juegos viejos fuera
     fotos = {k: v for k, v in fotos.items()
              if datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > ahora - timedelta(days=2)}

@@ -869,7 +869,11 @@
   const nomLado = (j, k) => (k === 'l' ? (j.n_local || j.local) : k === 'v' ? (j.n_visita || j.visita) : 'el empate');
   const signoN = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + nf(1).format(Math.abs(x)).replace(',0', '');
   const hcpTxt = (h) => (h == null ? '—' : h === 0 ? 'pick' : signoN(h));
+  const hhmm = (iso) => new Date(iso).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Caracas' });
   const titularMercado = (j) => {
+    if (j.apertura_propia && !j.p0) return `Primera foto de TriunfoBet a las ${hhmm(j.apertura_propia)}: el movimiento se mide desde ahí`;
+    if (j.apertura_propia && j.hacia && j.dp >= 0.015) return `El mercado se fue con ${nomLado(j, j.hacia)} (+${Math.round(j.dp * 100)} pts desde las ${hhmm(j.apertura_propia)})`;
+    if (j.apertura_propia) return `Mercado quieto desde las ${hhmm(j.apertura_propia)}${j.total ? ` · el total ${j.total}` : ''}`;
     if (j.hacia && j.dp >= 0.015) return `El mercado se fue con ${nomLado(j, j.hacia)} (+${Math.round(j.dp * 100)} pts desde la apertura)`;
     if (j.hacia && j.dhcp) return `El mercado se fue con ${nomLado(j, j.hacia)}`;
     if (j.p0) return 'Mercado quieto: casi no se ha movido desde la apertura';
@@ -916,9 +920,18 @@
     }
     if (j.tot != null) {
       const li = el('li');
-      li.append(el('span', '', 'Total'), el('span', 'n', j.tot0 != null && j.tot0 !== j.tot ? `${j.tot0} → ${j.tot}` : String(j.tot)),
+      const over = j.po != null ? ` · alta ${j.po0 != null && j.tot0 === j.tot ? pct0(j.po0) + ' → ' : ''}${pct0(j.po)}` : '';
+      li.append(el('span', '', 'Total'), el('span', 'n', (j.tot0 != null && j.tot0 !== j.tot ? `${j.tot0} → ${j.tot}` : String(j.tot)) + over),
         el('span', 'n ' + (j.total || ''), j.total === 'sube' ? '↑' : j.total === 'baja' ? '↓' : '='));
       ul.append(li);
+    }
+    if (j.ml) {   // LVBP: las cuotas de TriunfoBet, de la primera foto a ahora
+      const am = (d) => (d >= 2 ? `+${Math.round((d - 1) * 100)}` : `-${Math.round(100 / (d - 1))}`);
+      for (const [k, i] of [['l', 0], ['v', 1]]) {
+        const li = el('li');
+        li.append(el('span', '', `Cuota ${nomLado(j, k)}`), el('span', 'n', j.ml0 && j.ml0[i] !== j.ml[i] ? `${am(j.ml0[i])} → ${am(j.ml[i])}` : am(j.ml[i])), el('span', 'n', ''));
+        ul.append(li);
+      }
     }
     b.append(ul);
     const notas = [];
@@ -928,6 +941,7 @@
       const c = mercadoConPick(g, j);
       if (c) notas.push(c === 'a favor' ? `El mercado va a favor del pick (${g.mejor.apuesta}): buena señal.` : `Ojo: el mercado va en contra del pick (${g.mejor.apuesta}).`);
     }
+    if (j.apertura_propia) notas.push('TriunfoBet publica la LVBP el mismo día: la «apertura» es nuestra primera foto (cada 30 min), sin su margen.');
     for (const n of notas) b.append(el('p', 'mk-nota', n));
     b.append(el('p', 'an-ley', `Líneas de ${j.casa || 'DraftKings'}`));
     return b;
@@ -1900,6 +1914,8 @@
       for (const h of pdDe[x.id] || []) {
         const fr = fotoRec(h);
         det.append(el('p', 'mh-extra fuerte', `${NOM_CAT[catDe(h)] || h.cat} (${TIPO_PD[h.tipo].toLowerCase()}): ${h.apuesta} a ${fr.cuota.toFixed(2)} en ${h.casa} · prob. ${pct0(fr.p)} · valor ${F.pcts(fr.ev)}${h.unidades != null ? ` · ${F.u(h.unidades)} u` : ''}`));
+        // TriunfoBet: la cuota al aparecer el pick y la última antes del juego (desde el 18-dic)
+        if (h.tb_primero && h.tb && h.casa !== 'TriunfoBet') det.append(el('p', 'mh-extra', `TriunfoBet: ${h.tb_primero.cuota.toFixed(2)} al aparecer → ${h.tb.cuota.toFixed(2)} al final${h.tb.misma_linea === false ? ` (${h.tb.apuesta})` : ''}`));
       }
       if (qa) {
         const mp = motorP(x);
@@ -2606,7 +2622,7 @@
   };
 
   // ---------------------------------------------------------------- Pestaña Mercado
-  const UMBRAL_TOT = { NBA: 3, NCAAB: 3, NFL: 2, NCAAF: 2.5, NHL: 0.5, 'Fútbol': 0.5 };
+  const UMBRAL_TOT = { NBA: 3, NCAAB: 3, NFL: 2, NCAAF: 2.5, NHL: 0.5, 'Fútbol': 0.5, LVBP: 1 };
   const juegoMK = (j) => (JA && JA.juegos || []).find((x) => x.local === (j.n_local || j.local) && x.visita === (j.n_visita || j.visita)) || null;
   const pickDe = (g) => {
     if (!g) return null;
@@ -2648,9 +2664,9 @@
     const ahora = new Date();
     const xs0 = MK.juegos.filter((j) => (dep === 'Todos' || j.deporte === dep) && new Date(j.inicio) > ahora);
     // en la cuenta del filtro entra lo que se lista (lo que se movió), no todos los juegos
-    anotar('mercado', xs0.filter((j) => (j.fuerte && j.hacia) || j.reciente || (j.dtot && Math.abs(j.dtot) >= (UMBRAL_TOT[j.deporte] || 99))));
+    anotar('mercado', xs0.filter((j) => (j.fuerte && j.hacia) || j.reciente || (j.dtot && Math.abs(j.dtot) >= (UMBRAL_TOT[j.deporte] || 99)) || (j.apertura_propia && j.total && j.po0 != null)));
     const xs = xs0.filter((j) => pasaF(j));
-    notaPlegada('#mk-nota', `${actTxt(MK.generado)} · líneas de DraftKings`, '');
+    notaPlegada('#mk-nota', `${actTxt(MK.generado)} · líneas de DraftKings; LVBP de TriunfoBet`, '');
     const seccion = (titulo, nota, lista, detalle) => {
       if (!lista.length) return;
       caja.append(el('h3', 'pk-tit', `${titulo} · ${lista.length}`));
@@ -2666,9 +2682,12 @@
     const ahoraMov = xs.filter((j) => j.reciente).sort((a, b) => Math.abs(b.d3h) - Math.abs(a.d3h));
     seccion('Se está moviendo ahora', '2 puntos o más en las últimas 3 horas.', ahoraMov,
       (j) => `${Math.round(Math.abs(j.d3h) * 100)} pts hacia ${j.d3h > 0 ? nomLado(j, 'l') : nomLado(j, 'v')} en 3 horas`);
-    const tots = xs.filter((j) => j.dtot && Math.abs(j.dtot) >= (UMBRAL_TOT[j.deporte] || 99)).sort((a, b) => Math.abs(b.dtot) - Math.abs(a.dtot));
+    // LVBP (TriunfoBet): también cuenta que la línea siga igual pero el precio de la alta se mueva 3 puntos o más
+    const totPrecio = (j) => j.apertura_propia && j.total && !j.dtot && j.po0 != null && j.po != null;
+    const tots = xs.filter((j) => (j.dtot && Math.abs(j.dtot) >= (UMBRAL_TOT[j.deporte] || 99)) || totPrecio(j))
+      .sort((a, b) => Math.abs(b.dtot || 0) - Math.abs(a.dtot || 0));
     seccion('Totales que se movieron', '', tots,
-      (j) => `Total ${j.tot0} → ${j.tot} (${j.dtot > 0 ? 'sube' : 'baja'} ${Math.abs(j.dtot)})`);
+      (j) => (totPrecio(j) ? `Total ${j.tot}: la alta pasó de ${pct0(j.po0)} a ${pct0(j.po)}` : `Total ${j.tot0} → ${j.tot} (${j.dtot > 0 ? 'sube' : 'baja'} ${Math.abs(j.dtot)})`));
     if (!fuertes.length && !ahoraMov.length && !tots.length) {
       if ((CUENTAS.mercado || []).length) vacioFiltro(caja, `Nada se movió con fuerza${conFiltro()}.`, xs0.filter((j) => (j.fuerte && j.hacia) || j.reciente));
       else caja.append(el('p', 'vacio', 'Nada se ha movido con fuerza en los juegos de hoy y mañana de este deporte.'));
@@ -2752,7 +2771,7 @@
     c.append(pt);
     c.append(el('div', 'pk-sel', x.apuesta));
     c.append(cifrasPick(x.cuota, x.casa, x.p, x.ev, x.cat === 'oro' ? 0.06 : 0.03));
-    if (x.tipo !== 'jugador') c.append(lineaTB(x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta)));
+    if (x.tipo !== 'jugador' && x.casa !== 'TriunfoBet') c.append(lineaTB(x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta)));
     c.append(el('p', 'pk-espera', esperado(x.p)));
     const pq = x.por_que || [];
     const al = pq.filter(esAlerta);
@@ -2869,7 +2888,7 @@
       const ci = $('#pk-info');
       ci.replaceChildren();
       const grupos = [['Batacazo', 'cuota de más de 4.00', bata, 'bata'], ['Props', 'jugadores, líneas de DraftKings', prop, 'prop'],
-        ['En prueba', 'NCAAB: con valor, sin ventaja demostrada todavía', prueba, 'prueba']].map(([t, sub, xs, k]) => [t, sub, xs.filter((x) => pasaF(x)), k]).filter(([, , xs]) => xs.length);
+        ['En prueba', 'NCAAB, y LVBP contra TriunfoBet: con valor, sin ventaja demostrada todavía', prueba, 'prueba']].map(([t, sub, xs, k]) => [t, sub, xs.filter((x) => pasaF(x)), k]).filter(([, , xs]) => xs.length);
       if (grupos.length) {
         ci.append(el('h2', 'pk-tit pk-info-tit', 'Informativos'));
         ci.append(el('p', 'pk-sub pk-info-sub', 'No se apuestan: se muestran y se miden.'));

@@ -93,10 +93,12 @@ def _mercados(ev, mk, od, dep):
     return r
 
 
-def bajar():
+def bajar(guardar=True, deportes=None):
     ahora = datetime.now(timezone.utc)
     eventos, resumen = [], {}
     for sid, (dep, horas) in DEPORTES.items():
+        if deportes and sid not in deportes:
+            continue
         try:
             d = _j(f"{API}/GetEvents?{Q}&eventCount=0&sportId={sid}&period=0")
         except Exception as e:  # noqa: BLE001
@@ -134,7 +136,7 @@ def bajar():
         resumen[dep] = n
     doc = {"generado": datetime.now(timezone(timedelta(hours=-4))).isoformat(timespec="minutes"),
            "fuente": "TriunfoBet (Altenar, cuotas públicas)", "resumen": resumen, "eventos": eventos}
-    if eventos:
+    if eventos and guardar:
         with open(SALIDA, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     return doc
@@ -334,6 +336,18 @@ def opciones(j, e, inv, pre=None):
     return ops
 
 
+def sin_margen2(a, b):
+    """Probabilidad justa de dos lados por el método de potencia (como en Precios y Mercado)."""
+    x, y = 1 / a, 1 / b
+    if x + y <= 1:
+        return x / (x + y)
+    lo, hi = 1.0, 10.0
+    for _ in range(60):
+        k = (lo + hi) / 2
+        lo, hi = (k, hi) if x ** k + y ** k > 1 else (lo, k)
+    return x ** k
+
+
 def anotar(juegos, doc=None, precio_de=None, guardar=False):
     """Pone j['tb'] en cada juego que está en TriunfoBet. precio_de(j) → el partido de Pinnacle en precios.json (o
     None). Devuelve cuántos."""
@@ -356,6 +370,13 @@ def anotar(juegos, doc=None, precio_de=None, guardar=False):
         usados.add(e["id"])
         j["tb"] = {"evento": f"{e['local']} vs. {e['visita']}", "torneo": e.get("torneo", ""), "act": doc.get("generado"),
                    "ref": "motor" if j.get("deporte") == "LVBP" else "Pinnacle", "op": opciones(j, e, inv, pre)}
+        if j.get("deporte") == "LVBP" and e.get("ml"):
+            # sin Pinnacle, el mercado de la LVBP es TriunfoBet sin su margen: va en «¿Quién gana?» y en el historial
+            # del motor (motor contra mercado), sin tocar la probabilidad FINAL (sigue siendo la del motor)
+            a, _, b = e["ml"]
+            cl, cv = (b, a) if inv else (a, b)
+            fu = [f for f in j.get("fuentes") or [] if not f["n"].startswith("Mercado")]
+            j["fuentes"] = [{"n": "Mercado (TriunfoBet)", "p": [round(sin_margen2(cl, cv), 4)]}] + fu
         n += 1
     if guardar and usados:
         # se guardan solo los eventos de juegos del análisis (la cartelera completa pesa ~0,5 MB por corrida)
