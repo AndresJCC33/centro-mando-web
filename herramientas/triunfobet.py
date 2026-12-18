@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
-from emparejar import parecido  # noqa: E402
+from emparejar import norm, parecido  # noqa: E402
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 SALIDA = os.path.join(DATOS, "triunfobet.json")
@@ -61,7 +61,8 @@ def _mercados(ev, mk, od, dep):
         if not os_:
             continue
         por = {o.get("typeId"): round(float(o["price"]), 3) for o in os_}
-        tiempo = any(k in nom for k in ("mitad", "cuarto", "periodo", "tiempo", "entrada", "inning", "set"))
+        # partes del juego (mitad, cuarto, periodo, entrada…) fuera; «incl. extra innings» es el juego completo
+        tiempo = any(k in nom.replace("extra innings", "") for k in ("mitad", "cuarto", "periodo", "tiempo", "entrada", "inning", "set "))
         if tiempo:
             continue
         if dep == "Fútbol":
@@ -147,6 +148,22 @@ def cargar():
 
 
 # ───────────────────────── unir con el análisis ─────────────────────────
+ALIAS = {"wolves": "wolverhampton wanderers", "qpr": "queens park rangers", "man utd": "manchester united",
+         "man city": "manchester city", "spurs": "tottenham hotspur", "psg": "paris saint germain",
+         "west brom": "west bromwich albion", "sheff utd": "sheffield united", "sheff wed": "sheffield wednesday",
+         "loyala": "loyola"}
+COMUNES = {"state", "university", "college", "saint", "north", "northern", "south", "southern", "east", "eastern", "west",
+           "western", "central", "city", "united", "real", "sporting", "athletic", "atletico", "club", "deportivo", "union",
+           "national", "international", "county", "town", "rovers", "wanderers", "albion", "athletics", "unidos"}
+
+
+def _alias(n):
+    t = n.lower()
+    for a, b in ALIAS.items():
+        t = re.sub(rf"\b{a}\b", b, t)
+    return t
+
+
 def _sin_ciudad(n):
     """«LA Lakers», «OKC Thunder», «NY Rangers» → el apodo (TriunfoBet abrevia la ciudad en EE. UU.)."""
     t = n.split()
@@ -154,7 +171,15 @@ def _sin_ciudad(n):
 
 
 def _simil(a, b):
-    return max(parecido(a, b), parecido(_sin_ciudad(a), b))
+    """Parecido entre un nombre de TriunfoBet (a) y uno nuestro (b): nombre entero, sin la sigla de ciudad, con alias
+    («Wolves», «QPR») o compartiendo una palabra propia de 5 letras o más («College of Charleston» / «Charleston Cougars»)."""
+    s = max(parecido(a, b), parecido(_sin_ciudad(a), b), parecido(_alias(a), b))
+    if s < 0.8:
+        ta = {w for w in re.findall(r"[a-z]+", norm(_alias(a))) if len(w) >= 5 and w not in COMUNES}
+        tb = {w for w in re.findall(r"[a-z]+", norm(b)) if len(w) >= 5 and w not in COMUNES}
+        if ta & tb:
+            s = 0.8
+    return s
 
 
 def buscar(j, eventos):
@@ -182,11 +207,22 @@ def buscar(j, eventos):
     return (mejor, inv_m) if puntos >= 0.72 else (None, False)
 
 
-def _p_justas(j):
-    """Probabilidades justas que tiene el análisis: ml del FINAL (Pinnacle; en la LVBP, el motor) y las de Pinnacle
-    por mercado y línea que trae la lista de valor (hándicap y total)."""
+def _p_justas(j, pre=None):
+    """Probabilidades justas: ml del FINAL (Pinnacle; en la LVBP, el motor), las de Pinnacle por mercado y línea de la
+    lista de valor y de precios.json (pre: el partido de Pinnacle) y, en la LVBP, el total según el motor."""
     fin = next((f["p"] for f in j.get("fuentes") or [] if f.get("n") == "FINAL"), None)
     P = {}
+    if pre:
+        t, h = pre.get("tot") or {}, pre.get("hcp") or {}
+        if t.get("linea") is not None and t.get("p_over") is not None:
+            P[("tot", "o", t["linea"])], P[("tot", "u", t["linea"])] = t["p_over"], 1 - t["p_over"]
+        if h.get("linea") is not None and h.get("p_local") is not None:
+            P[("hcp", "l", h["linea"])], P[("hcp", "v", h["linea"])] = h["p_local"], 1 - h["p_local"]
+    if j.get("deporte") == "LVBP":
+        hist = (j.get("total") or {}).get("hist") or []
+        tot_p = sum(p for _, p in hist)
+        if tot_p > 0:
+            P["_hist"] = [(v, p / tot_p) for v, p in hist]
     if fin:
         if len(fin) == 3:
             P[("ml", "l", None)], P[("ml", "e", None)], P[("ml", "v", None)] = fin
@@ -207,10 +243,10 @@ def _ev(p, c):
     return round(p * c - 1, 4) if p is not None and c else None
 
 
-def opciones(j, e, inv):
+def opciones(j, e, inv, pre=None):
     """Lista de opciones de TriunfoBet para el juego, con valor: «=» misma línea que Pinnacle; «≥»/«≤» línea distinta
     (más o menos favorable que la de Pinnacle: el valor real es por lo menos / a lo sumo ese); None si no hay precio justo."""
-    P = _p_justas(j)
+    P = _p_justas(j, pre)
     L, V = j["local"], j["visita"]
     sw = (lambda a, b: (b, a)) if inv else (lambda a, b: (a, b))
     ops = []
@@ -245,7 +281,7 @@ def opciones(j, e, inv):
     if e.get("ambos"):
         add("ambos", "si", "Ambos marcan: sí", e["ambos"][0])
         add("ambos", "no", "Ambos marcan: no", e["ambos"][1])
-    ref_h = {(k[1], k[2]): p for k, p in P.items() if k[0] == "hcp"}
+    ref_h = {(k[1], k[2]): p for k, p in P.items() if isinstance(k, tuple) and k[0] == "hcp"}
     for h in e.get("hcp") or []:
         if h["linea"] is None:
             continue
@@ -262,14 +298,18 @@ def opciones(j, e, inv):
                 cmp = "=" if abs(ln - lin_l) < 1e-9 else ("≥" if mi > ref else "≤")
             ops.append({"m": "hcp", "lado": lado, "linea": lin_l, "apuesta": f"{nom} {mi:+g}", "cuota": c,
                         "ev": _ev(p, c), "cmp": cmp if p is not None else None, "linea_ref": ref})
-    ref_t = {(k[1], k[2]): p for k, p in P.items() if k[0] == "tot"}
+    ref_t = {(k[1], k[2]): p for k, p in P.items() if isinstance(k, tuple) and k[0] == "tot"}
+    hist = P.get("_hist")
     for t in e.get("tot") or []:
         if t["linea"] is None:
             continue
         for lado, nom, c in (("o", "Over", t["o"]), ("u", "Under", t["u"])):
             p, cmp, ref = None, None, None
             refs = [(ln, pp) for (ld, ln), pp in ref_t.items() if ld == lado and ln is not None]
-            if refs:
+            if hist and not refs:   # LVBP: el total del motor a esa misma línea
+                po = sum(pp for v, pp in hist if v > t["linea"])
+                p, cmp, ref = (po if lado == "o" else 1 - po), "=", t["linea"]
+            elif refs:
                 ref, p = min(refs, key=lambda x: abs(x[0] - t["linea"]))
                 if abs(ref - t["linea"]) < 1e-9:
                     cmp = "="
@@ -281,8 +321,9 @@ def opciones(j, e, inv):
     return ops
 
 
-def anotar(juegos, doc=None):
-    """Pone j['tb'] en cada juego que está en TriunfoBet. Devuelve cuántos."""
+def anotar(juegos, doc=None, precio_de=None):
+    """Pone j['tb'] en cada juego que está en TriunfoBet. precio_de(j) → el partido de Pinnacle en precios.json (o
+    None). Devuelve cuántos."""
     doc = doc or cargar()
     evs = doc.get("eventos") or []
     n = 0
@@ -293,8 +334,14 @@ def anotar(juegos, doc=None):
         e, inv = buscar(j, evs)
         if not e:
             continue
+        pre = None
+        if precio_de:
+            try:
+                pre = precio_de(j)
+            except Exception:  # noqa: BLE001
+                pre = None
         j["tb"] = {"evento": f"{e['local']} vs. {e['visita']}", "torneo": e.get("torneo", ""), "act": doc.get("generado"),
-                   "op": opciones(j, e, inv)}
+                   "ref": "motor" if j.get("deporte") == "LVBP" else "Pinnacle", "op": opciones(j, e, inv, pre)}
         n += 1
     return n
 

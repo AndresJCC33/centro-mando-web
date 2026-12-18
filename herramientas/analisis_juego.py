@@ -1746,6 +1746,30 @@ def correr():
         AVISOS.append(f"forma: {type(e).__name__}: {e}")
     if n_frenos:
         print("picks frenados por bajas:", n_frenos)
+    # 18-dic: cuotas de TriunfoBet (solo se leen; no cambian los picks) en cada juego que esté allá
+    try:
+        import triunfobet as TB
+        try:
+            doc_tb = TB.bajar()
+            if not doc_tb.get("eventos"):
+                doc_tb = TB.cargar()
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"TriunfoBet (bajar): {type(e).__name__}: {e}")
+            doc_tb = TB.cargar()
+        PRE_TODO = {}
+        for l in pr.get("ligas", []):
+            for p in l.get("partidos", []):
+                PRE_TODO.setdefault((_norm(p["local"]), _norm(p["visita"]), p["inicio"][:10]), p)
+
+        def _pre(j):
+            if j["deporte"] in ("NFL", "NBA", "NCAAB", "NHL", "NCAAF"):
+                x = _precio_de(j["deporte"], j)
+                if x:
+                    return x
+            return PRE_TODO.get((_norm(j["local"]), _norm(j["visita"]), j["inicio"][:10]))
+        print("TriunfoBet:", TB.anotar(juegos, doc_tb, _pre), "juegos con cuota de TriunfoBet")
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"TriunfoBet: {type(e).__name__}: {e}")
     try:
         picks = picks_historial(juegos, ahora)
     except Exception as e:  # noqa: BLE001

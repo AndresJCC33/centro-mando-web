@@ -110,6 +110,22 @@ def equipos_txt(h):
 MARCA = {"oro": "🟡", "dale": "🟢", "verde": "✅"}
 
 
+def tb_txt(h):
+    """Línea de TriunfoBet del aviso: la cuota de la misma apuesta allá y su valor contra el precio justo."""
+    tb = h.get("tb")
+    if not tb or not tb.get("cuota"):
+        return "🇻🇪 TriunfoBet: no la ofrece ahora"
+    c = tb["cuota"]
+    t = f"🇻🇪 TriunfoBet: {americana(c)} ({c:.2f})"
+    if not tb.get("misma_linea"):
+        t = f"🇻🇪 TriunfoBet: {tb.get('apuesta')} a {americana(c)} ({c:.2f})"
+    ev, cmp = tb.get("ev"), tb.get("cmp")
+    if ev is not None:
+        signo = {"≥": "al menos ", "≤": "a lo sumo "}.get(cmp, "")
+        t += f" · {signo}{ev:+.0%}" + (" ✔" if ev >= 0.03 and cmp != "≤" else "")
+    return t
+
+
 def texto_pick(h, prueba=False):
     hora = _hora(h)
     titulo = ("PRUEBA · " if prueba else "") + f"{MARCA.get(h.get('cat'), '🟢')} {NOMBRE.get(h.get('cat'), 'Pick')} · {liga_txt(h)}"
@@ -117,6 +133,7 @@ def texto_pick(h, prueba=False):
         equipos_txt(h) + (f" · {hora}" if hora else ""),
         f"🎯 {apuesta_txt(h)}",
         f"💵 {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})",
+        tb_txt(h),
         f"💡 {razon_txt(h)}",
     ])
     return titulo, texto

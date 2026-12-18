@@ -155,7 +155,18 @@ def candidatos(ahora):
     out = [c for c in out if c["tipo"] != "precio" or mejor.get((c["juego"], c["cat"])) is c]
     # y excluyentes entre tipos: si el juego ya es Pick CTF, no sale también como Batacazo
     con_ctf = {c["juego"] for c in out if c["cat"] in ("dale", "prueba")}
-    return [c for c in out if not (c["cat"] == "bata" and c["juego"] in con_ctf)]
+    out = [c for c in out if not (c["cat"] == "bata" and c["juego"] in con_ctf)]
+    # 18-dic: la cuota de TriunfoBet (donde apuesta el usuario) para la misma apuesta; no cambia el pick
+    try:
+        import triunfobet
+        gm = {g["id"]: g for g in JA["juegos"]}
+        for c in out:
+            o = triunfobet.para_pick(gm.get(c["juego"]), c.get("meta"))
+            if o:
+                c["tb"] = {k: o.get(k) for k in ("apuesta", "cuota", "ev", "cmp", "linea", "misma_linea")}
+    except Exception as e:  # noqa: BLE001
+        print("triunfobet en picks:", type(e).__name__, e)
+    return out
 
 
 def candidatos_jugador(ahora):
@@ -316,6 +327,10 @@ def correr(ahora=None):
         ult = {"t": t, "cuota": c["cuota"], "p": c["p"], "ev": c["ev"]}
         if h:
             h.update({k: c[k] for k in ("cuota", "p", "ev", "casa", "por_que")}, ultimo=ult)
+            if c.get("tb"):
+                h["tb"] = c["tb"]
+            else:
+                h.pop("tb", None)
             if c["tipo"] == "viento" and c["meta"]["linea"] != h["meta"]["linea"]:
                 # se queda la línea con que apareció (es la que se califica); se avisa la de ahora
                 h["por_que"] = c["por_que"] + [f"Apareció con la línea en {h['meta']['linea']:g}; ahora está en {c['meta']['linea']:g}. El récord cuenta {h['meta']['linea']:g}."]

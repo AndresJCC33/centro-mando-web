@@ -1143,6 +1143,57 @@
     sec.append(el('p', 'nota', `Justa: Pinnacle sin margen · Mejor: la casa que más paga · informativo${m.t ? ` · precios de las ${m.t.slice(11, 16)}` : ''}`));
     return sec;
   };
+  // TriunfoBet (18-dic): la cuota de cada mercado en la casa donde apuesta el usuario y su valor contra el precio justo
+  const amTB = (d) => (d == null ? '—' : d >= 2 ? `+${Math.round((d - 1) * 100)}` : `-${Math.round(100 / (d - 1))}`);
+  const valorTB = (o) => (o.ev == null ? '—' : `${o.cmp === '≥' ? '≥ ' : o.cmp === '≤' ? '≤ ' : ''}${F.pcts(o.ev)}`);
+  const tbSirve = (o) => o.ev != null && o.ev >= 0.03 && o.cmp !== '≤';
+  const tbDe = (g, meta) => {   // la opción de TriunfoBet de una apuesta (mismo mercado y lado; línea más cercana)
+    if (!g || !g.tb || !meta) return null;
+    const m = meta.m === '1x2' ? 'ml' : meta.m;
+    const xs = g.tb.op.filter((o) => o.m === m && o.lado === meta.lado);
+    if (!xs.length) return null;
+    if (meta.linea != null) xs.sort((a, b) => Math.abs((a.linea || 0) - meta.linea) - Math.abs((b.linea || 0) - meta.linea));
+    const o = xs[0];
+    return { ...o, misma_linea: meta.linea == null || o.linea == null || Math.abs(o.linea - meta.linea) < 1e-9 };
+  };
+  const lineaTB = (tb) => {   // «TriunfoBet: -110 (1.91) · +4,2 %» para las tarjetas de pick
+    if (!tb || !tb.cuota) return el('p', 'pk-tb no', 'TriunfoBet: no la ofrece ahora');
+    const p = el('p', 'pk-tb ' + (tbSirve(tb) ? 'pos' : tb.ev != null && tb.ev < 0 ? 'neg' : ''));
+    p.append(el('b', '', 'TriunfoBet: '), document.createTextNode(`${tb.misma_linea === false ? tb.apuesta + ' a ' : ''}${amTB(tb.cuota)} (${tb.cuota.toFixed(2)})${tb.ev != null ? ' · valor ' + valorTB(tb) : ''}`));
+    return p;
+  };
+  const NOM_MK_TB = { ml: 'Ganador', dnb: 'Sin empate', dc: 'Doble oportunidad', hcp: 'Hándicap', tot: 'Total', ambos: 'Ambos marcan' };
+  const bloqueTB = (g) => {
+    const sec = el('section', 'an-bloque an-tb');
+    sec.append(el('h4', '', 'En TriunfoBet'));
+    if (!g.tb) {
+      sec.append(el('p', 'nota', g.en_juego ? 'El juego ya empezó: no se muestran cuotas en vivo.' : 'Este juego no está en TriunfoBet ahora (o todavía no lo publica).'));
+      return sec;
+    }
+    const t = el('table', 'pj-tabla an-estad-t');
+    const th = el('tr');
+    for (const [h, cl] of [['Apuesta', ''], ['Cuota', 'n'], ['Valor', 'n']]) th.append(el('th', cl, h));
+    const thead = el('thead'); thead.append(th); t.append(thead);
+    const tbody = el('tbody');
+    let grupo = null;
+    for (const o of g.tb.op) {
+      if (o.m !== grupo) {
+        grupo = o.m;
+        const tr = el('tr', 'an-tb-grupo'); const td = el('td', '', NOM_MK_TB[o.m] || o.m); td.colSpan = 3; tr.append(td); tbody.append(tr);
+      }
+      const tr = el('tr', tbSirve(o) ? 'an-valor-si' : '');
+      const tdC = el('td', 'n', amTB(o.cuota)); tdC.append(el('small', 'an-casa', o.cuota.toFixed(2)));
+      const tdV = el('td', 'n ' + (o.ev == null ? '' : tbSirve(o) ? 'pos' : o.ev < 0 ? 'neg' : ''), valorTB(o));
+      if (o.cmp && o.cmp !== '=' && o.linea_ref != null) tdV.append(el('small', 'an-casa', `Pinnacle ${o.linea_ref > 0 && o.m === 'hcp' ? '+' : ''}${o.linea_ref}`));
+      tr.append(el('td', '', o.apuesta), tdC, tdV);
+      tbody.append(tr);
+    }
+    t.append(tbody);
+    sec.append(t);
+    const ref = g.tb.ref === 'motor' ? 'el motor (la LVBP no tiene precio de Pinnacle)' : 'el precio justo de Pinnacle';
+    sec.append(el('p', 'nota', `Valor contra ${ref}; en verde, 3 % o más. «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese. Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
+    return sec;
+  };
   // pestaña abierta en las tarjetas de análisis: se recuerda al abrir otro juego
   let anTab = 'res';
   const tarjetaAnalisis = (g) => {
@@ -1155,6 +1206,7 @@
         ? `Apuesta con valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (valor ${F.pcts(m.ev)})`
         : `Mejor valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (${F.pcts(m.ev)})${g.razon ? ` · ${g.razon}` : ''}`));
     }
+    if (m && g.tb) a.append(lineaTB(tbDe(g, m.meta)));
     if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.aviso));
     const paneles = [];   // [clave, nombre, nodo]
     const panel = (k, nom, ...hijos) => { const xs = hijos.filter(Boolean); if (xs.length) paneles.push([k, nom, xs]); };
@@ -1200,7 +1252,7 @@
       pocas.append(el('h4', '', 'En pocas palabras'), ul);
     }
     const gr1 = el('div', 'an-grid'); gr1.append(q, ve);
-    panel('res', 'Resumen', gr1, pocas);
+    panel('res', 'Resumen', gr1, bloqueTB(g), pocas);
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {
@@ -2691,6 +2743,7 @@
     c.append(pt);
     c.append(el('div', 'pk-sel', x.apuesta));
     c.append(cifrasPick(x.cuota, x.casa, x.p, x.ev, x.cat === 'oro' ? 0.06 : 0.03));
+    if (x.tipo !== 'jugador') c.append(lineaTB(x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta)));
     c.append(el('p', 'pk-espera', esperado(x.p)));
     const pq = x.por_que || [];
     const al = pq.filter(esAlerta);
@@ -2709,6 +2762,7 @@
     const pt = el('div', 'pk-partido'); pt.append(partidoConEscudos(g.visita, g.local)); c.append(pt);
     c.append(el('div', 'pk-sel', m.apuesta));
     c.append(cifrasPick(m.cuota, m.casa, m.p, m.ev));
+    c.append(lineaTB(tbDe(g, m.meta)));
     c.append(el('p', 'pk-espera', esperado(m.p)));
     const bg = g.bajas_graves || {};
     const lb = [...(bg.l || []).map((t) => `${g.local}: ${t}`), ...(bg.v || []).map((t) => `${g.visita}: ${t}`)];
