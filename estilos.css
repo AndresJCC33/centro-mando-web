@@ -905,3 +905,5 @@ body.con-logos .cancha-fondo::before { content: none; }
 .an-tb tr.an-tb-grupo td { font-size: 0.72rem; color: var(--tinta-suave); padding-top: 0.5rem; border-bottom: none; }
 .an-tb tr.an-valor-si td:first-child { color: #4ade80; font-weight: 700; }
 .an-tb small.an-casa { display: block; font-size: 0.7rem; color: var(--tinta-suave); white-space: nowrap; }
+.an-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: flex-end; }
+@media (max-width: 560px) { .an-chips { grid-column: 2 / -1; justify-self: start; justify-content: flex-start; } .an-chips .an-chip { grid-column: auto; } }

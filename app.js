@@ -1191,7 +1191,7 @@
     t.append(tbody);
     sec.append(t);
     const ref = g.tb.ref === 'motor' ? 'el motor (la LVBP no tiene precio de Pinnacle)' : 'el precio justo de Pinnacle';
-    sec.append(el('p', 'nota', `Valor contra ${ref}; en verde, 3 % o más. «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese.${g.tb.op.some((o) => o.cmp === '≈') ? ' «≈»: estimado con los goles esperados según Pinnacle (no hay precio de Pinnacle para esa línea).' : ''} Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
+    sec.append(el('p', 'nota', `Valor contra ${ref}; en verde, 3 % o más.${g.tb.op.some((o) => o.cmp === '≥' || o.cmp === '≤') ? ' «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese.' : ''}${g.tb.op.some((o) => o.cmp === '≈') ? ' «≈»: estimado con los goles esperados según Pinnacle (no hay precio de Pinnacle para esa línea).' : ''} Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
     return sec;
   };
   // pestaña abierta en las tarjetas de análisis: se recuerda al abrir otro juego
@@ -1207,7 +1207,9 @@
         : `Mejor valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (${F.pcts(m.ev)})${g.razon ? ` · ${g.razon}` : ''}`));
     }
     if (m && g.tb) a.append(lineaTB(tbDe(g, m.meta)));
-    if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.aviso));
+    if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.tb && g.tb.ref === 'motor'
+      ? 'Sin precio de Pinnacle para la LVBP: abajo, en «En TriunfoBet», el valor de cada cuota según el motor (informativo, no es pick).'
+      : g.aviso));
     const paneles = [];   // [clave, nombre, nodo]
     const panel = (k, nom, ...hijos) => { const xs = hijos.filter(Boolean); if (xs.length) paneles.push([k, nom, xs]); };
     // 1. quién gana
@@ -1495,7 +1497,14 @@
     if (empezo && rh) s.append(el('span', 'an-chip', `Final ${rh.res[0]}-${rh.res[1]}${rh.prorroga ? ' (prórroga)' : ''}${nomPD ? ` · era ${nomPD}` : ''}`));
     else if (empezo) s.append(el('span', 'an-chip', nomPD ? `Ya empezó · era ${nomPD}` : 'Ya empezó'));
     else if (enPD) s.append(el('span', 'an-chip si an-' + enPD.cat, `${nomPD} · ${F.pcts(enPD.ev)}`));
-    else s.append(el('span', 'an-chip ' + (g.apostar ? 'si' : g.mejor ? '' : 'nada'), g.apostar ? `Pick · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
+    else if (g.mejor || !g.tb) s.append(el('span', 'an-chip ' + (g.apostar ? 'si' : g.mejor ? '' : 'nada'), g.apostar ? `Pick · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
+    // TriunfoBet: su mejor valor en el juego (verde si llega a 3 %)
+    if (!empezo && g.tb) {
+      const xs = g.tb.op.filter((o) => o.ev != null && o.cmp !== '≤').sort((a, b) => b.ev - a.ev);
+      const chip = el('span', 'an-chip an-chip-tb' + (xs[0] && tbSirve(xs[0]) ? ' si' : ''), xs[0] ? `TriunfoBet ${F.pcts(xs[0].ev)}` : 'En TriunfoBet');
+      const ult = s.lastElementChild;
+      if (ult && ult.classList.contains('an-chip')) { const w = el('span', 'an-chips'); s.insertBefore(w, ult); w.append(ult, chip); } else s.append(chip);
+    }
     d.append(s);
     d.addEventListener('toggle', () => {
       if (d.open && d.childElementCount === 1) d.append(tarjetaAnalisis(g));
