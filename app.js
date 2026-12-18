@@ -2053,6 +2053,32 @@
   };
   // cuadro 1: récord por tipo de pick (Pick CTF por fuente, Pick y Batacazo), con los filtros de liga y día
   let mhTipoSel = null;   // tipo de pick abierto en el cuadro 1
+  // 18-dic: cartera de prueba automática: 1 u en cada Pick CTF y Dorado avisado al teléfono, a la cuota del aviso,
+  // aunque después se haya caído (lo que habría pasado apostando todo lo que llega, sin perder ninguno)
+  const cartera = (caja) => {
+    const xs = Object.values((PD && PD.hist) || {}).filter((h) => h.avisado && ['dale', 'oro'].includes(h.cat)
+      && (dep === 'Todos' || h.deporte === dep) && ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado))
+      .sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)));
+    caja.append(el('h3', 'pk-tit', 'Cartera de prueba'));
+    if (!xs.length) { caja.append(el('p', 'vacio', 'Todavía no hay picks avisados con resultado.')); return; }
+    const uni = (h) => (h.resultado === 'GANADO' ? h.primero.cuota - 1 : h.resultado === 'PERDIDO' ? -1 : 0);
+    let acu = 0, pico = 0, caida = 0;
+    const serie = xs.map((h) => { acu += uni(h); pico = Math.max(pico, acu); caida = Math.min(caida, acu - pico); return acu; });
+    const g = xs.filter((h) => h.resultado === 'GANADO').length, p = xs.filter((h) => h.resultado === 'PERDIDO').length;
+    const sc = xs.filter((h) => h.estado === 'retirado'), us = (ys) => ys.reduce((a, h) => a + uni(h), 0);
+    const k = el('div', 'mh-kpis');
+    const kp = (t, v, n, c) => { const d = el('div', 'mh-kpi ' + (c || '')); d.append(el('span', '', t), el('b', '', v), el('small', '', n)); k.append(d); };
+    kp('Saldo', `${F.u(acu)} u`, `${xs.length} picks · ${g}-${p} · ${F.pcts(acu / xs.length)}`, acu >= 0 ? 'pos' : 'neg');
+    kp('Los que se cayeron', `${F.u(us(sc))} u`, `${sc.length} picks`, us(sc) >= 0 ? 'pos' : 'neg');
+    kp('Peor racha', `${F.u(caida)} u`, 'caída desde el punto más alto', 'neg');
+    caja.append(k);
+    // línea del saldo, pick por pick
+    const W = 320, Hh = 90, mn = Math.min(0, ...serie), mx = Math.max(0, ...serie), sy = (v) => Hh - 6 - ((v - mn) / ((mx - mn) || 1)) * (Hh - 12);
+    const pts = serie.map((v, i) => `${(i / Math.max(1, serie.length - 1)) * W},${sy(v).toFixed(1)}`).join(' ');
+    const svg = `<svg viewBox="0 0 ${W} ${Hh}" class="cartera-svg" role="img" aria-label="Saldo de la cartera de prueba"><line x1="0" x2="${W}" y1="${sy(0)}" y2="${sy(0)}" stroke="#444" stroke-dasharray="3 3"/><polyline fill="none" stroke="${acu >= 0 ? '#22c55e' : '#ef4444'}" stroke-width="2" points="${pts}"/></svg>`;
+    const d = el('div', 'cartera-graf'); d.innerHTML = svg; caja.append(d);
+    caja.append(el('p', 'nota', '1 u en cada Pick CTF y Dorado que llegó al teléfono, a la cuota del aviso, aunque se haya caído después. Sin dinero: es lo que habría pasado apostando todos.'));
+  };
   const cuadroTipos = (caja, picksJug) => {
     picksJug = picksJug.filter(pasaMer);
     const pd = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado !== 'retirado' && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
@@ -2211,7 +2237,7 @@
       ['Rend.', (o) => (o.pk ? F.pcts(o.u / o.pk) : '—'), (o) => signo(o.u)]];
     const pdJ = juegosPD();
     const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
-    if (parte === 'picks') { cuadroTipos(caja, jug.filter(conPick)); cuadroPorDia(caja); return; }
+    if (parte === 'picks') { cartera(caja); cuadroTipos(caja, jug.filter(conPick)); cuadroPorDia(caja); return; }
     cuadro('Pick por liga', 'Solo el Pick verde (cuota menor a 1.70).', (x) => conPick(x) && pasaMer(x), colsPicks);
     cuadro('Favorito acertado por liga', 'Juegos sin pick · entre paréntesis, en cuántos hubo dato.', (x) => !conPick(x), colsAciertos);
     cuadro('Todos los juegos', '', () => true, [...colsAciertos, ['Picks', (o) => (o.pk ? `${o.g}-${o.p}` : '—')], ['Unid.', (o) => (o.pk ? F.u(o.u) : '—'), (o) => (o.pk ? signo(o.u) : '')]]);

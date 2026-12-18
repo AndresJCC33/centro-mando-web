@@ -892,3 +892,6 @@ body.con-logos .cancha-fondo::before { content: none; }
 .an-estad-ult th, .an-estad-ult td { padding: 0.42rem 0.45rem; font-size: 0.86rem; }
 .an-estad-ult th.n { white-space: normal; line-height: 1.15; vertical-align: bottom; }
 .an-estad-ult tbody td:first-child { white-space: nowrap; }
+/* Cartera de prueba */
+.cartera-graf { margin: 0.4rem 0 0.2rem; }
+.cartera-svg { width: 100%; height: 90px; display: block; }
