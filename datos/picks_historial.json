@@ -12,9 +12,9 @@
 "visita": "Lorient",
 "apuesta": "Lorient",
 "casa": "1xBet",
-"cuota": 1.19,
-"p": 0.8719,
-"ev": 0.0377,
+"cuota": 1.18,
+"p": 0.8815,
+"ev": 0.04,
 "meta": {
 "m": "1x2",
 "lado": "v"
@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-17T23:06+00:00",
-"actualizado": "2026-12-18T16:12+00:00",
+"actualizado": "2026-12-18T16:33+00:00",
 "avisado": "2026-12-17T23:06+00:00"
 },
 {
