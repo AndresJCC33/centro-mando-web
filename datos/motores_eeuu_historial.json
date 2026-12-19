@@ -532,7 +532,7 @@
 "partido": "Boston Bruins @ New Jersey Devils",
 "k_local": "NJD",
 "k_visita": "BOS",
-"p_motor": 0.6129,
+"p_motor": 0.6104,
 "p_mercado": 0.658,
 "p_final": 0.658,
 "pts_local": 3.5,
@@ -547,7 +547,7 @@
 "partido": "Calgary Flames @ Florida Panthers",
 "k_local": "FLA",
 "k_visita": "CGY",
-"p_motor": 0.6959,
+"p_motor": 0.6945,
 "p_mercado": 0.6911,
 "p_final": 0.6911,
 "pts_local": 3.5,
@@ -562,7 +562,7 @@
 "partido": "Utah Mammoth @ Edmonton Oilers",
 "k_local": "EDM",
 "k_visita": "UTA",
-"p_motor": 0.5228,
+"p_motor": 0.5208,
 "p_mercado": 0.5267,
 "p_final": 0.5267,
 "pts_local": 3.1,
@@ -577,7 +577,7 @@
 "partido": "Los Angeles Kings @ Columbus Blue Jackets",
 "k_local": "CBJ",
 "k_visita": "LAK",
-"p_motor": 0.5287,
+"p_motor": 0.5278,
 "p_mercado": 0.504,
 "p_final": 0.504,
 "pts_local": 2.9,
@@ -592,7 +592,7 @@
 "partido": "Dallas Stars @ Winnipeg Jets",
 "k_local": "WPG",
 "k_visita": "DAL",
-"p_motor": 0.3971,
+"p_motor": 0.3955,
 "p_mercado": 0.4195,
 "p_final": 0.4195,
 "pts_local": 2.6,
@@ -607,7 +607,7 @@
 "partido": "St Louis Blues @ Washington Capitals",
 "k_local": "WSH",
 "k_visita": "STL",
-"p_motor": 0.6279,
+"p_motor": 0.6254,
 "p_mercado": 0.6153,
 "p_final": 0.6153,
 "pts_local": 3.4,
@@ -622,7 +622,7 @@
 "partido": "Tampa Bay Lightning @ Toronto Maple Leafs",
 "k_local": "TOR",
 "k_visita": "TBL",
-"p_motor": 0.3388,
+"p_motor": 0.3378,
 "p_mercado": 0.4223,
 "p_final": 0.4223,
 "pts_local": 2.7,
@@ -637,7 +637,7 @@
 "partido": "San Jose Sharks @ Vancouver Canucks",
 "k_local": "VAN",
 "k_visita": "SJS",
-"p_motor": 0.3794,
+"p_motor": 0.3783,
 "p_mercado": 0.3973,
 "p_final": 0.3973,
 "pts_local": 3.0,
@@ -1342,10 +1342,10 @@
 "partido": "Montréal Canadiens @ Minnesota Wild",
 "k_local": "MIN",
 "k_visita": "MTL",
-"p_motor": 0.595,
+"p_motor": 0.585,
 "p_mercado": 0.5814,
 "p_final": 0.5814,
-"pts_local": 3.1,
+"pts_local": 3.0,
 "pts_visita": 2.6,
 "marcador": null,
 "gano_local": null
@@ -1407,8 +1407,8 @@
 "p_final": 0.7526,
 "pts_local": 3.4,
 "pts_visita": 2.1,
-"marcador": null,
-"gano_local": null
+"marcador": "1-5",
+"gano_local": false
 },
 {
 "id": "NHL|NYR|NSH|2026-12-18",
@@ -1422,8 +1422,8 @@
 "p_final": 0.484,
 "pts_local": 3.0,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "1-5",
+"gano_local": false
 },
 {
 "id": "NHL|BUF|MTL|2026-12-18",
@@ -1437,8 +1437,8 @@
 "p_final": 0.4656,
 "pts_local": 3.0,
 "pts_visita": 3.0,
-"marcador": null,
-"gano_local": null
+"marcador": "4-3",
+"gano_local": true
 },
 {
 "id": "NHL|MIN|ANA|2026-12-18",
@@ -1452,8 +1452,8 @@
 "p_final": 0.6248,
 "pts_local": 3.4,
 "pts_visita": 2.7,
-"marcador": null,
-"gano_local": null
+"marcador": "3-2",
+"gano_local": true
 },
 {
 "id": "NHL|VGK|NYI|2026-12-18",
@@ -1467,8 +1467,8 @@
 "p_final": 0.6102,
 "pts_local": 3.1,
 "pts_visita": 2.7,
-"marcador": null,
-"gano_local": null
+"marcador": "2-3",
+"gano_local": false
 },
 {
 "id": "NCAAB|82|2429|2026-12-18",
@@ -1782,8 +1782,8 @@
 "p_final": 0.5949,
 "pts_local": 2.7,
 "pts_visita": 2.7,
-"marcador": null,
-"gano_local": null
+"marcador": "5-2",
+"gano_local": true
 },
 {
 "id": "NHL|COL|CAR|2026-12-18",
@@ -1797,8 +1797,8 @@
 "p_final": 0.4538,
 "pts_local": 2.9,
 "pts_visita": 3.3,
-"marcador": null,
-"gano_local": null
+"marcador": "3-4",
+"gano_local": false
 },
 {
 "id": "NCAAB|315|2066|2026-12-18",
@@ -1977,8 +1977,8 @@
 "p_final": 0.642,
 "pts_local": 3.5,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "5-4",
+"gano_local": true
 },
 {
 "id": "NFL|LAC|SF|2026-12-17",
