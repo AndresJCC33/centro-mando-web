@@ -42,7 +42,9 @@ LIGAS_FD = {"E0": "Premier", "E1": "Championship", "SP1": "LaLiga", "SP2": "LaLi
 EXTRA_FD = {"ARG": "Liga Profesional", "BRA": "Serie A", "AUT": "Bundesliga", "DNK": "Superliga", "MEX": "Liga MX",
             "JPN": "J1 League", "SWZ": "Super League",
             # 7-dic: para los equipos de Champions / Europa que juegan en estas ligas (solo goles)
-            "NOR": "Eliteserien", "SWE": "Allsvenskan", "POL": "Ekstraklasa", "ROU": "Liga 1"}
+            "NOR": "Eliteserien", "SWE": "Allsvenskan", "POL": "Ekstraklasa", "ROU": "Liga 1",
+            # 19-dic: para el motor de copas UEFA (Shamrock, Shelbourne, HJK, KuPS…)
+            "IRL": "Premier Division", "FIN": "Veikkausliiga"}
 # copas nacionales -> divisiones del país en football-data (el motor de copa las junta; los nombres se buscan ahí)
 COPAS = {"soccer_fa_cup": ("E0", "E1", "E2", "E3"), "soccer_england_efl_cup": ("E0", "E1", "E2", "E3"),
          "soccer_spain_copa_del_rey": ("SP1", "SP2"), "soccer_germany_dfb_pokal": ("D1", "D2"),

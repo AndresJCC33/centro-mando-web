@@ -57,20 +57,25 @@ print("sin liga:", sorted(n for n, k in nom.items() if k[0] == "x"))
 H = [x for x in json.load(open(os.path.join(A.DATOS, "analisis_historial.json")))["juegos"]
      if x["liga"] in ("Champions League", "Europa League", "Conference League") and x.get("res") and x.get("pm") and x.get("gano") in ("l", "e", "v")]
 K = {"l": 0, "e": 1, "v": 2}
+NOMBRES = json.load(open(os.path.join(A.DATOS, "analisis.json")))["futbol"]["nombres"]
 ll_m, ll_k, sin = [], [], []
-cache = {}
+cache, EQS = {}, {}
 for x in H:
     d = pd.Timestamp(x["inicio"][:10])
     if d not in cache:
         R_d, EQ_d = req(d)
         cache[d] = (A.modelo_uefa(F, R_d, EQ_d, d)[0], R_d)
+        EQS[d] = EQ_d
     Ud, R_d = cache[d]
 
     def ck(n):
+        nf = NOMBRES.get(n) or (n if n in R_d else A.ALIAS.get(n) if A.ALIAS.get(n) in R_d else A._buscar(n, list(R_d)))
+        if nf in R_d:
+            return ("fd", nf)
         k = Ud["clave"](n)
         if k[0] == "fd":
             return k
-        m = k[1] if k[1] in Ud["otros"] else A._buscar(n, Ud["otros"])
+        m = k[1] if k[1] in Ud["otros"] else A.ALIAS_X.get(n) if A.ALIAS_X.get(n) in Ud["otros"] else A._unir_eq(n, Ud["otros"], difuso=True)
         return ("x", m) if m else None
     kl, kv = ck(x["local"]), ck(x["visita"])
     e_ = Ud["esperados"](kl, kv) if kl and kv else None
@@ -84,3 +89,21 @@ for x in H:
     ll_k.append(-math.log(max(x["pm"][K[x["gano"]]], 1e-6)))
 print("juegos del historial:", len(H), "| sin motor:", sin)
 print(f"MOTOR UEFA: n={len(ll_m)} log-loss motor {np.mean(ll_m):.4f} | Pinnacle {np.mean(ll_k):.4f}")
+# sensibilidad: vida y anclas (mismos juegos)
+for vida, al, ax in ((365, 3.0, 4.0), (180, 3.0, 4.0), (365, 1.0, 4.0), (365, 3.0, 8.0), (540, 3.0, 4.0)):
+    L1 = []
+    for x in H:
+        d = pd.Timestamp(x["inicio"][:10])
+        R_d = cache[d][1]
+        EQ_d = {e: c for e, c in EQS[d].items()}
+        Uv = A.modelo_uefa(F, R_d, EQ_d, d, vida=vida, ancla_l=al, ancla_x=ax)[0]
+        Ud = Uv
+        kl, kv = ck(x["local"]), ck(x["visita"])
+        e_ = Uv["esperados"](kl, kv) if kl and kv else None
+        if not e_:
+            continue
+        M = A._matriz(*e_, Uv["emp"])
+        i, j = np.indices(M.shape)
+        p = [M[i > j].sum(), np.trace(M), M[i < j].sum()]
+        L1.append(-math.log(max(p[K[x["gano"]]], 1e-6)))
+    print(f"   vida {vida} ancla liga {al} ancla equipo {ax}: n={len(L1)} log-loss {np.mean(L1):.4f}")

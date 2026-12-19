@@ -69,7 +69,7 @@ FD_USADAS = set()   # divisiones de football-data con partido hoy (para los enfr
 # faltas f/c, amarillas f/c, rojas f/c)]; las ligas «extra» solo traen goles (lo demás va en None)
 EST = {}
 EST_LIGA = {}   # equipo -> código de liga de football-data
-LIGAS_SOLO_EST = ("NOR", "SWE", "POL", "ROU", "SWZ")   # para los equipos de Champions / Europa de esas ligas
+LIGAS_SOLO_EST = ("NOR", "SWE", "POL", "ROU", "SWZ", "IRL", "FIN")   # para los equipos de Champions / Europa de esas ligas
 HIST = os.path.join(DATOS, "picks_historial.json")
 
 
@@ -773,7 +773,9 @@ ALIAS_ESPN = {"Internazionale": "Inter", "Inter Milan": "Inter", "Paris Saint-Ge
               "FC Midtjylland": "Midtjylland", "Bodø/Glimt": "Bodo/Glimt", "BSC Young Boys": "Young Boys", "FC Basel": "Basel",
               "FC Twente": "Twente", "Feyenoord Rotterdam": "Feyenoord", "PSV Eindhoven": "PSV Eindhoven", "Club Brugge": "Club Brugge",
               "Royal Antwerp": "Antwerp", "KRC Genk": "Genk", "Racing Genk": "Genk", "Galatasaray": "Galatasaray",
-              "Fenerbahçe": "Fenerbahce", "Beşiktaş": "Besiktas", "Besiktas": "Besiktas", "Celtic": "Celtic", "Rangers": "Rangers"}
+              "Fenerbahçe": "Fenerbahce", "Beşiktaş": "Besiktas", "Besiktas": "Besiktas", "Celtic": "Celtic", "Rangers": "Rangers",
+              "Brighton & Hove Albion": "Brighton", "F.C. København": "FC Copenhagen", "Heart of Midlothian": "Hearts",
+              "AGF": "Aarhus", "Besiktas JK": "Besiktas", "Atalanta BC": "Atalanta"}
 
 
 CIUDADES = {"warsaw", "warszawa", "poznan", "krakow", "vienna", "wien", "athens", "lisbon", "lisboa", "prague", "praha",
@@ -783,13 +785,55 @@ CIUDADES = {"warsaw", "warszawa", "poznan", "krakow", "vienna", "wien", "athens"
             "geneva", "lyon", "marseille", "paris", "lille", "porto", "braga", "piraeus", "thessaloniki", "salonika",
             "alkmaar", "enschede", "arnhem", "frankfurt", "leipzig", "berlin", "stuttgart", "dortmund", "mainz", "freiburg",
             "napoli", "naples", "genoa", "florence", "bologna", "bergamo", "malmo", "goteborg", "gothenburg", "trondheim",
-            "bergen", "molde", "aarhus", "herning", "cluj", "craiova", "genk", "gent", "ghent", "anderlecht", "brussels"}
+            "bergen", "molde", "aarhus", "herning", "cluj", "craiova", "genk", "gent", "ghent", "anderlecht", "brussels",
+            "napoca", "czestochowa", "bialystok", "plovdiv", "sofia", "belgrade", "zagreb", "split", "limassol", "nicosia"}
+ALIAS_X = {"Crvena Zvezda": "Red Star Belgrade", "FK Crvena Zvezda": "Red Star Belgrade", "Red Star": "Red Star Belgrade",
+           "Dinamo Zagreb": "Dinamo Zagreb", "GNK Dinamo Zagreb": "Dinamo Zagreb", "Ferencvarosi TC": "Ferencvaros",
+           "Ferencváros": "Ferencvaros", "Qarabag FK": "FK Qarabag", "Qarabağ": "FK Qarabag", "FC Copenhagen": "F.C. København"}
 
 
-def _norm_eq(n):
+GENERICOS = RELLENO | {"if", "ifk", "bk", "fk", "sk", "aif", "kaa", "nk", "jk", "se", "sports", "sport", "royal", "nec", "afc",
+                       "bc", "fc", "ac", "as", "sv", "vfl", "1", "1899", "1909", "1948", "1923", "1999", "03", "04", "05", "kv", "ff"}
+_TR = str.maketrans({"ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "å": "a", "ß": "ss", "ł": "l", "Ł": "l", "đ": "d", "ı": "i", "&": " "})
+
+
+def _tok(n):
+    """Palabras propias del nombre de un club (sin acentos ni relleno de club: «Brøndby IF» → {brondby})."""
     import unicodedata as _u
-    t = _u.normalize("NFKD", str(n)).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9 ]", " ", t)
+    t = _u.normalize("NFKD", str(n).translate(_TR)).encode("ascii", "ignore").decode().lower()
+    return {w for w in re.findall(r"[a-z0-9]+", t) if w not in GENERICOS}
+
+
+def _unir_eq(n, cands, difuso=False):
+    """Busca n entre cands por palabras propias: las de uno contenidas en las del otro y que no haya dos candidatos.
+    Lo que sobra tiene que ser una ciudad, o las palabras del candidato son largas y ningún otro equipo las comparte
+    («Raków Częstochowa» → Rakow; «AEK Larnaca» no es «AEK»; «Racing Luxembourg» no es «Racing Club»).
+    difuso: además acepta una sola palabra muy parecida (para «Omonoia» / «Omonia Nicosia»)."""
+    tn = _tok(n)
+    if not tn:
+        return None
+    toks = {c: _tok(c) for c in cands}
+    buenos = []
+    for c, tc in toks.items():
+        if not tc:
+            continue
+        if tc == tn:
+            return c
+        if tc < tn or tn < tc:
+            chico, grande = (tc, tn) if tc < tn else (tn, tc)
+            sobra = grande - chico
+            unico = all(len(w) >= 5 for w in chico) and sum(1 for o in toks.values() if chico <= o) == 1
+            if not (sobra - CIUDADES) or unico:
+                buenos.append(c)
+    if len(buenos) == 1:
+        return buenos[0]
+    if difuso and not buenos:
+        import difflib as _d
+        par = [(c, max(_d.SequenceMatcher(None, a, b).ratio() for a in tn for b in tc)) for c, tc in toks.items() if tc]
+        par = sorted(par, key=lambda t: -t[1])
+        if par and par[0][1] >= 0.85 and (len(par) == 1 or par[1][1] < 0.8):
+            return par[0][0]
+    return None
 
 
 def filas_uefa(hoy, max_pedidos=300):
@@ -809,17 +853,14 @@ def modelo_uefa(filas, R_EQ, EQ_LIGA, fecha, vida=365.0, ancla_l=3.0, ancla_x=4.
     Devuelve una función (local, visita) → (goles esperados local, visita) o None si falta un equipo, y el mapa de nombres."""
     from scipy.optimize import minimize
     nom = {}
+    todos = list(R_EQ)
 
     def clave(n):
         if n in nom:
             return nom[n]
         k = n if n in R_EQ else ALIAS_ESPN.get(n) if ALIAS_ESPN.get(n) in R_EQ else ALIAS.get(n) if ALIAS.get(n) in R_EQ else None
         if k is None:
-            k = _buscar(n, list(R_EQ))
-            if k:   # «AEK Larnaca» no es «AEK»: lo que sobra del nombre solo puede ser relleno de club o la ciudad
-                kn, ke = set(_norm_eq(n).split()), set(_norm_eq(k).split())
-                if ke < kn and (kn - ke) - RELLENO - CIUDADES:
-                    k = None
+            k = _unir_eq(n, todos)
         nom[n] = ("fd", k) if k else ("x", n)
         return nom[n]
     g = [(f, clave(l), clave(v), gl, gv) for f, l, v, gl, gv, _ in filas if f < fecha]
@@ -1197,7 +1238,8 @@ def futbol(partidos, hoy):
         k = U["clave"](n_casa)
         if k[0] == "fd":
             return k
-        m = k[1] if k[1] in U["otros"] else _buscar(n_casa, U["otros"])
+        m = k[1] if k[1] in U["otros"] else ALIAS_X.get(n_casa) if ALIAS_X.get(n_casa) in U["otros"] else \
+            _unir_eq(n_casa, U["otros"], difuso=True)
         return ("x", m) if m else None
 
     def nombre_fd(n, con_liga):
