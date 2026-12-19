@@ -1,38 +1,6 @@
 {
 "picks": [
 {
-"id": "F|Middlesbrough|Portsmouth|2026-12-19|Middlesbrough",
-"juego": "F|Middlesbrough|Portsmouth|2026-12-19",
-"deporte": "Fútbol",
-"liga": "Inglaterra · Championship",
-"inicio": "2026-12-19T11:00-04:00",
-"sin_hora": false,
-"partido": "Portsmouth @ Middlesbrough",
-"local": "Middlesbrough",
-"visita": "Portsmouth",
-"apuesta": "Middlesbrough",
-"casa": "TriunfoBet",
-"cuota": 1.5,
-"p": 0.689,
-"ev": 0.0335,
-"meta": {
-"m": "1x2",
-"lado": "l"
-},
-"res": [
-"F",
-"Middlesbrough",
-"Portsmouth",
-"2026-12-19"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-19T14:26+00:00",
-"actualizado": "2026-12-19T14:26+00:00",
-"avisado": "2026-12-19T14:26+00:00"
-},
-{
 "id": "F|Stade Bordelais|Lorient|2026-12-18|Lorient",
 "juego": "F|Stade Bordelais|Lorient|2026-12-18",
 "deporte": "Fútbol",
