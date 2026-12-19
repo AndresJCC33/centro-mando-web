@@ -1176,6 +1176,37 @@
     p.append(el('b', '', 'TriunfoBet: '), document.createTextNode(`${tb.misma_linea === false ? tb.apuesta + ' a ' : ''}${amTB(tb.cuota)} (${tb.cuota.toFixed(2)})${tb.ev != null ? ' · valor ' + valorTB(tb) : ''}`));
     return p;
   };
+  // Kalshi (19-dic): cuánto dinero se movió en el juego y qué probabilidad le da esa gente, al lado de Pinnacle
+  const miles = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')} M` : n >= 1e4 ? `${Math.round(n / 1e3)} mil`
+    : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace('.', ',')} mil` : String(Math.round(n)));
+  const bloqueKalshi = (g) => {
+    const k = g.kalshi;
+    if (!k || !k.p) return null;
+    const sec = el('section', 'an-bloque an-ks');
+    sec.append(el('h4', '', 'Dinero en Kalshi'));
+    const cifras = el('dl', 'an-ks-cifras');
+    for (const [t, v] of [['Contratos negociados', miles(k.vol)], ['En las últimas 24 h', miles(k.vol24)], ['Abiertos ahora', miles(k.oi)]]) {
+      const d = el('div', ''); d.append(el('dt', '', t), el('dd', '', v)); cifras.append(d);
+    }
+    sec.append(cifras);
+    const pin = (g.fuentes || []).find((f) => f.n.startsWith('Mercado') && f.n !== 'Mercado (TriunfoBet)' && f.n !== 'Mercado (≈ por hándicap)');
+    const pp = pin ? (pin.p.length === 3 ? pin.p : [pin.p[0], 1 - pin.p[0]]) : null;
+    const nombres = k.p.length === 3 ? [g.local, 'Empate', g.visita] : [g.local, g.visita];
+    const t = el('table', 'pj-tabla an-ks-t');
+    const th = el('tr', '');
+    for (const [h, cl] of [['', ''], ['Kalshi', 'n'], ['Hace un día', 'n'], ['Pinnacle', 'n']]) th.append(el('th', cl, h));
+    t.append(th);
+    k.p.forEach((p, i) => {
+      const tr = el('tr', '');
+      const dif = pp ? p - pp[i] : null;
+      tr.append(el('td', '', nombres[i]), el('td', 'n' + (dif != null && Math.abs(dif) >= 0.03 ? (dif > 0 ? ' pos' : ' neg') : ''), pct0(p)),
+        el('td', 'n tenue', k.p_dia ? pct0(k.p_dia[i]) : '—'), el('td', 'n tenue', pp ? pct0(pp[i]) : '—'));
+      t.append(tr);
+    });
+    sec.append(t);
+    sec.append(el('p', 'nota', 'Kalshi es un mercado de predicción regulado en EE. UU.: cada contrato paga US$1 si acierta y su precio es la probabilidad que le da esa gente. Es otro público y antes del juego mueve poco dinero: sirve de contexto, no cambia ningún pick.'));
+    return sec;
+  };
   const NOM_MK_TB = { ml: 'Ganador', dnb: 'Sin empate', dc: 'Doble oportunidad', hcp: 'Hándicap', tot: 'Total', ambos: 'Ambos marcan' };
   const bloqueTB = (g) => {
     const sec = el('section', 'an-bloque an-tb');
@@ -1238,6 +1269,15 @@
       fila.append(barraApilada(partes, f.n === 'FINAL' ? 30 : 24));
       q.append(fila);
     }
+    if (g.kalshi && g.kalshi.p) {   // 19-dic: Kalshi (mercado de predicción, dinero real): referencia aparte, no entra en FINAL
+      const k = g.kalshi.p;
+      const fila = el('div', 'an-fila an-ks-fila');
+      fila.append(el('span', 'an-et', 'Kalshi'));
+      fila.append(barraApilada(k.length === 3
+        ? [[k[0], C_LOC, pct0(k[0])], [k[1], C_EMP, `E ${pct0(k[1])}`], [k[2], C_VIS, pct0(k[2])]]
+        : [[k[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(k[0])}`], [k[1], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(k[1])}`]], 24));
+      q.append(fila);
+    }
     if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
     const mv = movimientoTxt(g.local, g.visita);
     if (mv) q.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
@@ -1268,7 +1308,7 @@
       pocas.append(el('h4', '', 'En pocas palabras'), ul);
     }
     const gr1 = el('div', 'an-grid'); gr1.append(q, ve);
-    panel('res', 'Resumen', gr1, bloqueTB(g), pocas);
+    panel('res', 'Resumen', gr1, bloqueKalshi(g), bloqueTB(g), pocas);
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {

@@ -2093,6 +2093,12 @@ def correr():
         print("TriunfoBet paga más que las otras casas en", n_tb, "juegos")
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"TriunfoBet: {type(e).__name__}: {e}")
+    # 19-dic: Kalshi (mercado de predicción con dinero real): precio, volumen e interés abierto de cada juego. Solo contexto.
+    try:
+        import kalshi as KS
+        print("Kalshi:", KS.anotar(juegos), "juegos")
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"Kalshi: {type(e).__name__}: {e}")
     try:
         picks = picks_historial(juegos, ahora)
     except Exception as e:  # noqa: BLE001

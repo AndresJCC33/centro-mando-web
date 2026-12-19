@@ -156,11 +156,16 @@ def anotar(juegos):
     if not ss:
         return 0
     evs = bajar(ss)
-    t = datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes")
+    ahora = datetime.now(timezone.utc)
+    t = ahora.astimezone().isoformat(timespec="minutes")
     n = 0
     for j in juegos:
         j.pop("kalshi", None)
-        if j.get("en_juego"):
+        try:
+            empezo = datetime.fromisoformat(j["inicio"]) <= ahora
+        except (KeyError, ValueError):
+            empezo = True
+        if j.get("en_juego") or empezo:   # en juego, Kalshi ya cotiza en vivo: solo vale el precio previo
             continue
         r = emparejar(j, evs)
         if r:
