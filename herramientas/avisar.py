@@ -23,12 +23,16 @@ def _entrega_diferida(ahora=None):
     return int(datetime(dia.year, dia.month, dia.day, SILENCIO[1], 0, tzinfo=cc).timestamp())
 
 
-def enviar(titulo, texto, prioridad=3, tags=None):
-    """Devuelve True si ntfy lo aceptó. Nunca rompe la corrida."""
+def enviar(titulo, texto, prioridad=3, tags=None, url_tb=None):
+    """Devuelve True si ntfy lo aceptó. Nunca rompe la corrida. Con url_tb, tocar el aviso abre el partido en TriunfoBet
+    (19-dic) y queda un botón para ver la página."""
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
         return False
-    msg = {"topic": topic, "title": titulo, "message": texto, "priority": prioridad, "tags": tags or [], "click": PAGINA}
+    msg = {"topic": topic, "title": titulo, "message": texto, "priority": prioridad, "tags": tags or [], "click": url_tb or PAGINA}
+    if url_tb:
+        msg["actions"] = [{"action": "view", "label": "Abrir en TriunfoBet", "url": url_tb, "clear": True},
+                          {"action": "view", "label": "Ver en la página", "url": PAGINA}]
     dif = _entrega_diferida()
     if dif:
         msg["delay"] = str(dif)   # ntfy lo guarda y lo entrega a las 7:00 am
@@ -138,7 +142,7 @@ def texto_pick(h, prueba=False):
     texto = "\n".join([
         equipos_txt(h) + (f" · {hora}" if hora else ""),
         f"🎯 {apuesta_txt(h)}",
-        f"💵 {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})",
+        f"💵 {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})" + (f" · tómala hasta {(1.06 if h.get('cat') == 'oro' else 1.03) / h['p']:.2f}" if h.get("p") else ""),
         tb_txt(h),
         f"💡 {razon_txt(h)}",
     ])
@@ -148,7 +152,7 @@ def texto_pick(h, prueba=False):
 def aviso_pick(h, prueba=False):
     """Aviso de un pick nuevo: cat «oro» (dorado), «dale» (CTF) o «verde» (Pick de cuota corta)."""
     titulo, texto = texto_pick(h, prueba)
-    return enviar(titulo, texto, prioridad=5 if h.get("cat") == "oro" else 4)
+    return enviar(titulo, texto, prioridad=5 if h.get("cat") == "oro" else 4, url_tb=h.get("url_tb"))
 
 
 def texto_caida(h, razon):

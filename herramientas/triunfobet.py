@@ -129,7 +129,8 @@ def bajar(guardar=True, deportes=None):
             m = _mercados(ev, mk, od, dep)
             if not m:
                 continue
-            eventos.append({"id": ev["id"], "dep": dep, "torneo": champs.get(ev.get("champId"), ""),
+            eventos.append({"id": ev["id"], "dep": dep, "sid": sid, "cat": ev.get("catId"), "champ": ev.get("champId"),
+                            "torneo": champs.get(ev.get("champId"), ""),
                             "pais": cats.get(ev.get("catId"), ""), "inicio": ini.isoformat(timespec="minutes"),
                             "local": local.strip(), "visita": visita.strip(), **m})
             n += 1
@@ -140,6 +141,18 @@ def bajar(guardar=True, deportes=None):
         with open(SALIDA, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     return doc
+
+
+PAGINA_TB = "https://triunfobet.com/altenar"
+
+
+def enlace(e):
+    """Enlace al partido en la página de apuestas de TriunfoBet (19-dic: para abrirlo directo desde el aviso)."""
+    if not e or not e.get("id"):
+        return PAGINA_TB
+    if e.get("sid") and e.get("cat") and e.get("champ"):
+        return f"{PAGINA_TB}#/sport/{e['sid']}/category/{e['cat']}/championship/{e['champ']}/event/{e['id']}"
+    return f"{PAGINA_TB}#/event/{e['id']}"
 
 
 def cargar():
@@ -368,7 +381,7 @@ def anotar(juegos, doc=None, precio_de=None, guardar=False):
             except Exception:  # noqa: BLE001
                 pre = None
         usados.add(e["id"])
-        j["tb"] = {"evento": f"{e['local']} vs. {e['visita']}", "torneo": e.get("torneo", ""), "act": doc.get("generado"),
+        j["tb"] = {"evento": f"{e['local']} vs. {e['visita']}", "torneo": e.get("torneo", ""), "act": doc.get("generado"), "url": enlace(e),
                    "ref": "motor" if j.get("deporte") == "LVBP" else "Pinnacle", "op": opciones(j, e, inv, pre)}
         if j.get("deporte") == "LVBP" and e.get("ml"):
             # sin Pinnacle, el mercado de la LVBP es TriunfoBet sin su margen: va en «¿Quién gana?» y en el historial
@@ -400,12 +413,16 @@ def a_valor(j):
            if o.get("cmp") == "=" and o.get("cuota") and o["m"] in ("ml", "hcp", "tot")}
     n = 0
     for x in j.get("valor") or []:
+        if x.get("tb") and x.get("otra"):   # corrida anterior: vuelve la mejor de las otras casas antes de comparar
+            x.update(x.pop("otra"))
+            x.pop("tb", None)
         me = x.get("meta") or {}
         if not x.get("mercado_ok") or x.get("p") is None or not x.get("cuota"):
             continue
         m = "ml" if me.get("m") == "1x2" else me.get("m")
         o = ops.get(_k(m, me.get("lado"), me.get("linea")))
         if o and o["cuota"] > x["cuota"] + 1e-9:
+            x["otra"] = {"casa": x.get("casa"), "cuota": x["cuota"], "ev": x.get("ev")}
             x.update(casa="TriunfoBet", cuota=o["cuota"], ev=round(x["p"] * o["cuota"] - 1, 4), tb=True)
             n += 1
     if n:

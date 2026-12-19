@@ -192,6 +192,9 @@ def candidatos(ahora):
         gm = {g["id"]: g for g in JA["juegos"]}
         for c in out:
             o = triunfobet.para_pick(gm.get(c["juego"]), c.get("meta"))
+            url = ((gm.get(c["juego"]) or {}).get("tb") or {}).get("url")
+            if url:
+                c["url_tb"] = url   # 19-dic: el aviso abre el partido en TriunfoBet
             if o:
                 c["tb"] = {k: o.get(k) for k in ("apuesta", "cuota", "ev", "cmp", "linea", "misma_linea")}
                 if c["tipo"] == "viento":   # la ventaja del viento es la de la baja con viento, no la de Pinnacle
@@ -383,6 +386,8 @@ def correr(ahora=None):
         ult = {"t": t, "cuota": c["cuota"], "p": c["p"], "ev": c["ev"]}
         if h:
             h.update({k: c[k] for k in ("cuota", "p", "ev", "casa", "por_que")}, ultimo=ult)
+            if c.get("url_tb"):
+                h["url_tb"] = c["url_tb"]
             if c.get("tb"):
                 h["tb"] = c["tb"]
             else:

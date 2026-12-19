@@ -1,0 +1,44 @@
+name: TriunfoBet rápido (cada 10 min)
+# 19-dic (pedido de Andrés): las cuotas buenas duran poco. Cada 10 minutos se leen las cuotas de TriunfoBet (gratis) y se
+# comparan con el precio justo de Pinnacle de la última corrida; si hay valor, sale el pick y el aviso en minutos.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 10-23,0-5 * * *"   # de 6 am a 1:59 am de Caracas
+permissions:
+  contents: write
+concurrency:
+  group: tb_rapido
+  cancel-in-progress: true
+jobs:
+  tb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas scipy
+      - name: Cuotas de TriunfoBet contra el precio justo y avisos
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python herramientas/tb_rapido.py
+      - name: Publicar si cambió (si otra corrida publicó antes, se rehace sobre lo nuevo)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          git config user.name "centro-mando-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git add datos
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "TriunfoBet rápido $(TZ=America/Caracas date '+%d-%b %H:%M')"
+            if git push -q; then exit 0; fi
+            # alguien publicó mientras tanto: se toma lo nuevo y se vuelve a correr encima (nunca se pisa lo de otra corrida)
+            python herramientas/tb_rapido.py --guardar-marcas /tmp/marcas.json
+            git fetch -q origin main && git reset -q --hard origin/main
+            python herramientas/tb_rapido.py --marcas /tmp/marcas.json
+            sleep $((i * 3))
+          done
+          exit 1
