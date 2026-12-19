@@ -757,6 +757,8 @@ def filas_espn(liga, hoy, max_pedidos=160, desde=None, dia_ok=None):
 UEFA_ESPN = {"uefa.champions": None, "uefa.europa": None, "uefa.europa.conf": None,
              "uefa.champions_qual": (6, 7, 8), "uefa.europa_qual": (6, 7, 8), "uefa.europa.conf_qual": (6, 7, 8)}
 UEFA_DESDE = "2025-06-20"
+LIGAS_UEFA = {"E0", "SP1", "D1", "I1", "F1", "N1", "P1", "B1", "T1", "G1", "SC0", "AUT", "DNK", "SWZ", "NOR", "SWE", "POL", "ROU",
+              "IRL", "FIN"}
 UEFA_CLAVES = ("soccer_uefa_champs_league", "soccer_uefa_europa_league", "soccer_uefa_europa_conference_league")
 ALIAS_ESPN = {"Internazionale": "Inter", "Inter Milan": "Inter", "Paris Saint-Germain": "Paris SG", "Bayer Leverkusen": "Leverkusen",
               "Borussia Dortmund": "Dortmund", "Atlético Madrid": "Ath Madrid", "Atletico Madrid": "Ath Madrid",
@@ -855,7 +857,10 @@ def modelo_uefa(filas, R_EQ, EQ_LIGA, fecha, vida=540.0, ancla_l=3.0, ancla_x=4.
     Devuelve una función (local, visita) → (goles esperados local, visita) o None si falta un equipo, y el mapa de nombres."""
     from scipy.optimize import minimize
     nom = {}
-    todos = list(R_EQ)
+    # solo primeras divisiones europeas: «Red Star Belgrade» no es el Red Star de la Ligue 2, ni «Racing Luxembourg» el
+    # Racing Club argentino
+    todos = [t for t in R_EQ if EQ_LIGA.get(t) in LIGAS_UEFA]
+    R_EQ = {t: R_EQ[t] for t in todos}
 
     def clave(n):
         if n in nom:
@@ -938,7 +943,7 @@ def modelo_uefa(filas, R_EQ, EQ_LIGA, fecha, vida=540.0, ancla_l=3.0, ancla_x=4.
             pe.append(np.trace(_matriz(*e_, 1.0)))
             re_.append(x1 == x2)
     emp = float(np.clip(np.mean(re_) / np.mean(pe), 0.85, 1.35)) if len(pe) >= 50 else 1.0
-    return {"esperados": esperados, "clave": clave, "emp": emp, "nivel": nivel, "n": len(g), "otros": otros}, nom
+    return {"esperados": esperados, "clave": clave, "emp": emp, "nivel": nivel, "n": len(g), "otros": otros, "fd": set(todos)}, nom
 
 
 def _poisson_ratings(g, fecha, vida=240.0, ancla=8.0):
@@ -1240,7 +1245,7 @@ def futbol(partidos, hoy):
             AVISOS.append(f"motor copas UEFA: {type(e).__name__}: {e}")
 
     def clave_uefa(n_casa, n_fd):
-        if n_fd in R_EQ:
+        if n_fd in U["fd"]:
             return ("fd", n_fd)
         k = U["clave"](n_casa)
         if k[0] == "fd":

@@ -70,7 +70,7 @@ for x in H:
 
     def ck(n):
         nf = NOMBRES.get(n) or (n if n in R_d else A.ALIAS.get(n) if A.ALIAS.get(n) in R_d else A._buscar(n, list(R_d)))
-        if nf in R_d:
+        if nf in Ud["fd"]:
             return ("fd", nf)
         k = Ud["clave"](n)
         if k[0] == "fd":
