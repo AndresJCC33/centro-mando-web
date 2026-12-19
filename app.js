@@ -1504,7 +1504,7 @@
     // la etiqueta dice en qué sección de Picks está el juego (CTF, Batacazo o Pick): un juego va en una sola
     const empezo = yaEmpezoG(g);
     const pdsJ = [...(PD && PD.ahora ? PD.ahora : []).filter((x) => x.juego === g.id),
-      ...(PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.juego === g.id && h.estado !== 'retirado')];
+      ...(PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.juego === g.id && cuentaPD(h))];
     const enPD = ['oro', 'dale'].map((k) => pdsJ.find((x) => x.cat === k)).find(Boolean) || (g.apostar ? null : pdsJ.find((x) => x.cat === 'bata'));
     const nomPD = enPD ? NOM_CAT[enPD.cat] : g.apostar ? 'Pick' : '';
     const rh = AH && AH.juegos ? AH.juegos.find((x) => x.id === g.id && x.res) : null;
@@ -1788,13 +1788,15 @@
   // Los tipos son excluyentes: un juego con Pick CTF o Batacazo (vigente o ya jugado) no cuenta como «Pick»
   // desde el 5-dic: Dorado y CTF van antes que el Pick; Batacazo y Props son solo informativos y no le quitan el juego a nadie
   const CAT_FUERTE = new Set(['oro', 'dale']);
-  const juegosPD = () => new Set([...(PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado !== 'retirado' && h.juego && CAT_FUERTE.has(h.cat)).map((h) => h.juego),
+  // 19-dic: un pick que llegó al teléfono cuenta aunque después se caiga (el aviso dice «si ya la tomaste, mantenla»)
+  const cuentaPD = (h) => h.estado !== 'retirado' || !!h.avisado;
+  const juegosPD = () => new Set([...(PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => cuentaPD(h) && h.juego && CAT_FUERTE.has(h.cat)).map((h) => h.juego),
     ...(PD && PD.ahora ? PD.ahora : []).filter((x) => x.juego && CAT_FUERTE.has(x.cat)).map((x) => x.juego)]);
   // Pick CTF y Batacazo por tarjeta de juego (los retirados antes del juego no cuentan)
   const pdDeJuego = () => {
     const o = {};
     for (const h of PD && PD.hist ? Object.values(PD.hist) : []) {
-      if (!h.juego || h.estado === 'retirado') continue;
+      if (!h.juego || !cuentaPD(h)) continue;
       (o[h.juego] = o[h.juego] || []).push(h);
     }
     return o;
@@ -2076,7 +2078,7 @@
     const pdJ = juegosPD();
     const out = [];
     for (const h of PD && PD.hist ? Object.values(PD.hist) : []) {
-      if (h.estado === 'retirado' || !['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado)) continue;
+      if (!cuentaPD(h) || !['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado)) continue;
       if (!(dep === 'Todos' || h.deporte === dep) || !mhPasa(h) || !pasaMer(h)) continue;
       out.push({ dia: diaCcs(h.inicio), tipo: catDe(h), r: h.resultado === 'GANADO' ? 'G' : h.resultado === 'PERDIDO' ? 'P' : 'E', u: h.unidades || 0 });
     }
@@ -2158,7 +2160,7 @@
   };
   const cuadroTipos = (caja, picksJug) => {
     picksJug = picksJug.filter(pasaMer);
-    const pd = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado !== 'retirado' && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
+    const pd = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => cuentaPD(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
     const liq = (xs) => xs.filter((h) => ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado));
     const fila = (nom, xs, sub) => {
       const l = liq(xs);
@@ -2184,10 +2186,10 @@
     const PR_ = pd.filter((h) => catDe(h) === 'prop');
     if (PR_.length) filas.push({ ...fila('Props (informativo)', PR_), clave: 'prop', xs: PR_ });
     // los que se cayeron antes del juego: no cuentan, pero se muestra qué habría pasado (solo el neto)
-    const CA = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.estado === 'retirado' && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
-    if (CA.length) filas.push({ ...fila('Caídos (no cuentan)', CA), clave: null, caidos: true });
+    const CA = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => !cuentaPD(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
+    if (CA.length) filas.push({ ...fila('Caídos sin aviso (no cuentan)', CA), clave: null, caidos: true });
     caja.append(el('h3', 'pk-tit', `Por tipo de pick${fMer ? ` · ${MERCADOS.find(([v]) => v === fMer)[1]}` : ''}`));
-    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle al empezar · «Caídos»: no cuentan.'));
+    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle al empezar · si llegó el aviso, el pick cuenta aunque después se caiga (ya lo tomaste) · «Caídos sin aviso»: no cuentan.'));
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Tipo', ''], ['Picks', 'n'], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Cierre', 'n']]) tr0.append(el('th', cl, h));
     th.append(tr0); t.append(th);
@@ -2243,7 +2245,7 @@
       box.append(el('h3', 'pk-tit', `Apuestas · ${sel.nom.replace('· ', 'Pick CTF · ')} (${sel.xs.length})`));
       for (const h of [...sel.xs].sort((a, b) => String(b.inicio).localeCompare(String(a.inicio)))) {
         const marc = h.marcador ? ` · ${h.marcador.split('-').reverse().join('-')}` : h.real != null ? ` · hizo ${h.real}` : '';
-        filaAp(diaCcs(h.inicio), `${h.visita} @ ${h.local}${marc}`, h.apuesta, h.primero.cuota,
+        filaAp(diaCcs(h.inicio), `${h.visita} @ ${h.local}${marc}${h.estado === 'retirado' ? ' · se cayó tras el aviso' : ''}`, h.apuesta, h.primero.cuota,
           RES[h.resultado] || (h.estado === 'vivo' ? 'Por jugar' : 'Pendiente'), h.unidades, juegoDePD(h));
         n++;
       }
