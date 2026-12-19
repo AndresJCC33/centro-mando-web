@@ -307,6 +307,10 @@ def _avisar_caida(h):
         print("aviso caída:", type(e).__name__, e)
 
 
+def catDe_(h):
+    return "prop" if h.get("tipo") == "jugador" else h.get("cat")
+
+
 def correr(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     doc = _leer(SALIDA, {"hist": {}})
@@ -326,6 +330,18 @@ def correr(ahora=None):
             h.update(estado="retirado", retirado_t=h.get("retirado_t") or "2026-12-06T00:30-04:00",
                      motivo=f"Pinnacle le daba {(h.get('ultimo') or h)['p']:.0%} y desde el 6-dic el dorado pide 46 % o más")
     vivos = candidatos(ahora) + candidatos_jugador(ahora)
+    # 19-dic (auditoría): el modelo de jugadores está bien calibrado en general, pero en los props que elige (donde más
+    # difiere de DraftKings) acierta bastante menos de lo que dice. Cada prop lleva su récord real para no engañar.
+    cal = [h for h in hist.values() if catDe_(h) == "prop" and h.get("resultado") in ("GANADO", "PERDIDO")]
+    if len(cal) >= 30:
+        ok = sum(h["resultado"] == "GANADO" for h in cal)
+        pm = sum((h.get("primero") or h)["p"] for h in cal) / len(cal)
+        u = sum(h.get("unidades") or 0 for h in cal)
+        lin = (f"Récord real de los props desde el 29-nov: {ok}-{len(cal) - ok} ({ok / len(cal):.0%} de acierto, el modelo "
+               f"esperaba {pm:.0%}), {u:+.1f} u. El valor real ha sido mucho menor que el estimado.")
+        for c in vivos:
+            if c.get("cat") == "prop":
+                c["por_que"] = c["por_que"] + [lin]
     # señales contrarias en el mismo total (viento dice baja y el precio dice alta, o al revés): no se da ninguna
     tots = {}
     for c in vivos:
