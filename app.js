@@ -1176,6 +1176,23 @@
     p.append(el('b', '', 'TriunfoBet: '), document.createTextNode(`${tb.misma_linea === false ? tb.apuesta + ' a ' : ''}${amTB(tb.cuota)} (${tb.cuota.toFixed(2)})${tb.ev != null ? ' · valor ' + valorTB(tb) : ''}`));
     return p;
   };
+  // 19-dic: nombre corto de cada fila de «¿Quién gana?» y qué es (los nombres largos se cortaban en el teléfono)
+  const FILA_QUIEN = {
+    Mercado: ['Mercado', 'las cuotas sin margen (las de Pinnacle cuando las publica)'],
+    'Mercado (Pinnacle)': ['Mercado', 'las cuotas de Pinnacle sin margen'],
+    'Mercado (TriunfoBet)': ['TriunfoBet', 'las cuotas de TriunfoBet sin margen (la LVBP no tiene Pinnacle)'],
+    'Mercado (≈ por hándicap)': ['Mercado ≈', 'estimado desde el hándicap de Pinnacle, que no publica ganador en una paliza anunciada'],
+    'Motor 1 (ratings)': ['Ratings', 'motor 1: fuerza de cada equipo por EPA por jugada, puntos y mariscal'],
+    'Motor 2 (series)': ['Series', 'motor 2: simula el juego serie por serie, 100.000 veces'],
+    'Motor (Poisson)': ['Motor', 'goles esperados de cada equipo según su liga (Poisson)'],
+    'Motor NCAAB': ['Motor', 'eficiencia por posesión de cada equipo, ajustada por rival, y simulación del juego'],
+    'Motor NHL': ['Motor', 'goles de Poisson de cada equipo, con prórroga y shootout'],
+    'Motor NCAAF': ['Motor', 'ataque y defensa de cada equipo por puntos, y simulación del juego'],
+    'Motor NBA': ['Motor', 'el motor de simulación de la NBA, con su margen propio'],
+    'Motor LVBP': ['Motor', 'el motor de simulación de la LVBP (sin abridor anunciado usa uno promedio)'],
+    'Elo de CFBD': ['Elo CFBD', 'rating Elo de CollegeFootballData'],
+    FINAL: ['FINAL', 'la que vale para el valor: la del mercado cuando hay; si no, la del motor'],
+  };
   // Kalshi (19-dic): cuánto dinero se movió en el juego y qué probabilidad le da esa gente, al lado de Pinnacle
   const miles = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')} M` : n >= 1e4 ? `${Math.round(n / 1e3)} mil`
     : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace('.', ',')} mil` : String(Math.round(n)));
@@ -1268,9 +1285,12 @@
     // 1. quién gana
     const q = el('section', 'an-bloque');
     q.append(el('h4', '', '¿Quién gana?'));
+    const quien = [];   // qué es cada fila, para la leyenda de abajo
     for (const f of g.fuentes) {
       const fila = el('div', 'an-fila' + (f.n === 'FINAL' ? ' final' : ''));
-      fila.append(el('span', 'an-et', f.n === 'Mercado (TriunfoBet)' ? 'TriunfoBet' : f.n === 'Mercado (≈ por hándicap)' ? 'Mercado ≈' : f.n));
+      const [corto, que] = FILA_QUIEN[f.n] || [f.n, ''];
+      if (que && !quien.some(([k]) => k === corto)) quien.push([corto, que]);
+      fila.append(el('span', 'an-et', corto));
       const partes = f.p.length === 3
         ? [[f.p[0], C_LOC, `${pct0(f.p[0])}`], [f.p[1], C_EMP, `E ${pct0(f.p[1])}`], [f.p[2], C_VIS, `${pct0(f.p[2])}`]]
         : [[f.p[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(f.p[0])}`], [1 - f.p[0], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(1 - f.p[0])}`]];
@@ -1285,8 +1305,14 @@
         ? [[k[0], C_LOC, pct0(k[0])], [k[1], C_EMP, `E ${pct0(k[1])}`], [k[2], C_VIS, pct0(k[2])]]
         : [[k[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(k[0])}`], [k[1], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(k[1])}`]], 24));
       q.append(fila);
+      quien.push(['Kalshi', 'mercado de predicción de EE. UU. con dinero real (en «Dinero en Kalshi», cuánto se negoció)']);
     }
     if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
+    if (quien.length) {
+      const ley = el('dl', 'an-quien');
+      for (const [k, t] of quien) { const d = el('div', ''); d.append(el('dt', '', k), el('dd', '', t)); ley.append(d); }
+      q.append(ley);
+    }
     const mv = movimientoTxt(g.local, g.visita);
     if (mv) q.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
     // 2. valor esperado
@@ -2234,23 +2260,21 @@
     const PR_ = pd.filter((h) => catDe(h) === 'prop');
     if (PR_.length) filas.push({ ...fila('Props (informativo)', PR_), clave: 'prop', xs: PR_ });
     // los que se cayeron antes del juego: no cuentan, pero se muestra qué habría pasado (solo el neto)
+    // 19-dic: separados y con su lista. Los CTF y Dorados caídos sin aviso son todos del 29-nov al 7-dic (antes de que
+    // existieran los avisos; desde entonces cada uno se avisa al salir). Los informativos nunca se avisan.
     const CA = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => !cuentaPD(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
-    if (CA.length) filas.push({ ...fila('Caídos sin aviso (no cuentan)', CA), clave: null, caidos: true });
+    const CAa = CA.filter((h) => ['dale', 'oro'].includes(catDe(h)));
+    const CAi = CA.filter((h) => !['dale', 'oro'].includes(catDe(h)));
+    if (CAa.length) filas.push({ ...fila('Caídos sin aviso (salieron antes del 7-dic)', CAa), clave: 'caidos', xs: CAa, caidos: true });
+    if (CAi.length) filas.push({ ...fila('Informativos que se cayeron', CAi), clave: 'caidos-info', xs: CAi, caidos: true });
     caja.append(el('h3', 'pk-tit', `Por tipo de pick${fMer ? ` · ${MERCADOS.find(([v]) => v === fMer)[1]}` : ''}`));
-    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle al empezar · si llegó el aviso, el pick cuenta aunque después se caiga (ya lo tomaste) · «Caídos sin aviso»: no cuentan.'));
+    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle al empezar · si llegó el aviso, el pick cuenta aunque después se caiga (ya lo tomaste) · «Caídos sin aviso»: CTF y Dorados que salieron del 29-nov al 7-dic, cuando todavía no había avisos; no cuentan · toca cualquier fila para ver sus apuestas.'));
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Tipo', ''], ['Picks', 'n'], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Cierre', 'n']]) tr0.append(el('th', cl, h));
     th.append(tr0); t.append(th);
     const tb = el('tbody');
     for (const f of filas) {
-      if (f.caidos) {
-        const tr = el('tr', 'mh-caidos');
-        tr.append(el('td', '', f.nom), el('td', 'n', f.l < f.n ? `${f.l}/${f.n}` : String(f.n)), el('td', 'n', f.l ? `${f.g}-${f.p}` : '—'),
-          el('td', 'n', f.l ? F.u(f.u) : '—'), el('td', 'n', f.l ? F.pcts(f.u / f.l) : '—'), el('td', 'n', '—'));
-        tb.append(tr);
-        continue;
-      }
-      const tr = el('tr', (f.sub ? 'mh-liga' : 'mh-tipo-' + String(f.clave).split(':')[0]) + ' mh-clic' + (mhTipoSel === f.clave ? ' mh-sel' : ''));
+      const tr = el('tr', (f.sub ? 'mh-liga' : 'mh-tipo-' + String(f.clave).split(':')[0]) + (f.caidos ? ' mh-caidos' : '') + ' mh-clic' + (mhTipoSel === f.clave ? ' mh-sel' : ''));
       tr.tabIndex = 0;
       tr.setAttribute('aria-expanded', String(f.desplegable ? abiertoCTF : mhTipoSel === f.clave));
       const abrir = () => { mhTipoSel = mhTipoSel === f.clave || (f.clave === 'dale' && abiertoCTF) ? null : f.clave; pintarMotorHist(); const d = document.getElementById('mh-tipo-lista'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -2264,7 +2288,7 @@
     t.append(tb);
     const cj = el('div', 'caja mh-caja'); cj.append(t); caja.append(cj);
     // detalle: las apuestas del tipo que se tocó
-    const sel = mhTipoSel == null ? null : filas.find((f) => f.clave != null && f.clave === mhTipoSel); // la fila «Caídos» no tiene clave ni lista
+    const sel = mhTipoSel == null ? null : filas.find((f) => f.clave != null && f.clave === mhTipoSel);
     if (!sel) { caja.append(el('p', 'nota', 'Toca un tipo para ver sus apuestas una por una.')); return; }
     const box = el('div', 'mh-tipo-lista'); box.id = 'mh-tipo-lista';
     const RES = { GANADO: 'Ganado', PERDIDO: 'Perdido', PUSH: 'Nulo', NULO: 'Nulo' };
@@ -2291,9 +2315,14 @@
       }
     } else {
       box.append(el('h3', 'pk-tit', `Apuestas · ${sel.nom.replace('· ', 'Pick CTF · ')} (${sel.xs.length})`));
+      if (sel.caidos) box.append(el('p', 'nota', sel.clave === 'caidos'
+        ? 'Salieron del 29-nov al 7-dic, antes de que existieran los avisos al teléfono (el aviso sale cuando el pick aparece), y después se cayeron. No cuentan en el récord: aquí está lo que habría pasado, a la cuota con que salieron, y por qué se cayeron.'
+        : 'Batacazos, props y picks en prueba que dejaron de cumplir antes del juego. Son informativos (nunca se avisan): aquí está lo que habría pasado.'));
       for (const h of [...sel.xs].sort((a, b) => String(b.inicio).localeCompare(String(a.inicio)))) {
         const marc = h.marcador ? ` · ${h.marcador.split('-').reverse().join('-')}` : h.real != null ? ` · hizo ${h.real}` : '';
-        filaAp(diaCcs(h.inicio), `${h.visita} @ ${h.local}${marc}${h.estado === 'retirado' ? ' · se cayó tras el aviso' : ''}`, h.apuesta, h.primero.cuota,
+        const cayo = h.estado !== 'retirado' ? '' : h.avisado ? ' · se cayó tras el aviso' : ` · se cayó${h.motivo ? ': ' + h.motivo : ''}`;
+        const ap = sel.clave === 'caidos-info' ? `${NOM_CAT[catDe(h)] || ''}: ${h.apuesta}` : h.apuesta;
+        filaAp(diaCcs(h.inicio), `${h.visita} @ ${h.local}${marc}${cayo}`, ap, h.primero.cuota,
           RES[h.resultado] || (h.estado === 'vivo' ? 'Por jugar' : 'Pendiente'), h.unidades, juegoDePD(h));
         n++;
       }

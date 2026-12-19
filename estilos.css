@@ -1110,3 +1110,10 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
   .an-ks-cifras dd { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* 19-dic: qué es cada fila de «¿Quién gana?» */
+.an-quien { margin: 0.6rem 0 0; display: grid; gap: 0.28rem; font-size: 0.78rem; line-height: 1.35; }
+.an-quien > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.6rem; }
+.an-quien dt { color: var(--tinta); font-weight: 650; }
+.an-quien dd { margin: 0; color: var(--tinta-suave); }
+@media (max-width: 560px) { .an-quien > div { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0.4rem; } }
+.mh-tabla tr.mh-caidos.mh-clic td:first-child { text-decoration-style: dashed; }
