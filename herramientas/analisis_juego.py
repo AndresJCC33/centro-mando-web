@@ -790,12 +790,13 @@ CIUDADES = {"warsaw", "warszawa", "poznan", "krakow", "vienna", "wien", "athens"
             "napoli", "naples", "genoa", "florence", "bologna", "bergamo", "malmo", "goteborg", "gothenburg", "trondheim",
             "bergen", "molde", "aarhus", "herning", "cluj", "craiova", "genk", "gent", "ghent", "anderlecht", "brussels",
             "napoca", "czestochowa", "bialystok", "helsinki", "kuopio", "turku", "tampere", "seinajoki"}
-ALIAS_X = {"Crvena Zvezda": "Red Star Belgrade", "FK Crvena Zvezda": "Red Star Belgrade", "Red Star": "Red Star Belgrade",
+ALIAS_X = {"Hapoel Be'er Sheva": "Hapoel Be'er", "Hapoel Beer Sheva": "Hapoel Be'er", "Crvena Zvezda": "Red Star Belgrade", "FK Crvena Zvezda": "Red Star Belgrade", "Red Star": "Red Star Belgrade",
            "Dinamo Zagreb": "Dinamo Zagreb", "GNK Dinamo Zagreb": "Dinamo Zagreb", "Ferencvarosi TC": "Ferencvaros",
            "Ferencváros": "Ferencvaros", "Qarabag FK": "FK Qarabag", "Qarabağ": "FK Qarabag", "FC Copenhagen": "F.C. København"}
 
 
 GENERICOS = RELLENO | {"if", "ifk", "bk", "fk", "sk", "aif", "kaa", "nk", "jk", "se", "sports", "sport", "royal", "nec", "afc",
+                       "pfc", "pfk", "kf", "hnk", "gnk", "ofk", "bfc", "csm",
                        "bc", "fc", "ac", "as", "sv", "vfl", "1", "1899", "1909", "1948", "1923", "1999", "03", "04", "05", "kv", "ff"}
 _TR = str.maketrans({"ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "å": "a", "ß": "ss", "ł": "l", "Ł": "l", "đ": "d", "ı": "i", "&": " "})
 
