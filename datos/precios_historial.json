@@ -992,12 +992,12 @@
 "ventaja": 0.0316,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T10:45-04:00",
-"p_cierre": 0.2965,
-"clv": -0.0423,
+"p_cierre": 0.2922,
+"clv": -0.0562,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T20:17-04:00"
+"foto_cierre": "2026-12-18T20:54-04:00"
 },
 {
 "id": "23950bc108c9b904ab75e600724a82b9|Los Angeles Lakers",
@@ -1017,12 +1017,12 @@
 "ventaja": 0.0643,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-18T16:48-04:00",
-"p_cierre": 0.4559,
-"clv": -0.0244,
+"p_cierre": 0.4813,
+"clv": 0.03,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-18T20:17-04:00"
+"foto_cierre": "2026-12-18T20:54-04:00"
 },
 {
 "id": "23950bc108c9b904ab75e600724a82b9|Minnesota Timberwolves",
@@ -1042,11 +1042,12 @@
 "ventaja": 0.0501,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-18T20:17-04:00",
-"p_cierre": 0.5441,
-"clv": 0.0501,
+"p_cierre": 0.5187,
+"clv": 0.0011,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-18T20:54-04:00"
 },
 {
 "id": "3cecb31c2f804bcfeccaa6922b5fee91|Toronto Raptors",
