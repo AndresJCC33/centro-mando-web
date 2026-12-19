@@ -35,7 +35,9 @@ LIGAS_FD = {"E0": "Premier", "E1": "Championship", "SP1": "LaLiga", "SP2": "LaLi
             "N1": "Eredivisie", "P1": "Portugal", "T1": "Turquia", "B1": "Belgica", "G1": "Grecia", "SC0": "Escocia",
             "E2": "League One", "E3": "League Two",
             # ligas «extra» de football-data (archivo new/<país>.csv: solo goles, sin tiros ni tarjetas)
-            "ARG": "Argentina", "BRA": "Brasil", "AUT": "Austria", "DNK": "Dinamarca", "MEX": "Mexico", "JPN": "Japon"}
+            "ARG": "Argentina", "BRA": "Brasil", "AUT": "Austria", "DNK": "Dinamarca", "MEX": "Mexico", "JPN": "Japon",
+            # 19-dic (auditoría): la Superliga suiza tenía precio y modelo pero sus equipos no se unían por nombre (0 de 6)
+            "SWZ": "Suiza"}
 # liga principal dentro del archivo extra (el de Argentina trae también la Copa de la Liga)
 EXTRA_FD = {"ARG": "Liga Profesional", "BRA": "Serie A", "AUT": "Bundesliga", "DNK": "Superliga", "MEX": "Liga MX",
             "JPN": "J1 League", "SWZ": "Super League",
@@ -67,6 +69,12 @@ ALIAS = {
     "VfB Stuttgart": "Stuttgart", "VfL Wolfsburg": "Wolfsburg", "VfL Bochum": "Bochum", "SC Freiburg": "Freiburg",
     "FC St. Pauli": "St Pauli", "Union Berlin": "Union Berlin", "Hamburger SV": "Hamburg", "Werder Bremen": "Werder Bremen",
     "Atlético Madrid": "Ath Madrid", "Atletico Madrid": "Ath Madrid", "Athletic Bilbao": "Ath Bilbao",
+    # 19-dic (auditoría): equipos que se quedaban sin motor por el nombre
+    "Peterborough United": "Peterboro", "Basaksehir": "Buyuksehyr", "Istanbul Basaksehir": "Buyuksehyr",
+    "İstanbul Başakşehir": "Buyuksehyr", "Erzurum BB": "Erzurumspor", "Erzurumspor FK": "Erzurumspor",
+    "Braga": "Sp Braga", "SC Braga": "Sp Braga", "Vitória SC": "Guimaraes", "Vitoria SC": "Guimaraes",
+    "Vitória Guimarães": "Guimaraes", "Vitoria Guimaraes": "Guimaraes",
+    "Grasshopper Zürich": "Grasshoppers", "Grasshoppers Zürich": "Grasshoppers", "Grasshopper Zurich": "Grasshoppers",
     "Celta Vigo": "Celta", "Real Sociedad": "Sociedad", "Rayo Vallecano": "Vallecano", "Espanyol": "Espanol",
     "Real Betis": "Betis", "Deportivo Alavés": "Alaves", "Alavés": "Alaves", "CA Osasuna": "Osasuna",
     "Inter Milan": "Inter", "AC Milan": "Milan", "AS Roma": "Roma", "SSC Napoli": "Napoli", "Hellas Verona": "Verona",
@@ -251,9 +259,12 @@ def unir_nombres(nombres, equipos, por_liga):
             sin.append(n)
     # dos nombres de la casa al mismo equipo (p. ej. «Plymouth Parkway FC» y «Plymouth Argyle» → Plymouth): solo vale el más
     # parecido; el otro queda sin unir (en las copas juegan equipos de ligas menores con nombres que se parecen)
+    # 19-dic (auditoría): el nombre que ya ES el de football-data (llega de futbol_dia.json) no compite: antes ganaba
+    # siempre y borraba el de la casa, y equipos como Dortmund, Stuttgart, Atlético o Porto se quedaban sin motor.
     por_dest = {}
     for n, e in sal.items():
-        por_dest.setdefault(e, []).append(n)
+        if n != e:
+            por_dest.setdefault(e, []).append(n)
     for e, ns in por_dest.items():
         if len(ns) > 1:
             mejor = max(ns, key=lambda n: (n == e, difflib.SequenceMatcher(None, _norm(n), _norm(e)).ratio()))

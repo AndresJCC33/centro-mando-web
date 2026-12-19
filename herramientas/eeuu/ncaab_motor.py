@@ -15,8 +15,12 @@ from scipy.sparse import csr_matrix, vstack, identity
 from scipy.sparse.linalg import lsqr
 
 VIDA_MEDIA = 365.0      # días: un juego de hace un año pesa la mitad (ajustado en el backtest 2016-2021)
-ANCLA = 3.0             # fuerza del ancla a la temporada anterior
-REGRESO = 0.95          # cuánto del rating del año anterior se conserva de base
+# 19-dic-2026 (auditoría de motores): con el ancla en 3,0 el motor se quedaba pegado a la temporada anterior (en NCAAB
+# cambian medio equipo por año). Prueba del 10-nov al 18-dic de 2024, 2025 y 2026 (5.500 juegos, cada día con lo jugado
+# antes): log-loss 0,4734 → 0,4570 con ancla 0,75 y sin regresar el rating de base; en ene-mar 2025-26 también mejora
+# un poco (0,5821 → 0,5803). Contra Pinnacle desde el 6-dic (249 juegos): 0,606 → 0,595 (Pinnacle 0,555).
+ANCLA = 0.75            # fuerza del ancla a la temporada anterior (antes 3,0)
+REGRESO = 1.0           # cuánto del rating del año anterior se conserva de base (antes 0,95)
 TOPE = 40              # recorte de palizas en pts/100 posesiones
 NUEVO_PCT = 5          # percentil del rating inicial para equipos nuevos
 LOCAL_EF = 1.6          # valor inicial; se estima con los datos (pts/100 pos a favor del local)

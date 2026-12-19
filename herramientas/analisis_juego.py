@@ -348,7 +348,10 @@ def nba(hoy, ahora):
         M = np.rint(rng.normal(mu, SD_NBA[0], 200_000))
         M = np.where(M == 0, np.where(rng.random(len(M)) < norm.cdf(mu / SD_NBA[0]), 1, -1), M)  # prórroga: nadie empata
         T = np.rint(rng.normal(tot, SD_NBA[1], 200_000))
-        pm = float(r["p_local"]) if r.get("p_local") is not None else float((M > 0).mean())
+        # 19-dic (auditoría): la «p_local» de la vitrina ya viene mezclada con el mercado (queda a 1,8 pts de Pinnacle en
+        # promedio), así que la barra «Motor NBA» repetía el mercado. Ahora es la del margen propio del motor: en 141
+        # juegos su error de margen (13,72) igualó al de la línea (13,74) y su lado contra la línea fue 62-49.
+        pm = float((M > 0).mean())
         pk = None
         if r.get("p_mer_fav") is not None:
             pk = r["p_mer_fav"] if r["favorito"] == L else 1 - r["p_mer_fav"]
