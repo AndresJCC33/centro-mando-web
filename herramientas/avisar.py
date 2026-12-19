@@ -25,13 +25,12 @@ def _entrega_diferida(ahora=None):
 
 
 def enviar(titulo, texto, prioridad=3, tags=None, url_tb=None):
-    """Devuelve True si ntfy lo aceptó. Nunca rompe la corrida. Con url_tb lleva un botón «Abrir en TriunfoBet»."""
+    """Devuelve True si ntfy lo aceptó. Nunca rompe la corrida. Con url_tb, tocarlo abre el partido en TriunfoBet."""
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
         return False
-    msg = {"topic": topic, "title": titulo, "message": texto, "priority": prioridad, "tags": tags or [], "click": PAGINA}
-    if url_tb:   # 19-dic (pedido de Andrés): el aviso queda igual y abajo lleva un botón que abre el partido en TriunfoBet
-        msg["actions"] = [{"action": "view", "label": "Abrir en TriunfoBet", "url": url_tb}]
+    # 19-dic (pedido de Andrés): tocar el aviso del pick abre el partido directo en TriunfoBet (sin botones)
+    msg = {"topic": topic, "title": titulo, "message": texto, "priority": prioridad, "tags": tags or [], "click": url_tb or PAGINA}
     dif = _entrega_diferida()
     if dif:
         msg["delay"] = str(dif)   # ntfy lo guarda y lo entrega a las 7:00 am
