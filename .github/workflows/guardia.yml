@@ -1,6 +1,10 @@
 name: Guardia (relanza lo que el cron no corrió)
 on:
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "vacío = guardia normal; «privado» = solo revisar el repo privado (prueba)"
+        default: ""
   schedule:
     - cron: "17 */4 * * *"   # respaldo por si se corta el relevo
 permissions:
@@ -18,4 +22,5 @@ jobs:
       - name: Vigilar los flujos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python herramientas/guardia.py
+          MOTORES_TOKEN: ${{ secrets.MOTORES_TOKEN }}
+        run: python herramientas/guardia.py ${{ inputs.modo }}

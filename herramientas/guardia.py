@@ -10,10 +10,14 @@ import os
 import sys
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "AndresJCC33/centro-mando-web")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
+# 19-dic: con el token de Andrés (secreto MOTORES_TOKEN, solo «Actions» del repo privado) la guardia también relanza
+# la cartelera y la corrida de los motores del hub cuando el cron de GitHub se atrasa.
+PRIV = "AndresJCC33/centro-mando-motores"
+TOKEN_PRIV = os.environ.get("MOTORES_TOKEN", "")
 HORAS_MOTORES = set(range(10, 24)) | {0, 1, 2}   # UTC: de 6 am a 10:59 pm de Caracas
 # flujo: (minutos máximos sin correr de día, de noche). Día = de 6 am a 10:59 pm de Caracas.
 # 15-dic: de noche también, con más margen: tras el corte del cron de GitHub no quedaron precios ni análisis de «mañana».
@@ -30,11 +34,11 @@ DURACION_MIN = 340
 CADA_MIN = 5
 
 
-def api(ruta, datos=None):
-    req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/{ruta}",
+def api(ruta, datos=None, repo=None, token=None):
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo or REPO}/{ruta}",
                                  data=json.dumps(datos).encode() if datos is not None else None,
                                  method="POST" if datos is not None else "GET",
-                                 headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json"})
+                                 headers={"Authorization": f"Bearer {token or TOKEN}", "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(req, timeout=30) as r:
         cuerpo = r.read()
         return json.loads(cuerpo) if cuerpo else {}
@@ -57,13 +61,57 @@ def revisar(ahora=None):
             print(f"{wf}: {type(e).__name__} {e}", flush=True)
 
 
+def _ultimo(wf, repo, token):
+    runs = api(f"actions/workflows/{wf}/runs?per_page=5", repo=repo, token=token).get("workflow_runs", [])
+    activo = any(r["status"] in ("queued", "in_progress", "pending", "waiting", "requested") for r in runs)
+    return activo, max((datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs), default=None)
+
+
+def revisar_privado(ahora=None):
+    """Repo privado (hub): la cartelera tiene que haber corrido desde las 6:00 am (y desde las 5:00 pm en la tarde) y la
+    corrida de motores no puede pasar más de 90 min sin correr de 6:50 am a 11:59 pm (hora de Caracas)."""
+    if not TOKEN_PRIV:
+        return
+    ahora = ahora or datetime.now(timezone.utc)
+    cc = ahora - timedelta(hours=4)
+    hm = cc.hour * 60 + cc.minute
+    try:
+        activo, ult = _ultimo("cartelera_auto.yml", PRIV, TOKEN_PRIV)
+        corte = None
+        if 17 * 60 + 30 <= hm:
+            corte = cc.replace(hour=17, minute=0, second=0, microsecond=0)
+        elif 6 * 60 + 25 <= hm:
+            corte = cc.replace(hour=6, minute=0, second=0, microsecond=0)
+        corte_utc = corte + timedelta(hours=4) if corte else None   # cc es la hora de Caracas guardada como UTC
+        if corte and not activo and (ult is None or ult < corte_utc):
+            api("actions/workflows/cartelera_auto.yml/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"}}, PRIV, TOKEN_PRIV)
+            print(f"{ahora:%H:%M} UTC · privado cartelera_auto: no corrió desde {corte:%H:%M} → lanzada", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("privado cartelera_auto:", type(e).__name__, e, flush=True)
+    if not 6 * 60 + 50 <= hm:
+        return
+    try:
+        activo, ult = _ultimo("correr_todo.yml", PRIV, TOKEN_PRIV)
+        minutos = (ahora - ult).total_seconds() / 60 if ult else 1e9
+        if not activo and minutos > 90:
+            api("actions/workflows/correr_todo.yml/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"}}, PRIV, TOKEN_PRIV)
+            print(f"{ahora:%H:%M} UTC · privado correr_todo: {minutos:.0f} min sin correr → lanzado", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("privado correr_todo:", type(e).__name__, e, flush=True)
+
+
 def main():
+    if sys.argv[1:] == ["privado"]:   # prueba: solo mira el repo privado (no lanza nada si todo está al día)
+        revisar_privado()
+        print("token del repo privado:", "sí" if TOKEN_PRIV else "NO ESTÁ", flush=True)
+        return
     if sys.argv[1:] == ["una"]:
         revisar()
         return
     t0 = time.time()
     while time.time() - t0 < DURACION_MIN * 60:
         revisar()
+        revisar_privado()
         time.sleep(CADA_MIN * 60)
     try:
         api("actions/workflows/guardia.yml/dispatches", {"ref": "main"})   # relevo: la guardia sigue sin depender del cron
