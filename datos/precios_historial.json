@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "99bda48fd8bed04e7157ac15a1b50a9a|Aston Villa",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "e37452b3e3fadd50727efd890672c99b|Draw",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "b6df888a4e89e3e431437e7d5bc8c56b|Draw",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "2876473402d898662157c4c2fbf7a033|Draw",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "7856123f02e7647d32815cd008d3967c|US Saint-Omer",
@@ -198,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "62a071dd8ec7c330800083b0cec9f74c|Manchester United",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "2e239394231e332cde58e71075761dab|Union Berlin",
@@ -247,7 +247,8 @@
 "clv": 0.0441,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "26db0f34cd9185b4ee432fa46b96cbcb|Celta Vigo",
@@ -272,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "7bcc2e2904ac67074348683ae376805b|Oviedo",
@@ -293,10 +294,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T11:36-04:00",
 "p_cierre": 0.3355,
-"clv": 0.04,
+"clv": 0.0401,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "ee0009f28c6f14f1b2a19ced97417757|Draw",
@@ -321,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "e00b62b544ba4129ded230c9b0070d16|Draw",
@@ -346,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "3696f180e157affafd42bcf81e2e1f5f|Draw",
@@ -371,7 +373,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "d77966ec6ba0c8de6c15541c939b1485|Crystal Palace",
@@ -392,10 +394,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T11:36-04:00",
 "p_cierre": 0.3148,
-"clv": 0.0356,
+"clv": 0.0357,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "403d730a9de8f9a62d749c1d4e85edfa|US Castanet",
@@ -420,7 +423,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "eb74f4925b098c7942bba0bcfea08168|Nancy",
@@ -445,7 +448,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "9900b61fc793825ddc8148f9efeb34ea|Feyenoord",
@@ -494,7 +497,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "3332f94bbeefbc2757081b37e8545774|1. FC Kaiserslautern",
@@ -569,7 +572,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "7dc75447d34388632fb0c1557ee919d0|San Diego St Aztecs",
@@ -594,7 +597,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "171aba127aaad3dcbe32a02fc194eb32|Philadelphia Eagles",
@@ -644,7 +647,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "17eac1300540c6ee370a04dc0f45d6e0|FC Utrecht",
@@ -689,12 +692,12 @@
 "ventaja": 0.0696,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T03:44-04:00",
-"p_cierre": 0.2638,
-"clv": 0.1077,
+"p_cierre": 0.2651,
+"clv": 0.1132,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "a621ba7b00112370001769b7265ffcb7|FC Zurich",
@@ -715,10 +718,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T11:36-04:00",
 "p_cierre": 0.3378,
-"clv": 0.0302,
+"clv": 0.0303,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7|Sparta Rotterdam",
@@ -768,7 +772,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "97932228df42d4a81f22f3863058756c|Borussia Dortmund",
@@ -788,12 +792,12 @@
 "ventaja": 0.0323,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T03:06-04:00",
-"p_cierre": 0.2598,
-"clv": -0.1089,
+"p_cierre": 0.2629,
+"clv": -0.0983,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "6a21bda9a4928a268d1cf1c325cc4c2e|Draw",
@@ -813,12 +817,12 @@
 "ventaja": 0.0425,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T16:48-04:00",
-"p_cierre": 0.2462,
-"clv": 0.0146,
+"p_cierre": 0.2458,
+"clv": 0.0129,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "97932228df42d4a81f22f3863058756c|Draw",
@@ -838,12 +842,12 @@
 "ventaja": 0.0407,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-19T07:35-04:00",
-"p_cierre": 0.2175,
-"clv": 0.0657,
+"p_cierre": 0.218,
+"clv": 0.0682,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "4637f4f5a05e4894dfe3abf3f9fdfdff|SV Zulte-Waregem",
@@ -863,12 +867,12 @@
 "ventaja": 0.0403,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T07:54-04:00",
-"p_cierre": 0.3802,
-"clv": 0.1976,
+"p_cierre": 0.3777,
+"clv": 0.1898,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "6017e5d5feed92bce2181b86254d5d53|Châteaubriant",
@@ -888,12 +892,12 @@
 "ventaja": 0.0967,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.0934,
-"clv": 0.4013,
+"p_cierre": 0.0933,
+"clv": 0.3998,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "095c19f80bd35e205b1282593ac16f21|Racing Club de France",
@@ -918,7 +922,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
 "id": "095c19f80bd35e205b1282593ac16f21|Le Havre",
@@ -943,7 +947,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T12:04-04:00"
+},
+{
+"id": "c3b729d69758eeea360eae18488197d5|Grasshopper Zürich",
+"evento": "c3b729d69758eeea360eae18488197d5",
+"deporte_api": "soccer_switzerland_superleague",
+"liga": "Suiza · Super League",
+"deporte": "Fútbol",
+"fecha": "2026-12-19",
+"inicio": "2026-12-19T13:00-04:00",
+"partido": "Grasshopper Zürich vs FC Luzern",
+"seleccion": "Grasshopper Zürich",
+"clave": "Grasshopper Zürich",
+"cuota": 390,
+"cuota_dec": 4.899,
+"casa": "BetAnything",
+"p_justa": 0.2159,
+"ventaja": 0.0578,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-19T12:04-04:00",
+"p_cierre": 0.2159,
+"clv": 0.0578,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "4803af2228ffc2b4511612e2caea5f11|Excelsior",
