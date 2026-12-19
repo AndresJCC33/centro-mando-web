@@ -575,7 +575,7 @@
 
   // ---------------------------------------------------------------- Análisis a fondo por juego
   let JA = null;
-  const C_LOC = '#4f86e3', C_VIS = '#e08a45', C_EMP = '#5d7287';   // 19-dic: local azul, visita naranja (el rojo es «pierde»)
+  const C_LOC = '#3b74d6', C_VIS = '#e0485a', C_EMP = '#6f7689';
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
 
@@ -1286,7 +1286,7 @@
         : [[k[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(k[0])}`], [k[1], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(k[1])}`]], 24));
       q.append(fila);
     }
-    if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · naranja ${g.visita}`));
+    if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
     const mv = movimientoTxt(g.local, g.visita);
     if (mv) q.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
     // 2. valor esperado
@@ -1321,7 +1321,7 @@
     const h = el('section', 'an-bloque');
     if (g.hcp) {
       h.append(el('h4', '', `Hándicap ${g.cod[0]} ${g.hcp.linea > 0 ? '+' : ''}${g.hcp.linea}: cómo termina el margen`));
-      const col = { v: C_VIS, l: C_LOC, lc: '#9dbdf0', vc: '#f0bb8c', push: C_EMP };
+      const col = { v: C_VIS, l: C_LOC, lc: '#8fb0e8', vc: '#f0a0aa', push: C_EMP };
       h.append(barraApilada(g.hcp.tramos.map((t) => [t.p, col[t.c]]), 40));
       const ul = el('ul', 'an-leyenda');
       for (const t of g.hcp.tramos) { const li = el('li', '', `${t.n}: ${pct0(t.p)}`); li.style.setProperty('--c', col[t.c]); ul.append(li); }
@@ -2202,7 +2202,7 @@
     // línea del saldo, pick por pick
     const W = 320, Hh = 90, mn = Math.min(0, ...serie), mx = Math.max(0, ...serie), sy = (v) => Hh - 6 - ((v - mn) / ((mx - mn) || 1)) * (Hh - 12);
     const pts = serie.map((v, i) => `${(i / Math.max(1, serie.length - 1)) * W},${sy(v).toFixed(1)}`).join(' ');
-    const svg = `<svg viewBox="0 0 ${W} ${Hh}" class="cartera-svg" role="img" aria-label="Saldo de la cartera de prueba"><line x1="0" x2="${W}" y1="${sy(0)}" y2="${sy(0)}" stroke="#2b4359" stroke-dasharray="3 3"/><polyline fill="none" stroke="${acu >= 0 ? '#3cc480' : '#f06b61'}" stroke-width="2" points="${pts}"/></svg>`;
+    const svg = `<svg viewBox="0 0 ${W} ${Hh}" class="cartera-svg" role="img" aria-label="Saldo de la cartera de prueba"><line x1="0" x2="${W}" y1="${sy(0)}" y2="${sy(0)}" stroke="#444" stroke-dasharray="3 3"/><polyline fill="none" stroke="${acu >= 0 ? '#22c55e' : '#ef4444'}" stroke-width="2" points="${pts}"/></svg>`;
     const d = el('div', 'cartera-graf'); d.innerHTML = svg; caja.append(d);
     caja.append(el('p', 'nota', '1 u en cada Pick CTF y Dorado que llegó al teléfono, a la cuota del aviso, aunque se haya caído después. Sin dinero: es lo que habría pasado apostando todos.'));
   };
