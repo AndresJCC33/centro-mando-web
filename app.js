@@ -575,7 +575,7 @@
 
   // ---------------------------------------------------------------- Análisis a fondo por juego
   let JA = null;
-  const C_LOC = '#3b74d6', C_VIS = '#e0485a', C_EMP = '#6f7689';
+  const C_LOC = '#4f86e3', C_VIS = '#e08a45', C_EMP = '#5d7287';   // 19-dic: local azul, visita naranja (el rojo es «pierde»)
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
 
@@ -1179,6 +1179,7 @@
   // Kalshi (19-dic): cuánto dinero se movió en el juego y qué probabilidad le da esa gente, al lado de Pinnacle
   const miles = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')} M` : n >= 1e4 ? `${Math.round(n / 1e3)} mil`
     : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace('.', ',')} mil` : String(Math.round(n)));
+  const KS_MIN = 1000;   // con menos contratos negociados el precio de Kalshi todavía no dice mucho
   const bloqueKalshi = (g) => {
     const k = g.kalshi;
     if (!k || !k.p) return null;
@@ -1204,8 +1205,15 @@
       t.append(tr);
     });
     sec.append(t);
+    if (k.vol < KS_MIN) sec.append(el('p', 'nota', `Casi no se ha negociado (menos de ${miles(KS_MIN)} contratos): ese precio todavía no dice mucho.`));
     sec.append(el('p', 'nota', 'Kalshi es un mercado de predicción regulado en EE. UU.: cada contrato paga US$1 si acierta y su precio es la probabilidad que le da esa gente. Es otro público y antes del juego mueve poco dinero: sirve de contexto, no cambia ningún pick.'));
     return sec;
+  };
+  // 19-dic: cuando la casa que más paga es TriunfoBet, la cuota de la tarjeta ya es la de allá
+  const lineaTBpropia = (dep) => {
+    const p = el('p', 'pk-tb pos');
+    p.append(el('b', '', 'TriunfoBet: '), document.createTextNode(dep === 'LVBP' ? 'esta cuota es la de TriunfoBet (valor contra el motor).' : 'esta cuota es la de TriunfoBet, la casa que más paga.'));
+    return p;
   };
   const NOM_MK_TB = { ml: 'Ganador', dnb: 'Sin empate', dc: 'Doble oportunidad', hcp: 'Hándicap', tot: 'Total', ambos: 'Ambos marcan' };
   const bloqueTB = (g) => {
@@ -1269,7 +1277,7 @@
       fila.append(barraApilada(partes, f.n === 'FINAL' ? 30 : 24));
       q.append(fila);
     }
-    if (g.kalshi && g.kalshi.p) {   // 19-dic: Kalshi (mercado de predicción, dinero real): referencia aparte, no entra en FINAL
+    if (g.kalshi && g.kalshi.p && g.kalshi.vol >= KS_MIN) {   // 19-dic: Kalshi (dinero real): referencia aparte, no entra en FINAL
       const k = g.kalshi.p;
       const fila = el('div', 'an-fila an-ks-fila');
       fila.append(el('span', 'an-et', 'Kalshi'));
@@ -1278,7 +1286,7 @@
         : [[k[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(k[0])}`], [k[1], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(k[1])}`]], 24));
       q.append(fila);
     }
-    if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
+    if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · naranja ${g.visita}`));
     const mv = movimientoTxt(g.local, g.visita);
     if (mv) q.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
     // 2. valor esperado
@@ -1313,7 +1321,7 @@
     const h = el('section', 'an-bloque');
     if (g.hcp) {
       h.append(el('h4', '', `Hándicap ${g.cod[0]} ${g.hcp.linea > 0 ? '+' : ''}${g.hcp.linea}: cómo termina el margen`));
-      const col = { v: C_VIS, l: C_LOC, lc: '#8fb0e8', vc: '#f0a0aa', push: C_EMP };
+      const col = { v: C_VIS, l: C_LOC, lc: '#9dbdf0', vc: '#f0bb8c', push: C_EMP };
       h.append(barraApilada(g.hcp.tramos.map((t) => [t.p, col[t.c]]), 40));
       const ul = el('ul', 'an-leyenda');
       for (const t of g.hcp.tramos) { const li = el('li', '', `${t.n}: ${pct0(t.p)}`); li.style.setProperty('--c', col[t.c]); ul.append(li); }
@@ -2194,7 +2202,7 @@
     // línea del saldo, pick por pick
     const W = 320, Hh = 90, mn = Math.min(0, ...serie), mx = Math.max(0, ...serie), sy = (v) => Hh - 6 - ((v - mn) / ((mx - mn) || 1)) * (Hh - 12);
     const pts = serie.map((v, i) => `${(i / Math.max(1, serie.length - 1)) * W},${sy(v).toFixed(1)}`).join(' ');
-    const svg = `<svg viewBox="0 0 ${W} ${Hh}" class="cartera-svg" role="img" aria-label="Saldo de la cartera de prueba"><line x1="0" x2="${W}" y1="${sy(0)}" y2="${sy(0)}" stroke="#444" stroke-dasharray="3 3"/><polyline fill="none" stroke="${acu >= 0 ? '#22c55e' : '#ef4444'}" stroke-width="2" points="${pts}"/></svg>`;
+    const svg = `<svg viewBox="0 0 ${W} ${Hh}" class="cartera-svg" role="img" aria-label="Saldo de la cartera de prueba"><line x1="0" x2="${W}" y1="${sy(0)}" y2="${sy(0)}" stroke="#2b4359" stroke-dasharray="3 3"/><polyline fill="none" stroke="${acu >= 0 ? '#3cc480' : '#f06b61'}" stroke-width="2" points="${pts}"/></svg>`;
     const d = el('div', 'cartera-graf'); d.innerHTML = svg; caja.append(d);
     caja.append(el('p', 'nota', '1 u en cada Pick CTF y Dorado que llegó al teléfono, a la cuota del aviso, aunque se haya caído después. Sin dinero: es lo que habría pasado apostando todos.'));
   };
@@ -2813,7 +2821,7 @@
     c.append(pt);
     c.append(el('div', 'pk-sel', x.apuesta));
     c.append(cifrasPick(x.cuota, x.casa, x.p, x.ev, x.cat === 'oro' ? 0.06 : 0.03));
-    if (x.tipo !== 'jugador' && x.casa !== 'TriunfoBet') c.append(lineaTB(x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta)));
+    if (x.tipo !== 'jugador') c.append(x.casa === 'TriunfoBet' ? lineaTBpropia(x.deporte) : lineaTB(x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta)));
     c.append(el('p', 'pk-espera', esperado(x.p)));
     const pq = x.por_que || [];
     const al = pq.filter(esAlerta);
@@ -2832,7 +2840,7 @@
     const pt = el('div', 'pk-partido'); pt.append(partidoConEscudos(g.visita, g.local)); c.append(pt);
     c.append(el('div', 'pk-sel', m.apuesta));
     c.append(cifrasPick(m.cuota, m.casa, m.p, m.ev));
-    c.append(lineaTB(tbDe(g, m.meta)));
+    c.append(m.casa === 'TriunfoBet' ? lineaTBpropia(g.deporte) : lineaTB(tbDe(g, m.meta)));
     c.append(el('p', 'pk-espera', esperado(m.p)));
     const bg = g.bajas_graves || {};
     const lb = [...(bg.l || []).map((t) => `${g.local}: ${t}`), ...(bg.v || []).map((t) => `${g.visita}: ${t}`)];
