@@ -775,7 +775,8 @@ ALIAS_ESPN = {"Internazionale": "Inter", "Inter Milan": "Inter", "Paris Saint-Ge
               "Royal Antwerp": "Antwerp", "KRC Genk": "Genk", "Racing Genk": "Genk", "Galatasaray": "Galatasaray",
               "Fenerbahçe": "Fenerbahce", "Beşiktaş": "Besiktas", "Besiktas": "Besiktas", "Celtic": "Celtic", "Rangers": "Rangers",
               "Brighton & Hove Albion": "Brighton", "F.C. København": "FC Copenhagen", "Heart of Midlothian": "Hearts",
-              "AGF": "Aarhus", "Besiktas JK": "Besiktas", "Atalanta BC": "Atalanta"}
+              "AGF": "Aarhus", "Besiktas JK": "Besiktas", "Atalanta BC": "Atalanta", "Sint-Truidense": "St Truiden",
+              "Sint-Truiden": "St Truiden"}
 
 
 CIUDADES = {"warsaw", "warszawa", "poznan", "krakow", "vienna", "wien", "athens", "lisbon", "lisboa", "prague", "praha",
@@ -786,7 +787,8 @@ CIUDADES = {"warsaw", "warszawa", "poznan", "krakow", "vienna", "wien", "athens"
             "alkmaar", "enschede", "arnhem", "frankfurt", "leipzig", "berlin", "stuttgart", "dortmund", "mainz", "freiburg",
             "napoli", "naples", "genoa", "florence", "bologna", "bergamo", "malmo", "goteborg", "gothenburg", "trondheim",
             "bergen", "molde", "aarhus", "herning", "cluj", "craiova", "genk", "gent", "ghent", "anderlecht", "brussels",
-            "napoca", "czestochowa", "bialystok", "plovdiv", "sofia", "belgrade", "zagreb", "split", "limassol", "nicosia"}
+            "napoca", "czestochowa", "bialystok", "plovdiv", "sofia", "belgrade", "zagreb", "split", "limassol", "nicosia",
+            "helsinki", "kuopio", "turku", "tampere", "seinajoki"}
 ALIAS_X = {"Crvena Zvezda": "Red Star Belgrade", "FK Crvena Zvezda": "Red Star Belgrade", "Red Star": "Red Star Belgrade",
            "Dinamo Zagreb": "Dinamo Zagreb", "GNK Dinamo Zagreb": "Dinamo Zagreb", "Ferencvarosi TC": "Ferencvaros",
            "Ferencváros": "Ferencvaros", "Qarabag FK": "FK Qarabag", "Qarabağ": "FK Qarabag", "FC Copenhagen": "F.C. København"}
@@ -848,7 +850,7 @@ def filas_uefa(hoy, max_pedidos=300):
     return filas
 
 
-def modelo_uefa(filas, R_EQ, EQ_LIGA, fecha, vida=365.0, ancla_l=3.0, ancla_x=4.0):
+def modelo_uefa(filas, R_EQ, EQ_LIGA, fecha, vida=540.0, ancla_l=3.0, ancla_x=4.0):
     """Ajusta el nivel de cada liga (y la fuerza de los equipos sin liga) con los partidos europeos anteriores a fecha.
     Devuelve una función (local, visita) → (goles esperados local, visita) o None si falta un equipo, y el mapa de nombres."""
     from scipy.optimize import minimize
@@ -1224,9 +1226,14 @@ def futbol(partidos, hoy):
     todos_fd = list(EST)
     # copas UEFA: motor con el nivel de cada liga (19-dic)
     U = None
-    if any(p["_clave"] in UEFA_CLAVES for p in partidos):
+    try:   # la caché de partidos europeos se mantiene al día aunque hoy no haya copa (la primera vez baja ~900 días)
+        F_UEFA = filas_uefa(hoy, max_pedidos=1500)
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"copas UEFA (ESPN): {type(e).__name__}: {e}")
+        F_UEFA = []
+    if F_UEFA and any(p["_clave"] in UEFA_CLAVES for p in partidos):
         try:
-            U, _ = modelo_uefa(filas_uefa(hoy), R_EQ, EQ_LIGA, pd.Timestamp(hoy))
+            U, _ = modelo_uefa(F_UEFA, R_EQ, EQ_LIGA, pd.Timestamp(hoy))
             if U:
                 print(f"motor copas UEFA: {U['n']} partidos europeos, {len(U['nivel'])} ligas con nivel, {len(U['otros'])} equipos sin liga")
         except Exception as e:  # noqa: BLE001

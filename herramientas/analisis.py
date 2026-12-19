@@ -46,7 +46,8 @@ EXTRA_FD = {"ARG": "Liga Profesional", "BRA": "Serie A", "AUT": "Bundesliga", "D
             # 19-dic: para el motor de copas UEFA (Shamrock, Shelbourne, HJK, KuPS…)
             "IRL": "Premier Division", "FIN": "Veikkausliiga"}
 # copas nacionales -> divisiones del país en football-data (el motor de copa las junta; los nombres se buscan ahí)
-COPAS = {"soccer_fa_cup": ("E0", "E1", "E2", "E3"), "soccer_england_efl_cup": ("E0", "E1", "E2", "E3"),
+# 19-dic: la FA Cup suma la National League (EC) para los equipos que no son de la liga (football-data la tiene)
+COPAS = {"soccer_fa_cup": ("E0", "E1", "E2", "E3", "EC"), "soccer_england_efl_cup": ("E0", "E1", "E2", "E3"),
          "soccer_spain_copa_del_rey": ("SP1", "SP2"), "soccer_germany_dfb_pokal": ("D1", "D2"),
          "soccer_italy_coppa_italia": ("I1", "I2"), "soccer_france_coupe_de_france": ("F1", "F2")}
 # deporte de The Odds API -> liga de football-data (para buscar el nombre solo dentro de esa liga)
