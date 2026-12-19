@@ -84,7 +84,23 @@ def polymarket():
         print("Polymarket ORL-ATL:", type(e).__name__, e)
 
 
+def series_todas():
+    b = BASES[0]
+    d = get(b + "/series?category=Sports")
+    ss = d.get("series") or []
+    import re
+    pat = re.compile(r"(GAME|MATCH)$")
+    for s in sorted(ss, key=lambda s: s.get("ticker", "")):
+        t = s.get("ticker", "")
+        tags = ",".join(s.get("tags") or [])
+        if pat.search(t) and any(k in tags for k in ("Soccer", "Basketball", "Football", "Hockey", "Baseball")):
+            print("S", t, "|", s.get("title"), "|", tags)
+
+
 if __name__ == "__main__":
+    if "series" in sys.argv[1:]:
+        series_todas()
+        sys.exit(0)
     kalshi()
     if "poly" in sys.argv[1:] or not sys.argv[1:]:
         polymarket()
