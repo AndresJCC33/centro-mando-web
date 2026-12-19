@@ -647,7 +647,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T19:36-04:00"
 },
 {
 "id": "8da3d43eeaf0f9bfd42607bad6dd5899|Los Angeles Lakers",
@@ -671,7 +671,8 @@
 "clv": 0.0322,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-19T19:36-04:00"
 },
 {
 "id": "171aba127aaad3dcbe32a02fc194eb32|Philadelphia Eagles",
