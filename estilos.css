@@ -1166,3 +1166,8 @@ td { border-top: 1px solid var(--linea); }
 .mh-kpi.pos, .mh-kpi.neg { color: var(--tiza-2); font-weight: 400; }
 .mh-kpi > span, .mh-kpi > small { font-size: 0.75rem; color: var(--tiza-2); }
 .mh-kpi.pos > b { color: var(--valor); } .mh-kpi.neg > b { color: var(--pierde); }
+/* la liga se corta con «…» y la hora siempre queda a la vista */
+.pk-cab { min-width: 0; }
+.pk-liga { display: block; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-liga .escudo-liga, .pk-liga .an-bandera { vertical-align: -0.2em; }
+.pk-cab > span:last-child { flex: none; }
