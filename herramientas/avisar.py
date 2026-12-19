@@ -24,15 +24,13 @@ def _entrega_diferida(ahora=None):
 
 
 def enviar(titulo, texto, prioridad=3, tags=None, url_tb=None):
-    """Devuelve True si ntfy lo aceptó. Nunca rompe la corrida. Con url_tb, tocar el aviso abre el partido en TriunfoBet
-    (19-dic) y queda un botón para ver la página."""
+    """Devuelve True si ntfy lo aceptó. Nunca rompe la corrida. Con url_tb, el enlace al partido en TriunfoBet va al final."""
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
         return False
-    msg = {"topic": topic, "title": titulo, "message": texto, "priority": prioridad, "tags": tags or [], "click": url_tb or PAGINA}
-    if url_tb:
-        msg["actions"] = [{"action": "view", "label": "Abrir en TriunfoBet", "url": url_tb, "clear": True},
-                          {"action": "view", "label": "Ver en la página", "url": PAGINA}]
+    if url_tb:   # 19-dic (pedido de Andrés): el aviso queda igual y abajo va el enlace al partido en TriunfoBet
+        texto = f"{texto}\n🔗 TriunfoBet: {url_tb}"
+    msg = {"topic": topic, "title": titulo, "message": texto, "priority": prioridad, "tags": tags or [], "click": PAGINA}
     dif = _entrega_diferida()
     if dif:
         msg["delay"] = str(dif)   # ntfy lo guarda y lo entrega a las 7:00 am
@@ -142,7 +140,7 @@ def texto_pick(h, prueba=False):
     texto = "\n".join([
         equipos_txt(h) + (f" · {hora}" if hora else ""),
         f"🎯 {apuesta_txt(h)}",
-        f"💵 {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})" + (f" · tómala hasta {(1.06 if h.get('cat') == 'oro' else 1.03) / h['p']:.2f}" if h.get("p") else ""),
+        f"💵 {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})",
         tb_txt(h),
         f"💡 {razon_txt(h)}",
     ])
