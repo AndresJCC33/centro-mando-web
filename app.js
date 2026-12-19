@@ -3422,6 +3422,42 @@
     pintarFiltros();
   };
   document.querySelectorAll('.pestanas button').forEach((b) => b.addEventListener('click', () => { mostrar(b.dataset.tab); window.scrollTo({ top: topeContenido(), behavior: 'smooth' }); }));
+  // 19-dic: lupa para buscar un juego por equipo o liga (todos los días que tiene el análisis); al tocarlo se abre su análisis
+  const sinAcento = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const pintarBusqueda = () => {
+    const q = sinAcento($('#buscar').value).trim();
+    const ul = $('#busq-res');
+    ul.replaceChildren();
+    if (q.length < 2) return;
+    const pals = q.split(/\s+/);
+    const xs = (JA && JA.juegos ? JA.juegos : []).filter((g) => {
+      const t = sinAcento(`${g.local} ${g.visita} ${g.liga} ${g.deporte}`);
+      return pals.every((w) => t.includes(w));
+    }).sort((a, b) => new Date(a.inicio) - new Date(b.inicio)).slice(0, 15);
+    if (!xs.length) { ul.append(el('li', 'busq-vacio', 'No hay juegos de hoy ni de los próximos días con ese nombre.')); return; }
+    for (const g of xs) {
+      const li = el('li', '');
+      const bt = el('button', 'busq-it');
+      bt.type = 'button';
+      const pk = g.apostar ? ' · Pick' : '';
+      bt.append(el('span', 'busq-eq', `${g.local} vs ${g.visita}`), el('span', 'busq-meta', `${hora(g.inicio)} · ${g.liga}${g.en_juego ? ' · en juego' : ''}${pk}`));
+      bt.addEventListener('click', () => { cerrarBusqueda(); abrirJuego(g.id); });
+      li.append(bt);
+      ul.append(li);
+    }
+  };
+  const cerrarBusqueda = () => { $('#buscador').hidden = true; $('#lupa').setAttribute('aria-expanded', 'false'); };
+  $('#lupa').addEventListener('click', () => {
+    const b = $('#buscador');
+    b.hidden = !b.hidden;
+    $('#lupa').setAttribute('aria-expanded', String(!b.hidden));
+    if (!b.hidden) { $('#buscar').value = ''; pintarBusqueda(); $('#buscar').focus(); }
+  });
+  $('#buscar').addEventListener('input', pintarBusqueda);
+  $('#buscar').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarBusqueda();
+    if (e.key === 'Enter') { const p = $('#busq-res .busq-it'); if (p) p.click(); }
+  });
   mostrar(location.hash.slice(1));
 
 

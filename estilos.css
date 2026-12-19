@@ -1117,3 +1117,22 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 .an-quien dd { margin: 0; color: var(--tinta-suave); }
 @media (max-width: 560px) { .an-quien > div { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0.4rem; } }
 .mh-tabla tr.mh-caidos.mh-clic td:first-child { text-decoration-style: dashed; }
+/* 19-dic: lupa para buscar un juego */
+.indice .pestanas { padding-right: 3.2rem; }
+.lupa { position: absolute; top: 0; right: max(0.5rem, calc((100vw - 68rem) / 2)); height: 3rem; width: 2.8rem; display: grid; place-items: center;
+  background: #000; color: var(--tinta); border: 0; border-radius: 0; cursor: pointer; }
+.lupa svg { width: 1.3rem; height: 1.3rem; }
+.lupa[aria-expanded="true"] { color: var(--acento); }
+.buscador { padding: 0.5rem 0 0.75rem; }
+.buscador input { width: 100%; box-sizing: border-box; padding: 0.7rem 0.95rem; border-radius: 999px; border: 1px solid var(--linea-2); background: var(--panel); color: var(--tinta); font: 500 1rem/1.2 var(--f); }
+.buscador input:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+.busq-res { list-style: none; margin: 0.5rem 0 0; padding: 0; max-height: 60vh; overflow-y: auto; border-radius: 12px; }
+.busq-res li + li { border-top: 1px solid var(--linea); }
+.busq-it { display: grid; gap: 0.1rem; width: 100%; text-align: left; padding: 0.65rem 0.9rem; background: var(--panel); color: var(--tinta); border: 0; cursor: pointer; font-family: var(--f); }
+.busq-it:hover, .busq-it:focus-visible { background: var(--panel-2); }
+.busq-eq { font-weight: 650; font-size: 0.95rem; }
+.busq-meta { color: var(--tinta-suave); font-size: 0.8rem; }
+.busq-vacio { padding: 0.7rem 0.9rem; color: var(--tinta-suave); font-size: 0.875rem; background: var(--panel); }
+.indice .buscador { display: block; }
+.indice .buscador[hidden] { display: none; }
+.indice .buscador { white-space: normal; overflow: visible; }
