@@ -6,6 +6,7 @@ python herramientas/avisar.py  → manda un aviso de prueba.
 import json
 import os
 import urllib.request
+from datetime import datetime, timedelta, timezone
 
 PAGINA = "https://andresjcc33.github.io/centro-mando-web/#picks"
 SILENCIO = (23, 7)   # de 11 pm a 7 am (Caracas) no suena nada: lo de esas horas llega a las 7:00 am
@@ -164,10 +165,22 @@ def texto_caida(h, razon):
     return titulo, texto
 
 
+CAIDA_MIN = 120   # 19-dic (pedido de Andrés: llegaban muchas caídas): solo se avisa si se cae en las 2 h después del aviso
+
+
 def aviso_caida(h, razon):
-    """Aviso de que un pick ya avisado se cayó antes del juego, con la razón."""
+    """Aviso de que un pick ya avisado se cayó antes del juego, con la razón. Solo si se cayó en las 2 horas siguientes
+    al aviso (todavía puede que no la hayas tomado) y sin sonido (prioridad baja). Después de eso solo queda en la página.
+    Devuelve True también cuando no hace falta mandarlo, para que no se vuelva a intentar."""
+    try:
+        cc = timezone(timedelta(hours=-4))
+        t = datetime.fromisoformat(str(h.get("avisado")))
+        if (datetime.now(cc) - t).total_seconds() / 60 > CAIDA_MIN:
+            return True
+    except (TypeError, ValueError):
+        pass
     titulo, texto = texto_caida(h, razon)
-    return enviar(titulo, texto, prioridad=3)
+    return enviar(titulo, texto, prioridad=2)
 
 
 if __name__ == "__main__":

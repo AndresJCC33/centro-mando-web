@@ -23,6 +23,7 @@ FLUJOS = {
     "motores_eeuu.yml": (70, 360),
     "jugadores.yml": (70, 70),
     "pickdale_prueba.yml": (70, 70),
+    "tb_rapido.yml": (12, 100000),   # 19-dic: TriunfoBet cada 10 min de día (de noche lo cubre su propio horario)
     "precios.yml": (175, 360),   # gasta créditos de The Odds API: ~6 corridas de día y a lo más 1-2 de noche
 }
 DURACION_MIN = 340
