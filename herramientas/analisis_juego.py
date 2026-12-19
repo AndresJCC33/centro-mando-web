@@ -789,8 +789,7 @@ CIUDADES = {"warsaw", "warszawa", "poznan", "krakow", "vienna", "wien", "athens"
             "alkmaar", "enschede", "arnhem", "frankfurt", "leipzig", "berlin", "stuttgart", "dortmund", "mainz", "freiburg",
             "napoli", "naples", "genoa", "florence", "bologna", "bergamo", "malmo", "goteborg", "gothenburg", "trondheim",
             "bergen", "molde", "aarhus", "herning", "cluj", "craiova", "genk", "gent", "ghent", "anderlecht", "brussels",
-            "napoca", "czestochowa", "bialystok", "plovdiv", "sofia", "belgrade", "zagreb", "split", "limassol", "nicosia",
-            "helsinki", "kuopio", "turku", "tampere", "seinajoki"}
+            "napoca", "czestochowa", "bialystok", "helsinki", "kuopio", "turku", "tampere", "seinajoki"}
 ALIAS_X = {"Crvena Zvezda": "Red Star Belgrade", "FK Crvena Zvezda": "Red Star Belgrade", "Red Star": "Red Star Belgrade",
            "Dinamo Zagreb": "Dinamo Zagreb", "GNK Dinamo Zagreb": "Dinamo Zagreb", "Ferencvarosi TC": "Ferencvaros",
            "Ferencváros": "Ferencvaros", "Qarabag FK": "FK Qarabag", "Qarabağ": "FK Qarabag", "FC Copenhagen": "F.C. København"}
@@ -810,8 +809,8 @@ def _tok(n):
 
 def _unir_eq(n, cands, difuso=False):
     """Busca n entre cands por palabras propias: las de uno contenidas en las del otro y que no haya dos candidatos.
-    Lo que sobra tiene que ser una ciudad, o las palabras del candidato son largas y ningún otro equipo las comparte
-    («Raków Częstochowa» → Rakow; «AEK Larnaca» no es «AEK»; «Racing Luxembourg» no es «Racing Club»).
+    Lo que sobra tiene que ser una ciudad o relleno de club («Raków Częstochowa» → Rakow; «AEK Larnaca» no es «AEK»;
+    «Dinamo Brest» no es el Brest francés).
     difuso: además acepta una sola palabra muy parecida (para «Omonoia» / «Omonia Nicosia»)."""
     tn = _tok(n)
     if not tn:
@@ -823,12 +822,10 @@ def _unir_eq(n, cands, difuso=False):
             continue
         if tc == tn:
             return c
-        if tc < tn or tn < tc:
-            chico, grande = (tc, tn) if tc < tn else (tn, tc)
-            sobra = grande - chico
-            unico = all(len(w) >= 5 for w in chico) and sum(1 for o in toks.values() if chico <= o) == 1
-            if not (sobra - CIUDADES) or unico:
-                buenos.append(c)
+        # lo que sobra en el nombre buscado solo puede ser la ciudad («Dinamo Brest» no es el Brest francés); al revés no
+        # se acepta nada («Dinamo City» de Albania no es el Dinamo Bucuresti)
+        if tc < tn and not ((tn - tc) - CIUDADES):
+            buenos.append(c)
     if len(buenos) == 1:
         return buenos[0]
     if difuso and not buenos:
