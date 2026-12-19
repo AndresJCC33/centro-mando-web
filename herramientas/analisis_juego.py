@@ -1694,7 +1694,9 @@ def picks_historial(juegos, ahora):
                 if nuevo or not H[pid].get("avisado"):
                     try:
                         import avisar
-                        if avisar.aviso_pick(dict(H[pid], cat="verde", url_tb=(g.get("tb") or {}).get("url"))):
+                        import triunfobet as TB
+                        hv = dict(H[pid], cat="verde", url_tb=(g.get("tb") or {}).get("url"), tb=TB.para_pick(g, m["meta"]))
+                        if avisar.jugable_tb(hv) and avisar.aviso_pick(hv):   # 19-dic: solo si se juega en TriunfoBet
                             H[pid]["avisado"] = ahora.isoformat(timespec="minutes")
                     except Exception as e:  # noqa: BLE001
                         print("aviso pick:", type(e).__name__, e)

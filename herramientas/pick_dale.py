@@ -404,7 +404,7 @@ def correr(ahora=None):
         if hh.get("cat") in ("oro", "dale") and not hh.get("avisado") and hh.get("estado") == "vivo":
             try:
                 import avisar
-                if avisar.aviso_pick(hh):
+                if avisar.jugable_tb(hh) and avisar.aviso_pick(hh):   # 19-dic: solo los que se juegan en TriunfoBet
                     hh["avisado"] = t
             except Exception as e:  # noqa: BLE001
                 print("aviso:", type(e).__name__, e)

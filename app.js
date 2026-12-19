@@ -1161,6 +1161,13 @@
   const amTB = (d) => (d == null ? '—' : d >= 2 ? `+${Math.round((d - 1) * 100)}` : `-${Math.round(100 / (d - 1))}`);
   const valorTB = (o) => (o.ev == null ? '—' : `${['≥', '≤', '≈'].includes(o.cmp) ? o.cmp + ' ' : ''}${F.pcts(o.ev)}`);
   const tbSirve = (o) => o.ev != null && o.ev >= 0.03 && o.cmp !== '≤';
+  // 19-dic (Andrés): TriunfoBet es la casa principal; un pick se juega si la mejor cuota es la suya o si allá da 3 % o más
+  const jugableTB = (casa, o) => casa === 'TriunfoBet' || !!(o && o.cmp === '=' && o.misma_linea !== false && o.ev != null && o.ev >= 0.03);
+  const marcaRef = (c, jug) => {
+    if (jug) return;
+    c.classList.add('pk-ref');
+    c.prepend(el('p', 'pk-ref-t', 'Solo referencia: en TriunfoBet no tiene valor'));
+  };
   const tbDe = (g, meta) => {   // la opción de TriunfoBet de una apuesta (mismo mercado y lado; línea más cercana)
     if (!g || !g.tb || !meta) return null;
     const m = meta.m === '1x2' ? 'ml' : meta.m;
@@ -2850,7 +2857,11 @@
     c.append(pt);
     c.append(el('div', 'pk-sel', x.apuesta));
     c.append(cifrasPick(x.cuota, x.casa, x.p, x.ev, x.cat === 'oro' ? 0.06 : 0.03));
-    if (x.tipo !== 'jugador') c.append(x.casa === 'TriunfoBet' ? lineaTBpropia(x.deporte) : lineaTB(x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta)));
+    if (x.tipo !== 'jugador') {
+      const o = x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta);
+      c.append(x.casa === 'TriunfoBet' ? lineaTBpropia(x.deporte) : lineaTB(o));
+      if (['dale', 'oro'].includes(x.cat)) marcaRef(c, jugableTB(x.casa, o));
+    }
     c.append(el('p', 'pk-espera', esperado(x.p)));
     const pq = x.por_que || [];
     const al = pq.filter(esAlerta);
@@ -2870,6 +2881,7 @@
     c.append(el('div', 'pk-sel', m.apuesta));
     c.append(cifrasPick(m.cuota, m.casa, m.p, m.ev));
     c.append(m.casa === 'TriunfoBet' ? lineaTBpropia(g.deporte) : lineaTB(tbDe(g, m.meta)));
+    marcaRef(c, jugableTB(m.casa, tbDe(g, m.meta)));
     c.append(el('p', 'pk-espera', esperado(m.p)));
     const bg = g.bajas_graves || {};
     const lb = [...(bg.l || []).map((t) => `${g.local}: ${t}`), ...(bg.v || []).map((t) => `${g.visita}: ${t}`)];
@@ -2928,7 +2940,8 @@
     for (const [d, ys] of porDia(xs)) {
       if (fDia === 'todos') { const h = el('h3', 'pk-dia'); h.append(el('span', '', etqDia(d)), el('span', 'pk-dia-n', String(ys.length))); cont.append(h); }
       const gd = el('div', 'pk-rejilla');
-      for (const x of ys) gd.append(tarjeta(x));
+      const cards = ys.map((x) => tarjeta(x));   // 19-dic: primero los que se juegan en TriunfoBet
+      for (const k of [...cards].sort((a, b) => a.classList.contains('pk-ref') - b.classList.contains('pk-ref'))) gd.append(k);
       cont.append(gd);
     }
   };
@@ -3107,7 +3120,12 @@
     let dia = h, c = cuenta(h);
     if (!tot(c) && tot(cm)) { dia = m; c = cm; }
     const nombre = dep === 'Todos' ? '' : ` de ${dep}`;
-    $('#titular').textContent = tot(c) ? `${dia === h ? 'Hoy' : 'Mañana'}: ${tot(c)} pick${tot(c) === 1 ? '' : 's'} por jugar${nombre}` : `Hoy no hay picks por jugar${nombre}`;
+    // 19-dic: cuántos se juegan en TriunfoBet (la casa de Andrés); los demás son referencia
+    const gj = (id) => (JA && JA.juegos || []).find((g) => g.id === id);
+    const enTB = [...oro, ...dale].filter((x) => diaDe(x) === dia && jugableTB(x.casa, x.tb || tbDe(gj(x.juego), x.meta))).length
+      + verdes.filter((g) => diaDe(g) === dia && jugableTB(g.mejor.casa, tbDe(g, g.mejor.meta))).length;
+    $('#titular').textContent = tot(c) ? `${dia === h ? 'Hoy' : 'Mañana'}: ${enTB} pick${enTB === 1 ? '' : 's'} en TriunfoBet${nombre}` : `Hoy no hay picks por jugar${nombre}`;
+    const refN = tot(c) - enTB;
     for (const [k, t, dest] of [['oro', 'Dorado', '#pk-oro'], ['dale', 'Pick CTF', '#pk-dale'], ['pick', 'Pick', '#pk-ahora']]) {
       if (k === 'oro' && !c.oro) continue;   // el Dorado (en prueba) solo sale cuando hay
       const b = el('button', 'pt-chip pt-' + k + (c[k] ? '' : ' cero'));
@@ -3126,7 +3144,7 @@
     }
     const jj = (JA && JA.juegos ? JA.juegos : []).filter((g) => (dep === 'Todos' || g.deporte === dep) && !yaEmpezoG(g) && diaDe(g) === dia).length;
     const act = PD && PD.generado ? PD.generado.slice(11, 16) : JA && JA.generado ? JA.generado.slice(11, 16) : '';
-    $('#bajada').textContent = `${jj} juego${jj === 1 ? '' : 's'} por jugar ${dia === h ? 'hoy' : 'mañana'}${dia === h && tot(cm) ? ` · mañana, ${tot(cm)} pick${tot(cm) === 1 ? '' : 's'} más` : ''}${act ? ` · actualizado ${act}` : ''}`;
+    $('#bajada').textContent = (refN > 0 ? `${refN} más solo de referencia (otras casas) · ` : '') + `${jj} juego${jj === 1 ? '' : 's'} por jugar ${dia === h ? 'hoy' : 'mañana'}${dia === h && tot(cm) ? ` · mañana, ${tot(cm)} pick${tot(cm) === 1 ? '' : 's'} más` : ''}${act ? ` · actualizado ${act}` : ''}`;
   };
 
   // ---------------------------------------------------------------- Precios (vigilante)

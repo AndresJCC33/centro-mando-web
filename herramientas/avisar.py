@@ -147,6 +147,15 @@ def texto_pick(h, prueba=False):
     return titulo, texto
 
 
+def jugable_tb(h):
+    """19-dic (Andrés): TriunfoBet es la casa principal; las demás son referencia. Un pick solo se avisa si se puede
+    jugar allá: la mejor cuota es la de TriunfoBet, o TriunfoBet da al menos 3 % de valor en la misma línea."""
+    if h.get("casa") == "TriunfoBet":
+        return True
+    tb = h.get("tb") or {}
+    return tb.get("cmp") == "=" and tb.get("misma_linea", True) and tb.get("ev") is not None and tb["ev"] >= 0.03
+
+
 def aviso_pick(h, prueba=False):
     """Aviso de un pick nuevo: cat «oro» (dorado), «dale» (CTF) o «verde» (Pick de cuota corta)."""
     titulo, texto = texto_pick(h, prueba)
