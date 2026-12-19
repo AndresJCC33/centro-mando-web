@@ -48,7 +48,8 @@ SD_NBA = (12.66, 17.93)
 LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas del vigilante con datos en football-data
              # sin motor (no están en football-data): solo precio, como la Champions
              "soccer_uefa_europa_league": None, "soccer_uefa_europa_conference_league": None,
-             "soccer_saudi_arabia_pro_league": None,
+             # 19-dic (auditoría): la liga saudí no está en football-data; su motor sale de los marcadores de ESPN
+             "soccer_saudi_arabia_pro_league": "ESPN:ksa.1",
              **{k: "COPA:" + "+".join(v) for k, v in COPAS.items()}}
 PRE = {}   # (deporte, fecha) -> partidos de precios.json con hándicap y total de Pinnacle (EE. UU. y NBA)
 NBA_NOMBRES = {"ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets", "CHA": "Charlotte Hornets",
@@ -697,6 +698,52 @@ def _sigla(n):
     return " ".join(w[:-1]) if len(w) > 1 else n
 
 # ---------------------------------------------------------------- Fútbol
+ESPN_FUT = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+ESPN_DESDE = {"ksa.1": "2026-01-01"}   # segunda mitad de la temporada pasada y la actual (el modelo pesa más lo reciente)
+
+
+def filas_espn(liga, hoy, max_pedidos=160):
+    """Marcadores de una liga de fútbol desde ESPN (para ligas que football-data no tiene). ESPN solo acepta un día por
+    pedido: se guardan en datos/cache/espn_futbol.json y cada corrida baja solo los días que faltan (y los 3 últimos,
+    por si hubo cambios). Devuelve filas (fecha, local, visita, gl, gv, div) como las de football-data."""
+    from actualizar import bajar
+    ruta = os.path.join(DATOS, "cache", "espn_futbol.json")
+    try:
+        cache = json.load(open(ruta, encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    dias = cache.setdefault(liga, {})
+    d0 = date.fromisoformat(ESPN_DESDE.get(liga, f"{hoy.year - 1}-08-01"))
+    pedidos = 0
+    d = hoy - timedelta(days=1)
+    while d >= d0 and pedidos < max_pedidos:   # de lo más reciente hacia atrás: lo nuevo primero
+        k = d.strftime("%Y%m%d")
+        if k not in dias or (hoy - d).days <= 3:
+            try:
+                ev = json.loads(bajar(f"{ESPN_FUT}/{liga}/scoreboard?dates={k}")).get("events", [])
+                fil = []
+                for e in ev:
+                    if not ((e.get("status") or {}).get("type") or {}).get("completed"):
+                        continue
+                    c = {x["homeAway"]: x for x in e["competitions"][0]["competitors"]}
+                    if "home" in c and "away" in c:
+                        fil.append([c["home"]["team"]["displayName"], c["away"]["team"]["displayName"],
+                                    int(float(c["home"].get("score") or 0)), int(float(c["away"].get("score") or 0))])
+                dias[k] = fil
+            except Exception as e:  # noqa: BLE001
+                AVISOS.append(f"ESPN {liga} {k}: {type(e).__name__}")
+            pedidos += 1
+        d -= timedelta(days=1)
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
+    filas = []
+    for k, fil in dias.items():
+        f_ = datetime.strptime(k, "%Y%m%d")
+        filas += [(f_, l_, v_, gl_, gv_, "ESPN:" + liga) for l_, v_, gl_, gv_ in fil]
+    return filas
+
+
 def _poisson_ratings(g, fecha, vida=240.0, ancla=8.0):
     from scipy.optimize import minimize
     g = g[g.fecha < fecha]
@@ -917,6 +964,12 @@ def futbol(partidos, hoy):
         MX = {}
 
     def bajar_fd(c):
+        if c not in cache_fd and c.startswith("ESPN:"):
+            try:
+                cache_fd[c] = filas_espn(c[5:], hoy)
+            except Exception as e:  # noqa: BLE001
+                AVISOS.append(f"ESPN {c}: {type(e).__name__}: {e}")
+                cache_fd[c] = []
         if c not in cache_fd:
             filas = []
             try:
@@ -931,7 +984,7 @@ def futbol(partidos, hoy):
         return cache_fd[c]
     # solo se arman las copas que tienen partido en la lista (cada copa junta varias divisiones)
     usados = {LIGAS_FUT.get(p["_clave"]) for p in partidos}
-    for cod in {c for c in LIGAS_FUT.values() if c and (not c.startswith("COPA:") or c in usados)}:
+    for cod in {c for c in LIGAS_FUT.values() if c and (not c.startswith(("COPA:", "ESPN:")) or c in usados)}:
         partes = cod[5:].split("+") if cod.startswith("COPA:") else [cod]
         filas = [x for c in partes for x in bajar_fd(c)]
         if not filas:
@@ -989,6 +1042,10 @@ def futbol(partidos, hoy):
     for p in partidos:
         cod = LIGAS_FUT.get(p["_clave"])
         l, v = nombre_fd(p["local"], bool(cod)), nombre_fd(p["visita"], bool(cod))
+        if cod and cod.startswith("ESPN:") and cod in modelos:   # nombres de ESPN: búsqueda aproximada dentro de la liga
+            eqs_m = list(modelos[cod][0]["r"])
+            l = l if l in modelos[cod][0]["r"] else (_buscar(p["local"], eqs_m) or l)
+            v = v if v in modelos[cod][0]["r"] else (_buscar(p["visita"], eqs_m) or v)
         ll, le, lv = lado_precio(p, p["local"]), next((x for x in p["lados"] if x["clave"] == "Draw"), None), lado_precio(p, p["visita"])
         pk = np.array([ll["p"], le["p"], lv["p"]]) if ll and le and lv else None
         mot = None
@@ -1077,7 +1134,7 @@ def futbol(partidos, hoy):
             datos.append({"t": f"{p['local']} en casa y {p['visita']} fuera (promedios por partido)", "cab": ["", p["local"], p["visita"]], "filas": filas})
         liga = p["_liga"]
         sal.append(_tarjeta_futbol(liga, p, pk, mot, pfin, goles, extras, V, acuerdo, datos))
-        if cod:
+        if cod and not cod.startswith("ESPN:"):
             FD_USADAS.update(cod[5:].split("+") if cod.startswith("COPA:") else [cod])
         sal[-1]["res"] = ["F", l, v, p["inicio"][:10]]
         mx_ = MX.get(p.get("id")) if p.get("id") else None

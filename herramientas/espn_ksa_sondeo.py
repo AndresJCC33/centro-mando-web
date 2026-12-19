@@ -1,17 +1,37 @@
-"""Sondeo (solo lee): ¿ESPN trae los resultados de la liga saudí (ksa.1)? Prueba formatos de fecha."""
+"""Sondeo (solo lee, no guarda en el repo): motor de la liga saudí con ESPN. Baja la temporada, une los nombres de
+los juegos del historial y mide el motor contra Pinnacle en esos juegos (cada uno con lo jugado antes)."""
 import json
-import sys
+import math
 import os
-sys.path.insert(0, os.path.dirname(__file__))
-from actualizar import bajar  # noqa: E402
+import sys
+from datetime import date
 
-for liga in ("ksa.1", "uefa.champions"):
-    for q in ("dates=20261212", "dates=20261201-20261218", "dates=20261101-20261218&limit=200", "dates=20260801-20261218&limit=400"):
-        u = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{liga}/scoreboard?{q}"
-        try:
-            d = json.loads(bajar(u))
-            ev = d.get("events", [])
-            fin = [e for e in ev if (e.get("status", {}).get("type", {}) or {}).get("completed")]
-            print(liga, q, "→ eventos", len(ev), "terminados", len(fin), (ev[0]["date"], ev[-1]["date"]) if ev else "")
-        except Exception as e:  # noqa: BLE001
-            print(liga, q, "→ error", str(e)[:150])
+sys.path.insert(0, os.path.dirname(__file__))
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import analisis_juego as A  # noqa: E402
+
+filas = A.filas_espn("ksa.1", date.today(), max_pedidos=420)
+g = pd.DataFrame(filas, columns=["fecha", "local", "visita", "gl", "gv", "div"])
+print("partidos ESPN ksa.1:", len(g), g.fecha.min(), g.fecha.max(), "equipos", len(set(g.local) | set(g.visita)), "| avisos", A.AVISOS[:3])
+H = [x for x in json.load(open(os.path.join(A.DATOS, "analisis_historial.json")))["juegos"] if x["liga"].startswith("Arabia") and x.get("res") and x.get("pm")]
+print("juegos saudíes con resultado en el historial:", len(H))
+K = {"l": 0, "e": 1, "v": 2}
+ll_m, ll_k, sin = [], [], []
+for x in H:
+    d = pd.Timestamp(x["inicio"][:10])
+    R = A._poisson_ratings(g, d)
+    eqs = list(R["r"])
+    l, v = A._buscar(x["local"], eqs), A._buscar(x["visita"], eqs)
+    if not l or not v:
+        sin.append((x["local"], l, x["visita"], v))
+        continue
+    lh, la = A._esperados(R, l, v)
+    M = A._matriz(lh, la, 1.0)
+    i, j = np.indices(M.shape)
+    pm = [M[i > j].sum(), np.trace(M), M[i < j].sum()]
+    k = K[x["gano"]]
+    ll_m.append(-math.log(max(pm[k], 1e-6)))
+    ll_k.append(-math.log(max(x["pm"][k], 1e-6)))
+print("sin unir:", sin)
+print(f"motor ESPN: n={len(ll_m)} log-loss motor {np.mean(ll_m):.4f} | Pinnacle {np.mean(ll_k):.4f}")
