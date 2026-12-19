@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "99bda48fd8bed04e7157ac15a1b50a9a|Aston Villa",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
@@ -68,12 +68,12 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.6672,
-"clv": 0.0275,
+"p_cierre": 0.6618,
+"clv": 0.0192,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "552b63b2a82982737926242c050629ef|Atalanta BC",
@@ -93,12 +93,12 @@
 "ventaja": 0.0364,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3929,
-"clv": 0.0765,
+"p_cierre": 0.3932,
+"clv": 0.0774,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "e37452b3e3fadd50727efd890672c99b|Draw",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "b6df888a4e89e3e431437e7d5bc8c56b|Draw",
@@ -143,12 +143,12 @@
 "ventaja": 0.0332,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T10:45-04:00",
-"p_cierre": 0.2564,
-"clv": 0.0105,
+"p_cierre": 0.2632,
+"clv": 0.0373,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "2876473402d898662157c4c2fbf7a033|Draw",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "7856123f02e7647d32815cd008d3967c|US Saint-Omer",
@@ -193,12 +193,12 @@
 "ventaja": 0.0895,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T10:45-04:00",
-"p_cierre": 0.3099,
-"clv": 0.1063,
+"p_cierre": 0.3595,
+"clv": 0.2834,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "62a071dd8ec7c330800083b0cec9f74c|Manchester United",
@@ -218,12 +218,12 @@
 "ventaja": 0.0966,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-18T20:17-04:00",
-"p_cierre": 0.1375,
-"clv": 0.1689,
+"p_cierre": 0.1252,
+"clv": 0.0643,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "2e239394231e332cde58e71075761dab|Union Berlin",
@@ -243,12 +243,36 @@
 "ventaja": 0.0441,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-19T11:36-04:00",
-"p_cierre": 0.2486,
-"clv": 0.0441,
+"p_cierre": 0.2488,
+"clv": 0.045,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
+},
+{
+"id": "81ebeb7037c164b17fbe1cc99e0de71b|Concarneau",
+"evento": "81ebeb7037c164b17fbe1cc99e0de71b",
+"deporte_api": "soccer_france_coupe_de_france",
+"liga": "Francia · Coupe de France",
+"deporte": "Fútbol",
+"fecha": "2026-12-20",
+"inicio": "2026-12-20T12:30-04:00",
+"partido": "FC Fleury 91 vs Concarneau",
+"seleccion": "Concarneau",
+"clave": "Concarneau",
+"cuota": 190,
+"cuota_dec": 2.9,
+"casa": "Codere (IT)",
+"p_justa": 0.3623,
+"ventaja": 0.0508,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-19T15:57-04:00",
+"p_cierre": 0.3623,
+"clv": 0.0508,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "26db0f34cd9185b4ee432fa46b96cbcb|Celta Vigo",
@@ -268,12 +292,12 @@
 "ventaja": 0.0619,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T03:44-04:00",
-"p_cierre": 0.2588,
-"clv": 0.0611,
+"p_cierre": 0.258,
+"clv": 0.0578,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "7bcc2e2904ac67074348683ae376805b|Oviedo",
@@ -293,12 +317,12 @@
 "ventaja": 0.04,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T11:36-04:00",
-"p_cierre": 0.3355,
-"clv": 0.0401,
+"p_cierre": 0.3086,
+"clv": -0.0433,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "ee0009f28c6f14f1b2a19ced97417757|Draw",
@@ -318,12 +342,12 @@
 "ventaja": 0.0554,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T07:48-04:00",
-"p_cierre": 0.2593,
-"clv": 0.0891,
+"p_cierre": 0.2592,
+"clv": 0.0886,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "e00b62b544ba4129ded230c9b0070d16|Draw",
@@ -343,12 +367,12 @@
 "ventaja": 0.0381,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.2947,
-"clv": 0.0167,
+"p_cierre": 0.2978,
+"clv": 0.0274,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "3696f180e157affafd42bcf81e2e1f5f|Draw",
@@ -373,7 +397,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "d77966ec6ba0c8de6c15541c939b1485|Crystal Palace",
@@ -393,12 +417,12 @@
 "ventaja": 0.0356,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T11:36-04:00",
-"p_cierre": 0.3148,
-"clv": 0.0357,
+"p_cierre": 0.3113,
+"clv": 0.0242,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "403d730a9de8f9a62d749c1d4e85edfa|US Castanet",
@@ -418,12 +442,12 @@
 "ventaja": 0.0502,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.0281,
-"clv": -0.072,
+"p_cierre": 0.0145,
+"clv": -0.5211,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "eb74f4925b098c7942bba0bcfea08168|Nancy",
@@ -448,7 +472,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "9900b61fc793825ddc8148f9efeb34ea|Feyenoord",
@@ -468,11 +492,12 @@
 "ventaja": 0.0567,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-19T11:36-04:00",
-"p_cierre": 0.4635,
-"clv": 0.0567,
+"p_cierre": 0.4775,
+"clv": 0.0887,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "a34902d071576b5059b122dc229ac959|FC Vaduz",
@@ -492,12 +517,12 @@
 "ventaja": 0.0301,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T10:32-04:00",
-"p_cierre": 0.2697,
-"clv": 0.0518,
+"p_cierre": 0.2906,
+"clv": 0.1333,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "3332f94bbeefbc2757081b37e8545774|1. FC Kaiserslautern",
@@ -522,7 +547,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "9b7216840bd754a6b32ad6d557bca8ea|SV Darmstadt 98",
@@ -547,7 +572,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "14c4687a6704cdfd2e1fbec6e1830d9d|Fiorentina",
@@ -572,7 +597,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "7dc75447d34388632fb0c1557ee919d0|San Diego St Aztecs",
@@ -592,12 +617,12 @@
 "ventaja": 0.0448,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T03:44-04:00",
-"p_cierre": 0.3306,
-"clv": -0.0247,
+"p_cierre": 0.3218,
+"clv": -0.0507,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "171aba127aaad3dcbe32a02fc194eb32|Philadelphia Eagles",
@@ -617,12 +642,12 @@
 "ventaja": 0.0553,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T21:01-04:00",
-"p_cierre": 0.1628,
-"clv": 0.0992,
+"p_cierre": 0.1637,
+"clv": 0.1053,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "c12d606772a0fb6a8391f1fb99b89f91|Real Sociedad",
@@ -642,12 +667,12 @@
 "ventaja": 0.066,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-18T16:48-04:00",
-"p_cierre": 0.0516,
-"clv": 0.188,
+"p_cierre": 0.0529,
+"clv": 0.218,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T12:04-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "17eac1300540c6ee370a04dc0f45d6e0|FC Utrecht",
@@ -667,12 +692,12 @@
 "ventaja": 0.0538,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T10:32-04:00",
-"p_cierre": 0.3443,
-"clv": 0.0501,
+"p_cierre": 0.3125,
+"clv": -0.0469,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T11:36-04:00"
+"foto_cierre": "2026-12-19T15:57-04:00"
 },
 {
 "id": "609b2e14389497dc5d19d823b8afba64|Juventus",
@@ -744,9 +769,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.3715,
 "clv": 0.0216,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-2",
+"unidades": 1.75,
 "foto_cierre": "2026-12-19T11:36-04:00"
 },
 {
@@ -769,9 +794,9 @@
 "detectado": "2026-12-18T03:06-04:00",
 "p_cierre": 0.461,
 "clv": 0.0926,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-3",
+"unidades": 1.37,
 "foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
@@ -794,9 +819,9 @@
 "detectado": "2026-12-18T03:06-04:00",
 "p_cierre": 0.2629,
 "clv": -0.0983,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
@@ -819,9 +844,9 @@
 "detectado": "2026-12-18T16:48-04:00",
 "p_cierre": 0.2458,
 "clv": 0.0129,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
@@ -844,9 +869,9 @@
 "detectado": "2026-12-19T07:35-04:00",
 "p_cierre": 0.218,
 "clv": 0.0682,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
@@ -869,9 +894,9 @@
 "detectado": "2026-12-17T07:54-04:00",
 "p_cierre": 0.3777,
 "clv": 0.1898,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "3-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
@@ -894,9 +919,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.0933,
 "clv": 0.3998,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
@@ -919,9 +944,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.2439,
 "clv": 0.0683,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
@@ -944,9 +969,9 @@
 "detectado": "2026-12-18T07:48-04:00",
 "p_cierre": 0.5337,
 "clv": 0.0834,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-2",
+"unidades": 1.03,
 "foto_cierre": "2026-12-19T12:04-04:00"
 },
 {
@@ -993,9 +1018,9 @@
 "detectado": "2026-12-19T10:32-04:00",
 "p_cierre": 0.2458,
 "clv": 0.0816,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "1-3",
+"unidades": -1.0
 },
 {
 "id": "02ace7616ffddd2ba9e6334067f28600|Blackburn Rovers",
@@ -1017,9 +1042,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.1502,
 "clv": -0.1362,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "3-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T10:32-04:00"
 },
 {
@@ -1042,9 +1067,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.3646,
 "clv": 0.05,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "3-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T10:32-04:00"
 },
 {
@@ -1067,9 +1092,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.4012,
 "clv": -0.0251,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-1",
+"unidades": 1.43,
 "foto_cierre": "2026-12-19T10:32-04:00"
 },
 {
@@ -1092,9 +1117,9 @@
 "detectado": "2026-12-17T12:56-04:00",
 "p_cierre": 0.311,
 "clv": 0.0415,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T10:32-04:00"
 },
 {
@@ -1117,9 +1142,9 @@
 "detectado": "2026-12-18T07:48-04:00",
 "p_cierre": 0.3429,
 "clv": -0.0913,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T10:32-04:00"
 },
 {
@@ -1142,9 +1167,9 @@
 "detectado": "2026-12-18T12:29-04:00",
 "p_cierre": 0.07,
 "clv": -0.1596,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T10:32-04:00"
 },
 {
@@ -1167,9 +1192,9 @@
 "detectado": "2026-12-19T10:32-04:00",
 "p_cierre": 0.3239,
 "clv": 0.0366,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "2-2",
+"unidades": 2.2
 },
 {
 "id": "089edba61d74bf3780afc8a8ce44705e|KV Mechelen",
@@ -1191,9 +1216,9 @@
 "detectado": "2026-12-19T10:32-04:00",
 "p_cierre": 0.2422,
 "clv": 0.1382,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0
 },
 {
 "id": "642cc1cc4af12fd1c035d2032fb9e56b|FC Limonest",
@@ -1215,9 +1240,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.2202,
 "clv": 0.0459,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T07:35-04:00"
 },
 {
@@ -1240,9 +1265,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.2218,
 "clv": 0.2689,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T07:35-04:00"
 },
 {
@@ -1265,9 +1290,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.2,
 "clv": 0.164,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-1",
+"unidades": 4.82,
 "foto_cierre": "2026-12-19T07:35-04:00"
 },
 {
@@ -1315,9 +1340,9 @@
 "detectado": "2026-12-19T07:35-04:00",
 "p_cierre": 0.2856,
 "clv": 0.0425,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0
 },
 {
 "id": "49b6a52e56428849ae93399bf72cae75|Elversberg",
@@ -1339,9 +1364,9 @@
 "detectado": "2026-12-19T07:35-04:00",
 "p_cierre": 0.5812,
 "clv": 0.0404,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0
 },
 {
 "id": "4e063d889e9d5d8bc623315204500961|Real Racing Club de Santander",
@@ -1363,9 +1388,9 @@
 "detectado": "2026-12-18T03:06-04:00",
 "p_cierre": 0.1425,
 "clv": -0.1504,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "4-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T07:35-04:00"
 },
 {
