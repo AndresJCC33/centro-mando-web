@@ -2076,6 +2076,21 @@ def correr():
                     return x
             return PRE_TODO.get((_norm(j["local"]), _norm(j["visita"]), j["inicio"][:10]))
         print("TriunfoBet:", TB.anotar(juegos, doc_tb, _pre, guardar=True), "juegos con cuota de TriunfoBet")
+        # 19-dic (revisión de umbrales): TriunfoBet es una casa más en la lista de valor. Si paga más que la mejor de las
+        # otras en la misma apuesta, la opción pasa a ser la suya y se vuelve a ver si el juego tiene Pick (verde).
+        n_tb = 0
+        for j in juegos:
+            if not TB.a_valor(j):
+                continue
+            n_tb += 1
+            V, dep = j["valor"], j.get("deporte")
+            pick = next((o for o in V if es_pick(o, dep)), None)
+            if pick:
+                j["mejor"], j["apostar"], j["razon"] = pick, True, ""
+            elif not j.get("apostar"):
+                j["mejor"] = V[0]
+                j["razon"] = _razon(V[0], False, futbol=bool(j.get("tres")), dep=dep) or j.get("razon", "")
+        print("TriunfoBet paga más que las otras casas en", n_tb, "juegos")
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"TriunfoBet: {type(e).__name__}: {e}")
     try:

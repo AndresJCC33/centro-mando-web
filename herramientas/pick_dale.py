@@ -38,7 +38,10 @@ EN_PRUEBA = {"NCAAB"}
 PRUEBA_DESDE = "2026-12-13T13:00-04:00"
 STATS_JUG = ("pts", "pra")
 BATA_CUOTA_MAX, BATA_EV_MAX = 10.0, 0.15   # 29-nov: cuotas de más de 10 o valor de más de 15 % casi siempre son un dato malo
-EV_JUG = 0.08
+# 19-dic (revisión de umbrales): en 230 props calificados los de 8 a 14 % de valor fueron 8-23 (−48 %) y los de 14 a 20 %
+# 93-106 (+9 %). El modelo de jugadores se pasa de optimista (le daba 51,8 % a lo que salió 45,5 %; todos son «o más»):
+# el valor que muestra está inflado unos 6 puntos de probabilidad. El mínimo sube de 8 a 14 %.
+EV_JUG = 0.14
 VIENTO = (16.1, 32.2)            # km/h = 10 a 19.9 mph
 P_VIENTO = 0.559                 # acierto histórico de la baja con ese viento
 GRUPO = {"NBA": "NBA", "NCAAB": "NCAAB", "NHL": "NHL", "NFL": "AMER", "NCAAF": "AMER", "Fútbol": "Fútbol", "LVBP": "LVBP"}
@@ -67,6 +70,14 @@ def _empezo(g, ahora):
 
 def _calificar(meta, gl, gv, prorroga=False):
     m, lado = meta["m"], meta["lado"]
+    if m == "dnb":   # empate no válido: con empate a los 90' se devuelve
+        if prorroga or gl == gv:
+            return "PUSH"
+        return "GANADO" if (gl > gv) == (lado == "l") else "PERDIDO"
+    if m == "dc":    # doble oportunidad: le = local o empate, ev = empate o visita, lv = cualquiera de los dos
+        if prorroga:
+            gl = gv = 0
+        return "GANADO" if {"le": gl >= gv, "ev": gl <= gv, "lv": gl != gv}[lado] else "PERDIDO"
     if prorroga:  # fútbol que se fue a tiempo extra o penales: a los 90' fue empate; totales y hándicap no se pueden calificar
         if m in ("ml", "1x2"):
             return "GANADO" if lado == "e" else "PERDIDO"
@@ -94,14 +105,20 @@ def candidatos(ahora):
         bg = g.get("bajas_graves") or {}
         mk = MK.get((g["local"], g["visita"])) or {}
         faltan = (_ini(g["inicio"]) - ahora).total_seconds() / 3600
-        # ---- precio (solo contra Pinnacle)
-        for o in g.get("valor") or []:
+        # ---- precio (solo contra Pinnacle). 19-dic: TriunfoBet ya viene en la lista de valor cuando paga más que las otras
+        # casas; aparte, su empate no válido y su doble oportunidad (fútbol) con el precio justo del 1X2 de Pinnacle
+        try:
+            import triunfobet
+            extras_tb = triunfobet.extras_pinnacle(g)
+        except Exception:  # noqa: BLE001
+            extras_tb = []
+        for o in (g.get("valor") or []) + extras_tb:
             c, ev, m = o.get("cuota"), o.get("ev"), o.get("meta") or {}
-            if not c or ev is None or ev < EV_MIN or m.get("m") not in ("ml", "1x2", "hcp", "tot") or not o.get("mercado_ok"):
+            if not c or ev is None or ev < EV_MIN or m.get("m") not in ("ml", "1x2", "hcp", "tot", "dnb", "dc") or not o.get("mercado_ok"):
                 continue
             if g["deporte"] == "NHL" and m.get("m") == "tot":
                 continue   # total a 60 minutos en casas europeas contra el de Pinnacle con prórroga: no se comparan
-            lado = m.get("lado")
+            lado = {"le": "l", "ev": "v"}.get(m.get("lado"), m.get("lado"))
             if lado in ("l", "v") and bg.get(lado):
                 continue   # baja grave en ese lado
             cats = []

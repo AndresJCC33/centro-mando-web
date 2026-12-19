@@ -77,6 +77,10 @@ def apuesta_txt(h):
         return "Resultado 1X2: Empate" if lado == "e" else f"Resultado 1X2: gana {a}"
     if tipo == "hcp":
         return f"Hándicap: {a}"
+    if tipo == "dnb":
+        return f"Empate no válido: {a.replace(' (sin empate)', '')}"
+    if tipo == "dc":
+        return f"Doble oportunidad: {a}"
     if tipo == "tot":
         unidad = " goles" if h.get("deporte") == "Fútbol" else ""
         return (f"Total: Alta (Over) {ln:g}{unidad}" if lado == "o" else f"Total: Baja (Under) {ln:g}{unidad}") if ln is not None else f"Total: {a}"
@@ -112,6 +116,8 @@ MARCA = {"oro": "🟡", "dale": "🟢", "verde": "✅"}
 
 def tb_txt(h):
     """Línea de TriunfoBet del aviso: la cuota de la misma apuesta allá y su valor contra el precio justo."""
+    if h.get("casa") == "TriunfoBet":
+        return "🇻🇪 Esta cuota es la de TriunfoBet ✔"
     tb = h.get("tb")
     if not tb or not tb.get("cuota"):
         return "🇻🇪 TriunfoBet: no la ofrece ahora"

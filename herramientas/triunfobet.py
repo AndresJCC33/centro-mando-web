@@ -385,6 +385,63 @@ def anotar(juegos, doc=None, precio_de=None, guardar=False):
     return n
 
 
+def _k(m, lado, linea):
+    return (m, lado, round(linea, 2) if m in ("hcp", "tot") and linea is not None else None)
+
+
+def a_valor(j):
+    """19-dic (revisión de umbrales): TriunfoBet entra como una casa más en la lista de valor. Si en la misma apuesta (mismo
+    mercado, lado y línea, y con precio de Pinnacle) paga más que la mejor casa de The Odds API, la opción pasa a ser la de
+    TriunfoBet: así un pick sale también cuando la única casa con valor es TriunfoBet. Devuelve cuántas opciones cambió."""
+    tb = j.get("tb") or {}
+    if tb.get("ref") != "Pinnacle":
+        return 0
+    ops = {_k(o["m"], o["lado"], o.get("linea")): o for o in tb.get("op") or []
+           if o.get("cmp") == "=" and o.get("cuota") and o["m"] in ("ml", "hcp", "tot")}
+    n = 0
+    for x in j.get("valor") or []:
+        me = x.get("meta") or {}
+        if not x.get("mercado_ok") or x.get("p") is None or not x.get("cuota"):
+            continue
+        m = "ml" if me.get("m") == "1x2" else me.get("m")
+        o = ops.get(_k(m, me.get("lado"), me.get("linea")))
+        if o and o["cuota"] > x["cuota"] + 1e-9:
+            x.update(casa="TriunfoBet", cuota=o["cuota"], ev=round(x["p"] * o["cuota"] - 1, 4), tb=True)
+            n += 1
+    if n:
+        j["valor"].sort(key=lambda x: -(x.get("ev") if x.get("ev") is not None else -9))
+    return n
+
+
+def extras_pinnacle(j):
+    """Empate no válido y doble oportunidad de TriunfoBet (fútbol) con su precio justo sacado del 1X2 de Pinnacle sin margen.
+    En el empate no válido el valor cuenta la devolución si hay empate: (1 − p_empate) × (p × cuota − 1)."""
+    tb = j.get("tb") or {}
+    if tb.get("ref") != "Pinnacle" or not j.get("tres"):
+        return []
+    P = {}
+    for x in j.get("valor") or []:
+        me = x.get("meta") or {}
+        if me.get("m") == "1x2" and x.get("mercado_ok") and x.get("p"):
+            P[me.get("lado")] = x["p"]
+    if set(P) != {"l", "e", "v"}:
+        return []
+    s = sum(P.values())
+    P = {k: v / s for k, v in P.items()}
+    justa = {("dnb", "l"): P["l"] / (P["l"] + P["v"]), ("dnb", "v"): P["v"] / (P["l"] + P["v"]),
+             ("dc", "le"): P["l"] + P["e"], ("dc", "ev"): P["e"] + P["v"], ("dc", "lv"): P["l"] + P["v"]}
+    out = []
+    for o in tb.get("op") or []:
+        p = justa.get((o["m"], o["lado"]))
+        c = o.get("cuota")
+        if not p or not c:
+            continue
+        ev = (1 - P["e"]) * (p * c - 1) if o["m"] == "dnb" else p * c - 1
+        out.append({"apuesta": o["apuesta"], "casa": "TriunfoBet", "cuota": c, "p": round(p, 4), "ev": round(ev, 4),
+                    "meta": {"m": o["m"], "lado": o["lado"]}, "mercado_ok": True, "tb": True})
+    return out
+
+
 def para_pick(j, meta):
     """La opción de TriunfoBet que corresponde a la apuesta de un pick (mismo mercado y lado; línea más cercana)."""
     tb = (j or {}).get("tb") or {}
