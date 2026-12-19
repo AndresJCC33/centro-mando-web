@@ -15,6 +15,7 @@ Motores:
           calibrados con la propia liga.
 """
 import json
+import re
 import math
 import os
 import sys
@@ -28,7 +29,7 @@ from scipy.stats import norm, poisson
 sys.path.insert(0, os.path.dirname(__file__))
 import motores_eeuu as ME  # noqa: E402  (descargas, TMP, nombres)
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
-from analisis import ALIAS, API_FD, COPAS, EXTRA_FD, LIGAS_FD, _buscar, filas_fd  # noqa: E402
+from analisis import ALIAS, API_FD, COPAS, EXTRA_FD, LIGAS_FD, RELLENO, _buscar, filas_fd  # noqa: E402
 from emparejar import Resultados  # noqa: E402
 import historial_motor as HM  # noqa: E402
 import rachas  # noqa: E402
@@ -702,10 +703,11 @@ ESPN_FUT = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 ESPN_DESDE = {"ksa.1": "2026-01-01"}   # segunda mitad de la temporada pasada y la actual (el modelo pesa más lo reciente)
 
 
-def filas_espn(liga, hoy, max_pedidos=160):
+def filas_espn(liga, hoy, max_pedidos=160, desde=None, dia_ok=None):
     """Marcadores de una liga de fútbol desde ESPN (para ligas que football-data no tiene). ESPN solo acepta un día por
     pedido: se guardan en datos/cache/espn_futbol.json y cada corrida baja solo los días que faltan (y los 3 últimos,
-    por si hubo cambios). Devuelve filas (fecha, local, visita, gl, gv, div) como las de football-data."""
+    por si hubo cambios). dia_ok(fecha) → False para saltar días sin partidos (las copas UEFA juegan martes a jueves).
+    Devuelve filas (fecha, local, visita, gl, gv, div) como las de football-data."""
     from actualizar import bajar
     ruta = os.path.join(DATOS, "cache", "espn_futbol.json")
     try:
@@ -713,11 +715,14 @@ def filas_espn(liga, hoy, max_pedidos=160):
     except (OSError, ValueError):
         cache = {}
     dias = cache.setdefault(liga, {})
-    d0 = date.fromisoformat(ESPN_DESDE.get(liga, f"{hoy.year - 1}-08-01"))
+    d0 = date.fromisoformat(desde or ESPN_DESDE.get(liga, f"{hoy.year - 1}-08-01"))
     pedidos = 0
     d = hoy - timedelta(days=1)
     while d >= d0 and pedidos < max_pedidos:   # de lo más reciente hacia atrás: lo nuevo primero
         k = d.strftime("%Y%m%d")
+        if dia_ok and not dia_ok(d):
+            d -= timedelta(days=1)
+            continue
         if k not in dias or (hoy - d).days <= 3:
             try:
                 ev = json.loads(bajar(f"{ESPN_FUT}/{liga}/scoreboard?dates={k}")).get("events", [])
@@ -742,6 +747,155 @@ def filas_espn(liga, hoy, max_pedidos=160):
         f_ = datetime.strptime(k, "%Y%m%d")
         filas += [(f_, l_, v_, gl_, gv_, "ESPN:" + liga) for l_, v_, gl_, gv_ in fil]
     return filas
+
+
+# ---------------------------------------------------------------- copas UEFA (19-dic)
+# Champions, Europa y Conference no tienen liga propia en football-data. El motor junta la fuerza de cada equipo en su
+# liga (ataque y defensa del modelo de esa liga) con un NIVEL por liga que se aprende de los partidos entre equipos de
+# ligas distintas en las copas UEFA (ESPN, desde la temporada 2025-26, con las previas). Los equipos de ligas sin datos
+# (Chequia, Croacia, Serbia…) tienen fuerza propia sacada solo de sus partidos europeos.
+UEFA_ESPN = {"uefa.champions": None, "uefa.europa": None, "uefa.europa.conf": None,
+             "uefa.champions_qual": (6, 7, 8), "uefa.europa_qual": (6, 7, 8), "uefa.europa.conf_qual": (6, 7, 8)}
+UEFA_DESDE = "2025-06-20"
+UEFA_CLAVES = ("soccer_uefa_champs_league", "soccer_uefa_europa_league", "soccer_uefa_europa_conference_league")
+ALIAS_ESPN = {"Internazionale": "Inter", "Inter Milan": "Inter", "Paris Saint-Germain": "Paris SG", "Bayer Leverkusen": "Leverkusen",
+              "Borussia Dortmund": "Dortmund", "Atlético Madrid": "Ath Madrid", "Atletico Madrid": "Ath Madrid",
+              "Athletic Club": "Ath Bilbao", "Sporting CP": "Sp Lisbon", "FC Porto": "Porto", "SC Braga": "Sp Braga",
+              "Vitória de Guimarães": "Guimaraes", "Red Bull Salzburg": "Salzburg", "FC Salzburg": "Salzburg",
+              "Eintracht Frankfurt": "Ein Frankfurt", "Borussia Mönchengladbach": "M'gladbach", "AZ Alkmaar": "AZ Alkmaar",
+              "Olympiacos": "Olympiakos", "PAOK Salonika": "PAOK", "AEK Athens": "AEK", "Union St.-Gilloise": "St. Gilloise",
+              "Union Saint-Gilloise": "St. Gilloise", "Real Betis": "Betis", "Celta Vigo": "Celta", "Real Sociedad": "Sociedad",
+              "Rayo Vallecano": "Vallecano", "Manchester United": "Man United", "Manchester City": "Man City",
+              "Tottenham Hotspur": "Tottenham", "Nottingham Forest": "Nott'm Forest", "Newcastle United": "Newcastle",
+              "Aston Villa": "Aston Villa", "Crystal Palace": "Crystal Palace", "Olympique Lyonnais": "Lyon", "Lyon": "Lyon",
+              "Olympique de Marseille": "Marseille", "Marseille": "Marseille", "AS Monaco": "Monaco", "Lille": "Lille",
+              "Stade Rennais": "Rennes", "RC Strasbourg": "Strasbourg", "Strasbourg": "Strasbourg", "FC Copenhagen": "FC Copenhagen",
+              "FC Midtjylland": "Midtjylland", "Bodø/Glimt": "Bodo/Glimt", "BSC Young Boys": "Young Boys", "FC Basel": "Basel",
+              "FC Twente": "Twente", "Feyenoord Rotterdam": "Feyenoord", "PSV Eindhoven": "PSV Eindhoven", "Club Brugge": "Club Brugge",
+              "Royal Antwerp": "Antwerp", "KRC Genk": "Genk", "Racing Genk": "Genk", "Galatasaray": "Galatasaray",
+              "Fenerbahçe": "Fenerbahce", "Beşiktaş": "Besiktas", "Besiktas": "Besiktas", "Celtic": "Celtic", "Rangers": "Rangers"}
+
+
+CIUDADES = {"warsaw", "warszawa", "poznan", "krakow", "vienna", "wien", "athens", "lisbon", "lisboa", "prague", "praha",
+            "rotterdam", "amsterdam", "eindhoven", "istanbul", "glasgow", "brugge", "bruges", "munich", "munchen", "milan",
+            "milano", "rome", "roma", "turin", "torino", "madrid", "barcelona", "sevilla", "bilbao", "london", "copenhagen",
+            "kobenhavn", "oslo", "stockholm", "bucharest", "bucuresti", "salzburg", "graz", "linz", "zurich", "basel", "bern",
+            "geneva", "lyon", "marseille", "paris", "lille", "porto", "braga", "piraeus", "thessaloniki", "salonika",
+            "alkmaar", "enschede", "arnhem", "frankfurt", "leipzig", "berlin", "stuttgart", "dortmund", "mainz", "freiburg",
+            "napoli", "naples", "genoa", "florence", "bologna", "bergamo", "malmo", "goteborg", "gothenburg", "trondheim",
+            "bergen", "molde", "aarhus", "herning", "cluj", "craiova", "genk", "gent", "ghent", "anderlecht", "brussels"}
+
+
+def _norm_eq(n):
+    import unicodedata as _u
+    t = _u.normalize("NFKD", str(n)).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9 ]", " ", t)
+
+
+def filas_uefa(hoy, max_pedidos=300):
+    filas = []
+    por_slug = max(20, max_pedidos // len(UEFA_ESPN))
+    for slug, meses in UEFA_ESPN.items():
+        ok = (lambda d, m=meses: d.weekday() in (1, 2, 3) and (m is None and d.month not in (6, 7) or m is not None and d.month in m))
+        try:
+            filas += filas_espn(slug, hoy, max_pedidos=por_slug, desde=UEFA_DESDE, dia_ok=ok)
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"ESPN {slug}: {type(e).__name__}: {e}")
+    return filas
+
+
+def modelo_uefa(filas, R_EQ, EQ_LIGA, fecha, vida=365.0, ancla_l=3.0, ancla_x=4.0):
+    """Ajusta el nivel de cada liga (y la fuerza de los equipos sin liga) con los partidos europeos anteriores a fecha.
+    Devuelve una función (local, visita) → (goles esperados local, visita) o None si falta un equipo, y el mapa de nombres."""
+    from scipy.optimize import minimize
+    nom = {}
+
+    def clave(n):
+        if n in nom:
+            return nom[n]
+        k = n if n in R_EQ else ALIAS_ESPN.get(n) if ALIAS_ESPN.get(n) in R_EQ else ALIAS.get(n) if ALIAS.get(n) in R_EQ else None
+        if k is None:
+            k = _buscar(n, list(R_EQ))
+            if k:   # «AEK Larnaca» no es «AEK»: lo que sobra del nombre solo puede ser relleno de club o la ciudad
+                kn, ke = set(_norm_eq(n).split()), set(_norm_eq(k).split())
+                if ke < kn and (kn - ke) - RELLENO - CIUDADES:
+                    k = None
+        nom[n] = ("fd", k) if k else ("x", n)
+        return nom[n]
+    g = [(f, clave(l), clave(v), gl, gv) for f, l, v, gl, gv, _ in filas if f < fecha]
+    if len(g) < 50:
+        return None, nom
+    ligas = sorted({EQ_LIGA[k[1]] for _, a, b, _, _ in g for k in (a, b) if k[0] == "fd"})
+    otros = sorted({k[1] for _, a, b, _, _ in g for k in (a, b) if k[0] == "x"})
+    li, xi = {c: i for i, c in enumerate(ligas)}, {n: i for i, n in enumerate(otros)}
+    nl, nx = len(ligas), len(otros)
+    eqs = sorted({k for _, a, b, _, _ in g for k in (a, b)})
+    ei = {k: i for i, k in enumerate(eqs)}
+    ne = len(eqs)
+    base_a = np.array([R_EQ[k[1]]["r"][k[1]][0] if k[0] == "fd" else 0.0 for k in eqs])
+    base_d = np.array([R_EQ[k[1]]["r"][k[1]][1] if k[0] == "fd" else 0.0 for k in eqs])
+    eq_l = np.array([li[EQ_LIGA[k[1]]] if k[0] == "fd" else -1 for k in eqs])
+    eq_x = np.array([xi[k[1]] if k[0] == "x" else -1 for k in eqs])
+    il = np.array([ei[a] for _, a, _, _, _ in g])
+    iv = np.array([ei[b] for _, _, b, _, _ in g])
+    gl = np.array([x[3] for x in g], float)
+    gv = np.array([x[4] for x in g], float)
+    w = 0.5 ** (np.array([(fecha - x[0]).days for x in g]) / vida)
+    esfd, esx = eq_l >= 0, eq_x >= 0
+
+    def fuerzas(x):
+        S, sx, U, V = x[2:2 + nl], x[2 + nl], x[3 + nl:3 + nl + nx], x[3 + nl + nx:]
+        A, D = base_a.copy(), base_d.copy()
+        A[esfd] += S[eq_l[esfd]]
+        D[esfd] += S[eq_l[esfd]]
+        A[esx] = sx + U[eq_x[esx]]
+        D[esx] = sx + V[eq_x[esx]]
+        return A, D
+
+    def f(x):
+        mu, h = x[0], x[1]
+        A, D = fuerzas(x)
+        Ll, Lv = mu + h + A[il] - D[iv], mu + A[iv] - D[il]
+        el, ev = np.exp(Ll), np.exp(Lv)
+        rl, rv = w * (el - gl), w * (ev - gv)
+        S, U, V = x[2:2 + nl], x[3 + nl:3 + nl + nx], x[3 + nl + nx:]
+        val = np.sum(w * (el - gl * Ll)) + np.sum(w * (ev - gv * Lv)) + ancla_l * S @ S + ancla_x * (U @ U + V @ V)
+        gA = np.bincount(il, rl, ne) + np.bincount(iv, rv, ne)
+        gD = -np.bincount(iv, rl, ne) - np.bincount(il, rv, ne)
+        gS = np.bincount(eq_l[esfd], gA[esfd] + gD[esfd], nl) + 2 * ancla_l * S
+        gsx = np.sum(gA[esx] + gD[esx])
+        gU = np.bincount(eq_x[esx], gA[esx], nx) + 2 * ancla_x * U
+        gV = np.bincount(eq_x[esx], gD[esx], nx) + 2 * ancla_x * V
+        return val, np.concatenate([[rl.sum() + rv.sum(), rl.sum()], gS, [gsx], gU, gV])
+    x = minimize(f, np.concatenate([[0.3, 0.2], np.zeros(nl + 1 + 2 * nx)]), jac=True, method="L-BFGS-B").x
+    mu, h = x[0], x[1]
+    S, sx, U, V = x[2:2 + nl], x[2 + nl], x[3 + nl:3 + nl + nx], x[3 + nl + nx:]
+    nivel = {c: float(S[i]) for c, i in li.items()}
+    propia = {n: (float(sx + U[i]), float(sx + V[i])) for n, i in xi.items()}
+
+    def fuerza(k):
+        if k[0] == "fd":
+            c = EQ_LIGA.get(k[1])
+            if c not in nivel:   # liga sin partidos europeos en la muestra: nivel 0 (el promedio)
+                nivel[c] = 0.0
+            a, d = R_EQ[k[1]]["r"][k[1]]
+            return a + nivel[c], d + nivel[c]
+        return propia.get(k[1])
+
+    def esperados(local, visita):
+        fl, fv = fuerza(local), fuerza(visita)
+        if fl is None or fv is None:
+            return None
+        return math.exp(mu + h + fl[0] - fv[1]), math.exp(mu + fv[0] - fl[1])
+    # empates: real / Poisson en la muestra (como en las ligas)
+    pe, re_ = [], []
+    for f_, a, b, x1, x2 in g:
+        e_ = esperados(a, b)
+        if e_:
+            pe.append(np.trace(_matriz(*e_, 1.0)))
+            re_.append(x1 == x2)
+    emp = float(np.clip(np.mean(re_) / np.mean(pe), 0.85, 1.35)) if len(pe) >= 50 else 1.0
+    return {"esperados": esperados, "clave": clave, "emp": emp, "nivel": nivel, "n": len(g), "otros": otros}, nom
 
 
 def _poisson_ratings(g, fecha, vida=240.0, ancla=8.0):
@@ -1009,7 +1163,7 @@ def futbol(partidos, hoy):
             for r_ in bajar_fd(c):
                 RES[("F", r_[1], r_[2], r_[0].strftime("%Y-%m-%d"))] = (int(r_[3]), int(r_[4]))
     # goles esperados de cada equipo en su liga (para Champions y Europa, donde no hay modelo propio): equipo -> (R, liga)
-    R_EQ = {}
+    R_EQ, EQ_LIGA = {}, {}
     for c in [c for c in LIGAS_FUT.values() if c and not c.startswith("COPA:")] + list(LIGAS_SOLO_EST):
         if c in modelos:
             Rc = modelos[c][0]
@@ -1023,8 +1177,28 @@ def futbol(partidos, hoy):
                 AVISOS.append(f"ratings {c}: {type(e).__name__}: {e}")
                 continue
         for eq_ in Rc["r"]:
-            R_EQ.setdefault(eq_, Rc)
+            if eq_ not in R_EQ:
+                R_EQ[eq_] = Rc
+                EQ_LIGA[eq_] = c
     todos_fd = list(EST)
+    # copas UEFA: motor con el nivel de cada liga (19-dic)
+    U = None
+    if any(p["_clave"] in UEFA_CLAVES for p in partidos):
+        try:
+            U, _ = modelo_uefa(filas_uefa(hoy), R_EQ, EQ_LIGA, pd.Timestamp(hoy))
+            if U:
+                print(f"motor copas UEFA: {U['n']} partidos europeos, {len(U['nivel'])} ligas con nivel, {len(U['otros'])} equipos sin liga")
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"motor copas UEFA: {type(e).__name__}: {e}")
+
+    def clave_uefa(n_casa, n_fd):
+        if n_fd in R_EQ:
+            return ("fd", n_fd)
+        k = U["clave"](n_casa)
+        if k[0] == "fd":
+            return k
+        m = k[1] if k[1] in U["otros"] else _buscar(n_casa, U["otros"])
+        return ("x", m) if m else None
 
     def nombre_fd(n, con_liga):
         """Nombre de The Odds API → football-data. En ligas y copas manda el mapa de analisis.json; en Champions y Europa
@@ -1056,6 +1230,14 @@ def futbol(partidos, hoy):
             i, j = np.indices(Mx.shape)
             pm = np.array([Mx[i > j].sum(), np.trace(Mx), Mx[i < j].sum()])
             mot = (lh, la, Mx, pm)
+        elif U and p["_clave"] in UEFA_CLAVES:
+            kl, kv = clave_uefa(p["local"], l), clave_uefa(p["visita"], v)
+            e_ = U["esperados"](kl, kv) if kl and kv else None
+            if e_:
+                lh, la = e_
+                Mx = _matriz(lh, la, U["emp"])
+                i, j = np.indices(Mx.shape)
+                mot = (lh, la, Mx, np.array([Mx[i > j].sum(), np.trace(Mx), Mx[i < j].sum()]))
         if mot is None and pk is None:
             continue
         pfin = mezcla3(mot[3], pk) if mot else pk
