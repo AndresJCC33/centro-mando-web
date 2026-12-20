@@ -1151,4 +1151,4 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 .an-logo-eq { position: absolute; top: 0; transform: translateX(-50%); width: 22px; height: 22px; object-fit: contain; }
 
 .an-chip.an-otras { color: var(--tinta-suave); border-style: dashed; }
-.an-chip.an-cayo { color: var(--tinta-suave); }
+.an-chip.an-cayo { color: #bbf7d0; border-color: rgba(134, 239, 172, 0.45); background: rgba(134, 239, 172, 0.08); }
