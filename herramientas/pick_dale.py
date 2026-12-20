@@ -285,6 +285,10 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
         return "el pronóstico de viento salió del rango de 10 a 19 mph, o el estadio no está abierto"
     if h.get("juego") in choque:
         return "el viento y el precio se contradicen en el total: no se da ninguno"
+    # 19-dic: una baja clave en ese lado frena el pick (se revisa antes que la cuota)
+    o_b = next((o for o in g.get("valor") or [] if o.get("apuesta") == h["apuesta"] and o.get("freno_baja")), None)
+    if o_b:
+        return f"baja clave en ese lado: {o_b['freno_baja']} no juega (con una baja así no se apuesta: la cuota puede no haberla descontado)"
     if h.get("casa") == "TriunfoBet":   # LVBP en prueba
         o = next((o for o in (g.get("tb") or {}).get("op") or [] if o.get("apuesta") == h["apuesta"]), None)
         if not o:
@@ -417,6 +421,12 @@ def correr(ahora=None):
                     hh["avisado"] = t
             except Exception as e:  # noqa: BLE001
                 print("aviso:", type(e).__name__, e)
+    for h in hist.values():
+        if h.get("cat") in ("oro", "dale") and not h.get("en_tb") and str(h.get("avisado") or "") >= "2026-12-19T19:30":
+            tb0 = h.get("tb_primero") or h.get("tb") or {}
+            cu = h["primero"]["cuota"] if h.get("casa") == "TriunfoBet" else tb0.get("cuota")
+            if cu:
+                h["en_tb"] = {"t": h["avisado"] if isinstance(h["avisado"], str) else t, "cuota": cu, "por_aviso": True}
     # lo que dejó de cumplir antes de empezar: se retira (no cuenta en el récord), diciendo por qué
     HIST_ACTUAL.clear()
     HIST_ACTUAL.update(hist)
@@ -428,6 +438,11 @@ def correr(ahora=None):
         if h.get("estado") == "vivo" and k not in ids and not _empezo(h, ahora):
             h.update(estado="retirado", motivo=_por_que_se_cayo(h, cartas, vivos_por_juego, choque), retirado_t=t)
             _avisar_caida(h)
+        elif h.get("estado") == "retirado" and h.get("motivo", "") == "la cuota de TriunfoBet salió del rango de 1.70 a 4.00 o el valor pasó de 15 %" and not _empezo(h, ahora):
+            # 19-dic: esa razón salía antes de mirar las bajas; se vuelve a explicar con los datos de ahora
+            m = _por_que_se_cayo(h, cartas, vivos_por_juego, choque)
+            if m.startswith("baja clave"):
+                h["motivo"] = m
         elif h.get("estado") == "retirado" and h.get("motivo", "").startswith(("dejó de cumplir", "el juego salió del análisis")) and not _empezo(h, ahora):
             # los retirados antes de que se guardara la razón: las reglas fijas son seguras; lo demás se dice como «según los precios de ahora»
             m = _por_que_se_cayo(h, cartas, vivos_por_juego, choque)
