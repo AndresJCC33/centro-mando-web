@@ -59,20 +59,35 @@
   "inicio": "2026-12-19T22:00:00Z",
   "local": "Tigres de Aragua",
   "visita": "Caribes de Anzoategui",
-  "tb_cierre": null
+  "tb_cierre": null,
+  "final": [
+   5,
+   6
+  ],
+  "estado_final": "Final"
  },
  "869899": {
   "fecha": "2026-12-19",
   "inicio": "2026-12-19T22:00:00Z",
   "local": "Tiburones de La Guaira",
   "visita": "Bravos de Margarita",
-  "tb_cierre": null
+  "tb_cierre": null,
+  "final": [
+   3,
+   2
+  ],
+  "estado_final": "Final"
  },
  "869897": {
   "fecha": "2026-12-19",
   "inicio": "2026-12-20T00:00:00Z",
   "local": "Cardenales de Lara",
   "visita": "Leones del Caracas",
-  "tb_cierre": null
+  "tb_cierre": null,
+  "final": [
+   4,
+   7
+  ],
+  "estado_final": "Final"
  }
 }
