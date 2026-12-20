@@ -1308,6 +1308,15 @@
         ? `Apuesta con valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (valor ${F.pcts(m.ev)})`
         : `Mejor valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (${F.pcts(m.ev)})${g.razon ? ` · ${g.razon}` : ''}`));
     }
+    // 20-dic (Andrés): si el juego tuvo un Pick CTF o Dorado que se cayó, aquí mismo se dice cuál y por qué
+    for (const h of (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.juego === g.id && h.estado === 'retirado' && CAT_FUERTE.has(catDe(h)))) {
+      const hh = (iso) => (iso ? String(iso).slice(11, 16) : '');
+      const c = el('div', 'an-cayo-caja');
+      c.append(el('b', '', `Se cayó el ${NOM_CAT[catDe(h)] || 'pick'}: ${h.apuesta} a ${h.primero.cuota.toFixed(2)} en ${h.casa}`));
+      c.append(el('p', '', `${h.motivo ? h.motivo.charAt(0).toUpperCase() + h.motivo.slice(1) : 'Dejó de cumplir antes del juego'}.`));
+      c.append(el('p', 'nota', `Salió ${hh(h.primero.t)}${h.avisado ? ' (con aviso: cuenta en el récord)' : ''} · se cayó ${hh(h.retirado_t)}`));
+      a.append(c);
+    }
     if (m && g.tb) a.append(lineaTB(tbDe(g, m.meta)));
     if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.tb && g.tb.ref === 'motor'
       ? 'Sin precio de Pinnacle para la LVBP: abajo, en «En TriunfoBet», el valor de cada cuota según el motor (informativo, no es pick).'
