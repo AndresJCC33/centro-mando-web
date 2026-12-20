@@ -18,12 +18,12 @@
 "ventaja": 0.0433,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-18T03:06-04:00",
-"p_cierre": 0.5104,
-"clv": 0.0667,
+"p_cierre": 0.5132,
+"clv": 0.0726,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T12:21-04:00"
+"foto_cierre": "2026-12-20T15:18-04:00"
 },
 {
 "id": "99bda48fd8bed04e7157ac15a1b50a9a|Aston Villa",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T12:21-04:00"
+"foto_cierre": "2026-12-20T15:18-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
@@ -68,12 +68,12 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.6426,
-"clv": -0.0104,
+"p_cierre": 0.6371,
+"clv": -0.0189,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T11:50-04:00"
+"foto_cierre": "2026-12-20T15:18-04:00"
 },
 {
 "id": "552b63b2a82982737926242c050629ef|Atalanta BC",
@@ -93,12 +93,12 @@
 "ventaja": 0.0364,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3949,
-"clv": 0.082,
+"p_cierre": 0.381,
+"clv": 0.0439,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T12:21-04:00"
+"foto_cierre": "2026-12-20T15:18-04:00"
 },
 {
 "id": "005d267794d4bac59dfb8b4e7231c828|Borussia Monchengladbach",
@@ -220,9 +220,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.3217,
 "clv": 0.0648,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -245,9 +245,9 @@
 "detectado": "2026-12-18T10:45-04:00",
 "p_cierre": 0.3165,
 "clv": 0.1299,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -270,9 +270,9 @@
 "detectado": "2026-12-18T20:17-04:00",
 "p_cierre": 0.1278,
 "clv": 0.0864,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "3-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -295,9 +295,9 @@
 "detectado": "2026-12-19T11:36-04:00",
 "p_cierre": 0.2088,
 "clv": -0.123,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-5",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -320,9 +320,9 @@
 "detectado": "2026-12-19T15:57-04:00",
 "p_cierre": 0.2883,
 "clv": -0.1639,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-2",
+"unidades": 1.9,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -345,9 +345,9 @@
 "detectado": "2026-12-20T03:05-04:00",
 "p_cierre": 0.4397,
 "clv": 0.152,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-3",
+"unidades": 1.62,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -370,9 +370,9 @@
 "detectado": "2026-12-20T07:46-04:00",
 "p_cierre": 0.315,
 "clv": 0.2666,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -395,9 +395,9 @@
 "detectado": "2026-12-20T10:43-04:00",
 "p_cierre": 0.289,
 "clv": 0.0346,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -420,9 +420,9 @@
 "detectado": "2026-12-20T10:43-04:00",
 "p_cierre": 0.1886,
 "clv": 0.0937,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "0-0",
+"unidades": -1.0
 },
 {
 "id": "593bcd45094c3d311ec8ab0ce33ccd34|FC Thun",
@@ -444,9 +444,9 @@
 "detectado": "2026-12-20T03:05-04:00",
 "p_cierre": 0.2685,
 "clv": -0.1137,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T10:43-04:00"
 },
 {
@@ -469,9 +469,9 @@
 "detectado": "2026-12-19T03:44-04:00",
 "p_cierre": 0.2271,
 "clv": -0.0689,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T10:43-04:00"
 },
 {
@@ -494,9 +494,9 @@
 "detectado": "2026-12-19T11:36-04:00",
 "p_cierre": 0.2714,
 "clv": -0.1587,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T10:43-04:00"
 },
 {
@@ -519,9 +519,9 @@
 "detectado": "2026-12-20T10:43-04:00",
 "p_cierre": 0.4916,
 "clv": 0.0472,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "0-2",
+"unidades": 1.13
 },
 {
 "id": "ee0009f28c6f14f1b2a19ced97417757|Draw",
@@ -543,9 +543,9 @@
 "detectado": "2026-12-18T07:48-04:00",
 "p_cierre": 0.2622,
 "clv": 0.1012,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T07:46-04:00"
 },
 {
@@ -568,9 +568,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.2987,
 "clv": 0.0305,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T07:46-04:00"
 },
 {
@@ -593,9 +593,9 @@
 "detectado": "2026-12-19T03:44-04:00",
 "p_cierre": 0.2911,
 "clv": 0.048,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T07:46-04:00"
 },
 {
@@ -618,9 +618,9 @@
 "detectado": "2026-12-19T11:36-04:00",
 "p_cierre": 0.3046,
 "clv": 0.0021,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T07:46-04:00"
 },
 {
@@ -643,9 +643,9 @@
 "detectado": "2026-12-19T19:33-04:00",
 "p_cierre": 0.297,
 "clv": 0.0543,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-2",
+"unidades": 2.55,
 "foto_cierre": "2026-12-20T07:46-04:00"
 },
 {
@@ -768,9 +768,9 @@
 "detectado": "2026-12-19T11:36-04:00",
 "p_cierre": 0.4798,
 "clv": 0.0939,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-4",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T07:46-04:00"
 },
 {
