@@ -1318,6 +1318,21 @@
     const q = el('section', 'an-bloque');
     q.append(el('h4', '', '¿Quién gana?'));
     const quien = [];   // qué es cada fila, para la leyenda de abajo
+    // 19-dic (Andrés): el escudo de cada equipo centrado sobre su parte de la primera barra (el empate, sin nada)
+    if (g.fuentes && g.fuentes.length) {
+      const p0 = g.fuentes[0].p, pl = p0[0], pv = p0.length === 3 ? p0[2] : 1 - p0[0];
+      const eL = escudoEq(g.local), eV = escudoEq(g.visita);
+      if (eL || eV) {
+        const fila = el('div', 'an-fila an-logos');
+        fila.append(el('span', 'an-et', ''));
+        const pista = el('div', 'an-logos-pista');
+        const pon = (img, x) => { if (!img) return; img.className = 'an-logo-eq'; img.style.left = Math.min(94, Math.max(6, x * 100)) + '%'; pista.append(img); };
+        pon(eL, pl / 2);
+        pon(eV, 1 - pv / 2);
+        fila.append(pista);
+        q.append(fila);
+      }
+    }
     for (const f of g.fuentes) {
       const fila = el('div', 'an-fila' + (f.n === 'FINAL' ? ' final' : ''));
       const [corto, que] = FILA_QUIEN[f.n] || [f.n, ''];
