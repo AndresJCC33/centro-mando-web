@@ -89,5 +89,75 @@
    7
   ],
   "estado_final": "Final"
+ },
+ "869883": {
+  "fecha": "2026-12-20",
+  "inicio": "2026-12-20T18:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Leones del Caracas",
+  "tb_cierre": null
+ },
+ "869888": {
+  "fecha": "2026-12-20",
+  "inicio": "2026-12-20T21:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Bravos de Margarita",
+  "tb_ultima": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.571,
+    null,
+    2.25
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  }
+ },
+ "869881": {
+  "fecha": "2026-12-20",
+  "inicio": "2026-12-20T22:00:00Z",
+  "local": "Navegantes del Magallanes",
+  "visita": "Caribes de Anzoategui",
+  "tb_ultima": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.8,
+     "u": 1.909
+    }
+   ]
+  }
+ },
+ "869891": {
+  "fecha": "2026-12-20",
+  "inicio": "2026-12-20T23:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Aguilas del Zulia",
+  "tb_ultima": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 2.0,
+     "u": 1.714
+    }
+   ]
+  }
  }
 }
