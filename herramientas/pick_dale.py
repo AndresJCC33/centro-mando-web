@@ -411,6 +411,7 @@ def correr(ahora=None):
     vivos = [c for c in vivos if not ((c.get("meta") or {}).get("m") == "tot" and c["juego"] in choque)]
     t = ahora.astimezone(CARACAS).isoformat(timespec="minutes")
     ids = set()
+    por_avisar = []
     for c in vivos:
         h = hist.get(c["id"])
         if h and h.get("estado") != "vivo":
@@ -451,12 +452,7 @@ def correr(ahora=None):
             except Exception as e:  # noqa: BLE001
                 print("en_tb:", type(e).__name__, e)
         if hh.get("cat") in ("oro", "dale") and not hh.get("avisado") and hh.get("estado") == "vivo":
-            try:
-                import avisar
-                if avisar.jugable_tb(hh) and avisar.aviso_pick(hh):   # 19-dic: solo los que se juegan en TriunfoBet
-                    hh["avisado"] = t
-            except Exception as e:  # noqa: BLE001
-                print("aviso:", type(e).__name__, e)
+            por_avisar.append(hh)   # se avisa después del recorrido (20-dic: un solo aviso si es CTF y Dorado a la vez)
         # 20-dic (Andrés): la LVBP no tiene Pinnacle; se avisa solo cuando el motor corrió con los dos abridores
         # confirmados y da 5 % o más contra TriunfoBet (sigue «en prueba», con récord propio)
         if hh.get("tipo") == "abridor" and hh.get("estado") == "vivo" and (hh.get("ev") or 0) >= EV_ABRIDOR_AVISO:
@@ -469,6 +465,21 @@ def correr(ahora=None):
                         hh["avisado"] = t
                 except Exception as e:  # noqa: BLE001
                     print("aviso LVBP:", type(e).__name__, e)
+    # 20-dic (Andrés: «o es uno o es el otro»): la misma apuesta como CTF y como Dorado lleva UN solo aviso.
+    # Primero va el Dorado; si su pareja ya se avisó, no se repite (queda marcado con la hora del primer aviso).
+    def _pareja(h):
+        return hist.get(h["id"][:-4] if h["id"].endswith("|oro") else h["id"] + "|oro")
+    for hh in sorted(por_avisar, key=lambda h: h["cat"] != "oro"):
+        par = _pareja(hh)
+        if par and par.get("avisado"):
+            hh["avisado"], hh["aviso_con"] = par["avisado"], par["id"]
+            continue
+        try:
+            import avisar
+            if avisar.jugable_tb(hh) and avisar.aviso_pick(hh):   # 19-dic: solo los que se juegan en TriunfoBet
+                hh["avisado"] = t
+        except Exception as e:  # noqa: BLE001
+            print("aviso:", type(e).__name__, e)
     for h in hist.values():
         if h.get("cat") in ("oro", "dale") and not h.get("en_tb") and str(h.get("avisado") or "") >= "2026-12-19T19:30":
             tb0 = h.get("tb_primero") or h.get("tb") or {}

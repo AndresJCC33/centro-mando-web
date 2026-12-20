@@ -2231,11 +2231,13 @@
     return o;
   };
   // todas las apuestas calificadas (CTF, Pick, Batacazo) con su día de Caracas, con los filtros de deporte, liga y día
+  // 20-dic: la misma apuesta como CTF y Dorado es UNA sola apuesta: en el saldo y el cuadro por día cuenta la del CTF
+  const dobleOro = (h) => h.cat === 'oro' && PD && PD.hist && (() => { const p = PD.hist[String(h.id).replace(/\|oro$/, '')]; return p && cuentaRend(p); })();
   const apuestasCalificadas = () => {
     const pdJ = juegosRend();
     const out = [];
     for (const h of PD && PD.hist ? Object.values(PD.hist) : []) {
-      if (!cuentaRend(h) || !['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado)) continue;
+      if (!cuentaRend(h) || dobleOro(h) || !['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado)) continue;
       if (!(dep === 'Todos' || h.deporte === dep) || !mhPasa(h) || !pasaMer(h)) continue;
       out.push({ dia: diaCcs(h.inicio), tipo: catDe(h), r: h.resultado === 'GANADO' ? 'G' : h.resultado === 'PERDIDO' ? 'P' : 'E', u: uPD(h) });
     }
@@ -2293,7 +2295,7 @@
   // aunque después se haya caído (lo que habría pasado apostando todo lo que llega, sin perder ninguno)
   const cartera = (caja) => {
     // 19-dic (Andrés: «unifícalo»): los mismos Pick CTF y Dorado del récord, avisados o no, también los caídos
-    const xs = Object.values((PD && PD.hist) || {}).filter((h) => cuentaRend(h) && CAT_FUERTE.has(catDe(h))
+    const xs = Object.values((PD && PD.hist) || {}).filter((h) => cuentaRend(h) && CAT_FUERTE.has(catDe(h)) && !dobleOro(h)
       && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h) && ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado))
       .sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)));
     caja.append(el('h3', 'pk-tit', 'Cartera de prueba'));
