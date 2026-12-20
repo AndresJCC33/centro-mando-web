@@ -276,4 +276,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--pedir"]:   # prueba del token: pide la señal del motor para esa fecha
+        ok = pedir_senal(sys.argv[2])
+        print("Señal pedida al repo privado:", ok)
+        sys.exit(0 if ok else 1)
     sys.exit(main())

@@ -3,6 +3,10 @@ name: LVBP · hora del abridor y cuota de TriunfoBet (registro)
 # anota cuándo aparece cada abridor en statsapi y la cuota de TriunfoBet de ese momento. Solo registro: no da picks.
 on:
   workflow_dispatch:
+    inputs:
+      pedir:
+        description: "Prueba: fecha AAAA-MM-DD para pedir la señal del motor (vacío = registro normal)"
+        default: ""
   schedule:
     - cron: "*/10 15-23,0-3 * * *"
 permissions:
@@ -19,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python herramientas/lvbp_abridores.py
+      - run: python herramientas/lvbp_abridores.py ${{ inputs.pedir && format('--pedir {0}', inputs.pedir) || '' }}
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MOTORES_TOKEN: ${{ secrets.MOTORES_TOKEN }}
