@@ -60,6 +60,41 @@ def cuota_tb(local, visita, inicio_utc):
     return None
 
 
+_HAB = {}
+
+
+def habituales(team_id, temporada):
+    """Los 9 bateadores con más apariciones en la temporada (los «titulares habituales») y sus apariciones."""
+    k = (team_id, temporada)
+    if k not in _HAB:
+        d = get(f"{API}/v1/stats?stats=season&group=hitting&sportId=17&leagueId={LIGA_LVBP}&season={temporada}"
+                f"&teamId={team_id}&playerPool=ALL&limit=80")
+        filas = []
+        for sp in (d.get("stats") or [{}])[0].get("splits", []):
+            filas.append((int(sp["stat"].get("plateAppearances") or 0), sp["player"]["id"], sp["player"]["fullName"]))
+        filas.sort(reverse=True)
+        _HAB[k] = {"top": [f[1] for f in filas[:9]], "pa": {f[1]: f[0] for f in filas}, "nombre": {f[1]: f[2] for f in filas},
+                   "max_pa": filas[0][0] if filas else 0}
+    return _HAB[k]
+
+
+def resumen_lineup(g, lado):
+    """Alineación oficial de un lado: nombres, cuántos titulares habituales juegan y cuáles faltan."""
+    jug = (g.get("lineups") or {}).get("homePlayers" if lado == "home" else "awayPlayers") or []
+    if len(jug) < 9:
+        return None
+    team = g["teams"][lado]["team"]["id"]
+    try:
+        h = habituales(team, g.get("season"))
+    except Exception as e:  # noqa: BLE001
+        print("habituales:", e)
+        return {"bateadores": [p["fullName"] for p in jug]}
+    ids = [p["id"] for p in jug]
+    return {"bateadores": [p["fullName"] for p in jug],
+            "habituales": sum(i in h["top"] for i in ids),
+            "faltan": [h["nombre"][i] for i in h["top"] if i not in ids]}
+
+
 def abridores(pk):
     f = get(f"{API}/v1.1/game/{pk}/feed/live")
     bs = f["liveData"]["boxscore"]["teams"]
@@ -71,6 +106,34 @@ def abridores(pk):
     return out, f["gameData"]["status"]["detailedState"]
 
 
+DESCANSO = 6   # con 6 o menos de sus 9 titulares habituales se avisa
+
+
+def avisar_descanso(r, al):
+    flojos = [(r["local" if k == "local" else "visita"], v) for k, v in al.items()
+              if v and v.get("habituales") is not None and v["habituales"] <= DESCANSO]
+    if not flojos:
+        return
+    sys.path.insert(0, AQUI)
+    try:
+        import avisar
+    except Exception as e:  # noqa: BLE001
+        print("avisar:", e)
+        return
+    lineas = []
+    for eq, v in flojos:
+        lineas.append(f"{eq}: {v['habituales']} de 9 titulares habituales. No juegan: {', '.join(v['faltan'])}.")
+    tb = r.get("tb_ultima") or {}
+    if tb.get("ml"):
+        ml = tb["ml"]
+        lineas.append(f"TriunfoBet ahora: {r['local']} {ml[0]} · {r['visita']} {ml[-1]}")
+    lineas.append("El motor casi no cambia por la alineación: revisa si la cuota ya lo tomó en cuenta.")
+    ok = avisar.enviar(f"LVBP: alineación de descanso · {r['visita']} @ {r['local']}", "\n".join(lineas), prioridad=3,
+                       tags=["warning"])
+    r["alineacion"]["avisado"] = bool(ok)
+    print("Aviso de descanso:", ok, lineas)
+
+
 def main():
     try:
         reg = json.load(open(ARCHIVO, encoding="utf-8"))
@@ -80,7 +143,7 @@ def main():
     cambios = 0
     for fecha in (hoy - timedelta(days=1), hoy):
         try:
-            cal = get(f"{API}/v1/schedule?sportId=17&leagueId={LIGA_LVBP}&date={fecha}")
+            cal = get(f"{API}/v1/schedule?sportId=17&leagueId={LIGA_LVBP}&date={fecha}&hydrate=lineups")
         except Exception as e:  # noqa: BLE001
             print("calendario:", e)
             continue
@@ -110,6 +173,12 @@ def main():
                 if tb and tb != r.get("tb_ultima"):
                     r["tb_ultima"] = tb
                     cambios += 1
+                if "alineacion" not in r:
+                    al = {"local": resumen_lineup(g, "home"), "visita": resumen_lineup(g, "away")}
+                    if al["local"] and al["visita"]:
+                        r["alineacion"] = dict(al, visto=ahora(), tb_al_ver=tb)
+                        cambios += 1
+                        avisar_descanso(r, al)
                 if not r.get("sp_local") or not r.get("sp_visita"):
                     try:
                         sp, est = abridores(pk)
