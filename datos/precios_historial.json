@@ -18,12 +18,12 @@
 "ventaja": 0.0433,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-18T03:06-04:00",
-"p_cierre": 0.5132,
-"clv": 0.0726,
+"p_cierre": 0.5081,
+"clv": 0.0619,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T16:17-04:00"
+"foto_cierre": "2026-12-20T19:42-04:00"
 },
 {
 "id": "99bda48fd8bed04e7157ac15a1b50a9a|Aston Villa",
@@ -43,12 +43,12 @@
 "ventaja": 0.0444,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T07:35-04:00",
-"p_cierre": 0.2861,
-"clv": 0.0443,
+"p_cierre": 0.2909,
+"clv": 0.0618,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T16:17-04:00"
+"foto_cierre": "2026-12-20T19:42-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
@@ -68,12 +68,36 @@
 "ventaja": 0.0415,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-15T19:03-04:00",
-"p_cierre": 0.6377,
-"clv": -0.0179,
+"p_cierre": 0.642,
+"clv": -0.0113,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T16:47-04:00"
+"foto_cierre": "2026-12-20T19:42-04:00"
+},
+{
+"id": "b1721a91fff98ad0e9ea93c9efdff72e|Golden State Warriors",
+"evento": "b1721a91fff98ad0e9ea93c9efdff72e",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2026-12-20",
+"inicio": "2026-12-20T21:10-04:00",
+"partido": "Milwaukee Bucks vs Golden State Warriors",
+"seleccion": "Golden State Warriors",
+"clave": "Golden State Warriors",
+"cuota": -189,
+"cuota_dec": 1.53,
+"casa": "1xBet",
+"p_justa": 0.7003,
+"ventaja": 0.0714,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-20T19:42-04:00",
+"p_cierre": 0.7003,
+"clv": 0.0714,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "552b63b2a82982737926242c050629ef|Atalanta BC",
@@ -95,9 +119,9 @@
 "detectado": "2026-12-17T04:52-04:00",
 "p_cierre": 0.381,
 "clv": 0.0439,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T15:18-04:00"
 },
 {
@@ -120,9 +144,9 @@
 "detectado": "2026-12-20T03:05-04:00",
 "p_cierre": 0.3352,
 "clv": 0.0894,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -145,9 +169,9 @@
 "detectado": "2026-12-18T03:06-04:00",
 "p_cierre": 0.3049,
 "clv": 0.0306,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -170,9 +194,9 @@
 "detectado": "2026-12-18T10:45-04:00",
 "p_cierre": 0.265,
 "clv": 0.0444,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
@@ -195,9 +219,9 @@
 "detectado": "2026-12-20T11:50-04:00",
 "p_cierre": 0.417,
 "clv": 0.03,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-0",
+"unidades": 1.47,
 "foto_cierre": "2026-12-20T12:21-04:00"
 },
 {
