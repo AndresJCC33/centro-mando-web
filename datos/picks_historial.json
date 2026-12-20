@@ -13,8 +13,8 @@
 "apuesta": "Arsenal",
 "casa": "TriunfoBet",
 "cuota": 1.444,
-"p": 0.7151,
-"ev": 0.0326,
+"p": 0.7143,
+"ev": 0.0314,
 "meta": {
 "m": "1x2",
 "lado": "l"
@@ -29,7 +29,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2026-12-20T14:13+00:00",
-"actualizado": "2026-12-20T14:44+00:00",
+"actualizado": "2026-12-20T14:45+00:00",
 "avisado": "2026-12-20T14:13+00:00"
 },
 {
