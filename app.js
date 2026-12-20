@@ -2246,12 +2246,13 @@
   // 18-dic: cartera de prueba automática: 1 u en cada Pick CTF y Dorado avisado al teléfono, a la cuota del aviso,
   // aunque después se haya caído (lo que habría pasado apostando todo lo que llega, sin perder ninguno)
   const cartera = (caja) => {
-    const xs = Object.values((PD && PD.hist) || {}).filter((h) => h.avisado && ['dale', 'oro'].includes(h.cat)
-      && (dep === 'Todos' || h.deporte === dep) && ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado))
+    // 19-dic (Andrés: «unifícalo»): los mismos Pick CTF y Dorado del récord, avisados o no, también los caídos
+    const xs = Object.values((PD && PD.hist) || {}).filter((h) => cuentaRend(h) && CAT_FUERTE.has(catDe(h))
+      && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h) && ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado))
       .sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)));
     caja.append(el('h3', 'pk-tit', 'Cartera de prueba'));
-    if (!xs.length) { caja.append(el('p', 'vacio', 'Todavía no hay picks avisados con resultado.')); return; }
-    const uni = (h) => (h.resultado === 'GANADO' ? h.primero.cuota - 1 : h.resultado === 'PERDIDO' ? -1 : 0);
+    if (!xs.length) { caja.append(el('p', 'vacio', 'Todavía no hay Pick CTF ni Dorado con resultado.')); return; }
+    const uni = (h) => h.unidades || 0;   // la misma cuenta del récord
     let acu = 0, pico = 0, caida = 0;
     const serie = xs.map((h) => { acu += uni(h); pico = Math.max(pico, acu); caida = Math.min(caida, acu - pico); return acu; });
     const g = xs.filter((h) => h.resultado === 'GANADO').length, p = xs.filter((h) => h.resultado === 'PERDIDO').length;
@@ -2267,7 +2268,9 @@
     const pts = serie.map((v, i) => `${(i / Math.max(1, serie.length - 1)) * W},${sy(v).toFixed(1)}`).join(' ');
     const svg = `<svg viewBox="0 0 ${W} ${Hh}" class="cartera-svg" role="img" aria-label="Saldo de la cartera de prueba"><line x1="0" x2="${W}" y1="${sy(0)}" y2="${sy(0)}" stroke="#444" stroke-dasharray="3 3"/><polyline fill="none" stroke="${acu >= 0 ? '#22c55e' : '#ef4444'}" stroke-width="2" points="${pts}"/></svg>`;
     const d = el('div', 'cartera-graf'); d.innerHTML = svg; caja.append(d);
-    caja.append(el('p', 'nota', '1 u en cada Pick CTF y Dorado que llegó al teléfono, a la cuota del aviso, aunque se haya caído después. Sin dinero: es lo que habría pasado apostando todos.'));
+    const antes = xs.filter((h) => diaCcs(h.inicio) < '2026-12-08'), desde = xs.filter((h) => diaCcs(h.inicio) >= '2026-12-08');
+    const rec = (ys) => `${ys.filter((h) => h.resultado === 'GANADO').length}-${ys.filter((h) => h.resultado === 'PERDIDO').length}`;
+    caja.append(el('p', 'nota', `1 u en cada Pick CTF y Dorado, los mismos del récord de abajo (también los que se cayeron, con o sin aviso). Hasta el 7-dic, sin avisos: ${antes.length} picks, ${rec(antes)}, ${F.u(us(antes))} u · desde el 8-dic, con avisos: ${desde.length} picks, ${rec(desde)}, ${F.u(us(desde))} u.`));
   };
   const cuadroTipos = (caja, picksJug) => {
     picksJug = picksJug.filter(pasaMer);
