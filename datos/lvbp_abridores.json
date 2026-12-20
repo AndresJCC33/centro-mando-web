@@ -1,0 +1,78 @@
+{
+ "869895": {
+  "fecha": "2026-12-18",
+  "inicio": "2026-12-18T23:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Leones del Caracas",
+  "final": [
+   13,
+   10
+  ],
+  "estado_final": "Final"
+ },
+ "869900": {
+  "fecha": "2026-12-18",
+  "inicio": "2026-12-18T23:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Bravos de Margarita",
+  "final": [
+   3,
+   9
+  ],
+  "estado_final": "Final"
+ },
+ "869901": {
+  "fecha": "2026-12-18",
+  "inicio": "2026-12-18T23:00:00Z",
+  "local": "Aguilas del Zulia",
+  "visita": "Navegantes del Magallanes",
+  "final": [
+   7,
+   14
+  ],
+  "estado_final": "Final"
+ },
+ "869902": {
+  "fecha": "2026-12-18",
+  "inicio": "2026-12-18T23:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Caribes de Anzoategui",
+  "final": [
+   7,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "869898": {
+  "fecha": "2026-12-19",
+  "inicio": "2026-12-19T17:00:00Z",
+  "local": "Aguilas del Zulia",
+  "visita": "Navegantes del Magallanes",
+  "final": [
+   2,
+   3
+  ],
+  "estado_final": "Final"
+ },
+ "869896": {
+  "fecha": "2026-12-19",
+  "inicio": "2026-12-19T22:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Caribes de Anzoategui",
+  "tb_cierre": null
+ },
+ "869899": {
+  "fecha": "2026-12-19",
+  "inicio": "2026-12-19T22:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Bravos de Margarita",
+  "tb_cierre": null
+ },
+ "869897": {
+  "fecha": "2026-12-19",
+  "inicio": "2026-12-20T00:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Leones del Caracas",
+  "tb_cierre": null
+ }
+}
