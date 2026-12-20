@@ -95,7 +95,12 @@
   "inicio": "2026-12-20T18:00:00Z",
   "local": "Cardenales de Lara",
   "visita": "Leones del Caracas",
-  "tb_cierre": null
+  "tb_cierre": null,
+  "final": [
+   7,
+   8
+  ],
+  "estado_final": "Final"
  },
  "869888": {
   "fecha": "2026-12-20",
@@ -103,6 +108,21 @@
   "local": "Tigres de Aragua",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.571,
+    null,
+    2.25
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  },
+  "tb_cierre": {
    "t": "2026-12-20T14:58-04:00",
    "ml": [
     1.571,
@@ -137,6 +157,21 @@
      "u": 1.909
     }
    ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.8,
+     "u": 1.909
+    }
+   ]
   }
  },
  "869891": {
@@ -145,7 +180,82 @@
   "local": "Tiburones de La Guaira",
   "visita": "Aguilas del Zulia",
   "tb_ultima": {
-   "t": "2026-12-20T14:58-04:00",
+   "t": "2026-12-20T18:06-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 2.0,
+     "u": 1.714
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Brayan Rocchio",
+     "Juniel Querecuto",
+     "Sebastián Rivero",
+     "Daniel Montano",
+     "Maximo Acosta"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jurickson Profar",
+     "Alcides Escobar",
+     "Luis Lara"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Jackson Chourio",
+     "Aron Estrada",
+     "Andrés Chaparro",
+     "Elias Díaz",
+     "Osleivis Basabe",
+     "Victor Arias",
+     "Ali Castillo",
+     "Yonathan Perlaza",
+     "Aeverson Arteaga"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jaison Chourio",
+     "Luis Castro",
+     "Omar Martinez"
+    ]
+   },
+   "visto": "2026-12-20T18:18",
+   "tb_al_ver": {
+    "t": "2026-12-20T18:06-04:00",
+    "ml": [
+     1.714,
+     null,
+     2.0
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 2.0,
+      "u": 1.714
+     }
+    ]
+   }
+  },
+  "sp_local": "Stiven Cruz",
+  "sp_visita": "Giussepe Velasquez",
+  "visto": "2026-12-20T18:18",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-20T18:06-04:00",
    "ml": [
     1.714,
     null,
