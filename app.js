@@ -1827,7 +1827,12 @@
   let mhLiga = '';          // '' = todas
   let mhDia = '';           // '' = todos, si no AAAA-MM-DD (Caracas)
   const diaCcs = (iso) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Caracas' });
-  const mhPasa = (x) => (!mhLiga || x.liga === mhLiga) && (!mhDia || diaCcs(x.inicio) === mhDia);
+  // 19-dic (Andrés): casa del pick. TriunfoBet = se podía jugar allá (desde el 19-dic se marca al salir); Otras = informativo
+  let mhCasa = '';          // '' | tb | otras
+  const casaDe = (x) => (x.primero ? (x.en_tb ? 'tb' : 'otras') : x.apostar && x.mejor ? (x.mejor.casa === 'TriunfoBet' ? 'tb' : 'otras') : null);
+  const pasaCasa = (x) => { if (!mhCasa) return true; const c = casaDe(x); return c == null || c === mhCasa; };
+  const uPD = (h) => (mhCasa === 'tb' && h.unidades_tb != null ? h.unidades_tb : h.unidades || 0);   // con TriunfoBet, a su cuota
+  const mhPasa = (x) => (!mhLiga || x.liga === mhLiga) && (!mhDia || diaCcs(x.inicio) === mhDia) && pasaCasa(x);
   // tipo de mercado de un pick: Side (ganador, 1X2, hándicap), Totales (más/menos) o Props (jugadores). Vale en Picks e Historial.
   let fMer = '';            // '' | side | tot | prop
   const MERCADOS = [['', 'Todo'], ['side', 'Side'], ['tot', 'Totales'], ['prop', 'Props']];
@@ -1869,9 +1874,10 @@
     caj.append(sel('Liga', [['', `Todas (${base.length})`], ...ligas.map((lg) => [lg, `${bandera(lg)} ${lg} (${cuenta((x) => x.liga === lg)})`])], mhLiga, (v) => { mhLiga = v; }),
       sel('Día', [['', 'Todos los días'], ...dias.map((d2) => [d2, `${F.dia(d2 + 'T12:00-04:00')} (${cuenta((x) => diaCcs(x.inicio) === d2)})`])], mhDia, (v) => { mhDia = v; }));
     caj.append(sel('Mercado', MERCADOS.map(([v, t]) => [v, v ? t : 'Todos (Side, Totales y Props)']), fMer, (v) => { fMer = v; }));
-    if (mhLiga || mhDia || fMer) {
+    caj.append(sel('Casa', [['', 'Todas'], ['tb', 'Solo TriunfoBet'], ['otras', 'Otras casas (informativo)']], mhCasa, (v) => { mhCasa = v; }));
+    if (mhLiga || mhDia || fMer || mhCasa) {
       const b = el('button', 'mh-limpiar', 'Quitar filtros'); b.type = 'button';
-      b.addEventListener('click', () => { mhLiga = ''; mhDia = ''; fMer = ''; mhTope = 40; pintarMotorHist(); });
+      b.addEventListener('click', () => { mhLiga = ''; mhDia = ''; fMer = ''; mhCasa = ''; mhTope = 40; pintarMotorHist(); });
       caj.append(b);
     }
     caja.append(caj);
@@ -2191,7 +2197,7 @@
     for (const h of PD && PD.hist ? Object.values(PD.hist) : []) {
       if (!cuentaRend(h) || !['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado)) continue;
       if (!(dep === 'Todos' || h.deporte === dep) || !mhPasa(h) || !pasaMer(h)) continue;
-      out.push({ dia: diaCcs(h.inicio), tipo: catDe(h), r: h.resultado === 'GANADO' ? 'G' : h.resultado === 'PERDIDO' ? 'P' : 'E', u: h.unidades || 0 });
+      out.push({ dia: diaCcs(h.inicio), tipo: catDe(h), r: h.resultado === 'GANADO' ? 'G' : h.resultado === 'PERDIDO' ? 'P' : 'E', u: uPD(h) });
     }
     for (const x of AH && AH.juegos ? AH.juegos : []) {
       if (!x.res || !x.apostar || !x.mejor || pdJ.has(x.id) || !(dep === 'Todos' || x.deporte === dep) || !mhPasa(x) || !pasaMer(x)) continue;
@@ -2252,7 +2258,7 @@
       .sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)));
     caja.append(el('h3', 'pk-tit', 'Cartera de prueba'));
     if (!xs.length) { caja.append(el('p', 'vacio', 'Todavía no hay Pick CTF ni Dorado con resultado.')); return; }
-    const uni = (h) => h.unidades || 0;   // la misma cuenta del récord
+    const uni = uPD;   // la misma cuenta del récord
     let acu = 0, pico = 0, caida = 0;
     const serie = xs.map((h) => { acu += uni(h); pico = Math.max(pico, acu); caida = Math.min(caida, acu - pico); return acu; });
     const g = xs.filter((h) => h.resultado === 'GANADO').length, p = xs.filter((h) => h.resultado === 'PERDIDO').length;
@@ -2279,7 +2285,7 @@
     const fila = (nom, xs, sub) => {
       const l = liq(xs);
       const g = l.filter((h) => h.resultado === 'GANADO').length, p = l.filter((h) => h.resultado === 'PERDIDO').length;
-      const u = l.reduce((s2, h) => s2 + (h.unidades || 0), 0);
+      const u = l.reduce((s2, h) => s2 + uPD(h), 0);
       const c = l.filter((h) => h.clv != null);
       return { nom, sub, n: xs.length, l: l.length, g, p, u, clv: c.length ? c.reduce((s2, h) => s2 + h.clv, 0) / c.length : null };
     };
@@ -2956,6 +2962,8 @@
       bata: vivos.filter((x) => x.cat === 'bata' && !verdesJ.has(x.juego) && !pdJ.has(x.juego)).sort(porHora),
       prop: vivos.filter((x) => x.cat === 'prop' || (x.tipo === 'jugador' && x.cat === 'dale')).sort(porHora),
       prueba: vivos.filter((x) => x.cat === 'prueba').sort(porHora),
+      // 19-dic: los CTF y Dorado de otras casas van como informativos (se miden igual en el historial)
+      otras: vivos.filter((x) => ['oro', 'dale'].includes(x.cat) && x.tipo !== 'jugador' && !enTB(x) && !oroJ.has(x.juego)).sort(porHora),
       verdes: verdes.sort(porHora), pdJ, delDep, yaEmpezo };
   };
   // una sección de picks: título, explicación plegada y tarjetas (por día cuando se ven todos los días)
@@ -3000,11 +3008,11 @@
     const vivosP = picksVivos();
     const { pdJ, delDep, yaEmpezo } = vivosP;
     // botones Side / Totales / Props (cuentan lo que pasa el filtro de día y liga)
-    const todosVivos = [...vivosP.oro, ...vivosP.dale, ...vivosP.verdes, ...vivosP.bata, ...vivosP.prop, ...vivosP.prueba];
+    const todosVivos = [...vivosP.oro, ...vivosP.dale, ...vivosP.verdes, ...vivosP.bata, ...vivosP.prop, ...vivosP.prueba, ...vivosP.otras];
     botonesMer($('#pk-mer'), (v) => todosVivos.filter((x) => pasaF(x) && (!v || merDe(x) === v)).length, () => { seguro(pintarPicks); seguro(pintarMotorHist); });
     const oro = vivosP.oro.filter(pasaMer), dale = vivosP.dale.filter(pasaMer), bata = vivosP.bata.filter(pasaMer), verdes = vivosP.verdes.filter(pasaMer),
-      prop = vivosP.prop.filter(pasaMer), prueba = vivosP.prueba.filter(pasaMer);
-    anotar('picks', [...oro, ...dale, ...verdes, ...bata, ...prop, ...prueba]);
+      prop = vivosP.prop.filter(pasaMer), prueba = vivosP.prueba.filter(pasaMer), otras = vivosP.otras.filter(pasaMer);
+    anotar('picks', [...oro, ...dale, ...verdes, ...bata, ...prop, ...prueba, ...otras]);
     $('#pk-saltos').replaceChildren();   // los saltos ya no hacen falta: las secciones vacías ocupan una línea
     altoBarra();
     if (dep === 'MLB') { fueraDeTemporada($('#pk-oro')); for (const id of ['#pk-dale', '#pk-ahora', '#pk-precio', '#pk-info', '#pk-caidos']) $(id).replaceChildren(); }
@@ -3016,7 +3024,7 @@
       // informativos: no se apuestan; cada grupo plegado con su cuenta
       const ci = $('#pk-info');
       ci.replaceChildren();
-      const grupos = [['Batacazo', 'cuota de más de 4.00', bata, 'bata'], ['Props', 'jugadores, líneas de DraftKings', prop, 'prop'],
+      const grupos = [['Otras casas', 'Pick CTF y Dorado con valor en otras casas, no en TriunfoBet', otras, 'otras'], ['Batacazo', 'cuota de más de 4.00', bata, 'bata'], ['Props', 'jugadores, líneas de DraftKings', prop, 'prop'],
         ['En prueba', 'NCAAB, y LVBP contra TriunfoBet: con valor, sin ventaja demostrada todavía', prueba, 'prueba']].map(([t, sub, xs, k]) => [t, sub, xs.filter((x) => pasaF(x)), k]).filter(([, , xs]) => xs.length);
       if (grupos.length) {
         ci.append(el('h2', 'pk-tit pk-info-tit', 'Informativos'));

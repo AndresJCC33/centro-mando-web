@@ -401,6 +401,15 @@ def correr(ahora=None):
                 hist[c["id"]]["tb_primero"] = dict(c["tb"], t=t)   # TriunfoBet al aparecer (para comparar con su cierre)
         # aviso al teléfono (ntfy) la primera vez que sale un Pick dorado o un Pick CTF
         hh = hist[c["id"]]
+        # 19-dic (Andrés): los de precio se dividen en TriunfoBet (se juegan) y otras casas (informativos); ambos van al
+        # historial. Se marca la primera vez que se puede jugar en TriunfoBet, con la cuota de allá en ese momento.
+        if hh.get("cat") in ("oro", "dale") and hh.get("estado") == "vivo" and not hh.get("en_tb"):
+            try:
+                import avisar
+                if avisar.jugable_tb(hh):
+                    hh["en_tb"] = {"t": t, "cuota": hh["cuota"] if hh.get("casa") == "TriunfoBet" else (hh.get("tb") or {}).get("cuota")}
+            except Exception as e:  # noqa: BLE001
+                print("en_tb:", type(e).__name__, e)
         if hh.get("cat") in ("oro", "dale") and not hh.get("avisado") and hh.get("estado") == "vivo":
             try:
                 import avisar
@@ -449,6 +458,9 @@ def correr(ahora=None):
             c = h["ultimo"]["cuota"] if h["cat"] == "oro" else h["primero"]["cuota"]
             h["unidades"] = round(c - 1, 3) if h["resultado"] == "GANADO" else -1.0 if h["resultado"] == "PERDIDO" else 0.0
             h["clv"] = round(c * h["ultimo"]["p"] - 1, 4) if h["tipo"] != "viento" else None
+            ct = (h.get("en_tb") or {}).get("cuota")
+            if ct:   # lo que dio a la cuota de TriunfoBet
+                h["unidades_tb"] = round(ct - 1, 3) if h["resultado"] == "GANADO" else -1.0 if h["resultado"] == "PERDIDO" else 0.0
     # 60 días
     lim = (ahora - timedelta(days=60)).isoformat()
     hist = {k: v for k, v in hist.items() if v["inicio"] >= lim[:10]}
