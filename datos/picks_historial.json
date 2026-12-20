@@ -1,6 +1,38 @@
 {
 "picks": [
 {
+"id": "NBA|MIL|GSW|2026-12-20|Golden State Warriors gana",
+"juego": "NBA|MIL|GSW|2026-12-20",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-12-20T21:00-04:00",
+"sin_hora": false,
+"partido": "Golden State Warriors @ Milwaukee Bucks",
+"local": "Milwaukee Bucks",
+"visita": "Golden State Warriors",
+"apuesta": "Golden State Warriors gana",
+"casa": "1xBet",
+"cuota": 1.53,
+"p": 0.7003,
+"ev": 0.0708,
+"meta": {
+"m": "ml",
+"lado": "v"
+},
+"res": [
+"NBA",
+"MIL",
+"GSW",
+"2026-12-20"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-20T23:44+00:00",
+"actualizado": "2026-12-20T23:44+00:00",
+"avisado": null
+},
+{
 "id": "F|Stade Bordelais|Lorient|2026-12-18|Lorient",
 "juego": "F|Stade Bordelais|Lorient|2026-12-18",
 "deporte": "Fútbol",
