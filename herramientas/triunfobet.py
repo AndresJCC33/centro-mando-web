@@ -222,6 +222,13 @@ def buscar(j, eventos):
     return (mejor, inv_m) if puntos >= 0.72 else (None, False)
 
 
+def btts_pinnacle(j):
+    """Probabilidad justa de «Ambos marcan: sí» según Pinnacle (mercados_extra), o None."""
+    b = ((j or {}).get("mk_extra") or {}).get("btts") or []
+    si = next((f for f in b if isinstance(f, dict) and f.get("si") and f.get("p")), None)
+    return si["p"] if si else None
+
+
 def _p_justas(j, pre=None):
     """Probabilidades justas: ml del FINAL (Pinnacle; en la LVBP, el motor), las de Pinnacle por mercado y línea de la
     lista de valor y de precios.json (pre: el partido de Pinnacle) y, en la LVBP, el total según el motor."""
@@ -241,6 +248,11 @@ def _p_justas(j, pre=None):
             P["_goles"] = [(k, p / tg) for k, p in j["goles"]]
         if ex.get("ambos") is not None:
             P[("ambos", "si", None)], P[("ambos", "no", None)] = ex["ambos"], 1 - ex["ambos"]
+    # 19-dic: «Ambos marcan» de Pinnacle sin margen (mercados_extra, a 3 h o menos del juego): precio justo exacto
+    p_si = btts_pinnacle(j)
+    if p_si is not None:
+        P[("ambos", "si", None)], P[("ambos", "no", None)] = p_si, 1 - p_si
+        P["_ambos_pin"] = True
     if j.get("deporte") == "LVBP":
         hist = (j.get("total") or {}).get("hist") or []
         tot_p = sum(p for _, p in hist)
@@ -302,8 +314,9 @@ def opciones(j, e, inv, pre=None):
                                 ("ev", f"Empate o {V}", cx2, None if None in (pe, pv) else pe + pv)):
             add("dc", lado, txt, c, p=p)
     if e.get("ambos"):
-        add("ambos", "si", "Ambos marcan: sí", e["ambos"][0], p=P.get(("ambos", "si", None)), cmp="≈")
-        add("ambos", "no", "Ambos marcan: no", e["ambos"][1], p=P.get(("ambos", "no", None)), cmp="≈")
+        cmp_a = "=" if P.get("_ambos_pin") else "≈"
+        add("ambos", "si", "Ambos marcan: sí", e["ambos"][0], p=P.get(("ambos", "si", None)), cmp=cmp_a)
+        add("ambos", "no", "Ambos marcan: no", e["ambos"][1], p=P.get(("ambos", "no", None)), cmp=cmp_a)
     ref_h = {(k[1], k[2]): p for k, p in P.items() if isinstance(k, tuple) and k[0] == "hcp"}
     for h in e.get("hcp") or []:
         if h["linea"] is None:
@@ -434,20 +447,22 @@ def extras_pinnacle(j):
     """Empate no válido y doble oportunidad de TriunfoBet (fútbol) con su precio justo sacado del 1X2 de Pinnacle sin margen.
     En el empate no válido el valor cuenta la devolución si hay empate: (1 − p_empate) × (p × cuota − 1)."""
     tb = j.get("tb") or {}
-    if tb.get("ref") != "Pinnacle" or not j.get("tres"):
+    if not j.get("tres"):
         return []
+    out = _ambos_pinnacle(j, tb)
+    if tb.get("ref") != "Pinnacle":
+        return out
     P = {}
     for x in j.get("valor") or []:
         me = x.get("meta") or {}
         if me.get("m") == "1x2" and x.get("mercado_ok") and x.get("p"):
             P[me.get("lado")] = x["p"]
     if set(P) != {"l", "e", "v"}:
-        return []
+        return out
     s = sum(P.values())
     P = {k: v / s for k, v in P.items()}
     justa = {("dnb", "l"): P["l"] / (P["l"] + P["v"]), ("dnb", "v"): P["v"] / (P["l"] + P["v"]),
              ("dc", "le"): P["l"] + P["e"], ("dc", "ev"): P["e"] + P["v"], ("dc", "lv"): P["l"] + P["v"]}
-    out = []
     for o in tb.get("op") or []:
         p = justa.get((o["m"], o["lado"]))
         c = o.get("cuota")
@@ -456,6 +471,30 @@ def extras_pinnacle(j):
         ev = (1 - P["e"]) * (p * c - 1) if o["m"] == "dnb" else p * c - 1
         out.append({"apuesta": o["apuesta"], "casa": "TriunfoBet", "cuota": c, "p": round(p, 4), "ev": round(ev, 4),
                     "meta": {"m": o["m"], "lado": o["lado"]}, "mercado_ok": True, "tb": True})
+    return out
+
+
+def _ambos_pinnacle(j, tb):
+    """19-dic: «Ambos marcan» contra el precio justo de Pinnacle: la mejor cuota entre las otras casas (mercados_extra)
+    y TriunfoBet; se queda la que paga más (si empatan, TriunfoBet)."""
+    p_si = btts_pinnacle(j)
+    if p_si is None:
+        return []
+    pj = {"si": p_si, "no": 1 - p_si}
+    mejor = {}
+    for f in (j.get("mk_extra") or {}).get("btts") or []:
+        if isinstance(f, dict) and f.get("mejor") and f.get("casa"):
+            mejor["si" if f.get("si") else "no"] = (f["mejor"], f["casa"], False)
+    for o in tb.get("op") or []:
+        if o.get("m") == "ambos" and o.get("cuota") and (o["lado"] not in mejor or o["cuota"] >= mejor[o["lado"]][0]):
+            mejor[o["lado"]] = (o["cuota"], "TriunfoBet", True)
+    out = []
+    for lado, (c, casa, es_tb) in mejor.items():
+        x = {"apuesta": f"Ambos marcan: {'sí' if lado == 'si' else 'no'}", "casa": casa, "cuota": c, "p": round(pj[lado], 4),
+             "ev": round(pj[lado] * c - 1, 4), "meta": {"m": "ambos", "lado": lado}, "mercado_ok": True}
+        if es_tb:
+            x["tb"] = True
+        out.append(x)
     return out
 
 

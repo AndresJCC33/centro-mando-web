@@ -78,6 +78,10 @@ def _calificar(meta, gl, gv, prorroga=False):
         if prorroga:
             gl = gv = 0
         return "GANADO" if {"le": gl >= gv, "ev": gl <= gv, "lv": gl != gv}[lado] else "PERDIDO"
+    if m == "ambos":  # ambos marcan (a los 90'; con prórroga no se sabe el marcador de los 90')
+        if prorroga:
+            return "NULO"
+        return "GANADO" if (gl > 0 and gv > 0) == (lado == "si") else "PERDIDO"
     if prorroga:  # fútbol que se fue a tiempo extra o penales: a los 90' fue empate; totales y hándicap no se pueden calificar
         if m in ("ml", "1x2"):
             return "GANADO" if lado == "e" else "PERDIDO"
@@ -114,7 +118,7 @@ def candidatos(ahora):
             extras_tb = []
         for o in (g.get("valor") or []) + extras_tb:
             c, ev, m = o.get("cuota"), o.get("ev"), o.get("meta") or {}
-            if not c or ev is None or ev < EV_MIN or m.get("m") not in ("ml", "1x2", "hcp", "tot", "dnb", "dc") or not o.get("mercado_ok"):
+            if not c or ev is None or ev < EV_MIN or m.get("m") not in ("ml", "1x2", "hcp", "tot", "dnb", "dc", "ambos") or not o.get("mercado_ok"):
                 continue
             if g["deporte"] == "NHL" and m.get("m") == "tot":
                 continue   # total a 60 minutos en casas europeas contra el de Pinnacle con prórroga: no se comparan

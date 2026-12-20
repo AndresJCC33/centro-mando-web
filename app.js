@@ -1862,7 +1862,7 @@
   const MERCADOS = [['', 'Todo'], ['side', 'Side'], ['tot', 'Totales'], ['prop', 'Props']];
   const merDe = (x) => {
     const m = ((x && (x.meta || (x.mejor && x.mejor.meta))) || {}).m;
-    return m === 'tot' ? 'tot' : m === 'prop' ? 'prop' : m ? 'side' : null;
+    return m === 'tot' || m === 'ambos' ? 'tot' : m === 'prop' ? 'prop' : m ? 'side' : null;   // «ambos marcan» va con los goles
   };
   const pasaMer = (x) => !fMer || merDe(x) === fMer;
   // botones de mercado (los mismos en Picks e Historial); «cuenta» dice cuántos hay de cada uno

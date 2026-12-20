@@ -83,6 +83,8 @@ def apuesta_txt(h):
         return f"Empate no válido: {a.replace(' (sin empate)', '')}"
     if tipo == "dc":
         return f"Doble oportunidad: {a}"
+    if tipo == "ambos":
+        return f"Ambos marcan: {'Sí' if lado == 'si' else 'No'}"
     if tipo == "tot":
         unidad = " goles" if h.get("deporte") == "Fútbol" else ""
         return (f"Total: Alta (Over) {ln:g}{unidad}" if lado == "o" else f"Total: Baja (Under) {ln:g}{unidad}") if ln is not None else f"Total: {a}"
