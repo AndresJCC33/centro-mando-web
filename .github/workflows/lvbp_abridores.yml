@@ -1,10 +1,10 @@
 name: LVBP · hora del abridor y cuota de TriunfoBet (registro)
-# 19-dic (Andrés): ¿TriunfoBet mueve la cuota cuando se conoce el abridor? Cada 10 min de 3 pm a 11:59 pm de Caracas
+# 19-dic (Andrés): ¿TriunfoBet mueve la cuota cuando se conoce el abridor? Cada 10 min de 11 am a 11:59 pm de Caracas
 # anota cuándo aparece cada abridor en statsapi y la cuota de TriunfoBet de ese momento. Solo registro: no da picks.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/10 19-23,0-3 * * *"
+    - cron: "*/10 15-23,0-3 * * *"
 permissions:
   contents: write
 concurrency:
