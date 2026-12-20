@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "99bda48fd8bed04e7157ac15a1b50a9a|Aston Villa",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "552b63b2a82982737926242c050629ef|Atalanta BC",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "e37452b3e3fadd50727efd890672c99b|Draw",
@@ -118,12 +118,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-18T03:06-04:00",
-"p_cierre": 0.3068,
-"clv": 0.037,
+"p_cierre": 0.3074,
+"clv": 0.039,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "b6df888a4e89e3e431437e7d5bc8c56b|Draw",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "2876473402d898662157c4c2fbf7a033|Draw",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "7856123f02e7647d32815cd008d3967c|US Saint-Omer",
@@ -198,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "62a071dd8ec7c330800083b0cec9f74c|Manchester United",
@@ -218,12 +218,12 @@
 "ventaja": 0.0966,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-18T20:17-04:00",
-"p_cierre": 0.1251,
-"clv": 0.0635,
+"p_cierre": 0.125,
+"clv": 0.0626,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "2e239394231e332cde58e71075761dab|Union Berlin",
@@ -248,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "81ebeb7037c164b17fbe1cc99e0de71b|Concarneau",
@@ -273,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "26db0f34cd9185b4ee432fa46b96cbcb|Celta Vigo",
@@ -293,12 +293,12 @@
 "ventaja": 0.0619,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T03:44-04:00",
-"p_cierre": 0.2616,
-"clv": 0.0726,
+"p_cierre": 0.2598,
+"clv": 0.0652,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "7bcc2e2904ac67074348683ae376805b|Oviedo",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "ee0009f28c6f14f1b2a19ced97417757|Draw",
@@ -348,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "e00b62b544ba4129ded230c9b0070d16|Draw",
@@ -373,7 +373,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "3696f180e157affafd42bcf81e2e1f5f|Draw",
@@ -398,7 +398,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "d77966ec6ba0c8de6c15541c939b1485|Crystal Palace",
@@ -418,12 +418,12 @@
 "ventaja": 0.0356,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T11:36-04:00",
-"p_cierre": 0.3103,
-"clv": 0.0209,
+"p_cierre": 0.3096,
+"clv": 0.0186,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "d77966ec6ba0c8de6c15541c939b1485|Draw",
@@ -443,11 +443,12 @@
 "ventaja": 0.0301,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T19:33-04:00",
-"p_cierre": 0.2902,
-"clv": 0.0301,
+"p_cierre": 0.2905,
+"clv": 0.0313,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "403d730a9de8f9a62d749c1d4e85edfa|US Castanet",
@@ -467,12 +468,12 @@
 "ventaja": 0.0502,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.0145,
-"clv": -0.5211,
+"p_cierre": 0.0153,
+"clv": -0.4947,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "eb74f4925b098c7942bba0bcfea08168|Nancy",
@@ -497,7 +498,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "9900b61fc793825ddc8148f9efeb34ea|Feyenoord",
@@ -517,12 +518,12 @@
 "ventaja": 0.0567,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-19T11:36-04:00",
-"p_cierre": 0.4775,
-"clv": 0.0887,
+"p_cierre": 0.4711,
+"clv": 0.0741,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "a34902d071576b5059b122dc229ac959|FC Vaduz",
@@ -542,12 +543,12 @@
 "ventaja": 0.0301,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T10:32-04:00",
-"p_cierre": 0.2885,
-"clv": 0.1251,
+"p_cierre": 0.2874,
+"clv": 0.1209,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "3332f94bbeefbc2757081b37e8545774|1. FC Kaiserslautern",
@@ -567,12 +568,12 @@
 "ventaja": 0.043,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T04:52-04:00",
-"p_cierre": 0.3189,
-"clv": 0.0364,
+"p_cierre": 0.3195,
+"clv": 0.0384,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "9b7216840bd754a6b32ad6d557bca8ea|SV Darmstadt 98",
@@ -592,12 +593,12 @@
 "ventaja": 0.03,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-17T10:51-04:00",
-"p_cierre": 0.4211,
-"clv": 0.0106,
+"p_cierre": 0.421,
+"clv": 0.0104,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "14c4687a6704cdfd2e1fbec6e1830d9d|Fiorentina",
@@ -622,7 +623,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:33-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "7dc75447d34388632fb0c1557ee919d0|San Diego St Aztecs",
@@ -647,7 +648,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:36-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "8da3d43eeaf0f9bfd42607bad6dd5899|Los Angeles Lakers",
@@ -667,12 +668,12 @@
 "ventaja": 0.0322,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T19:33-04:00",
-"p_cierre": 0.2992,
-"clv": 0.0322,
+"p_cierre": 0.3004,
+"clv": 0.0364,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-19T19:36-04:00"
+"foto_cierre": "2026-12-19T21:27-04:00"
 },
 {
 "id": "171aba127aaad3dcbe32a02fc194eb32|Philadelphia Eagles",
@@ -694,9 +695,9 @@
 "detectado": "2026-12-17T21:01-04:00",
 "p_cierre": 0.1626,
 "clv": 0.0979,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "17-25",
+"unidades": -1.0,
 "foto_cierre": "2026-12-19T16:34-04:00"
 },
 {
@@ -719,9 +720,9 @@
 "detectado": "2026-12-19T16:34-04:00",
 "p_cierre": 0.1143,
 "clv": 0.0857,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "44-18",
+"unidades": -1.0
 },
 {
 "id": "c12d606772a0fb6a8391f1fb99b89f91|Real Sociedad",
