@@ -1140,3 +1140,7 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 .pk-ref-t { margin: 0; font-size: 0.75rem; font-weight: 650; color: var(--tinta-suave); }
 #pk-dale .pk.pk-ref, #pk-oro .pk.pk-ref, #pk-ahora .pk.pk-ref { background: var(--panel); border-color: var(--linea); border-left: 3px solid #3a3f4a; opacity: 0.6; }
 .pk.pk-ref .pk-sel { color: var(--tinta-suave); }
+
+/* LVBP: alineación oficial (19-dic) */
+.an-alin p { margin: 0.25rem 0; }
+.an-alin .an-alin-alerta { color: #fbbf24; font-weight: 700; }

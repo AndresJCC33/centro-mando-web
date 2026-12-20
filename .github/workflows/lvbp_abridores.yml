@@ -20,6 +20,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python herramientas/lvbp_abridores.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       - name: Publicar si cambió
         run: |
           git config user.name "centro-mando-bot"

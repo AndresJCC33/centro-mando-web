@@ -575,6 +575,7 @@
 
   // ---------------------------------------------------------------- Análisis a fondo por juego
   let JA = null;
+  let LA = null;   // LVBP: abridores y alineación oficial (lvbp_abridores.json)
   const C_LOC = '#3b74d6', C_VIS = '#e0485a', C_EMP = '#6f7689';
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
@@ -1240,6 +1241,30 @@
     return p;
   };
   const NOM_MK_TB = { ml: 'Ganador', dnb: 'Sin empate', dc: 'Doble oportunidad', hcp: 'Hándicap', tot: 'Total', ambos: 'Ambos marcan' };
+
+  // LVBP: alineación oficial y abridores (19-dic, pedido de Andrés: ver cuando un equipo sale sin sus titulares)
+  const _nq = (t) => sinAcento(String(t || '')).toLowerCase().replace(/\s+/g, ' ').trim();
+  const bloqueAlineacion = (g) => {
+    if (!LA || !/LVBP/.test(g.id || '')) return null;
+    const t0 = Date.parse(g.inicio);
+    const r = Object.values(LA).find((x) => _nq(x.local) === _nq(g.local) && _nq(x.visita) === _nq(g.visita)
+      && Math.abs(Date.parse(x.inicio) - t0) < 8 * 3600e3);
+    if (!r || (!r.alineacion && !r.sp_local)) return null;
+    const s = el('section', 'an-bloque an-alin');
+    s.append(el('h4', '', 'Alineación oficial'));
+    if (r.sp_local) s.append(el('p', 'nota', `Abridores: ${r.sp_visita} (${r.visita}) vs ${r.sp_local} (${r.local})`));
+    const al = r.alineacion || {};
+    for (const [lado, eq] of [['visita', r.visita], ['local', r.local]]) {
+      const v = al[lado];
+      if (!v) continue;
+      const flojo = v.habituales != null && v.habituales <= 5;
+      const p = el('p', flojo ? 'an-alin-alerta' : '', `${eq}: ${v.habituales != null ? v.habituales + ' de 9 titulares habituales' : 'alineación publicada'}`);
+      s.append(p);
+      if (flojo && (v.faltan || []).length) s.append(el('p', 'nota', 'No juegan: ' + v.faltan.join(', ') + '. Puede ser descanso o refuerzos recién llegados; el motor casi no cambia por esto.'));
+    }
+    if (al.visto) s.append(el('p', 'nota', 'Visto a las ' + al.visto.slice(11, 16)));
+    return s;
+  };
   const bloqueTB = (g) => {
     const sec = el('section', 'an-bloque an-tb');
     sec.append(el('h4', '', 'En TriunfoBet'));
@@ -1349,7 +1374,7 @@
       pocas.append(el('h4', '', 'En pocas palabras'), ul);
     }
     const gr1 = el('div', 'an-grid'); gr1.append(q, ve);
-    panel('res', 'Resumen', gr1, bloqueKalshi(g), bloqueTB(g), pocas);
+    panel('res', 'Resumen', gr1, bloqueAlineacion(g), bloqueKalshi(g), bloqueTB(g), pocas);
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {
@@ -3595,9 +3620,10 @@
   const leer = leerJSON;
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
-    leer('datos/mercados_extra_hist.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh]) => {
+    leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la]) => {
       MXH = mxh;
+      LA = la;
       PD = pd;
       LG = lg;
       PRS = prs;

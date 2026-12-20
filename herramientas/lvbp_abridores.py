@@ -115,7 +115,7 @@ def abridores(pk):
     return out, f["gameData"]["status"]["detailedState"]
 
 
-DESCANSO = 4   # con 4 o menos de sus 9 titulares habituales se avisa
+DESCANSO = 3   # con 3 o menos de sus 9 titulares habituales se avisa (a fin de temporada rotan importados y refuerzos)
 
 
 def avisar_descanso(r, al):
@@ -136,7 +136,7 @@ def avisar_descanso(r, al):
     if tb.get("ml"):
         ml = tb["ml"]
         lineas.append(f"TriunfoBet ahora: {r['local']} {ml[0]} · {r['visita']} {ml[-1]}")
-    lineas.append("El motor casi no cambia por la alineación: revisa si la cuota ya lo tomó en cuenta.")
+    lineas.append("Puede ser descanso o refuerzos recién llegados. El motor casi no cambia por la alineación: revisa si la cuota ya lo tomó en cuenta.")
     ok = avisar.enviar(f"LVBP: alineación de descanso · {r['visita']} @ {r['local']}", "\n".join(lineas), prioridad=3,
                        tags=["warning"])
     r["alineacion"]["avisado"] = bool(ok)
