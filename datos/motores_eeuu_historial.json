@@ -442,7 +442,7 @@
 "partido": "Ottawa Senators @ Chicago Blackhawks",
 "k_local": "CHI",
 "k_visita": "OTT",
-"p_motor": 0.2685,
+"p_motor": 0.2695,
 "p_mercado": 0.2708,
 "p_final": 0.2708,
 "pts_local": 2.3,
@@ -457,10 +457,10 @@
 "partido": "Philadelphia Flyers @ Boston Bruins",
 "k_local": "BOS",
 "k_visita": "PHI",
-"p_motor": 0.5836,
+"p_motor": 0.5784,
 "p_mercado": 0.4907,
 "p_final": 0.4907,
-"pts_local": 3.2,
+"pts_local": 3.1,
 "pts_visita": 2.7,
 "marcador": null,
 "gano_local": null
@@ -472,7 +472,7 @@
 "partido": "Nashville Predators @ New Jersey Devils",
 "k_local": "NJD",
 "k_visita": "NSH",
-"p_motor": 0.6531,
+"p_motor": 0.6584,
 "p_mercado": 0.5941,
 "p_final": 0.5941,
 "pts_local": 3.5,
@@ -487,7 +487,7 @@
 "partido": "New York Rangers @ New York Islanders",
 "k_local": "NYI",
 "k_visita": "NYR",
-"p_motor": 0.5405,
+"p_motor": 0.5416,
 "p_mercado": 0.5462,
 "p_final": 0.5462,
 "pts_local": 2.9,
@@ -502,7 +502,7 @@
 "partido": "Seattle Kraken @ Colorado Avalanche",
 "k_local": "COL",
 "k_visita": "SEA",
-"p_motor": 0.755,
+"p_motor": 0.7554,
 "p_mercado": 0.7459,
 "p_final": 0.7459,
 "pts_local": 3.9,
@@ -757,13 +757,13 @@
 "partido": "Dallas Stars @ Winnipeg Jets",
 "k_local": "WPG",
 "k_visita": "DAL",
-"p_motor": 0.3955,
+"p_motor": 0.4147,
 "p_mercado": 0.4527,
 "p_final": 0.4527,
-"pts_local": 2.6,
-"pts_visita": 3.0,
-"marcador": null,
-"gano_local": null
+"pts_local": 2.7,
+"pts_visita": 2.9,
+"marcador": "4-2",
+"gano_local": true
 },
 {
 "id": "NHL|DET|TBL|2026-12-20",
@@ -772,7 +772,7 @@
 "partido": "Tampa Bay Lightning @ Detroit Red Wings",
 "k_local": "DET",
 "k_visita": "TBL",
-"p_motor": 0.3802,
+"p_motor": 0.3783,
 "p_mercado": 0.471,
 "p_final": 0.471,
 "pts_local": 2.6,
@@ -787,10 +787,10 @@
 "partido": "Los Angeles Kings @ Buffalo Sabres",
 "k_local": "BUF",
 "k_visita": "LAK",
-"p_motor": 0.5729,
+"p_motor": 0.5719,
 "p_mercado": 0.5941,
 "p_final": 0.5941,
-"pts_local": 3.2,
+"pts_local": 3.3,
 "pts_visita": 2.9,
 "marcador": null,
 "gano_local": null
@@ -802,11 +802,11 @@
 "partido": "Anaheim Ducks @ Edmonton Oilers",
 "k_local": "EDM",
 "k_visita": "ANA",
-"p_motor": 0.5916,
+"p_motor": 0.5958,
 "p_mercado": 0.5564,
 "p_final": 0.5564,
 "pts_local": 3.3,
-"pts_visita": 2.9,
+"pts_visita": 2.8,
 "marcador": null,
 "gano_local": null
 },
@@ -912,8 +912,8 @@
 "p_final": 0.6341,
 "pts_local": 3.5,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "5-2",
+"gano_local": true
 },
 {
 "id": "NHL|FLA|CGY|2026-12-19",
@@ -927,8 +927,8 @@
 "p_final": 0.7086,
 "pts_local": 3.5,
 "pts_visita": 2.5,
-"marcador": null,
-"gano_local": null
+"marcador": "4-1",
+"gano_local": true
 },
 {
 "id": "NHL|EDM|UTA|2026-12-19",
@@ -942,8 +942,8 @@
 "p_final": 0.5053,
 "pts_local": 3.1,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "3-2",
+"gano_local": true
 },
 {
 "id": "NHL|CBJ|LAK|2026-12-19",
@@ -957,8 +957,8 @@
 "p_final": 0.4775,
 "pts_local": 2.9,
 "pts_visita": 2.8,
-"marcador": null,
-"gano_local": null
+"marcador": "6-5",
+"gano_local": true
 },
 {
 "id": "NHL|WPG|DAL|2026-12-19",
@@ -972,8 +972,8 @@
 "p_final": 0.427,
 "pts_local": 2.6,
 "pts_visita": 3.0,
-"marcador": null,
-"gano_local": null
+"marcador": "4-2",
+"gano_local": true
 },
 {
 "id": "NHL|WSH|STL|2026-12-19",
@@ -987,8 +987,8 @@
 "p_final": 0.642,
 "pts_local": 3.4,
 "pts_visita": 2.8,
-"marcador": null,
-"gano_local": null
+"marcador": "2-5",
+"gano_local": false
 },
 {
 "id": "NHL|TOR|TBL|2026-12-19",
@@ -1002,8 +1002,8 @@
 "p_final": 0.4436,
 "pts_local": 2.7,
 "pts_visita": 3.3,
-"marcador": null,
-"gano_local": null
+"marcador": "1-5",
+"gano_local": false
 },
 {
 "id": "NHL|VAN|SJS|2026-12-19",
@@ -1017,8 +1017,8 @@
 "p_final": 0.3898,
 "pts_local": 3.0,
 "pts_visita": 3.4,
-"marcador": null,
-"gano_local": null
+"marcador": "1-2",
+"gano_local": false
 },
 {
 "id": "NCAAB|46|2550|2026-12-19",
@@ -1722,8 +1722,8 @@
 "p_final": 0.5957,
 "pts_local": 3.0,
 "pts_visita": 2.6,
-"marcador": null,
-"gano_local": null
+"marcador": "3-4",
+"gano_local": false
 },
 {
 "id": "NCAAB|153|96|2026-12-19",
