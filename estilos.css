@@ -1147,5 +1147,8 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 
 /* ¿Quién gana?: escudos sobre la primera barra (19-dic) */
 .an-fila.an-logos { margin-bottom: 0.15rem; }
-.an-logos-pista { position: relative; height: 34px; }
-.an-logo-eq { position: absolute; top: 0; transform: translateX(-50%); width: 32px; height: 32px; object-fit: contain; }
+.an-logos-pista { position: relative; height: 26px; }
+.an-logo-eq { position: absolute; top: 0; transform: translateX(-50%); width: 22px; height: 22px; object-fit: contain; }
+
+.an-chip.an-otras { color: var(--tinta-suave); border-style: dashed; }
+.an-chip.an-cayo { color: var(--tinta-suave); }

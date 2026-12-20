@@ -1631,8 +1631,17 @@
     const rh = AH && AH.juegos ? AH.juegos.find((x) => x.id === g.id && x.res) : null;
     if (empezo && rh) s.append(el('span', 'an-chip', `Final ${rh.res[0]}-${rh.res[1]}${rh.prorroga ? ' (prórroga)' : ''}${nomPD ? ` · era ${nomPD}` : ''}`));
     else if (empezo) s.append(el('span', 'an-chip', nomPD ? `Ya empezó · era ${nomPD}` : 'Ya empezó'));
-    else if (enPD) s.append(el('span', 'an-chip si an-' + enPD.cat, `${nomPD} · ${F.pcts(enPD.ev)}`));
-    else if (g.mejor || !g.tb) s.append(el('span', 'an-chip ' + (g.apostar ? 'si' : g.mejor ? '' : 'nada'), g.apostar ? `Pick · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
+    // 19-dic: la etiqueta dice dónde está en Picks: el pick (TriunfoBet), «Otras casas» (informativo) o «Se cayó»
+    else if (enPD) {
+      const cayo = enPD.estado === 'retirado';
+      const tbOk = jugableTB(enPD.casa, enPD.tb || tbDe(g, enPD.meta));
+      s.append(el('span', 'an-chip ' + (cayo ? 'an-cayo' : tbOk ? 'si an-' + enPD.cat : 'an-otras'),
+        cayo ? `Se cayó · era ${nomPD}` : tbOk ? `${nomPD} · ${F.pcts(enPD.ev)}` : `Otras casas · ${F.pcts(enPD.ev)}`));
+    } else if (g.mejor || !g.tb) {
+      const tbOk = g.apostar && jugableTB(g.mejor.casa, tbDe(g, g.mejor.meta));
+      s.append(el('span', 'an-chip ' + (tbOk ? 'si' : g.apostar ? 'an-otras' : g.mejor ? '' : 'nada'),
+        g.apostar ? `${tbOk ? 'Pick' : 'Otras casas'} · ${F.pcts(g.mejor.ev)}` : g.mejor ? `Valor ${F.pcts(g.mejor.ev)}` : 'Sin cuotas'));
+    }
     // TriunfoBet: su mejor valor en el juego (verde si llega a 3 %)
     if (!empezo && g.tb) {
       const xs = g.tb.op.filter((o) => o.ev != null && o.cmp !== '≤').sort((a, b) => b.ev - a.ev);
@@ -3068,6 +3077,7 @@
       .sort((a, b) => String(b.retirado_t || '').localeCompare(String(a.retirado_t || '')) || new Date(a.inicio) - new Date(b.inicio));
     if (caidos.length && dep !== 'MLB') {
       const d = el('details', 'pk-expl pk-caidos');
+      d.open = true;   // 19-dic (Andrés): se ve desplegado de una vez
       d.append(el('summary', '', `Se cayeron antes del juego · ${caidos.length}`));
       const lista = el('div', 'pk-lista');
       for (const h of caidos) {
