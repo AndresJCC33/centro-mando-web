@@ -69,8 +69,17 @@ def habituales(team_id, temporada):
     if k not in _HAB:
         d = get(f"{API}/v1/stats?stats=season&group=hitting&sportId=17&leagueId={LIGA_LVBP}&season={temporada}"
                 f"&teamId={team_id}&playerPool=ALL&limit=80")
+        # solo los que siguen en el equipo (los cambiados a otro equipo no cuentan como «faltan»)
+        try:
+            ros = get(f"{API}/v1/teams/{team_id}/roster?season={temporada}&rosterType=active")
+            en_equipo = {x["person"]["id"] for x in ros.get("roster", [])}
+        except Exception as e:  # noqa: BLE001
+            print("roster:", e)
+            en_equipo = None
         filas = []
         for sp in (d.get("stats") or [{}])[0].get("splits", []):
+            if en_equipo and sp["player"]["id"] not in en_equipo:
+                continue
             filas.append((int(sp["stat"].get("plateAppearances") or 0), sp["player"]["id"], sp["player"]["fullName"]))
         filas.sort(reverse=True)
         _HAB[k] = {"top": [f[1] for f in filas[:9]], "pa": {f[1]: f[0] for f in filas}, "nombre": {f[1]: f[2] for f in filas},
@@ -106,7 +115,7 @@ def abridores(pk):
     return out, f["gameData"]["status"]["detailedState"]
 
 
-DESCANSO = 6   # con 6 o menos de sus 9 titulares habituales se avisa
+DESCANSO = 4   # con 4 o menos de sus 9 titulares habituales se avisa
 
 
 def avisar_descanso(r, al):
