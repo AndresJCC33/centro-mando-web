@@ -2910,12 +2910,16 @@
     const porHora = (a, b) => new Date(a.inicio) - new Date(b.inicio);
     const vivos = (PD && PD.ahora ? PD.ahora : []).filter((x) => delDep(x) && !yaEmpezo(x));
     const pdJ = juegosPD();
-    const verdes = (JA && JA.juegos ? JA.juegos : []).filter((g) => g.apostar && g.mejor && delDep(g) && !yaEmpezo(g) && !pdJ.has(g.id));
+    const verdes = (JA && JA.juegos ? JA.juegos : []).filter((g) => g.apostar && g.mejor && delDep(g) && !yaEmpezo(g) && !pdJ.has(g.id)
+      && jugableTB(g.mejor.casa, tbDe(g, g.mejor.meta)));
     // un juego va en una sola sección: Dorado > CTF > Pick > Batacazo (los props van aparte)
-    const oro = vivos.filter((x) => x.cat === 'oro').sort(porHora);
+    // 19-dic (Andrés): solo se muestran los Dorado, CTF y Pick que se juegan en TriunfoBet; los de otras casas se quitan
+    const gj = (id) => (JA && JA.juegos || []).find((g) => g.id === id);
+    const enTB = (x) => jugableTB(x.casa, x.tb || tbDe(gj(x.juego), x.meta));
+    const oro = vivos.filter((x) => x.cat === 'oro' && enTB(x)).sort(porHora);
     const oroJ = new Set(oro.map((x) => x.juego));
     const verdesJ = new Set(verdes.map((g) => g.id));
-    return { oro, dale: vivos.filter((x) => x.cat === 'dale' && x.tipo !== 'jugador' && !oroJ.has(x.juego)).sort(porHora),
+    return { oro, dale: vivos.filter((x) => x.cat === 'dale' && x.tipo !== 'jugador' && !oroJ.has(x.juego) && enTB(x)).sort(porHora),
       bata: vivos.filter((x) => x.cat === 'bata' && !verdesJ.has(x.juego) && !pdJ.has(x.juego)).sort(porHora),
       prop: vivos.filter((x) => x.cat === 'prop' || (x.tipo === 'jugador' && x.cat === 'dale')).sort(porHora),
       prueba: vivos.filter((x) => x.cat === 'prueba').sort(porHora),
@@ -3125,7 +3129,6 @@
     const enTB = [...oro, ...dale].filter((x) => diaDe(x) === dia && jugableTB(x.casa, x.tb || tbDe(gj(x.juego), x.meta))).length
       + verdes.filter((g) => diaDe(g) === dia && jugableTB(g.mejor.casa, tbDe(g, g.mejor.meta))).length;
     $('#titular').textContent = tot(c) ? `${dia === h ? 'Hoy' : 'Mañana'}: ${enTB} pick${enTB === 1 ? '' : 's'} en TriunfoBet${nombre}` : `Hoy no hay picks por jugar${nombre}`;
-    const refN = tot(c) - enTB;
     for (const [k, t, dest] of [['oro', 'Dorado', '#pk-oro'], ['dale', 'Pick CTF', '#pk-dale'], ['pick', 'Pick', '#pk-ahora']]) {
       if (k === 'oro' && !c.oro) continue;   // el Dorado (en prueba) solo sale cuando hay
       const b = el('button', 'pt-chip pt-' + k + (c[k] ? '' : ' cero'));
@@ -3144,7 +3147,7 @@
     }
     const jj = (JA && JA.juegos ? JA.juegos : []).filter((g) => (dep === 'Todos' || g.deporte === dep) && !yaEmpezoG(g) && diaDe(g) === dia).length;
     const act = PD && PD.generado ? PD.generado.slice(11, 16) : JA && JA.generado ? JA.generado.slice(11, 16) : '';
-    $('#bajada').textContent = (refN > 0 ? `${refN} más solo de referencia (otras casas) · ` : '') + `${jj} juego${jj === 1 ? '' : 's'} por jugar ${dia === h ? 'hoy' : 'mañana'}${dia === h && tot(cm) ? ` · mañana, ${tot(cm)} pick${tot(cm) === 1 ? '' : 's'} más` : ''}${act ? ` · actualizado ${act}` : ''}`;
+    $('#bajada').textContent = `${jj} juego${jj === 1 ? '' : 's'} por jugar ${dia === h ? 'hoy' : 'mañana'}${dia === h && tot(cm) ? ` · mañana, ${tot(cm)} pick${tot(cm) === 1 ? '' : 's'} más` : ''}${act ? ` · actualizado ${act}` : ''}`;
   };
 
   // ---------------------------------------------------------------- Precios (vigilante)
