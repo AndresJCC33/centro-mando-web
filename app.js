@@ -1896,8 +1896,13 @@
   const CAT_FUERTE = new Set(['oro', 'dale']);
   // 19-dic: un pick que llegó al teléfono cuenta aunque después se caiga (el aviso dice «si ya la tomaste, mantenla»)
   const cuentaPD = (h) => h.estado !== 'retirado' || !!h.avisado;
+  // 19-dic (Andrés): en el rendimiento cuentan TODOS los Pick CTF y Dorado, también los que se cayeron sin aviso
+  // (los toma igual). Los informativos (Batacazo, Props) que se cayeron siguen sin contar.
+  const cuentaRend = (h) => cuentaPD(h) || CAT_FUERTE.has(catDe(h));
   const juegosPD = () => new Set([...(PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => cuentaPD(h) && h.juego && CAT_FUERTE.has(h.cat)).map((h) => h.juego),
     ...(PD && PD.ahora ? PD.ahora : []).filter((x) => x.juego && CAT_FUERTE.has(x.cat)).map((x) => x.juego)]);
+  // para el récord: el juego con un CTF/Dorado (aunque se haya caído sin aviso) no suma además su Pick verde
+  const juegosRend = () => new Set([...juegosPD(), ...(PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => cuentaRend(h) && h.juego && CAT_FUERTE.has(catDe(h))).map((h) => h.juego)]);
   // Pick CTF y Batacazo por tarjeta de juego (los retirados antes del juego no cuentan)
   const pdDeJuego = () => {
     const o = {};
@@ -1913,7 +1918,7 @@
     const hace6 = Date.now() - 6 * 3600e3;   // sin marcador y empezado hace rato = sin resultado todavía: no es «por jugarse»
     const pend = base.filter((x) => !x.res && new Date(x.inicio) > hace6).sort((a, b) => a.inicio.localeCompare(b.inicio));
     const fuente = mhEstado === 'jugados' ? jugados : pend;
-    const pdJ = juegosPD();
+    const pdJ = juegosRend();
     const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
     const pdDe = pdDeJuego();
     const conCat = (x, k) => (pdDe[x.id] || []).some((h) => h.cat === k);
@@ -2165,7 +2170,7 @@
     return caja;
   };
   const statsGrupo = (xs) => {
-    const pdJ = juegosPD();
+    const pdJ = juegosRend();
     const o = { n: xs.length, fin: 0, nm: 0, mer: 0, nmo: 0, mot: 0, pk: 0, g: 0, p: 0, u: 0 };
     for (const x of xs) {
       if (favDe(x, x.pf) === x.gano) o.fin += 1;
@@ -2181,10 +2186,10 @@
   };
   // todas las apuestas calificadas (CTF, Pick, Batacazo) con su día de Caracas, con los filtros de deporte, liga y día
   const apuestasCalificadas = () => {
-    const pdJ = juegosPD();
+    const pdJ = juegosRend();
     const out = [];
     for (const h of PD && PD.hist ? Object.values(PD.hist) : []) {
-      if (!cuentaPD(h) || !['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado)) continue;
+      if (!cuentaRend(h) || !['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado)) continue;
       if (!(dep === 'Todos' || h.deporte === dep) || !mhPasa(h) || !pasaMer(h)) continue;
       out.push({ dia: diaCcs(h.inicio), tipo: catDe(h), r: h.resultado === 'GANADO' ? 'G' : h.resultado === 'PERDIDO' ? 'P' : 'E', u: h.unidades || 0 });
     }
@@ -2266,7 +2271,7 @@
   };
   const cuadroTipos = (caja, picksJug) => {
     picksJug = picksJug.filter(pasaMer);
-    const pd = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => cuentaPD(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
+    const pd = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => cuentaRend(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
     const liq = (xs) => xs.filter((h) => ['GANADO', 'PERDIDO', 'PUSH', 'NULO'].includes(h.resultado));
     const fila = (nom, xs, sub) => {
       const l = liq(xs);
@@ -2282,6 +2287,9 @@
     filas.push({ ...fila('Pick CTF', D), clave: 'dale', xs: D, desplegable: true });
     // el desglose por fuente (precio, viento) solo se ve al tocar Pick CTF
     if (abiertoCTF) for (const t of ['precio', 'viento']) { const xs = D.filter((h) => h.tipo === t); if (xs.length) filas.push({ ...fila(`· ${TIPO_PD[t].toLowerCase()}`, xs, true), clave: 'dale:' + t, xs }); }
+    // los que se cayeron sin aviso ya están sumados arriba; aquí se ven aparte
+    const CSA = D.filter((h) => !cuentaPD(h));
+    if (abiertoCTF && CSA.length) filas.push({ ...fila('· de esos, caídos sin aviso', CSA, true), clave: 'dale:caidos', xs: CSA, caidos: true });
     // Pick: del historial del motor (mismo cálculo que el cuadro 2)
     const rp = picksJug.map((x) => [x, resultadoPick(x)]).filter(([, r]) => r);
     const gP = rp.filter(([, r]) => r === 'G').length, pP = rp.filter(([, r]) => r === 'P').length;
@@ -2294,13 +2302,10 @@
     // los que se cayeron antes del juego: no cuentan, pero se muestra qué habría pasado (solo el neto)
     // 19-dic: separados y con su lista. Los CTF y Dorados caídos sin aviso son todos del 29-nov al 7-dic (antes de que
     // existieran los avisos; desde entonces cada uno se avisa al salir). Los informativos nunca se avisan.
-    const CA = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => !cuentaPD(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
-    const CAa = CA.filter((h) => ['dale', 'oro'].includes(catDe(h)));
-    const CAi = CA.filter((h) => !['dale', 'oro'].includes(catDe(h)));
-    if (CAa.length) filas.push({ ...fila('Caídos sin aviso (salieron antes del 7-dic)', CAa), clave: 'caidos', xs: CAa, caidos: true });
+    const CAi = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => !cuentaRend(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
     if (CAi.length) filas.push({ ...fila('Informativos que se cayeron', CAi), clave: 'caidos-info', xs: CAi, caidos: true });
     caja.append(el('h3', 'pk-tit', `Por tipo de pick${fMer ? ` · ${MERCADOS.find(([v]) => v === fMer)[1]}` : ''}`));
-    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle al empezar · si llegó el aviso, el pick cuenta aunque después se caiga (ya lo tomaste) · «Caídos sin aviso»: CTF y Dorados que salieron del 29-nov al 7-dic, cuando todavía no había avisos; no cuentan · toca cualquier fila para ver sus apuestas.'));
+    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle al empezar · los Pick CTF y Dorado cuentan todos, también los que se cayeron antes del juego, con o sin aviso (toca Pick CTF para verlos aparte) · los informativos que se cayeron no cuentan · toca cualquier fila para ver sus apuestas.'));
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Tipo', ''], ['Picks', 'n'], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Cierre', 'n']]) tr0.append(el('th', cl, h));
     th.append(tr0); t.append(th);
@@ -2347,8 +2352,8 @@
       }
     } else {
       box.append(el('h3', 'pk-tit', `Apuestas · ${sel.nom.replace('· ', 'Pick CTF · ')} (${sel.xs.length})`));
-      if (sel.caidos) box.append(el('p', 'nota', sel.clave === 'caidos'
-        ? 'Salieron del 29-nov al 7-dic, antes de que existieran los avisos al teléfono (el aviso sale cuando el pick aparece), y después se cayeron. No cuentan en el récord: aquí está lo que habría pasado, a la cuota con que salieron, y por qué se cayeron.'
+      if (sel.caidos) box.append(el('p', 'nota', sel.clave === 'dale:caidos'
+        ? 'Pick CTF y Dorado que se cayeron antes del juego sin que llegara el aviso. Ya están sumados en su fila: aquí van aparte, a la cuota con que salieron, con el resultado y por qué se cayeron.'
         : 'Batacazos, props y picks en prueba que dejaron de cumplir antes del juego. Son informativos (nunca se avisan): aquí está lo que habría pasado.'));
       for (const h of [...sel.xs].sort((a, b) => String(b.inicio).localeCompare(String(a.inicio)))) {
         const marc = h.marcador ? ` · ${h.marcador.split('-').reverse().join('-')}` : h.real != null ? ` · hizo ${h.real}` : '';
@@ -2423,7 +2428,7 @@
     const colsAciertos = [['Juegos', (o) => String(o.n)], ['Final', (o) => pctT(o.fin, o.n)], ['Mercado', (o) => pctN(o.mer, o.nm, o.n)], ['Motor', (o) => pctN(o.mot, o.nmo, o.n)]];
     const colsPicks = [['Picks', (o) => String(o.pk)], ['Récord', (o) => `${o.g}-${o.p}`], ['Unidades', (o) => F.u(o.u), (o) => signo(o.u)],
       ['Rend.', (o) => (o.pk ? F.pcts(o.u / o.pk) : '—'), (o) => signo(o.u)]];
-    const pdJ = juegosPD();
+    const pdJ = juegosRend();
     const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
     if (parte === 'picks') { cartera(caja); cuadroTipos(caja, jug.filter(conPick)); cuadroPorDia(caja); return; }
     cuadro('Pick por liga', 'Solo el Pick verde (cuota menor a 1.70).', (x) => conPick(x) && pasaMer(x), colsPicks);
