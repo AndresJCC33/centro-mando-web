@@ -3031,6 +3031,7 @@
         ci.append(el('p', 'pk-sub pk-info-sub', 'No se apuestan: se muestran y se miden.'));
         for (const [t, sub, xs, k] of grupos) {
           const d = el('details', 'pk-grupo pk-g-' + k);
+          d.open = true;   // 19-dic (Andrés): los informativos se ven desplegados de una vez
           const sm = el('summary', '');
           sm.append(el('b', '', `${t} · ${xs.length}`), el('span', '', sub));
           d.append(sm);
