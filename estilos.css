@@ -1155,3 +1155,12 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 .an-cayo-caja { border: 1px solid rgba(134, 239, 172, 0.45); background: rgba(134, 239, 172, 0.07); border-radius: 12px; padding: 0.6rem 0.8rem; margin: 0.5rem 0; }
 .an-cayo-caja b { color: #bbf7d0; }
 .an-cayo-caja p { margin: 0.25rem 0 0; }
+/* Goles: escudos con los goles esperados (20-dic) */
+.an-xg { display: grid; grid-template-columns: 1fr auto 1fr; justify-items: center; align-items: center; gap: 0.5rem; margin: 0.2rem 0 0.7rem; }
+.an-xg-eq { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.an-xg-eq.v { flex-direction: row-reverse; text-align: right; }
+.an-xg-logo { width: 26px; height: 26px; object-fit: contain; flex: none; }
+.an-xg-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tinta-suave); font-size: 0.85rem; }
+.an-xg-eq b { font-size: 1.1rem; }
+.an-xg-eq.l b { color: #6f9be8; } .an-xg-eq.v b { color: #f07a88; }
+.an-xg-t { font-size: 0.72rem; color: var(--tinta-suave); }

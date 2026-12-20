@@ -1411,6 +1411,13 @@
     } else if (g.tres && g.extras && g.extras.o25 != null) {
       const x = g.extras;
       h.append(el('h4', '', 'Goles'));
+      // 20-dic (Andrés): los escudos con los goles esperados de cada uno
+      if (x.xg) {
+        const fx = el('div', 'an-xg');
+        const lado = (n, v, cls) => { const d = el('span', 'an-xg-eq ' + cls); const e = escudoEq(n); if (e) { e.className = 'an-xg-logo'; d.append(e); } else d.append(el('span', 'an-xg-n', n)); d.append(el('b', '', nf(2).format(v))); d.title = n; return d; };
+        fx.append(lado(g.local, x.xg[0], 'l'), el('span', 'an-xg-t', 'goles esperados'), lado(g.visita, x.xg[1], 'v'));
+        h.append(fx);
+      }
       for (const [t, p] of [['Más de 1.5', x.o15], ['Más de 2.5', x.o25], ['Más de 3.5', x.o35], ['Ambos anotan', x.ambos]]) {
         const fila = el('div', 'an-fila');
         fila.append(el('span', 'an-et', t));
