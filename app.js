@@ -2348,6 +2348,11 @@
     filas.push({ ...fila('Batacazo (informativo)', BT), clave: 'bata', xs: BT });
     const PR_ = pd.filter((h) => catDe(h) === 'prop');
     if (PR_.length) filas.push({ ...fila('Props (informativo)', PR_), clave: 'prop', xs: PR_ });
+    // 20-dic: la LVBP con abridores tiene récord propio (se avisa desde 5 %); el resto de «en prueba», aparte
+    const LA_ = pd.filter((h) => h.tipo === 'abridor');
+    filas.push({ ...fila('LVBP con abridores (en prueba)', LA_), clave: 'lvbp', xs: LA_ });
+    const EP_ = pd.filter((h) => h.cat === 'prueba' && h.tipo !== 'abridor');
+    if (EP_.length) filas.push({ ...fila('En prueba (informativo)', EP_), clave: 'prueba', xs: EP_ });
     // los que se cayeron antes del juego: no cuentan, pero se muestra qué habría pasado (solo el neto)
     // 19-dic: separados y con su lista. Los CTF y Dorados caídos sin aviso son todos del 29-nov al 7-dic (antes de que
     // existieran los avisos; desde entonces cada uno se avisa al salir). Los informativos nunca se avisan.

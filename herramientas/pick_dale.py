@@ -103,6 +103,7 @@ def _nn(t):
 
 
 SENAL_LVBP = []
+EV_ABRIDOR_AVISO = 0.05   # LVBP con abridores: aviso desde 5 %
 
 
 def candidatos(ahora):
@@ -456,6 +457,18 @@ def correr(ahora=None):
                     hh["avisado"] = t
             except Exception as e:  # noqa: BLE001
                 print("aviso:", type(e).__name__, e)
+        # 20-dic (Andrés): la LVBP no tiene Pinnacle; se avisa solo cuando el motor corrió con los dos abridores
+        # confirmados y da 5 % o más contra TriunfoBet (sigue «en prueba», con récord propio)
+        if hh.get("tipo") == "abridor" and hh.get("estado") == "vivo" and (hh.get("ev") or 0) >= EV_ABRIDOR_AVISO:
+            if not hh.get("en_tb"):
+                hh["en_tb"] = {"t": t, "cuota": hh["cuota"]}
+            if not hh.get("avisado"):
+                try:
+                    import avisar
+                    if avisar.aviso_pick(dict(hh, cat="lvbp"), prueba=True):
+                        hh["avisado"] = t
+                except Exception as e:  # noqa: BLE001
+                    print("aviso LVBP:", type(e).__name__, e)
     for h in hist.values():
         if h.get("cat") in ("oro", "dale") and not h.get("en_tb") and str(h.get("avisado") or "") >= "2026-12-19T19:30":
             tb0 = h.get("tb_primero") or h.get("tb") or {}

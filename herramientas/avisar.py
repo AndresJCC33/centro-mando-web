@@ -44,7 +44,7 @@ def enviar(titulo, texto, prioridad=3, tags=None, url_tb=None):
         return False
 
 
-NOMBRE = {"oro": "Pick dorado", "dale": "Pick CTF", "verde": "Pick"}
+NOMBRE = {"oro": "Pick dorado", "dale": "Pick CTF", "verde": "Pick", "lvbp": "LVBP con abridores"}
 
 
 def _hora(h):
@@ -106,6 +106,9 @@ def razon_txt(h):
         m = re.search(r"(\d+) mph", pq)
         return f"Viento de {m.group(1)} mph en estadio abierto" if m else "Viento en estadio abierto"
     p = h.get("p")
+    if h.get("tipo") == "abridor" or h.get("cat") == "lvbp":   # LVBP: contra el motor con los abridores
+        ab = (h.get("por_que") or [""])[0].replace("Abridores: ", "").rstrip(".")
+        return f"El motor con los abridores le da {p:.0%} (justa {americana(1 / p)}) · {ab}" if p else "Motor con los abridores"
     base = f"Paga más que Pinnacle (justa {americana(1 / p)})" if p else "Paga más que Pinnacle"
     return base + (" · última revisión" if h.get("cat") == "oro" else "")
 
@@ -115,7 +118,7 @@ def equipos_txt(h):
 
 
 # emoji de color al inicio del título (ntfy no deja cambiar colores; el emoji hace de color)
-MARCA = {"oro": "🟡", "dale": "🟢", "verde": "✅"}
+MARCA = {"oro": "🟡", "dale": "🟢", "verde": "✅", "lvbp": "⚾"}
 
 
 def tb_txt(h):
