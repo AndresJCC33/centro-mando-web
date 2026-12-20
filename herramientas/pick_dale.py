@@ -96,7 +96,17 @@ def _calificar(meta, gl, gv, prorroga=False):
     return "GANADO" if d > 0 else "PUSH" if d == 0 else "PERDIDO"
 
 
+def _nn(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+    return " ".join(t.split())
+
+
+SENAL_LVBP = []
+
+
 def candidatos(ahora):
+    SENAL_LVBP[:] = list((_leer(os.path.join(DATOS, "lvbp_senal.json"), {"juegos": {}}).get("juegos") or {}).values())
     JA = _leer(os.path.join(DATOS, "juegos_analisis.json"), {"juegos": []})
     CL = _leer(os.path.join(DATOS, "clima.json"), {"juegos": {}}).get("juegos", {})
     MK = {(j.get("n_local") or j["local"], j.get("n_visita") or j["visita"]): j for j in _leer(os.path.join(DATOS, "mercado.json"), {"juegos": []})["juegos"]}
@@ -161,6 +171,27 @@ def candidatos(ahora):
                                 casa="TriunfoBet", cuota=c, p=p, ev=ev, meta=meta, v=2,
                                 por_que=[f"TriunfoBet paga {c:.2f}; el motor LVBP le da {p:.0%} (justa {1 / p:.2f}): {ev:+.1%} de valor.",
                                          "LVBP en prueba: no hay precio de Pinnacle, así que el valor es contra el motor. Se registra sin aviso y se mide."]))
+        # ---- LVBP con abridores (19-dic, en prueba): cuando salen los dos abridores, el motor corre con ellos y las cuotas
+        # de TriunfoBet (repo privado → datos/lvbp_senal.json). Mismas reglas del CTF; informativo y sin aviso hasta medirlo.
+        if g["deporte"] == "LVBP":
+            for sj in SENAL_LVBP:
+                if _nn(sj.get("local")) != _nn(g["local"]) or _nn(sj.get("visita")) != _nn(g["visita"]) or abs((_ini(sj["inicio"]) - _ini(g["inicio"])).total_seconds()) > 8 * 3600:
+                    continue
+                for x in sj.get("mercados") or []:
+                    c, ev, pm = x.get("cuota"), x.get("ev_mezcla"), x.get("p_mezcla")
+                    if None in (c, ev, pm) or not (EV_MIN <= ev <= EV_MAX_CTF) or not (C_MIN <= c <= C_MAX) or x.get("mercado") not in ("moneyline", "total"):
+                        continue
+                    if x["mercado"] == "moneyline":
+                        lado = "l" if x["lado"] == "local" else "v"
+                        meta, ap = {"m": "ml", "lado": lado}, f"{g['local'] if lado == 'l' else g['visita']} gana"
+                    else:
+                        lado = "o" if x["lado"] == "over" else "u"
+                        meta, ap = {"m": "tot", "lado": lado, "linea": x["linea"]}, f"{'Over' if lado == 'o' else 'Under'} {x['linea']:g}"
+                    out.append(dict(base, id=f"{g['id']}|{ap}|abridor", cat="prueba", tipo="abridor", apuesta=ap, casa="TriunfoBet",
+                                    cuota=c, p=round(pm, 4), ev=round(ev, 4), meta=meta, v=2,
+                                    por_que=[f"Abridores: {sj.get('sp_visita')} ({g['visita']}) vs {sj.get('sp_local')} ({g['local']}).",
+                                             f"TriunfoBet paga {c:.2f}; el motor LVBP con esos abridores le da {pm:.0%} (justa {1 / pm:.2f}): {ev:+.1%} de valor.",
+                                             "LVBP con abridores, en prueba: se registra sin aviso y se mide."]))
         # ---- viento (NFL)
         cl = CL.get(f"{g['deporte']}|{g['local']}|{g['visita']}|{g['inicio'][:10]}")
         lt = (g.get("total") or {}).get("linea")

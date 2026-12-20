@@ -115,6 +115,62 @@ def abridores(pk):
     return out, f["gameData"]["status"]["detailedState"]
 
 
+SENAL = os.path.join(DATOS, "lvbp_senal.json")
+PRIV = "AndresJCC33/centro-mando-motores"
+
+
+def pedir_senal(fecha):
+    """Dispara en el repo privado el motor LVBP con los abridores (necesita el secreto MOTORES_TOKEN)."""
+    tok = (os.environ.get("MOTORES_TOKEN") or "").strip()
+    if not tok:
+        print("Falta el secreto MOTORES_TOKEN: no se puede pedir la señal del motor")
+        return False
+    req = urllib.request.Request(f"https://api.github.com/repos/{PRIV}/actions/workflows/lvbp_senal.yml/dispatches",
+                                 data=json.dumps({"ref": "main", "inputs": {"fecha": fecha, "seco": "false"}}).encode(),
+                                 headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return 200 <= r.status < 300
+    except Exception as e:  # noqa: BLE001
+        print("pedir señal:", e)
+        return False
+
+
+def traer_senal():
+    """Lee CENTRO_MANDO/config/lvbp_senal.json de Drive y lo suma a datos/lvbp_senal.json (por juego). True si cambió."""
+    import urllib.parse
+    cid, sec, rt = (os.environ.get(k) for k in ("GDRIVE_CLIENT_ID", "GDRIVE_CLIENT_SECRET", "GDRIVE_REFRESH_TOKEN"))
+    if not (cid and sec and rt):
+        return False
+    try:
+        tok = json.loads(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=urllib.parse.urlencode(
+            {"client_id": cid, "client_secret": sec, "refresh_token": rt, "grant_type": "refresh_token"}).encode()), timeout=20).read())["access_token"]
+        h = {"Authorization": f"Bearer {tok}"}
+        q = urllib.parse.urlencode({"q": "name = 'lvbp_senal.json' and trashed = false", "fields": "files(id)", "orderBy": "modifiedTime desc"})
+        fs = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/drive/v3/files?{q}", headers=h), timeout=20).read())["files"]
+        if not fs:
+            return False
+        nuevo = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/drive/v3/files/{fs[0]['id']}?alt=media", headers=h), timeout=20).read())
+    except Exception as e:  # noqa: BLE001
+        print("traer señal:", e)
+        return False
+    try:
+        actual = json.load(open(SENAL, encoding="utf-8"))
+    except (OSError, ValueError):
+        actual = {"juegos": {}}
+    antes = json.dumps(actual, sort_keys=True)
+    for j in nuevo.get("juegos", []):
+        actual["juegos"][str(j["game_pk"])] = dict(j, generado=nuevo.get("generado"))
+    corte = (datetime.now(CCS) - timedelta(days=60)).isoformat()
+    actual["juegos"] = {k: v for k, v in actual["juegos"].items() if v.get("inicio", "") >= corte[:10]}
+    if json.dumps(actual, sort_keys=True) == antes:
+        return False
+    with open(SENAL, "w", encoding="utf-8") as f:
+        json.dump(actual, f, ensure_ascii=False, indent=1)
+    print("Señal del motor LVBP actualizada:", len(nuevo.get("juegos", [])), "juegos")
+    return True
+
+
 DESCANSO = 3   # con 3 o menos de sus 9 titulares habituales se avisa (a fin de temporada rotan importados y refuerzos)
 
 
@@ -150,6 +206,7 @@ def main():
         reg = {}
     hoy = datetime.now(CCS).date()
     cambios = 0
+    pedir = set()
     for fecha in (hoy - timedelta(days=1), hoy):
         try:
             cal = get(f"{API}/v1/schedule?sportId=17&leagueId={LIGA_LVBP}&date={fecha}&hydrate=lineups")
@@ -197,9 +254,17 @@ def main():
                         continue
                     if sp["home"] and sp["away"]:
                         r.update(sp_local=sp["home"], sp_visita=sp["away"], visto=ahora(), estado=est, tb_al_ver=tb)
+                        pedir.add(str(fecha))
                         print(f"{visita} @ {local}: {sp['away']} vs {sp['home']} (visto {r['visto']}, {est})")
                         cambios += 1
                 reg[pk] = r
+    # 19-dic (Andrés): con los dos abridores, el motor LVBP corre con ellos (repo privado) y deja su señal en prueba
+    if pedir and cambios:
+        with open(ARCHIVO, "w", encoding="utf-8") as f:   # primero se guarda el abridor (el motor lo lee de aquí)
+            json.dump(reg, f, ensure_ascii=False, indent=1)
+    for f_ in sorted(pedir):
+        print("Pedir señal del motor LVBP", f_, ":", pedir_senal(f_))
+    traer_senal()
     # se guardan los últimos 120 días
     corte = str(hoy - timedelta(days=120))
     reg = {k: v for k, v in reg.items() if v.get("fecha", "") >= corte}

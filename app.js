@@ -2850,7 +2850,7 @@
   let MXH = null;            // prueba en vivo de otros mercados (datos/mercados_extra_hist.json)
   let PD = null;             // Pick dorado, Pick CTF, Batacazo y Props (datos/pick_dale.json)
   let pkCat = 'dale';        // resultados: oro | dale | pick | bata | prop
-  const TIPO_PD = { precio: 'Precio', viento: 'Viento', jugador: 'Jugador' };
+  const TIPO_PD = { precio: 'Precio', viento: 'Viento', jugador: 'Jugador', abridor: 'Con abridores' };
   const NOM_CAT = { oro: 'Pick dorado', dale: 'Pick CTF', bata: 'Batacazo', prop: 'Props', prueba: 'En prueba' };
   const catDe = (h) => (h.tipo === 'jugador' ? 'prop' : h.cat);   // los props viejos venían como CTF
   const tipoEtq = (x) => (x.tipo === 'jugador' ? 'Jugador · informativo' : TIPO_PD[x.tipo] || x.tipo);
