@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "cd54bed56ce36ac611f64ce8f19fa11e|Omaha Mavericks",
+"evento": "cd54bed56ce36ac611f64ce8f19fa11e",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-21",
+"inicio": "2026-12-21T20:00-04:00",
+"partido": "Howard Bison vs Omaha Mavericks",
+"seleccion": "Omaha Mavericks",
+"clave": "Omaha Mavericks",
+"cuota": 151,
+"cuota_dec": 2.51,
+"casa": "MyBookie.ag",
+"p_justa": 0.4109,
+"ventaja": 0.0314,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-21T11:41-04:00",
+"p_cierre": 0.4109,
+"clv": 0.0314,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "757d17128db67ba3b3eb351149229ff8|Athletic Bilbao",
 "evento": "757d17128db67ba3b3eb351149229ff8",
 "deporte_api": "soccer_spain_la_liga",
@@ -18,12 +42,12 @@
 "ventaja": 0.0433,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-18T03:06-04:00",
-"p_cierre": 0.5121,
-"clv": 0.0703,
+"p_cierre": 0.5096,
+"clv": 0.0651,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-21T08:42-04:00"
+"foto_cierre": "2026-12-21T11:41-04:00"
 },
 {
 "id": "99bda48fd8bed04e7157ac15a1b50a9a|Aston Villa",
@@ -43,12 +67,12 @@
 "ventaja": 0.0444,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T07:35-04:00",
-"p_cierre": 0.2759,
-"clv": 0.007,
+"p_cierre": 0.2789,
+"clv": 0.018,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-21T08:42-04:00"
+"foto_cierre": "2026-12-21T11:41-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
