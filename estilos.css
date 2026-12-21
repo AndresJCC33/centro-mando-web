@@ -1203,3 +1203,4 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 .an-desc-eq p { margin: 0.15rem 0; font-size: 0.88rem; }
 .an-desc-mal { color: #f5b942; font-weight: 700; }
 .an-desc-lect { margin: 0.6rem 0 0.2rem; font-weight: 600; }
+.an-ks-cifras.an-ks-4 { grid-template-columns: 1fr 1fr; }

@@ -1409,6 +1409,7 @@
     if (k) fil.push(['Kalshi · contratos negociados', miles(k.vol)], ['Kalshi · últimas 24 h', miles(k.vol24)]);
     if (pm) fil.push(['Polymarket · dinero negociado', usd(pm.vol)], ['Polymarket · últimas 24 h', usd(pm.vol24)]);
     for (const [t, v] of fil) { const d = el('div', ''); d.append(el('dt', '', t), el('dd', '', v)); cifras.append(d); }
+    if (fil.length === 4) cifras.classList.add('an-ks-4');
     sec.append(cifras);
     const pin = (g.fuentes || []).find((f) => f.n.startsWith('Mercado') && f.n !== 'Mercado (TriunfoBet)' && f.n !== 'Mercado (≈ por hándicap)');
     const pp = pin ? (pin.p.length === 3 ? pin.p : [pin.p[0], 1 - pin.p[0]]) : null;

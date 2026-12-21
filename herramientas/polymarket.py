@@ -27,11 +27,11 @@ ERRORES = []
 SPREAD_MAX = 0.10       # si la oferta y la demanda están más separadas, se usa el último precio negociado
 
 
-def _get(url, intentos=3):
+def _get(url, intentos=2):
     for i in range(intentos):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "centro-mando/1.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=12) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception:  # noqa: BLE001
             if i == intentos - 1:
@@ -130,11 +130,17 @@ def _evento(e):
     return {"equipos": [a, b], "p": p, "vol": vol, "vol24": vol24, "ini": ini, "slug": e.get("slug")}
 
 
-def bajar(series, dias=3):
+def bajar(series, dias=1.5, tope=150):
+    """Juegos de cada serie que empiezan en las próximas ~36 h. tope: segundos máximos en total (es contexto: no debe
+    frenar el análisis)."""
+    t0 = time.time()
     ahora = datetime.now(timezone.utc)
     d0, d1 = (ahora - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), (ahora + timedelta(days=dias)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = []
     for s in series:
+        if time.time() - t0 > tope:
+            ERRORES.append(f"tope de {tope} s: quedaron series sin leer")
+            break
         for off in range(0, 600, 100):
             try:
                 ev = _get(f"{BASE}/events?series_id={s}&closed=false&limit=100&offset={off}"
@@ -194,11 +200,11 @@ if __name__ == "__main__":
     J = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
     t0 = time.time()
     ss = series_de(J)
-    print("series:", len(ss), f"{time.time() - t0:.1f}s")
+    print("series:", len(ss), f"{time.time() - t0:.1f}s", flush=True)
     evs = bajar(ss)
-    print("juegos en Polymarket:", len(evs), f"{time.time() - t0:.1f}s", "errores:", len(ERRORES), ERRORES[:5])
+    print("juegos en Polymarket:", len(evs), f"{time.time() - t0:.1f}s", "errores:", len(ERRORES), ERRORES[:5], flush=True)
     for e in evs[:8]:
-        print("   ", e["equipos"], e["ini"], {k: round(v, 3) for k, v in e["p"].items()}, round(e["vol"]))
+        print("   ", e["equipos"], e["ini"], {k: round(v, 3) for k, v in e["p"].items()}, round(e["vol"]), flush=True)
     n = anotar(J)
     import collections
     tot, con = collections.Counter(j["deporte"] for j in J), collections.Counter(j["deporte"] for j in J if j.get("poly"))
