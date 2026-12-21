@@ -575,6 +575,7 @@
 
   // ---------------------------------------------------------------- Análisis a fondo por juego
   let JA = null;
+  let DSC = null;   // descanso y calendario de cada equipo (descanso.json)
   let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
   let LA = null;   // LVBP: abridores y alineación oficial (lvbp_abridores.json)
   const C_LOC = '#3b74d6', C_VIS = '#e0485a', C_EMP = '#6f7689';
@@ -1349,6 +1350,52 @@
   const miles = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')} M` : n >= 1e4 ? `${Math.round(n / 1e3)} mil`
     : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace('.', ',')} mil` : String(Math.round(n)));
   const KS_MIN = 1000;   // con menos contratos negociados el precio de Kalshi todavía no dice mucho
+
+  // 21-dic: descanso y calendario (NBA, NHL, NFL): días desde el último juego, dos días seguidos, juegos en la semana
+  const _nqd = (t) => sinAcento(String(t || '')).toLowerCase().replace(/[.']/g, '').replace(/\s+/g, ' ').trim();
+  const descansoDe = (dep, eq) => {
+    if (!DSC || !DSC.equipos) return null;
+    const k = `${dep}|${eq}`;
+    if (DSC.equipos[k]) return DSC.equipos[k];
+    const n = _nqd(eq);
+    const hit = Object.keys(DSC.equipos).find((x) => x.startsWith(dep + '|') && _nqd(x.slice(dep.length + 1)) === n);
+    return hit ? DSC.equipos[hit] : null;
+  };
+  const bloqueDescanso = (g) => {
+    const dep = String(g.id || '').split('|')[0];
+    if (!['NBA', 'NHL', 'NFL'].includes(dep)) return null;
+    const L = descansoDe(dep, g.local), V = descansoDe(dep, g.visita);
+    if (!L && !V) return null;
+    const s = el('section', 'an-bloque an-desc');
+    s.append(el('h4', '', 'Descanso y calendario'));
+    const t = el('div', 'an-desc-grid');
+    const col = (eq, r) => {
+      const c = el('div', 'an-desc-eq');
+      const cab = el('div', 'an-desc-cab');
+      const e = escudoEq(eq); if (e) { e.className = 'dk-logo'; cab.append(e); }
+      cab.append(el('b', '', eq));
+      c.append(cab);
+      if (!r) { c.append(el('p', 'nota', 'Sin dato')); return c; }
+      const malo = r.seguidos || (r.en_4 >= 3);
+      c.append(el('p', malo ? 'an-desc-mal' : '', r.seguidos ? 'Segundo de dos días seguidos (sin descanso)' : `${r.dias - 1} día${r.dias - 1 === 1 ? '' : 's'} de descanso`));
+      if (r.en_4 >= 3) c.append(el('p', 'an-desc-mal', `${r.en_4} juegos en 4 noches`));
+      if (r.en_7 != null) c.append(el('p', '', `${r.en_7} juegos en los últimos 7 días`));
+      c.append(el('p', 'nota', `Último juego: ${r.ultimo_visita ? 'de visitante' : 'en casa'}${r.ultimo_visita && !r.proximo_casa ? ' (sigue de gira)' : r.ultimo_visita && r.proximo_casa ? ' (vuelve a casa)' : ''}`));
+      return c;
+    };
+    t.append(col(g.local, L), col(g.visita, V));
+    s.append(t);
+    // lectura
+    const lec = [];
+    if (L && V && dep !== 'NFL') {
+      if (L.seguidos && !V.seguidos) lec.push(`${g.local} juega su segundo día seguido y ${g.visita} viene con ${V.dias - 1} día${V.dias - 1 === 1 ? '' : 's'} de descanso.`);
+      if (V.seguidos && !L.seguidos) lec.push(`${g.visita} juega su segundo día seguido y ${g.local} viene con ${L.dias - 1} día${L.dias - 1 === 1 ? '' : 's'} de descanso.`);
+    }
+    if (L && V && dep === 'NFL' && Math.abs(L.dias - V.dias) >= 3) { const [a, b] = L.dias > V.dias ? [g.local, g.visita] : [g.visita, g.local]; lec.push(`${a} llega con ${Math.max(L.dias, V.dias) - 1} días de descanso y ${b} con ${Math.min(L.dias, V.dias) - 1}.`); }
+    for (const x of lec) s.append(el('p', 'an-desc-lect', x));
+    s.append(el('p', 'nota', 'El cansancio pesa sobre todo en NBA y NHL (segundo de dos días seguidos, 3 juegos en 4 noches). Las casas ya lo descuentan en buena parte: es contexto.'));
+    return s;
+  };
   const bloqueKalshi = (g) => {
     const k = g.kalshi;
     if (!k || !k.p) return null;
@@ -1554,7 +1601,7 @@
       pocas.append(el('h4', '', 'En pocas palabras'), ul);
     }
     const gr1 = el('div', 'an-grid'); gr1.append(q, ve);
-    panel('res', 'Resumen', gr1, bloqueAlineacion(g), bloqueKalshi(g), bloqueTB(g), pocas);
+    panel('res', 'Resumen', gr1, bloqueAlineacion(g), bloqueDescanso(g), bloqueKalshi(g), bloqueTB(g), pocas);
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {
@@ -3855,11 +3902,12 @@
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
     leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
-    leer('datos/dk_splits.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks]) => {
+    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc]) => {
       MXH = mxh;
       LA = la;
       DKS = dks;
+      DSC = dsc;
       PD = pd;
       LG = lg;
       PRS = prs;

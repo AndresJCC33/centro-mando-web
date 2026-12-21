@@ -16,17 +16,17 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(AQUI, "..", "datos")
 SALIDA = os.path.join(DATOS, "descanso.json")
 CCS = timezone(timedelta(hours=-4))
-LIGAS = {"NBA": ("basketball/nba", 8), "NHL": ("hockey/nhl", 8), "NFL": ("football/nfl", 21)}
+LIGAS = {"NBA": ("basketball/nba", 8, 1), "NHL": ("hockey/nhl", 8, 1), "NFL": ("football/nfl", 21, 7)}   # (días atrás, días adelante)
 
 
 def get(u):
     return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read())
 
 
-def juegos_liga(path, dias_atras, hoy):
+def juegos_liga(path, dias_atras, hoy, adelante=1):
     """[(fecha Caracas, local, visita, estado)] desde dias_atras antes hasta mañana."""
     out = []
-    for k in range(-dias_atras, 2):
+    for k in range(-dias_atras, adelante + 1):
         f = hoy + timedelta(days=k)
         try:
             d = get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={f:%Y%m%d}&limit=100")
@@ -45,8 +45,8 @@ def juegos_liga(path, dias_atras, hoy):
 def main():
     hoy = datetime.now(CCS).date()
     equipos = {}
-    for dep, (path, atras) in LIGAS.items():
-        js = juegos_liga(path, atras, hoy)
+    for dep, (path, atras, adelante) in LIGAS.items():
+        js = juegos_liga(path, atras, hoy, adelante)
         por_eq = {}
         for ini, loc, vis, est in js:
             for eq, casa in ((loc, True), (vis, False)):

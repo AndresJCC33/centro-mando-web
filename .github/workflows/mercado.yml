@@ -30,6 +30,10 @@ jobs:
         if: ${{ inputs.modo != 'sondeo' }}
         continue-on-error: true
         run: python herramientas/dk_splits.py
+      - name: Descanso y calendario (ESPN)
+        if: ${{ inputs.modo != 'sondeo' }}
+        continue-on-error: true
+        run: python herramientas/descanso.py
       - name: Publicar si cambió
         if: ${{ inputs.modo != 'sondeo' }}
         run: |
