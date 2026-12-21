@@ -8,6 +8,7 @@ el volumen viene en dólares.
 Solo se lee y se muestra como contexto (no cambia ningún pick).
 Uso suelto: python herramientas/polymarket.py   (imprime qué juegos del análisis encontró)
 """
+import gzip
 import json
 import os
 import re
@@ -30,9 +31,12 @@ SPREAD_MAX = 0.10       # si la oferta y la demanda están más separadas, se us
 def _get(url, intentos=2):
     for i in range(intentos):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=12) as r:
-                return json.loads(r.read().decode("utf-8"))
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                b = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    b = gzip.decompress(b)
+                return json.loads(b.decode("utf-8"))
         except Exception:  # noqa: BLE001
             if i == intentos - 1:
                 raise
@@ -70,9 +74,7 @@ def series_de(juegos):
         out.add(FUTBOL_TAG)
     for s in sp:
         if any(EEUU.get(d) == s.get("sport") for d in deps):
-            tags = [t for t in str(s.get("tags") or "").split(",") if t and t not in ("1", "100639")]
-            if tags:
-                out.add(tags[0])
+            out.update(t for t in str(s.get("tags") or "").split(",") if t and t not in ("1", "100639"))
     return sorted(out)
 
 
@@ -87,15 +89,14 @@ def _precio(m):
     return _num(ps[0]) if ps else None
 
 
-def _evento(e):
-    """Juego de Polymarket → {equipos: [a, b], p: {a, b[, empate]}, vol, vol24, ini, slug} o None."""
-    ms = [m for m in e.get("markets") or [] if m.get("sportsMarketType") == "moneyline" and not m.get("closed")]
+def _evento(titulo, slug, ms):
+    """Mercados de ganador de un juego → {equipos: [a, b], p: {a, b[, empate]}, vol, vol24, ini, slug} o None."""
+    ms = [m for m in ms if not m.get("closed")]
     if not ms:
         return None
-    ini = ms[0].get("gameStartTime") or e.get("startTime") or e.get("endDate")
+    ini = str(ms[0].get("gameStartTime") or ms[0].get("endDate") or "").replace(" ", "T")
     if not ini:
         return None
-    ini = str(ini).replace(" ", "T")
     if ini.endswith("Z"):
         ini = ini[:-1] + "+00:00"
     elif re.search(r"[+-]\d\d$", ini):
@@ -106,11 +107,11 @@ def _evento(e):
         m = ms[0]
         oc = _lista(m.get("outcomes"))
         p0 = _precio(m)
-        if len(oc) != 2 or p0 is None:
+        if len(oc) != 2 or p0 is None or "Yes" in oc:
             return None
-        return {"equipos": oc, "p": {oc[0]: p0, oc[1]: 1 - p0}, "vol": vol, "vol24": vol24, "ini": ini, "slug": e.get("slug")}
-    # fútbol: tres contratos sí/no
-    t = re.split(r"\s+vs\.?\s+", str(e.get("title") or ""), maxsplit=1)
+        return {"equipos": oc, "p": {oc[0]: p0, oc[1]: 1 - p0}, "vol": vol, "vol24": vol24, "ini": ini, "slug": slug}
+    # fútbol: tres contratos sí/no (gana uno, empate, gana el otro)
+    t = re.split(r"\s+vs\.?\s+", str(titulo or ""), maxsplit=1)
     if len(t) != 2:
         return None
     p = {}
@@ -122,42 +123,48 @@ def _evento(e):
         if re.search(r"\bdraw\b", q, re.I):
             p["empate"] = pr
         else:
-            g = re.match(r"Will (.+?) win", q)
-            if not g:
+            nom = m.get("groupItemTitle") or (re.match(r"Will (.+?) win", q) or [None, None])[1]
+            if not nom:
                 return None
-            p[g.group(1).strip()] = pr
+            p[nom.strip()] = pr
     eq = [x for x in p if x != "empate"]
     if len(eq) != 2 or "empate" not in p:
         return None
-    a = min(eq, key=lambda x: 0 if x.lower() in t[0].lower() or t[0].lower() in x.lower() else 1)
+    a = eq[0] if eq[0].lower() in t[0].lower() or t[0].lower() in eq[0].lower() else eq[1]
     b = eq[1] if a == eq[0] else eq[0]
-    return {"equipos": [a, b], "p": p, "vol": vol, "vol24": vol24, "ini": ini, "slug": e.get("slug")}
+    return {"equipos": [a, b], "p": p, "vol": vol, "vol24": vol24, "ini": ini, "slug": slug}
 
 
-def bajar(series, dias=1.5, tope=150):
-    """Juegos de cada serie que empiezan en las próximas ~36 h. tope: segundos máximos en total (es contexto: no debe
-    frenar el análisis)."""
+def bajar(etiquetas, horas=36, tope=120):
+    """Mercados de ganador que cierran en las próximas ~36 h, agrupados por juego. tope: segundos máximos en total
+    (es contexto: no debe frenar el análisis)."""
     t0 = time.time()
     ahora = datetime.now(timezone.utc)
-    d0, d1 = (ahora - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), (ahora + timedelta(days=dias)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    out = []
-    for s in series:
+    d0, d1 = (ahora - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), (ahora + timedelta(hours=horas)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    por_juego = {}
+    for tag in etiquetas:
         if time.time() - t0 > tope:
-            ERRORES.append(f"tope de {tope} s: quedaron series sin leer")
+            ERRORES.append(f"tope de {tope} s: quedaron deportes sin leer")
             break
-        for off in range(0, 1500, 100):
+        for off in range(0, 3000, 500):
             try:
-                ev = _get(f"{BASE}/events?tag_id={s}&closed=false&limit=100&offset={off}"
-                          f"&end_date_min={d0}&end_date_max={d1}&order=endDate&ascending=true")
+                ms = _get(f"{BASE}/markets?tag_id={tag}&sports_market_types=moneyline&closed=false&limit=500&offset={off}"
+                          f"&end_date_min={d0}&end_date_max={d1}")
             except Exception as ex:  # noqa: BLE001
-                ERRORES.append(f"{s}: {type(ex).__name__}: {ex}")
+                ERRORES.append(f"{tag}: {type(ex).__name__}: {ex}")
                 break
-            for e in ev or []:
-                r = _evento(e)
-                if r:
-                    out.append(r)
-            if len(ev or []) < 100:
+            for m in ms or []:
+                ev = (m.get("events") or [{}])[0]
+                slug = ev.get("slug") or m.get("slug")
+                x = por_juego.setdefault(slug, {"titulo": ev.get("title") or m.get("question"), "ms": {}})
+                x["ms"][m.get("id") or m.get("question")] = m
+            if len(ms or []) < 500:
                 break
+    out = []
+    for slug, x in por_juego.items():
+        r = _evento(x["titulo"], slug, list(x["ms"].values()))
+        if r:
+            out.append(r)
     return out
 
 
