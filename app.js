@@ -2625,7 +2625,7 @@
   };
   // 21-dic (auditoría): ¿la ventaja es de verdad o es suerte? Se compara el valor que mostraba el pick al salir con lo que
   // valía contra el cierre real de Pinnacle, separado entre TriunfoBet (donde se juega) y las otras casas
-  const CONFIRMA_DESDE = '2026-12-21T20:15';
+  const CONFIRMA_DESDE = '2026-12-21T19:44';
   const ventajaReal = (caja) => {
     const xs = Object.values((PD && PD.hist) || {}).filter((h) => cuentaRend(h) && CAT_FUERTE.has(catDe(h)) && !dobleOro(h) && h.clv != null
       && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h) && ['GANADO', 'PERDIDO', 'PUSH'].includes(h.resultado));
