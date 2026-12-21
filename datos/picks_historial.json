@@ -1,38 +1,6 @@
 {
 "picks": [
 {
-"id": "NFL|SEA|LA|2026-12-25|Seattle Seahawks gana",
-"juego": "NFL|SEA|LA|2026-12-25",
-"deporte": "NFL",
-"liga": "NFL",
-"inicio": "2026-12-25T21:15-04:00",
-"sin_hora": false,
-"partido": "Los Angeles Rams @ Seattle Seahawks",
-"local": "Seattle Seahawks",
-"visita": "Los Angeles Rams",
-"apuesta": "Seattle Seahawks gana",
-"casa": "TriunfoBet",
-"cuota": 1.513,
-"p": 0.695,
-"ev": 0.0515,
-"meta": {
-"m": "ml",
-"lado": "l"
-},
-"res": [
-"NFL",
-"SEA",
-"LA",
-"2026-12-25"
-],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
-"guardado": "2026-12-21T15:26+00:00",
-"actualizado": "2026-12-21T15:32+00:00",
-"avisado": "2026-12-21T15:26+00:00"
-},
-{
 "id": "NBA|MIL|GSW|2026-12-20|Golden State Warriors gana",
 "juego": "NBA|MIL|GSW|2026-12-20",
 "deporte": "NBA",
