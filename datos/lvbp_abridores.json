@@ -293,6 +293,35 @@
      "u": 1.714
     }
    ]
-  }
+  },
+  "final": [
+   21,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "869886": {
+  "fecha": "2026-12-21",
+  "inicio": "2026-12-21T23:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Leones del Caracas"
+ },
+ "869887": {
+  "fecha": "2026-12-21",
+  "inicio": "2026-12-21T23:00:00Z",
+  "local": "Navegantes del Magallanes",
+  "visita": "Aguilas del Zulia"
+ },
+ "869889": {
+  "fecha": "2026-12-21",
+  "inicio": "2026-12-21T23:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Bravos de Margarita"
+ },
+ "869894": {
+  "fecha": "2026-12-21",
+  "inicio": "2026-12-21T23:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Caribes de Anzoategui"
  }
 }
