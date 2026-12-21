@@ -1415,16 +1415,16 @@
     s.append(el('h4', '', 'Árbitros'));
     const t = el('table', 'pj-tabla an-arb-t');
     const th = el('tr', '');
-    for (const [h, cl] of [['', ''], ['Juegos', 'n'], ['Pasan el total', 'n'], ['Pts vs línea', 'n'], ['Gana local', 'n']]) th.append(el('th', cl, h));
+    for (const [h, cl] of [['', ''], ['Juegos', 'n'], ['Over', 'n'], ['vs línea', 'n']]) th.append(el('th', cl, h));
     t.append(th);
-    const fmt = (x) => (x == null ? '—' : (x > 0 ? '+' : '') + String(x).replace('.', ','));
+    const fmt = (x) => (x == null ? '—' : (x > 0 ? '+' : '') + Number(x).toFixed(1).replace('.', ','));
     const fila = (nom, sub, x, cl) => {
       const tr = el('tr', cl || '');
       const td = el('td', ''); td.append(el('b', '', nom)); if (sub) td.append(el('span', 'nota', ' ' + sub));
       const ov = x.over != null ? pct0(x.over) : '—';
       const cO = x.over != null && x.n >= 10 && Math.abs(x.over - 0.5) >= 0.1 ? (x.over > 0.5 ? ' pos' : ' neg') : '';
       const cD = x.dif != null && x.n >= 10 && Math.abs(x.dif) >= 4 ? (x.dif > 0 ? ' pos' : ' neg') : '';
-      tr.append(td, el('td', 'n', String(x.n || 0)), el('td', 'n' + cO, ov), el('td', 'n' + cD, fmt(x.dif)), el('td', 'n tenue', x.local_gana != null ? pct0(x.local_gana) : '—'));
+      tr.append(td, el('td', 'n', String(x.n || 0)), el('td', 'n' + cO, ov), el('td', 'n' + cD, fmt(x.dif)));
       t.append(tr);
     };
     for (const c of r.cuadrilla) fila(c.nombre, c.rol === 'Jefe de cuadrilla' ? '(jefe)' : c.rol === 'Suplente' ? '(suplente)' : '', c);
@@ -1437,7 +1437,7 @@
         ? `Con estos árbitros los juegos han terminado ${fmt(J.dif)} puntos sobre la línea en promedio (${pct0(J.over)} pasaron el total). Tendencia hacia el Over.`
         : `Con estos árbitros los juegos han terminado ${fmt(J.dif)} puntos bajo la línea en promedio (${pct0(J.over)} pasaron el total). Tendencia hacia el Under.`));
     }
-    s.append(el('p', 'nota', 'Juegos de esta temporada que pitó cada uno, contra la línea de total de DraftKings. Cada árbitro lleva pocos juegos (10 a 25): un juego de NBA se desvía de la línea ±18 puntos, así que diferencias de 3-4 puntos todavía pueden ser casualidad. Es contexto, no cambia picks.'));
+    s.append(el('p', 'nota', 'Juegos de esta temporada que pitó cada uno: «Over» es el % que pasó el total de DraftKings y «vs línea», cuántos puntos más o menos que esa línea terminaron. Cada árbitro lleva pocos juegos (10 a 25): un juego de NBA se desvía de la línea ±18 puntos, así que diferencias de 3-4 puntos todavía pueden ser casualidad. Es contexto, no cambia picks.'));
     return s;
   };
   const bloqueKalshi = (g) => {
@@ -1656,6 +1656,7 @@
     for (const f of filaFinal) q.append(f);
     if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
     if (quien.length) {
+      quien.sort((a, b) => (a[0] === 'FINAL') - (b[0] === 'FINAL'));   // FINAL de última, como en las barras
       const ley = el('dl', 'an-quien');
       for (const [k, t] of quien) { const d = el('div', ''); d.append(el('dt', '', k), el('dd', '', t)); ley.append(d); }
       q.append(ley);
