@@ -1210,6 +1210,21 @@
       let [a, b] = filas;
       if (k === 'total' ? /^Under/.test(a[0]) : ladoDK(d, a[0]) === 'v') [a, b] = [b, a];
       res.append(el('div', 'dk-mer', NOMS[k]));
+      // 21-dic: los escudos arriba, centrados sobre la parte de cada equipo en la barra de boletos (en el total no hay)
+      if (k !== 'total') {
+        const la = ladoDK(d, a[0]), lb = ladoDK(d, b[0]);
+        const eA = la ? escudoEq(la === 'l' ? g.local : g.visita) : null, eB = lb ? escudoEq(lb === 'l' ? g.local : g.visita) : null;
+        if (eA || eB) {
+          const fl = el('div', 'dk-res-fila');
+          const pista = el('div', 'an-logos-pista');
+          const tot = (a[3] + b[3]) || 100;
+          const pon = (img, x) => { if (!img) return; img.className = 'an-logo-eq'; img.style.left = Math.min(94, Math.max(6, x * 100)) + '%'; pista.append(img); };
+          pon(eA, a[3] / tot / 2);
+          pon(eB, 1 - b[3] / tot / 2);
+          fl.append(el('span', 'dk-n', ''), pista);
+          res.append(fl);
+        }
+      }
       for (const [n, i] of [['Boletos', 3], ['Dinero', 2]]) {
         const fila = el('div', 'dk-res-fila');
         const barra = el('div', 'dk-res-barra');
