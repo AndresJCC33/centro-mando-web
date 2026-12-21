@@ -393,7 +393,33 @@ def _dk_lado(c):
     else:
         eq = d.get("local") if m.get("lado") == "l" else d.get("visita")
         fila = next((f for f in filas if ap(f[0]) == ap(eq)), None)
-    return {"boletos": fila[3], "dinero": fila[2]} if fila else None
+    if not fila:
+        return None
+    out = {"boletos": fila[3], "dinero": fila[2]}
+    sh = _dk_sharp(d, k == "total")
+    if sh:   # 21-dic: ¿el dinero fuerte (mucho más % de dinero que de boletos) va con este lado o con el otro?
+        mio = ("o" if m.get("lado") == "o" else "u") if k == "total" else m.get("lado")
+        out["sharp"] = dict(sh, con=sh["lado"] == mio)
+    return out
+
+
+def _dk_sharp(d, total=False):
+    """El lado con más «dinero fuerte» en DraftKings: el que tiene 12 puntos o más de % de dinero que de boletos,
+    mirando ganador y hándicap (o el total). None si no hay."""
+    import re as _re
+    ap = lambda t: _re.sub(r"[^a-z0-9 ]", "", _re.sub(r"\s[+−-]?\d+(\.\d+)?$", "", str(t)).lower()).split()[-1:]
+    mejor = None
+    for k in (("total",) if total else ("ml", "spread")):
+        for f in (d.get("mercados") or {}).get(k) or []:
+            dif = f[2] - f[3]
+            if dif >= 12 and (not mejor or dif > mejor["dif"]):
+                if k == "total":
+                    lado = "o" if f[0].startswith("Over") else "u"
+                else:
+                    lado = "l" if ap(f[0]) == ap(d.get("local")) else "v" if ap(f[0]) == ap(d.get("visita")) else None
+                if lado:
+                    mejor = {"lado": lado, "mer": k, "sel": f[0], "dinero": f[2], "boletos": f[3], "dif": dif}
+    return mejor
 
 
 def correr(ahora=None):
@@ -470,6 +496,10 @@ def correr(ahora=None):
                 hist[c["id"]]["tb_primero"] = dict(c["tb"], t=t)   # TriunfoBet al aparecer (para comparar con su cierre)
         # aviso al teléfono (ntfy) la primera vez que sale un Pick dorado o un Pick CTF
         hh = hist[c["id"]]
+        if "dk" not in hh and hh.get("estado") == "vivo":   # los que salieron antes de tener el reparto de DraftKings
+            dk = _dk_lado(c)
+            if dk:
+                hh["dk"] = dk
         # 19-dic (Andrés): los de precio se dividen en TriunfoBet (se juegan) y otras casas (informativos); ambos van al
         # historial. Se marca la primera vez que se puede jugar en TriunfoBet, con la cuota de allá en ese momento.
         if hh.get("cat") in ("oro", "dale") and hh.get("estado") == "vivo" and not hh.get("en_tb"):

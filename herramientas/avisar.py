@@ -148,8 +148,20 @@ def texto_pick(h, prueba=False):
         f"💵 {americana(h.get('cuota'))} ({h.get('cuota', 0):.2f})",
         tb_txt(h),
         f"💡 {razon_txt(h)}",
-    ])
+    ] + ([dk_txt(h)] if dk_txt(h) else []))
     return titulo, texto
+
+
+def dk_txt(h):
+    """21-dic: hacia dónde va el dinero fuerte en DraftKings respecto a este pick."""
+    sh = (h.get("dk") or {}).get("sharp")
+    if not sh:
+        return ""
+    mer = {"ml": "ganador", "spread": "hándicap", "total": "total"}.get(sh["mer"], sh["mer"])
+    sel = str(sh["sel"]).replace("Over", "Más de").replace("Under", "Menos de")
+    if sh.get("con"):
+        return f"🔎 Dinero fuerte en DraftKings con este lado ✔ ({mer} {sel}: {sh['dinero']} % del dinero, {sh['boletos']} % de boletos)"
+    return f"⚠️ Dinero fuerte en DraftKings con el otro lado ({mer} {sel}: {sh['dinero']} % del dinero, {sh['boletos']} % de boletos)"
 
 
 def jugable_tb(h):

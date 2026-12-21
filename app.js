@@ -1139,11 +1139,32 @@
     if (t === d.visita || _apodo(t) === _apodo(d.visita)) return 'v';
     return null;
   };
+  // 21-dic (Andrés): ¿hay sharps? el lado con mucho más % de dinero que de boletos (12 puntos o más), en ganador y hándicap
+  // (lado l/v) y en el total (o/u); «contra» = la línea se movió hacia ese lado aunque el público va con el otro
+  const sharpDK = (d, total = false) => {
+    let mejor = null;
+    for (const k of total ? ['total'] : ['ml', 'spread']) {
+      for (const f of (d.mercados || {})[k] || []) {
+        const dif = f[2] - f[3];
+        const lado = k === 'total' ? (/^Over/.test(f[0]) ? 'o' : 'u') : ladoDK(d, f[0]);
+        if (dif >= 12 && lado && (!mejor || dif > mejor.dif)) mejor = { lado, mer: k, sel: f[0], din: f[2], bol: f[3], dif };
+      }
+    }
+    return mejor;
+  };
+  const MER_DK = { ml: 'ganador', spread: 'hándicap', total: 'total' };
+  const selDK = (t) => String(t).replace(/^Over /, 'Más de ').replace(/^Under /, 'Menos de ');
   const bloqueDinero = (g) => {
     const d = DKS && DKS.juegos ? DKS.juegos[g.id] : null;
     if (!d || !d.mercados) return null;
     const s = el('section', 'an-bloque dk-sec');
     s.append(el('h4', '', '¿Dónde está el dinero? · DraftKings'));
+    const shs = [sharpDK(d), sharpDK(d, true)].filter(Boolean);
+    const caja = el('div', 'dk-sharp' + (shs.length ? '' : ' nada'));
+    caja.append(el('b', '', shs.length ? '🔎 Dinero fuerte (posibles sharps)' : 'Sin señal clara de dinero fuerte'));
+    for (const x of shs) caja.append(el('p', '', `${MER_DK[x.mer][0].toUpperCase() + MER_DK[x.mer].slice(1)}: ${selDK(x.sel)} — ${x.din} % del dinero con solo ${x.bol} % de los boletos (+${x.dif} puntos).`));
+    if (!shs.length) caja.append(el('p', '', 'Ningún lado tiene 12 puntos o más de dinero que de boletos.'));
+    s.append(caja);
     const NOMS = { ml: 'Ganador', spread: 'Hándicap', total: 'Total' };
     const tr = (t) => String(t).replace(/^Over /, 'Más de ').replace(/^Under /, 'Menos de ');
     const lecturas = [];
@@ -1425,6 +1446,18 @@
       a.append(el('p', 'an-veredicto ' + (g.apostar ? 'si' : 'no'), g.apostar
         ? `Apuesta con valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (valor ${F.pcts(m.ev)})`
         : `Mejor valor: ${m.apuesta} en ${m.casa} a ${m.cuota.toFixed(2)} (${F.pcts(m.ev)})${g.razon ? ` · ${g.razon}` : ''}`));
+    }
+    // 21-dic (Andrés): si el pick (o el mejor valor) va contra el dinero fuerte de DraftKings, se dice aquí mismo
+    const dkj = DKS && DKS.juegos ? DKS.juegos[g.id] : null;
+    const pkj = (PD && PD.hist ? Object.values(PD.hist) : []).find((h) => h.juego === g.id && h.estado === 'vivo' && CAT_FUERTE.has(catDe(h)));
+    const mm = (pkj && pkj.meta) || (m && m.meta);
+    if (dkj && mm && ['ml', 'hcp', 'tot', 'dnb'].includes(mm.m)) {
+      const tot = mm.m === 'tot', sh = sharpDK(dkj, tot);
+      if (sh) {
+        const mio = tot ? mm.lado : mm.lado;
+        const con = sh.lado === mio;
+        a.append(el('p', 'an-dk-aviso ' + (con ? 'con' : 'contra'), `${con ? '🔎 El dinero fuerte de DraftKings va con este lado' : '⚠️ El dinero fuerte de DraftKings va con el otro lado'}: ${MER_DK[sh.mer]} ${selDK(sh.sel)}, ${sh.din} % del dinero con ${sh.bol} % de los boletos.`));
+      }
     }
     // 20-dic (Andrés): si el juego tuvo un Pick CTF o Dorado que se cayó, aquí mismo se dice cuál y por qué
     for (const h of (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.juego === g.id && h.estado === 'retirado' && CAT_FUERTE.has(catDe(h)))) {
@@ -3077,6 +3110,8 @@
       if (['dale', 'oro'].includes(x.cat)) marcaRef(c, jugableTB(x.casa, o));
     }
     c.append(el('p', 'pk-espera', esperado(x.p)));
+    const shp = x.dk && x.dk.sharp;
+    if (shp) c.append(el('p', 'an-dk-aviso ' + (shp.con ? 'con' : 'contra'), `${shp.con ? '🔎 Dinero fuerte en DraftKings con este lado' : '⚠️ Dinero fuerte en DraftKings con el otro lado'}: ${MER_DK[shp.mer]} ${selDK(shp.sel)}, ${shp.dinero} % del dinero con ${shp.boletos} % de los boletos.`));
     const pq = x.por_que || [];
     const al = pq.filter(esAlerta);
     if (al.length) { const ul = el('ul', 'pk-porque pk-alertas'); for (const t of al) ul.append(el('li', 'pk-alerta', t)); c.append(ul); }

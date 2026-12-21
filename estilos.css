@@ -1187,3 +1187,13 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 .dk-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.78rem; min-width: 0; white-space: nowrap; }
 .dk-seg.izq { background: #3b74d6; } .dk-seg.der { background: #e0485a; }
 .dk-res-pie { margin: 0.1rem 0 0.4rem 4.1rem; font-size: 0.75rem; color: var(--tinta-suave); }
+/* 21-dic: subtítulos del bloque del dinero, dinero fuerte */
+.dk-mer { color: #f5b942; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.01em; margin-top: 0.9rem; }
+.dk-sharp { border: 1px solid rgba(245, 185, 66, 0.5); background: rgba(245, 185, 66, 0.08); border-radius: 12px; padding: 0.55rem 0.75rem; margin: 0.4rem 0 0.6rem; }
+.dk-sharp b { color: #f5b942; }
+.dk-sharp p { margin: 0.25rem 0 0; }
+.dk-sharp.nada { border-color: rgba(255, 255, 255, 0.12); background: none; }
+.dk-sharp.nada b { color: var(--tinta-suave); }
+.an-dk-aviso { margin: 0.45rem 0; padding: 0.45rem 0.7rem; border-radius: 10px; font-size: 0.9rem; }
+.an-dk-aviso.contra { background: rgba(245, 185, 66, 0.1); border: 1px solid rgba(245, 185, 66, 0.45); }
+.an-dk-aviso.con { background: rgba(47, 191, 113, 0.08); border: 1px solid rgba(47, 191, 113, 0.4); }
