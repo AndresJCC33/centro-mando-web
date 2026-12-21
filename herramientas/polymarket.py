@@ -135,8 +135,8 @@ def _evento(titulo, slug, ms):
     return {"equipos": [a, b], "p": p, "vol": vol, "vol24": vol24, "ini": ini, "slug": slug}
 
 
-def bajar(etiquetas, horas=36, tope=120):
-    """Mercados de ganador que cierran en las próximas ~36 h, agrupados por juego. tope: segundos máximos en total
+def bajar(etiquetas, horas=96, tope=120):
+    """Mercados de ganador que cierran en los próximos 4 días, agrupados por juego. tope: segundos máximos en total
     (es contexto: no debe frenar el análisis)."""
     t0 = time.time()
     ahora = datetime.now(timezone.utc)
