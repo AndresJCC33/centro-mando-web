@@ -2,8 +2,8 @@
 el precio justo de Pinnacle de la última corrida del análisis. Si TriunfoBet paga por encima (3 a 15 % de valor, mismas
 reglas de siempre), el pick sale y el aviso llega en minutos en vez de esperar la corrida de cada hora.
 
-No baja precios nuevos de Pinnacle (eso gasta créditos de The Odds API: sigue siendo la corrida de cada hora); solo
-TriunfoBet, que es gratis. Si TriunfoBet baja la cuota, el pick se cae igual que siempre y llega el aviso de caída.
+21-dic: los precios de Pinnacle se bajan aparte (precios.py), pero antes de dar un pick de TriunfoBet se confirma ese
+partido con el precio de Pinnacle de este momento (pin_fresco.py, 1 crédito por mercado y liga, con tope diario). Si TriunfoBet baja la cuota, el pick se cae igual que siempre y llega el aviso de caída.
 Uso: python herramientas/tb_rapido.py
 """
 import json
@@ -26,24 +26,27 @@ def correr():
     if not tb.get("eventos"):
         print("TriunfoBet no respondió: no se cambia nada")
         return False
-    n = TB.anotar(juegos, tb, None, guardar=True)
     import analisis_juego as A
-    n_mejor = 0
-    for j in juegos:
-        if not TB.a_valor(j):
-            continue
-        n_mejor += 1
-        V, dep = j["valor"], j.get("deporte")
-        pick = next((o for o in V if A.es_pick(o, dep)), None)
-        if pick:
-            j["mejor"], j["apostar"], j["razon"] = pick, True, ""
-        elif not j.get("apostar"):
-            j["mejor"] = V[0]
-            j["razon"] = A._razon(V[0], False, futbol=bool(j.get("tres")), dep=dep) or j.get("razon", "")
+    # 21-dic (auditoría): primero, los precios de Pinnacle más nuevos ya bajados; después, TriunfoBet; y donde TriunfoBet
+    # muestra valor contra un Pinnacle de más de 20 minutos, se confirma con el precio de este momento (pin_fresco.py)
+    import pin_fresco as PF
+    F = PF.cargar()
+    idx = PF.Indice(F)
+    antes = {j["id"]: json.dumps(j.get("pin_t")) for j in juegos}
+    n_dia = PF.poner_al_dia(juegos, ahora, idx)
+    n = TB.anotar(juegos, tb, None, guardar=True)
+    con_tb = [j for j in juegos if TB.a_valor(j)]
+    PF.confirmar(juegos, tb, ahora, idx, F)
+    PF.guardar(F, ahora)
+    tocados = [j for j in juegos if json.dumps(j.get("pin_t")) != antes[j["id"]]]
+    print(f"Pinnacle: {n_dia} juegos con precio más nuevo, {len(tocados)} recalculados; créditos de confirmación hoy: {F['gastado']}")
+    for j in juegos:   # con los precios de ahora, ¿sigue (o aparece) el Pick verde?
+        if PF._por_empezar(j, ahora):
+            PF.repasar_pick(j)
     doc["tb_rapido"] = ahora.astimezone().isoformat(timespec="minutes")
     with open(JA, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
-    print("TriunfoBet:", n, "juegos con cuota;", n_mejor, "donde paga más que las otras casas")
+    print("TriunfoBet:", n, "juegos con cuota;", len(con_tb), "donde paga más que las otras casas")
     try:   # Pick (verde) con su aviso
         A.picks_historial(juegos, ahora)
     except Exception as e:  # noqa: BLE001

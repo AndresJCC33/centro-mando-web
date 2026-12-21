@@ -362,6 +362,7 @@ def correr(ventana=None):
                 if p0 is not None and m["t0"] != m["t"]:
                     l["p_apertura"] = p0
                     l["mov"] = round(l["p"] - p0, 4)
+            a["act"] = ahora.astimezone(CARACAS).isoformat(timespec="minutes")   # 21-dic: hora de este precio (pin_fresco.py)
             a["desde"] = datetime.fromisoformat(m["t0"]).astimezone(CARACAS).isoformat(timespec="minutes")
             partidos.append(a)
             for l in a["lados"]:
@@ -408,7 +409,8 @@ def correr(ventana=None):
         json.dump({"picks": lista}, f, ensure_ascii=False, indent=0)
     if creditos is None:
         creditos = leer(SALIDA, {}).get("creditos_restantes")
-    doc = dict(generado=ahora.astimezone(CARACAS).isoformat(timespec="minutes"), ventaja=VENTAJA, prob_min=PROB_MIN,
+    completa = ahora.astimezone(CARACAS).isoformat(timespec="minutes") if ventana is None else leer(SALIDA, {}).get("completa")
+    doc = dict(completa=completa, generado=ahora.astimezone(CARACAS).isoformat(timespec="minutes"), ventaja=VENTAJA, prob_min=PROB_MIN,
                creditos_restantes=creditos, avisos=avisos, ligas=ligas, picks=lista[:400])
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))

@@ -23,6 +23,9 @@ jobs:
       - name: Cuotas de TriunfoBet contra el precio justo y avisos
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: python herramientas/tb_rapido.py
       - name: Reparto de DraftKings (dinero y boletos)
         continue-on-error: true
@@ -30,6 +33,9 @@ jobs:
       - name: Publicar si cambió (si otra corrida publicó antes, se rehace sobre lo nuevo)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: |
           git config user.name "centro-mando-bot"
           git config user.email "actions@users.noreply.github.com"

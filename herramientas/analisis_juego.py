@@ -172,7 +172,9 @@ def es_pick(o, dep):
     Los totales de NHL de otras casas no se comparan (a veces son a 60 minutos y Pinnacle cuenta la prórroga)."""
     m = (o.get("meta") or {}).get("m")
     return bool(o.get("mercado_ok") and VALOR_MIN <= o["ev"] <= VALOR_MAX and o["cuota"] < C_PICK_MAX
-                and not o.get("freno_baja") and not (dep == "NHL" and m == "tot") and dep not in EN_PRUEBA)
+                and not o.get("freno_baja") and not (dep == "NHL" and m == "tot") and dep not in EN_PRUEBA
+                # 21-dic: una cuota de TriunfoBet solo vale contra un precio de Pinnacle recién confirmado (pin_fresco.py)
+                and not (o.get("tb") and o.get("conf") is False))
 
 
 def lado_precio(p, nombre):
@@ -1397,6 +1399,8 @@ def _razon(m, apostar, futbol=False, dep=None):
         return "más de 15 % de valor casi siempre es un dato malo: no se apuesta"
     if m.get("freno_baja"):
         return f"baja clave en ese lado ({m['freno_baja']}): no se apuesta"
+    if m.get("tb") and m.get("conf") is False:
+        return "TriunfoBet paga por encima, pero falta confirmarlo con el precio de Pinnacle de ahora"
     if m["cuota"] > 4.0:
         return "cuota de más de 4.00: va como Batacazo, solo informativo"
     if m["cuota"] >= C_PICK_MAX:
@@ -2086,9 +2090,29 @@ def correr():
         # 19-dic (revisión de umbrales): TriunfoBet es una casa más en la lista de valor. Si paga más que la mejor de las
         # otras en la misma apuesta, la opción pasa a ser la suya y se vuelve a ver si el juego tiene Pick (verde).
         n_tb = 0
-        for j in juegos:
-            if not TB.a_valor(j):
-                continue
+        con_tb = [j for j in juegos if TB.a_valor(j)]
+        # 21-dic (auditoría): antes de dar un pick de TriunfoBet se confirma con el precio de Pinnacle de este momento
+        try:
+            import pin_fresco as PF
+            F_ = PF.cargar()
+            idx_ = PF.Indice(F_, pr)
+            for j in juegos:
+                x_ = idx_.crudo(j) if not j.get("en_juego") else None
+                if x_ and x_.get("act"):
+                    j["pin_t"] = {q: x_["act"] for q in ("ml", "hcp", "tot")}
+            n_f = PF.poner_al_dia(juegos, ahora, idx_)
+            if n_f:
+                TB.anotar(juegos, doc_tb, _pre)
+                con_tb = [j for j in juegos if TB.a_valor(j)]
+            nuevos_ = PF.confirmar(juegos, doc_tb, ahora, idx_, F_)
+            PF.guardar(F_, ahora)
+            for j in juegos:
+                if PF._por_empezar(j, ahora):
+                    PF.repasar_pick(j)
+            print("Pinnacle fresco:", n_f, "juegos al día,", len(nuevos_), "confirmados; créditos hoy", F_["gastado"])
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"Pinnacle fresco: {type(e).__name__}")
+        for j in con_tb:
             n_tb += 1
             V, dep = j["valor"], j.get("deporte")
             pick = next((o for o in V if es_pick(o, dep)), None)

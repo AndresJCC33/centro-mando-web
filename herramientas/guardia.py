@@ -62,6 +62,30 @@ def revisar(ahora=None):
             print(f"{wf}: {type(e).__name__} {e}", flush=True)
 
 
+CIERRE_MIN, COMPLETA_MIN = 85, 175
+
+
+def revisar_precios(ahora=None):
+    """21-dic (auditoría): el precio de Pinnacle se quedaba hasta 3 horas viejo porque GitHub se salta los horarios de cierre.
+    De día, si pasan 85 minutos sin corrida de precios, se lanza una: completa si la última completa tiene 3 horas o más;
+    si no, de cierre (solo las ligas con partidos en la próxima hora y media, pocos créditos)."""
+    ahora = ahora or datetime.now(timezone.utc)
+    if ahora.hour not in HORAS_MOTORES:
+        return
+    try:
+        activo, ult = _ultimo("precios.yml", REPO, TOKEN)
+        if activo or (ult and (ahora - ult).total_seconds() / 60 < CIERRE_MIN):
+            return
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{REPO}/main/datos/precios.json", timeout=30) as r:
+            comp = json.loads(r.read()).get("completa")
+        m = (ahora - datetime.fromisoformat(comp)).total_seconds() / 60 if comp else 1e9
+        modo = "" if m >= COMPLETA_MIN - 20 else "cierre"
+        api("actions/workflows/precios.yml/dispatches", {"ref": "main", "inputs": {"modo": modo}})
+        print(f"{ahora:%H:%M} UTC · precios.yml: {modo or 'completa'} lanzada", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"precios: {type(e).__name__} {e}", flush=True)
+
+
 def _ultimo(wf, repo, token):
     runs = api(f"actions/workflows/{wf}/runs?per_page=5", repo=repo, token=token).get("workflow_runs", [])
     activo = any(r["status"] in ("queued", "in_progress", "pending", "waiting", "requested") for r in runs)
@@ -112,6 +136,7 @@ def main():
     t0 = time.time()
     while time.time() - t0 < DURACION_MIN * 60:
         revisar()
+        revisar_precios()
         revisar_privado()
         time.sleep(CADA_MIN * 60)
     try:

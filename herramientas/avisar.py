@@ -170,6 +170,8 @@ def jugable_tb(h):
     if h.get("casa") == "TriunfoBet":
         return True
     tb = h.get("tb") or {}
+    if tb.get("conf") is False:   # 21-dic: contra un precio de Pinnacle viejo no se sabe si hay valor
+        return False
     return tb.get("cmp") == "=" and tb.get("misma_linea", True) and tb.get("ev") is not None and tb["ev"] >= 0.03
 
 

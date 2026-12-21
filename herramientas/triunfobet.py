@@ -429,6 +429,7 @@ def a_valor(j):
         if x.get("tb") and x.get("otra"):   # corrida anterior: vuelve la mejor de las otras casas antes de comparar
             x.update(x.pop("otra"))
             x.pop("tb", None)
+            x.pop("conf", None)
         me = x.get("meta") or {}
         if not x.get("mercado_ok") or x.get("p") is None or not x.get("cuota"):
             continue

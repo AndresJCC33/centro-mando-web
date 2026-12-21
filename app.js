@@ -951,6 +951,7 @@
     return b;
   };
   const pct0 = (p) => `${Math.round(p * 100)} %`;
+  const pct1 = (p) => `${(p * 100).toFixed(1).replace('.', ',')} %`;
   const barraApilada = (partes, alto = 34) => {
     const b = el('div', 'an-apilada');
     b.style.height = alto + 'px';
@@ -1309,7 +1310,7 @@
   const valorTB = (o) => (o.ev == null ? '—' : `${['≥', '≤', '≈'].includes(o.cmp) ? o.cmp + ' ' : ''}${F.pcts(o.ev)}`);
   const tbSirve = (o) => o.ev != null && o.ev >= 0.03 && o.cmp !== '≤';
   // 19-dic (Andrés): TriunfoBet es la casa principal; un pick se juega si la mejor cuota es la suya o si allá da 3 % o más
-  const jugableTB = (casa, o) => casa === 'TriunfoBet' || !!(o && o.cmp === '=' && o.misma_linea !== false && o.ev != null && o.ev >= 0.03);
+  const jugableTB = (casa, o, yaTB) => casa === 'TriunfoBet' || !!(o && (yaTB || o.conf !== false) && o.cmp === '=' && o.misma_linea !== false && o.ev != null && o.ev >= 0.03);
   const marcaRef = (c, jug) => {
     if (jug) return;
     c.classList.add('pk-ref');
@@ -1942,7 +1943,7 @@
     // 19-dic: la etiqueta dice dónde está en Picks: el pick (TriunfoBet), «Otras casas» (informativo) o «Se cayó»
     else if (enPD) {
       const cayo = enPD.estado === 'retirado';
-      const tbOk = jugableTB(enPD.casa, enPD.tb || tbDe(g, enPD.meta));
+      const tbOk = jugableTB(enPD.casa, enPD.tb || tbDe(g, enPD.meta), enPD.en_tb);
       s.append(el('span', 'an-chip ' + (cayo ? 'an-cayo' : tbOk ? 'si an-' + enPD.cat : 'an-otras'),
         cayo ? `Se cayó · era ${nomPD}` : tbOk ? `${nomPD} · ${F.pcts(enPD.ev)}` : `Otras casas · ${F.pcts(enPD.ev)}`));
     } else if (g.mejor || !g.tb) {
@@ -2622,6 +2623,61 @@
     const rec = (ys) => `${ys.filter((h) => h.resultado === 'GANADO').length}-${ys.filter((h) => h.resultado === 'PERDIDO').length}`;
     caja.append(el('p', 'nota', `1 u en cada Pick CTF y Dorado, los mismos del récord de abajo (también los que se cayeron, con o sin aviso). Hasta el 7-dic, sin avisos: ${antes.length} picks, ${rec(antes)}, ${F.u(us(antes))} u · desde el 8-dic, con avisos: ${desde.length} picks, ${rec(desde)}, ${F.u(us(desde))} u.`));
   };
+  // 21-dic (auditoría): ¿la ventaja es de verdad o es suerte? Se compara el valor que mostraba el pick al salir con lo que
+  // valía contra el cierre real de Pinnacle, separado entre TriunfoBet (donde se juega) y las otras casas
+  const CONFIRMA_DESDE = '2026-12-21T20:15';
+  const ventajaReal = (caja) => {
+    const xs = Object.values((PD && PD.hist) || {}).filter((h) => cuentaRend(h) && CAT_FUERTE.has(catDe(h)) && !dobleOro(h) && h.clv != null
+      && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h) && ['GANADO', 'PERDIDO', 'PUSH'].includes(h.resultado));
+    if (xs.length < 10) return;
+    caja.append(el('h3', 'pk-tit', '¿La ventaja es de verdad?'));
+    const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
+    for (const [h, cl] of [['Cuota de', ''], ['Picks', 'n'], ['Al salir', 'n'], ['Al cierre', 'n'], ['Esperado', 'n'], ['Salió', 'n']]) tr0.append(el('th', cl, h));
+    th.append(tr0); t.append(th);
+    const tb = el('tbody');
+    const med = (ys, f) => ys.reduce((a, h) => a + f(h), 0) / ys.length;
+    const calc = (ys) => ({ n: ys.length, ev: med(ys, (h) => (h.primero || h).ev), cl: med(ys, (h) => h.clv), esp: ys.reduce((a, h) => a + h.clv, 0), u: ys.reduce((a, h) => a + (h.unidades || 0), 0) });
+    const fila = (nom, ys, cl = '') => {
+      if (!ys.length) return null;
+      const c = calc(ys);
+      const tr = el('tr', cl);
+      tr.append(el('td', '', nom), el('td', 'n', String(c.n)), el('td', 'n', F.pcts(c.ev)), el('td', 'n ' + signo(c.cl), F.pcts(c.cl)),
+        el('td', 'n', `${F.u(c.esp)} u`), el('td', 'n ' + signo(c.u), `${F.u(c.u)} u`));
+      tb.append(tr);
+      return c;
+    };
+    const esTB = (h) => h.casa === 'TriunfoBet';
+    const O = fila('Otras casas', xs.filter((h) => !esTB(h)));
+    const T = fila('TriunfoBet, antes de confirmar', xs.filter((h) => esTB(h) && h.primero.t < CONFIRMA_DESDE));
+    const N = fila('TriunfoBet, con Pinnacle confirmado', xs.filter((h) => esTB(h) && h.primero.t >= CONFIRMA_DESDE));
+    const Z = fila('Total', xs, 'mh-total');
+    t.append(tb);
+    const cj = el('div', 'caja mh-caja'); cj.append(t); caja.append(cj);
+    const fr = [];
+    if (Z) fr.push(`Lo esperable con esta ventaja eran ${F.u(Z.esp)} u y salieron ${F.u(Z.u)} u: casi toda la diferencia es ${Z.u >= Z.esp ? 'buena suerte' : 'mala suerte'}, y no hay que contar con que se repita.`);
+    if (T && O && T.cl < 0.01 && O.cl > T.cl) fr.push('En TriunfoBet el valor casi desaparecía al cierre: su cuota se comparaba con un precio de Pinnacle de hace horas. Desde el 21-dic en la noche cada pick nuevo de TriunfoBet se confirma con el precio del momento.');
+    fr.forEach((x, i) => caja.append(el('p', i ? 'nota' : 'an-desc-lect', x)));
+    caja.append(notaH('«Al salir»: el valor que mostraba el pick cuando apareció. «Al cierre»: esa misma cuota contra el precio justo de Pinnacle justo antes del juego; es la mejor medida de si hubo ventaja, porque no depende de la suerte de los resultados. «Esperado»: las unidades que daría esa ventaja. Solo entran los picks con precio de Pinnacle en las 3,5 horas antes del juego.'));
+    // lo que cobra TriunfoBet (su margen contra el precio justo de Pinnacle) en los juegos de ahora
+    const M = {};
+    for (const g of (JA && JA.juegos) || []) {
+      if (!g.tb || g.tb.ref !== 'Pinnacle' || g.en_juego) continue;
+      for (const o of g.tb.op || []) {
+        if (o.cmp !== '=' || o.ev == null || !['ml', 'hcp', 'tot'].includes(o.m)) continue;
+        const k = `${g.deporte}|${o.m}`; (M[k] = M[k] || []).push(o.ev);
+      }
+    }
+    const NM = { ml: 'ganador', hcp: 'hándicap', tot: 'total' };
+    const ls = Object.entries(M).filter(([, v]) => v.length >= 6).map(([k, v]) => { const [d, m] = k.split('|'); return [`${d} · ${d === 'Fútbol' && m === 'ml' ? '1X2' : NM[m]}`, -v.reduce((a, x) => a + x, 0) / v.length]; }).sort((a, b) => a[1] - b[1]);
+    if (ls.length) {
+      const d = el('details', 'nota-mas nota-h');
+      d.append(el('summary', '', 'Lo que cobra TriunfoBet hoy, por mercado'));
+      const t2 = el('table', 'mh-tabla');
+      for (const [n, v] of ls) { const tr = el('tr'); tr.append(el('td', '', n), el('td', 'n', pct1(v))); t2.append(tr); }
+      d.append(t2, el('p', '', 'Cuánto menos paga que el precio justo, en promedio. Mientras más bajo, menos tiene que acertar la apuesta para salir a mano.'));
+      caja.append(d);
+    }
+  };
   const cuadroTipos = (caja, picksJug) => {
     picksJug = picksJug.filter(pasaMer);
     const pd = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => cuentaRend(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
@@ -2663,7 +2719,7 @@
     const CAi = (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => !cuentaRend(h) && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h));
     if (CAi.length) filas.push({ ...fila('Informativos que se cayeron', CAi), clave: 'caidos-info', xs: CAi, caidos: true });
     caja.append(el('h3', 'pk-tit', `Por tipo de pick${fMer ? ` · ${MERCADOS.find(([v]) => v === fMer)[1]}` : ''}`));
-    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle al empezar · los Pick CTF y Dorado cuentan todos, también los que se cayeron antes del juego, con o sin aviso (toca Pick CTF para verlos aparte) · los informativos que se cayeron no cuentan · toca cualquier fila para ver sus apuestas.'));
+    caja.append(el('p', 'nota', '1 u por pick a la cuota del aviso · «Cierre»: esa cuota contra el precio justo de Pinnacle justo antes del juego (desde el 21-dic cuenta también lo que se movió después de caerse el pick; antes salía más alto de lo real) · los Pick CTF y Dorado cuentan todos, también los que se cayeron antes del juego, con o sin aviso (toca Pick CTF para verlos aparte) · los informativos que se cayeron no cuentan · toca cualquier fila para ver sus apuestas.'));
     const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Tipo', ''], ['Picks', 'n'], ['Récord', 'n'], ['Unidades', 'n'], ['Rend.', 'n'], ['Cierre', 'n']]) tr0.append(el('th', cl, h));
     th.append(tr0); t.append(th);
@@ -2788,7 +2844,7 @@
       ['Rend.', (o) => (o.pk ? F.pcts(o.u / o.pk) : '—'), (o) => signo(o.u)]];
     const pdJ = juegosRend();
     const conPick = (x) => x.apostar && x.mejor && !pdJ.has(x.id);
-    if (parte === 'picks') { cartera(caja); cuadroTipos(caja, jug.filter(conPick)); cuadroPorDia(caja); return; }
+    if (parte === 'picks') { cartera(caja); ventajaReal(caja); cuadroTipos(caja, jug.filter(conPick)); cuadroPorDia(caja); return; }
     cuadro('Pick por liga', 'Solo el Pick verde (cuota menor a 1.70).', (x) => conPick(x) && pasaMer(x), colsPicks);
     cuadro('Favorito acertado por liga', 'Juegos sin pick · entre paréntesis, en cuántos hubo dato.', (x) => !conPick(x), colsAciertos);
     cuadro('Todos los juegos', '', () => true, [...colsAciertos, ['Picks', (o) => (o.pk ? `${o.g}-${o.p}` : '—')], ['Unid.', (o) => (o.pk ? F.u(o.u) : '—'), (o) => (o.pk ? signo(o.u) : '')]]);
@@ -3248,7 +3304,7 @@
     if (x.tipo !== 'jugador') {
       const o = x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta);
       c.append(x.casa === 'TriunfoBet' ? lineaTBpropia(x.deporte) : lineaTB(o));
-      if (['dale', 'oro'].includes(x.cat)) marcaRef(c, jugableTB(x.casa, o));
+      if (['dale', 'oro'].includes(x.cat)) marcaRef(c, jugableTB(x.casa, o, x.en_tb));
     }
     c.append(el('p', 'pk-espera', esperado(x.p)));
     const shp = x.dk && x.dk.sharp;
@@ -3305,7 +3361,7 @@
     // un juego va en una sola sección: Dorado > CTF > Pick > Batacazo (los props van aparte)
     // 19-dic (Andrés): solo se muestran los Dorado, CTF y Pick que se juegan en TriunfoBet; los de otras casas se quitan
     const gj = (id) => (JA && JA.juegos || []).find((g) => g.id === id);
-    const enTB = (x) => jugableTB(x.casa, x.tb || tbDe(gj(x.juego), x.meta));
+    const enTB = (x) => jugableTB(x.casa, x.tb || tbDe(gj(x.juego), x.meta), x.en_tb);
     const oro = vivos.filter((x) => x.cat === 'oro' && enTB(x)).sort(porHora);
     const oroJ = new Set(oro.map((x) => x.juego));
     const verdesJ = new Set(verdes.map((g) => g.id));
@@ -3520,7 +3576,7 @@
     const nombre = dep === 'Todos' ? '' : ` de ${dep}`;
     // 19-dic: cuántos se juegan en TriunfoBet (la casa de Andrés); los demás son referencia
     const gj = (id) => (JA && JA.juegos || []).find((g) => g.id === id);
-    const enTB = [...oro, ...dale].filter((x) => diaDe(x) === dia && jugableTB(x.casa, x.tb || tbDe(gj(x.juego), x.meta))).length
+    const enTB = [...oro, ...dale].filter((x) => diaDe(x) === dia && jugableTB(x.casa, x.tb || tbDe(gj(x.juego), x.meta), x.en_tb)).length
       + verdes.filter((g) => diaDe(g) === dia && jugableTB(g.mejor.casa, tbDe(g, g.mejor.meta))).length;
     $('#titular').textContent = tot(c) ? `${dia === h ? 'Hoy' : 'Mañana'}: ${enTB} pick${enTB === 1 ? '' : 's'} en TriunfoBet${nombre}` : `Hoy no hay picks por jugar${nombre}`;
     for (const [k, t, dest] of [['oro', 'Dorado', '#pk-oro'], ['dale', 'Pick CTF', '#pk-dale'], ['pick', 'Pick', '#pk-ahora']]) {
