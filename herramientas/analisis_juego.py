@@ -36,6 +36,9 @@ import rachas  # noqa: E402
 from eeuu import nfl_motor, nfl_qb, nfl_series, nombres  # noqa: E402
 
 SALIDA = os.path.join(DATOS, "juegos_analisis.json")
+# 21-dic: cuánto puede seguir en juego un partido después de empezar (para mostrar los de ayer pasada la medianoche)
+DURA_JUEGO = {"NBA": timedelta(hours=3), "NCAAB": timedelta(hours=2.75), "NHL": timedelta(hours=3.25), "NFL": timedelta(hours=4),
+              "NCAAF": timedelta(hours=4), "LVBP": timedelta(hours=4), "F": timedelta(hours=2.5)}
 # 5-dic-2026, auditoría con backtest: ningún motor le gana al cierre de Pinnacle. En fútbol (47.584 partidos 2020-2026,
 # sin mirar el futuro) el peso óptimo del motor fue 0 en las 6 temporadas y el 20 % empeoraba 24 de 25 ligas; en NCAAB en
 # vivo, igual. El motor queda como opinión en la tarjeta; el precio justo es el de Pinnacle sin margen.
@@ -2033,7 +2036,7 @@ def correr():
     for g in previo:
         # 21-dic (Andrés): pasada la medianoche también se conservan los de ayer que empezaron hace menos de 8 h (en juego)
         ini = datetime.fromisoformat(g["inicio"]) if len(g["inicio"]) > 10 else None
-        if g["id"] not in ids and ini and ini <= ahora and (g["inicio"][:10] in dias or ahora - ini <= timedelta(hours=8)):
+        if g["id"] not in ids and ini and ini <= ahora and (g["inicio"][:10] in dias or ahora - ini <= DURA_JUEGO.get(g["id"].split("|")[0], timedelta(hours=3.5))):
             g["en_juego"] = True
             juegos.append(g)
             ids.add(g["id"])

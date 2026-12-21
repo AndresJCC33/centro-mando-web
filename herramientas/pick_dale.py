@@ -330,7 +330,8 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
         if not o:
             return f"TriunfoBet ya no ofrece «{h['apuesta']}»"
         if o.get("ev") is not None and o["ev"] < EV_MIN:
-            return f"TriunfoBet paga {o['cuota']:.2f} y el valor según el motor quedó en {o['ev']:+.1%} (pide 3 %)"
+            ref = "el motor" if g.get("deporte") == "LVBP" else "Pinnacle"   # 21-dic: fuera de la LVBP el precio justo es el de Pinnacle
+            return f"TriunfoBet paga {o['cuota']:.2f} y el valor contra {ref} quedó en {o['ev']:+.1%} (pide 3 %)"
         return "la cuota de TriunfoBet salió del rango de 1.70 a 4.00 o el valor pasó de 15 %"
     o = next((o for o in g.get("valor") or [] if o.get("apuesta") == h["apuesta"]), None)
     if not o:

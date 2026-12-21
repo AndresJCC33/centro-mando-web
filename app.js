@@ -1721,7 +1721,17 @@
       caja.append(d);
     }
     // cada día uno debajo del otro (hoy primero) y, dentro del día, por liga; las ligas con algo para apostar van arriba
-    for (const [dia, todosDia] of porDia(xs)) {
+    // 21-dic (Andrés): pasada la medianoche, los de ayer que siguen en juego van arriba, a la vista
+    const deAyer = xs.filter((g) => g.en_juego && diaDe(g) < hoy()).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
+    if (deAyer.length) {
+      const cab = el('h2', 'an-dia');
+      cab.append(el('span', '', 'En juego · de ayer'), el('span', 'an-dia-n', `${deAyer.length} todavía jugando`));
+      caja.append(cab);
+      const grupo = el('section', 'an-grupo');
+      for (const g of deAyer) grupo.append(filaJuego(g));
+      caja.append(grupo);
+    }
+    for (const [dia, todosDia] of porDia(xs.filter((g) => !deAyer.includes(g)))) {
       // los que ya empezaron o terminaron van aparte, abajo y plegados: arriba solo lo que se puede apostar
       const delDia = todosDia.filter((g) => !yaEmpezoG(g));
       const jugadosDia = todosDia.filter((g) => yaEmpezoG(g));
