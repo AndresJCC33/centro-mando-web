@@ -472,7 +472,7 @@
 "partido": "Washington Capitals @ Toronto Maple Leafs",
 "k_local": "TOR",
 "k_visita": "WSH",
-"p_motor": 0.3497,
+"p_motor": 0.3482,
 "p_mercado": 0.4197,
 "p_final": 0.4197,
 "pts_local": 2.8,
@@ -487,7 +487,7 @@
 "partido": "St Louis Blues @ Florida Panthers",
 "k_local": "FLA",
 "k_visita": "STL",
-"p_motor": 0.5678,
+"p_motor": 0.5662,
 "p_mercado": 0.6469,
 "p_final": 0.6469,
 "pts_local": 3.2,
@@ -502,7 +502,7 @@
 "partido": "Utah Mammoth @ Vancouver Canucks",
 "k_local": "VAN",
 "k_visita": "UTA",
-"p_motor": 0.2376,
+"p_motor": 0.2373,
 "p_mercado": 0.2809,
 "p_final": 0.2809,
 "pts_local": 2.5,
@@ -517,7 +517,7 @@
 "partido": "Carolina Hurricanes @ Vegas Golden Knights",
 "k_local": "VGK",
 "k_visita": "CAR",
-"p_motor": 0.3026,
+"p_motor": 0.3019,
 "p_mercado": 0.4023,
 "p_final": 0.4023,
 "pts_local": 2.7,
@@ -847,10 +847,10 @@
 "partido": "Columbus Blue Jackets @ Philadelphia Flyers",
 "k_local": "PHI",
 "k_visita": "CBJ",
-"p_motor": 0.5104,
+"p_motor": 0.5173,
 "p_mercado": 0.4947,
 "p_final": 0.4947,
-"pts_local": 2.8,
+"pts_local": 2.9,
 "pts_visita": 2.7,
 "marcador": null,
 "gano_local": null
@@ -1047,8 +1047,8 @@
 "p_final": 0.2711,
 "pts_local": 2.3,
 "pts_visita": 3.2,
-"marcador": null,
-"gano_local": null
+"marcador": "2-5",
+"gano_local": false
 },
 {
 "id": "NHL|BOS|PHI|2026-12-20",
@@ -1062,8 +1062,8 @@
 "p_final": 0.4947,
 "pts_local": 3.1,
 "pts_visita": 2.7,
-"marcador": null,
-"gano_local": null
+"marcador": "1-4",
+"gano_local": false
 },
 {
 "id": "NHL|NJD|NSH|2026-12-20",
@@ -1077,8 +1077,8 @@
 "p_final": 0.5831,
 "pts_local": 3.5,
 "pts_visita": 2.8,
-"marcador": null,
-"gano_local": null
+"marcador": "2-3",
+"gano_local": false
 },
 {
 "id": "NHL|NYI|NYR|2026-12-20",
@@ -1092,8 +1092,8 @@
 "p_final": 0.5027,
 "pts_local": 2.9,
 "pts_visita": 2.7,
-"marcador": null,
-"gano_local": null
+"marcador": "4-3",
+"gano_local": true
 },
 {
 "id": "NHL|COL|SEA|2026-12-20",
@@ -1107,8 +1107,8 @@
 "p_final": 0.778,
 "pts_local": 3.9,
 "pts_visita": 2.6,
-"marcador": null,
-"gano_local": null
+"marcador": "5-4",
+"gano_local": true
 },
 {
 "id": "NCAAB|52|248|2026-12-20",
@@ -1377,8 +1377,8 @@
 "p_final": 0.4947,
 "pts_local": 2.6,
 "pts_visita": 3.0,
-"marcador": null,
-"gano_local": null
+"marcador": "4-1",
+"gano_local": true
 },
 {
 "id": "NHL|BUF|LAK|2026-12-20",
@@ -1392,8 +1392,8 @@
 "p_final": 0.5876,
 "pts_local": 3.3,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "5-2",
+"gano_local": true
 },
 {
 "id": "NHL|EDM|ANA|2026-12-20",
@@ -1407,8 +1407,8 @@
 "p_final": 0.5564,
 "pts_local": 3.3,
 "pts_visita": 2.8,
-"marcador": null,
-"gano_local": null
+"marcador": "3-2",
+"gano_local": true
 },
 {
 "id": "NCAAB|103|2441|2026-12-20",
