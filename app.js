@@ -1396,33 +1396,57 @@
     s.append(el('p', 'nota', 'El cansancio pesa sobre todo en NBA y NHL (segundo de dos días seguidos, 3 juegos en 4 noches). Las casas ya lo descuentan en buena parte: es contexto.'));
     return s;
   };
+  const PM_MIN = 5000;   // 21-dic: con menos de US$5.000 negociados el precio de Polymarket todavía no dice mucho
+  const usd = (x) => 'US$' + miles(x);
   const bloqueKalshi = (g) => {
-    const k = g.kalshi;
-    if (!k || !k.p) return null;
+    const k = g.kalshi && g.kalshi.p ? g.kalshi : null;
+    const pm = g.poly && g.poly.p ? g.poly : null;
+    if (!k && !pm) return null;
     const sec = el('section', 'an-bloque an-ks');
-    sec.append(el('h4', '', 'Dinero en Kalshi'));
+    sec.append(el('h4', '', k && pm ? 'Mercados de predicción · Kalshi y Polymarket' : k ? 'Dinero en Kalshi' : 'Dinero en Polymarket'));
     const cifras = el('dl', 'an-ks-cifras');
-    for (const [t, v] of [['Contratos negociados', miles(k.vol)], ['En las últimas 24 h', miles(k.vol24)], ['Abiertos ahora', miles(k.oi)]]) {
-      const d = el('div', ''); d.append(el('dt', '', t), el('dd', '', v)); cifras.append(d);
-    }
+    const fil = [];
+    if (k) fil.push(['Kalshi · contratos negociados', miles(k.vol)], ['Kalshi · últimas 24 h', miles(k.vol24)]);
+    if (pm) fil.push(['Polymarket · dinero negociado', usd(pm.vol)], ['Polymarket · últimas 24 h', usd(pm.vol24)]);
+    for (const [t, v] of fil) { const d = el('div', ''); d.append(el('dt', '', t), el('dd', '', v)); cifras.append(d); }
     sec.append(cifras);
     const pin = (g.fuentes || []).find((f) => f.n.startsWith('Mercado') && f.n !== 'Mercado (TriunfoBet)' && f.n !== 'Mercado (≈ por hándicap)');
     const pp = pin ? (pin.p.length === 3 ? pin.p : [pin.p[0], 1 - pin.p[0]]) : null;
-    const nombres = k.p.length === 3 ? [g.local, 'Empate', g.visita] : [g.local, g.visita];
+    const n3 = (k || pm).p.length === 3;
+    const nombres = n3 ? [g.local, 'Empate', g.visita] : [g.local, g.visita];
     const t = el('table', 'pj-tabla an-ks-t');
     const th = el('tr', '');
-    for (const [h, cl] of [['', ''], ['Kalshi', 'n'], ['Hace un día', 'n'], ['Pinnacle', 'n']]) th.append(el('th', cl, h));
+    const cols = [['', '']];
+    if (k) cols.push(['Kalshi', 'n']);
+    if (pm) cols.push(['Polymarket', 'n']);
+    cols.push(['Pinnacle', 'n']);
+    for (const [h, cl] of cols) th.append(el('th', cl, h));
     t.append(th);
-    k.p.forEach((p, i) => {
-      const tr = el('tr', '');
+    const celda = (p, i) => {
+      if (p == null) return el('td', 'n tenue', '—');
       const dif = pp ? p - pp[i] : null;
-      tr.append(el('td', '', nombres[i]), el('td', 'n' + (dif != null && Math.abs(dif) >= 0.03 ? (dif > 0 ? ' pos' : ' neg') : ''), pct0(p)),
-        el('td', 'n tenue', k.p_dia ? pct0(k.p_dia[i]) : '—'), el('td', 'n tenue', pp ? pct0(pp[i]) : '—'));
+      return el('td', 'n' + (dif != null && Math.abs(dif) >= 0.03 ? (dif > 0 ? ' pos' : ' neg') : ''), pct0(p));
+    };
+    nombres.forEach((nm, i) => {
+      const tr = el('tr', '');
+      tr.append(el('td', '', nm));
+      if (k) tr.append(celda(k.p.length === nombres.length ? k.p[i] : null, i));
+      if (pm) tr.append(celda(pm.p.length === nombres.length ? pm.p[i] : null, i));
+      tr.append(el('td', 'n tenue', pp ? pct0(pp[i]) : '—'));
       t.append(tr);
     });
     sec.append(t);
-    if (k.vol < KS_MIN) sec.append(el('p', 'nota', `Casi no se ha negociado (menos de ${miles(KS_MIN)} contratos): ese precio todavía no dice mucho.`));
-    sec.append(el('p', 'nota', 'Kalshi es un mercado de predicción regulado en EE. UU.: cada contrato paga US$1 si acierta y su precio es la probabilidad que le da esa gente. Es otro público y antes del juego mueve poco dinero: sirve de contexto, no cambia ningún pick.'));
+    // lectura: si los dos mercados de predicción coinciden en apartarse de Pinnacle hacia el mismo lado
+    if (k && pm && pp && k.p.length === pm.p.length && k.vol >= KS_MIN && pm.vol >= PM_MIN) {
+      nombres.forEach((nm, i) => {
+        const a = k.p[i] - pp[i], b = pm.p[i] - pp[i];
+        if (Math.abs(a) >= 0.03 && Math.abs(b) >= 0.03 && Math.sign(a) === Math.sign(b))
+          sec.append(el('p', 'an-desc-lect', `Kalshi y Polymarket le dan ${a > 0 ? 'más' : 'menos'} a ${nm} que Pinnacle (${pct0(k.p[i])} y ${pct0(pm.p[i])} contra ${pct0(pp[i])}).`));
+      });
+    }
+    if (k && k.vol < KS_MIN) sec.append(el('p', 'nota', `Kalshi casi no se ha negociado (menos de ${miles(KS_MIN)} contratos): ese precio todavía no dice mucho.`));
+    if (pm && pm.vol < PM_MIN) sec.append(el('p', 'nota', `Polymarket casi no se ha negociado (menos de ${usd(PM_MIN)}): ese precio todavía no dice mucho.`));
+    sec.append(el('p', 'nota', 'Kalshi y Polymarket son mercados de predicción: cada contrato paga US$1 si acierta y su precio es la probabilidad que le da esa gente. En verde o rojo, cuando se apartan 3 puntos o más de Pinnacle. Es otro público: sirve de contexto, no cambia ningún pick.'));
     return sec;
   };
   // 19-dic: cuando la casa que más paga es TriunfoBet, la cuota de la tarjeta ya es la de allá
@@ -1564,7 +1588,17 @@
         ? [[k[0], C_LOC, pct0(k[0])], [k[1], C_EMP, `E ${pct0(k[1])}`], [k[2], C_VIS, pct0(k[2])]]
         : [[k[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(k[0])}`], [k[1], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(k[1])}`]], 24));
       q.append(fila);
-      quien.push(['Kalshi', 'mercado de predicción de EE. UU. con dinero real (en «Dinero en Kalshi», cuánto se negoció)']);
+      quien.push(['Kalshi', 'mercado de predicción de EE. UU. con dinero real (abajo, cuánto se negoció)']);
+    }
+    if (g.poly && g.poly.p && g.poly.vol >= PM_MIN) {   // 21-dic: Polymarket, igual que Kalshi: referencia aparte
+      const k = g.poly.p;
+      const fila = el('div', 'an-fila an-ks-fila');
+      fila.append(el('span', 'an-et', 'Polymarket'));
+      fila.append(barraApilada(k.length === 3
+        ? [[k[0], C_LOC, pct0(k[0])], [k[1], C_EMP, `E ${pct0(k[1])}`], [k[2], C_VIS, pct0(k[2])]]
+        : [[k[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(k[0])}`], [k[1], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(k[1])}`]], 24));
+      q.append(fila);
+      quien.push(['Polymarket', 'otro mercado de predicción con dinero real (abajo, cuánto se negoció)']);
     }
     if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
     if (quien.length) {

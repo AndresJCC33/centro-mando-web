@@ -96,6 +96,9 @@ def foto(g, t, mk=None):
     ks = g.get("kalshi") or {}
     if ks.get("p"):   # 19-dic: precio de Kalshi y contratos negociados antes del juego (para medir si anticipa el cierre)
         s["ks"], s["ksv"] = ks["p"], ks.get("vol")
+    po = g.get("poly") or {}
+    if po.get("p"):   # 21-dic: lo mismo para Polymarket (volumen en dólares)
+        s["po"], s["pov"] = po["p"], po.get("vol")
     if not g.get("tres"):
         if g.get("marcador"):
             s["marc"] = g["marcador"]
