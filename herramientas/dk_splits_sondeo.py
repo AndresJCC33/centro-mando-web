@@ -1,13 +1,11 @@
-import re, urllib.request, html as H
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
-def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read().decode("utf-8", "ignore")
-h = get("https://dknetwork.draftkings.com/draftkings-sportsbook-betting-splits/")
-print(sorted(set(re.findall(r'tb_eg=(\d+)&(?:amp;)?itm_content=([A-Za-z0-9%+ ._-]+)', h))))
-print(sorted(set(re.findall(r'data-value="(\d+)"[^>]*>\s*([^<]{2,40})<', h)))[:60])
-for m in re.finditer(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)</option>', h): print("OPTION", m.group(1)[:80], "|", m.group(2).strip())
-for eg in ("42648", "92483", "84240", "4", "40253", "88670561"):
-    try:
-        x = get(f"https://dknetwork.draftkings.com/draftkings-sportsbook-betting-splits/?tb_eg={eg}&tb_edate=n7days&tb_emt=0")
-        t = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " | ", x)))
-        i = t.find("% Bets"); print("EG", eg, t[i:i+300])
-    except Exception as e: print("EG", eg, e)
+import json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dk_splits as D
+D.main()
+d = json.load(open(D.SALIDA))
+for k, v in list(d["juegos"].items())[:4]:
+    print(k, json.dumps(v, ensure_ascii=False)[:700])
+h = D.get(D.URL + "?tb_eg=42648&tb_edate=n7days&tb_emt=0")
+js = D.leer_pagina(h); print("NBA página 1:", len(js), [ (j["visita"], j["local"], j["inicio"]) for j in js[:6]])
+nba = [g for g in json.load(open(os.path.join(D.DATOS, "juegos_analisis.json")))["juegos"] if g["deporte"] == "NBA"]
+print("NBA nuestros:", [(g["id"], g["local"], g["visita"], g["inicio"]) for g in nba[:6]])
