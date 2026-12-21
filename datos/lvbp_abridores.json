@@ -306,7 +306,7 @@
   "local": "Tigres de Aragua",
   "visita": "Leones del Caracas",
   "tb_ultima": {
-   "t": "2026-12-21T17:26-04:00",
+   "t": "2026-12-21T17:38-04:00",
    "ml": [
     1.952,
     null,
@@ -327,7 +327,7 @@
   "local": "Navegantes del Magallanes",
   "visita": "Aguilas del Zulia",
   "tb_ultima": {
-   "t": "2026-12-21T17:26-04:00",
+   "t": "2026-12-21T17:38-04:00",
    "ml": [
     1.833,
     null,
@@ -423,7 +423,7 @@
   "local": "Cardenales de Lara",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
-   "t": "2026-12-21T17:26-04:00",
+   "t": "2026-12-21T17:38-04:00",
    "ml": [
     1.571,
     null,
@@ -519,7 +519,82 @@
   "local": "Tiburones de La Guaira",
   "visita": "Caribes de Anzoategui",
   "tb_ultima": {
-   "t": "2026-12-21T17:26-04:00",
+   "t": "2026-12-21T17:38-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Juniel Querecuto",
+     "Daniel Montano",
+     "Sebastián Rivero",
+     "Carlos Tocci",
+     "Maximo Acosta"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jurickson Profar",
+     "Alcides Escobar",
+     "Luis Lara"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Diego Velasquez",
+     "Gabriel Gonzalez",
+     "Hernán Pérez",
+     "Omar Alfonzo",
+     "Balbino Fuenmayor",
+     "Romer Cuadrado",
+     "Herlis Rodriguez",
+     "Jesús Sucre",
+     "Antonio Pinero"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Carlos Mendoza",
+     "Leonel Valera",
+     "José Sánchez"
+    ]
+   },
+   "visto": "2026-12-21T17:48",
+   "tb_al_ver": {
+    "t": "2026-12-21T17:38-04:00",
+    "ml": [
+     1.714,
+     null,
+     2.0
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Nabil Crismatt",
+  "sp_visita": "Oswald Mori",
+  "visto": "2026-12-21T17:48",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-21T17:38-04:00",
    "ml": [
     1.714,
     null,
