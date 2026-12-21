@@ -23,6 +23,7 @@ BASE = "https://gamma-api.polymarket.com"
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 EEUU = {"NBA": "nba", "NHL": "nhl", "NFL": "nfl", "NCAAB": "cbb", "NCAAF": "cfb"}
 FUTBOL_TAG = "100350"   # etiqueta «soccer» de Polymarket: todas sus ligas de fútbol
+ERRORES = []
 SPREAD_MAX = 0.10       # si la oferta y la demanda están más separadas, se usa el último precio negociado
 
 
@@ -138,7 +139,8 @@ def bajar(series, dias=3):
             try:
                 ev = _get(f"{BASE}/events?series_id={s}&closed=false&limit=100&offset={off}"
                           f"&end_date_min={d0}&end_date_max={d1}&order=endDate&ascending=true")
-            except Exception:  # noqa: BLE001
+            except Exception as ex:  # noqa: BLE001
+                ERRORES.append(f"{s}: {type(ex).__name__}: {ex}")
                 break
             for e in ev or []:
                 r = _evento(e)
@@ -190,6 +192,13 @@ def anotar(juegos):
 
 if __name__ == "__main__":
     J = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
+    t0 = time.time()
+    ss = series_de(J)
+    print("series:", len(ss), f"{time.time() - t0:.1f}s")
+    evs = bajar(ss)
+    print("juegos en Polymarket:", len(evs), f"{time.time() - t0:.1f}s", "errores:", len(ERRORES), ERRORES[:5])
+    for e in evs[:8]:
+        print("   ", e["equipos"], e["ini"], {k: round(v, 3) for k, v in e["p"].items()}, round(e["vol"]))
     n = anotar(J)
     import collections
     tot, con = collections.Counter(j["deporte"] for j in J), collections.Counter(j["deporte"] for j in J if j.get("poly"))
