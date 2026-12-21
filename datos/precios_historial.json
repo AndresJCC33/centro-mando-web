@@ -18,12 +18,12 @@
 "ventaja": 0.0314,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-21T11:41-04:00",
-"p_cierre": 0.3884,
-"clv": -0.0251,
+"p_cierre": 0.3854,
+"clv": -0.0326,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-21T16:28-04:00"
+"foto_cierre": "2026-12-21T19:43-04:00"
 },
 {
 "id": "757d17128db67ba3b3eb351149229ff8|Athletic Bilbao",
@@ -45,9 +45,9 @@
 "detectado": "2026-12-18T03:06-04:00",
 "p_cierre": 0.5153,
 "clv": 0.077,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "2-1",
+"unidades": 1.09,
 "foto_cierre": "2026-12-21T15:59-04:00"
 },
 {
@@ -70,9 +70,9 @@
 "detectado": "2026-12-19T07:35-04:00",
 "p_cierre": 0.2722,
 "clv": -0.0065,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-2",
+"unidades": 2.65,
 "foto_cierre": "2026-12-21T15:59-04:00"
 },
 {
@@ -95,9 +95,9 @@
 "detectado": "2026-12-21T14:39-04:00",
 "p_cierre": 0.2526,
 "clv": 0.0053,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "2-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-21T15:59-04:00"
 },
 {
