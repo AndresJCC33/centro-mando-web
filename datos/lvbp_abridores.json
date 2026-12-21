@@ -306,7 +306,84 @@
   "local": "Tigres de Aragua",
   "visita": "Leones del Caracas",
   "tb_ultima": {
-   "t": "2026-12-21T17:38-04:00",
+   "t": "2026-12-21T17:54-04:00",
+   "ml": [
+    1.952,
+    null,
+    1.769
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Lorenzo Cedrola",
+     "Ramón Flores",
+     "David Rodríguez",
+     "Ezequiel Tovar",
+     "Aldrem Corredor",
+     "Leobaldo Piña",
+     "Leobaldo Cabrera",
+     "René Pinto",
+     "Keyber Rodriguez"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Gorkys Hernández",
+     "Jorbit Vivas",
+     "Alberth Martinez",
+     "Jermaine Palacios"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Livan Soto",
+     "Victor Bericoto",
+     "Leandro Cedeño",
+     "Lenyn Sosa",
+     "Josue Briceño",
+     "Gleyber Torres",
+     "Juan Matheus",
+     "Freddy Fermin",
+     "Yonathan Daza"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Wuilfredo Antunez",
+     "Wilfredo Tovar",
+     "Alfredo Duno",
+     "Brainer Bonaci"
+    ]
+   },
+   "visto": "2026-12-21T18:03",
+   "tb_al_ver": {
+    "t": "2026-12-21T17:54-04:00",
+    "ml": [
+     1.952,
+     null,
+     1.769
+    ],
+    "tot": [
+     {
+      "linea": 10.5,
+      "o": 1.769,
+      "u": 1.952
+     }
+    ]
+   }
+  },
+  "sp_local": "Ronnie Williams",
+  "sp_visita": "Wilmer Font",
+  "visto": "2026-12-21T18:03",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-21T17:54-04:00",
    "ml": [
     1.952,
     null,
@@ -327,7 +404,7 @@
   "local": "Navegantes del Magallanes",
   "visita": "Aguilas del Zulia",
   "tb_ultima": {
-   "t": "2026-12-21T17:38-04:00",
+   "t": "2026-12-21T17:54-04:00",
    "ml": [
     1.833,
     null,
@@ -423,7 +500,7 @@
   "local": "Cardenales de Lara",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
-   "t": "2026-12-21T17:38-04:00",
+   "t": "2026-12-21T17:54-04:00",
    "ml": [
     1.571,
     null,
@@ -519,7 +596,7 @@
   "local": "Tiburones de La Guaira",
   "visita": "Caribes de Anzoategui",
   "tb_ultima": {
-   "t": "2026-12-21T17:38-04:00",
+   "t": "2026-12-21T17:54-04:00",
    "ml": [
     1.714,
     null,

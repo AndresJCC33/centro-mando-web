@@ -92,7 +92,7 @@
    "inicio": "2026-12-21T23:00:00Z",
    "sp_local": "Adrian Almeida",
    "sp_visita": "Osmer Morales",
-   "tb_t": "2026-12-21T16:52-04:00",
+   "tb_t": "2026-12-21T17:38-04:00",
    "tb_ml": [
     1.571,
     2.25
@@ -168,7 +168,7 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 961 · MiLB/MLB 117)"
     }
    ],
-   "generado": "2026-12-21T17:04-04:00"
+   "generado": "2026-12-21T17:50-04:00"
   },
   "869887": {
    "game_pk": "869887",
@@ -177,7 +177,7 @@
    "inicio": "2026-12-21T23:00:00Z",
    "sp_local": "Jose Franco",
    "sp_visita": "Ian Kahaloa",
-   "tb_t": "2026-12-21T16:52-04:00",
+   "tb_t": "2026-12-21T17:38-04:00",
    "tb_ml": [
     1.833,
     1.87
@@ -253,7 +253,92 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 118 · MiLB/MLB 0)"
     }
    ],
-   "generado": "2026-12-21T17:04-04:00"
+   "generado": "2026-12-21T17:50-04:00"
+  },
+  "869894": {
+   "game_pk": "869894",
+   "local": "Tiburones de La Guaira",
+   "visita": "Caribes de Anzoategui",
+   "inicio": "2026-12-21T23:00:00Z",
+   "sp_local": "Nabil Crismatt",
+   "sp_visita": "Oswald Mori",
+   "tb_t": "2026-12-21T17:38-04:00",
+   "tb_ml": [
+    1.714,
+    2.0
+   ],
+   "tb_tot": [
+    12.5,
+    1.833,
+    1.87
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.714,
+     "p_final": 0.5730536501590499,
+     "p_mercado": 0.5385029617662898,
+     "p_mezcla": 0.5465724540045973,
+     "ev": -0.01778604362738856,
+     "ev_mezcla": -0.06317481383612022,
+     "filtro": "CONFIANZA SIN EV",
+     "abridor_local": "Nabil Crismatt",
+     "abridor_visit": "Oswald Mori",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 0 · MiLB/MLB 1098)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 285 · MiLB/MLB 0)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.0,
+     "p_final": 0.42694634984095015,
+     "p_mercado": 0.4614970382337103,
+     "p_mezcla": 0.45342754599540275,
+     "ev": -0.1461073003180997,
+     "ev_mezcla": -0.09314490800919456,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Nabil Crismatt",
+     "abridor_visit": "Oswald Mori",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 0 · MiLB/MLB 1098)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 285 · MiLB/MLB 0)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 12.5,
+     "cuota": 1.833,
+     "p_final": 0.38842393895144717,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.41894564060996764,
+     "ev": -0.2880189199019973,
+     "ev_mezcla": -0.23207264076192935,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Nabil Crismatt",
+     "abridor_visit": "Oswald Mori",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 0 · MiLB/MLB 1098)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 285 · MiLB/MLB 0)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 12.5,
+     "cuota": 1.87,
+     "p_final": 0.6115760610485528,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.5810543593900324,
+     "ev": 0.14364723416079372,
+     "ev_mezcla": 0.08657165205936057,
+     "filtro": "PICK CONFIABLE",
+     "abridor_local": "Nabil Crismatt",
+     "abridor_visit": "Oswald Mori",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 0 · MiLB/MLB 1098)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 285 · MiLB/MLB 0)"
+    }
+   ],
+   "generado": "2026-12-21T17:50-04:00"
   }
  }
 }
