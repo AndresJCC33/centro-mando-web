@@ -2106,6 +2106,12 @@ def correr():
         print("Kalshi:", KS.anotar(juegos), "juegos")
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"Kalshi: {type(e).__name__}: {e}")
+    # 21-dic: Polymarket (otro mercado de predicción, API gratis): segunda opinión junto a Kalshi. Solo contexto.
+    try:
+        import polymarket as PM
+        print("Polymarket:", PM.anotar(juegos), "juegos")
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"Polymarket: {type(e).__name__}: {e}")
     try:
         picks = picks_historial(juegos, ahora)
     except Exception as e:  # noqa: BLE001
