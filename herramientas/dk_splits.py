@@ -80,6 +80,8 @@ def leer_pagina(h):
         # encabezado: «A @» «B» (EE. UU.) o «A vs B» (fútbol)
         if toks[i - 2].endswith(" @"):
             visita, local = toks[i - 2][:-2].strip(), toks[i - 1]
+        elif " @ " in toks[i - 1]:   # universitario: «A @ B» en un solo texto
+            visita, local = [x.strip() for x in toks[i - 1].split(" @ ", 1)]
         elif " vs " in toks[i - 1]:
             local, visita = [x.strip() for x in toks[i - 1].split(" vs ", 1)]
         else:
@@ -105,7 +107,7 @@ def leer_pagina(h):
                 continue
             if toks[k].endswith(" @") and k + 2 < len(toks) and FECHA.match(toks[k + 2]):
                 break
-            if " vs " in toks[k] and k + 1 < len(toks) and FECHA.match(toks[k + 1]):
+            if (" vs " in toks[k] or " @ " in toks[k]) and k + 1 < len(toks) and FECHA.match(toks[k + 1]):
                 break
             k += 1
         if j["mercados"]:
@@ -135,7 +137,7 @@ def emparejar(dk, nuestros, dep):
     ini = datetime.fromisoformat(dk["inicio"])
     mejor, puntos = None, 0.0
     for g in nuestros:
-        if g["deporte"] != dep:
+        if g["id"].split("|")[0] != dep:   # «F» para fútbol, como en el id
             continue
         try:
             if abs((datetime.fromisoformat(g["inicio"]) - ini).total_seconds()) > 4 * 3600:
