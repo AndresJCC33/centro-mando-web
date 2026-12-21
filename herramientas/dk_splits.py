@@ -166,13 +166,17 @@ def main():
                 break
             js = leer_pagina(h)
             n_dk += len(js)
+            sin = []
             for j in js:
                 g = emparejar(j, nuestros, dep)
+                if not g:
+                    sin.append(f"{j['visita']} @ {j['local']}")
                 if g:
                     for k in ("mov_linea", "mov_reparto"):
                         if j.get(k):
                             j[k] = _es(j[k])
                     out[g["id"]] = dict(j, liga_dk=liga or dep)
+            print(f"{liga or dep} p{pag}: {len(js)} leídos, {len(js) - len(sin)} unidos" + (f" · sin unir: {', '.join(sin[:6])}" if sin else ""))
             if f"tb_page={pag + 1}" not in h:
                 break
     doc = {"generado": datetime.now(CCS).isoformat(timespec="minutes"), "fuente": "DraftKings Network (betting splits)",
