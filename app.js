@@ -1142,13 +1142,17 @@
   // 21-dic (Andrés): ¿hay sharps? el lado con mucho más % de dinero que de boletos (12 puntos o más), en ganador y hándicap
   // (lado l/v) y en el total (o/u); «contra» = la línea se movió hacia ese lado aunque el público va con el otro
   const sharpDK = (d, total = false) => {
+    // 21-dic (2.ª versión, casi todos salían marcados): solo hándicap y total (en el ganador el favorito siempre junta
+    // más dinero por boleto porque paga poco); sin repartos extremos (0-3 % o 97-100 %: poco volumen todavía); y la
+    // firma clásica: la mayoría del dinero (50 % o más) con la minoría de los boletos (menos de 50 %), 20 puntos o más
     let mejor = null;
-    for (const k of total ? ['total'] : ['ml', 'spread']) {
-      for (const f of (d.mercados || {})[k] || []) {
-        const dif = f[2] - f[3];
-        const lado = k === 'total' ? (/^Over/.test(f[0]) ? 'o' : 'u') : ladoDK(d, f[0]);
-        if (dif >= 12 && lado && (!mejor || dif > mejor.dif)) mejor = { lado, mer: k, sel: f[0], din: f[2], bol: f[3], dif };
-      }
+    const k = total ? 'total' : 'spread';
+    const fs = (d.mercados || {})[k] || [];
+    if (fs.length !== 2 || fs.some((f) => [f[2], f[3]].some((v) => v <= 3 || v >= 97))) return null;
+    for (const f of fs) {
+      const dif = f[2] - f[3];
+      const lado = k === 'total' ? (/^Over/.test(f[0]) ? 'o' : 'u') : ladoDK(d, f[0]);
+      if (dif >= 20 && f[2] >= 50 && f[3] < 50 && lado && (!mejor || dif > mejor.dif)) mejor = { lado, mer: k, sel: f[0], din: f[2], bol: f[3], dif };
     }
     return mejor;
   };
@@ -1163,7 +1167,7 @@
     const caja = el('div', 'dk-sharp' + (shs.length ? '' : ' nada'));
     caja.append(el('b', '', shs.length ? '🔎 Dinero fuerte (posibles sharps)' : 'Sin señal clara de dinero fuerte'));
     for (const x of shs) caja.append(el('p', '', `${MER_DK[x.mer][0].toUpperCase() + MER_DK[x.mer].slice(1)}: ${selDK(x.sel)} — ${x.din} % del dinero con solo ${x.bol} % de los boletos (+${x.dif} puntos).`));
-    if (!shs.length) caja.append(el('p', '', 'Ningún lado tiene 12 puntos o más de dinero que de boletos.'));
+    if (!shs.length) caja.append(el('p', '', 'En el hándicap y el total ningún lado junta la mayoría del dinero con la minoría de los boletos.'));
     s.append(caja);
     const NOMS = { ml: 'Ganador', spread: 'Hándicap', total: 'Total' };
     const tr = (t) => String(t).replace(/^Over /, 'Más de ').replace(/^Under /, 'Menos de ');
@@ -1196,10 +1200,11 @@
       }
       // lectura: el lado con mucho más % de dinero que de boletos
       const [a, b] = filas;
-      const dif = (x) => x[2] - x[3];
-      const fuerte = dif(a) >= dif(b) ? a : b, otro = fuerte === a ? b : a;
-      if (dif(fuerte) >= 12) lecturas.push(`${NOMS[k]}: las apuestas grandes van con ${tr(fuerte[0])} (${fuerte[2]} % del dinero con ${fuerte[3]} % de los boletos); el público, con ${tr(otro[0])} (${otro[3]} % de los boletos).`);
+      const extremo = filas.some((f) => [f[2], f[3]].some((v) => v <= 3 || v >= 97));
+      const sh = k === 'ml' ? null : sharpDK(d, k === 'total');
+      if (sh) { const otro = filas.find((f) => f[0] !== sh.sel); lecturas.push(`${NOMS[k]}: el dinero fuerte va con ${tr(sh.sel)} (${sh.din} % del dinero con ${sh.bol} % de los boletos); el público, con ${tr(otro[0])} (${otro[3]} % de los boletos).`); }
       else if (Math.max(a[3], b[3]) >= 70) { const p = a[3] >= b[3] ? a : b; lecturas.push(`${NOMS[k]}: casi todos van con ${tr(p[0])} (${p[3]} % de los boletos y ${p[2]} % del dinero).`); }
+      if (extremo) lecturas.push(`${NOMS[k]}: reparto extremo (0-3 % o 97-100 %): todavía hay poco volumen, no se lee como señal.`);
     }
     // la línea se movió en contra de lo que apuesta la mayoría (suele indicar apuestas fuertes del otro lado)
     for (const seg of String(d.mov_linea || '').split(' · ')) {
@@ -1264,7 +1269,7 @@
     if (res.childElementCount > 1) s.append(res);
     if (d.mov_linea) s.append(el('p', 'nota', 'Línea en DraftKings: ' + d.mov_linea));
     if (d.mov_reparto) s.append(el('p', 'nota', 'Reparto: ' + d.mov_reparto));
-    s.append(el('p', 'nota', `Cuando un lado tiene bastante más % del dinero que de boletos, ahí van las apuestas grandes. Es contexto: no cambia los picks.${DKS.generado ? ' Datos de las ' + DKS.generado.slice(11, 16) + '.' : ''}`));
+    s.append(el('p', 'nota', `Dinero fuerte: en el hándicap o el total, un lado con la mayoría del dinero (50 % o más) y la minoría de los boletos, con 20 puntos o más de diferencia. En el ganador no se marca: el favorito siempre junta más dinero por boleto. Es contexto: no cambia los picks.${DKS.generado ? ' Datos de las ' + DKS.generado.slice(11, 16) + '.' : ''}`));
     return s;
   };
   const bloqueOtrosMercados = (g) => {

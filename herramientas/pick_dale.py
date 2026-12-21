@@ -395,7 +395,7 @@ def _dk_lado(c):
         fila = next((f for f in filas if ap(f[0]) == ap(eq)), None)
     if not fila:
         return None
-    out = {"boletos": fila[3], "dinero": fila[2]}
+    out = {"boletos": fila[3], "dinero": fila[2], "v": 2}
     sh = _dk_sharp(d, k == "total")
     if sh:   # 21-dic: ¿el dinero fuerte (mucho más % de dinero que de boletos) va con este lado o con el otro?
         mio = ("o" if m.get("lado") == "o" else "u") if k == "total" else m.get("lado")
@@ -404,21 +404,25 @@ def _dk_lado(c):
 
 
 def _dk_sharp(d, total=False):
-    """El lado con más «dinero fuerte» en DraftKings: el que tiene 12 puntos o más de % de dinero que de boletos,
-    mirando ganador y hándicap (o el total). None si no hay."""
+    """Dinero fuerte en DraftKings (21-dic, 2.ª versión): solo hándicap o total (en el ganador el favorito siempre junta
+    más dinero por boleto); sin repartos extremos (0-3 % o 97-100 %: poco volumen); y la firma clásica: la mayoría del
+    dinero (50 % o más) con la minoría de los boletos (menos de 50 %), 20 puntos o más de diferencia. None si no hay."""
     import re as _re
     ap = lambda t: _re.sub(r"[^a-z0-9 ]", "", _re.sub(r"\s[+−-]?\d+(\.\d+)?$", "", str(t)).lower()).split()[-1:]
+    k = "total" if total else "spread"
+    fs = (d.get("mercados") or {}).get(k) or []
+    if len(fs) != 2 or any(v <= 3 or v >= 97 for f in fs for v in (f[2], f[3])):
+        return None
     mejor = None
-    for k in (("total",) if total else ("ml", "spread")):
-        for f in (d.get("mercados") or {}).get(k) or []:
-            dif = f[2] - f[3]
-            if dif >= 12 and (not mejor or dif > mejor["dif"]):
-                if k == "total":
-                    lado = "o" if f[0].startswith("Over") else "u"
-                else:
-                    lado = "l" if ap(f[0]) == ap(d.get("local")) else "v" if ap(f[0]) == ap(d.get("visita")) else None
-                if lado:
-                    mejor = {"lado": lado, "mer": k, "sel": f[0], "dinero": f[2], "boletos": f[3], "dif": dif}
+    for f in fs:
+        dif = f[2] - f[3]
+        if dif >= 20 and f[2] >= 50 and f[3] < 50 and (not mejor or dif > mejor["dif"]):
+            if k == "total":
+                lado = "o" if f[0].startswith("Over") else "u"
+            else:
+                lado = "l" if ap(f[0]) == ap(d.get("local")) else "v" if ap(f[0]) == ap(d.get("visita")) else None
+            if lado:
+                mejor = {"lado": lado, "mer": k, "sel": f[0], "dinero": f[2], "boletos": f[3], "dif": dif}
     return mejor
 
 
@@ -496,7 +500,7 @@ def correr(ahora=None):
                 hist[c["id"]]["tb_primero"] = dict(c["tb"], t=t)   # TriunfoBet al aparecer (para comparar con su cierre)
         # aviso al teléfono (ntfy) la primera vez que sale un Pick dorado o un Pick CTF
         hh = hist[c["id"]]
-        if "dk" not in hh and hh.get("estado") == "vivo":   # los que salieron antes de tener el reparto de DraftKings
+        if hh.get("estado") == "vivo" and (hh.get("dk") or {}).get("v") != 2:   # sin dato o con la regla vieja
             dk = _dk_lado(c)
             if dk:
                 hh["dk"] = dk
