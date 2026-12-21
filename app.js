@@ -1376,8 +1376,7 @@
       cab.append(el('b', '', eq));
       c.append(cab);
       if (!r) { c.append(el('p', 'nota', 'Sin dato')); return c; }
-      const malo = r.seguidos || (r.en_4 >= 3);
-      c.append(el('p', malo ? 'an-desc-mal' : '', r.seguidos ? 'Segundo de dos días seguidos (sin descanso)' : `${r.dias - 1} día${r.dias - 1 === 1 ? '' : 's'} de descanso`));
+      c.append(el('p', r.seguidos ? 'an-desc-mal' : '', r.seguidos ? 'Segundo de dos días seguidos (sin descanso)' : `${r.dias - 1} día${r.dias - 1 === 1 ? '' : 's'} de descanso`));
       if (r.en_4 >= 3) c.append(el('p', 'an-desc-mal', `${r.en_4} juegos en 4 noches`));
       if (r.en_7 != null) c.append(el('p', '', `${r.en_7} juegos en los últimos 7 días`));
       c.append(el('p', 'nota', `Último juego: ${r.ultimo_visita ? 'de visitante' : 'en casa'}${r.ultimo_visita && !r.proximo_casa ? ' (sigue de gira)' : r.ultimo_visita && r.proximo_casa ? ' (vuelve a casa)' : ''}`));
@@ -1390,6 +1389,10 @@
     if (L && V && dep !== 'NFL') {
       if (L.seguidos && !V.seguidos) lec.push(`${g.local} juega su segundo día seguido y ${g.visita} viene con ${V.dias - 1} día${V.dias - 1 === 1 ? '' : 's'} de descanso.`);
       if (V.seguidos && !L.seguidos) lec.push(`${g.visita} juega su segundo día seguido y ${g.local} viene con ${L.dias - 1} día${L.dias - 1 === 1 ? '' : 's'} de descanso.`);
+    }
+    if (L && V && dep !== 'NFL' && !lec.length) {
+      if (L.en_4 >= 3 && !(V.en_4 >= 3)) lec.push(`${g.local} juega su tercer partido en 4 noches; ${g.visita} viene más descansado.`);
+      if (V.en_4 >= 3 && !(L.en_4 >= 3)) lec.push(`${g.visita} juega su tercer partido en 4 noches; ${g.local} viene más descansado.`);
     }
     if (L && V && dep === 'NFL' && Math.abs(L.dias - V.dias) >= 3) { const [a, b] = L.dias > V.dias ? [g.local, g.visita] : [g.visita, g.local]; lec.push(`${a} llega con ${Math.max(L.dias, V.dias) - 1} días de descanso y ${b} con ${Math.min(L.dias, V.dias) - 1}.`); }
     for (const x of lec) s.append(el('p', 'an-desc-lect', x));
