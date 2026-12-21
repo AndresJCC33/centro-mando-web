@@ -372,6 +372,30 @@ def catDe_(h):
     return "prop" if h.get("tipo") == "jugador" else h.get("cat")
 
 
+_DK = {}
+
+
+def _dk_lado(c):
+    """% de boletos y % del dinero en DraftKings del lado de este pick (si DraftKings lo tiene), o None."""
+    import re as _re
+    if not _DK:
+        _DK.update((_leer(os.path.join(DATOS, "dk_splits.json"), {"juegos": {}}).get("juegos") or {}))
+    d, m = _DK.get(c.get("juego")), c.get("meta") or {}
+    if not d:
+        return None
+    k = {"ml": "ml", "hcp": "spread", "tot": "total"}.get(m.get("m"))
+    filas = (d.get("mercados") or {}).get(k) or []
+    if len(filas) != 2:
+        return None
+    ap = lambda t: _re.sub(r"[^a-z0-9 ]", "", _re.sub(r"\s[+−-]?\d+(\.\d+)?$", "", str(t)).lower()).split()[-1:]
+    if k == "total":
+        fila = next((f for f in filas if f[0].startswith("Over" if m.get("lado") == "o" else "Under")), None)
+    else:
+        eq = d.get("local") if m.get("lado") == "l" else d.get("visita")
+        fila = next((f for f in filas if ap(f[0]) == ap(eq)), None)
+    return {"boletos": fila[3], "dinero": fila[2]} if fila else None
+
+
 def correr(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     doc = _leer(SALIDA, {"hist": {}})
@@ -439,6 +463,9 @@ def correr(ahora=None):
                 h["por_que"] = c["por_que"] + [f"Apareció con la línea en {h['meta']['linea']:g}; ahora está en {c['meta']['linea']:g}. El récord cuenta {h['meta']['linea']:g}."]
         else:
             hist[c["id"]] = dict(c, primero=ult, ultimo=ult, estado="vivo", resultado="PENDIENTE")
+            dk = _dk_lado(c)   # 21-dic: cómo estaba el reparto en DraftKings cuando salió (para medir después)
+            if dk:
+                hist[c["id"]]["dk"] = dk
             if c.get("tb"):
                 hist[c["id"]]["tb_primero"] = dict(c["tb"], t=t)   # TriunfoBet al aparecer (para comparar con su cierre)
         # aviso al teléfono (ntfy) la primera vez que sale un Pick dorado o un Pick CTF
