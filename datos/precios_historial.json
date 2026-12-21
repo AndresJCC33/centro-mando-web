@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T21:33-04:00"
+"foto_cierre": "2026-12-21T03:33-04:00"
 },
 {
 "id": "99bda48fd8bed04e7157ac15a1b50a9a|Aston Villa",
@@ -43,12 +43,12 @@
 "ventaja": 0.0444,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T07:35-04:00",
-"p_cierre": 0.2909,
-"clv": 0.0618,
+"p_cierre": 0.2865,
+"clv": 0.0457,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-20T21:33-04:00"
+"foto_cierre": "2026-12-21T03:33-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
@@ -70,9 +70,9 @@
 "detectado": "2026-12-15T19:03-04:00",
 "p_cierre": 0.6463,
 "clv": -0.0047,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "24-27",
+"unidades": -1.0,
 "foto_cierre": "2026-12-20T20:45-04:00"
 },
 {
@@ -95,9 +95,9 @@
 "detectado": "2026-12-20T19:42-04:00",
 "p_cierre": 0.7382,
 "clv": 0.1294,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "101-116",
+"unidades": 0.53,
 "foto_cierre": "2026-12-20T20:45-04:00"
 },
 {
