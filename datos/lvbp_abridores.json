@@ -306,7 +306,7 @@
   "local": "Tigres de Aragua",
   "visita": "Leones del Caracas",
   "tb_ultima": {
-   "t": "2026-12-21T15:05-04:00",
+   "t": "2026-12-21T15:20-04:00",
    "ml": [
     1.952,
     null,
@@ -327,7 +327,7 @@
   "local": "Navegantes del Magallanes",
   "visita": "Aguilas del Zulia",
   "tb_ultima": {
-   "t": "2026-12-21T15:05-04:00",
+   "t": "2026-12-21T15:20-04:00",
    "ml": [
     1.833,
     null,
@@ -348,7 +348,82 @@
   "local": "Cardenales de Lara",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
-   "t": "2026-12-21T15:05-04:00",
+   "t": "2026-12-21T15:20-04:00",
+   "ml": [
+    1.571,
+    null,
+    2.25
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Carlos Colmenarez",
+     "Luisangel Acuña",
+     "Javier Sanoja",
+     "Yohendrick Piñango",
+     "Rangel Ravelo",
+     "Jesús Bastidas",
+     "Danry Vasquez",
+     "Ali Sánchez",
+     "José Azócar"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Yonny Hernández",
+     "Ildemaro Vargas",
+     "Carlos Pérez",
+     "Rafael Ortega"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Edward Olivares",
+     "Kelvin Melean",
+     "Alexi Amarista",
+     "Carlos Pérez",
+     "Pedro Martinez",
+     "Wilson Garcia",
+     "Lizandro Espinoza",
+     "Jose Martinez",
+     "Jose Herrera"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Moisés Gómez",
+     "Jonathan Villar"
+    ]
+   },
+   "visto": "2026-12-21T15:30",
+   "tb_al_ver": {
+    "t": "2026-12-21T15:20-04:00",
+    "ml": [
+     1.571,
+     null,
+     2.25
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Adrian Almeida",
+  "sp_visita": "Osmer Morales",
+  "visto": "2026-12-21T15:30",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-21T15:20-04:00",
    "ml": [
     1.571,
     null,
@@ -369,7 +444,7 @@
   "local": "Tiburones de La Guaira",
   "visita": "Caribes de Anzoategui",
   "tb_ultima": {
-   "t": "2026-12-21T15:05-04:00",
+   "t": "2026-12-21T15:20-04:00",
    "ml": [
     1.714,
     null,
