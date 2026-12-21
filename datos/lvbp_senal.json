@@ -1,0 +1,89 @@
+{
+ "juegos": {
+  "869891": {
+   "game_pk": "869891",
+   "local": "Tiburones de La Guaira",
+   "visita": "Aguilas del Zulia",
+   "inicio": "2026-12-20T23:00:00Z",
+   "sp_local": "Stiven Cruz",
+   "sp_visita": "Giussepe Velasquez",
+   "tb_t": "2026-12-20T18:06-04:00",
+   "tb_ml": [
+    1.714,
+    2.0
+   ],
+   "tb_tot": [
+    12.5,
+    2.0,
+    1.714
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.714,
+     "p_final": 0.5206016111604695,
+     "p_mercado": 0.5385029617662898,
+     "p_mezcla": 0.5343527488562725,
+     "ev": -0.10768883847095523,
+     "ev_mezcla": -0.084119388460349,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Stiven Cruz",
+     "abridor_visit": "Giussepe Velasquez",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 204 · MiLB/MLB 523)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 222 · MiLB/MLB 235)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.0,
+     "p_final": 0.47939838883953045,
+     "p_mercado": 0.4614970382337103,
+     "p_mezcla": 0.4656472511437275,
+     "ev": -0.04120322232093909,
+     "ev_mezcla": -0.06870549771254497,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Stiven Cruz",
+     "abridor_visit": "Giussepe Velasquez",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 204 · MiLB/MLB 523)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 222 · MiLB/MLB 235)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 12.5,
+     "cuota": 2.0,
+     "p_final": 0.42376148631638333,
+     "p_mercado": 0.4614970382337103,
+     "p_mezcla": 0.4337925958310687,
+     "ev": -0.15247702736723334,
+     "ev_mezcla": -0.13241480833786262,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Stiven Cruz",
+     "abridor_visit": "Giussepe Velasquez",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 204 · MiLB/MLB 523)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 222 · MiLB/MLB 235)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 12.5,
+     "cuota": 1.714,
+     "p_final": 0.5762385136836167,
+     "p_mercado": 0.5385029617662898,
+     "p_mezcla": 0.5662074041689313,
+     "ev": -0.012327187546281038,
+     "ev_mezcla": -0.02952050925445171,
+     "filtro": "CONFIANZA SIN EV",
+     "abridor_local": "Stiven Cruz",
+     "abridor_visit": "Giussepe Velasquez",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 204 · MiLB/MLB 523)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 222 · MiLB/MLB 235)"
+    }
+   ],
+   "generado": "2026-12-20T18:19-04:00"
+  }
+ }
+}
