@@ -2031,7 +2031,9 @@ def correr():
         previo = []
     ids = {j["id"] for j in juegos}
     for g in previo:
-        if g["id"] not in ids and g["inicio"][:10] in dias and datetime.fromisoformat(g["inicio"]) <= ahora:
+        # 21-dic (Andrés): pasada la medianoche también se conservan los de ayer que empezaron hace menos de 8 h (en juego)
+        ini = datetime.fromisoformat(g["inicio"]) if len(g["inicio"]) > 10 else None
+        if g["id"] not in ids and ini and ini <= ahora and (g["inicio"][:10] in dias or ahora - ini <= timedelta(hours=8)):
             g["en_juego"] = True
             juegos.append(g)
             ids.add(g["id"])

@@ -3399,7 +3399,8 @@
   const ayerDia = () => new Date(Date.parse(hoy() + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
   const diaDe = (x) => (x.sin_hora || /^\d{4}-\d{2}-\d{2}$/.test(String(x.inicio)) ? String(x.inicio).slice(0, 10) : diaCcs(x.inicio));
   const diaSel = () => (fDia === 'hoy' ? hoy() : fDia === 'manana' ? mananaDia() : '');
-  const pasaDia = (x) => fDia === 'todos' || diaDe(x) === diaSel();
+  // 21-dic: después de medianoche, «Hoy» sigue mostrando los juegos de ayer que están en juego
+  const pasaDia = (x) => fDia === 'todos' || diaDe(x) === diaSel() || (fDia === 'hoy' && x.en_juego && diaDe(x) < hoy());
   const pasaLiga = (liga) => !fLiga || liga === fLiga;
   const pasaF = (x, liga = x.liga) => pasaDia(x) && pasaLiga(liga);
   const anotar = (tab, xs, ligaDe = (x) => x.liga) => { CUENTAS[tab] = xs.map((x) => ({ dia: diaDe(x), liga: ligaDe(x) })); };
