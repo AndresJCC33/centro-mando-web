@@ -1131,6 +1131,14 @@
   // otros mercados de fútbol: precio justo de Pinnacle contra la mejor casa (informativo)
 
   // 21-dic (Andrés): ¿dónde está el dinero? % de boletos y % del dinero en DraftKings, con cómo se movieron
+  const _apodo = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9áéíóúñ ]/g, '').trim().split(/\s+/).pop();
+  // de qué lado es una selección de DraftKings («KC Chiefs -10.5» → local o visita del juego)
+  const ladoDK = (d, sel) => {
+    const t = String(sel).replace(/\s[+−-]?\d+(\.\d+)?$/, '');
+    if (t === d.local || _apodo(t) === _apodo(d.local)) return 'l';
+    if (t === d.visita || _apodo(t) === _apodo(d.visita)) return 'v';
+    return null;
+  };
   const bloqueDinero = (g) => {
     const d = DKS && DKS.juegos ? DKS.juegos[g.id] : null;
     if (!d || !d.mercados) return null;
@@ -1146,7 +1154,12 @@
       for (const [sel, am, din, bol] of filas) {
         const f = el('div', 'dk-fila');
         const cab = el('div', 'dk-sel');
-        cab.append(el('span', '', tr(sel)), el('span', 'dk-am', F.am(am)));
+        const lado = ladoDK(d, sel);
+        const nom = el('span', 'dk-nom');
+        const esc = lado ? escudoEq(lado === 'l' ? g.local : g.visita) : null;
+        if (esc) { esc.className = 'dk-logo'; nom.append(esc); }
+        nom.append(document.createTextNode(tr(sel)));
+        cab.append(nom, el('span', 'dk-am', F.am(am)));
         const barras = el('div', 'dk-barras');
         for (const [n, v, cls] of [['Boletos', bol, 'b'], ['Dinero', din, 'd']]) {
           const fila = el('div', 'dk-b');
@@ -1187,6 +1200,32 @@
       }
     }
     if (lecturas.length) { const ul = el('ul', 'dk-lect'); for (const t of lecturas) ul.append(el('li', '', t)); s.append(ul); }
+    // resumen: cómo se reparte el 100 % de los boletos y del dinero en cada mercado
+    const res = el('div', 'dk-res');
+    res.append(el('h4', '', 'Resumen · cómo se reparte el 100 %'));
+    for (const k of ['ml', 'spread', 'total']) {
+      const filas = d.mercados[k] || [];
+      if (filas.length !== 2) continue;
+      // el local (o el Más) a la izquierda, en azul; el visitante (o el Menos) a la derecha, en rojo
+      let [a, b] = filas;
+      if (k === 'total' ? /^Under/.test(a[0]) : ladoDK(d, a[0]) === 'v') [a, b] = [b, a];
+      res.append(el('div', 'dk-mer', NOMS[k]));
+      for (const [n, i] of [['Boletos', 3], ['Dinero', 2]]) {
+        const fila = el('div', 'dk-res-fila');
+        const barra = el('div', 'dk-res-barra');
+        for (const [x, cls] of [[a, 'izq'], [b, 'der']]) {
+          const seg = el('div', 'dk-seg ' + cls);
+          seg.style.flex = String(Math.max(x[i], 0.0001));
+          if (x[i] >= 14) seg.textContent = `${x[i]} %`;
+          seg.title = `${tr(x[0])}: ${x[i]} %`;
+          barra.append(seg);
+        }
+        fila.append(el('span', 'dk-n', n), barra);
+        res.append(fila);
+      }
+      res.append(el('p', 'dk-res-pie', `azul ${tr(a[0])} · rojo ${tr(b[0])}`));
+    }
+    if (res.childElementCount > 1) s.append(res);
     if (d.mov_linea) s.append(el('p', 'nota', 'Línea en DraftKings: ' + d.mov_linea));
     if (d.mov_reparto) s.append(el('p', 'nota', 'Reparto: ' + d.mov_reparto));
     s.append(el('p', 'nota', `Cuando un lado tiene bastante más % del dinero que de boletos, ahí van las apuestas grandes. Es contexto: no cambia los picks.${DKS.generado ? ' Datos de las ' + DKS.generado.slice(11, 16) + '.' : ''}`));
@@ -1535,7 +1574,7 @@
       smk = el('section', 'an-bloque mk-sec');
       smk.append(el('h4', '', '¿A dónde va el mercado?'), bloqueMercado(mk, g));
     }
-    panel('mer', 'Mercado', bloqueDinero(g), smk, bloqueOtrosMercados(g));
+    panel('mer', 'Mercado', smk, bloqueDinero(g), bloqueOtrosMercados(g));   // 21-dic: primero la gráfica de siempre
     // jugadores: bajas y líneas por jugador
     const jx = jugadoresDe(g.local, g.visita);
     panel('jug', 'Jugadores', jx ? bloqueBajas(jx) : null, jx ? bloqueJugadores(jx, g.deporte) : null);
