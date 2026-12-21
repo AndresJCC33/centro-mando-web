@@ -306,7 +306,7 @@
   "local": "Tigres de Aragua",
   "visita": "Leones del Caracas",
   "tb_ultima": {
-   "t": "2026-12-21T16:06-04:00",
+   "t": "2026-12-21T16:22-04:00",
    "ml": [
     1.952,
     null,
@@ -327,7 +327,7 @@
   "local": "Navegantes del Magallanes",
   "visita": "Aguilas del Zulia",
   "tb_ultima": {
-   "t": "2026-12-21T16:06-04:00",
+   "t": "2026-12-21T16:22-04:00",
    "ml": [
     1.833,
     null,
@@ -348,7 +348,7 @@
   "local": "Cardenales de Lara",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
-   "t": "2026-12-21T16:06-04:00",
+   "t": "2026-12-21T16:22-04:00",
    "ml": [
     1.571,
     null,
@@ -357,8 +357,8 @@
    "tot": [
     {
      "linea": 12.5,
-     "o": 1.833,
-     "u": 1.87
+     "o": 1.87,
+     "u": 1.833
     }
    ]
   },
@@ -444,7 +444,7 @@
   "local": "Tiburones de La Guaira",
   "visita": "Caribes de Anzoategui",
   "tb_ultima": {
-   "t": "2026-12-21T16:06-04:00",
+   "t": "2026-12-21T16:22-04:00",
    "ml": [
     1.714,
     null,
@@ -453,8 +453,8 @@
    "tot": [
     {
      "linea": 12.5,
-     "o": 1.87,
-     "u": 1.833
+     "o": 1.833,
+     "u": 1.87
     }
    ]
   }
