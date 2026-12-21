@@ -18,12 +18,12 @@
 "ventaja": 0.0314,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-21T11:41-04:00",
-"p_cierre": 0.4109,
-"clv": 0.0314,
+"p_cierre": 0.3884,
+"clv": -0.0251,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-21T14:39-04:00"
+"foto_cierre": "2026-12-21T15:59-04:00"
 },
 {
 "id": "757d17128db67ba3b3eb351149229ff8|Athletic Bilbao",
@@ -43,12 +43,12 @@
 "ventaja": 0.0433,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-18T03:06-04:00",
-"p_cierre": 0.4891,
-"clv": 0.0222,
+"p_cierre": 0.5153,
+"clv": 0.077,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-21T14:39-04:00"
+"foto_cierre": "2026-12-21T15:59-04:00"
 },
 {
 "id": "99bda48fd8bed04e7157ac15a1b50a9a|Aston Villa",
@@ -68,12 +68,12 @@
 "ventaja": 0.0444,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-19T07:35-04:00",
-"p_cierre": 0.2738,
-"clv": -0.0006,
+"p_cierre": 0.2722,
+"clv": -0.0065,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-21T14:39-04:00"
+"foto_cierre": "2026-12-21T15:59-04:00"
 },
 {
 "id": "757d17128db67ba3b3eb351149229ff8|Draw",
@@ -93,11 +93,12 @@
 "ventaja": 0.0304,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-21T14:39-04:00",
-"p_cierre": 0.2589,
-"clv": 0.0304,
+"p_cierre": 0.2526,
+"clv": 0.0053,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-21T15:59-04:00"
 },
 {
 "id": "b34897a0368d570291d44e176c0c2331|Minnesota Vikings",
