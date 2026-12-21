@@ -477,8 +477,8 @@
 "p_final": 0.344,
 "pts_local": 23.6,
 "pts_visita": 23.6,
-"marcador": null,
-"gano_local": null
+"marcador": "14-35",
+"gano_local": false
 },
 {
 "id": "NFL|LA|DAL|2026-12-20",
@@ -492,8 +492,8 @@
 "p_final": 0.6602,
 "pts_local": 29.3,
 "pts_visita": 21.5,
-"marcador": null,
-"gano_local": null
+"marcador": "30-23",
+"gano_local": true
 },
 {
 "id": "NFL|LV|DEN|2026-12-20",
