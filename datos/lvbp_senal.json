@@ -84,6 +84,91 @@
     }
    ],
    "generado": "2026-12-20T18:19-04:00"
+  },
+  "869889": {
+   "game_pk": "869889",
+   "local": "Cardenales de Lara",
+   "visita": "Bravos de Margarita",
+   "inicio": "2026-12-21T23:00:00Z",
+   "sp_local": "Adrian Almeida",
+   "sp_visita": "Osmer Morales",
+   "tb_t": "2026-12-21T15:20-04:00",
+   "tb_ml": [
+    1.571,
+    2.25
+   ],
+   "tb_tot": [
+    12.5,
+    1.833,
+    1.87
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.571,
+     "p_final": 0.5688731275548728,
+     "p_mercado": 0.5888510861031143,
+     "p_mezcla": 0.5842349874442246,
+     "ev": -0.1063003166112948,
+     "ev_mezcla": -0.0821668347251231,
+     "filtro": "CONFIANZA SIN EV",
+     "abridor_local": "Adrian Almeida",
+     "abridor_visit": "Osmer Morales",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 543 · MiLB/MLB 76)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 961 · MiLB/MLB 117)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.25,
+     "p_final": 0.43112687244512715,
+     "p_mercado": 0.41114891389688557,
+     "p_mezcla": 0.41576501255577536,
+     "ev": -0.02996453699846391,
+     "ev_mezcla": -0.06452872174950541,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Adrian Almeida",
+     "abridor_visit": "Osmer Morales",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 543 · MiLB/MLB 76)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 961 · MiLB/MLB 117)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 12.5,
+     "cuota": 1.833,
+     "p_final": 0.42096262931586403,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.44320947653002873,
+     "ev": -0.22837550046402122,
+     "ev_mezcla": -0.18759702952045737,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Adrian Almeida",
+     "abridor_visit": "Osmer Morales",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 543 · MiLB/MLB 76)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 961 · MiLB/MLB 117)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 12.5,
+     "cuota": 1.87,
+     "p_final": 0.5790373706841361,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.5567905234699714,
+     "ev": 0.08279988317933451,
+     "ev_mezcla": 0.04119827888884653,
+     "filtro": "PICK CONFIABLE",
+     "abridor_local": "Adrian Almeida",
+     "abridor_visit": "Osmer Morales",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 543 · MiLB/MLB 76)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 961 · MiLB/MLB 117)"
+    }
+   ],
+   "generado": "2026-12-21T15:32-04:00"
   }
  }
 }
