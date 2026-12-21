@@ -30,7 +30,7 @@ SPREAD_MAX = 0.10       # si la oferta y la demanda están más separadas, se us
 def _get(url, intentos=2):
     for i in range(intentos):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "centro-mando/1.0", "Accept": "application/json"})
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=12) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception:  # noqa: BLE001
@@ -57,19 +57,23 @@ def _lista(x):
 
 
 def series_de(juegos):
-    """series_id de Polymarket para los deportes que hay en el análisis."""
+    """Etiquetas (tag_id) de Polymarket para los deportes que hay en el análisis: una consulta por deporte en vez de
+    una por liga (en fútbol hay más de 150 ligas)."""
     deps = {j.get("deporte") for j in juegos}
     try:
         sp = _get(f"{BASE}/sports")
-    except Exception:  # noqa: BLE001
+    except Exception as ex:  # noqa: BLE001
+        ERRORES.append(f"sports: {type(ex).__name__}: {ex}")
         return []
-    out = []
+    out = set()
+    if "Fútbol" in deps:
+        out.add(FUTBOL_TAG)
     for s in sp:
-        tags = str(s.get("tags") or "").split(",")
-        if any(EEUU.get(d) == s.get("sport") for d in deps) or ("Fútbol" in deps and FUTBOL_TAG in tags):
-            if s.get("series"):
-                out.append(str(s["series"]))
-    return sorted(set(out))
+        if any(EEUU.get(d) == s.get("sport") for d in deps):
+            tags = [t for t in str(s.get("tags") or "").split(",") if t and t not in ("1", "100639")]
+            if tags:
+                out.add(tags[0])
+    return sorted(out)
 
 
 def _precio(m):
@@ -141,9 +145,9 @@ def bajar(series, dias=1.5, tope=150):
         if time.time() - t0 > tope:
             ERRORES.append(f"tope de {tope} s: quedaron series sin leer")
             break
-        for off in range(0, 600, 100):
+        for off in range(0, 1500, 100):
             try:
-                ev = _get(f"{BASE}/events?series_id={s}&closed=false&limit=100&offset={off}"
+                ev = _get(f"{BASE}/events?tag_id={s}&closed=false&limit=100&offset={off}"
                           f"&end_date_min={d0}&end_date_max={d1}&order=endDate&ascending=true")
             except Exception as ex:  # noqa: BLE001
                 ERRORES.append(f"{s}: {type(ex).__name__}: {ex}")
