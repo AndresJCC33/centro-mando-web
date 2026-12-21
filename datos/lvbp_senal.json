@@ -92,15 +92,15 @@
    "inicio": "2026-12-21T23:00:00Z",
    "sp_local": "Adrian Almeida",
    "sp_visita": "Osmer Morales",
-   "tb_t": "2026-12-21T15:20-04:00",
+   "tb_t": "2026-12-21T16:52-04:00",
    "tb_ml": [
     1.571,
     2.25
    ],
    "tb_tot": [
     12.5,
-    1.833,
-    1.87
+    1.87,
+    1.833
    ],
    "mercados": [
     {
@@ -139,12 +139,12 @@
      "mercado": "total",
      "lado": "over",
      "linea": 12.5,
-     "cuota": 1.833,
+     "cuota": 1.87,
      "p_final": 0.42096262931586403,
-     "p_mercado": 0.5049959492303538,
-     "p_mezcla": 0.44320947653002873,
-     "ev": -0.22837550046402122,
-     "ev_mezcla": -0.18759702952045737,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.44057134330835024,
+     "ev": -0.21279988317933424,
+     "ev_mezcla": -0.17613158801338502,
      "filtro": "DESCARTADO",
      "abridor_local": "Adrian Almeida",
      "abridor_visit": "Osmer Morales",
@@ -155,12 +155,12 @@
      "mercado": "total",
      "lado": "under",
      "linea": 12.5,
-     "cuota": 1.87,
+     "cuota": 1.833,
      "p_final": 0.5790373706841361,
-     "p_mercado": 0.4950040507696462,
-     "p_mezcla": 0.5567905234699714,
-     "ev": 0.08279988317933451,
-     "ev_mezcla": 0.04119827888884653,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.5594286566916498,
+     "ev": 0.061375500464021404,
+     "ev_mezcla": 0.025432727715793968,
      "filtro": "PICK CONFIABLE",
      "abridor_local": "Adrian Almeida",
      "abridor_visit": "Osmer Morales",
@@ -168,7 +168,92 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 961 · MiLB/MLB 117)"
     }
    ],
-   "generado": "2026-12-21T15:32-04:00"
+   "generado": "2026-12-21T17:04-04:00"
+  },
+  "869887": {
+   "game_pk": "869887",
+   "local": "Navegantes del Magallanes",
+   "visita": "Aguilas del Zulia",
+   "inicio": "2026-12-21T23:00:00Z",
+   "sp_local": "Jose Franco",
+   "sp_visita": "Ian Kahaloa",
+   "tb_t": "2026-12-21T16:52-04:00",
+   "tb_ml": [
+    1.833,
+    1.87
+   ],
+   "tb_tot": [
+    12.5,
+    1.833,
+    1.87
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.833,
+     "p_final": 0.5504324318775192,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.5155830260380623,
+     "ev": 0.008942647631492717,
+     "ev_mezcla": -0.05493631327223186,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Jose Franco",
+     "abridor_visit": "Ian Kahaloa",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 104 · MiLB/MLB 578)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 118 · MiLB/MLB 0)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.87,
+     "p_final": 0.4495675681224808,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.4844169739619378,
+     "ev": -0.15930864761096092,
+     "ev_mezcla": -0.09414025869117637,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Jose Franco",
+     "abridor_visit": "Ian Kahaloa",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 104 · MiLB/MLB 578)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 118 · MiLB/MLB 0)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 12.5,
+     "cuota": 1.833,
+     "p_final": 0.48362113050793093,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.489339125805636,
+     "ev": -0.11352246777896258,
+     "ev_mezcla": -0.10304138239826927,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Jose Franco",
+     "abridor_visit": "Ian Kahaloa",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 104 · MiLB/MLB 578)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 118 · MiLB/MLB 0)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 12.5,
+     "cuota": 1.87,
+     "p_final": 0.5163788694920691,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.510660874194364,
+     "ev": -0.03437151404983069,
+     "ev_mezcla": -0.045064165256539224,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Jose Franco",
+     "abridor_visit": "Ian Kahaloa",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 104 · MiLB/MLB 578)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 118 · MiLB/MLB 0)"
+    }
+   ],
+   "generado": "2026-12-21T17:04-04:00"
   }
  }
 }
