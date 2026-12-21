@@ -26,6 +26,10 @@ jobs:
       - run: pip install curl_cffi
       - name: Mercado
         run: python herramientas/mercado.py ${{ inputs.modo }}
+      - name: Dónde está el dinero (DraftKings)
+        if: ${{ inputs.modo != 'sondeo' }}
+        continue-on-error: true
+        run: python herramientas/dk_splits.py
       - name: Publicar si cambió
         if: ${{ inputs.modo != 'sondeo' }}
         run: |

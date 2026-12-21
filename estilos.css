@@ -1164,3 +1164,18 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 .an-xg-eq b { font-size: 1.1rem; }
 .an-xg-eq.l b { color: #6f9be8; } .an-xg-eq.v b { color: #f07a88; }
 .an-xg-t { font-size: 0.72rem; color: var(--tinta-suave); }
+
+/* ¿Dónde está el dinero? (DraftKings, 21-dic) */
+.dk-mer { margin: 0.7rem 0 0.2rem; font-size: 0.8rem; color: var(--tinta-suave); }
+.dk-fila { padding: 0.35rem 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.dk-sel { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 600; margin-bottom: 0.25rem; }
+.dk-am { color: var(--tinta-suave); font-weight: 500; font-variant-numeric: tabular-nums; }
+.dk-b { display: grid; grid-template-columns: 3.6rem 1fr 2.8rem; align-items: center; gap: 0.5rem; margin: 0.12rem 0; font-size: 0.8rem; }
+.dk-n { color: var(--tinta-suave); }
+.dk-pista { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.dk-lleno { height: 100%; border-radius: 4px; }
+.dk-lleno.b { background: #8b93a7; }
+.dk-lleno.d { background: #2fbf71; }
+.dk-v { text-align: right; font-variant-numeric: tabular-nums; }
+.dk-lect { margin: 0.6rem 0 0.3rem; padding-left: 1.1rem; }
+.dk-lect li { margin: 0.2rem 0; }

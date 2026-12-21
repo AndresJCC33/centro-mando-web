@@ -575,6 +575,7 @@
 
   // ---------------------------------------------------------------- Análisis a fondo por juego
   let JA = null;
+  let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
   let LA = null;   // LVBP: abridores y alineación oficial (lvbp_abridores.json)
   const C_LOC = '#3b74d6', C_VIS = '#e0485a', C_EMP = '#6f7689';
   const NS = 'http://www.w3.org/2000/svg';
@@ -1128,6 +1129,69 @@
     return sec;
   };
   // otros mercados de fútbol: precio justo de Pinnacle contra la mejor casa (informativo)
+
+  // 21-dic (Andrés): ¿dónde está el dinero? % de boletos y % del dinero en DraftKings, con cómo se movieron
+  const bloqueDinero = (g) => {
+    const d = DKS && DKS.juegos ? DKS.juegos[g.id] : null;
+    if (!d || !d.mercados) return null;
+    const s = el('section', 'an-bloque dk-sec');
+    s.append(el('h4', '', '¿Dónde está el dinero? · DraftKings'));
+    const NOMS = { ml: 'Ganador', spread: 'Hándicap', total: 'Total' };
+    const tr = (t) => String(t).replace(/^Over /, 'Más de ').replace(/^Under /, 'Menos de ');
+    const lecturas = [];
+    for (const k of ['ml', 'spread', 'total']) {
+      const filas = d.mercados[k] || [];
+      if (filas.length < 2) continue;
+      s.append(el('div', 'dk-mer', NOMS[k]));
+      for (const [sel, am, din, bol] of filas) {
+        const f = el('div', 'dk-fila');
+        const cab = el('div', 'dk-sel');
+        cab.append(el('span', '', tr(sel)), el('span', 'dk-am', F.am(am)));
+        const barras = el('div', 'dk-barras');
+        for (const [n, v, cls] of [['Boletos', bol, 'b'], ['Dinero', din, 'd']]) {
+          const fila = el('div', 'dk-b');
+          const pista = el('div', 'dk-pista');
+          const lleno = el('div', 'dk-lleno ' + cls);
+          lleno.style.width = Math.max(0, Math.min(100, v)) + '%';
+          pista.append(lleno);
+          fila.append(el('span', 'dk-n', n), pista, el('span', 'dk-v', v + ' %'));
+          barras.append(fila);
+        }
+        f.append(cab, barras);
+        s.append(f);
+      }
+      // lectura: el lado con mucho más % de dinero que de boletos
+      const [a, b] = filas;
+      const dif = (x) => x[2] - x[3];
+      const fuerte = dif(a) >= dif(b) ? a : b, otro = fuerte === a ? b : a;
+      if (dif(fuerte) >= 12) lecturas.push(`${NOMS[k]}: las apuestas grandes van con ${tr(fuerte[0])} (${fuerte[2]} % del dinero con ${fuerte[3]} % de los boletos); el público, con ${tr(otro[0])} (${otro[3]} % de los boletos).`);
+      else if (Math.max(a[3], b[3]) >= 70) { const p = a[3] >= b[3] ? a : b; lecturas.push(`${NOMS[k]}: casi todos van con ${tr(p[0])} (${p[3]} % de los boletos y ${p[2]} % del dinero).`); }
+    }
+    // la línea se movió en contra de lo que apuesta la mayoría (suele indicar apuestas fuertes del otro lado)
+    for (const seg of String(d.mov_linea || '').split(' · ')) {
+      let m = seg.match(/^Total ([\d.]+) → ([\d.]+)$/);
+      const tot = d.mercados.total || [];
+      if (m && tot.length === 2) {
+        const baja = +m[2] < +m[1], mas = tot.find((x) => /^Over/.test(x[0]));
+        if (mas && +m[2] !== +m[1] && (baja ? mas[3] >= 60 : mas[3] <= 40))
+          lecturas.push(`Total: la línea ${baja ? 'bajó' : 'subió'} de ${m[1]} a ${m[2]} aunque ${baja ? mas[3] : 100 - mas[3]} % de los boletos va al ${baja ? 'Más' : 'Menos'}: se movió en contra del público (suele ser dinero fuerte al ${baja ? 'Menos' : 'Más'}).`);
+      }
+      m = seg.match(/^Ganador (.+) ([+−-]?\d+) → ([+−-]?\d+)$/);
+      const ml = d.mercados.ml || [];
+      if (m && ml.length === 2) {
+        const num = (t) => +String(t).replace('−', '-');
+        const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
+        const lado = ml.find((x) => x[0] === m[1]);
+        if (lado && dec(num(m[3])) < dec(num(m[2])) - 0.03 && lado[3] <= 40)
+          lecturas.push(`Ganador: ${m[1]} pasó de ${m[2]} a ${m[3]} (más favorito) aunque solo tiene ${lado[3]} % de los boletos: se movió en contra del público.`);
+      }
+    }
+    if (lecturas.length) { const ul = el('ul', 'dk-lect'); for (const t of lecturas) ul.append(el('li', '', t)); s.append(ul); }
+    if (d.mov_linea) s.append(el('p', 'nota', 'Línea en DraftKings: ' + d.mov_linea));
+    if (d.mov_reparto) s.append(el('p', 'nota', 'Reparto: ' + d.mov_reparto));
+    s.append(el('p', 'nota', `Cuando un lado tiene bastante más % del dinero que de boletos, ahí van las apuestas grandes. Es contexto: no cambia los picks.${DKS.generado ? ' Datos de las ' + DKS.generado.slice(11, 16) + '.' : ''}`));
+    return s;
+  };
   const bloqueOtrosMercados = (g) => {
     const m = g.mk_extra;
     if (!m) return null;
@@ -1471,7 +1535,7 @@
       smk = el('section', 'an-bloque mk-sec');
       smk.append(el('h4', '', '¿A dónde va el mercado?'), bloqueMercado(mk, g));
     }
-    panel('mer', 'Mercado', smk, bloqueOtrosMercados(g));
+    panel('mer', 'Mercado', bloqueDinero(g), smk, bloqueOtrosMercados(g));
     // jugadores: bajas y líneas por jugador
     const jx = jugadoresDe(g.local, g.visita);
     panel('jug', 'Jugadores', jx ? bloqueBajas(jx) : null, jx ? bloqueJugadores(jx, g.deporte) : null);
@@ -3696,10 +3760,12 @@
   const leer = leerJSON;
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
-    leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la]) => {
+    leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
+    leer('datos/dk_splits.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks]) => {
       MXH = mxh;
       LA = la;
+      DKS = dks;
       PD = pd;
       LG = lg;
       PRS = prs;

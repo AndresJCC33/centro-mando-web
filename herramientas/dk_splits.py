@@ -113,6 +113,20 @@ def leer_pagina(h):
     return juegos
 
 
+def _es(t):
+    """Los textos de movimiento de DraftKings, en español («ML X handle 39% → 47%» → «Ganador X: dinero 39 % → 47 %»)."""
+    partes = []
+    for p in (t or "").split(" · "):
+        p = re.sub(r"^ML\b", "Ganador", p)
+        p = re.sub(r"^Spread\b", "Hándicap", p)
+        p = re.sub(r"\bOver\b", "Más", p)
+        p = re.sub(r"\bUnder\b", "Menos", p)
+        p = re.sub(r"\s+handle\s+", ": dinero ", p)
+        p = re.sub(r"^(\d+) flags?$", lambda m: f"{m.group(1)} alerta" + ("s" if m.group(1) != "1" else ""), p)
+        partes.append(p.replace("%", " %"))
+    return " · ".join(partes)
+
+
 def _apodo(n):
     return re.sub(r"[^a-z0-9 ]", "", str(n).lower()).split()[-1] if str(n).strip() else ""
 
@@ -155,6 +169,9 @@ def main():
             for j in js:
                 g = emparejar(j, nuestros, dep)
                 if g:
+                    for k in ("mov_linea", "mov_reparto"):
+                        if j.get(k):
+                            j[k] = _es(j[k])
                     out[g["id"]] = dict(j, liga_dk=liga or dep)
             if f"tb_page={pag + 1}" not in h:
                 break
