@@ -1204,3 +1204,6 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 .an-desc-mal { color: #f5b942; font-weight: 700; }
 .an-desc-lect { margin: 0.6rem 0 0.2rem; font-weight: 600; }
 .an-ks-cifras.an-ks-4 { grid-template-columns: 1fr 1fr; }
+/* Árbitros NBA (21-dic) */
+.an-arb-t td .nota { font-size: 0.75rem; }
+.an-arb-tot td { border-top: 1px solid var(--linea); font-weight: 700; }

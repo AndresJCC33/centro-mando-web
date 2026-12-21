@@ -34,6 +34,11 @@ jobs:
         if: ${{ inputs.modo != 'sondeo' }}
         continue-on-error: true
         run: python herramientas/descanso.py
+      - name: Árbitros NBA y pronóstico de ESPN
+        if: ${{ inputs.modo != 'sondeo' }}
+        continue-on-error: true
+        timeout-minutes: 7
+        run: python herramientas/espn_extra.py
       - name: Publicar si cambió
         if: ${{ inputs.modo != 'sondeo' }}
         run: |

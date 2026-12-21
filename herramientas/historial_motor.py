@@ -99,6 +99,8 @@ def foto(g, t, mk=None):
     po = g.get("poly") or {}
     if po.get("p"):   # 21-dic: lo mismo para Polymarket (volumen en dólares)
         s["po"], s["pov"] = po["p"], po.get("vol")
+    if (g.get("espn") or {}).get("p"):   # 21-dic: pronóstico de ESPN (BPI/FPI), para medirlo
+        s["es"] = g["espn"]["p"]
     if not g.get("tres"):
         if g.get("marcador"):
             s["marc"] = g["marcador"]

@@ -575,6 +575,7 @@
 
   // ---------------------------------------------------------------- Análisis a fondo por juego
   let JA = null;
+  let EXX = null;   // árbitros NBA y pronóstico de ESPN (espn_extra.json)
   let DSC = null;   // descanso y calendario de cada equipo (descanso.json)
   let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
   let LA = null;   // LVBP: abridores y alineación oficial (lvbp_abridores.json)
@@ -1401,6 +1402,44 @@
   };
   const PM_MIN = 5000;   // 21-dic: con menos de US$5.000 negociados el precio de Polymarket todavía no dice mucho
   const usd = (x) => 'US$' + miles(x);
+
+  // 21-dic: árbitros de la NBA (official.nba.com) con su historial de la temporada (ESPN + línea de DraftKings)
+  const bloqueArbitros = (g) => {
+    if (!/^NBA\|/.test(g.id || '') || !EXX || !EXX.arbitros) return null;
+    const k = `NBA|${g.local}|${g.visita}`;
+    let r = EXX.arbitros[k];
+    if (!r) { const n = _nqd(g.local), m = _nqd(g.visita); r = Object.values(EXX.arbitros).find((x) => _nqd(x.local) === n && _nqd(x.visita) === m); }
+    if (!r || !(r.cuadrilla || []).length) return null;
+    const L = EXX.liga_arb || {};
+    const s = el('section', 'an-bloque an-arb');
+    s.append(el('h4', '', 'Árbitros'));
+    const t = el('table', 'pj-tabla an-arb-t');
+    const th = el('tr', '');
+    for (const [h, cl] of [['', ''], ['Juegos', 'n'], ['Pasan el total', 'n'], ['Pts vs línea', 'n'], ['Gana local', 'n']]) th.append(el('th', cl, h));
+    t.append(th);
+    const fmt = (x) => (x == null ? '—' : (x > 0 ? '+' : '') + String(x).replace('.', ','));
+    const fila = (nom, sub, x, cl) => {
+      const tr = el('tr', cl || '');
+      const td = el('td', ''); td.append(el('b', '', nom)); if (sub) td.append(el('span', 'nota', ' ' + sub));
+      const ov = x.over != null ? pct0(x.over) : '—';
+      const cO = x.over != null && x.n >= 10 && Math.abs(x.over - 0.5) >= 0.1 ? (x.over > 0.5 ? ' pos' : ' neg') : '';
+      const cD = x.dif != null && x.n >= 10 && Math.abs(x.dif) >= 4 ? (x.dif > 0 ? ' pos' : ' neg') : '';
+      tr.append(td, el('td', 'n', String(x.n || 0)), el('td', 'n' + cO, ov), el('td', 'n' + cD, fmt(x.dif)), el('td', 'n tenue', x.local_gana != null ? pct0(x.local_gana) : '—'));
+      t.append(tr);
+    };
+    for (const c of r.cuadrilla) fila(c.nombre, c.rol === 'Jefe de cuadrilla' ? '(jefe)' : c.rol === 'Suplente' ? '(suplente)' : '', c);
+    if (r.juntos && r.juntos.n) fila('Los tres juntos', '', r.juntos, 'an-arb-tot');
+    if (L.n) fila('Liga', '', L, 'tenue');
+    s.append(t);
+    const J = r.juntos || {};
+    if (J.n >= 30 && J.dif != null && Math.abs(J.dif) >= 4) {
+      s.append(el('p', 'an-desc-lect', J.dif > 0
+        ? `Con estos árbitros los juegos han terminado ${fmt(J.dif)} puntos sobre la línea en promedio (${pct0(J.over)} pasaron el total). Tendencia hacia el Over.`
+        : `Con estos árbitros los juegos han terminado ${fmt(J.dif)} puntos bajo la línea en promedio (${pct0(J.over)} pasaron el total). Tendencia hacia el Under.`));
+    }
+    s.append(el('p', 'nota', 'Juegos de esta temporada que pitó cada uno, contra la línea de total de DraftKings. Cada árbitro lleva pocos juegos (10 a 25): un juego de NBA se desvía de la línea ±18 puntos, así que diferencias de 3-4 puntos todavía pueden ser casualidad. Es contexto, no cambia picks.'));
+    return s;
+  };
   const bloqueKalshi = (g) => {
     const k = g.kalshi && g.kalshi.p ? g.kalshi : null;
     const pm = g.poly && g.poly.p ? g.poly : null;
@@ -1573,6 +1612,8 @@
         q.append(fila);
       }
     }
+    // 21-dic (Andrés): FINAL va de última, después de Kalshi y Polymarket (que son solo referencia)
+    const filaFinal = [];
     for (const f of g.fuentes) {
       const fila = el('div', 'an-fila' + (f.n === 'FINAL' ? ' final' : ''));
       const [corto, que] = FILA_QUIEN[f.n] || [f.n, ''];
@@ -1582,7 +1623,7 @@
         ? [[f.p[0], C_LOC, `${pct0(f.p[0])}`], [f.p[1], C_EMP, `E ${pct0(f.p[1])}`], [f.p[2], C_VIS, `${pct0(f.p[2])}`]]
         : [[f.p[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(f.p[0])}`], [1 - f.p[0], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(1 - f.p[0])}`]];
       fila.append(barraApilada(partes, f.n === 'FINAL' ? 30 : 24));
-      q.append(fila);
+      if (f.n === 'FINAL') filaFinal.push(fila); else q.append(fila);
     }
     if (g.kalshi && g.kalshi.p && g.kalshi.vol >= KS_MIN) {   // 19-dic: Kalshi (dinero real): referencia aparte, no entra en FINAL
       const k = g.kalshi.p;
@@ -1604,6 +1645,15 @@
       q.append(fila);
       quien.push(['Polymarket', 'otro mercado de predicción con dinero real (abajo, cuánto se negoció)']);
     }
+    if (g.espn && g.espn.p) {   // 21-dic: pronóstico del modelo de ESPN (BPI/FPI): referencia aparte, no entra en FINAL
+      const k = g.espn.p;
+      const fila = el('div', 'an-fila an-ks-fila');
+      fila.append(el('span', 'an-et', 'ESPN'));
+      fila.append(barraApilada([[k[0], C_LOC, `${g.cod ? g.cod[0] : ''} ${pct0(k[0])}`], [k[1], C_VIS, `${g.cod ? g.cod[1] : ''} ${pct0(k[1])}`]], 24));
+      q.append(fila);
+      quien.push(['ESPN', `el modelo de ESPN (${g.espn.modelo}): otra opinión de modelo, solo referencia`]);
+    }
+    for (const f of filaFinal) q.append(f);
     if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
     if (quien.length) {
       const ley = el('dl', 'an-quien');
@@ -1639,7 +1689,7 @@
       pocas.append(el('h4', '', 'En pocas palabras'), ul);
     }
     const gr1 = el('div', 'an-grid'); gr1.append(q, ve);
-    panel('res', 'Resumen', gr1, bloqueAlineacion(g), bloqueDescanso(g), bloqueKalshi(g), bloqueTB(g), pocas);
+    panel('res', 'Resumen', gr1, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), bloqueKalshi(g), bloqueTB(g), pocas);
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {
@@ -3940,12 +3990,13 @@
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
     leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
-    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc]) => {
+    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx]) => {
       MXH = mxh;
       LA = la;
       DKS = dks;
       DSC = dsc;
+      EXX = exx;
       PD = pd;
       LG = lg;
       PRS = prs;

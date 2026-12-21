@@ -2112,6 +2112,25 @@ def correr():
         print("Polymarket:", PM.anotar(juegos), "juegos")
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"Polymarket: {type(e).__name__}: {e}")
+    # 21-dic: pronóstico del modelo de ESPN (BPI/FPI), lo baja espn_extra.py en la corrida de Mercado. Solo contexto.
+    try:
+        from emparejar import unir as _unir
+        _pe = json.load(open(os.path.join(DATOS, "espn_extra.json"), encoding="utf-8")).get("pronostico") or {}
+        _cand = [(k, v["local"], v["visita"], v["inicio"]) for k, v in _pe.items()]
+        _n = 0
+        for j in juegos:
+            j.pop("espn", None)
+            if j.get("deporte") not in ("NBA", "NFL", "NHL", "NCAAB", "NCAAF") or j.get("tres"):
+                continue
+            r = _unir(j["local"], j["visita"], j["inicio"], [c for c in _cand if c[0].startswith(j["deporte"] + "|")], horas=6, minimo=0.75)
+            if r:
+                v = _pe[r[0]]
+                pl = v["p_local"] if not r[1] else 1 - v["p_local"]
+                j["espn"] = {"p": [round(pl, 4), round(1 - pl, 4)], "modelo": v["modelo"]}
+                _n += 1
+        print("pronóstico de ESPN:", _n, "juegos")
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"pronóstico de ESPN: {type(e).__name__}: {e}")
     try:
         picks = picks_historial(juegos, ahora)
     except Exception as e:  # noqa: BLE001
