@@ -92,7 +92,7 @@
    "inicio": "2026-12-21T23:00:00Z",
    "sp_local": "Adrian Almeida",
    "sp_visita": "Osmer Morales",
-   "tb_t": "2026-12-21T17:38-04:00",
+   "tb_t": "2026-12-21T17:54-04:00",
    "tb_ml": [
     1.571,
     2.25
@@ -142,9 +142,9 @@
      "cuota": 1.87,
      "p_final": 0.42096262931586403,
      "p_mercado": 0.4950040507696462,
-     "p_mezcla": 0.44057134330835024,
+     "p_mezcla": 0.44057134330835035,
      "ev": -0.21279988317933424,
-     "ev_mezcla": -0.17613158801338502,
+     "ev_mezcla": -0.1761315880133848,
      "filtro": "DESCARTADO",
      "abridor_local": "Adrian Almeida",
      "abridor_visit": "Osmer Morales",
@@ -168,7 +168,7 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 961 · MiLB/MLB 117)"
     }
    ],
-   "generado": "2026-12-21T17:50-04:00"
+   "generado": "2026-12-21T18:05-04:00"
   },
   "869887": {
    "game_pk": "869887",
@@ -177,7 +177,7 @@
    "inicio": "2026-12-21T23:00:00Z",
    "sp_local": "Jose Franco",
    "sp_visita": "Ian Kahaloa",
-   "tb_t": "2026-12-21T17:38-04:00",
+   "tb_t": "2026-12-21T17:54-04:00",
    "tb_ml": [
     1.833,
     1.87
@@ -225,10 +225,10 @@
      "lado": "over",
      "linea": 12.5,
      "cuota": 1.833,
-     "p_final": 0.48362113050793093,
+     "p_final": 0.4836211305079309,
      "p_mercado": 0.5049959492303538,
      "p_mezcla": 0.489339125805636,
-     "ev": -0.11352246777896258,
+     "ev": -0.11352246777896274,
      "ev_mezcla": -0.10304138239826927,
      "filtro": "DESCARTADO",
      "abridor_local": "Jose Franco",
@@ -253,7 +253,7 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 118 · MiLB/MLB 0)"
     }
    ],
-   "generado": "2026-12-21T17:50-04:00"
+   "generado": "2026-12-21T18:05-04:00"
   },
   "869894": {
    "game_pk": "869894",
@@ -262,7 +262,7 @@
    "inicio": "2026-12-21T23:00:00Z",
    "sp_local": "Nabil Crismatt",
    "sp_visita": "Oswald Mori",
-   "tb_t": "2026-12-21T17:38-04:00",
+   "tb_t": "2026-12-21T17:54-04:00",
    "tb_ml": [
     1.714,
     2.0
@@ -338,7 +338,92 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 285 · MiLB/MLB 0)"
     }
    ],
-   "generado": "2026-12-21T17:50-04:00"
+   "generado": "2026-12-21T18:05-04:00"
+  },
+  "869886": {
+   "game_pk": "869886",
+   "local": "Tigres de Aragua",
+   "visita": "Leones del Caracas",
+   "inicio": "2026-12-21T23:00:00Z",
+   "sp_local": "Ronnie Williams",
+   "sp_visita": "Wilmer Font",
+   "tb_t": "2026-12-21T17:54-04:00",
+   "tb_ml": [
+    1.952,
+    1.769
+   ],
+   "tb_tot": [
+    10.5,
+    1.769,
+    1.952
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.952,
+     "p_final": 0.473177765776169,
+     "p_mercado": 0.4754098360655738,
+     "p_mezcla": 0.4748913757967502,
+     "ev": -0.07635700120491817,
+     "ev_mezcla": -0.07301203444474358,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Ronnie Williams",
+     "abridor_visit": "Wilmer Font",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 393 · MiLB/MLB 153)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 333 · MiLB/MLB 201)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.769,
+     "p_final": 0.526822234223831,
+     "p_mercado": 0.5245901639344264,
+     "p_mezcla": 0.52510862420325,
+     "ev": -0.06805146765804299,
+     "ev_mezcla": -0.07108284378445079,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Ronnie Williams",
+     "abridor_visit": "Wilmer Font",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 393 · MiLB/MLB 153)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 333 · MiLB/MLB 201)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 10.5,
+     "cuota": 1.769,
+     "p_final": 0.5652887733674539,
+     "p_mercado": 0.5245901639344264,
+     "p_mezcla": 0.5544594255600268,
+     "ev": -4.159912974144309e-06,
+     "ev_mezcla": -0.019161276184312626,
+     "filtro": "CONFIANZA SIN EV",
+     "abridor_local": "Ronnie Williams",
+     "abridor_visit": "Wilmer Font",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 393 · MiLB/MLB 153)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 333 · MiLB/MLB 201)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 10.5,
+     "cuota": 1.952,
+     "p_final": 0.43471122663254635,
+     "p_mercado": 0.4754098360655738,
+     "p_mezcla": 0.4455405744399734,
+     "ev": -0.15144368561326954,
+     "ev_mezcla": -0.1303047986931719,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Ronnie Williams",
+     "abridor_visit": "Wilmer Font",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 393 · MiLB/MLB 153)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 333 · MiLB/MLB 201)"
+    }
+   ],
+   "generado": "2026-12-21T18:05-04:00"
   }
  }
 }
