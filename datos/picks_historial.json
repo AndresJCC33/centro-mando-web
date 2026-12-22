@@ -1,6 +1,38 @@
 {
 "picks": [
 {
+"id": "F|Sporting Lisbon|Estoril|2026-12-22|Sporting Lisbon",
+"juego": "F|Sporting Lisbon|Estoril|2026-12-22",
+"deporte": "Fútbol",
+"liga": "Portugal · Primeira Liga",
+"inicio": "2026-12-22T16:45-04:00",
+"sin_hora": false,
+"partido": "Estoril @ Sporting Lisbon",
+"local": "Sporting Lisbon",
+"visita": "Estoril",
+"apuesta": "Sporting Lisbon",
+"casa": "TriunfoBet",
+"cuota": 1.231,
+"p": 0.8372,
+"ev": 0.0306,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Sp Lisbon",
+"Estoril",
+"2026-12-22"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-22T16:11+00:00",
+"actualizado": "2026-12-22T16:11+00:00",
+"avisado": "2026-12-22T16:11+00:00"
+},
+{
 "id": "NBA|MIL|GSW|2026-12-20|Golden State Warriors gana",
 "juego": "NBA|MIL|GSW|2026-12-20",
 "deporte": "NBA",
