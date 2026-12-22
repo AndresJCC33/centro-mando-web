@@ -1410,6 +1410,7 @@
   const FILA_QUIEN = {
     Mercado: ['Mercado', 'las cuotas sin margen (las de Pinnacle cuando las publica)'],
     'Mercado (Pinnacle)': ['Mercado', 'las cuotas de Pinnacle sin margen'],
+    'Mercado (DraftKings)': ['Mercado', 'las cuotas de DraftKings sin margen (en las supercopas no hay precio de Pinnacle)'],
     'Mercado (TriunfoBet)': ['TriunfoBet', 'las cuotas de TriunfoBet sin margen (la LVBP no tiene Pinnacle)'],
     'Mercado (≈ por hándicap)': ['Mercado ≈', 'estimado desde el hándicap de Pinnacle, que no publica ganador en una paliza anunciada'],
     'Motor 1 (ratings)': ['Ratings', 'motor 1: fuerza de cada equipo por EPA por jugada, puntos y mariscal'],
@@ -1531,7 +1532,7 @@
     const cols = [['', '']];
     if (k) cols.push(['Kalshi', 'n']);
     if (pm) cols.push(['Polymarket', 'n']);
-    cols.push(['Pinnacle', 'n']);
+    cols.push([g.sin_pinnacle ? 'DraftKings' : 'Pinnacle', 'n']);
     for (const [h, cl] of cols) th.append(el('th', cl, h));
     t.append(th);
     const celda = (p, i) => {
@@ -1561,7 +1562,7 @@
       nombres.forEach((nm, i) => {
         const a = k.p[i] - pp[i], b = pm.p[i] - pp[i];
         if (Math.abs(a) >= 0.03 && Math.abs(b) >= 0.03 && Math.sign(a) === Math.sign(b))
-          sec.append(el('p', 'an-desc-lect', `Kalshi y Polymarket le dan ${a > 0 ? 'más' : 'menos'} a ${nm} que Pinnacle (${pct0(k.p[i])} y ${pct0(pm.p[i])} contra ${pct0(pp[i])}).`));
+          sec.append(el('p', 'an-desc-lect', `Kalshi y Polymarket le dan ${a > 0 ? 'más' : 'menos'} a ${nm} que ${g.sin_pinnacle ? 'DraftKings' : 'Pinnacle'} (${pct0(k.p[i])} y ${pct0(pm.p[i])} contra ${pct0(pp[i])}).`));
       });
     }
     if (k && k.vol < KS_MIN) sec.append(el('p', 'nota', `Kalshi casi no se ha negociado (menos de ${miles(KS_MIN)} contratos): ese precio todavía no dice mucho.`));
@@ -1629,7 +1630,7 @@
     t.append(tbody);
     sec.append(t);
     const ref = g.tb.ref === 'motor' ? 'el motor (la LVBP no tiene precio de Pinnacle)' : 'el precio justo de Pinnacle';
-    sec.append(el('p', 'nota', `${g.deporte === 'LVBP' && !g.abr ? 'El valor sale cuando se publiquen los abridores.' : `Valor contra ${ref}; en verde, 3 % o más.`}${g.tb.op.some((o) => o.cmp === '≥' || o.cmp === '≤') ? ' «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese.' : ''}${g.tb.op.some((o) => o.cmp === '≈') ? ' «≈»: estimado con los goles esperados según Pinnacle (no hay precio de Pinnacle para esa línea).' : ''} Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
+    sec.append(el('p', 'nota', `${g.sin_pinnacle ? 'Solo las cuotas: este torneo no trae precio de Pinnacle para calcular el valor.' : g.deporte === 'LVBP' && !g.abr ? 'El valor sale cuando se publiquen los abridores.' : `Valor contra ${ref}; en verde, 3 % o más.`}${g.tb.op.some((o) => o.cmp === '≥' || o.cmp === '≤') ? ' «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese.' : ''}${g.tb.op.some((o) => o.cmp === '≈') ? ' «≈»: estimado con los goles esperados según Pinnacle (no hay precio de Pinnacle para esa línea).' : ''} Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
     return sec;
   };
   // pestaña abierta en las tarjetas de análisis: se recuerda al abrir otro juego
@@ -1678,6 +1679,7 @@
       a.append(c);
     }
     if (m && g.tb) a.append(lineaTB(tbDe(g, m.meta)));
+    if (g.sin_pinnacle) a.append(el('p', 'an-veredicto no', 'Sin precio de Pinnacle en este torneo: es informativo, no sale pick.'));
     if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.deporte === 'LVBP' && g.abr
       ? `Con abridores publicados: ${g.abr.v} (${g.visita}) vs ${g.abr.l} (${g.local}). Sin precio de Pinnacle: el valor es según el motor (informativo).`
       : g.deporte === 'LVBP' && 'abr' in g

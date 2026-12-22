@@ -55,6 +55,37 @@ LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas de
              # 19-dic (auditoría): la liga saudí no está en football-data; su motor sale de los marcadores de ESPN
              "soccer_saudi_arabia_pro_league": "ESPN:ksa.1",
              **{k: "COPA:" + "+".join(v) for k, v in COPAS.items()}}
+# 22-dic (Inter-Lazio): supercopas. The Odds API no las trae, así que no hay Pinnacle: entran desde ESPN con el precio de
+# DraftKings sin margen y el motor de las divisiones del país. Son informativas: sin Pinnacle no hay valor ni pick.
+SUPERCOPAS = {"soccer/ita.super_cup": "COPA:I1+I2", "soccer/esp.super_cup": "COPA:SP1+SP2", "soccer/ger.super_cup": "COPA:D1+D2",
+              "soccer/fra.super_cup": "COPA:F1+F2", "soccer/eng.charity": "COPA:E0+E1+E2+E3+EC", "soccer/uefa.super_cup": None}
+LIGAS_FUT.update({"super:" + k: v for k, v in SUPERCOPAS.items()})
+DE_ESPN = {"Internazionale": "Inter Milan"}   # nombre de ESPN → el que usa la página
+SIN_PINNACLE = "este torneo no trae precio de Pinnacle: informativo, sin pick"
+
+
+def supercopas(dias, ahora):
+    try:
+        js = json.load(open(os.path.join(DATOS, "mercado.json"), encoding="utf-8")).get("juegos") or []
+    except (OSError, ValueError):
+        return []
+    out = []
+    for g in js:
+        ini = datetime.fromisoformat(g["inicio"].replace("Z", "+00:00"))
+        dia = ini.astimezone(CARACAS).isoformat(timespec="minutes")
+        if g.get("ruta") not in SUPERCOPAS or g.get("estado") != "pre" or ini <= ahora or dia[:10] not in dias:
+            continue
+        l, v = DE_ESPN.get(g["local"], g["local"]), DE_ESPN.get(g["visita"], g["visita"])
+        if g.get("invertido"):   # la tarjeta conserva el orden que ya tenía la página
+            l, v = g.get("n_local") or l, g.get("n_visita") or v
+        q = g.get("p") or {}
+        lados = [] if None in (q.get("l"), q.get("e"), q.get("v")) else [
+            {"nombre": n, "clave": c, "p": q[k], "mejor": None, "casa": None} for n, c, k in ((l, l, "l"), ("Empate", "Draw", "e"), (v, v, "v"))]
+        out.append({"id": "espn" + str(g["id"]), "inicio": dia, "local": l, "visita": v, "lados": lados, "tot": None, "hcp": None,
+                    "_clave": "super:" + g["ruta"], "_liga": g["liga"], "_mercado": g.get("casa") or "DraftKings", "_neutral": bool(g.get("neutral"))})
+    return out
+
+
 PRE = {}   # (deporte, fecha) -> partidos de precios.json con hándicap y total de Pinnacle (EE. UU. y NBA)
 NBA_NOMBRES = {"ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets", "CHA": "Charlotte Hornets",
                "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers", "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets",
@@ -1370,12 +1401,19 @@ def futbol(partidos, hoy):
             eqs_m = list(modelos[cod][0]["r"])
             l = l if l in modelos[cod][0]["r"] else (_buscar(p["local"], eqs_m) or l)
             v = v if v in modelos[cod][0]["r"] else (_buscar(p["visita"], eqs_m) or v)
+        if p.get("_mercado") and cod in modelos:   # supercopas: los nombres vienen de ESPN
+            eqs_m = list(modelos[cod][0]["r"])
+            l, v = [x if x in modelos[cod][0]["r"] else ALIAS.get(n) if ALIAS.get(n) in modelos[cod][0]["r"] else (_buscar(n, eqs_m) or x)
+                    for x, n in ((l, p["local"]), (v, p["visita"]))]
         ll, le, lv = lado_precio(p, p["local"]), next((x for x in p["lados"] if x["clave"] == "Draw"), None), lado_precio(p, p["visita"])
         pk = np.array([ll["p"], le["p"], lv["p"]]) if ll and le and lv else None
         mot = None
         if cod in modelos and l in modelos[cod][0]["r"] and v in modelos[cod][0]["r"]:
             R, emp = modelos[cod]
             lh, la = _esperados(R, l, v)
+            if p.get("_neutral"):   # cancha neutral: promedio de jugar en cada casa
+                lv_, ll_ = _esperados(R, v, l)
+                lh, la = (lh + ll_) / 2, (la + lv_) / 2
             Mx = _matriz(lh, la, emp)
             i, j = np.indices(Mx.shape)
             pm = np.array([Mx[i > j].sum(), np.trace(Mx), Mx[i < j].sum()])
@@ -1469,6 +1507,10 @@ def futbol(partidos, hoy):
         if cod and not cod.startswith("ESPN:"):
             FD_USADAS.update(cod[5:].split("+") if cod.startswith("COPA:") else [cod])
         sal[-1]["res"] = ["F", l, v, p["inicio"][:10]]
+        if p.get("_mercado"):
+            sal[-1].update(sin_pinnacle=True, valor=[], mejor=None, apostar=False, razon=SIN_PINNACLE)
+            sal[-1]["fuentes"] = [dict(f, n=f"Mercado ({p['_mercado']})") if f["n"].startswith("Mercado") else f for f in sal[-1]["fuentes"]]
+            sal[-1]["pocas"].append(f"Sin precio de Pinnacle: el mercado es el de {p['_mercado']} sin margen y no se busca pick.")
         mx_ = MX.get(p.get("id")) if p.get("id") else None
         if mx_ and mx_.get("mercados"):
             sal[-1]["mk_extra"] = dict(mx_["mercados"], t=mx_.get("t"))
@@ -2114,6 +2156,7 @@ def correr():
                 sel["NFL"].append(p)
             elif l["clave"] in LIGAS_FUT:
                 sel["Fútbol"].append(dict(p, _clave=l["clave"], _liga=l["nombre"]))
+    sel["Fútbol"] += supercopas(dias, ahora)
     juegos = []
     for nombre, fn in (("NFL", lambda: nfl(sel["NFL"], hoy, ahora)), ("NBA", lambda: nba(hoy, ahora)),
                        ("Fútbol", lambda: futbol(sel["Fútbol"], hoy)), ("LVBP", lambda: lvbp(hoy)), ("NCAAB", lambda: ncaab(hoy)),

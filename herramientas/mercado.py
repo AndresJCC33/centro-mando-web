@@ -72,6 +72,13 @@ RUTAS = {
     "soccer/eng.league_cup": ("Fútbol", "Inglaterra · EFL Cup"),
     "soccer/ita.coppa_italia": ("Fútbol", "Italia · Coppa Italia"),
     "soccer/fra.coupe_de_france": ("Fútbol", "Francia · Coupe de France"),
+    # 22-dic: supercopas. The Odds API (Pinnacle) no las trae; ESPN sí (faltó Inter-Lazio en la página)
+    "soccer/ita.super_cup": ("Fútbol", "Italia · Supercoppa"),
+    "soccer/esp.super_cup": ("Fútbol", "España · Supercopa"),
+    "soccer/ger.super_cup": ("Fútbol", "Alemania · Supercopa"),
+    "soccer/fra.super_cup": ("Fútbol", "Francia · Supercopa"),
+    "soccer/eng.charity": ("Fútbol", "Inglaterra · Community Shield"),
+    "soccer/uefa.super_cup": ("Fútbol", "UEFA · Supercopa"),
 }
 # Umbrales para llamar «fuerte» a un movimiento (puntos de probabilidad del ganador; puntos de hándicap)
 FUERTE_P = 0.04
@@ -156,6 +163,7 @@ def leer_evento(ev, deporte, liga):
         "sl": eq["home"].get("abbreviation"), "sv": eq["away"].get("abbreviation"),
         "tl": str(eq["home"].get("id") or ""), "tv": str(eq["away"].get("id") or ""),
         "casa": (od.get("provider") or {}).get("displayName") or (od.get("provider") or {}).get("name"),
+        "neutral": bool(comp.get("neutralSite")),
         "p0": p0, "p": p1, "hcp0": h0, "hcp": h1, "tot0": t0, "tot": t1,
         "volteo": bool(fav0 and fav1 and fav0 != fav1),
     }
@@ -164,7 +172,7 @@ def leer_evento(ev, deporte, liga):
 # ---------------------------------------------------------------- unir con los nombres de la página
 def _norm(s):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
-    s = s.replace("&", " and ").replace("st.", "saint").replace("utd", "united")
+    s = s.replace("&", " and ").replace("st.", "saint").replace("utd", "united").replace("internazionale", "inter milan")
     quitar = {"fc", "cf", "afc", "sc", "ac", "cd", "ud", "club", "de", "the", "1", "sv", "vfb", "vfl", "rc"}
     return " ".join(t for t in re.findall(r"[a-z0-9]+", s) if t not in quitar)
 

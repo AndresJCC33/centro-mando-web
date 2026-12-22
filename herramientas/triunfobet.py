@@ -234,6 +234,8 @@ def _p_justas(j, pre=None):
     lista de valor y de precios.json (pre: el partido de Pinnacle) y, en la LVBP, el total según el motor."""
     fin = next((f["p"] for f in j.get("fuentes") or [] if f.get("n") == "FINAL"), None)
     P = {}
+    if j.get("sin_pinnacle"):   # 22-dic: supercopas; sin el precio de Pinnacle no se calcula valor (ni sale pick)
+        return P
     if j.get("deporte") == "LVBP" and not j.get("abr"):   # 21-dic: sin abridores publicados no se calcula valor
         return P
     if pre:
@@ -397,7 +399,7 @@ def anotar(juegos, doc=None, precio_de=None, guardar=False):
                 pre = None
         usados.add(e["id"])
         j["tb"] = {"evento": f"{e['local']} vs. {e['visita']}", "torneo": e.get("torneo", ""), "act": doc.get("generado"), "url": enlace(e),
-                   "ref": "motor" if j.get("deporte") == "LVBP" else "Pinnacle", "op": opciones(j, e, inv, pre)}
+                   "ref": "motor" if j.get("deporte") == "LVBP" else None if j.get("sin_pinnacle") else "Pinnacle", "op": opciones(j, e, inv, pre)}
         if j.get("deporte") == "LVBP" and e.get("ml"):
             # sin Pinnacle, el mercado de la LVBP es TriunfoBet sin su margen: va en «¿Quién gana?» y en el historial
             # del motor (motor contra mercado), sin tocar la probabilidad FINAL (sigue siendo la del motor)

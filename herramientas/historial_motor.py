@@ -92,7 +92,7 @@ def foto(g, t, mk=None):
     mot = [[f["n"], [float(x) for x in f["p"]]] for f in fu if f["n"] != "FINAL" and not f["n"].startswith("Mercado")]
     s = {"id": g["id"], "deporte": g["deporte"], "liga": g.get("liga"), "inicio": g["inicio"],
          "sin_hora": bool(g.get("sin_hora")), "local": g["local"], "visita": g["visita"], "tres": bool(g.get("tres")),
-         "pm": _p(fu, "Mercado"), "mot": mot, "pf": _p(fu, "FINAL"), "t": t}
+         "pm": None if g.get("sin_pinnacle") else _p(fu, "Mercado"), "mot": mot, "pf": _p(fu, "FINAL"), "t": t}
     ks = g.get("kalshi") or {}
     if ks.get("p"):   # 19-dic: precio de Kalshi y contratos negociados antes del juego (para medir si anticipa el cierre)
         s["ks"], s["ksv"] = ks["p"], ks.get("vol")

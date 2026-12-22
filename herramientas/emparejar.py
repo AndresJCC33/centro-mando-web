@@ -18,7 +18,7 @@ QUITAR = {"fc", "cf", "afc", "sc", "ac", "cd", "ud", "club", "de", "the", "1", "
 
 def norm(s):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
-    s = s.replace("&", " and ").replace("st.", "saint").replace("utd", "united").replace("'", "")
+    s = s.replace("&", " and ").replace("st.", "saint").replace("utd", "united").replace("'", "").replace("internazionale", "inter milan")
     return " ".join(t for t in re.findall(r"[a-z0-9]+", s) if t not in QUITAR)
 
 

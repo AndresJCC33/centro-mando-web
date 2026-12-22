@@ -38,6 +38,8 @@ FUTBOL = {
     "Japón · J1 League": ["KXJLEAGUEGAME"], "Brasil · Serie A": ["KXBRASILEIROGAME"], "México · Liga MX": ["KXLIGAMXGAME"],
     "Argentina · Liga Profesional": ["KXARGPREMDIVGAME"], "Champions League": ["KXUCLGAME"], "Europa League": ["KXUELGAME"],
     "Conference League": ["KXUECLGAME"],
+    "Italia · Supercoppa": ["KXITASUPERCUPGAME"], "España · Supercopa": ["KXESPSUPERCUPGAME"], "Francia · Supercopa": ["KXFRASUPERCUPGAME"],
+    "Alemania · Supercopa": ["KXGERSCGAME"], "UEFA · Supercopa": ["KXUEFASCGAME"],
 }
 
 
@@ -83,7 +85,7 @@ def bajar(series):
                 bid, ask, last = _num(m.get("yes_bid_dollars")), _num(m.get("yes_ask_dollars")), _num(m.get("last_price_dollars"))
                 # precio: punto medio si hay oferta y demanda razonables; si no, el último que se negoció
                 mid = (bid + ask) / 2 if bid is not None and ask and ask - bid <= 0.12 else (last or None)
-                nombre = m.get("yes_sub_title") or m.get("title") or ""
+                nombre = (m.get("yes_sub_title") or m.get("title") or "").removeprefix("Reg Time: ")   # en copas aclara «90 minutos»
                 e["lados"].append({"n": nombre, "empate": m["ticker"].endswith("-TIE") or nombre.lower() in ("tie", "draw"),
                                    "p": mid, "bid": bid, "ask": ask, "prev": _num(m.get("previous_price_dollars")),
                                    "vol": _num(m.get("volume_fp")) or 0.0, "vol24": _num(m.get("volume_24h_fp")) or 0.0,
