@@ -432,7 +432,7 @@
    "inicio": "2026-12-22T23:00:00Z",
    "sp_local": "Wilmer Flores",
    "sp_visita": "Angelo Cabral",
-   "tb_t": "2026-12-22T17:23-04:00",
+   "tb_t": "2026-12-22T17:38-04:00",
    "tb_ml": [
     1.833,
     1.87
@@ -448,12 +448,12 @@
      "lado": "local",
      "linea": null,
      "cuota": 1.833,
-     "p_final": 0.5574954886341968,
+     "p_final": 0.5615309091276489,
      "p_mercado": 0.5049959492303538,
-     "p_mezcla": 0.5172409011422597,
-     "ev": 0.021889230666482795,
-     "ev_mezcla": -0.05189742820623794,
-     "filtro": "DESCARTADO",
+     "p_mezcla": 0.5181903550863007,
+     "ev": 0.029286156430980426,
+     "ev_mezcla": -0.05015707912681078,
+     "filtro": "CONFIANZA SIN EV",
      "abridor_local": "Wilmer Flores",
      "abridor_visit": "Angelo Cabral",
      "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 119 · MiLB/MLB 275)",
@@ -464,11 +464,11 @@
      "lado": "visitante",
      "linea": null,
      "cuota": 1.87,
-     "p_final": 0.44250451136580315,
+     "p_final": 0.4384690908723511,
      "p_mercado": 0.4950040507696462,
-     "p_mezcla": 0.4827590988577404,
-     "ev": -0.17251656374594804,
-     "ev_mezcla": -0.09724048513602546,
+     "p_mezcla": 0.48180964491369926,
+     "ev": -0.1800628000687034,
+     "ev_mezcla": -0.09901596401138235,
      "filtro": "DESCARTADO",
      "abridor_local": "Wilmer Flores",
      "abridor_visit": "Angelo Cabral",
@@ -480,11 +480,11 @@
      "lado": "over",
      "linea": 12.5,
      "cuota": 1.833,
-     "p_final": 0.5013739091517029,
+     "p_final": 0.49985390915170286,
      "p_mercado": 0.5049959492303538,
-     "p_mezcla": 0.5023433200941887,
-     "ev": -0.08098162452492863,
-     "ev_mezcla": -0.07920469426735216,
+     "p_mezcla": 0.5012301359104774,
+     "ev": -0.08376778452492861,
+     "ev_mezcla": -0.08124516087609496,
      "filtro": "DESCARTADO",
      "abridor_local": "Wilmer Flores",
      "abridor_visit": "Angelo Cabral",
@@ -496,11 +496,11 @@
      "lado": "under",
      "linea": 12.5,
      "cuota": 1.87,
-     "p_final": 0.4986260908482971,
+     "p_final": 0.5001460908482971,
      "p_mercado": 0.4950040507696462,
-     "p_mezcla": 0.4976566799058113,
-     "ev": -0.06756921011368433,
-     "ev_mezcla": -0.0693820085761328,
+     "p_mezcla": 0.4987698640895225,
+     "ev": -0.06472681011368442,
+     "ev_mezcla": -0.06730035415259283,
      "filtro": "DESCARTADO",
      "abridor_local": "Wilmer Flores",
      "abridor_visit": "Angelo Cabral",
@@ -508,7 +508,7 @@
      "perfil_sp_visit": "muestra CORTA (bateadores enfrentados efectivos: LVBP 40 · MiLB/MLB 0; mínimo 100) -> casi un abridor promedio; no hay pick"
     }
    ],
-   "generado": "2026-12-22T17:24-04:00"
+   "generado": "2026-12-22T17:40-04:00"
   },
   "869890": {
    "game_pk": "869890",
@@ -517,7 +517,7 @@
    "inicio": "2026-12-22T23:00:00Z",
    "sp_local": "Bo Takahashi",
    "sp_visita": "Angel Cuenca",
-   "tb_t": "2026-12-22T17:23-04:00",
+   "tb_t": "2026-12-22T17:38-04:00",
    "tb_ml": [
     1.769,
     1.952
@@ -593,7 +593,7 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 294 · MiLB/MLB 216)"
     }
    ],
-   "generado": "2026-12-22T17:24-04:00"
+   "generado": "2026-12-22T17:40-04:00"
   },
   "869892": {
    "game_pk": "869892",
@@ -602,7 +602,7 @@
    "inicio": "2026-12-22T23:00:00Z",
    "sp_local": "Max Castillo",
    "sp_visita": "Mauricio Veliz",
-   "tb_t": "2026-12-22T17:23-04:00",
+   "tb_t": "2026-12-22T17:38-04:00",
    "tb_ml": [
     1.526,
     2.35
@@ -678,7 +678,7 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 28 · MiLB/MLB 310)"
     }
    ],
-   "generado": "2026-12-22T17:24-04:00"
+   "generado": "2026-12-22T17:40-04:00"
   },
   "869882": {
    "game_pk": "869882",
@@ -687,7 +687,7 @@
    "inicio": "2026-12-22T23:00:00Z",
    "sp_local": "Triston McKenzie",
    "sp_visita": "Jaime Barria",
-   "tb_t": "2026-12-22T17:23-04:00",
+   "tb_t": "2026-12-22T17:38-04:00",
    "tb_ml": [
     1.952,
     1.769
@@ -763,7 +763,7 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 0 · MiLB/MLB 460)"
     }
    ],
-   "generado": "2026-12-22T17:24-04:00"
+   "generado": "2026-12-22T17:40-04:00"
   }
  }
 }
