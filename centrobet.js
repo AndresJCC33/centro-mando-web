@@ -50,6 +50,7 @@
     }
     if (o.estado === 'ABIERTA') b.append(el('b', '', o.cuota.toFixed(2)), el('small', '', `${n2(o.monto)} créditos`));
     else b.append(el('b', cl(o.neto), sg(o.neto)), el('small', '', `${RES[o.estado]} a ${o.cuota.toFixed(2)}`));
+    if (o.nota === 'reconstruida') a.append(el('p', '', 'Reconstruida'));
     li.append(a, b);
     return li;
   };
@@ -96,6 +97,8 @@
     const s = $('#historial'); s.replaceChildren(el('h2', '', 'Operaciones terminadas'));
     const xs = D.operaciones.filter((o) => o.estado !== 'ABIERTA');
     if (!xs.length) { s.append(vacio('Todavía no termina ninguna.')); return; }
+    const rec = D.operaciones.filter((o) => o.nota === 'reconstruida').length;
+    if (rec) s.append(vacio(`${rec} operaciones son reconstruidas: lo que el bot habría hecho desde el 18 de diciembre con los picks y las cuotas de TriunfoBet publicados a cada hora. En vivo trabaja desde el 22.`));
     const g = new Map();
     for (const o of xs) { const k = o.liquidada.slice(0, 10); if (!g.has(k)) g.set(k, []); g.get(k).push(o); }
     for (const [, os] of g) {

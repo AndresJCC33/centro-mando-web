@@ -5,7 +5,7 @@ import os
 from . import MODO, __version__, estadisticas, simulador, tiempo
 from .config import ESPEC
 
-COL_OP = ("id tipo creada monto cuota apuesta estado pago neto liquidada").split()
+COL_OP = ("id tipo creada monto cuota apuesta estado pago neto liquidada nota").split()
 COL_PI = ("cat juego deporte liga local visita inicio sin_hora mercado lado linea apuesta cuota cuota_cierre p evento_tb url estado marcador").split()
 COL_RE = ("cat juego deporte liga local visita inicio sin_hora apuesta cuota_origen casa_origen p cuota_tb evento_tb estado motivo primero ultimo operacion_id").split()
 
