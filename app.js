@@ -579,7 +579,8 @@
   let DSC = null;   // descanso y calendario de cada equipo (descanso.json)
   let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
   let LA = null;   // LVBP: abridores y alineación oficial (lvbp_abridores.json)
-  const C_LOC = '#3b74d6', C_VIS = '#e0485a', C_EMP = '#6f7689';
+  // 21-dic: las barras van con el color de cada equipo (cada tarjeta pone --bl y --bv); más/menos y sí/no, con colores aparte
+  const C_LOC = 'var(--bl)', C_VIS = 'var(--bv)', C_EMP = 'var(--be)', C_MAS = 'var(--mas)', C_MENOS = 'var(--menos)';
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
 
@@ -657,12 +658,12 @@
     sec.append(el('h4', '', 'Bajas'));
     const cols = el('div', 'bj-cols');
     for (const [k, nombre] of lados) {
-      const c = el('div', 'bj-eq');
+      const c = el('div', 'bj-eq'); c.style.setProperty('--c', k === 'l' ? C_LOC : C_VIS);
       const bs = x[k].bajas;
       const g = bs.filter((b) => b.sev === 'alta').length;
       const m = bs.filter((b) => b.sev === 'media').length;
       const cab = el('div', 'bj-eq-cab');
-      cab.append(el('b', '', nombre), el('span', 'bj-resumen ' + (g ? 'alta' : m ? 'media' : 'ok'),
+      cab.append(conEscudo(nombre), el('span', 'bj-resumen ' + (g ? 'alta' : m ? 'media' : 'ok'),
         g ? `${g} ${g === 1 ? 'grave' : 'graves'}` : m ? `${m} a tener en cuenta` : x[k].partidos ? 'Sin bajas importantes' : 'Sin datos'));
       c.append(cab);
       if (x[k].alineacion) c.append(el('p', 'bj-ali', '✓ Alineación oficial publicada'));
@@ -806,7 +807,8 @@
       // equipo / partido
       const seg = el('div', 'pj-seg');
       for (const [k, nombre] of vistas) {
-        const b = el('button', '', nombre);
+        const b = el('button', '');
+        b.append(k === 'eq' ? document.createTextNode(nombre) : conEscudo(nombre));
         b.type = 'button';
         b.setAttribute('aria-pressed', String(k === vista));
         b.addEventListener('click', () => { vista = k; pintar(); });
@@ -911,7 +913,7 @@
       for (const k of Object.keys(j.p)) {
         const li = el('li');
         const d = j.p0 ? j.p[k] - j.p0[k] : null;
-        li.append(el('span', '', nomLado(j, k) === 'el empate' ? 'Empate' : nomLado(j, k)),
+        li.append(k === 'l' || k === 'v' ? conEscudo(nomLado(j, k)) : el('span', '', 'Empate'),
           el('span', 'n', j.p0 ? `${pct0(j.p0[k])} → ${pct0(j.p[k])}` : pct0(j.p[k])),
           el('span', 'n ' + (d == null ? '' : d >= 0.015 ? 'sube' : d <= -0.015 ? 'baja' : ''), d == null ? '' : d >= 0.015 ? '↑' : d <= -0.015 ? '↓' : '='));
         ul.append(li);
@@ -947,17 +949,21 @@
     }
     if (j.apertura_propia) notas.push('TriunfoBet publica la LVBP el mismo día: la «apertura» es nuestra primera foto (cada 30 min), sin su margen.');
     for (const n of notas) b.append(el('p', 'mk-nota', n));
-    b.append(el('p', 'an-ley', `Líneas de ${j.casa || 'DraftKings'}`));
+    b.append(el('p', 'an-ley', `Líneas de ${(j.casa || 'DraftKings').replace('Draft Kings', 'DraftKings')}`));
     return b;
   };
   const pct0 = (p) => `${Math.round(p * 100)} %`;
   const pct1 = (p) => `${(p * 100).toFixed(1).replace('.', ',')} %`;
+  // puntos de color con su nombre
+  const leyendaColor = (xs) => { const u = el('ul', 'an-puntos'); for (const [c, t] of xs) { const li = el('li', '', t); li.style.setProperty('--c', c); u.append(li); } return u; };
   const barraApilada = (partes, alto = 34) => {
     const b = el('div', 'an-apilada');
     b.style.height = alto + 'px';
+    // el nombre va solo si caben enteros en el teléfono los de todos los lados grandes; si no, solo los porcentajes
+    const cabe = partes.every(([p, , txt]) => p < 0.3 || !txt || txt.length * 8 + 8 <= p * 218);
     for (const [p, color, txt] of partes) {
       if (p <= 0) continue;
-      const s = el('span', '', p >= 0.3 ? (txt || pct0(p)) : p >= 0.1 ? pct0(p) : '');
+      const s = el('span', p < 0.17 ? 'chico' : '', p >= 0.3 ? (cabe && txt ? txt : pct0(p)) : p >= 0.08 ? pct0(p) : '');
       s.style.width = (p * 100) + '%';
       s.style.background = color;
       b.append(s);
@@ -976,18 +982,43 @@
     const s = svgEl('svg', { viewBox: `0 0 ${W} ${H + M}`, class: 'an-hist', role: 'img', 'aria-label': `Distribución del total de ${unidad}` });
     for (const [x, p] of hist) {
       const h = (p / pmax) * (H - 6);
-      s.append(svgEl('rect', { x: sx(x) + 0.5, y: H - h, width: Math.max(1, ancho - 1), height: h, fill: linea != null && x + (xs[1] - xs[0] || 1) / 2 > linea ? C_LOC : C_VIS, opacity: 0.88 }));
+      s.append(svgEl('rect', { x: sx(x) + 0.5, y: H - h, width: Math.max(1, ancho - 1), height: h, rx: 1.5, style: `fill:${linea == null || x + (xs[1] - xs[0] || 1) / 2 > linea ? C_MAS : C_MENOS}` }));
     }
     if (linea != null) s.append(svgEl('line', { x1: sx(linea), x2: sx(linea), y1: 0, y2: H, stroke: '#f2f4f8', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }));
-    const marcas = paso0 === 1 && hist.length <= 31 ? hist.map((h) => h[0] + 0.5) : [0, 1, 2, 3, 4].map((k) => min + ((max - min) * k) / 4);
+    const marcas = paso0 === 1 && hist.length <= 16 ? hist.map((h) => h[0] + 0.5) : [0, 1, 2, 3, 4].map((k) => min + ((max - min) * k) / 4);
     for (const x of marcas) {
-      const t = svgEl('text', { x: sx(x), y: H + 14, 'text-anchor': 'middle', class: 'an-eje' });
+      const borde = paso0 === 1 && hist.length <= 16 ? 0 : x === marcas[0] ? -1 : x === marcas[marcas.length - 1] ? 1 : 0;   // los de las puntas, sin cortarse
+      const t = svgEl('text', { x: sx(x), y: H + 14, 'text-anchor': borde < 0 ? 'start' : borde > 0 ? 'end' : 'middle', class: 'an-eje' });
       t.textContent = Math.round(x);
       s.append(t);
     }
     return s;
   };
-  const tablaDatos = (d) => {
+  const unidadTotal = (g) => ({ NHL: 'goles', 'Fútbol': 'goles', LVBP: 'carreras', MLB: 'carreras' }[g.deporte] || 'puntos');
+  const tablaDatos = (d, g) => {
+    // dos columnas, una por equipo: cara a cara
+    const es = (h, i) => h === (i ? g.visita : g.local) || h === (g.cod || [])[i];
+    if (g && d.cab.length === 3 && !d.cab[0] && es(d.cab[1], 0) && es(d.cab[2], 1)) {
+      const s = el('section', 'an-bloque cc-sec');
+      s.append(el('h4', '', d.t.replace(/ en casa y .* fuera \(promedios por partido\)$/, ' en casa, rival fuera').replace(/ \(temporada\)$/, '')), cabCara(g));
+      for (const f of d.filas) s.append(caraACara(f[0], f[1], f[2]));
+      return [s];
+    }
+    const ad = g && g.cod && d.cab.length === 5 && /^ataque /.test(d.cab[1]) && /^defensa /.test(d.cab[3]);
+    if (ad) {
+      const i = g.cod.indexOf(d.cab[1].slice(7)), n = [g.local, g.visita];
+      const s = el('section', 'an-bloque cc-sec');
+      if (i >= 0) { s.style.setProperty('--bl', i ? 'var(--bv0)' : 'var(--bl0)'); s.style.setProperty('--bv', i ? 'var(--bl0)' : 'var(--bv0)'); }
+      const cab = el('div', 'cc-cab');
+      for (const [k, que] of [[i, 'Ataque'], [1 - i, 'Defensa']]) { const b = conEscudo(i >= 0 ? n[k] : ''), w = el('span', ''); w.append(b.lastChild, el('small', '', que)); b.append(w); cab.append(b); }
+      s.append(el('h4', '', d.t), cab);
+      for (const f of d.filas) s.append(caraPuestos(f));
+      s.append(el('p', 'cc-pie', 'Entre paréntesis, el puesto en la liga (1.º es el mejor). Barra más larga: mejor puesto.'));
+      return [s];
+    }
+    // «Rating ajustado por rival (ataque / defensa, …)»: título corto y la explicación debajo
+    const largo = d.t.match(/^(Rating ajustado por rival) \((.*)\)$/);
+    if (largo) d = { ...d, t: largo[1], baja: 'Ataque / defensa: puntos por 100 posesiones sobre la media.', cab: d.cab.map((c, i) => (i === 2 ? c.replace('puesto de', 'Puesto de') : i === 1 ? 'Rating' : c)) };
     const t = el('table', 'mini an');
     const th = el('thead'); const tr = el('tr');
     d.cab.forEach((h, i) => tr.append(el('th', i ? 'n' : '', h)));
@@ -995,8 +1026,12 @@
     const tb = el('tbody');
     for (const f of d.filas) { const r = el('tr'); f.forEach((v, i) => r.append(el('td', i ? 'n' : '', v == null ? '—' : String(v)))); tb.append(r); }
     t.append(tb);
-    const caja = el('div', 'caja'); caja.append(t);
-    return [el('h5', '', d.t), caja];
+    const s = el('section', 'an-bloque an-tabla');
+    const i = g && g.cod ? g.cod.findIndex((c) => new RegExp(`^Jugadores de ${c}\\b`).test(d.t)) : -1;
+    const h4 = el('h4', '');
+    if (i >= 0) { h4.append(conEscudo(i ? g.visita : g.local)); s.style.setProperty('--c', i ? C_VIS : C_LOC); s.append(h4, el('p', 'an-bajada', 'Los que más minutos juegan')); } else { h4.textContent = d.t; s.append(h4); if (d.baja) s.append(el('p', 'an-bajada', d.baja)); }
+    s.append(t);
+    return [s];
   };
   // clima a la hora del juego (datos/clima.json): solo deportes al aire libre
   const bloqueClima = (g) => {
@@ -1021,6 +1056,41 @@
   };
 
   // últimos 5 de cada equipo y enfrentamientos directos (antes del partido)
+  // nombre del equipo con su escudo delante
+  const conEscudo = (n) => { const w = el('b', 'con-esc'); const e = escudoEq(n); if (e) { e.className = 'mini-esc'; w.append(e); } w.append(document.createTextNode(n)); return w; };
+  const pipas = (t) => { const w = el('span', 'an-pipas'); for (const c of String(t).split(/\s+/)) w.append(el('i', 'an-gpe ' + c, c)); return w; };
+  // «cara a cara»: el valor de cada equipo a su lado, el nombre al centro y dos barras que salen del medio con sus colores
+  // en estas filas el número más bajo es el mejor; las neutras llevan barra pero no resaltan a nadie
+  const MENOS_MEJOR = /puntos en contra|permitid|pérdidas$|\(defensa\)|rival$|^faltas|^amarillas|^rojas|^ponches/i;
+  const SIN_BARRA = /^juegos|^liga|portero|descanso/i, NEUTRO = /^ritmo|más de|ambos anotan|total/i;
+  const numDe = (v) => { const m = String(v == null ? '' : v).replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? +m[0] : null; };
+  const caraACara = (nom, a, b) => {
+    const f = el('div', 'cc');
+    if (/^últimos/i.test(nom)) { f.append(pipas(a), el('span', 'cc-n', nom), pipas(b)); f.classList.add('cc-pip'); return f; }
+    const x = numDe(a), y = numDe(b), ok = x != null && y != null && x >= 0 && y >= 0 && !SIN_BARRA.test(nom);
+    const gana = !ok || x === y || NEUTRO.test(nom) ? '' : (x > y) !== MENOS_MEJOR.test(nom) ? 'l' : 'v';
+    if (!gana) f.classList.add('igual');
+    f.append(el('b', 'cc-l' + (gana === 'l' ? ' mejor' : ''), a == null ? '—' : String(a)), el('span', 'cc-n', nom), el('b', 'cc-v' + (gana === 'v' ? ' mejor' : ''), b == null ? '—' : String(b)));
+    if (ok && Math.max(x, y) > 0) {
+      const mx = Math.max(x, y), p = el('div', 'cc-b');
+      for (const [k, v] of [['l', x], ['v', y]]) { const w = el('i', k); const z = el('em', ''); z.style.width = (v / mx) * 100 + '%'; w.append(z); p.append(w); }
+      f.append(p);
+    }
+    return f;
+  };
+  // ataque de uno contra defensa del otro: [dato, ataque, puesto, defensa, puesto]; la barra es el puesto entre los 32
+  const caraPuestos = ([nom, a, pa, b, pb]) => {
+    const f = el('div', 'cc');
+    const x = numDe(pa), y = numDe(pb), v = (val, pu, c) => { const w = el('b', c, String(val == null ? '—' : val)); if (pu != null) w.append(el('small', '', ` (${pu}.º)`)); return w; };
+    f.append(v(a, x, 'cc-l' + (x != null && y != null && x < y ? ' mejor' : '')), el('span', 'cc-n', nom), v(b, y, 'cc-v' + (x != null && y != null && y < x ? ' mejor' : '')));
+    if (x != null && y != null) {
+      const p = el('div', 'cc-b');
+      for (const [k, z] of [['l', x], ['v', y]]) { const w = el('i', k), m = el('em', ''); m.style.width = Math.max(4, ((33 - z) / 32) * 100) + '%'; w.append(m); p.append(w); }
+      f.append(p);
+    }
+    return f;
+  };
+  const cabCara = (g) => { const c = el('div', 'cc-cab'); for (const n of [g.local, g.visita]) c.append(conEscudo(n)); return c; };
   const bloqueForma = (g) => {
     const fo = g.forma;
     if (!fo || (!(fo.l || []).length && !(fo.v || []).length && !(fo.h2h || []).length)) return null;
@@ -1029,17 +1099,18 @@
     sec.append(el('h4', '', 'Últimos 5 y enfrentamientos'));
     const fecha = (f) => F.dia(f);
     const equipo = (nom, xs) => {
-      const b = el('div', 'an-forma-eq');
+      const b = el('div', 'an-forma-eq'); b.style.setProperty('--c', nom === g.local ? C_LOC : C_VIS);
       const res = xs.map((x) => x.r);
       const cab = el('div', 'an-forma-cab');
-      cab.append(el('b', '', nom), el('span', 'an-forma-res', `${res.filter((r) => r === 'G').length}G ${res.filter((r) => r === 'E').length ? res.filter((r) => r === 'E').length + 'E ' : ''}${res.filter((r) => r === 'P').length}P`));
+      cab.append(conEscudo(nom), el('span', 'an-forma-res', `${res.filter((r) => r === 'G').length}G ${res.filter((r) => r === 'E').length ? res.filter((r) => r === 'E').length + 'E ' : ''}${res.filter((r) => r === 'P').length}P`));
       b.append(cab);
       if (!xs.length) { b.append(el('p', 'nota', 'Sin juegos en los datos.')); return b; }
       const t = el('table', 'an-forma-t');
       const tb = el('tbody');
       for (const x of xs) {
         const tr = el('tr');
-        tr.append(el('td', 'f', fecha(x.f)), el('td', 'r', `${x.casa ? 'vs' : '@'} ${x.rival}`), el('td', 'n', x.m),
+        const ri = el('td', 'r'); ri.append(el('span', 'an-vs', x.casa ? 'vs' : '@')); const er = escudoEq(x.rival); if (er) { er.className = 'mini-esc'; ri.append(er); } ri.append(document.createTextNode(x.rival));
+        tr.append(el('td', 'f', fecha(x.f)), ri, el('td', 'n', x.m),
           el('td', 'rr'));
         tr.lastChild.append(el('span', 'an-gpe ' + x.r, RT[x.r] || x.r));
         tb.append(tr);
@@ -1060,7 +1131,7 @@
     hb.append(cab);
     if (!h.length) hb.append(el('p', 'nota', 'No se enfrentaron en el periodo que cubren los datos.'));
     else {
-      const t = el('table', 'an-forma-t');
+      const t = el('table', 'an-forma-t h2h');
       const tb = el('tbody');
       for (const x of h) {
         const tr = el('tr');
@@ -1081,19 +1152,15 @@
     const e = g.estad;
     if (!e || (!e.l && !e.v)) return null;
     const A = e.l || {}, B = e.v || {};
-    const sec = el('section', 'an-forma an-estad');
+    const sec = el('section', 'an-bloque cc-sec');
     sec.append(el('h4', '', 'Últimos 10 de liga'));
     const n1 = (x) => (x == null ? '—' : nf(1).format(x));
     const par = (o, k) => (o[k] == null && o[k + '_c'] == null ? '—' : `${n1(o[k])} / ${n1(o[k + '_c'])}`);
     const pc = (o, k) => (o[k] == null ? '—' : pct0(o[k]));
-    const t = el('table', 'pj-tabla an-estad-t an-estad-ult');
-    const th = el('tr');
-    for (const [h, cl] of [['', ''], [g.local, 'n'], [g.visita, 'n']]) th.append(el('th', cl, h));
-    const thead = el('thead'); thead.append(th); t.append(thead);
-    const tb = el('tbody');
-    const fila = (nom, a, b, cl = '') => { const tr = el('tr', cl); tr.append(el('td', '', nom), el('td', 'n', a), el('td', 'n', b)); tb.append(tr); };
-    const grupo = (nom) => { const tr = el('tr', 'an-estad-g'); const td = el('td', '', nom); td.colSpan = 3; tr.append(td); tb.append(tr); };
-    if (!e.misma_liga) fila('Liga', A.liga || 'sin datos', B.liga || 'sin datos', 'mh-liga');
+    sec.append(cabCara(g));
+    const fila = (nom, a, b) => sec.append(caraACara(nom, a, b));
+    const grupo = (nom) => sec.append(el('h5', 'an-h5', nom));
+    if (!e.misma_liga) fila('Liga', A.liga || 'sin datos', B.liga || 'sin datos');
     grupo('Promedio por partido · a favor / en contra');
     fila('Goles', par({ g: A.gf, g_c: A.gc }, 'g'), par({ g: B.gf, g_c: B.gc }, 'g'));
     fila('Tiros al arco', par(A, 'arco'), par(B, 'arco'));
@@ -1109,20 +1176,14 @@
     fila('Ambos anotan', pc(A, 'ambos'), pc(B, 'ambos'));
     fila('Más de 9.5 córners', pc(A, 'c95'), pc(B, 'c95'));
     fila('Más de 4.5 amarillas', pc(A, 't45'), pc(B, 't45'));
-    t.append(tb);
-    sec.append(t);
     // proyección: lo que hace uno y lo que permite el otro, promediado
     const pr = e.proy || {};
     const ls = [];
-    const txt = (k, nom) => { const x = pr[k]; if (x) ls.push(`${nom}: ${n1(x[0])} – ${n1(x[1])} (total ${n1(x[0] + x[1])})`); };
+    const txt = (k, nom) => { const x = pr[k]; if (x) ls.push([`${nom} · total ${n1(x[0] + x[1])}`, n1(x[0]), n1(x[1])]); };
     txt('goles', 'Goles'); txt('arco', 'Tiros al arco'); txt('tiros', 'Tiros'); txt('corners', 'Córners'); txt('faltas', 'Faltas'); txt('amarillas', 'Amarillas');
     if (ls.length) {
-      const bq = el('div', 'mh-acerto-j');
-      bq.append(el('b', '', 'Proyección del partido'));
-      const ul = el('ul', '');
-      for (const x of ls) ul.append(el('li', '', x));
-      bq.append(ul);
-      sec.append(bq);
+      grupo('Proyección del partido');
+      for (const [n, x, y] of ls) { const f = caraACara(n, x, y); f.classList.add('igual'); sec.append(f); }
     }
     const notas = [];
     if (!e.l || !e.v) notas.push(`Sin datos de ${!e.l ? g.local : g.visita}.`);
@@ -1259,6 +1320,7 @@
         const barra = el('div', 'dk-res-barra');
         for (const [x, cls] of [[a, 'izq'], [b, 'der']]) {
           const seg = el('div', 'dk-seg ' + cls);
+          seg.style.background = k === 'total' ? (cls === 'izq' ? C_MAS : C_MENOS) : cls === 'izq' ? C_LOC : C_VIS;
           seg.style.flex = String(Math.max(x[i], 0.0001));
           if (x[i] >= 14) seg.textContent = `${x[i]} %`;
           seg.title = `${tr(x[0])}: ${x[i]} %`;
@@ -1267,12 +1329,12 @@
         fila.append(el('span', 'dk-n', n), barra);
         res.append(fila);
       }
-      res.append(el('p', 'dk-res-pie', `azul ${tr(a[0])} · rojo ${tr(b[0])}`));
+      const lg2 = leyendaColor(k === 'total' ? [[C_MAS, tr(a[0])], [C_MENOS, tr(b[0])]] : [[C_LOC, tr(a[0])], [C_VIS, tr(b[0])]]); lg2.classList.add('dk-res-pie'); res.append(lg2);
     }
     if (res.childElementCount > 1) s.append(res);
     if (d.mov_linea) s.append(el('p', 'nota', 'Línea en DraftKings: ' + d.mov_linea));
     if (d.mov_reparto) s.append(el('p', 'nota', 'Reparto: ' + d.mov_reparto));
-    s.append(el('p', 'nota', `Dinero fuerte: en el hándicap o el total, un lado con la mayoría del dinero (50 % o más) y la minoría de los boletos, con 20 puntos o más de diferencia. En el ganador no se marca: el favorito siempre junta más dinero por boleto. Es contexto: no cambia los picks.${DKS.generado ? ' Datos de las ' + DKS.generado.slice(11, 16) + '.' : ''}`));
+    s.append(notaH(`Dinero fuerte: en el hándicap o el total, un lado con la mayoría del dinero (50 % o más) y la minoría de los boletos, con 20 puntos o más de diferencia. En el ganador no se marca: el favorito siempre junta más dinero por boleto. Es contexto: no cambia los picks.${DKS.generado ? ' Datos de las ' + DKS.generado.slice(11, 16) + '.' : ''}`, 'Qué es dinero fuerte'));
     return s;
   };
   const bloqueOtrosMercados = (g) => {
@@ -1295,7 +1357,7 @@
         const tr = el('tr', f.ev != null && f.ev >= 0.03 ? 'an-valor-si' : '');
         const tdM = el('td', 'n', f.mejor ? am(f.mejor) : '—');
         if (f.mejor) tdM.append(el('small', 'an-casa', String(f.casa || '').replace(/\.ag$/, '')));
-        tr.append(el('td', '', f.sel), el('td', 'n', pct0(f.p)), el('td', 'n', am(f.justa)), tdM,
+        tr.append(el('td', '', String(f.sel).replace(/ \((1\.er periodo|1\.ª mitad)\)$/, '')), el('td', 'n', pct0(f.p)), el('td', 'n', am(f.justa)), tdM,
           el('td', 'n ' + (f.ev == null ? '' : f.ev >= 0.03 ? 'pos' : f.ev < 0 ? 'neg' : ''), f.ev == null ? '—' : F.pcts(f.ev)));
         tb.append(tr);
       }
@@ -1398,7 +1460,7 @@
     }
     if (L && V && dep === 'NFL' && Math.abs(L.dias - V.dias) >= 3) { const [a, b] = L.dias > V.dias ? [g.local, g.visita] : [g.visita, g.local]; lec.push(`${a} llega con ${Math.max(L.dias, V.dias) - 1} días de descanso y ${b} con ${Math.min(L.dias, V.dias) - 1}.`); }
     for (const x of lec) s.append(el('p', 'an-desc-lect', x));
-    s.append(el('p', 'nota', 'El cansancio pesa sobre todo en NBA y NHL (segundo de dos días seguidos, 3 juegos en 4 noches). Las casas ya lo descuentan en buena parte: es contexto.'));
+    s.append(notaH('El cansancio pesa sobre todo en NBA y NHL (segundo de dos días seguidos, 3 juegos en 4 noches). Las casas ya lo descuentan en buena parte: es contexto.'));
     return s;
   };
   const PM_MIN = 5000;   // 21-dic: con menos de US$5.000 negociados el precio de Polymarket todavía no dice mucho
@@ -1438,7 +1500,7 @@
         ? `Con estos árbitros los juegos han terminado ${fmt(J.dif)} puntos sobre la línea en promedio (${pct0(J.over)} pasaron el total). Tendencia hacia el Over.`
         : `Con estos árbitros los juegos han terminado ${fmt(J.dif)} puntos bajo la línea en promedio (${pct0(J.over)} pasaron el total). Tendencia hacia el Under.`));
     }
-    s.append(el('p', 'nota', 'Juegos de esta temporada que pitó cada uno: «Over» es el % que pasó el total de DraftKings y «vs línea», cuántos puntos más o menos que esa línea terminaron. Cada árbitro lleva pocos juegos (10 a 25): un juego de NBA se desvía de la línea ±18 puntos, así que diferencias de 3-4 puntos todavía pueden ser casualidad. Es contexto, no cambia picks.'));
+    s.append(notaH('Juegos de esta temporada que pitó cada uno: «Over» es el % que pasó el total de DraftKings y «vs línea», cuántos puntos más o menos que esa línea terminaron. Cada árbitro lleva pocos juegos (10 a 25): un juego de NBA se desvía de la línea ±18 puntos, así que diferencias de 3-4 puntos todavía pueden ser casualidad. Es contexto, no cambia picks.'));
     return s;
   };
   const bloqueKalshi = (g) => {
@@ -1446,14 +1508,7 @@
     const pm = g.poly && g.poly.p ? g.poly : null;
     if (!k && !pm) return null;
     const sec = el('section', 'an-bloque an-ks');
-    sec.append(el('h4', '', k && pm ? 'Mercados de predicción · Kalshi y Polymarket' : k ? 'Dinero en Kalshi' : 'Dinero en Polymarket'));
-    const cifras = el('dl', 'an-ks-cifras');
-    const fil = [];
-    if (k) fil.push(['Kalshi · contratos negociados', miles(k.vol)], ['Kalshi · últimas 24 h', miles(k.vol24)]);
-    if (pm) fil.push(['Polymarket · dinero negociado', usd(pm.vol)], ['Polymarket · últimas 24 h', usd(pm.vol24)]);
-    for (const [t, v] of fil) { const d = el('div', ''); d.append(el('dt', '', t), el('dd', '', v)); cifras.append(d); }
-    if (fil.length === 4) cifras.classList.add('an-ks-4');
-    sec.append(cifras);
+    sec.append(el('h4', '', k && pm ? 'Kalshi y Polymarket' : k ? 'Dinero en Kalshi' : 'Dinero en Polymarket'));
     const pin = (g.fuentes || []).find((f) => f.n.startsWith('Mercado') && f.n !== 'Mercado (TriunfoBet)' && f.n !== 'Mercado (≈ por hándicap)');
     const pp = pin ? (pin.p.length === 3 ? pin.p : [pin.p[0], 1 - pin.p[0]]) : null;
     const n3 = (k || pm).p.length === 3;
@@ -1473,12 +1528,20 @@
     };
     nombres.forEach((nm, i) => {
       const tr = el('tr', '');
-      tr.append(el('td', '', nm));
+      const td = el('td', ''); td.append(nm === 'Empate' ? nm : conEscudo(nm)); tr.append(td);
       if (k) tr.append(celda(k.p.length === nombres.length ? k.p[i] : null, i));
       if (pm) tr.append(celda(pm.p.length === nombres.length ? pm.p[i] : null, i));
       tr.append(el('td', 'n tenue', pp ? pct0(pp[i]) : '—'));
       t.append(tr);
     });
+    for (const [nom, kk] of [['Negociado', 'vol'], ['Últimas 24 h', 'vol24']]) {   // contratos en Kalshi, dólares en Polymarket
+      const tr = el('tr', 'an-ks-vol');
+      tr.append(el('td', '', nom));
+      if (k) tr.append(el('td', 'n', miles(k[kk])));
+      if (pm) tr.append(el('td', 'n', usd(pm[kk])));
+      tr.append(el('td', 'n', ''));
+      t.append(tr);
+    }
     sec.append(t);
     // lectura: si los dos mercados de predicción coinciden en apartarse de Pinnacle hacia el mismo lado
     if (k && pm && pp && k.p.length === pm.p.length && k.vol >= KS_MIN && pm.vol >= PM_MIN) {
@@ -1490,7 +1553,7 @@
     }
     if (k && k.vol < KS_MIN) sec.append(el('p', 'nota', `Kalshi casi no se ha negociado (menos de ${miles(KS_MIN)} contratos): ese precio todavía no dice mucho.`));
     if (pm && pm.vol < PM_MIN) sec.append(el('p', 'nota', `Polymarket casi no se ha negociado (menos de ${usd(PM_MIN)}): ese precio todavía no dice mucho.`));
-    sec.append(el('p', 'nota', 'Kalshi y Polymarket son mercados de predicción: cada contrato paga US$1 si acierta y su precio es la probabilidad que le da esa gente. En verde o rojo, cuando se apartan 3 puntos o más de Pinnacle. Es otro público: sirve de contexto, no cambia ningún pick.'));
+    sec.append(notaH('Kalshi cuenta contratos y Polymarket, dólares. Los dos son mercados de predicción: cada contrato paga US$1 si acierta y su precio es la probabilidad que le da esa gente. En verde o rojo, cuando se apartan 3 puntos o más de Pinnacle. Es otro público: sirve de contexto, no cambia ningún pick.'));
     return sec;
   };
   // 19-dic: cuando la casa que más paga es TriunfoBet, la cuota de la tarjeta ya es la de allá
@@ -1544,7 +1607,7 @@
       }
       const tr = el('tr', tbSirve(o) ? 'an-valor-si' : '');
       const tdC = el('td', 'n', amTB(o.cuota)); tdC.append(el('small', 'an-casa', o.cuota.toFixed(2)));
-      const tdV = el('td', 'n ' + (o.ev == null ? '' : tbSirve(o) ? 'pos' : o.ev < 0 ? 'neg' : ''), valorTB(o));
+      const tdV = el('td', 'n ' + (o.ev == null ? '' : tbSirve(o) ? 'pos' : 'tenue'), valorTB(o));
       if (o.cmp && o.cmp !== '=' && o.linea_ref != null) tdV.append(el('small', 'an-casa', `Pinnacle ${o.linea_ref > 0 && o.m === 'hcp' ? '+' : ''}${o.linea_ref}`));
       tr.append(el('td', '', o.apuesta), tdC, tdV);
       tbody.append(tr);
@@ -1556,10 +1619,21 @@
     return sec;
   };
   // pestaña abierta en las tarjetas de análisis: se recuerda al abrir otro juego
+  let jugVista = 'b';   // en la pestaña Jugadores: bajas o apuestas por jugador
   let anTab = 'res';
+  const ICONO_TAB = {
+    res: '<path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/>',
+    gol: '<path d="M5 20V11M10 20V5M15 20V9M20 20V14"/>',
+    for: '<path d="M3 16l5-5 4 4 8-9M15 6h5v5"/>',
+    est: '<path d="M11 6H4M11 12H7M11 18H3M13 6h5M13 12h8M13 18h6"/>',
+    mer: '<path d="M7 20V5M3.5 8.5 7 5l3.5 3.5M17 4v15M13.5 15.5 17 19l3.5-3.5"/>',
+    jug: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.8-4 3.700-6 7.200-6s6.400 2 7.200 6"/>',
+  };
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
-    const sub = g.tres ? `Favorito: ${g.favorito} ${pct0(g.p_fav)} · ${g.sub}` : `Favorito: ${g.favorito} ${pct0(g.p_fav)} · Marcador medio ${g.cod[0]} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.cod[1]} · Total esperado ${nf(1).format(g.total_esp)}`;
+    const [bl, bv] = coloresBarra(g);
+    for (const [k, c] of [['--bl', bl], ['--bv', bv]]) { a.style.setProperty(k, c); a.style.setProperty(k + '0', c); }
+    const sub = g.tres ? String(g.sub || '').replace(/^./, (c) => (/^xG/.test(g.sub) ? c : c.toUpperCase())) : `Marcador medio ${g.cod[0]} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.cod[1]} · Total esperado ${nf(1).format(g.total_esp)}`;
     a.append(cartel(g));   // 21-dic (Andrés eligió «Mezcla»): cartel con los colores de cada equipo
     a.append(el('p', 'an-sub', sub));
     const m = g.mejor;
@@ -1656,22 +1730,24 @@
       quien.push(['ESPN', `el modelo de ESPN (${g.espn.modelo}): otra opinión de modelo, solo referencia`]);
     }
     for (const f of filaFinal) q.append(f);
-    if (g.tres) q.append(el('p', 'an-ley', `Azul ${g.local} · gris empate · rojo ${g.visita}`));
+    if (g.tres) q.append(leyendaColor([[C_LOC, g.local], [C_EMP, 'Empate'], [C_VIS, g.visita]]));
     if (quien.length) {
       quien.sort((a, b) => (a[0] === 'FINAL') - (b[0] === 'FINAL'));   // FINAL de última, como en las barras
       const ley = el('dl', 'an-quien');
       for (const [k, t] of quien) { const d = el('div', ''); d.append(el('dt', '', k), el('dd', '', t)); ley.append(d); }
-      q.append(ley);
+      const dl = el('details', 'nota-mas an-que'); dl.append(el('summary', '', 'Qué es cada barra'), ley);
+      q.append(dl);
     }
     const mv = movimientoTxt(g.local, g.visita);
     if (mv) q.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
     // 2. valor esperado
     const ve = el('section', 'an-bloque');
-    ve.append(el('h4', '', 'Valor esperado · mínimo 3 %'));
+    ve.append(el('h4', '', 'Valor en todas las casas'));
+    ve.append(el('p', 'an-bajada', 'La raya verde marca el 3 % que pide un pick.'));
     const lim = Math.max(0.08, ...g.valor.map((x) => Math.abs(x.ev)));
     for (const x of g.valor) {
       const fila = el('div', 'an-ev');
-      fila.append(el('span', 'an-et', `${x.apuesta} · ${x.casa} ${x.cuota.toFixed(2)}`));
+      const nx = el('span', 'an-ev-n'); nx.append(el('b', '', x.apuesta), el('small', '', `${x.casa} ${x.cuota.toFixed(2)}`)); fila.append(nx);
       const pista = el('div', 'an-pista');
       const barra = el('span', x.ev >= 0.03 ? 'si' : x.ev > 0 ? 'casi' : 'no');
       const w = (Math.abs(x.ev) / lim) * 50;
@@ -1683,21 +1759,33 @@
       ve.append(fila);
     }
     if (!g.valor.length) ve.append(el('p', 'nota', 'Sin cuotas cargadas todavía.'));
-    // 3. en pocas palabras
-    let pocas = null;
-    if ((g.pocas || []).length) {
-      const ul = el('ul', 'an-pocas');
-      for (const l of g.pocas) ul.append(el('li', '', l));
-      pocas = el('div', 'an-resumen');
-      pocas.append(el('h4', '', 'En pocas palabras'), ul);
+    // 3. lo esencial, arriba: fichas con los números y, debajo, lo que hay que saber (bajas, señal del motor…)
+    const resumen = el('section', 'an-esencial');
+    const fichas = el('div', 'an-fichas');
+    const ficha = (v, t, c, cls) => { const d = el('div', 'an-ficha ' + (cls || '')); if (c) d.style.setProperty('--c', c); d.append(el('b', '', v), el('span', '', t)); fichas.append(d); };
+    const colFav = g.favorito === g.local ? C_LOC : g.favorito === g.visita ? C_VIS : C_EMP;
+    ficha(pct0(g.p_fav), g.favorito === 'Empate' ? 'Empate' : `Gana ${g.favorito}`, colFav);
+    if (g.hcp && g.hcp.tramos) {
+      const pl = g.hcp.tramos.filter((t) => t.c === 'l').reduce((s2, t) => s2 + t.p, 0), pp = g.hcp.tramos.filter((t) => t.c === 'push').reduce((s2, t) => s2 + t.p, 0);
+      const pvi = 1 - pl - pp, L = g.hcp.linea, sg = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x)}`;
+      if (pl >= pvi) ficha(pct0(pl), `Cubre ${g.cod[0]} ${sg(L)}`, C_LOC); else ficha(pct0(pvi), `Cubre ${g.cod[1]} ${sg(-L)}`, C_VIS);
     }
-    const gr1 = el('div', 'an-grid'); gr1.append(q, ve);
-    panel('res', 'Resumen', gr1, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), bloqueKalshi(g), bloqueTB(g), pocas);
+    if (g.total && g.total.linea) { const o = g.total.over >= g.total.under; ficha(pct0(o ? g.total.over : g.total.under), `${o ? 'Más' : 'Menos'} de ${g.total.linea}`, o ? C_MAS : C_MENOS); }
+    if (g.tres && g.extras && g.extras.o25 != null) {
+      const o = g.extras.o25 >= 0.5; ficha(pct0(o ? g.extras.o25 : 1 - g.extras.o25), `${o ? 'Más' : 'Menos'} de 2.5 goles`, o ? C_MAS : C_MENOS);
+      const am2 = g.extras.ambos >= 0.5; ficha(pct0(am2 ? g.extras.ambos : 1 - g.extras.ambos), am2 ? 'Ambos anotan' : 'No anotan ambos', am2 ? C_MAS : C_MENOS);
+    }
+    if (m) ficha(F.pcts(m.ev), `Mejor valor: ${m.apuesta} a ${m.cuota.toFixed(2)}`, null, m.ev >= 0.03 ? 'si' : m.ev > 0 ? 'casi' : 'no');
+    resumen.append(fichas);
+    const yaEsta = /^(Gana |Lo más probable es|Hándicap |Total |Mejor valor esperado|Apuesta con valor|Goles esperados|Marcador más probable)/;
+    const otras = (g.pocas || []).filter((l) => !yaEsta.test(l));
+    if (otras.length) { const ul = el('ul', 'an-pocas'); for (const l of otras) ul.append(el('li', /^Baja/.test(l) ? 'baja' : '', l)); resumen.append(ul); }
+    panel('res', 'Resumen', resumen, q, bloqueTB(g), ve, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), bloqueKalshi(g));
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {
       h.append(el('h4', '', `Hándicap ${g.cod[0]} ${g.hcp.linea > 0 ? '+' : ''}${g.hcp.linea}: cómo termina el margen`));
-      const col = { v: C_VIS, l: C_LOC, lc: '#8fb0e8', vc: '#f0a0aa', push: C_EMP };
+      const col = { v: C_VIS, l: C_LOC, lc: 'color-mix(in srgb, var(--bl) 50%, #15171c)', vc: 'color-mix(in srgb, var(--bv) 50%, #15171c)', push: C_EMP };
       h.append(barraApilada(g.hcp.tramos.map((t) => [t.p, col[t.c]]), 40));
       const ul = el('ul', 'an-leyenda');
       for (const t of g.hcp.tramos) { const li = el('li', '', `${t.n}: ${pct0(t.p)}`); li.style.setProperty('--c', col[t.c]); ul.append(li); }
@@ -1715,10 +1803,13 @@
       for (const [t, p] of [['Más de 1.5', x.o15], ['Más de 2.5', x.o25], ['Más de 3.5', x.o35], ['Ambos anotan', x.ambos]]) {
         const fila = el('div', 'an-fila');
         fila.append(el('span', 'an-et', t));
-        fila.append(barraApilada([[p, C_LOC, `sí ${pct0(p)}`], [1 - p, C_VIS, `no ${pct0(1 - p)}`]], 22));
+        fila.append(barraApilada([[p, C_MAS, `sí ${pct0(p)}`], [1 - p, C_MENOS, `no ${pct0(1 - p)}`]], 24));
         h.append(fila);
       }
-      h.append(el('p', 'an-ley', 'Marcadores más probables: ' + x.marcadores.map((m2) => `${m2[0]} (${pct0(m2[1])})`).join(' · ')));
+      h.append(el('h5', 'an-h5', 'Marcadores más probables'));
+      const mc = el('div', 'an-marcs');
+      x.marcadores.forEach((m2, i) => { const d = el('div', i ? '' : 'uno'); d.append(el('b', '', m2[0].replace('-', ' – ')), el('span', '', pct0(m2[1]))); mc.append(d); });
+      h.append(mc);
     }
     const t = el('section', 'an-bloque');
     if (g.tres && g.goles) {
@@ -1726,17 +1817,17 @@
       t.append(histograma(g.goles, 2.5, 'goles'));
       t.append(el('p', 'an-ley', `2 o menos: ${pct0(1 - g.extras.o25)} · 3 o más: ${pct0(g.extras.o25)}`));
     } else if (g.total && g.total.hist) {
-      t.append(el('h4', '', g.total.linea ? `Total de puntos: línea ${g.total.linea}` : 'Total de puntos'));
-      t.append(histograma(g.total.hist, g.total.linea, 'puntos'));
+      t.append(el('h4', '', `Total de ${unidadTotal(g)}${g.total.linea ? ': línea ' + g.total.linea : ''}`));
+      t.append(histograma(g.total.hist, g.total.linea, unidadTotal(g)));
       if (g.total.linea) {
         const r = el('p', 'an-ou');
-        r.append(el('b', 'u', `UNDER ${pct0(g.total.under)}`), el('b', 'o', `OVER ${pct0(g.total.over)}`));
+        r.append(el('b', 'u', `Under ${pct0(g.total.under)}`), el('b', 'o', `Over ${pct0(g.total.over)}`));
         t.append(r);
       }
     }
     const gr2 = el('div', 'an-grid');
     for (const b of [h, t]) if (b.childElementCount) gr2.append(b);
-    panel('gol', g.tres ? 'Goles' : 'Puntos', gr2.childElementCount ? gr2 : null, bloqueClima(g));
+    panel('gol', { goles: 'Goles', carreras: 'Carreras' }[unidadTotal(g)] || 'Puntos', gr2.childElementCount ? gr2 : null, bloqueClima(g));
     // forma: rachas, últimos 5 y enfrentamientos
     let rachas = null;
     if ((g.rachas || []).length) {
@@ -1755,7 +1846,7 @@
     let datos = null;
     if (g.datos && g.datos.length) {
       datos = el('div', 'an-datos');
-      for (const x of g.datos) datos.append(...tablaDatos(x));
+      for (const x of g.datos) datos.append(...tablaDatos(x, g));
     }
     panel('est', 'Estadísticas', bloqueEstad(g), datos);
     // mercado: hacia dónde se mueve y otros mercados
@@ -1768,7 +1859,18 @@
     panel('mer', 'Mercado', smk, bloqueDinero(g), bloqueOtrosMercados(g));   // 21-dic: primero la gráfica de siempre
     // jugadores: bajas y líneas por jugador
     const jx = jugadoresDe(g.local, g.visita);
-    panel('jug', 'Jugadores', jx ? bloqueBajas(jx) : null, jx ? bloqueJugadores(jx, g.deporte) : null);
+    const jb = jx ? bloqueBajas(jx) : null, ja = jx ? bloqueJugadores(jx, g.deporte) : null;
+    let sel = null;
+    if (ja) {   // dentro de la pestaña las líneas van abiertas, en su hoja; con bajas también, un botón cambia de una a otra
+      ja.open = true; ja.classList.add('pj-plano');
+      if (jb) {
+        sel = el('div', 'pj-seg an-seg');
+        const ver = (k) => { jugVista = k; jb.hidden = k !== 'b'; ja.hidden = k !== 'a'; for (const b of sel.children) b.setAttribute('aria-pressed', String(b.dataset.k === k)); };
+        for (const [k, nom] of [['b', 'Bajas'], ['a', 'Apuestas']]) { const b = el('button', '', nom); b.type = 'button'; b.dataset.k = k; b.addEventListener('click', () => ver(k)); sel.append(b); }
+        ver(jugVista);
+      }
+    }
+    panel('jug', 'Jugadores', sel, jb, ja);
     // barra de pestañas: la última elegida queda abierta al abrir otro juego
     const barra = el('div', 'an-tabs');
     barra.setAttribute('role', 'tablist');
@@ -1780,7 +1882,9 @@
     };
     const ini = paneles.some(([k]) => k === anTab) ? anTab : 'res';
     for (const [k, nom, hijos] of paneles) {
-      const b = el('button', 'an-tab', nom);
+      const b = el('button', 'an-tab');
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONO_TAB[k] || ''}</svg>`;
+      b.append(el('span', '', nom));
       b.type = 'button';
       b.dataset.k = k;
       b.setAttribute('role', 'tab');
@@ -1845,7 +1949,19 @@
     const cs = ((COL && COL[n]) || []).filter((c) => /^#[0-9a-f]{6}$/i.test(c));
     if (!cs.length) return '#3a3f4a';
     const sirve = (c) => lumDe(c) > 0.05 && lumDe(c) < 0.86 && (!rival || lejosDe(c, rival) > 90);
-    return cs.find(sirve) || cs.find((c) => lumDe(c) > 0.05 && lumDe(c) < 0.86) || cs[0];
+    return cs.find(sirve) || cs.find((c) => lumDe(c) > 0.05 && lumDe(c) < 0.86 && !rival) || '#59606c';
+  };
+  // para barras con texto blanco encima: ni muy claro (se oscurece) ni casi negro (se aclara)
+  const mezclaHex = (a, b, k) => '#' + rgbDe(a).map((x, i) => Math.round(x * (1 - k) + rgbDe(b)[i] * k).toString(16).padStart(2, '0')).join('');
+  const paraBarra = (c) => {
+    let x = c;
+    for (let i = 0; i < 12 && lumDe(x) > 0.4; i++) x = mezclaHex(x, '#000000', 0.1);
+    for (let i = 0; i < 12 && lumDe(x) < 0.16; i++) x = mezclaHex(x, '#ffffff', 0.08);
+    return x;
+  };
+  const coloresBarra = (g) => {
+    const [l, v] = coloresDe(g).map(paraBarra);
+    return lejosDe(l, v) > 70 ? [l, v] : [l, lejosDe(l, '#7c8598') > 70 ? '#7c8598' : '#a3472f'];
   };
   const coloresDe = (g) => { const l = tonoEq(g.local); return [l, tonoEq(g.visita, l)]; };
   const horaCorta = (g) => {
@@ -2699,7 +2815,7 @@
       && (dep === 'Todos' || h.deporte === dep) && mhPasa(h) && pasaMer(h) && ['GANADO', 'PERDIDO', 'PUSH'].includes(h.resultado));
     if (xs.length < 10) return;
     caja.append(el('h3', 'pk-tit', '¿La ventaja es de verdad?'));
-    const t = el('table', 'mh-tabla'); const th = el('thead'); const tr0 = el('tr');
+    const t = el('table', 'mh-tabla mh-apretada'); const th = el('thead'); const tr0 = el('tr');
     for (const [h, cl] of [['Cuota de', ''], ['Picks', 'n'], ['Al salir', 'n'], ['Al cierre', 'n'], ['Esperado', 'n'], ['Salió', 'n']]) tr0.append(el('th', cl, h));
     th.append(tr0); t.append(th);
     const tb = el('tbody');
