@@ -432,7 +432,7 @@
    "inicio": "2026-12-22T23:00:00Z",
    "sp_local": "Wilmer Flores",
    "sp_visita": "Angelo Cabral",
-   "tb_t": "2026-12-22T16:53-04:00",
+   "tb_t": "2026-12-22T17:08-04:00",
    "tb_ml": [
     1.833,
     1.87
@@ -508,7 +508,7 @@
      "perfil_sp_visit": "muestra CORTA (bateadores enfrentados efectivos: LVBP 40 · MiLB/MLB 0; mínimo 100) -> casi un abridor promedio; no hay pick"
     }
    ],
-   "generado": "2026-12-22T16:54-04:00"
+   "generado": "2026-12-22T17:09-04:00"
   },
   "869890": {
    "game_pk": "869890",
@@ -517,7 +517,7 @@
    "inicio": "2026-12-22T23:00:00Z",
    "sp_local": "Bo Takahashi",
    "sp_visita": "Angel Cuenca",
-   "tb_t": "2026-12-22T16:53-04:00",
+   "tb_t": "2026-12-22T17:08-04:00",
    "tb_ml": [
     1.769,
     1.952
@@ -593,7 +593,92 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 294 · MiLB/MLB 216)"
     }
    ],
-   "generado": "2026-12-22T16:54-04:00"
+   "generado": "2026-12-22T17:09-04:00"
+  },
+  "869892": {
+   "game_pk": "869892",
+   "local": "Cardenales de Lara",
+   "visita": "Bravos de Margarita",
+   "inicio": "2026-12-22T23:00:00Z",
+   "sp_local": "Max Castillo",
+   "sp_visita": "Mauricio Veliz",
+   "tb_t": "2026-12-22T17:08-04:00",
+   "tb_ml": [
+    1.526,
+    2.35
+   ],
+   "tb_tot": [
+    12.5,
+    1.833,
+    1.87
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.526,
+     "p_final": 0.6425258360709849,
+     "p_mercado": 0.6062951496388029,
+     "p_mezcla": 0.6148307687474471,
+     "ev": -0.019505574155677052,
+     "ev_mezcla": -0.06176824689139565,
+     "filtro": "CONFIANZA SIN EV",
+     "abridor_local": "Max Castillo",
+     "abridor_visit": "Mauricio Veliz",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 828 · MiLB/MLB 583)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 28 · MiLB/MLB 310)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.35,
+     "p_final": 0.3574741639290151,
+     "p_mercado": 0.3937048503611972,
+     "p_mezcla": 0.38516923125255303,
+     "ev": -0.1599357147668145,
+     "ev_mezcla": -0.09485230655650034,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Max Castillo",
+     "abridor_visit": "Mauricio Veliz",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 828 · MiLB/MLB 583)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 28 · MiLB/MLB 310)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 12.5,
+     "cuota": 1.833,
+     "p_final": 0.3873033178122162,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.41810441531922654,
+     "ev": -0.2900730184502076,
+     "ev_mezcla": -0.23361460671985773,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Max Castillo",
+     "abridor_visit": "Mauricio Veliz",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 828 · MiLB/MLB 583)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 28 · MiLB/MLB 310)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 12.5,
+     "cuota": 1.87,
+     "p_final": 0.6126966821877837,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.5818955846807734,
+     "ev": 0.14574279569115567,
+     "ev_mezcla": 0.08814474335304634,
+     "filtro": "PICK CONFIABLE",
+     "abridor_local": "Max Castillo",
+     "abridor_visit": "Mauricio Veliz",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 828 · MiLB/MLB 583)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 28 · MiLB/MLB 310)"
+    }
+   ],
+   "generado": "2026-12-22T17:09-04:00"
   }
  }
 }
