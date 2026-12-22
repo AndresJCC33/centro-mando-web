@@ -230,19 +230,7 @@ def candidatos(ahora):
                     pq.append(f"{g['deporte']} en prueba: hasta ahora sus picks no mostraron ventaja; se registra sin aviso y se sigue midiendo.")
                 out.append(dict(base, id=f"{g['id']}|{o['apuesta']}" + ("|oro" if cat == "oro" else ""), cat=cat, tipo="precio",
                                 apuesta=o["apuesta"], casa=o.get("casa"), cuota=c, p=o["p"], ev=ev, meta=m, por_que=pq, v=2))
-        # ---- LVBP contra TriunfoBet (18-dic, en prueba): sin Pinnacle, el valor es la probabilidad del motor contra la
-        # cuota de TriunfoBet. Mismas reglas del CTF (3-15 %, cuota 1.70-4.00); informativo y sin aviso hasta medirlo.
-        if g["deporte"] == "LVBP":
-            for o in (g.get("tb") or {}).get("op") or []:
-                c, ev = o.get("cuota"), o.get("ev")
-                if o["m"] not in ("ml", "tot") or ev is None or o.get("cmp") != "=" or not (EV_MIN <= ev <= EV_MAX_CTF) or not (C_MIN <= c <= C_MAX):
-                    continue
-                p = round((1 + ev) / c, 4)
-                meta = {"m": o["m"], "lado": o["lado"]} if o["m"] == "ml" else {"m": "tot", "lado": o["lado"], "linea": o["linea"]}
-                out.append(dict(base, id=f"{g['id']}|{o['apuesta']}|tb", cat="prueba", tipo="precio", apuesta=o["apuesta"],
-                                casa="TriunfoBet", cuota=c, p=p, ev=ev, meta=meta, v=2,
-                                por_que=[f"TriunfoBet paga {c:.2f}; el motor LVBP le da {p:.0%} (justa {1 / p:.2f}): {ev:+.1%} de valor.",
-                                         "LVBP en prueba: no hay precio de Pinnacle, así que el valor es contra el motor. Se registra sin aviso y se mide."]))
+        # 21-dic (Andrés): la LVBP solo sale con abridores publicados (abajo); se quitó la versión con lanzador promedio.
         # ---- LVBP con abridores (19-dic, en prueba): cuando salen los dos abridores, el motor corre con ellos y las cuotas
         # de TriunfoBet (repo privado → datos/lvbp_senal.json). Mismas reglas del CTF; informativo y sin aviso hasta medirlo.
         if g["deporte"] == "LVBP":

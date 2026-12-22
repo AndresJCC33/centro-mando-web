@@ -182,6 +182,9 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
         mk = {}
     for g in juegos:
         if not _empezo(g, ahora):
+            if g.get("deporte") == "LVBP" and not g.get("abr"):   # 21-dic: con lanzador promedio no cuenta en el historial
+                H.pop(g["id"], None)
+                continue
             H[g["id"]] = foto(g, t, mk)
     calificar_pendientes(H, ahora, R, res_extra)
     lista = sorted(H.values(), key=lambda x: x["inicio"], reverse=True)

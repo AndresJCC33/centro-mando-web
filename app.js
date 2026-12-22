@@ -1419,7 +1419,7 @@
     'Motor NHL': ['Motor', 'goles de Poisson de cada equipo, con prórroga y shootout'],
     'Motor NCAAF': ['Motor', 'ataque y defensa de cada equipo por puntos, y simulación del juego'],
     'Motor NBA': ['Motor', 'el motor de simulación de la NBA, con su margen propio'],
-    'Motor LVBP': ['Motor', 'el motor de simulación de la LVBP (sin abridor anunciado usa uno promedio)'],
+    'Motor LVBP': ['Motor', 'el motor de simulación de la LVBP, con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
     'Elo de CFBD': ['Elo CFBD', 'rating Elo de CollegeFootballData'],
     FINAL: ['FINAL', 'la que vale para el valor: la del mercado cuando hay; si no, la del motor'],
   };
@@ -1629,7 +1629,7 @@
     t.append(tbody);
     sec.append(t);
     const ref = g.tb.ref === 'motor' ? 'el motor (la LVBP no tiene precio de Pinnacle)' : 'el precio justo de Pinnacle';
-    sec.append(el('p', 'nota', `Valor contra ${ref}; en verde, 3 % o más.${g.tb.op.some((o) => o.cmp === '≥' || o.cmp === '≤') ? ' «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese.' : ''}${g.tb.op.some((o) => o.cmp === '≈') ? ' «≈»: estimado con los goles esperados según Pinnacle (no hay precio de Pinnacle para esa línea).' : ''} Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
+    sec.append(el('p', 'nota', `${g.deporte === 'LVBP' && !g.abr ? 'El valor sale cuando se publiquen los abridores.' : `Valor contra ${ref}; en verde, 3 % o más.`}${g.tb.op.some((o) => o.cmp === '≥' || o.cmp === '≤') ? ' «≥» o «≤»: TriunfoBet tiene otra línea que Pinnacle, así que el valor real es por lo menos o a lo sumo ese.' : ''}${g.tb.op.some((o) => o.cmp === '≈') ? ' «≈»: estimado con los goles esperados según Pinnacle (no hay precio de Pinnacle para esa línea).' : ''} Cuotas de las ${String(g.tb.act || '').slice(11, 16)}.`));
     return sec;
   };
   // pestaña abierta en las tarjetas de análisis: se recuerda al abrir otro juego
@@ -1678,7 +1678,10 @@
       a.append(c);
     }
     if (m && g.tb) a.append(lineaTB(tbDe(g, m.meta)));
-    if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.tb && g.tb.ref === 'motor'
+    if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.deporte === 'LVBP' && g.abr
+      ? `Con abridores publicados: ${g.abr.v} (${g.visita}) vs ${g.abr.l} (${g.local}). Sin precio de Pinnacle: el valor es según el motor (informativo).`
+      : g.deporte === 'LVBP' && 'abr' in g
+      ? g.aviso : g.tb && g.tb.ref === 'motor'
       ? 'Sin precio de Pinnacle para la LVBP: abajo, en «En TriunfoBet», el valor de cada cuota según el motor (informativo, no es pick).'
       : g.aviso));
     const paneles = [];   // [clave, nombre, nodo]
@@ -1781,7 +1784,7 @@
     const colFav = g.favorito === g.local ? C_LOC : g.favorito === g.visita ? C_VIS : C_EMP;
     ficha(pct0(g.p_fav), g.favorito === 'Empate' ? 'Empate' : `Gana ${g.favorito}`, colFav);
     if (g.hcp && g.hcp.tramos) {
-      const pl = g.hcp.tramos.filter((t) => t.c === 'l').reduce((s2, t) => s2 + t.p, 0), pp = g.hcp.tramos.filter((t) => t.c === 'push').reduce((s2, t) => s2 + t.p, 0);
+      const pl = g.hcp.tramos.filter((t) => t.c === 'l' || t.c === 'vc').reduce((s2, t) => s2 + t.p, 0), pp = g.hcp.tramos.filter((t) => t.c === 'push').reduce((s2, t) => s2 + t.p, 0);
       const pvi = 1 - pl - pp, L = g.hcp.linea, sg = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x)}`;
       if (pl >= pvi) ficha(pct0(pl), `Cubre ${g.cod[0]} ${sg(L)}`, C_LOC); else ficha(pct0(pvi), `Cubre ${g.cod[1]} ${sg(-L)}`, C_VIS);
     }
@@ -2139,6 +2142,8 @@
       const tbOk = jugableTB(enPD.casa, enPD.tb || tbDe(g, enPD.meta), enPD.en_tb);
       s.append(el('span', 'an-chip ' + (cayo ? 'an-cayo' : tbOk ? 'si an-' + enPD.cat : 'an-otras'),
         cayo ? `Se cayó · era ${nomPD}` : tbOk ? `${nomPD} · ${F.pcts(enPD.ev)}` : `Otras casas · ${F.pcts(enPD.ev)}`));
+    } else if (g.deporte === 'LVBP' && 'abr' in g) {
+      s.append(el('span', 'an-chip', g.abr ? 'Con abridores' : 'Provisional: sin abridores'));
     } else if (g.mejor || !g.tb) {
       const tbOk = g.apostar && jugableTB(g.mejor.casa, tbDe(g, g.mejor.meta));
       s.append(el('span', 'an-chip ' + (tbOk ? 'si' : g.apostar ? 'an-otras' : g.mejor ? '' : 'nada'),

@@ -32,6 +32,12 @@ def correr():
     import pin_fresco as PF
     F = PF.cargar()
     idx = PF.Indice(F)
+    try:   # 21-dic: LVBP con los abridores publicados y la alineación oficial, apenas el motor corre con ellos
+        n_ab = A.aplicar_abridores(juegos, ahora)
+        if n_ab:
+            print("LVBP con abridores publicados:", n_ab, "juegos actualizados")
+    except Exception as e:  # noqa: BLE001
+        print("LVBP abridores:", type(e).__name__, e)
     antes = {j["id"]: json.dumps(j.get("pin_t")) for j in juegos}
     n_dia = PF.poner_al_dia(juegos, ahora, idx)
     n = TB.anotar(juegos, tb, None, guardar=True)

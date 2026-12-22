@@ -495,6 +495,92 @@ def _horas_lvbp():
     return out
 
 
+# 21-dic (Andrés): «nada con picheo promedio, sino con lanzadores publicados y alineación oficial». El motor ya corre con ellos
+# en el repo privado (lvbp_senal.json); aquí se usan ESOS números. Sin abridores la tarjeta queda marcada como provisional.
+def _senales_lvbp():
+    try:
+        return list((json.load(open(os.path.join(DATOS, "lvbp_senal.json"), encoding="utf-8")).get("juegos") or {}).values())
+    except (OSError, ValueError):
+        return []
+
+
+def _senal_de(senales, L, V_, inicio):
+    """La corrida del motor con los abridores publicados de ese juego (misma pareja, mismo local, a menos de 8 h)."""
+    t0 = datetime.fromisoformat(inicio)
+    for s in senales:
+        t = datetime.fromisoformat(s["inicio"].replace("Z", "+00:00"))
+        if s.get("local") == L and s.get("visita") == V_ and abs((t - t0).total_seconds()) < 8 * 3600 and s.get("sp_local") and s.get("sp_visita"):
+            pl = next((m["p_final"] for m in s.get("mercados") or [] if m["mercado"] == "moneyline" and m["lado"] == "local"), None)
+            if pl is None:
+                continue
+            ov = next((m for m in s["mercados"] if m["mercado"] == "total" and m["lado"] == "over" and m.get("linea") is not None), None)
+            return {"l": s["sp_local"], "v": s["sp_visita"], "gen": s.get("generado"), "p": float(pl),
+                    "linea": float(ov["linea"]) if ov else None, "over": float(ov["p_final"]) if ov else None}
+    return None
+
+
+def _reparto_lvbp(p_obj, tot, k):
+    """Parte del total que le toca al local para que gane con la probabilidad del motor."""
+    lo_, hi_ = 0.25, 0.75
+    for _ in range(20):
+        sh = (lo_ + hi_) / 2
+        a, b = _negbin(tot * sh, k, 40000, np.random.default_rng(3)), _negbin(tot * (1 - sh), k, 40000, np.random.default_rng(4))
+        pw = (a > b).mean() + (a == b).mean() * sh
+        lo_, hi_ = (sh, hi_) if pw < p_obj else (lo_, sh)
+    return sh
+
+
+def _total_lvbp(p_obj, linea, over, k):
+    """Total de carreras que da, en esa línea, la misma probabilidad de Over que el motor."""
+    lo_, hi_ = 5.0, 22.0
+    for _ in range(16):
+        tot = (lo_ + hi_) / 2
+        sh = _reparto_lvbp(p_obj, tot, k)
+        a, b = _negbin(tot * sh, k, 200_000, np.random.default_rng(5)), _negbin(tot * (1 - sh), k, 200_000, np.random.default_rng(6))
+        T = a + b + (a == b)   # empate: extra innings, una carrera más (igual que en la tarjeta)
+        dec = (T != linea).mean()
+        lo_, hi_ = (tot, hi_) if (T > linea).mean() / max(dec, 1e-9) < over else (lo_, tot)
+    return tot
+
+
+def aplicar_abridores(juegos, ahora):
+    """Para tb_rapido (cada 10 min): si el motor ya corrió con los abridores de un juego de la LVBP, su tarjeta pasa a esos números."""
+    sen, n = _senales_lvbp(), 0
+    for g in juegos:
+        if g.get("deporte") != "LVBP" or g.get("en_juego") or datetime.fromisoformat(g["inicio"]) <= ahora:
+            continue
+        s = _senal_de(sen, g["local"], g["visita"], g["inicio"])
+        if s and (g.get("abr") or {}).get("gen") != s["gen"]:
+            g.update(_tarjeta_lvbp(g["local"], g["visita"], {k_: g[k_] for k_ in ("local", "visita", "inicio", "sin_hora")},
+                                   None, None, None, g.get("datos") or [], s, _lvbp_k()))
+            n += 1
+    return n
+
+
+def _tarjeta_lvbp(L, V_, p, p_obj, tot, lt, datos, s, k):
+    """s = la corrida con abridores publicados (_senal_de) o None (provisional, con abridor promedio)."""
+    if s:
+        p_obj, lt = s["p"], s["linea"] or lt
+        tot = _total_lvbp(p_obj, s["linea"], s["over"], k) if s["linea"] else (tot or 12.0)
+    rng = np.random.default_rng(zlib.crc32(f"{L}{V_}{p['inicio'][:10]}".encode()))
+    sh = _reparto_lvbp(p_obj, tot, k)
+    A, B = _negbin(tot * sh, k, 200_000, rng), _negbin(tot * (1 - sh), k, 200_000, rng)
+    emp = A == B   # extra innings: según fuerza
+    gana_l = rng.random(len(A)) < sh
+    A, B = A + (emp & gana_l), B + (emp & ~gana_l)
+    M, T = (A - B).astype(float), (A + B).astype(float)
+    g = _tarjeta("LVBP", "LVBP", p, _corto(L), _corto(V_), None, [("Motor LVBP", p_obj)], p_obj, M, T, -1.5 if p_obj >= 0.5 else 1.5,
+                 lt, [], True, datos,
+                 extra=[f"Abridores: {s['v']} ({_corto(V_)}) vs {s['l']} ({_corto(L)})." if s else
+                        "Provisional: sin abridores publicados, el motor usa un lanzador promedio. Se actualiza solo cuando salgan.",
+                        f"Carreras esperadas: {_corto(L)} {tot * sh:.1f} – {tot * (1 - sh):.1f} {_corto(V_)}"])
+    g["abr"] = {"l": s["l"], "v": s["v"], "gen": s["gen"]} if s else None
+    g["aviso"] = "Sin cuotas: The Odds API no cubre la LVBP. Compara tú: cuota justa del favorito " + \
+                 f"{1 / max(p_obj, 1 - p_obj):.2f} (si tu casa paga más que eso con 3 % de margen, hay valor)." if s else \
+                 "Todavía no hay abridores: este número es provisional (lanzador promedio) y no se usa para buscar valor."
+    return g
+
+
 def lvbp(hoy):
     try:
         vit = json.load(open(os.path.join(DATOS, "vitrina.json"), encoding="utf-8"))
@@ -506,6 +592,7 @@ def lvbp(hoy):
     fechas = {(hoy + timedelta(days=k)).isoformat() for k in (0, 1)}
     k = _lvbp_k()
     horas = _horas_lvbp()
+    senales = _senales_lvbp()
     sal = []
     for r in rows:
         if r["deporte"] != "LVBP" or r["fecha"] not in fechas or r.get("marcador") or r.get("p_local") is None or not r.get("total_pred"):
@@ -513,22 +600,6 @@ def lvbp(hoy):
         L, V_ = r["local"], r["visitante"]
         hr = horas.get((L, V_, r["fecha"])) or []
         p_obj, tot = float(r["p_local"]), float(r["total_pred"])
-        rng = np.random.default_rng(zlib.crc32(f"{L}{V_}{r['fecha']}".encode()))
-        # reparto del total entre los dos que reproduce la probabilidad del motor (extra innings: según fuerza)
-        lo_, hi_ = 0.25, 0.75
-        for _ in range(20):
-            sh = (lo_ + hi_) / 2
-            a, b = _negbin(tot * sh, k, 40000, np.random.default_rng(3)), _negbin(tot * (1 - sh), k, 40000, np.random.default_rng(4))
-            pw = (a > b).mean() + (a == b).mean() * sh
-            lo_, hi_ = (sh, hi_) if pw < p_obj else (lo_, sh)
-        A, B = _negbin(tot * sh, k, 200_000, rng), _negbin(tot * (1 - sh), k, 200_000, rng)
-        emp = A == B
-        gana_l = rng.random(len(A)) < sh
-        A = A + (emp & gana_l)
-        B = B + (emp & ~gana_l)
-        M, T = (A - B).astype(float), (A + B).astype(float)
-        fav_l = p_obj >= 0.5
-        hcp = -1.5 if fav_l else 1.5
         datos = []
         if L in an and V_ in an:
             a_, b_ = an[L], an[V_]
@@ -541,11 +612,8 @@ def lvbp(hoy):
         # hora real si statsapi la tiene (un solo juego de esos equipos ese día); si no, 7 pm sin hora exacta
         p = ({"local": L, "visita": V_, "inicio": hr[0], "sin_hora": False} if len(hr) == 1 else
              {"local": L, "visita": V_, "inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True})
-        g = _tarjeta("LVBP", "LVBP", p, _corto(L), _corto(V_), None, [("Motor LVBP", p_obj)], p_obj, M, T, hcp,
-                     float(r["linea_total"]) if r.get("linea_total") else None, [], True, datos,
-                     extra=[f"Carreras esperadas: {_corto(L)} {tot * sh:.1f} – {tot * (1 - sh):.1f} {_corto(V_)}"])
-        g["aviso"] = "Sin cuotas: The Odds API no cubre la LVBP. Compara tú: cuota justa del favorito " + \
-                     f"{1 / max(p_obj, 1 - p_obj):.2f} (si tu casa paga más que eso con 3 % de margen, hay valor)."
+        g = _tarjeta_lvbp(L, V_, p, p_obj, tot, float(r["linea_total"]) if r.get("linea_total") else None, datos,
+                          _senal_de(senales, L, V_, p["inicio"]), k)
         sal.append(g)
     return sal
 

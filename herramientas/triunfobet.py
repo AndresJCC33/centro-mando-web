@@ -234,6 +234,8 @@ def _p_justas(j, pre=None):
     lista de valor y de precios.json (pre: el partido de Pinnacle) y, en la LVBP, el total según el motor."""
     fin = next((f["p"] for f in j.get("fuentes") or [] if f.get("n") == "FINAL"), None)
     P = {}
+    if j.get("deporte") == "LVBP" and not j.get("abr"):   # 21-dic: sin abridores publicados no se calcula valor
+        return P
     if pre:
         t, h = pre.get("tot") or {}, pre.get("hcp") or {}
         if t.get("linea") is not None and t.get("p_over") is not None:

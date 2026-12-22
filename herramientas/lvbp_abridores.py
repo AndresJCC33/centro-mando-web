@@ -239,20 +239,40 @@ def main():
                 if tb and tb != r.get("tb_ultima"):
                     r["tb_ultima"] = tb
                     cambios += 1
+                hl = g.get("lineups") or {}
+                oficial = [[p["fullName"] for p in hl.get(k_) or []] for k_ in ("homePlayers", "awayPlayers")]
+                vieja = r.get("alineacion") or {}
+                cambio_al = vieja and all(len(x) >= 9 for x in oficial) and oficial != [
+                    (vieja.get(k_) or {}).get("bateadores") for k_ in ("local", "visita")]
+                if cambio_al and r.get("sp_local") and r.get("sp_visita"):   # 21-dic: cambió la alineación: el motor corre otra vez
+                    al = {"local": resumen_lineup(g, "home"), "visita": resumen_lineup(g, "away")}
+                    if al["local"] and al["visita"]:
+                        r["alineacion"].update(al, cambio=ahora())
+                        print(f"{visita} @ {local}: cambió la alineación")
+                        pedir.add(str(fecha))
+                        cambios += 1
                 if "alineacion" not in r:
                     al = {"local": resumen_lineup(g, "home"), "visita": resumen_lineup(g, "away")}
                     if al["local"] and al["visita"]:
+                        if r.get("sp_local") and r.get("sp_visita"):   # el motor ya había corrido sin la alineación oficial
+                            pedir.add(str(fecha))
                         r["alineacion"] = dict(al, visto=ahora(), tb_al_ver=tb)
                         cambios += 1
                         avisar_descanso(r, al)
-                if not r.get("sp_local") or not r.get("sp_visita"):
+                if True:   # 21-dic: se revisa siempre hasta que empiece, por si cambian al abridor a última hora
                     try:
                         sp, est = abridores(pk)
                     except Exception as e:  # noqa: BLE001
                         print(pk, "feed:", e)
                         reg[pk] = r
                         continue
-                    if sp["home"] and sp["away"]:
+                    ya = r.get("sp_local") and r.get("sp_visita")
+                    if ya and sp["home"] and sp["away"] and (sp["home"], sp["away"]) != (r["sp_local"], r["sp_visita"]):
+                        print(f"{visita} @ {local}: cambió el abridor ({r['sp_visita']} vs {r['sp_local']} -> {sp['away']} vs {sp['home']})")
+                        r.update(sp_local=sp["home"], sp_visita=sp["away"], cambio_sp=ahora())
+                        pedir.add(str(fecha))
+                        cambios += 1
+                    elif not ya and sp["home"] and sp["away"]:
                         r.update(sp_local=sp["home"], sp_visita=sp["away"], visto=ahora(), estado=est, tb_al_ver=tb)
                         pedir.add(str(fecha))
                         print(f"{visita} @ {local}: {sp['away']} vs {sp['home']} (visto {r['visto']}, {est})")
