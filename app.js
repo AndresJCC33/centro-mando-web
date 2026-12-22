@@ -1357,7 +1357,9 @@
         const tr = el('tr', f.ev != null && f.ev >= 0.03 ? 'an-valor-si' : '');
         const tdM = el('td', 'n', f.mejor ? am(f.mejor) : '—');
         if (f.mejor) tdM.append(el('small', 'an-casa', String(f.casa || '').replace(/\.ag$/, '')));
-        tr.append(el('td', '', String(f.sel).replace(/ \((1\.er periodo|1\.ª mitad)\)$/, '')), el('td', 'n', pct0(f.p)), el('td', 'n', am(f.justa)), tdM,
+        const sel = String(f.sel).replace(/ \((1\.er periodo|1\.ª mitad)\)$/, ''), tdS = el('td', '');
+        const deEq = sel.startsWith(g.local) ? 'l' : sel.startsWith(g.visita) ? 'v' : null; tdS.append(deEq ? conSello(g, sel, deEq) : sel);
+        tr.append(tdS, el('td', 'n', pct0(f.p)), el('td', 'n', am(f.justa)), tdM,
           el('td', 'n ' + (f.ev == null ? '' : f.ev >= 0.03 ? 'pos' : f.ev < 0 ? 'neg' : ''), f.ev == null ? '—' : F.pcts(f.ev)));
         tb.append(tr);
       }
@@ -1387,10 +1389,21 @@
     const o = xs[0];
     return { ...o, misma_linea: meta.linea == null || o.linea == null || Math.abs(o.linea - meta.linea) < 1e-9 };
   };
+  // icono de TriunfoBet (el que publica su página, guardado en datos/triunfobet.png)
+  const logoTB = () => { const i = el('img', 'logo-tb'); i.src = 'datos/triunfobet.png'; i.alt = ''; i.width = 20; i.height = 20; i.addEventListener('error', () => i.remove()); return i; };
+  // una apuesta con el escudo de su equipo delante; el total lleva flecha (más / menos) y el empate un «=»
+  const conSello = (g, txt, lado) => {
+    const w = el('span', 'con-esc ap-sello');
+    const l = String(lado || '');
+    for (const [k, eq] of [['l', g.local], ['v', g.visita]]) if (l.includes(k)) { const e = escudoEq(eq); if (e) { e.className = 'mini-esc'; w.append(e); } }
+    if (l === 'o' || l === 'u' || l === 'e') w.append(el('i', 'sello ' + l, l === 'o' ? '↑' : l === 'u' ? '↓' : '='));
+    w.append(el('span', '', txt));
+    return w;
+  };
   const lineaTB = (tb) => {   // «TriunfoBet: -110 (1.91) · +4,2 %» para las tarjetas de pick
     if (!tb || !tb.cuota) return el('p', 'pk-tb no', 'TriunfoBet: no la ofrece ahora');
     const p = el('p', 'pk-tb ' + (tbSirve(tb) ? 'pos' : tb.ev != null && tb.ev < 0 ? 'neg' : ''));
-    p.append(el('b', '', 'TriunfoBet: '), document.createTextNode(`${tb.misma_linea === false ? tb.apuesta + ' a ' : ''}${amTB(tb.cuota)} (${tb.cuota.toFixed(2)})${tb.ev != null ? ' · valor ' + valorTB(tb) : ''}`));
+    p.append(logoTB(), el('b', '', 'TriunfoBet: '), document.createTextNode(`${tb.misma_linea === false ? tb.apuesta + ' a ' : ''}${amTB(tb.cuota)} (${tb.cuota.toFixed(2)})${tb.ev != null ? ' · valor ' + valorTB(tb) : ''}`));
     return p;
   };
   // 19-dic: nombre corto de cada fila de «¿Quién gana?» y qué es (los nombres largos se cortaban en el teléfono)
@@ -1559,7 +1572,7 @@
   // 19-dic: cuando la casa que más paga es TriunfoBet, la cuota de la tarjeta ya es la de allá
   const lineaTBpropia = (dep) => {
     const p = el('p', 'pk-tb pos');
-    p.append(el('b', '', 'TriunfoBet: '), document.createTextNode(dep === 'LVBP' ? 'esta cuota es la de TriunfoBet (valor contra el motor).' : 'esta cuota es la de TriunfoBet, la casa que más paga.'));
+    p.append(logoTB(), el('b', '', 'TriunfoBet: '), document.createTextNode(dep === 'LVBP' ? 'esta cuota es la de TriunfoBet (valor contra el motor).' : 'esta cuota es la de TriunfoBet, la casa que más paga.'));
     return p;
   };
   const NOM_MK_TB = { ml: 'Ganador', dnb: 'Sin empate', dc: 'Doble oportunidad', hcp: 'Hándicap', tot: 'Total', ambos: 'Ambos marcan' };
@@ -1589,7 +1602,7 @@
   };
   const bloqueTB = (g) => {
     const sec = el('section', 'an-bloque an-tb');
-    sec.append(el('h4', '', 'En TriunfoBet'));
+    const h4 = el('h4', 'h-tb', 'En TriunfoBet'); h4.prepend(logoTB()); sec.append(h4);
     if (!g.tb) {
       sec.append(el('p', 'nota', g.en_juego ? 'El juego ya empezó: no se muestran cuotas en vivo.' : 'Este juego no está en TriunfoBet ahora (o todavía no lo publica).'));
       return sec;
@@ -1609,7 +1622,8 @@
       const tdC = el('td', 'n', amTB(o.cuota)); tdC.append(el('small', 'an-casa', o.cuota.toFixed(2)));
       const tdV = el('td', 'n ' + (o.ev == null ? '' : tbSirve(o) ? 'pos' : 'tenue'), valorTB(o));
       if (o.cmp && o.cmp !== '=' && o.linea_ref != null) tdV.append(el('small', 'an-casa', `Pinnacle ${o.linea_ref > 0 && o.m === 'hcp' ? '+' : ''}${o.linea_ref}`));
-      tr.append(el('td', '', o.apuesta), tdC, tdV);
+      const tdA = el('td', ''); tdA.append(o.m === 'ambos' ? o.apuesta : conSello(g, o.m === 'ml' ? o.apuesta.replace(/ gana$/, '') : o.m === 'dnb' ? o.apuesta.replace(/ \(sin empate\)$/, '') : o.apuesta, o.lado));
+      tr.append(tdA, tdC, tdV);
       tbody.append(tr);
     }
     t.append(tbody);
@@ -1747,7 +1761,8 @@
     const lim = Math.max(0.08, ...g.valor.map((x) => Math.abs(x.ev)));
     for (const x of g.valor) {
       const fila = el('div', 'an-ev');
-      const nx = el('span', 'an-ev-n'); nx.append(el('b', '', x.apuesta), el('small', '', `${x.casa} ${x.cuota.toFixed(2)}`)); fila.append(nx);
+      const nx = el('span', 'an-ev-n'); const nb = el('b', ''), sm = el('small', '', `${x.casa} ${x.cuota.toFixed(2)}`);
+      const cs = conSello(g, x.apuesta, x.meta && x.meta.lado); if (x.casa === 'TriunfoBet') sm.prepend(logoTB()); cs.lastChild.append(sm); nb.append(cs); nx.append(nb); fila.append(nx);
       const pista = el('div', 'an-pista');
       const barra = el('span', x.ev >= 0.03 ? 'si' : x.ev > 0 ? 'casi' : 'no');
       const w = (Math.abs(x.ev) / lim) * 50;

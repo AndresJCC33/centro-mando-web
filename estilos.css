@@ -1255,7 +1255,7 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .dest-l { clip-path: polygon(0 0, 90% 0, 64% 100%, 0 100%); } .dest-v { clip-path: polygon(calc(90% + 4px) 0, 100% 0, 100% 100%, calc(64% + 4px) 100%); }
 .cartel-esc, .dest-esc { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4)); }
 .cartel-ini { position: absolute; top: 38%; transform: translateY(-50%); font: condensed 800 5rem/1 var(--f); color: rgba(255, 255, 255, 0.9); } .cartel-l .cartel-ini { left: 1rem; } .cartel-v .cartel-ini { right: 1rem; }
-.an-row::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, var(--cl) 50%, var(--cv) 50%); }
+/* 21-dic (Andrés): sin franjas de color a los lados de la lista */
 @media (max-width: 385px) {
   .dest-esc { width: 3.9rem; height: 3.9rem; bottom: 5.2rem; } .esc-l { right: 5.7rem; } .esc-v { right: 0.7rem; }
   .an-equipos .escudo-eq { width: 1.4rem; height: 1.4rem; } .an-pfav { font-size: 1.3rem; }
@@ -1378,3 +1378,19 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 @media (max-width: 480px) { .mh-apretada { font-size: 0.76rem; } .mh-apretada th { font-size: 0.66rem; } .mh-apretada :is(th, td) { padding-inline: 0.28rem; } .mh-apretada td:first-child { min-width: 5.2rem; } .mh-apretada :is(th, td):first-child { padding-left: 0.6rem; } .mh-apretada :is(th, td):last-child { padding-right: 0.6rem; } }
 @media (max-width: 759px) { .an-tabs { grid-auto-columns: auto; justify-content: space-between; } .an-tab { padding-inline: 0.15rem; } .an-tab[aria-selected="true"]::after { inset-inline: 0; } }
 @media (max-width: 370px) { .mh-apretada { font-size: 0.72rem; } .mh-apretada :is(th, td) { padding-inline: 0.2rem; } .an-tab span { font-size: 0.68rem; } }
+
+/* 21-dic · logo de TriunfoBet y escudo del equipo en cada apuesta */
+.logo-tb { width: 1.15rem; height: 1.15rem; object-fit: contain; vertical-align: -0.22em; margin-right: 0.4rem; } .h-tb { display: flex; align-items: center; } .h-tb .logo-tb { width: 1.55rem; height: 1.55rem; margin-right: 0.5rem; }
+.an-ev-n .logo-tb { width: 0.85rem; height: 0.85rem; vertical-align: -0.12em; margin-right: 0.25rem; }
+.ap-sello { gap: 0.5rem; } .an-panel td .ap-sello { font-weight: inherit; } .ap-sello > span { min-width: 0; } .an-ev-n .ap-sello > span { display: grid; font-weight: 600; } .an-ev-n .ap-sello small { font-weight: 400; margin-top: 0.12rem; }
+.sello { flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: grid; place-items: center; font: 700 0.8rem/1 var(--f); font-style: normal; color: #fff; background: var(--menos); } .sello.o { background: var(--mas); } .sello.e { background: #363c47; }
+/* lista de juegos: el escudo de fondo va en gris y más tenue; el color queda en los escudos pequeños */
+.an-agua { filter: grayscale(1); opacity: 0.09; }
+.an-equipos .fav::after { margin-left: 0.45rem; }
+@media (max-width: 385px) { .an-otros .ap-sello { gap: 0.3rem; } .an-otros .mini-esc { width: 1.05rem; height: 1.05rem; } .an-panel .an-otros :is(th, td) { padding-inline: 0.14rem; } .an-panel .an-otros :is(td, th) { letter-spacing: -0.01em; } }
+.an-tb .an-estad-t :is(td, th):first-child { width: 99%; } .an-tb .an-estad-t :is(td, th).n { white-space: nowrap; }
+.an-juego.verde > .an-row { box-shadow: none; }
+.an-equipos .fav::after { margin-left: 0.3rem; flex: none; }
+@media (max-width: 560px) { .an-row { grid-template-columns: 2.7rem minmax(0, 1fr) auto; } }
+.an-tb .an-estad-t td { vertical-align: middle; }
+@media (max-width: 560px) { .an-row { grid-template-columns: 2.5rem minmax(0, 1fr) auto; column-gap: 0.4rem; } .an-tb .an-estad-t :is(td, th) { padding-inline: 0.2rem; } .an-tb .ap-sello { gap: 0.4rem; } }
