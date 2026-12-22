@@ -1207,3 +1207,64 @@ h2.pk-tit { margin: 1.4rem 0 0.4rem; font: condensed 780 1.6rem/1.1 var(--f); le
 /* Árbitros NBA (21-dic) */
 .an-arb-t td .nota { font-size: 0.75rem; }
 .an-arb-tot td { border-top: 1px solid var(--linea); font-weight: 700; }
+
+/* ===== 21-dic · «Mezcla» (la eligió Andrés): carteles con el color y el escudo de cada equipo en la portada, los picks y el
+   juego abierto; la lista sigue en negro con una franja fina de colores ===== */
+.cartel { position: relative; height: 12rem; overflow: hidden; isolation: isolate; background: #000; }
+.cartel-m { position: absolute; inset: 0; z-index: 0; }
+.cartel-esc { position: absolute; top: 38%; width: 7.8rem; height: 7.8rem; object-fit: contain; transform: translateY(-50%); }
+.cartel-l .cartel-esc { left: 0.5rem; } .cartel-v .cartel-esc { right: 0.5rem; }
+.cartel::after { content: ""; position: absolute; inset: 45% 0 0; z-index: 1; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.88)); }
+.cartel-c { position: absolute; z-index: 2; left: 50%; top: 0.9rem; transform: translateX(-50%); display: grid; justify-items: center; gap: 0.35rem; }
+.cartel-c b { font: condensed 750 0.95rem/1 var(--f); color: #fff; white-space: nowrap; background: rgba(0, 0, 0, 0.62); padding: 0.28rem 0.5rem; border-radius: 6px; }
+.cartel-liga img { width: 2rem !important; height: 2rem !important; margin: 0; }
+.cartel-liga .an-bandera { font-size: 1.5rem; }
+.cartel-p { position: absolute; z-index: 2; inset: auto 0.9rem 0.65rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+.cartel-p > div { display: grid; min-width: 0; max-width: 48%; } .cartel-p .v { text-align: right; justify-items: end; }
+.cartel-p b { font: condensed 800 1.9rem/1 var(--f); color: #fff; letter-spacing: -0.01em; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
+.cartel-p span { font: condensed 650 0.98rem/1.15 var(--f); color: #fff; text-wrap: balance; }
+.an-card > .cartel { margin: -1rem -1rem 0.9rem; }
+.pk.con-cartel { padding-top: 0; overflow: hidden; }
+.pk.con-cartel > .cartel { margin: 0 -1rem 0.2rem; height: 8.2rem; }
+.pk.con-cartel > .cartel .cartel-esc { width: 5.6rem; height: 5.6rem; top: 38%; }
+.pk.con-cartel > .pk-cab, .pk.con-cartel > .pk-partido { display: none; }
+
+/* fila del análisis y cabecera de liga */
+.an-row { position: relative; overflow: hidden; isolation: isolate; }
+.an-agua { position: absolute; z-index: -1; right: 2.6rem; top: 50%; width: 9rem; height: 9rem; object-fit: contain; transform: translateY(-50%); opacity: 0.13; }
+.an-equipos { gap: 0.35rem; } .an-equipos .escudo-eq { width: 1.75rem; height: 1.75rem; }
+.an-pfav { font-size: 1.5rem; }
+.an-grupo-cab { position: relative; overflow: hidden; padding-block: 0.8rem; font-size: 1.05rem; }
+.an-grupo-cab .cab-agua { position: absolute; right: 2rem; top: 50%; width: 6.5rem !important; height: 6.5rem !important; transform: translateY(-50%); opacity: 0.2; margin: 0; background: none; border-radius: 0; padding: 0; }
+span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important; }
+
+/* cabecera: partido destacado */
+.con-destacado .cancha-logos { inset: 0; width: auto; display: block; padding: 0; opacity: 1; }
+.dest-m { position: absolute; inset: 0; }
+.dest-esc { position: absolute; z-index: 2; object-fit: contain; width: 4.6rem; height: 4.6rem; bottom: 4.9rem; }
+.esc-l { right: 7.1rem; } .esc-v { right: 0.8rem; }
+.con-destacado .cancha-logos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 20%, rgba(0, 0, 0, 0.45) 56%, transparent 80%), linear-gradient(0deg, #000 5%, rgba(0, 0, 0, 0.55) 22%, transparent 34%); }
+.destacado { display: block; max-width: 10.8rem; margin: 0 0 0.9rem; padding: 0; border: 0; background: none; color: #fff; font: 600 0.85rem/1.3 var(--f); text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
+.destacado span { color: var(--acento); font-weight: 700; }
+.cancha-contenido { display: flex; flex-direction: column; align-items: flex-start; } .cancha-contenido .deportes { order: 9; max-width: 100%; }
+
+
+/* colores de cada equipo */
+.cartel-l, .dest-l { background: linear-gradient(115deg, var(--cl), color-mix(in srgb, var(--cl) 45%, #000)); clip-path: polygon(0 0, 57% 0, 43% 100%, 0 100%); }
+.cartel-v, .dest-v { background: linear-gradient(245deg, var(--cv), color-mix(in srgb, var(--cv) 45%, #000)); clip-path: polygon(calc(57% + 4px) 0, 100% 0, 100% 100%, calc(43% + 4px) 100%); }
+.dest-l { clip-path: polygon(0 0, 90% 0, 64% 100%, 0 100%); } .dest-v { clip-path: polygon(calc(90% + 4px) 0, 100% 0, 100% 100%, calc(64% + 4px) 100%); }
+.cartel-esc, .dest-esc { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4)); }
+.cartel-ini { position: absolute; top: 38%; transform: translateY(-50%); font: condensed 800 5rem/1 var(--f); color: rgba(255, 255, 255, 0.9); } .cartel-l .cartel-ini { left: 1rem; } .cartel-v .cartel-ini { right: 1rem; }
+.an-row::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, var(--cl) 50%, var(--cv) 50%); }
+@media (max-width: 385px) {
+  .dest-esc { width: 3.9rem; height: 3.9rem; bottom: 5.2rem; } .esc-l { right: 5.7rem; } .esc-v { right: 0.7rem; }
+  .an-equipos .escudo-eq { width: 1.4rem; height: 1.4rem; } .an-pfav { font-size: 1.3rem; }
+}
+@media (min-width: 760px) {
+  .dest-esc { width: 11rem; height: 11rem; bottom: auto; top: 50%; transform: translateY(-50%); } .esc-l { right: 29%; } .esc-v { right: 5%; }
+  .dest-l { clip-path: polygon(0 0, 82% 0, 72% 100%, 0 100%); } .dest-v { clip-path: polygon(calc(82% + 5px) 0, 100% 0, 100% 100%, calc(72% + 5px) 100%); }
+  .destacado { max-width: none; }
+  .cartel { height: 14rem; } .cartel-esc { width: 10rem; height: 10rem; } .cartel-l .cartel-esc { left: 6%; } .cartel-v .cartel-esc { right: 6%; }
+  .pk.con-cartel > .cartel .cartel-esc { left: auto; } .pk.con-cartel > .cartel .cartel-l .cartel-esc { left: 0.5rem; } .pk.con-cartel > .cartel .cartel-v .cartel-esc { right: 0.5rem; }
+  .an-agua { right: 17rem; }
+}

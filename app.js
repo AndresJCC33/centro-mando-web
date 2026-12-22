@@ -1560,6 +1560,7 @@
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
     const sub = g.tres ? `Favorito: ${g.favorito} ${pct0(g.p_fav)} · ${g.sub}` : `Favorito: ${g.favorito} ${pct0(g.p_fav)} · Marcador medio ${g.cod[0]} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.cod[1]} · Total esperado ${nf(1).format(g.total_esp)}`;
+    a.append(cartel(g));   // 21-dic (Andrés eligió «Mezcla»): cartel con los colores de cada equipo
     a.append(el('p', 'an-sub', sub));
     const m = g.mejor;
     if (m) {
@@ -1834,6 +1835,47 @@
   const bandera = (liga) => BANDERA[liga.split(' · ')[0]] || BANDERA[liga] || '';
   // escudos de ESPN (datos/logos.json, lo arma mercado.py); si no hay o no carga, queda la bandera
   let LG = null;
+  // 22-dic: colores de cada equipo (datos/colores.json) para los carteles de partido
+  let COL = null;
+  const rgbDe = (h) => [1, 3, 5].map((i) => parseInt(String(h).slice(i, i + 2), 16));
+  const lumDe = (h) => { const [r, g, b] = rgbDe(h); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+  const lejosDe = (a, b) => { const x = rgbDe(a), y = rgbDe(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+  // el color principal, salvo que sea casi negro, casi blanco o casi igual al del rival: entonces el alterno
+  const tonoEq = (n, rival) => {
+    const cs = ((COL && COL[n]) || []).filter((c) => /^#[0-9a-f]{6}$/i.test(c));
+    if (!cs.length) return '#3a3f4a';
+    const sirve = (c) => lumDe(c) > 0.05 && lumDe(c) < 0.86 && (!rival || lejosDe(c, rival) > 90);
+    return cs.find(sirve) || cs.find((c) => lumDe(c) > 0.05 && lumDe(c) < 0.86) || cs[0];
+  };
+  const coloresDe = (g) => { const l = tonoEq(g.local); return [l, tonoEq(g.visita, l)]; };
+  const horaCorta = (g) => {
+    if (g.sin_hora) return F.dia(String(g.inicio).slice(0, 10));
+    const d = new Date(g.inicio), h = d.toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'America/Caracas' }).replace(/\s?([ap])\.\s?m\./i, ' $1m');
+    return diaCcs(g.inicio) === diaCcs(new Date().toISOString()) ? h : `${F.dia(diaCcs(g.inicio))} ${h}`;
+  };
+  // cartel del partido: una mitad por equipo con su escudo grande, la liga y la hora al centro
+  const cartel = (g, abajo) => {
+    const [cl, cv] = coloresDe(g);
+    const c = el('div', 'cartel');
+    c.style.setProperty('--cl', cl); c.style.setProperty('--cv', cv);
+    for (const [k, n] of [['l', g.local], ['v', g.visita]]) {
+      const m = el('div', 'cartel-m cartel-' + k);
+      const e = escudoEq(n);
+      const ini = el('span', 'cartel-ini', n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase());
+      if (e) { e.className = 'cartel-esc'; e.addEventListener('error', () => m.append(ini)); m.append(e); } else m.append(ini);
+      c.append(m);
+    }
+    const ce = el('div', 'cartel-c');
+    const lg = el('span', 'cartel-liga'); lg.append(marcaLiga(g.liga)); ce.append(lg);
+    ce.append(el('b', '', horaCorta(g)));
+    c.append(ce);
+    const p = el('div', 'cartel-p');
+    const pl = g.p_fav == null ? null : (g.fuentes || []).find((f) => f.n === 'FINAL');
+    const pp = pl ? (pl.p.length === 3 ? [pl.p[0], pl.p[2]] : [pl.p[0], 1 - pl.p[0]]) : [null, null];
+    [[g.local, pp[0]], [g.visita, pp[1]]].forEach(([n, x], i) => { const w = el('div', i ? 'v' : 'l'); if (x != null && !abajo) w.append(el('b', '', pct0(x))); w.append(el('span', '', n)); p.append(w); });
+    c.append(p);
+    return c;
+  };
   const escudoImg = (url, cls) => {
     const i = el('img', cls);
     i.src = url; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
@@ -1876,6 +1918,26 @@
     const caja = $('#cancha-logos');
     if (!caja) return;
     caja.replaceChildren();
+    {   // 21-dic: la portada es el partido destacado (un pick vivo o, si no, el juego de hoy con más dinero negociado)
+      const vivo = (PD && PD.ahora ? PD.ahora : []).find((x) => ['oro', 'dale'].includes(x.cat) && x.juego && (dep === 'Todos' || x.deporte === dep));
+      const hoy = (JA && JA.juegos ? JA.juegos : []).filter((g) => (dep === 'Todos' || g.deporte === dep) && !yaEmpezoG(g) && escudoEq(g.local) && escudoEq(g.visita));
+      const vol = (g) => ((g.kalshi && g.kalshi.vol) || 0) + ((g.poly && g.poly.vol) || 0);
+      const cerca = hoy.filter((g) => new Date(g.inicio) - new Date() < 20 * 3600e3);
+      const g = (vivo && hoy.find((x) => x.id === vivo.juego)) || (cerca.length ? cerca : hoy).slice().sort((a, b) => vol(b) - vol(a))[0];
+      const viejo = document.getElementById('destacado'); if (viejo) viejo.remove();
+      document.body.classList.toggle('con-destacado', !!g);
+      if (g) {
+        const [cl, cv] = coloresDe(g);
+        caja.style.setProperty('--cl', cl); caja.style.setProperty('--cv', cv);
+        caja.dataset.n = 'd';
+        for (const [k, n] of [['l', g.local], ['v', g.visita]]) { const e = escudoEq(n); e.className = 'dest-esc esc-' + k; caja.append(el('div', 'dest-m dest-' + k), e); }
+        const b = el('button', 'destacado'); b.id = 'destacado'; b.type = 'button';
+        b.append(el('span', '', vivo ? 'Pick de ahora' : 'Partido destacado'), el('br'), document.createTextNode(`${g.local} – ${g.visita}, ${horaCorta(g)}`));
+        b.addEventListener('click', () => abrirJuego(g.id));
+        document.querySelector('.cancha-contenido').append(b);
+        return;
+      }
+    }
     const url = (l) => (LG && LG.ligas_osc && LG.ligas_osc[l]) || (LG && LG.ligas && LG.ligas[l]) || null;
     let ls = [];
     if (fLiga && url(fLiga)) ls = [fLiga];
@@ -1958,6 +2020,11 @@
       const ult = s.lastElementChild;
       if (ult && ult.classList.contains('an-chip')) { const w = el('span', 'an-chips'); s.insertBefore(w, ult); w.append(ult, chip); } else s.append(chip);
     }
+    {
+      const [cl, cv] = coloresDe(g);
+      s.style.setProperty('--cl', cl); s.style.setProperty('--cv', cv);
+      const e = escudoEq(g.favorito); if (e) { e.className = 'an-agua'; e.setAttribute('aria-hidden', 'true'); s.append(e); }
+    }
     d.append(s);
     d.addEventListener('toggle', () => {
       if (d.open && d.childElementCount === 1) d.append(tarjetaAnalisis(g));
@@ -2039,6 +2106,7 @@
       for (const liga of orden) {
         const grupo = el('section', 'an-grupo');
         const cab = el('h3', 'an-grupo-cab');
+        { const w = marcaLiga(liga); w.classList.add('cab-agua'); cab.append(w); }
         cab.append(marcaLiga(liga), el('span', '', liga), el('span', 'an-n', String(ligas.get(liga).length)));
         grupo.append(cab);
         for (const g of ligas.get(liga)) grupo.append(filaJuego(g));
@@ -3295,6 +3363,8 @@
   };
   const tarjetaPD = (x) => {
     const c = el('article', 'pk pk-' + x.cat);
+    const gx = (JA && JA.juegos || []).find((g) => g.id === juegoDePD(x));
+    if (gx) { c.classList.add('con-cartel'); c.append(cartel(gx, true)); }
     cabTarjeta(c, x);
     const pt = el('div', 'pk-partido');
     pt.append(partidoConEscudos(x.visita, x.local), document.createTextNode(' '), el('span', 'pk-tipo', tipoEtq(x)));
@@ -4047,13 +4117,14 @@
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
     leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
-    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx]) => {
+    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols]) => {
       MXH = mxh;
       LA = la;
       DKS = dks;
       DSC = dsc;
       EXX = exx;
+      COL = cols;
       PD = pd;
       LG = lg;
       PRS = prs;

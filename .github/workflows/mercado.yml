@@ -17,13 +17,13 @@ concurrency:
 jobs:
   mercado:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install curl_cffi
+      - run: pip install curl_cffi pillow
       - name: Mercado
         run: python herramientas/mercado.py ${{ inputs.modo }}
       - name: Dónde está el dinero (DraftKings)
@@ -39,6 +39,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 7
         run: python herramientas/espn_extra.py
+      - name: Colores y escudos de los equipos (una vez al día)
+        if: ${{ inputs.modo != 'sondeo' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python herramientas/colores.py
       - name: Publicar si cambió
         if: ${{ inputs.modo != 'sondeo' }}
         run: |
