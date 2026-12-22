@@ -1510,7 +1510,6 @@ def futbol(partidos, hoy):
         if p.get("_mercado"):
             sal[-1].update(sin_pinnacle=True, valor=[], mejor=None, apostar=False, razon=SIN_PINNACLE)
             sal[-1]["fuentes"] = [dict(f, n=f"Mercado ({p['_mercado']})") if f["n"].startswith("Mercado") else f for f in sal[-1]["fuentes"]]
-            sal[-1]["pocas"].append(f"Sin precio de Pinnacle: el mercado es el de {p['_mercado']} sin margen y no se busca pick.")
         mx_ = MX.get(p.get("id")) if p.get("id") else None
         if mx_ and mx_.get("mercados"):
             sal[-1]["mk_extra"] = dict(mx_["mercados"], t=mx_.get("t"))

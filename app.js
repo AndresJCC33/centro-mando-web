@@ -1761,6 +1761,7 @@
     if (mv) q.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
     // 2. valor esperado
     const ve = el('section', 'an-bloque');
+    if (g.sin_pinnacle) ve.hidden = true;   // sin Pinnacle no hay valor que mostrar
     ve.append(el('h4', '', 'Valor en todas las casas'));
     ve.append(el('p', 'an-bajada', 'La raya verde marca el 3 % que pide un pick.'));
     const lim = Math.max(0.08, ...g.valor.map((x) => Math.abs(x.ev)));
