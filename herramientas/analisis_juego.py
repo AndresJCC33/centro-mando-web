@@ -235,6 +235,7 @@ def nfl(partidos, hoy, ahora):
     gj = g[g.result.notna()]
     FUENTE_FORMA["NFL"] = rachas.partidos({(r_.home_team, r_.away_team, str(r_.gameday)): (r_.home_score, r_.away_score)
                                            for r_ in gj.itertuples()})
+    qb_duda = _mariscales_en_duda()
     sal = []
     for p in partidos:
         al, av = nombres.NFL.get(p["local"]), nombres.NFL.get(p["visita"])
@@ -310,6 +311,8 @@ def nfl(partidos, hoy, ahora):
             "NFL", "NFL", p, al, av, pk, [("Motor 1 (ratings)", p1), ("Motor 2 (series)", p2)], pfin,
             MARG, TOT, hcp, lt_nfl, V, acuerdo, datos,
             extra=[f"Mariscales: {x.home_qb_name} y {x.away_qb_name}" + (f" (ajuste {aj:+.1f} pts)" if abs(aj) >= 0.5 else ""),
+                   *[f"Ojo: {qn} ({eq}) sale como «{qb_duda[(eq, _norm(qn))]}» en el reporte de lesiones y el motor todavía lo cuenta como titular."
+                     for eq, qn in ((p["local"], x.home_qb_name), (p["visita"], x.away_qb_name)) if (eq, _norm(qn)) in qb_duda],
                    f"Puntos medios: {al} {(sa.mean() + (tot1 + mu1) / 2) / 2:.1f}, {av} {(sb.mean() + (tot1 - mu1) / 2) / 2:.1f}"]))
         sal[-1]["res"] = ["NFL", al, av, str(x.gameday)]
     return sal
@@ -748,8 +751,9 @@ def nhl(hoy):
                        (pk if es_l else 1 - pk) if pk is not None else None, {"m": "ml", "lado": "l" if es_l else "v"}))
         Vv = valor(ap)
         m = mk.get((j["local"], j["visita"])) or {}
-        datos = [{"t": "Porteros probables y tiros esperados", "cab": ["", j["local"], j["visita"]], "filas": [
-            ["Portero probable", j.get("portero_local") or "—", j.get("portero_visita") or "—"],
+        datos = [{"t": "Porteros y tiros esperados", "cab": ["", j["local"], j["visita"]], "filas": [
+            ["Portero", j.get("portero_local") or "—", j.get("portero_visita") or "—"],
+            ["Estado del portero", j.get("portero_local_f") or "estimado", j.get("portero_visita_f") or "estimado"],
             ["% de atajadas (encogido)", f"{j['sv_local']:.3f}" if j.get("sv_local") else "—", f"{j['sv_visita']:.3f}" if j.get("sv_visita") else "—"],
             ["Tiros a puerta esperados", f"{j.get('tiros_local', 0):.1f}", f"{j.get('tiros_visita', 0):.1f}"],
             ["Goles esperados", f"{j['pts_local']:.1f}", f"{j['pts_visita']:.1f}"],
@@ -758,13 +762,34 @@ def nhl(hoy):
         p = {"local": j["local"], "visita": j["visita"], "inicio": j["inicio"]}
         sal.append(_tarjeta("NHL", "NHL", p, _sigla(j["local"]), _sigla(j["visita"]), pk, [("Motor NHL", pm)], pf, M, T,
                             m.get("hcp"), m.get("tot"), Vv, True, datos,
-                            extra=[f"Prórroga o penales: {j.get('p_prorroga', 0):.0%}.",
+                            extra=[_txt_porteros(j), f"Prórroga o penales: {j.get('p_prorroga', 0):.0%}.",
                                    f"Marcadores más probables: {j['marcadores']}." if j.get("marcadores") else "",
                                    "El motor NHL todavía pesa 0 en la probabilidad final: es opinión hasta probarse en vivo."]))
         sal[-1]["res"] = ["NHL", str(j.get("id_local")), str(j.get("id_visita")), j["inicio"][:10]]
         sal[-1]["_rc"] = (j.get("rc_local"), j.get("rc_visita"))
         sal[-1]["forma"] = j.get("forma")
     return sal
+
+
+def _txt_porteros(j):
+    f = [j.get("portero_local_f") or "estimado", j.get("portero_visita_f") or "estimado"]
+    t = f"Porteros: {j.get('portero_visita')} ({f[1]}) vs {j.get('portero_local')} ({f[0]})."
+    return t + (" Estimado: ESPN no lo ha publicado; el motor usa al que más juega." if "estimado" in f else "")
+
+
+def _mariscales_en_duda():
+    """{(equipo, mariscal): estado} de datos/jugadores.json: fuera o en duda en el reporte de lesiones."""
+    out = {}
+    try:
+        for x in json.load(open(os.path.join(DATOS, "jugadores.json"), encoding="utf-8"))["juegos"]:
+            if x.get("deporte") == "NFL":
+                for lado, eq in (("l", x["local"]), ("v", x["visita"])):
+                    for b in (x.get(lado) or {}).get("bajas") or []:
+                        if b.get("pos") == "QB" and b.get("fuente") == "reporte" and b.get("estado") in ("Fuera", "Duda", "Dudoso", "Lista de lesionados"):
+                            out[(eq, _norm(b["nombre"]))] = b["estado"]
+    except (OSError, ValueError, KeyError):
+        pass
+    return out
 
 
 def _sigla(n):

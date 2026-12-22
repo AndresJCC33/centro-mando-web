@@ -1783,12 +1783,17 @@
     const ficha = (v, t, c, cls) => { const d = el('div', 'an-ficha ' + (cls || '')); if (c) d.style.setProperty('--c', c); d.append(el('b', '', v), el('span', '', t)); fichas.append(d); };
     const colFav = g.favorito === g.local ? C_LOC : g.favorito === g.visita ? C_VIS : C_EMP;
     ficha(pct0(g.p_fav), g.favorito === 'Empate' ? 'Empate' : `Gana ${g.favorito}`, colFav);
-    if (g.hcp && g.hcp.tramos) {
+    // 21-dic: hándicap y total salen del mercado (Pinnacle sin margen), igual que el ganador; el motor solo cuando no hay
+    const delMer = (m) => { const xs = (g.valor || []).filter((x) => x.meta && x.meta.m === m && x.p != null); return g.tres || !xs.length ? null : xs.reduce((a, b) => (b.p > a.p ? b : a)); };
+    const mh = delMer('hcp'), mt = delMer('tot');
+    if (mh) ficha(pct0(mh.p), `Cubre ${mh.apuesta}`, mh.meta.lado === 'l' ? C_LOC : C_VIS);
+    else if (g.hcp && g.hcp.tramos) {
       const pl = g.hcp.tramos.filter((t) => t.c === 'l' || t.c === 'vc').reduce((s2, t) => s2 + t.p, 0), pp = g.hcp.tramos.filter((t) => t.c === 'push').reduce((s2, t) => s2 + t.p, 0);
       const pvi = 1 - pl - pp, L = g.hcp.linea, sg = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x)}`;
-      if (pl >= pvi) ficha(pct0(pl), `Cubre ${g.cod[0]} ${sg(L)}`, C_LOC); else ficha(pct0(pvi), `Cubre ${g.cod[1]} ${sg(-L)}`, C_VIS);
+      if (pl >= pvi) ficha(pct0(pl), `Cubre ${g.cod[0]} ${sg(L)} (motor)`, C_LOC); else ficha(pct0(pvi), `Cubre ${g.cod[1]} ${sg(-L)} (motor)`, C_VIS);
     }
-    if (g.total && g.total.linea) { const o = g.total.over >= g.total.under; ficha(pct0(o ? g.total.over : g.total.under), `${o ? 'Más' : 'Menos'} de ${g.total.linea}`, o ? C_MAS : C_MENOS); }
+    if (mt) ficha(pct0(mt.p), `${mt.meta.lado === 'o' ? 'Más' : 'Menos'} de ${mt.meta.linea}`, mt.meta.lado === 'o' ? C_MAS : C_MENOS);
+    else if (g.total && g.total.linea) { const o = g.total.over >= g.total.under; ficha(pct0(o ? g.total.over : g.total.under), `${o ? 'Más' : 'Menos'} de ${g.total.linea} (motor)`, o ? C_MAS : C_MENOS); }
     if (g.tres && g.extras && g.extras.o25 != null) {
       const o = g.extras.o25 >= 0.5; ficha(pct0(o ? g.extras.o25 : 1 - g.extras.o25), `${o ? 'Más' : 'Menos'} de 2.5 goles`, o ? C_MAS : C_MENOS);
       const am2 = g.extras.ambos >= 0.5; ficha(pct0(am2 ? g.extras.ambos : 1 - g.extras.ambos), am2 ? 'Ambos anotan' : 'No anotan ambos', am2 ? C_MAS : C_MENOS);
@@ -1835,7 +1840,7 @@
       t.append(histograma(g.goles, 2.5, 'goles'));
       t.append(el('p', 'an-ley', `2 o menos: ${pct0(1 - g.extras.o25)} · 3 o más: ${pct0(g.extras.o25)}`));
     } else if (g.total && g.total.hist) {
-      t.append(el('h4', '', `Total de ${unidadTotal(g)}${g.total.linea ? ': línea ' + g.total.linea : ''}`));
+      t.append(el('h4', '', `Total de ${unidadTotal(g)} según el motor${g.total.linea ? ': línea ' + g.total.linea : ''}`));
       t.append(histograma(g.total.hist, g.total.linea, unidadTotal(g)));
       if (g.total.linea) {
         const r = el('p', 'an-ou');
