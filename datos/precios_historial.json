@@ -18,12 +18,12 @@
 "ventaja": 0.0409,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-22T05:34-04:00",
-"p_cierre": 0.3884,
-"clv": 0.0409,
+"p_cierre": 0.3839,
+"clv": 0.0289,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-22T08:31-04:00"
+"foto_cierre": "2026-12-22T11:25-04:00"
 },
 {
 "id": "7ebc807aaa9d4d218c375dbd5b436e3a|Loyola Marymount Lions",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-22T08:31-04:00"
+"foto_cierre": "2026-12-22T11:25-04:00"
 },
 {
 "id": "9536629c7d2edf902f2dd7eac0729c35|Los Angeles Clippers",
