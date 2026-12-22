@@ -772,7 +772,7 @@
   "local": "Tiburones de La Guaira",
   "visita": "Leones del Caracas",
   "tb_ultima": {
-   "t": "2026-12-22T17:16-04:00",
+   "t": "2026-12-22T17:23-04:00",
    "ml": [
     1.952,
     null,
@@ -869,7 +869,7 @@
   "local": "Tigres de Aragua",
   "visita": "Caribes de Anzoategui",
   "tb_ultima": {
-   "t": "2026-12-22T17:16-04:00",
+   "t": "2026-12-22T17:23-04:00",
    "ml": [
     1.769,
     null,
@@ -956,7 +956,7 @@
   "local": "Cardenales de Lara",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
-   "t": "2026-12-22T17:16-04:00",
+   "t": "2026-12-22T17:23-04:00",
    "ml": [
     1.526,
     null,
@@ -1052,7 +1052,7 @@
   "local": "Navegantes del Magallanes",
   "visita": "Aguilas del Zulia",
   "tb_ultima": {
-   "t": "2026-12-22T17:16-04:00",
+   "t": "2026-12-22T17:23-04:00",
    "ml": [
     1.833,
     null,
@@ -1094,14 +1094,14 @@
      "Elias Díaz",
      "Osleivis Basabe",
      "Ali Castillo",
-     "Luis Castro",
+     "Jaison Chourio",
      "Yonathan Perlaza",
      "Aeverson Arteaga"
     ],
     "habituales": 7,
     "faltan": [
      "Victor Arias",
-     "Jaison Chourio"
+     "Luis Castro"
     ]
    },
    "visto": "2026-12-22T16:22",
@@ -1113,7 +1113,8 @@
      1.87
     ],
     "tot": null
-   }
+   },
+   "cambio": "2026-12-22T17:38"
   },
   "sp_local": "Wilmer Flores",
   "sp_visita": "Angelo Cabral",
