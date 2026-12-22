@@ -432,15 +432,15 @@
    "inicio": "2026-12-22T23:00:00Z",
    "sp_local": "Wilmer Flores",
    "sp_visita": "Angelo Cabral",
-   "tb_t": "2026-12-22T16:22-04:00",
+   "tb_t": "2026-12-22T16:53-04:00",
    "tb_ml": [
     1.833,
     1.87
    ],
    "tb_tot": [
-    null,
-    null,
-    null
+    12.5,
+    1.833,
+    1.87
    ],
    "mercados": [
     {
@@ -474,9 +474,126 @@
      "abridor_visit": "Angelo Cabral",
      "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 119 · MiLB/MLB 275)",
      "perfil_sp_visit": "muestra CORTA (bateadores enfrentados efectivos: LVBP 40 · MiLB/MLB 0; mínimo 100) -> casi un abridor promedio; no hay pick"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 12.5,
+     "cuota": 1.833,
+     "p_final": 0.5013739091517029,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.5023433200941887,
+     "ev": -0.08098162452492863,
+     "ev_mezcla": -0.07920469426735216,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Wilmer Flores",
+     "abridor_visit": "Angelo Cabral",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 119 · MiLB/MLB 275)",
+     "perfil_sp_visit": "muestra CORTA (bateadores enfrentados efectivos: LVBP 40 · MiLB/MLB 0; mínimo 100) -> casi un abridor promedio; no hay pick"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 12.5,
+     "cuota": 1.87,
+     "p_final": 0.4986260908482971,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.4976566799058113,
+     "ev": -0.06756921011368433,
+     "ev_mezcla": -0.0693820085761328,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Wilmer Flores",
+     "abridor_visit": "Angelo Cabral",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 119 · MiLB/MLB 275)",
+     "perfil_sp_visit": "muestra CORTA (bateadores enfrentados efectivos: LVBP 40 · MiLB/MLB 0; mínimo 100) -> casi un abridor promedio; no hay pick"
     }
    ],
-   "generado": "2026-12-22T16:23-04:00"
+   "generado": "2026-12-22T16:54-04:00"
+  },
+  "869890": {
+   "game_pk": "869890",
+   "local": "Tigres de Aragua",
+   "visita": "Caribes de Anzoategui",
+   "inicio": "2026-12-22T23:00:00Z",
+   "sp_local": "Bo Takahashi",
+   "sp_visita": "Angel Cuenca",
+   "tb_t": "2026-12-22T16:53-04:00",
+   "tb_ml": [
+    1.769,
+    1.952
+   ],
+   "tb_tot": [
+    11.5,
+    1.87,
+    1.833
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.769,
+     "p_final": 0.5747847196224429,
+     "p_mercado": 0.5245901639344264,
+     "p_mezcla": 0.5363295849496394,
+     "ev": 0.016794169012101512,
+     "ev_mezcla": -0.05123296422408785,
+     "filtro": "CONFIANZA SIN EV",
+     "abridor_local": "Bo Takahashi",
+     "abridor_visit": "Angel Cuenca",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 11 · MiLB/MLB 199)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 294 · MiLB/MLB 216)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.952,
+     "p_final": 0.42521528037755707,
+     "p_mercado": 0.4754098360655738,
+     "p_mezcla": 0.4636704150503608,
+     "ev": -0.16997977270300862,
+     "ev_mezcla": -0.0949153498216958,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Bo Takahashi",
+     "abridor_visit": "Angel Cuenca",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 11 · MiLB/MLB 199)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 294 · MiLB/MLB 216)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 11.5,
+     "cuota": 1.87,
+     "p_final": 0.45909018743576313,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.4686758637040476,
+     "ev": -0.14150134949512289,
+     "ev_mezcla": -0.12357613487343094,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Bo Takahashi",
+     "abridor_visit": "Angel Cuenca",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 11 · MiLB/MLB 199)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 294 · MiLB/MLB 216)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 11.5,
+     "cuota": 1.833,
+     "p_final": 0.5409098125642369,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.5313241362959523,
+     "ev": -0.008512313569753849,
+     "ev_mezcla": -0.02608285816951944,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Bo Takahashi",
+     "abridor_visit": "Angel Cuenca",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 11 · MiLB/MLB 199)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 294 · MiLB/MLB 216)"
+    }
+   ],
+   "generado": "2026-12-22T16:54-04:00"
   }
  }
 }
