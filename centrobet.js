@@ -35,7 +35,7 @@
     if (D.bot.estado !== 'ACTIVO' && D.bot.motivo) e.append(el('span', '', D.bot.motivo));
     e.append(el('span', '', min < 1 ? 'revisó hace un momento' : min < 90 ? `revisó hace ${Math.round(min)} min` : `última vez ${dia(D.ciclo.inicio)}, ${hora(D.ciclo.inicio)}`));
     if (D.ciclo && D.ciclo.error) e.append(el('span', 'neg', D.ciclo.error));
-    $('#pie-fecha').textContent = `Ronda ${D.ronda}, empezó con ${n2(D.inicial)} créditos. ${n2(D.ciclos)} revisiones.`;
+    $('#pie-fecha').textContent = `Ronda ${D.ronda}, empezó con ${n2(D.inicial)} créditos. ${n2(D.ciclos)} ${D.ciclos === 1 ? 'revisión' : 'revisiones'}.`;
   };
 
   const partido = (p) => `${p.visita} @ ${p.local}`;

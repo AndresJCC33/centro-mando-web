@@ -1,9 +1,9 @@
 name: CENTROBET AUTO (simulador)
-# 21-dic (pedido de Andrés): el bot que reproduce los picks con créditos virtuales. Corre solo después de cada lectura de
-# TriunfoBet. Su base de datos vive en la rama «centrobet-datos» (un solo commit que se reemplaza: no ensucia main).
+# 21-dic (pedido de Andrés): el bot que reproduce los picks con créditos virtuales. Corre solo cada vez que cambian los picks o
+# las cuotas de TriunfoBet. Su base de datos vive en la rama «centrobet-datos» (un solo commit que se reemplaza: no ensucia main).
 on:
   workflow_run:
-    workflows: ["TriunfoBet rápido (cada 10 min)"]
+    workflows: ["TriunfoBet rápido (cada 10 min)", "Vigilante de precios", "Motores EE. UU. y análisis por juego", "Actualizar datos de la página"]
     types: [completed]
   schedule:
     - cron: "7,37 10-23,0-5 * * *"   # por si la otra se retrasa
