@@ -3603,8 +3603,16 @@
     cab.append(lg, el('span', '', x.sin_hora ? F.dia(String(x.inicio).slice(0, 10)) : hora_(x.inicio)));
     c.append(cab);
   };
+  // datos de la tarjeta en atributos data-*: para que CENTROBET AUTO (el simulador) pueda leer la pantalla sin adivinar
+  const marcarPick = (c, x, cat, juego, url) => {
+    const m = x.meta || {};
+    const d = { ref: x.id || `${juego}|${x.apuesta}`, juego, cat, deporte: x.deporte, liga: x.liga, inicio: x.inicio, sinHora: x.sin_hora ? '1' : '', local: x.local,
+      visita: x.visita, m: m.m, lado: m.lado, linea: m.linea, cuota: x.cuota, casa: x.casa, p: x.p, urlTb: url };
+    for (const [k, v] of Object.entries(d)) if (v != null && v !== '') c.dataset[k] = v;
+  };
   const tarjetaPD = (x) => {
     const c = el('article', 'pk pk-' + x.cat);
+    if (x.tipo !== 'jugador') marcarPick(c, x, x.cat, x.juego, x.url_tb);
     const gx = (JA && JA.juegos || []).find((g) => g.id === juegoDePD(x));
     if (gx) { c.classList.add('con-cartel'); c.append(cartel(gx, true)); }
     cabTarjeta(c, x);
@@ -3634,6 +3642,7 @@
   const tarjetaVerde = (g) => {
     const m = g.mejor;
     const c = el('article', 'pk');
+    marcarPick(c, { ...m, id: null, deporte: g.deporte, liga: g.liga, inicio: g.inicio, sin_hora: g.sin_hora, local: g.local, visita: g.visita }, 'pick', g.id, g.tb && g.tb.url);
     cabTarjeta(c, g);
     const pt = el('div', 'pk-partido'); pt.append(partidoConEscudos(g.visita, g.local)); c.append(pt);
     c.append(el('div', 'pk-sel', m.apuesta));
@@ -3724,6 +3733,7 @@
   let pkDias = 3;            // resultados: cuántos días se muestran
   const pintarPicks = () => {
     const ahora = new Date();
+    if (PD && PD.generado) $('#pk-oro').parentElement.dataset.generado = PD.generado;
     const vivosP = picksVivos();
     const { pdJ, delDep, yaEmpezo } = vivosP;
     // botones Side / Totales / Props (cuentan lo que pasa el filtro de día y liga)

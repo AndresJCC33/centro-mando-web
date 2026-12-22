@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENTROBET AUTO · simulador con créditos virtuales</title>
+<meta name="description" content="Reproduce los picks del Centro de Mando con las cuotas de TriunfoBet y créditos virtuales.">
+<link rel="preload" href="fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="estilos.css?v=20261221y">
+<link rel="stylesheet" href="centrobet.css?v=1">
+</head>
+<body data-dep="Todos">
+<header class="cb-cab">
+  <div class="ancho">
+    <a class="cb-volver" href="./">Centro de Mando</a>
+    <h1 class="cb-nombre">CENTROBET AUTO</h1>
+    <div class="cb-saldo" id="saldo" aria-live="polite"><b>…</b></div>
+    <p class="cb-estado" id="estado"></p>
+    <p class="cb-virtual">Créditos virtuales, no dinero. El bot no entra a tu cuenta ni apuesta en TriunfoBet.</p>
+  </div>
+</header>
+<nav class="indice" aria-label="Secciones">
+  <div class="ancho pestanas" role="tablist" id="tabs">
+    <button type="button" role="tab" data-t="ahora" aria-selected="true">Ahora</button>
+    <button type="button" role="tab" data-t="historial" aria-selected="false">Historial</button>
+    <button type="button" role="tab" data-t="rendimiento" aria-selected="false">Rendimiento</button>
+    <button type="button" role="tab" data-t="ajustes" aria-selected="false">Ajustes</button>
+  </div>
+</nav>
+<main class="ancho">
+  <p class="aviso" id="error" hidden></p>
+  <section data-t="ahora" id="ahora"></section>
+  <section data-t="historial" id="historial" hidden></section>
+  <section data-t="rendimiento" id="rendimiento" hidden></section>
+  <section data-t="ajustes" id="ajustes" hidden></section>
+</main>
+<footer class="pie"><div class="ancho">
+  <p id="pie-fecha"></p>
+  <p>Simulación para medir los picks. Que le vaya bien o mal con créditos no garantiza nada con dinero. Solo para mayores de 18 años.</p>
+</div></footer>
+<script src="centrobet.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# docker compose up -d   → bot, panel (http://localhost:8501) y API (http://localhost:8000/docs)
+# Los puertos solo se abren en esta computadora. CENTROBET_TOKEN es obligatorio: ponlo en un archivo .env
+x-comun: &comun
+  build: .
+  restart: unless-stopped
+  volumes: [datos:/datos]
+  environment:
+    CENTROBET_TOKEN: ${CENTROBET_TOKEN:?escribe CENTROBET_TOKEN=una-clave-larga en el archivo .env}
+services:
+  bot:
+    <<: *comun
+  panel:
+    <<: *comun
+    command: streamlit run panel.py --server.address 0.0.0.0 --server.port 8501 --server.headless true --browser.gatherUsageStats false
+    ports: ["127.0.0.1:8501:8501"]
+  api:
+    <<: *comun
+    command: uvicorn centrobet.api:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+volumes:
+  datos:

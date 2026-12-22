@@ -1,0 +1,55 @@
+# Ajustes de CENTROBET AUTO. Lo que se cambie desde los paneles o con «python -m centrobet config» manda sobre este archivo.
+
+# De dónde salen los picks
+origen:
+  base: https://andresjcc33.github.io/centro-mando-web/  # Dirección del Centro de Mando (o una carpeta local con datos/)
+  modo: datos                                 # datos = archivo que publica la página; pagina = leer la pantalla con Playwright; ambos = exige que coincidan  (opciones: datos, pagina, ambos)
+  respaldo_pagina: true                       # Si fallan los datos, intentar leer la pantalla
+  categorias: [dale, oro, pick]               # Qué picks se reproducen: dale = CTF, oro = dorado, pick = verde, bata = batacazo, prueba  (opciones: dale, oro, pick, bata, prueba)
+  max_antiguedad_min: 60                      # Picks más viejos que esto no se usan (minutos)  (de 5 a 720)
+
+# Controles antes de operar
+validacion:
+  max_antiguedad_min: 30                      # Cuotas de TriunfoBet más viejas que esto no se usan (minutos)  (de 2 a 240)
+  parecido_minimo: 0.74                       # Parecido mínimo entre los nombres de los equipos  (de 0.6 a 1)
+  ventaja_minima: 0.08                        # Cuánto debe superar el mejor evento al segundo para no ser dudoso  (de 0 a 0.5)
+  tolerancia_hora_min: 60                     # Diferencia máxima entre las horas de inicio (minutos)  (de 0 a 240)
+  minutos_antes: 3                            # No operar si falta menos de esto para empezar (minutos)  (de 0 a 240)
+  caida_cuota_max: 0.1                        # Cuánto puede pagar de menos TriunfoBet frente al pick (0.10 = 10 %)  (de 0 a 0.5)
+  subida_cuota_max: 0.3                       # Si paga tanto más que el pick, se sospecha de un error  (de 0.05 a 2)
+  valor_minimo: 0.03                          # Valor mínimo con la cuota de TriunfoBet (0.03 = 3 %)  (de -0.2 a 0.5)
+
+# Créditos y montos
+simulador:
+  creditos_iniciales: 1000.0                  # Créditos virtuales con los que empieza cada ronda  (de 10 a 1e+06)
+  modo_monto: fijo                            # Cómo se calcula el monto de cada operación  (opciones: fijo, porcentaje, kelly)
+  monto_fijo: 10.0                            # Créditos por operación (modo fijo)  (de 1 a 100000)
+  monto_porcentaje: 1.0                       # Porcentaje del saldo por operación (modo porcentaje)  (de 0.1 a 10)
+  kelly_fraccion: 0.25                        # Fracción de Kelly (modo kelly)  (de 0.05 a 1)
+  monto_maximo: 50.0                          # Tope de créditos por operación en cualquier modo  (de 1 a 100000)
+  anular_sin_resultado_h: 72                  # Si pasan estas horas sin marcador, se devuelven los créditos  (de 12 a 240)
+
+# Topes
+limites:
+  operaciones_dia: 15                         # Máximo de operaciones por día  (de 1 a 200)
+  creditos_dia: 150.0                         # Máximo de créditos apostados por día  (de 1 a 1e+06)
+  por_evento: 1                               # Máximo de operaciones en el mismo partido  (de 1 a 10)
+  exposicion_pct: 30.0                        # Máximo del saldo en operaciones abiertas (%)  (de 1 a 100)
+
+# Paradas automáticas
+paradas:
+  perdida_dia: 60.0                           # Si el día pierde esto, no opera más hasta mañana (0 = sin parada)  (de 0 a 1e+06)
+  caida_maxima_pct: 25.0                      # Si el saldo cae esto desde su máximo, se detiene (%) (0 = sin parada)  (de 0 a 100)
+  racha_perdidas: 10                          # Con tantas pérdidas seguidas no opera más hasta mañana (0 = sin parada)  (de 0 a 100)
+  saldo_minimo: 100.0                         # Se detiene si el saldo baja de aquí  (de 0 a 1e+06)
+
+# Combinadas
+combinadas:
+  activas: false                              # Armar además una combinada virtual por día con los picks simulados
+  patas: 2                                    # Selecciones por combinada  (de 2 a 6)
+  monto: 5.0                                  # Créditos por combinada  (de 1 a 100000)
+
+# Ritmo
+bot:
+  intervalo_seg: 300                          # Cada cuánto revisa (segundos)  (de 60 a 7200)
+  reintentos: 3                               # Intentos por descarga antes de darla por caída  (de 1 a 10)

@@ -1,0 +1,31 @@
+name: CENTROBET AUTO (pruebas)
+on:
+  push:
+    branches: [main]
+    paths: ["centrobet_auto/**", ".github/workflows/centrobet_pruebas.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r centrobet_auto/requirements.txt
+      - run: python -m pytest -q centrobet_auto/tests
+      - name: Leer la pantalla publicada con Playwright
+        working-directory: centrobet_auto
+        run: |
+          playwright install --with-deps --only-shell chromium
+          python - <<'PY'
+          from centrobet import config, origen, origen_web, red
+          c = config.cargar()
+          c["origen.categorias"] = ["dale", "oro", "pick", "bata", "prueba"]
+          P = origen_web.leer(c)
+          D = origen.leer_datos(red.Lector(c["origen.base"]), c["origen.categorias"])
+          print("pantalla:", P.generado, len(P.picks), P.malos, "| datos:", D.generado, len(D.picks), D.malos)
+          PY
