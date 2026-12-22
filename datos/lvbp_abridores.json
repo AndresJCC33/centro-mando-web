@@ -794,6 +794,72 @@
     2.1
    ],
    "tot": null
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Lorenzo Cedrola",
+     "Ramón Flores",
+     "David Rodríguez",
+     "Ezequiel Tovar",
+     "Aldrem Corredor",
+     "Leobaldo Piña",
+     "Leobaldo Cabrera",
+     "René Pinto",
+     "Keyber Rodriguez"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Gorkys Hernández",
+     "Jorbit Vivas",
+     "Alberth Martinez",
+     "Jermaine Palacios"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Diego Velasquez",
+     "Hernán Pérez",
+     "Gabriel Gonzalez",
+     "Omar Alfonzo",
+     "Balbino Fuenmayor",
+     "Diego Infante",
+     "Herlis Rodriguez",
+     "Wilmer Perez",
+     "Antonio Pinero"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Carlos Mendoza",
+     "Leonel Valera",
+     "Romer Cuadrado",
+     "José Sánchez",
+     "Jesús Sucre"
+    ]
+   },
+   "visto": "2026-12-22T16:52",
+   "tb_al_ver": {
+    "t": "2026-12-22T16:37-04:00",
+    "ml": [
+     1.647,
+     null,
+     2.1
+    ],
+    "tot": null
+   }
+  },
+  "sp_local": "Bo Takahashi",
+  "sp_visita": "Angel Cuenca",
+  "visto": "2026-12-22T16:52",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-22T16:37-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": null
   }
  },
  "869892": {
