@@ -424,6 +424,59 @@
     }
    ],
    "generado": "2026-12-21T18:05-04:00"
+  },
+  "869893": {
+   "game_pk": "869893",
+   "local": "Navegantes del Magallanes",
+   "visita": "Aguilas del Zulia",
+   "inicio": "2026-12-22T23:00:00Z",
+   "sp_local": "Wilmer Flores",
+   "sp_visita": "Angelo Cabral",
+   "tb_t": "2026-12-22T16:22-04:00",
+   "tb_ml": [
+    1.833,
+    1.87
+   ],
+   "tb_tot": [
+    null,
+    null,
+    null
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.833,
+     "p_final": 0.5574954886341968,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.5172409011422597,
+     "ev": 0.021889230666482795,
+     "ev_mezcla": -0.05189742820623794,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Wilmer Flores",
+     "abridor_visit": "Angelo Cabral",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 119 · MiLB/MLB 275)",
+     "perfil_sp_visit": "muestra CORTA (bateadores enfrentados efectivos: LVBP 40 · MiLB/MLB 0; mínimo 100) -> casi un abridor promedio; no hay pick"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.87,
+     "p_final": 0.44250451136580315,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.4827590988577404,
+     "ev": -0.17251656374594804,
+     "ev_mezcla": -0.09724048513602546,
+     "filtro": "DESCARTADO",
+     "abridor_local": "Wilmer Flores",
+     "abridor_visit": "Angelo Cabral",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 119 · MiLB/MLB 275)",
+     "perfil_sp_visit": "muestra CORTA (bateadores enfrentados efectivos: LVBP 40 · MiLB/MLB 0; mínimo 100) -> casi un abridor promedio; no hay pick"
+    }
+   ],
+   "generado": "2026-12-22T16:23-04:00"
   }
  }
 }
