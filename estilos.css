@@ -1394,3 +1394,10 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 @media (max-width: 560px) { .an-row { grid-template-columns: 2.7rem minmax(0, 1fr) auto; } }
 .an-tb .an-estad-t td { vertical-align: middle; }
 @media (max-width: 560px) { .an-row { grid-template-columns: 2.5rem minmax(0, 1fr) auto; column-gap: 0.4rem; } .an-tb .an-estad-t :is(td, th) { padding-inline: 0.2rem; } .an-tb .ap-sello { gap: 0.4rem; } }
+
+/* 21-dic · Historial → Mercado: ¿se da lo que dice el mercado? */
+.mhm-l { padding: 0; } .mhm-j { padding: 0.75rem 0.9rem; } .mhm-j + .mhm-j { border-top: 1px solid var(--linea); }
+.mhm-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.35rem; } .mhm-cab .mk-partido { min-width: 0; } .mhm-res { font: condensed 750 1.05rem/1.3 var(--f); white-space: nowrap; }
+.mhm-m { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: 0.4rem; margin: 0.25rem 0 0; font-size: 0.84rem; line-height: 1.35; color: var(--tinta-suave); } .mhm-m.fuerte { color: var(--tinta); }
+.mhm-m i { font-style: normal; font-weight: 800; text-align: center; color: var(--tinta-suave); } .mhm-m i.si { color: var(--gana); } .mhm-m i.no { color: var(--pierde); }
+.mhm-mas { display: block; width: 100%; margin: 0.8rem 0; padding: 0.75rem; border: 1px solid var(--linea); border-radius: 12px; background: none; color: var(--tinta); font: 650 0.9rem/1 var(--f); cursor: pointer; }

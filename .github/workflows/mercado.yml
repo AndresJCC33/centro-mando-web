@@ -30,6 +30,10 @@ jobs:
         if: ${{ inputs.modo != 'sondeo' }}
         continue-on-error: true
         run: python herramientas/dk_splits.py
+      - name: Historial del mercado (¿se da lo que dice?)
+        if: ${{ inputs.modo != 'sondeo' }}
+        continue-on-error: true
+        run: python herramientas/mercado_historial.py
       - name: Descanso y calendario (ESPN)
         if: ${{ inputs.modo != 'sondeo' }}
         continue-on-error: true

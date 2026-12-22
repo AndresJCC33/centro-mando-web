@@ -3256,17 +3256,118 @@
     }
   };
 
+  // 21-dic (Andrés): ¿se da lo que dice el mercado? Movimientos de la línea (de la apertura a la última foto antes del juego)
+  // y su resultado (datos/mercado_historial.json, lo llena mercado_historial.py)
+  let MH_ = null, mhmFuerte = true, mhmTope = 40;
+  const nLin = (x) => String(x).replace('-', '−');
+  // resultado de cada movimiento de un juego: ok = true/false, null = push o sin jugar
+  const movsDe = (r) => {
+    const out = [], fin = r.r && !r.x, dif = fin ? r.r[0] - r.r[1] : null, sum = fin ? r.r[0] + r.r[1] : null;
+    const lado = (v) => (!fin || v === 0 ? null : v > 0);
+    const nom = (k) => (k === 'l' ? r.l : k === 'v' ? r.v : 'el empate');
+    const deL = (k, ln) => { const x = k === 'l' ? ln : -ln; return x === 0 ? 'parejo' : (x > 0 ? '+' : '−') + Math.abs(x); };
+    if (r.g) out.push({ k: 'g', f: r.g[3], a: r.g[1], c: r.g[2], ok: fin ? { l: dif > 0, v: dif < 0, e: dif === 0 }[r.g[0]] : null, eq: r.g[0], t: `Ganador: se fue con ${nom(r.g[0])}, ${pct0(r.g[1])} → ${pct0(r.g[2])}` });
+    if (r.h) { const s = r.h[0] === 'l' ? 1 : -1; out.push({ k: 'h', f: r.h[3], oka: lado((dif + r.h[1]) * s), ok: lado((dif + r.h[2]) * s), eq: r.h[0], t: `Hándicap: hacia ${nom(r.h[0])}, ${deL(r.h[0], r.h[1])} → ${deL(r.h[0], r.h[2])}` }); }
+    if (r.t) { const s = r.t[0] === 'o' ? 1 : -1; out.push({ k: 't', f: r.t[3], sube: s > 0, oka: lado((sum - r.t[1]) * s), ok: lado((sum - r.t[2]) * s), t: `Total: ${s > 0 ? 'subió' : 'bajó'} de ${r.t[1]} a ${r.t[2]} (hacia el ${s > 0 ? 'Más' : 'Menos'})` }); }
+    for (const [m, l2, ln, din, bol] of r.dk || []) {
+      const s = l2 === 'l' || l2 === 'o' ? 1 : -1;
+      out.push({ k: m === 'h' ? 'dh' : 'dt', f: 1, ok: lado(((m === 'h' ? dif : sum) + (m === 'h' ? ln : -ln)) * s), eq: m === 'h' ? l2 : null,
+        t: `Dinero fuerte: ${m === 'h' ? `${nom(l2)} ${deL(l2, ln)}` : `${l2 === 'o' ? 'Más' : 'Menos'} de ${ln}`} (${din} % del dinero, ${bol} % de los boletos)` });
+    }
+    return out;
+  };
+  const pintarMercadoHist = (caja) => {
+    if (!MH_) {
+      caja.append(el('p', 'vacio', 'Cargando el historial del mercado…'));
+      leerJSON('datos/mercado_historial.json').then((d) => { MH_ = d; if (mhVista === 'mercado') pintarMotorHist(); })
+        .catch(() => { caja.lastChild.textContent = 'No se pudo cargar el historial del mercado.'; });
+      return;
+    }
+    const todos = Object.values(MH_.juegos).filter((r) => dep === 'Todos' || r.d === dep).map((r) => ({ r, m: movsDe(r) }));
+    notaPlegada('#mh-nota', `Desde el ${F.dia(MH_.desde + 'T12:00-04:00')} · actualizado ${MH_.generado.slice(11, 16)}`, '');
+    const sb = el('div', 'chips mh-secs'); sb.setAttribute('role', 'group'); sb.setAttribute('aria-label', 'Qué movimientos se cuentan');
+    for (const [v, t] of [[true, 'Movimientos fuertes'], [false, 'Todos']]) {
+      const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhmFuerte));
+      b.addEventListener('click', () => { mhmFuerte = v; mhmTope = 40; pintarMotorHist(); }); sb.append(b);
+    }
+    caja.append(sb);
+    const vale = (m) => !mhmFuerte || m.f;
+    const M = todos.flatMap(({ r, m }) => m.filter(vale).map((x) => ({ ...x, d: r.d, x90: r.x })));
+    const pc = (xs, c = 'ok') => { const v = xs.filter((x) => x[c] != null); return { n: v.length, g: v.filter((x) => x[c]).length }; };
+    const T = (o) => (o.n ? pct0(o.g / o.n) : '—');
+    const tabla = (titulo, nota, cab, filas) => {
+      if (!filas.length) return;
+      caja.append(el('h3', 'pk-tit', titulo)); if (nota) caja.append(el('p', 'nota', nota));
+      const t = el('table', 'mh-tabla mh-apretada'), th = el('thead'), tr0 = el('tr'), tb = el('tbody');
+      cab.forEach((h, i) => tr0.append(el('th', i ? 'n' : '', h))); th.append(tr0); t.append(th);
+      for (const f of filas) { const tr = el('tr'); f.forEach((c, i) => tr.append(el('td', i ? 'n ' + ((c && c.cl) || '') : '', c && c.v != null ? c.v : c))); tb.append(tr); }
+      t.append(tb); const cj = el('div', 'caja mh-caja'); cj.append(t); caja.append(cj);
+    };
+    // verde o rojo solo con 100 o más juegos y lejos de lo que hace falta para ganar a −110 (52,4 %)
+    const col = (o) => ({ v: T(o), cl: o.n >= 100 && o.g / o.n >= 0.524 + 1.6 * Math.sqrt(0.25 / o.n) ? 'pos' : '' });
+    const G = M.filter((x) => x.k === 'g' && x.ok != null), L = M.filter((x) => x.k === 'h' || x.k === 't');
+    const med = (xs, c) => (xs.length ? xs.reduce((a, x) => a + x[c], 0) / xs.length : 0);
+    const la = pc(L, 'oka'), lc = pc(L);
+    if (lc.n < 1 && !G.length) caja.append(el('p', 'vacio', 'Todavía no hay movimientos calificados de este deporte.'));
+    else {
+      const fr = [];
+      if (lc.n >= 30) fr.push(`El mercado suele tener razón: con la línea de apertura, su lado se dio el ${T(la)} de las veces. Pero con la última línea, la que queda cuando ya se movió, baja a ${T(lc)}${lc.g / lc.n < 0.54 ? ': casi una moneda al aire' : ''}.`);
+      if (G.length >= 30) fr.push(`En el ganador, el equipo al que se fue ganó el ${T(pc(G))} y su cuota final decía ${pct0(med(G, 'c'))}: ${Math.abs(pc(G).g / G.length - med(G, 'c')) < 0.03 ? 'justo lo que ya cobraba' : 'cerca de lo que ya cobraba'}.`);
+      if (!fr.length) fr.push('Todavía son pocos juegos para sacar conclusiones.');
+      fr.forEach((x, i) => caja.append(el('p', i ? 'nota' : 'an-desc-lect', x)));
+    }
+    const sel = (k, f) => M.filter((x) => x.k === k && (!f || f(x)));
+    const fl = (n, xs, sinA) => { const c = pc(xs); return c.n ? [n, String(c.n), sinA ? '—' : col(pc(xs, 'oka')), col(c)] : null; };
+    tabla('Hándicap y total: ¿se dio?', 'Para ganar dinero a −110 hace falta más de 52,4 %.', ['Movimiento', 'Juegos', 'Con la apertura', 'Con la última'],
+      [fl('Hándicap', sel('h')), fl('Total', sel('t')), fl('· el total subió', sel('t', (x) => x.sube)), fl('· el total bajó', sel('t', (x) => !x.sube)),
+        fl('Dinero fuerte · hándicap', sel('dh'), true), fl('Dinero fuerte · total', sel('dt'), true)].filter(Boolean));
+    const porDep = (f) => DEP_ORDEN.map((d) => f(d)).filter(Boolean);
+    const gan = (n, xs) => (xs.length ? [n, String(xs.length), T(pc(xs)), pct0(med(xs, 'a')), pct0(med(xs, 'c'))] : null);
+    tabla('Ganador: ¿ganó el equipo al que se fue?', '', ['', 'Juegos', 'Ganó', 'Abrió en', 'Cerró en'],
+      dep === 'Todos' ? [gan('Todos', G), ...porDep((d) => gan(d, G.filter((x) => x.d === d)))].filter(Boolean) : [gan(dep, G)].filter(Boolean));
+    if (dep === 'Todos') tabla('Por deporte, con la última línea', '', ['', 'Hándicap', 'Juegos', 'Total', 'Juegos'], porDep((d) => {
+      const h = pc(sel('h', (x) => x.d === d)), t = pc(sel('t', (x) => x.d === d)); return h.n || t.n ? [d, col(h), String(h.n), col(t), String(t.n)] : null; }));
+    const ay = el('details', 'nota-mas nota-h');
+    ay.append(el('summary', '', 'Cómo se lee'), el('p', '', 'De cada juego se guarda cómo abrió la línea de DraftKings y cómo estaba en la última foto antes de empezar (cada media hora). «Fuerte»: 4 puntos o más de probabilidad o cambio de favorito; 1,5 puntos o más de hándicap (2 en NCAAF); 3 o más de total en NBA y NCAAB, 2 en NFL, 2,5 en NCAAF, 1 en LVBP y medio gol en NHL y fútbol.'),
+      el('p', '', '«Con la apertura» es si se dio contra la línea del comienzo, que ya no se consigue cuando ves el movimiento. «Con la última» es lo que habrías jugado al verlo. «Dinero fuerte» se guarda desde el 21-dic. Los empates con la línea (push) y los partidos de fútbol que siguieron después de los 90 minutos no cuentan. Es seguimiento: no cambia los picks.'));
+    caja.append(ay);
+    // la lista: primero lo de hoy sin terminar, después lo jugado
+    const conM = todos.map(({ r, m }) => ({ r, m: m.filter(vale) })).filter((x) => x.m.length);
+    const ahora = Date.now(), dia = (r) => new Date(r.i).toLocaleDateString('en-CA', { timeZone: 'America/Caracas' });
+    const fila = ({ r, m }) => {
+      const d = el('div', 'mhm-j'), cab = el('div', 'mhm-cab');
+      const p = el('span', 'mk-partido'); p.append(marcaLiga(r.lg), partidoConEscudos(r.v, r.l));
+      cab.append(p, el('b', 'mhm-res', r.r ? `${r.r[1]}-${r.r[0]}` : Date.parse(r.i) <= ahora ? 'En juego' : hhmm(r.i))); d.append(cab);
+      for (const x of m) {
+        const q = el('p', 'mhm-m' + (x.f ? ' fuerte' : ''));
+        const ic = el('i', x.ok == null ? '' : x.ok ? 'si' : 'no', x.ok == null ? (r.r ? '=' : '·') : x.ok ? '✓' : '✗');
+        ic.setAttribute('aria-label', x.ok == null ? (r.r ? 'No cuenta' : 'Pendiente') : x.ok ? 'Se dio' : 'No se dio');
+        q.append(ic, el('span', '', x.t + (x.oka != null && x.oka !== x.ok ? (x.oka ? ' · con la apertura sí' : ' · con la apertura no') : ''))); d.append(q);
+      }
+      return d;
+    };
+    const lista = (tit, xs) => { if (!xs.length) return; caja.append(el('h3', 'pk-tit', tit)); const g = el('div', 'an-grupo mhm-l'); for (const x of xs) g.append(fila(x)); caja.append(g); };
+    lista('Hoy, sin terminar', conM.filter((x) => !x.r.r && dia(x.r) === hoy()).sort((a, b) => (a.r.i < b.r.i ? -1 : 1)));
+    const jug = conM.filter((x) => x.r.r), ver = jug.slice(0, mhmTope);
+    let ult = null, ac = [];
+    const cierra = () => { if (ac.length) { const o = pc(ac.flatMap((x) => x.m)); lista(`${F.dia(ult + 'T12:00-04:00')} · ${o.g} de ${o.n} se dieron`, ac); } };
+    for (const x of ver) { const d = dia(x.r); if (d !== ult) { cierra(); ult = d; ac = []; } ac.push(x); }
+    cierra();
+    if (jug.length > mhmTope) { const b = el('button', 'mhm-mas', `Ver más (${jug.length - mhmTope})`); b.type = 'button'; b.addEventListener('click', () => { mhmTope += 60; const y = window.scrollY; pintarMotorHist(); window.scrollTo(0, y); }); caja.append(b); }
+  };
+
   const pintarMotorHist = () => {
     const caja = $('#mh-cuerpo');
     caja.replaceChildren();
     const vs = el('div', 'pj-seg mh-vista');
-    for (const [v, t] of [['juegos', 'Juegos y picks'], ['altas', 'Altas y bajas']]) {
+    for (const [v, t] of [['juegos', 'Juegos y picks'], ['mercado', 'Mercado'], ['altas', 'Altas y bajas']]) {
       const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhVista));
       b.addEventListener('click', () => { mhVista = v; pintarMotorHist(); });
       vs.append(b);
     }
     caja.append(vs);
     if (mhVista === 'altas') { pintarAltas(caja); return; }
+    if (mhVista === 'mercado') { pintarMercadoHist(caja); return; }
     if (!AH || !AH.resumen) { caja.append(el('p', 'vacio', 'El historial del motor se está armando.')); return; }
     const R = dep === 'Todos' ? AH.resumen.todos : AH.resumen.deportes[dep];
     const juegos = (AH.juegos || []).filter((x) => x.res && (dep === 'Todos' || x.deporte === dep));
