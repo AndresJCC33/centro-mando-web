@@ -502,7 +502,7 @@
 "partido": "New Jersey Devils @ New York Rangers",
 "k_local": "NYR",
 "k_visita": "NJD",
-"p_motor": 0.3299,
+"p_motor": 0.3295,
 "p_mercado": 0.4051,
 "p_final": 0.4051,
 "pts_local": 2.7,
@@ -517,7 +517,7 @@
 "partido": "Boston Bruins @ New York Islanders",
 "k_local": "NYI",
 "k_visita": "BOS",
-"p_motor": 0.4445,
+"p_motor": 0.4442,
 "p_mercado": 0.4934,
 "p_final": 0.4934,
 "pts_local": 2.9,
@@ -532,7 +532,7 @@
 "partido": "Buffalo Sabres @ Pittsburgh Penguins",
 "k_local": "PIT",
 "k_visita": "BUF",
-"p_motor": 0.4793,
+"p_motor": 0.4792,
 "p_mercado": 0.4907,
 "p_final": 0.4907,
 "pts_local": 3.2,
@@ -547,7 +547,7 @@
 "partido": "Los Angeles Kings @ Minnesota Wild",
 "k_local": "MIN",
 "k_visita": "LAK",
-"p_motor": 0.6669,
+"p_motor": 0.6667,
 "p_mercado": 0.642,
 "p_final": 0.642,
 "pts_local": 3.3,
@@ -562,7 +562,7 @@
 "partido": "Winnipeg Jets @ Nashville Predators",
 "k_local": "NSH",
 "k_visita": "WPG",
-"p_motor": 0.56,
+"p_motor": 0.5603,
 "p_mercado": 0.5794,
 "p_final": 0.5794,
 "pts_local": 3.2,
@@ -577,7 +577,7 @@
 "partido": "Calgary Flames @ Dallas Stars",
 "k_local": "DAL",
 "k_visita": "CGY",
-"p_motor": 0.7232,
+"p_motor": 0.7237,
 "p_mercado": 0.6924,
 "p_final": 0.6924,
 "pts_local": 3.3,
@@ -592,7 +592,7 @@
 "partido": "San Jose Sharks @ Seattle Kraken",
 "k_local": "SEA",
 "k_visita": "SJS",
-"p_motor": 0.5311,
+"p_motor": 0.531,
 "p_mercado": 0.471,
 "p_final": 0.471,
 "pts_local": 3.3,
@@ -1362,8 +1362,8 @@
 "p_final": 0.4206,
 "pts_local": 2.8,
 "pts_visita": 3.4,
-"marcador": null,
-"gano_local": null
+"marcador": "0-3",
+"gano_local": false
 },
 {
 "id": "NHL|FLA|STL|2026-12-21",
@@ -1377,8 +1377,8 @@
 "p_final": 0.6692,
 "pts_local": 3.2,
 "pts_visita": 2.8,
-"marcador": null,
-"gano_local": null
+"marcador": "5-7",
+"gano_local": false
 },
 {
 "id": "NHL|VAN|UTA|2026-12-21",
@@ -1392,8 +1392,8 @@
 "p_final": 0.282,
 "pts_local": 2.5,
 "pts_visita": 3.6,
-"marcador": null,
-"gano_local": null
+"marcador": "5-1",
+"gano_local": true
 },
 {
 "id": "NHL|VGK|CAR|2026-12-21",
@@ -1407,8 +1407,8 @@
 "p_final": 0.3978,
 "pts_local": 2.7,
 "pts_visita": 3.5,
-"marcador": null,
-"gano_local": null
+"marcador": "4-1",
+"gano_local": true
 },
 {
 "id": "NCAAB|2005|2198|2026-12-21",
@@ -1737,8 +1737,8 @@
 "p_final": 0.4907,
 "pts_local": 2.9,
 "pts_visita": 2.7,
-"marcador": null,
-"gano_local": null
+"marcador": "3-4",
+"gano_local": false
 },
 {
 "id": "NCAAB|2916|2443|2026-12-21",
