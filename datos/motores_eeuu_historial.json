@@ -1357,11 +1357,11 @@
 "partido": "St Louis Blues @ Tampa Bay Lightning",
 "k_local": "TBL",
 "k_visita": "STL",
-"p_motor": 0.6054,
+"p_motor": 0.6168,
 "p_mercado": 0.6782,
 "p_final": 0.6782,
 "pts_local": 3.3,
-"pts_visita": 2.8,
+"pts_visita": 2.7,
 "marcador": null,
 "gano_local": null
 },
