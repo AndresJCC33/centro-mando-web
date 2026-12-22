@@ -17,6 +17,7 @@ import math
 import zlib
 import os
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -153,6 +154,52 @@ def portero_probable(gb, equipo, fecha):
     return pid, s[s.player_id == pid].player_name.iloc[-1]
 
 
+def _np(s):
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower().replace(".", " ")
+    return " ".join(s.replace("-", " ").split())
+
+
+def porteros_espn(hoy):
+    """21-dic (Andrés: que no pase como en la LVBP): portero confirmado o esperado de cada equipo según ESPN.
+    {(sigla del equipo, fecha y hora UTC del juego): (nombre completo, «confirmado» | «esperado»)}"""
+    sig = {_np(k): v for k, v in nombres.NHL.items()}
+    out = {}
+    for k in (0, 1, 2):
+        dia = (hoy + timedelta(days=k)).strftime("%Y%m%d")
+        try:
+            evs = json.loads(bajar(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={dia}", timeout=30)).get("events", [])
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"porteros ESPN {dia}: {type(e).__name__}")
+            continue
+        for e in evs:
+            for c in e["competitions"][0]["competitors"]:
+                eq = sig.get(_np(c["team"].get("displayName")))
+                pr = next((x for x in c.get("probables") or [] if (x.get("athlete") or {}).get("displayName")), None)
+                if eq and pr:
+                    tipo = (pr.get("status") or {}).get("type")
+                    out[(eq, e["date"])] = (pr["athlete"]["displayName"], "confirmado" if tipo == "confirmed" else "esperado")
+    return out
+
+
+def portero_de(gb, espn, equipo, inicio, fecha):
+    """(player_id, nombre, fuente): el de ESPN para ese juego; si ESPN no lo trae, el probable por sus últimos juegos."""
+    t0 = pd.Timestamp(inicio).tz_convert("UTC")
+    for (eq, f), (nom, fuente) in espn.items():
+        if eq != equipo or abs((pd.Timestamp(f) - t0).total_seconds()) > 6 * 3600:
+            continue
+        cn = _np(nom)   # el historial trae «U. Luukkonen»: misma inicial y el nombre de ESPN termina en ese apellido
+        s = gb[gb.fecha < fecha]
+        n = s.player_name.map(_np)
+        m = s[n.map(lambda z: len(z.split()) > 1 and z[0] == cn[0] and cn.endswith(" " + " ".join(z.split()[1:])))].sort_values("fecha")
+        if len(m):
+            propio = m[m.team_abbrev == equipo]
+            m = propio if len(propio) else m
+            return m.player_id.iloc[-1], m.player_name.iloc[-1], fuente
+        return None, nom, fuente   # debutante: sin historial cuenta como el promedio de la liga
+    pid, n = portero_probable(gb, equipo, fecha)
+    return pid, n, "estimado"
+
+
 def motor_nhl(partidos, hoy):
     t = temporada_actual(hoy)
     for y in (t - 1, t):
@@ -168,6 +215,7 @@ def motor_nhl(partidos, hoy):
     Rs = nhl_motor.ajustar(tiros(J1), d, ps) or ps
     port, sv_lg = nhl2.Porteros(gb).tabla(d)
     fin = nhl2.tiro_equipos(j, d)
+    espn = porteros_espn(hoy)
     sal, sin = [], []
     for p in partidos:
         al, av = nombres.NHL.get(p["local"]), nombres.NHL.get(p["visita"])
@@ -175,8 +223,8 @@ def motor_nhl(partidos, hoy):
             sin.append(p["local"] if not al else p["visita"])
             continue
         fecha = pd.Timestamp(p["inicio"][:10])
-        pl_id, pl_n = portero_probable(gb, al, fecha)
-        pv_id, pv_n = portero_probable(gb, av, fecha)
+        pl_id, pl_n, pl_f = portero_de(gb, espn, al, p["inicio"], fecha)
+        pv_id, pv_n, pv_f = portero_de(gb, espn, av, p["inicio"], fecha)
         lg_, vg_ = nhl_motor.esperados(Rg, al, av)
         ls_, vs_ = nhl_motor.esperados(Rs, al, av)
         lx = ls_ * (1 - port.get(pv_id, sv_lg)) * fin.get(al, 1.0)
@@ -189,7 +237,7 @@ def motor_nhl(partidos, hoy):
         sal.append(dict(p_local=pc, pts_local=lh, pts_visita=la, p_prorroga=r["p_prorroga"],
                         p_local_m15=r["p_local_m15"], p_visita_m15=r["p_visita_m15"],
                         tiros_local=round(ls_, 1), tiros_visita=round(vs_, 1),
-                        portero_local=pl_n, portero_visita=pv_n,
+                        portero_local=pl_n, portero_visita=pv_n, portero_local_f=pl_f, portero_visita_f=pv_f,
                         sv_local=round(port.get(pl_id, sv_lg), 3), sv_visita=round(port.get(pv_id, sv_lg), 3),
                         marcadores=", ".join(f"{k} {v * 100:.0f} %" for k, v in top.items()),
                         pj_local=int(Rg["pj"].get(al, 0)), pj_visita=int(Rg["pj"].get(av, 0)), _p=p, id_local=al, id_visita=av))

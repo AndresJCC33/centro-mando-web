@@ -78,7 +78,7 @@ ALIAS = {
     "Braga": "Sp Braga", "SC Braga": "Sp Braga", "Vitória SC": "Guimaraes", "Vitoria SC": "Guimaraes",
     "Vitória Guimarães": "Guimaraes", "Vitoria Guimaraes": "Guimaraes",
     "Grasshopper Zürich": "Grasshoppers", "Grasshoppers Zürich": "Grasshoppers", "Grasshopper Zurich": "Grasshoppers",
-    "Celta Vigo": "Celta", "Real Sociedad": "Sociedad", "Rayo Vallecano": "Vallecano", "Espanyol": "Espanol",
+    "Celta Fortuna": "Celta B", "Celta Vigo": "Celta", "Real Sociedad": "Sociedad", "Rayo Vallecano": "Vallecano", "Espanyol": "Espanol",
     "Real Betis": "Betis", "Deportivo Alavés": "Alaves", "Alavés": "Alaves", "CA Osasuna": "Osasuna",
     "Inter Milan": "Inter", "AC Milan": "Milan", "AS Roma": "Roma", "SSC Napoli": "Napoli", "Hellas Verona": "Verona",
     "Paris FC": "Paris FC", "Stade Rennais": "Rennes", "Olympique Lyonnais": "Lyon", "Olympique Marseille": "Marseille",
@@ -325,11 +325,19 @@ NBA_EQ = [("pts", "points"), ("reb", "reboundsTotal"), ("ast", "assists"), ("tri
           ("robos", "steals"), ("tapones", "blocks")]
 
 
+def _dia_este(utc):
+    """Día del juego en hora del Este (la fecha oficial de la NBA) a partir de la hora UTC."""
+    return (datetime.fromisoformat(utc.replace("Z", "+00:00")) - timedelta(hours=5)).strftime("%Y-%m-%d")
+
+
 def nba(avisos):
     cache = _cache("nba_cajas.json")
     ls = json.loads(bajar("https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json", headers=NBA_H, timeout=60))["leagueSchedule"]
-    terminados = [(g["gameId"], g["gameDateTimeUTC"][:10]) for d in ls["gameDates"] for g in d["games"]
+    terminados = [(g["gameId"], _dia_este(g["gameDateTimeUTC"])) for d in ls["gameDates"] for g in d["games"]
                   if str(g.get("gameId", "")).startswith("002") and g.get("gameStatus") == 3]
+    for gid, f in terminados:   # 21-dic: la caja llevaba la fecha UTC y los juegos de la noche quedaban con la de mañana (no salían en «Forma»)
+        if gid in cache:
+            cache[gid]["f"] = f
     nuevos = [(gid, f) for gid, f in terminados if gid not in cache][:MAX_NUEVOS]
     for gid, f in nuevos:
         try:
