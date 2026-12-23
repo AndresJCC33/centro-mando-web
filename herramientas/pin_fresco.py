@@ -11,6 +11,9 @@ Qué hace:
   2. confirmar: si TriunfoBet muestra 3 % o más y el precio de Pinnacle tiene más de 20 minutos, pide a The Odds API solo
      esos partidos y solo ese mercado (1 crédito por mercado y liga) y recalcula. Tope diario de créditos: TOPE_DIA.
   3. cada opción de TriunfoBet queda con conf = True/False; sin confirmar no hay pick ni aviso.
+  4. 23-dic (Jazz–Knicks): también se pide el precio cuando un jugador clave cambió de estado después del último precio
+     (reportes.py), cuando DraftKings (gratis, cada ~15 min) se alejó de él, o cuando TriunfoBet «da» más de 15 % o el lado
+     tiene una baja. Antes esos casos se saltaban y la página enseñaba un valor falso. Sin confirmar, el valor no se enseña.
 """
 import json
 import os
@@ -18,6 +21,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 import precios as P
+import reportes as RP
 
 DATOS = P.DATOS
 RUTA = os.path.join(DATOS, "pin_fresco.json")
@@ -27,6 +31,10 @@ TOPE_DIA = 90                     # créditos al día para confirmar (el plan da
 RESERVA = 800                     # con menos créditos que esto en el mes no se confirma (y entonces no hay pick de TriunfoBet)
 VIEJO_NUEVO = 20                  # minutos: con un precio más viejo que esto, una opción nueva se confirma
 VIEJO_VIVO = 45                   # minutos: un pick vivo se vuelve a confirmar en las 3 horas antes del juego
+TOPE_VISTA = 60                   # créditos al día desde los que ya no se piden precios solo para corregir la página (el resto, para picks)
+VIEJO_VISTA = 60                  # minutos entre pedidos del mismo partido cuando no hay pick de por medio
+HORAS_VISTA = 12                  # solo partidos que empiezan pronto
+MOV = {"NBA": (0.04, 2.0, 3.0), "NFL": (0.04, 1.5, 2.0), "NHL": (0.04, 9, 9)}   # cuánto se alejó DraftKings: ganador, hándicap, total
 CONF_MAX = 30                     # minutos: hasta aquí el precio cuenta como confirmado
 EV_MIN, EV_MAX, C_MAX = 0.03, 0.15, 4.0
 EEUU = ("NBA", "NCAAB", "NHL", "NFL", "NCAAF")
@@ -224,6 +232,36 @@ def _opciones_tb(j):
     return out
 
 
+def _dudosas(j):
+    """Mercados donde TriunfoBet «da» valor pero no puede ser pick (más de 15 %, o baja en ese lado): casi siempre es una noticia
+    que Pinnacle, con el precio viejo, todavía no refleja."""
+    return {MER.get((o.get("meta") or {}).get("m")) for o in j.get("valor") or []
+            if o.get("tb") and o.get("mercado_ok") and (o.get("ev") or 0) >= EV_MIN and (o.get("cuota") or 99) <= C_MAX
+            and (o["ev"] > EV_MAX or o.get("freno_baja"))} - {None}
+
+
+def _movido(j, x, dk):
+    """¿DraftKings ya está lejos del precio de Pinnacle que tenemos? (ganador sin margen, línea del hándicap o del total)"""
+    lim, d = MOV.get(j.get("deporte")), (dk or {}).get(j["id"])
+    if not lim or not d or not x:
+        return False
+    M = d.get("mercados") or {}
+    try:
+        q = {n: (100 / (c + 100) if c > 0 else -c / (100 - c)) for n, c, *_ in M.get("ml") or [] if c}
+        p = next((z["p"] for z in x.get("lados") or [] if z.get("clave") == x["local"]), None)
+        if p is not None and len(q) == 2 and abs(q[d["local"]] / sum(q.values()) - p) >= lim[0]:
+            return True
+        h = next((n for n, *_ in M.get("spread") or [] if n.startswith(d["local"] + " ")), None)
+        if h and (x.get("hcp") or {}).get("linea") is not None:
+            v = h.rsplit(" ", 1)[1]
+            if abs((0 if v.upper() in ("PK", "0") else float(v)) - x["hcp"]["linea"]) >= lim[1]:
+                return True
+        t = next((n for n, *_ in M.get("total") or [] if n.startswith("Over ")), None)
+        return bool(t and (x.get("tot") or {}).get("linea") is not None and abs(float(t.split()[1]) - x["tot"]["linea"]) >= lim[2])
+    except (KeyError, ValueError, TypeError, IndexError):
+        return False
+
+
 def _vivos():
     """(juego, apuesta) de los picks vivos de TriunfoBet."""
     pd = P.leer(os.path.join(DATOS, "pick_dale.json"), {})
@@ -232,25 +270,38 @@ def _vivos():
                 if x.get("casa") == "TriunfoBet" and x.get("resultado") == "PENDIENTE"}
 
 
-def confirmar(juegos, tb, ahora, idx, F, pedir=None):
+def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None):
     """Pide a The Odds API los partidos donde TriunfoBet muestra valor contra un Pinnacle viejo y recalcula esas tarjetas.
     pedir(clave_liga, mercados, ids) → (eventos, créditos gastados, restantes); por defecto, la API real."""
     import triunfobet as TB
     dia = ahora.astimezone(CCS).date().isoformat()
     if F.get("dia") != dia:
         F.update(dia=dia, gastado=0)
-    vivos, faltan = _vivos(), {}
+    vivos, faltan, motivo = _vivos(), {}, {}
+    if dk is None:
+        dk = P.leer(os.path.join(DATOS, "dk_splits.json"), {})
+        dk = dk.get("juegos") or {} if _edad(dk.get("generado"), ahora) <= 40 else {}
     for j in juegos:
         if not _por_empezar(j, ahora):
             continue
         horas = (_t(j["inicio"]) - ahora).total_seconds() / 3600
+        nov, pt = RP.ultima(j), j.get("pin_t") or {}
+        x = idx.crudo(j)
+        ped = (F["ev"].get(x["id"]) or {}).get("pedido") or {} if x else {}
         for o, m in _opciones_tb(j):
-            edad = _edad((j.get("pin_t") or {}).get(m), ahora)
-            if edad > (VIEJO_NUEVO if (j["id"], o["apuesta"]) not in vivos else VIEJO_VIVO if horas <= 3 else 240):
-                x = idx.crudo(j)
-                ya = ((F["ev"].get(x["id"]) or {}).get("pedido") or {}).get(m) if x else None
-                if x and _edad(ya, ahora) > VIEJO_NUEVO:   # si Pinnacle no lo tiene, no se pide de nuevo en cada corrida
+            edad = _edad(pt.get(m), ahora)
+            if edad > (VIEJO_NUEVO if (j["id"], o["apuesta"]) not in vivos else VIEJO_VIVO if horas <= 3 else 240) or _antes(pt.get(m), nov):
+                if x and (_edad(ped.get(m), ahora) > VIEJO_NUEVO or _antes(ped.get(m), nov)):   # si Pinnacle no lo tiene, no se pide de nuevo en cada corrida
                     faltan.setdefault(x["_clave"], {}).setdefault(x["id"], [set(), j])[0].add(m)
+        # solo para que la página no enseñe un precio viejo: noticia, mercado movido o un valor que no puede ser
+        if x and j["deporte"] in EEUU and horas <= HORAS_VISTA and F["gastado"] < TOPE_VISTA:
+            por = "noticia" if any(_antes(pt.get(m), nov) for m in API_MER) else \
+                "DraftKings se movió" if _movido(j, idx.de(j)[0], dk) else "valor dudoso" if any(_edad(pt.get(m), ahora) > VIEJO_NUEVO for m in _dudosas(j)) else None
+            if por:
+                ms = {m for m in API_MER if (_antes(ped.get(m), nov) if por == "noticia" else _edad(ped.get(m), ahora) > VIEJO_VISTA and _edad(pt.get(m), ahora) > VIEJO_NUEVO)}
+                if ms:
+                    faltan.setdefault(x["_clave"], {}).setdefault(x["id"], [set(), j])[0].update(ms)
+                    motivo[j["id"]] = por
     cambio, clave = [], None
     for k, evs in sorted(faltan.items(), key=lambda x: ("ncaab" in x[0], x[0])):   # la NCAAB (en prueba) de última
         mers = sorted({m for ms, _ in evs.values() for m in ms})
@@ -287,6 +338,9 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None):
     if cambio:
         antes = {j["id"]: [(o["apuesta"], o["ev"]) for o, _ in _opciones_tb(j)] for j in cambio}
         for j in cambio:
+            if j["id"] in motivo:
+                print(f"  precio nuevo de Pinnacle por {motivo[j['id']]}: {j['local']} vs {j['visita']}")
+        for j in cambio:
             x, ts = idx.de(j)
             if x:
                 aplicar(j, x, ts)
@@ -301,21 +355,36 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None):
     return cambio
 
 
+def _antes(t, nov):
+    """¿Este precio es de antes de la última noticia del juego?"""
+    return bool(nov and (not t or _t(t) < nov))
+
+
 def confirmado(j, m, ahora):
-    return _edad((j.get("pin_t") or {}).get(m), ahora) <= CONF_MAX
+    t = (j.get("pin_t") or {}).get(m)
+    return _edad(t, ahora) <= CONF_MAX and not _antes(t, RP.ultima(j))
 
 
 def marcar(juegos, ahora):
-    """conf en cada opción de TriunfoBet: ¿el precio justo tiene 30 minutos o menos? Los juegos con pick vivo lo conservan."""
+    """conf en cada opción de TriunfoBet: ¿el precio justo tiene 30 minutos o menos? Los juegos con pick vivo lo conservan.
+    Las que «dan» valor sin confirmar no se enseñan como valor: en la lista vuelve la otra casa y en «En TriunfoBet» llevan viejo."""
     vivos = _vivos()
     for j in juegos:
         for o in j.get("valor") or []:
             if o.get("tb") and j.get("deporte") != "LVBP":
                 o["conf"] = (j["id"], o["apuesta"]) in vivos or confirmado(j, MER.get((o.get("meta") or {}).get("m")), ahora)
-                if not o["conf"] and o.get("otra") and (o["otra"].get("ev") or 0) >= EV_MIN:
-                    o.update(o.pop("otra"))   # sin confirmar no se le quita el lugar a la otra casa que sí tiene valor
+                if not o["conf"] and o.get("otra") and ((o["otra"].get("ev") or 0) >= EV_MIN or (o.get("ev") or 0) >= EV_MIN):
+                    o.update(o.pop("otra"))   # sin confirmar no ocupa el lugar de la otra casa
                     o.pop("tb", None)
                     o.pop("conf", None)
+        if j.get("valor"):
+            j["valor"].sort(key=lambda o: -(o.get("ev") if o.get("ev") is not None else -9))
+        for o in (j.get("tb") or {}).get("op") or []:
+            o.pop("viejo", None)
+            q = MER.get(o.get("m"))
+            if q and (j["tb"].get("ref") == "Pinnacle") and (o.get("ev") or 0) >= EV_MIN and o.get("cmp") != "≤" \
+                    and (j["id"], o.get("apuesta")) not in vivos and not confirmado(j, q, ahora):
+                o["viejo"] = True
 
 
 def repasar_pick(j):
@@ -323,6 +392,8 @@ def repasar_pick(j):
     import analisis_juego as A
     V, dep = j.get("valor") or [], j.get("deporte")
     if not V:
+        if j.get("mejor"):   # con el precio nuevo no quedó ninguna opción: la de antes ya no vale
+            j["mejor"], j["apostar"], j["razon"] = None, False, ""
         return
     pick = next((o for o in V if A.es_pick(o, dep)), None)
     if pick:

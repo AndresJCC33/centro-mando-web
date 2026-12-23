@@ -2182,6 +2182,8 @@ def correr():
     juegos.sort(key=lambda j: j["inicio"])
     try:
         n_frenos = frenar_por_bajas(juegos)
+        import reportes as RP_   # 23-dic: cambios del reporte de lesiones de los últimos minutos
+        RP_.aplicar(juegos, ahora)
     except Exception as e:  # noqa: BLE001
         AVISOS.append(f"bajas: {type(e).__name__}: {e}")
         n_frenos = 0

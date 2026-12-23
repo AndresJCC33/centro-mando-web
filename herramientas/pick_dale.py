@@ -202,7 +202,8 @@ def candidatos(ahora):
             # TriunfoBet solo sale con el precio de Pinnacle de hace 30 minutos o menos (pin_fresco.py lo pide).
             t_pin = (g.get("pin_t") or {}).get(MER_PIN.get(m["m"])) if m["m"] != "ambos" else (g.get("mk_extra") or {}).get("t")
             if o.get("tb") and f"{g['id']}|{o['apuesta']}" not in VIVOS_ANTES:
-                if not t_pin or ahora - _ini(t_pin) > timedelta(minutes=CONF_MIN):
+                n_ = max((_ini(c_["t"]) for c_ in g.get("novedades") or []), default=None)   # 23-dic: noticia después del precio
+                if not t_pin or ahora - _ini(t_pin) > timedelta(minutes=CONF_MIN) or (n_ and _ini(t_pin) < n_):
                     SIN_CONFIRMAR.append((g["id"], o["apuesta"], ev))
                     continue
             cats = []

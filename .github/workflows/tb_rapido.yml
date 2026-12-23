@@ -19,7 +19,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install curl_cffi numpy pandas scipy pyarrow
+      - run: pip install curl_cffi numpy pandas scipy pyarrow pdfplumber
+      - name: Reparto de DraftKings (dinero, boletos y sus cuotas de ahora)
+        continue-on-error: true
+        run: cp datos/dk_splits.json /tmp/dk_prev.json 2>/dev/null; python herramientas/dk_splits.py && cp datos/dk_splits.json /tmp/dk_nuevo.json
       - name: Cuotas de TriunfoBet contra el precio justo y avisos
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -27,9 +30,6 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: python herramientas/tb_rapido.py
-      - name: Reparto de DraftKings (dinero y boletos)
-        continue-on-error: true
-        run: cp datos/dk_splits.json /tmp/dk_prev.json 2>/dev/null; python herramientas/dk_splits.py && cp datos/dk_splits.json /tmp/dk_nuevo.json
       - name: Publicar si cambió (si otra corrida publicó antes, se rehace sobre lo nuevo)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -47,8 +47,8 @@ jobs:
             # alguien publicó mientras tanto: se toma lo nuevo y se vuelve a correr encima (nunca se pisa lo de otra corrida)
             python herramientas/tb_rapido.py --guardar-marcas /tmp/marcas.json
             git fetch -q origin main && git reset -q --hard origin/main
-            python herramientas/tb_rapido.py --marcas /tmp/marcas.json
             [ -f /tmp/dk_nuevo.json ] && cp /tmp/dk_nuevo.json datos/dk_splits.json
+            python herramientas/tb_rapido.py --marcas /tmp/marcas.json
             sleep $((i * 3))
           done
           exit 1

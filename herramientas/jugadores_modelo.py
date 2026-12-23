@@ -984,9 +984,16 @@ def armar(cache, js, ahora, errores=None):
                         SALIDOS.extend(f"{h[p]['nombre']} ({j['local'] if lado == 'l' else j['visita']} → "
                                        f"{'/'.join(sorted(t for t in sl[_n(h[p]['nombre'])] if t))})" for p in fuera)
                         h = {pid: x for pid, x in h.items() if pid not in fuera}
-            b, cl = bajas_equipo(L, h, jsx, (rep.get(L.dep) or {}).get(str(tid)), ALI.get((j["id"], str(tid))), L.dep in rep, pl)
+            r_ = (rep.get(L.dep) or {}).get(str(tid))
+            if L.dep == "NBA":   # 23-dic: el reporte oficial de la NBA manda sobre el de ESPN (reportes.py lo baja cada 15 min)
+                try:
+                    import reportes
+                    r_ = reportes.fundir(r_, "NBA", j["local"] if lado == "l" else j["visita"], j["inicio"])
+                except Exception as e:  # noqa: BLE001
+                    errores.append(f"reporte oficial NBA: {type(e).__name__}")
+            b, cl = bajas_equipo(L, h, jsx, r_, ALI.get((j["id"], str(tid))), L.dep in rep, pl)
             pr = props_equipo(L, M, h, jsx, riv, Q.get(g, {}), b, cl, j.get("abr_" + lado)) if jsx else []
-            lados[lado] = {"bajas": b[:12], "props": pr, "partidos": len(jsx),
+            lados[lado] = {"bajas": b[:12], "claves": [h[p]["nombre"] for p in cl if p in h], "props": pr, "partidos": len(jsx),
                            "noticias": (N.get(f"{j['ruta']}|{tid}") or {}).get("a", [])[:3],
                            "alineacion": bool(ALI.get((j["id"], str(tid))))}
         eq = []

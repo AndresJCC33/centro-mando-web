@@ -1552,10 +1552,10 @@
   };
   // TriunfoBet (18-dic): la cuota de cada mercado en la casa donde apuesta el usuario y su valor contra el precio justo
   const amTB = (d) => (d == null ? '—' : d >= 2 ? `+${Math.round((d - 1) * 100)}` : `-${Math.round(100 / (d - 1))}`);
-  const valorTB = (o) => (o.ev == null ? '—' : `${['≥', '≤', '≈'].includes(o.cmp) ? o.cmp + ' ' : ''}${F.pcts(o.ev)}`);
-  const tbSirve = (o) => o.ev != null && o.ev >= 0.03 && o.cmp !== '≤';
+  const valorTB = (o) => (o.ev == null ? '—' : o.viejo ? 'por confirmar' : `${['≥', '≤', '≈'].includes(o.cmp) ? o.cmp + ' ' : ''}${F.pcts(o.ev)}`);
+  const tbSirve = (o) => !o.viejo && o.ev != null && o.ev >= 0.03 && o.cmp !== '≤';
   // 19-dic (Andrés): TriunfoBet es la casa principal; un pick se juega si la mejor cuota es la suya o si allá da 3 % o más
-  const jugableTB = (casa, o, yaTB) => casa === 'TriunfoBet' || !!(o && (yaTB || o.conf !== false) && o.cmp === '=' && o.misma_linea !== false && o.ev != null && o.ev >= 0.03);
+  const jugableTB = (casa, o, yaTB) => casa === 'TriunfoBet' || !!(o && (yaTB || (o.conf !== false && !o.viejo)) && o.cmp === '=' && o.misma_linea !== false && o.ev != null && o.ev >= 0.03);
   const marcaRef = (c, jug) => {
     if (jug) return;
     c.classList.add('pk-ref');
@@ -1584,7 +1584,7 @@
   const lineaTB = (tb) => {   // «TriunfoBet: -110 (1.91) · +4,2 %» para las tarjetas de pick
     if (!tb || !tb.cuota) return el('p', 'pk-tb no', 'TriunfoBet: no la ofrece ahora');
     const p = el('p', 'pk-tb ' + (tbSirve(tb) ? 'pos' : tb.ev != null && tb.ev < 0 ? 'neg' : ''));
-    p.append(logoTB(), el('b', '', 'TriunfoBet: '), document.createTextNode(`${tb.misma_linea === false ? tb.apuesta + ' a ' : ''}${amTB(tb.cuota)} (${tb.cuota.toFixed(2)})${tb.ev != null ? ' · valor ' + valorTB(tb) : ''}`));
+    p.append(logoTB(), el('b', '', 'TriunfoBet: '), document.createTextNode(`${tb.misma_linea === false ? tb.apuesta + ' a ' : ''}${amTB(tb.cuota)} (${tb.cuota.toFixed(2)})${tb.viejo ? ' · por confirmar: el precio de Pinnacle es de antes' : tb.ev != null ? ' · valor ' + valorTB(tb) : ''}`));
     return p;
   };
   // 19-dic: nombre corto de cada fila de «¿Quién gana?» y qué es (los nombres largos se cortaban en el teléfono)
@@ -1821,6 +1821,7 @@
     mer: '<path d="M7 20V5M3.5 8.5 7 5l3.5 3.5M17 4v15M13.5 15.5 17 19l3.5-3.5"/>',
     jug: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.8-4 3.700-6 7.200-6s6.400 2 7.200 6"/>',
   };
+  const NO_JUEGA_N = /^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)/;
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
     const [bl, bv] = coloresBarra(g);
@@ -1828,6 +1829,19 @@
     const sub = g.tres ? String(g.sub || '').replace(/^./, (c) => (/^xG/.test(g.sub) ? c : c.toUpperCase())) : `Marcador medio ${g.cod[0]} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.cod[1]} · Total esperado ${nf(1).format(g.total_esp)}`;
     a.append(cartel(g));   // 21-dic (Andrés eligió «Mezcla»): cartel con los colores de cada equipo
     a.append(el('p', 'an-sub', sub));
+    // 23-dic (Andrés): lo que cambió en el reporte de lesiones, con su hora (reportes.py)
+    if ((g.novedades || []).length) {
+      const n = el('ul', 'an-nov');
+      const EST = { Duda: 'en duda', 'Duda (difícil)': 'casi seguro fuera', Disponible: 'juega' };
+      for (const x of g.novedades) {
+        const li = el('li', NO_JUEGA_N.test(x.a) ? 'neg' : /^(Disponible|Probable)$/.test(x.a) ? 'pos' : '');
+        const e = escudoEq(x.eq); if (e) { e.className = 'mini-esc'; li.append(e); }
+        const t = el('span'); t.append(el('b', '', x.nombre), document.createTextNode(`: ${(EST[x.de] || x.de).toLowerCase()} → ${(EST[x.a] || x.a).toLowerCase()}`));
+        li.append(t, el('small', '', F.hora ? F.hora(x.t) : x.t.slice(11, 16)));
+        n.append(li);
+      }
+      a.append(n);
+    }
     const m = g.mejor;
     if (m) {
       a.append(el('p', 'an-veredicto ' + (g.apostar ? 'si' : 'no'), g.apostar
@@ -2350,7 +2364,7 @@
     }
     // TriunfoBet: su mejor valor en el juego (verde si llega a 3 %)
     if (!empezo && g.tb) {
-      const xs = g.tb.op.filter((o) => o.ev != null && o.cmp !== '≤').sort((a, b) => b.ev - a.ev);
+      const xs = g.tb.op.filter((o) => o.ev != null && o.cmp !== '≤').sort((a, b) => !!a.viejo - !!b.viejo || b.ev - a.ev);
       const chip = el('span', 'an-chip an-chip-tb' + (xs[0] && tbSirve(xs[0]) ? ' si' : ''), xs[0] ? `TriunfoBet ${F.pcts(xs[0].ev)}` : 'En TriunfoBet');
       const ult = s.lastElementChild;
       if (ult && ult.classList.contains('an-chip')) { const w = el('span', 'an-chips'); s.insertBefore(w, ult); w.append(ult, chip); } else s.append(chip);

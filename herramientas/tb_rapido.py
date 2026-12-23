@@ -38,6 +38,11 @@ def correr():
             print("LVBP con abridores publicados:", n_ab, "juegos actualizados")
     except Exception as e:  # noqa: BLE001
         print("LVBP abridores:", type(e).__name__, e)
+    try:   # 23-dic: reporte de lesiones al momento (oficial de la NBA; ESPN para NFL y NHL): novedades y frenos por baja
+        import reportes as RP
+        RP.aplicar(juegos, ahora, RP.correr(ahora))
+    except Exception as e:  # noqa: BLE001
+        print("reportes de lesiones:", type(e).__name__, e)
     antes = {j["id"]: json.dumps(j.get("pin_t")) for j in juegos}
     n_dia = PF.poner_al_dia(juegos, ahora, idx)
     n = TB.anotar(juegos, tb, None, guardar=True)
