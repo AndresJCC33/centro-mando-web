@@ -657,8 +657,8 @@
 "p_final": 0.4087,
 "pts_local": 2.7,
 "pts_visita": 3.3,
-"marcador": null,
-"gano_local": null
+"marcador": "3-2",
+"gano_local": true
 },
 {
 "id": "NHL|NYI|BOS|2026-12-22",
@@ -672,8 +672,8 @@
 "p_final": 0.4721,
 "pts_local": 2.9,
 "pts_visita": 3.1,
-"marcador": null,
-"gano_local": null
+"marcador": "5-2",
+"gano_local": true
 },
 {
 "id": "NHL|PIT|BUF|2026-12-22",
@@ -687,8 +687,8 @@
 "p_final": 0.4775,
 "pts_local": 3.2,
 "pts_visita": 3.2,
-"marcador": null,
-"gano_local": null
+"marcador": "3-4",
+"gano_local": false
 },
 {
 "id": "NHL|MIN|LAK|2026-12-22",
@@ -702,8 +702,8 @@
 "p_final": 0.6554,
 "pts_local": 3.3,
 "pts_visita": 2.5,
-"marcador": null,
-"gano_local": null
+"marcador": "3-9",
+"gano_local": false
 },
 {
 "id": "NHL|NSH|WPG|2026-12-22",
@@ -717,8 +717,8 @@
 "p_final": 0.5876,
 "pts_local": 3.2,
 "pts_visita": 2.9,
-"marcador": null,
-"gano_local": null
+"marcador": "2-3",
+"gano_local": false
 },
 {
 "id": "NHL|DAL|CGY|2026-12-22",
@@ -732,8 +732,8 @@
 "p_final": 0.6886,
 "pts_local": 3.3,
 "pts_visita": 2.3,
-"marcador": null,
-"gano_local": null
+"marcador": "5-2",
+"gano_local": true
 },
 {
 "id": "NHL|SEA|SJS|2026-12-22",
@@ -747,8 +747,8 @@
 "p_final": 0.4645,
 "pts_local": 3.3,
 "pts_visita": 3.1,
-"marcador": null,
-"gano_local": null
+"marcador": "2-5",
+"gano_local": false
 },
 {
 "id": "NCAAB|2729|324|2026-12-22",
@@ -1467,8 +1467,8 @@
 "p_final": 0.5957,
 "pts_local": 3.1,
 "pts_visita": 2.6,
-"marcador": null,
-"gano_local": null
+"marcador": "6-3",
+"gano_local": true
 },
 {
 "id": "NHL|CBJ|MTL|2026-12-22",
@@ -1482,8 +1482,8 @@
 "p_final": 0.3978,
 "pts_local": 2.8,
 "pts_visita": 3.0,
-"marcador": null,
-"gano_local": null
+"marcador": "4-3",
+"gano_local": true
 },
 {
 "id": "NHL|TBL|STL|2026-12-22",
@@ -1497,8 +1497,8 @@
 "p_final": 0.683,
 "pts_local": 3.3,
 "pts_visita": 2.7,
-"marcador": null,
-"gano_local": null
+"marcador": "1-2",
+"gano_local": false
 },
 {
 "id": "NHL|ANA|VGK|2026-12-22",
@@ -1512,8 +1512,8 @@
 "p_final": 0.4947,
 "pts_local": 3.0,
 "pts_visita": 3.3,
-"marcador": null,
-"gano_local": null
+"marcador": "3-1",
+"gano_local": true
 },
 {
 "id": "NCAAB|152|2010|2026-12-22",
