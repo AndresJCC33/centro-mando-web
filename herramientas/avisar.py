@@ -24,6 +24,29 @@ def _entrega_diferida(ahora=None):
     return int(datetime(dia.year, dia.month, dia.day, SILENCIO[1], 0, tzinfo=cc).timestamp())
 
 
+# 23-dic (Andrés: «que llegue una sola notificación»): los picks de TriunfoBet los avisa el avisador externo (repo
+# medidor-cloudbet), que los valida otra vez y trae cuota mínima y botones. Mientras dé señales de vida, desde aquí no se
+# mandan esos avisos (quedan marcados igual en el historial). Si lleva más de 40 min sin señal o no se puede saber, se avisa
+# desde aquí como siempre: mejor repetido que perdido. Los de LVBP siguen saliendo de aquí.
+SENAL = "https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/vivo.json"
+SENAL_MAX = 40
+_externo = {}
+
+
+def lo_avisa_el_externo(cat, ahora=None):
+    if cat not in ("oro", "dale", "verde"):
+        return False
+    if "vivo" not in _externo:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(SENAL, headers={"User-Agent": "centro-mando/1.0"}), timeout=10) as r:
+                t = datetime.fromisoformat(json.loads(r.read().decode("utf-8"))["t"])
+            _externo["vivo"] = -5 <= ((ahora or datetime.now(timezone.utc)) - t).total_seconds() / 60 <= SENAL_MAX
+        except Exception as e:  # noqa: BLE001
+            print("avisador externo sin señal:", type(e).__name__)
+            _externo["vivo"] = False
+    return _externo["vivo"]
+
+
 def enviar(titulo, texto, prioridad=3, tags=None, url_tb=None):
     """Devuelve True si ntfy lo aceptó. Nunca rompe la corrida. Con url_tb, tocarlo abre el partido en TriunfoBet."""
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
@@ -177,6 +200,8 @@ def jugable_tb(h):
 
 def aviso_pick(h, prueba=False):
     """Aviso de un pick nuevo: cat «oro» (dorado), «dale» (CTF) o «verde» (Pick de cuota corta)."""
+    if not prueba and lo_avisa_el_externo(h.get("cat")):
+        return True
     titulo, texto = texto_pick(h, prueba)
     return enviar(titulo, texto, prioridad=5 if h.get("cat") == "oro" else 4, url_tb=h.get("url_tb"))
 
@@ -206,6 +231,8 @@ def aviso_caida(h, razon):
             return True
     except (TypeError, ValueError):
         pass
+    if lo_avisa_el_externo(h.get("cat")):
+        return True
     titulo, texto = texto_caida(h, razon)
     return enviar(titulo, texto, prioridad=2)
 
