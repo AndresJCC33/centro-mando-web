@@ -577,6 +577,7 @@
   let JA = null;
   let EXX = null;   // árbitros NBA y pronóstico de ESPN (espn_extra.json)
   let DSC = null;   // descanso y calendario de cada equipo (descanso.json)
+  let TAB = null;   // posiciones, próximos juegos y récords (tabla.json)
   let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
   let LA = null;   // LVBP: abridores y alineación oficial (lvbp_abridores.json)
   // 21-dic: las barras van con el color de cada equipo (cada tarjeta pone --bl y --bv); más/menos y sí/no, con colores aparte
@@ -1057,7 +1058,7 @@
 
   // últimos 5 de cada equipo y enfrentamientos directos (antes del partido)
   // nombre del equipo con su escudo delante
-  const conEscudo = (n) => { const w = el('b', 'con-esc'); const e = escudoEq(n); if (e) { e.className = 'mini-esc'; w.append(e); } w.append(document.createTextNode(n)); return w; };
+  const conEscudo = (n, txt) => { const w = el('b', 'con-esc'); const e = escudoEq(n); if (e) { e.className = 'mini-esc'; w.append(e); } w.append(document.createTextNode(txt || n)); return w; };
   const pipas = (t) => { const w = el('span', 'an-pipas'); for (const c of String(t).split(/\s+/)) w.append(el('i', 'an-gpe ' + c, c)); return w; };
   // «cara a cara»: el valor de cada equipo a su lado, el nombre al centro y dos barras que salen del medio con sus colores
   // en estas filas el número más bajo es el mejor; las neutras llevan barra pero no resaltan a nadie
@@ -1091,6 +1092,15 @@
     return f;
   };
   const cabCara = (g) => { const c = el('div', 'cc-cab'); for (const n of [g.local, g.visita]) c.append(conEscudo(n)); return c; };
+  // «Oklahoma City Thunder» → «Thunder»: solo en ligas de EE. UU., con los nombres cortos de la tabla de posiciones
+  const APODOS = {};
+  const apodo = (g, n) => {
+    const e = fichaTab(g, 'l') || fichaTab(g, 'v');
+    if (!e || !/\/(nba|nfl|nhl)\|/.test(e.tabla || '')) return n;
+    const dep = e.tabla.split('|')[0];
+    if (!APODOS[dep]) APODOS[dep] = Object.entries(TAB.tablas).filter(([k]) => k.startsWith(dep + '|')).flatMap(([, t]) => t.filas.map((f) => f[0]));
+    return APODOS[dep].find((c) => n.endsWith(' ' + c)) || n;
+  };
   const bloqueForma = (g) => {
     const fo = g.forma;
     if (!fo || (!(fo.l || []).length && !(fo.v || []).length && !(fo.h2h || []).length)) return null;
@@ -1102,14 +1112,14 @@
       const b = el('div', 'an-forma-eq'); b.style.setProperty('--c', nom === g.local ? C_LOC : C_VIS);
       const res = xs.map((x) => x.r);
       const cab = el('div', 'an-forma-cab');
-      cab.append(conEscudo(nom), el('span', 'an-forma-res', `${res.filter((r) => r === 'G').length}G ${res.filter((r) => r === 'E').length ? res.filter((r) => r === 'E').length + 'E ' : ''}${res.filter((r) => r === 'P').length}P`));
+      cab.append(conEscudo(nom, apodo(g, nom)), el('span', 'an-forma-res', `${res.filter((r) => r === 'G').length}G ${res.filter((r) => r === 'E').length ? res.filter((r) => r === 'E').length + 'E ' : ''}${res.filter((r) => r === 'P').length}P`));
       b.append(cab);
       if (!xs.length) { b.append(el('p', 'nota', 'Sin juegos en los datos.')); return b; }
       const t = el('table', 'an-forma-t');
       const tb = el('tbody');
       for (const x of xs) {
         const tr = el('tr');
-        const ri = el('td', 'r'); ri.append(el('span', 'an-vs', x.casa ? 'vs' : '@')); const er = escudoEq(x.rival); if (er) { er.className = 'mini-esc'; ri.append(er); } ri.append(document.createTextNode(x.rival));
+        const ri = el('td', 'r'); ri.append(el('span', 'an-vs', x.casa ? 'vs' : '@')); const er = escudoEq(x.rival); if (er) { er.className = 'mini-esc'; ri.append(er); } ri.append(document.createTextNode(apodo(g, x.rival)));
         tr.append(el('td', 'f', fecha(x.f)), ri, el('td', 'n', x.m),
           el('td', 'rr'));
         tr.lastChild.append(el('span', 'an-gpe ' + x.r, RT[x.r] || x.r));
@@ -1145,6 +1155,178 @@
       hb.append(t);
     }
     sec.append(hb);
+    return sec;
+  };
+  // 23-dic (pedido de Andrés): posiciones, cómo llega cada equipo y sus próximos 5 juegos (tabla.json, de ESPN)
+  const fichaTab = (g, lado) => {
+    const k = TAB && TAB.juegos && TAB.juegos[g.id] ? TAB.juegos[g.id][lado] : null;
+    return k ? TAB.equipos[k] : null;
+  };
+  const escudoUrl = (u, cls) => { if (!u) return null; const i = escudoImg(u, cls); i.addEventListener('error', () => i.remove()); return i; };
+  const grupoCorto = (t) => String(t && t.nombre || '').replace(/^(Conferencia|División) /, '');
+  const bloqueLlegan = (g) => {
+    const L = fichaTab(g, 'l'), V = fichaTab(g, 'v');
+    if (!L && !V) return null;
+    const fut = g.deporte === 'Fútbol';
+    const sg = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + nf(1).format(Math.abs(x));
+    const pct = (a) => (a && a[1] ? Math.round((100 * a[0]) / a[1]) + ' %' : null);
+    // parte ganada de un récord «G-P» o «G-E-P» (para resaltar al que llega mejor)
+    const parte = (t) => {
+      const n = String(t || '').split('-').map(Number);
+      if (n.length < 2 || n.some(Number.isNaN)) return null;
+      const tot = n.reduce((a, b) => a + b, 0);
+      if (!tot) return null;
+      return fut ? (n[0] + (n[1] || 0) / 3) / tot : (n[0] + (g.deporte === 'NHL' ? 0 : (n[2] || 0) / 2)) / tot;
+    };
+    const cuanto = (t) => (t ? (t[0] === 'G' ? 1 : t[0] === 'P' ? -1 : 0) * Number(t.slice(1)) : null);
+    const filas = [];
+    const fila = (nom, f, val, info) => {
+      const a = L ? f(L, 'l') : null, b = V ? f(V, 'v') : null;
+      if (a == null && b == null) return;
+      const x = val && L ? val(L, 'l') : null, y = val && V ? val(V, 'v') : null;
+      filas.push([nom, a, b, info || x == null || y == null || x === y ? 0 : x > y ? 1 : 2]);
+    };
+    fila('Récord', (e) => e.rec, (e) => parte(e.rec));
+    fila('Casa / Visita', (e, k) => (k === 'l' ? e.casa : e.fuera), (e, k) => parte(k === 'l' ? e.casa : e.fuera));
+    fila('Últimos 10', (e) => e.u10, (e) => parte(e.u10));
+    fila('Racha', (e) => e.racha, (e) => cuanto(e.racha));
+    if (fut) {
+      fila('Goles por partido', (e) => (e.pf != null ? nf(1).format(e.pf) : null), (e) => e.pf);
+      fila('Goles en contra', (e) => (e.pc != null ? nf(1).format(e.pc) : null), (e) => -e.pc);
+      fila('Más de 2.5', (e) => pct(e.m25), null, true);
+      fila('Ambos marcan', (e) => pct(e.ambos), null, true);
+      fila('Arco en cero', (e) => pct(e.cero), (e) => (e.cero ? e.cero[0] / e.cero[1] : null));
+    } else {
+      fila('Diferencia por juego', (e) => (e.dif != null ? sg(e.dif) : null), (e) => e.dif);
+      fila('Contra la línea', (e) => e.linea, (e) => parte(e.linea));
+      fila('Altas y bajas', (e) => e.altas, null, true);
+    }
+    const sec = el('section', 'an-forma an-llegan');
+    sec.append(el('h4', '', 'Cómo llegan'));
+    const t = el('table', 'll-t');
+    const cab = el('tr');
+    const eq = (e, nom, k) => {
+      const d = el('td', 'll-eq'); d.style.setProperty('--c', k === 'l' ? C_LOC : C_VIS);
+      const i = escudoEq(nom); if (i) { i.className = 'll-esc'; d.append(i); }
+      d.append(el('b', '', e ? e.corto : nom));
+      if (e) d.append(el('span', '', `${e.pos}.º${grupoCorto(TAB.tablas[e.tabla]) ? ' · ' + grupoCorto(TAB.tablas[e.tabla]) : ''}`));
+      if (e && e.zona) d.append(el('i', 'z-' + e.zona[1], e.zona[0]));
+      return d;
+    };
+    const th = el('thead'); th.append(cab);
+    cab.append(eq(L, g.local, 'l'), el('td'), eq(V, g.visita, 'v'));
+    const tb = el('tbody');
+    for (const [nom, a, b, m] of filas) {
+      const tr = el('tr');
+      const c = (x, gana) => { const d = el('td', 'll-v' + (gana ? ' mejor' : '')); d.append(/^[GPE]\d+$/.test(x || '') ? el('span', 'll-r ' + x[0], x) : document.createTextNode(x == null ? '—' : x)); return d; };
+      tr.append(c(a, m === 1), el('th', '', nom), c(b, m === 2));
+      tr.children[1].scope = 'row';
+      tb.append(tr);
+    }
+    t.append(th, tb);
+    sec.append(t);
+    return sec;
+  };
+  const bloquePosiciones = (g) => {
+    const fs = [['l', fichaTab(g, 'l')], ['v', fichaTab(g, 'v')]].filter((x) => x[1]);
+    if (!fs.length) return null;
+    const sec = el('section', 'an-forma an-pos');
+    const h = el('div', 'pos-cab');
+    h.append(el('h4', '', 'Posiciones'));
+    const cu = new Date(TAB.generado);
+    h.append(el('span', '', `al ${cu.toLocaleString('es-VE', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Caracas' })}`));
+    sec.append(h);
+    const cambios = [], zonas = new Map();
+    for (const k of [...new Set(fs.map((x) => x[1].tabla))]) {
+      const T = TAB.tablas[k];
+      const mios = new Map(fs.filter((x) => x[1].tabla === k).map(([l, e]) => [e.pos - 1, l]));
+      if (T.nombre) sec.append(el('p', 'pos-grupo', T.nombre));
+      const t = el('table', 'pos-t');
+      const thr = el('tr');
+      thr.append(el('th', 'p', '#'), el('th', 'q', 'Equipo'), ...T.cab.map((c) => el('th', 'n', c)));
+      const th = el('thead'); th.append(thr);
+      const tb = el('tbody');
+      const N = T.filas.length, cerca = (i) => N <= 7 || [...mios.keys()].some((m) => Math.abs(m - i) <= 2 || (m < 2 && i < 5) || (m > N - 3 && i > N - 6));
+      const pinta = (todo) => {
+        tb.replaceChildren();
+        let salto = false;
+        T.filas.forEach((f, i) => {
+          if (!todo && !cerca(i)) { if (!salto && tb.childElementCount) { const s = el('tr', 'pos-salto'); const d = el('td', '', '⋯'); d.colSpan = 2 + T.cab.length; s.append(d); tb.append(s); } salto = true; return; }
+          salto = false;
+          const tr = el('tr', mios.has(i) ? 'yo' : '');
+          if (mios.has(i)) tr.style.setProperty('--c', mios.get(i) === 'l' ? C_LOC : C_VIS);
+          const q = el('td', 'q'); const e = escudoUrl(f[1], 'mini-esc'); if (e) q.append(e); q.append(document.createTextNode(f[0]));
+          tr.append(el('td', 'p' + (f[2] ? ' z-' + f[2] : ''), String(i + 1)), q, ...f.slice(3).map((x, j) => {
+            const v = String(x), rr = T.cab[j] === 'Racha' && /^[GPE]\d/.test(v);
+            return el('td', 'n' + (rr ? ' ll-r ' + v[0] : ''), v.replace(/^-(?=\d+$)/, '−').replace(/^(\d+)\.5$/, '$1,5'));
+          }));
+          tb.append(tr);
+        });
+        const u = tb.lastElementChild; if (u && u.className === 'pos-salto') u.remove();
+      };
+      pinta(false);
+      t.append(th, tb);
+      sec.append(t);
+      if (N > tb.querySelectorAll('tr:not(.pos-salto)').length) cambios.push([pinta, N]);
+      for (const [n, c] of T.zonas || []) zonas.set(n, c);
+    }
+    if (zonas.size) {
+      const z = el('p', 'pos-zonas');
+      for (const [n, c] of zonas) z.append(el('span', 'z-' + c, n));
+      sec.append(z);
+    }
+    if (cambios.length) {
+      const b = el('button', 'pos-mas', cambios.length > 1 ? 'Ver las tablas completas' : `Ver los ${cambios[0][1]} equipos`); b.type = 'button';
+      const corto_ = b.textContent;
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => {
+        const ab = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(ab)); b.textContent = ab ? 'Ver menos' : corto_;
+        for (const [p] of cambios) p(ab);
+      });
+      sec.append(b);
+    }
+    return sec;
+  };
+  const bloqueProximos = (g) => {
+    const L = fichaTab(g, 'l'), V = fichaTab(g, 'v');
+    if (!L && !V) return null;
+    const sec = el('section', 'an-forma an-prox');
+    sec.append(el('h4', '', 'Próximos 5 juegos'));
+    const COPA = [[/champions/i, 'Champions'], [/europa league/i, 'Europa L.'], [/conference league/i, 'Conference'], [/super ?cup|supercopa|supercoppa/i, 'Supercopa'], [/cup|copa|coppa|coupe|pokal|carabao|efl trophy/i, 'Copa']];
+    const equipo = (nom, e, c) => {
+      const b = el('div', 'an-forma-eq'); b.style.setProperty('--c', c);
+      const cab = el('div', 'an-forma-cab');
+      cab.append(conEscudo(nom, e && e.corto));
+      const px = (e && e.prox) || [];
+      const en = px.filter((x) => x.casa && !x.neutral).length;
+      if (px.length) cab.append(el('span', 'an-forma-res', `${en} en casa · ${px.length - en} fuera`));
+      b.append(cab);
+      if (!px.length) { b.append(el('p', 'nota', !e || e.sin_cal ? 'Sin calendario por ahora.' : 'No tiene más juegos programados.')); return b; }
+      const t = el('table', 'an-forma-t');
+      const tb = el('tbody');
+      for (const x of px) {
+        const tr = el('tr');
+        const d = new Date(String(x.f).slice(0, 10) + 'T12:00:00Z');
+        const f = el('td', 'f'); f.append(el('span', '', d.toLocaleDateString('es-VE', { weekday: 'short', timeZone: 'UTC' }).slice(0, 3)), document.createTextNode(' ' + F.dia(x.f)));
+        const td = el('td', 'r'); const ri = el('div', 'px-r'); td.append(ri);
+        ri.append(el('span', 'an-vs', x.neutral ? 'n' : x.casa ? 'vs' : '@'));
+        const i = escudoUrl(x.logo, 'mini-esc'); if (i) ri.append(i);
+        ri.append(el('span', 'px-n', x.rival));
+        const copa = x.liga ? COPA.find(([re]) => re.test(x.liga)) : null;
+        if (x.seguido) { const m = el('small', 'px-seg', 'b2b'); m.title = 'Segundo juego en dos días seguidos'; ri.append(m); }
+        const rec = el('td', 'n' + (copa ? ' px-copa' : ''), copa ? copa[1] : x.rec || '—');
+        if (x.rpct != null && !copa) rec.classList.add(x.rpct >= 0.6 ? 'duro' : x.rpct <= 0.4 ? 'facil' : 'medio');
+        tr.append(f, td, rec);
+        tb.append(tr);
+      }
+      t.append(tb);
+      b.append(t);
+      return b;
+    };
+    const dos = el('div', 'an-forma-dos');
+    dos.append(equipo(g.local, L, C_LOC), equipo(g.visita, V, C_VIS));
+    sec.append(dos);
     return sec;
   };
   // estadísticas de liga (football-data): últimos 10 de cada equipo y proyección del partido; sin cuotas, solo información
@@ -1849,7 +2031,7 @@
       }
       rachas.append(ul);
     }
-    panel('for', 'Forma', rachas, bloqueForma(g));
+    panel('for', 'Forma', bloqueLlegan(g), bloquePosiciones(g), rachas, bloqueForma(g), bloqueProximos(g));
     // estadísticas: las de liga (fútbol) o los datos de los equipos
     let datos = null;
     if (g.datos && g.datos.length) {
@@ -4351,8 +4533,9 @@
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
     leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
-    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols]) => {
+    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab]) => {
+      TAB = tab;
       MXH = mxh;
       LA = la;
       DKS = dks;

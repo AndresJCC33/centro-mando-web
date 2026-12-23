@@ -33,7 +33,7 @@ RUTA = {"NBA": "basketball/nba", "NFL": "football/nfl", "NHL": "hockey/nhl", "NC
 NIVEL = {"NBA": 2, "NFL": 3, "NHL": 3}      # conferencias en la NBA, divisiones en NFL y NHL
 COPA = {"eng": 4, "esp": 2, "ita": 2, "ger": 2, "fra": 2}     # copas nacionales: cada equipo con la tabla de su liga
 N_PROX = 5
-CAB = {"NBA": ["G-P", "%", "JD", "U10", "Racha"], "NFL": ["G-P", "%", "Div", "Dif", "Racha"], "NHL": ["PJ", "Récord", "Pts", "U10", "Racha"],
+CAB = {"NBA": ["G-P", "JD", "U10", "Racha"], "NFL": ["G-P", "Div", "Dif", "Racha"], "NHL": ["PJ", "Récord", "Pts", "U10", "Racha"],
        "NCAAB": ["Conf", "Total", "%", "Racha"], "NCAAF": ["Conf", "Total", "%", "Racha"], "Fútbol": ["PJ", "G-E-P", "DG", "Pts"]}
 GRUPO_ES = {"Eastern Conference": "Conferencia Este", "Western Conference": "Conferencia Oeste", "Atlantic Division": "División Atlántico",
             "Metropolitan Division": "División Metropolitana", "Central Division": "División Central", "Pacific Division": "División Pacífico"}
@@ -138,8 +138,8 @@ def celdas(dep, f):
     pct = "" if f["pct"] is None else f"{f['pct']:.3f}".lstrip("0") if f["pct"] < 1 else "1.000"
     sg = lambda x: "" if x is None else f"{int(x):+d}" if int(x) else "0"  # noqa: E731
     guion = lambda x: x if x not in (None, "") else "–"  # noqa: E731
-    return {"NBA": [f["rec"], pct, guion(f["jd"]).replace("-", "–"), guion(f["u10"]), guion(f["racha"])],
-            "NFL": [f["rec"], pct, guion(f["div"]), sg(f.get("dift")), guion(f["racha"])],
+    return {"NBA": [f["rec"], guion(f["jd"]).replace("-", "–"), guion(f["u10"]), guion(f["racha"])],
+            "NFL": [f["rec"], guion(f["div"]), sg(f.get("dift")), guion(f["racha"])],
             "NHL": [f["pj"], f["rec"], f["pts"], guion(f["u10"]), guion(f["racha"])],
             "NCAAB": [guion(f["conf"]), f["rec"], pct, guion(f["racha"])], "NCAAF": [guion(f["conf"]), f["rec"], pct, guion(f["racha"])],
             "Fútbol": [f["pj"], f["rec"], sg(f.get("dif")), f["pts"]]}[dep]

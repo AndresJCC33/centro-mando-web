@@ -30,6 +30,9 @@ jobs:
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python herramientas/analisis_juego.py
+      - name: Posiciones, próximos juegos y récords (pestaña Forma)
+        continue-on-error: true
+        run: python herramientas/tabla.py
       - name: Publicar si cambió
         run: |
           git config user.name "centro-mando-bot"
