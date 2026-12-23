@@ -1,0 +1,414 @@
+"""Posiciones, próximos juegos y récords de los equipos que juegan (23-dic, pedido de Andrés para la pestaña «Forma»).
+
+Todo gratis, de ESPN: tabla oficial de cada liga (posición, casa y visita, últimos 10, racha) y calendario de cada equipo.
+El récord contra la línea y de altas/bajas se calcula aquí con las líneas de cierre: NBA (DraftKings, las que ya guarda
+arbitros_cache.json por juego) y NFL (nflverse). El que publica ESPN no sirve: no cuadra con los récords de los equipos.
+
+Escribe datos/tabla.json {generado, juegos: {id: {l, v}}, equipos: {clave: {...}}, tablas: {clave: {nombre, cab, filas}}}
+Solo contexto: no cambia ningún pick.
+"""
+import csv
+import io
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import emparejar  # noqa: E402
+
+DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
+SALIDA = os.path.join(DATOS, "tabla.json")
+CCS = timezone(timedelta(hours=-4))
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
+V2 = "https://site.api.espn.com/apis/v2/sports"
+SITIO = "https://site.api.espn.com/apis/site/v2/sports"
+NFLVERSE = "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+RUTA = {"NBA": "basketball/nba", "NFL": "football/nfl", "NHL": "hockey/nhl", "NCAAB": "basketball/mens-college-basketball",
+        "NCAAF": "football/college-football"}
+NIVEL = {"NBA": 2, "NFL": 3, "NHL": 3}      # conferencias en la NBA, divisiones en NFL y NHL
+COPA = {"eng": 4, "esp": 2, "ita": 2, "ger": 2, "fra": 2}     # copas nacionales: cada equipo con la tabla de su liga
+N_PROX = 5
+CAB = {"NBA": ["G-P", "%", "JD", "U10", "Racha"], "NFL": ["G-P", "%", "Div", "Dif", "Racha"], "NHL": ["PJ", "Récord", "Pts", "U10", "Racha"],
+       "NCAAB": ["Conf", "Total", "%", "Racha"], "NCAAF": ["Conf", "Total", "%", "Racha"], "Fútbol": ["PJ", "G-E-P", "DG", "Pts"]}
+GRUPO_ES = {"Eastern Conference": "Conferencia Este", "Western Conference": "Conferencia Oeste", "Atlantic Division": "División Atlántico",
+            "Metropolitan Division": "División Metropolitana", "Central Division": "División Central", "Pacific Division": "División Pacífico"}
+ZONAS = [(r"relegation play|relegation round|relegation group", "Repechaje de descenso", "m"), (r"relegat", "Descenso", "m"), (r"round of 16", "Octavos", "b"),
+         (r"knockout|play-?off round", "Repechaje", "r"), (r"eliminat", "Eliminado", "m"), (r"champions league qualif", "Previa de Champions", "r"), (r"champions league", "Champions", "b"),
+         (r"europa league", "Europa League", "r"), (r"conference league", "Conference League", "r"), (r"promotion play|promotion quali", "Repechaje de ascenso", "r"),
+         (r"promot", "Ascenso", "b"), (r"championship (round|playoff|group)", "Grupo por el título", "b"), (r"libertadores", "Libertadores", "b"), (r"sudamericana", "Sudamericana", "r")]
+
+
+def get(u, js=True):
+    for i in range(3):
+        try:
+            b = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=25).read()
+            return json.loads(b) if js else b.decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            if i == 2:
+                raise
+            time.sleep(1.5 * (i + 1))
+    return None
+
+
+def num(x):
+    try:
+        return float(str(x).replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def racha(s):
+    """«W3» → «G3», «L1»/«OTL1» → «P1», «D2»/«T2» → «E2»."""
+    m = re.match(r"^([A-Z]+)(\d+)$", str(s or "").upper())
+    if not m or m.group(2) == "0":
+        return ""
+    return {"W": "G", "D": "E", "T": "E"}.get(m.group(1), "P") + m.group(2)
+
+
+def zona(nota):
+    d = str((nota or {}).get("description") or "").lower()
+    return next(([t, c] for p, t, c in ZONAS if re.search(p, d)), None) if d else None
+
+
+def hojas(n):
+    if (n.get("standings") or {}).get("entries"):
+        yield n.get("name") or n.get("abbreviation") or "", n["standings"]["entries"]
+    for c in n.get("children") or []:
+        yield from hojas(c)
+
+
+def fila(dep, e):
+    """Una fila de la tabla de ESPN con nuestros nombres de campo."""
+    s = {str(x.get("type") or x.get("name")).lower(): (x.get("displayValue") if x.get("displayValue") is not None else x.get("summary")) for x in e.get("stats") or []}
+    t = e["team"]
+    g, p, em, otl = (int(num(s.get(k)) or 0) for k in ("wins", "losses", "ties", "otlosses"))
+    corto = lambda k: str(s[k]).split(",")[0] if s.get(k) else None  # noqa: E731
+    f = {"id": str(t["id"]), "eq": t.get("displayName"), "corto": t.get("shortDisplayName") or t.get("displayName"), "ab": t.get("abbreviation"),
+         "logo": ((t.get("logos") or [{}])[0]).get("href"), "g": g, "p": p, "e": em}
+    if dep != "Fútbol" and corto("total") and re.match(r"^\d+-\d+(-\d+)?$", corto("total")):   # universitarios: el total manda
+        n = [int(x) for x in corto("total").split("-")]
+        g, p = n[0], n[1]
+        em, otl = (0, n[2]) if dep == "NHL" and len(n) > 2 else (n[2] if len(n) > 2 else 0, 0)
+        f.update(g=g, p=p, e=em)
+    f["rec"] = f"{g}-{em}-{p}" if dep == "Fútbol" else f"{g}-{p}-{otl}" if dep == "NHL" else f"{g}-{p}" + (f"-{em}" if em else "")
+    f["pj"] = g + p + em + otl
+    f["pct"] = round((g + em / 2) / f["pj"], 3) if f["pj"] else None
+    f["casa"], f["fuera"] = corto("home") or corto("homerecord"), corto("road") or corto("awayrecord")
+    f["u10"], f["racha"] = corto("lasttengames"), racha(s.get("streak"))
+    f["conf"], f["div"] = corto("vsconf"), corto("vsdiv")
+    f["jd"], f["pts"] = s.get("gamesbehind"), int(num(s.get("points")) or 0)
+    f["sem"] = int(num(s.get("playoffseed")) or 0) or None
+    pf, pc = num(s.get("pointsfor")), num(s.get("pointsagainst"))
+    if pf is not None and pc is not None and f["pj"]:
+        f["dif"] = int(pf - pc) if dep == "Fútbol" else round((pf - pc) / f["pj"], 1)
+        f["pf"], f["pc"] = round(pf / f["pj"], 1 if dep != "Fútbol" else 2), round(pc / f["pj"], 1 if dep != "Fútbol" else 2)
+        f["dift"] = int(pf - pc)
+    f["zona"], f["rk"] = zona(e.get("note")), int(num(s.get("rank")) or 0) or None
+    f["rw"] = num(s.get("regwins")) or 0
+    if dep == "NBA" and f["sem"] and f["pj"]:
+        f["zona"] = ["Playoffs", "b"] if f["sem"] <= 6 else ["Play-in", "r"] if f["sem"] <= 10 else None
+    if dep == "NFL" and f["sem"]:
+        f["zona"] = ["Playoffs", "b"] if f["sem"] <= 7 else None
+    return f
+
+
+def ordenar(dep, fs):
+    if dep == "NHL":
+        fs.sort(key=lambda f: (-f["pts"], f["pj"], -f["rw"], -(f.get("dift") or 0)))
+    elif dep == "NFL":
+        fs.sort(key=lambda f: (-(f["pct"] or 0), f["sem"] or 99))
+    elif dep == "Fútbol":
+        if any(f["rk"] for f in fs):
+            fs.sort(key=lambda f: f["rk"] or 99)
+        else:
+            fs.sort(key=lambda f: (-f["pts"], -(f.get("dif") or 0)))
+    else:
+        fs.sort(key=lambda f: (f["sem"] or 99, -(f["pct"] or 0)))
+    for i, f in enumerate(fs):
+        f["pos"] = i + 1
+    return fs
+
+
+def celdas(dep, f):
+    pct = "" if f["pct"] is None else f"{f['pct']:.3f}".lstrip("0") if f["pct"] < 1 else "1.000"
+    sg = lambda x: "" if x is None else f"{x:+d}" if x else "0"  # noqa: E731
+    guion = lambda x: x if x not in (None, "") else "–"  # noqa: E731
+    return {"NBA": [f["rec"], pct, guion(f["jd"]).replace("-", "–"), guion(f["u10"]), guion(f["racha"])],
+            "NFL": [f["rec"], pct, guion(f["div"]), sg(f.get("dift")), guion(f["racha"])],
+            "NHL": [f["pj"], f["rec"], f["pts"], guion(f["u10"]), guion(f["racha"])],
+            "NCAAB": [guion(f["conf"]), f["rec"], pct, guion(f["racha"])], "NCAAF": [guion(f["conf"]), f["rec"], pct, guion(f["racha"])],
+            "Fútbol": [f["pj"], f["rec"], sg(f.get("dif")), f["pts"]]}[dep]
+
+
+class Tablas:
+    """Tablas de ESPN, cada una se baja una sola vez."""
+
+    def __init__(self, bajar=get):
+        self.bajar, self.t = bajar, {}
+
+    def de(self, dep, ruta):
+        if ruta not in self.t:
+            grupos = []
+            try:
+                d = self.bajar(f"{V2}/{ruta}/standings" + (f"?level={NIVEL[dep]}" if dep in NIVEL else ""))
+                for n, es in hojas(d):
+                    nom = GRUPO_ES.get(n, n.replace(" Conference", "") if dep in ("NCAAB", "NCAAF") else n)
+                    if dep == "Fútbol":
+                        nom = "" if re.search(r"\d{4}|league phase", n, re.I) or n.strip() == "" else n
+                    grupos.append((nom, ordenar(dep, [fila(dep, e) for e in es])))
+            except Exception as e:  # noqa: BLE001
+                print("tabla", ruta, type(e).__name__, e)
+            self.t[ruta] = grupos
+        return self.t[ruta]
+
+    def buscar(self, dep, rutas, eid):
+        """(ruta, nombre del grupo, filas, fila del equipo) o None."""
+        for r in rutas:
+            for i, (nom, fs) in enumerate(self.de(dep, r)):
+                f = next((x for x in fs if x["id"] == eid), None)
+                if f:
+                    return r, i, nom, fs, f
+        return None
+
+    def por_nombre(self, dep, rutas, nombre):
+        c = sorted(((emparejar.parecido(nombre, f["eq"]), f["id"]) for r in rutas for _, fs in self.de(dep, r) for f in fs), reverse=True)
+        return c[0][1] if c and c[0][0] >= 0.72 and (len(c) == 1 or c[0][0] - c[1][0] >= 0.05 or c[0][1] == c[1][1]) else None
+
+
+def rutas_tabla(ruta):
+    """Dónde buscar la posición: su liga; en copa nacional, las ligas de ese país."""
+    if not ruta.startswith("soccer/"):
+        return [ruta]
+    pais, _, resto = ruta[7:].partition(".")
+    if pais == "uefa" or re.fullmatch(r"\d", resto):
+        return [ruta]
+    return [f"soccer/{pais}.{i}" for i in range(1, COPA.get(pais, 1) + 1)]
+
+
+def juego_de(ev, eid):
+    """Un juego del calendario visto desde ese equipo."""
+    c = ev["competitions"][0]
+    yo = next((x for x in c["competitors"] if str(x["team"].get("id") or x.get("id")) == eid), None)
+    ri = next((x for x in c["competitors"] if x is not yo), None)
+    if not yo or not ri:
+        return None
+    pts = lambda x: num((x.get("score") or {}).get("value") if isinstance(x.get("score"), dict) else x.get("score"))  # noqa: E731
+    st = c["status"]["type"]
+    return {"id": str(ev["id"]), "t": ev["date"], "casa": yo["homeAway"] == "home", "neutral": bool(c.get("neutralSite")), "estado": st.get("state"), "valido": st.get("completed"),
+            "sin_hora": c.get("timeValid") is False or ev.get("timeValid") is False, "rid": str(ri["team"].get("id") or ri.get("id")), "rival": ri["team"].get("shortDisplayName") or ri["team"].get("displayName"),
+            "rnom": ri["team"].get("displayName"), "logo": ((ri["team"].get("logos") or [{}])[0]).get("href"), "liga": (ev.get("league") or {}).get("name"),
+            "tipo": (ev.get("seasonType") or {}).get("abbreviation") or (ev.get("seasonType") or {}).get("name"), "yo": pts(yo), "el": pts(ri)}
+
+
+def calendario(dep, ruta, eid, bajar=get):
+    """(jugados de la temporada, por jugar) en orden de fecha."""
+    if dep == "Fútbol":
+        liga = next((r for r in rutas_tabla(ruta)), ruta)
+        L = [bajar(f"{SITIO}/{liga}/teams/{eid}/schedule"), bajar(f"{SITIO}/soccer/all/teams/{eid}/schedule?fixture=true")]
+    else:
+        L = [bajar(f"{SITIO}/{ruta}/teams/{eid}/schedule")]
+    js, vis = [], set()
+    for d in L:
+        for ev in (d or {}).get("events") or []:
+            j = juego_de(ev, eid) if ev.get("competitions") else None
+            if j and j["id"] not in vis:
+                vis.add(j["id"])
+                js.append(j)
+    js.sort(key=lambda j: j["t"])
+    return [j for j in js if j["estado"] == "post" and j["valido"] and j["yo"] is not None and j["el"] is not None], [j for j in js if j["estado"] == "pre"]
+
+
+def gep(js):
+    g, e, p = (sum(f(j["yo"], j["el"]) for j in js) for f in (lambda a, b: a > b, lambda a, b: a == b, lambda a, b: a < b))
+    return g, e, p
+
+
+def linea(js, lineas):
+    """Contra la línea y altas/bajas. lineas: {id: (línea del local, total)}. [cubrió, no, empate], [altas, bajas, empate]"""
+    a, o = [0, 0, 0], [0, 0, 0]
+    for j in js:
+        sp, ou = lineas.get(j["id"], (None, None))
+        if sp is not None:
+            d = j["yo"] - j["el"] + (sp if j["casa"] else -sp)
+            a[0 if d > 0 else 1 if d < 0 else 2] += 1
+        if ou is not None:
+            d = j["yo"] + j["el"] - ou
+            o[0 if d > 0 else 1 if d < 0 else 2] += 1
+    return a, o
+
+
+def lineas_nba():
+    try:
+        J = json.load(open(os.path.join(DATOS, "arbitros_cache.json"), encoding="utf-8"))["juegos"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {k: (x.get("sp"), x.get("ou")) for k, x in J.items()}
+
+
+def lineas_nfl(bajar=get):
+    """nflverse trae el número de ESPN de cada juego. spread_line es a favor del local: +3 = local favorito por 3."""
+    out = {}
+    try:
+        for x in csv.DictReader(io.StringIO(bajar(NFLVERSE, js=False))):
+            if x.get("season") and int(x["season"]) >= datetime.now(CCS).year - 1 and x.get("espn"):
+                sp = num(x.get("spread_line"))
+                out[str(x["espn"]).split(".")[0]] = (None if sp is None else -sp, num(x.get("total_line")))
+    except Exception as e:  # noqa: BLE001
+        print("líneas NFL:", type(e).__name__, e)
+    return out
+
+
+def txt3(a):
+    return f"{a[0]}-{a[1]}" + (f"-{a[2]}" if a[2] else "") if sum(a) else None
+
+
+def equipo(dep, f, tablas_dep, jugados, porjugar, inicio, lineas):
+    """La ficha de un equipo para un partido."""
+    d = {k: f.get(k) for k in ("eq", "corto", "pos", "rec", "casa", "fuera", "u10", "racha", "dif", "pf", "pc", "pts", "sem", "zona", "conf", "pj") if f.get(k) not in (None, "")}
+    d["regular"] = None
+    reg = [j for j in jugados if str(j["tipo"] or "").lower() not in ("pre", "preseason")]
+    if dep == "Fútbol" and reg:
+        s = lambda js: "-".join(map(str, gep(js)))  # noqa: E731
+        d["casa"], d["fuera"] = s([j for j in reg if j["casa"]]), s([j for j in reg if not j["casa"]])
+        u = [("G" if j["yo"] > j["el"] else "P" if j["yo"] < j["el"] else "E") for j in reg]
+        n = 1
+        while n < len(u) and u[-1 - n] == u[-1]:
+            n += 1
+        d["racha"] = f"{u[-1]}{n}"
+        d["u10"] = s(reg[-10:]) if len(reg) >= 10 else None
+        d["m25"] = [sum(j["yo"] + j["el"] > 2.5 for j in reg), len(reg)]
+        d["ambos"] = [sum(j["yo"] > 0 and j["el"] > 0 for j in reg), len(reg)]
+        d["cero"] = [sum(j["el"] == 0 for j in reg), len(reg)]
+    if lineas:
+        a, o = linea(reg, lineas)
+        d["linea"], d["altas"] = txt3(a), txt3(o)
+    t0 = datetime.fromisoformat(inicio)
+    prox, antes = [], t0
+    for j in porjugar:
+        t = datetime.fromisoformat(j["t"].replace("Z", "+00:00"))
+        if t <= t0 + timedelta(hours=2):
+            continue
+        r = next((x for gs in tablas_dep for _, fs in gs for x in fs if x["id"] == j["rid"]), None)
+        x = {"f": t.astimezone(CCS).isoformat(timespec="minutes"), "casa": j["casa"], "rival": j["rival"], "logo": j["logo"]}
+        if j["neutral"]:
+            x["neutral"] = True
+        if j["sin_hora"]:
+            x["sin_hora"] = True
+            x["f"] = (t - timedelta(hours=6)).date().isoformat()      # ESPN pone medianoche del Este cuando no hay hora
+        if r and r["pj"]:
+            x["rec"], x["rpct"] = r["rec"], r["pct"]
+        if dep == "Fútbol" and j["liga"]:
+            x["liga"] = j["liga"]
+        if dep in ("NBA", "NHL", "NCAAB") and (t - antes).total_seconds() < 30 * 3600 and not j["sin_hora"]:
+            x["seguido"] = True
+        prox.append(x)
+        antes = t
+        if len(prox) == N_PROX:
+            break
+    d["prox"] = prox
+    return {k: v for k, v in d.items() if v is not None}
+
+
+def enlaces(juegos):
+    """{id nuestro: (ruta, id ESPN del local, id ESPN de la visita)}"""
+    try:
+        E = list(json.load(open(os.path.join(DATOS, "espn_enlaces.json"), encoding="utf-8")).values())
+    except (OSError, ValueError):
+        E = []
+    por = {}
+    for e in E:
+        por.setdefault((e["deporte"], frozenset((e["n_local"], e["n_visita"]))), []).append(e)
+    out = {}
+    for g in juegos:
+        t = datetime.fromisoformat(g["inicio"])
+        for e in por.get((g["deporte"], frozenset((g["local"], g["visita"]))), []):
+            if abs((datetime.fromisoformat(e["inicio"].replace("Z", "+00:00")) - t).total_seconds()) < 86400 and e.get("tl") and e.get("tv"):
+                # tl/tv son los del evento de ESPN: si allá el local es nuestra visita, se cruzan
+                l, v = (e["tv"], e["tl"]) if e.get("invertido") else (e["tl"], e["tv"])
+                out[g["id"]] = (e["ruta"], str(l), str(v))
+    return out
+
+
+def ruta_de(g, rutas):
+    return RUTA.get(g["deporte"]) or next((r for r, (d, n) in rutas.items() if d == g["deporte"] and n == g.get("liga")), None)
+
+
+def armar(juegos, bajar=get, rutas=None, lin=None):
+    if rutas is None:
+        import mercado
+        rutas = mercado.RUTAS
+    T, en = Tablas(bajar), enlaces(juegos)
+    lin = lin if lin is not None else {"NBA": lineas_nba() if any(g["deporte"] == "NBA" for g in juegos) else {},
+                                       "NFL": lineas_nfl(bajar) if any(g["deporte"] == "NFL" for g in juegos) else {}}
+    pend, faltan = [], []
+    for g in juegos:
+        dep = g["deporte"]
+        if dep not in CAB:
+            continue
+        ruta, l, v = en.get(g["id"]) or (ruta_de(g, rutas), None, None)
+        if not ruta:
+            continue
+        rs = rutas_tabla(ruta)
+        for lado, eid in (("l", l), ("v", v)):
+            nombre = g["local"] if lado == "l" else g["visita"]
+            h = T.buscar(dep, rs, eid) if eid else None
+            # comprobación: el nombre de la tabla tiene que parecerse al nuestro; si no, se busca por nombre
+            if not h or max(emparejar.parecido(nombre, h[4]["eq"]), emparejar.parecido(nombre, h[4]["corto"])) < 0.5:
+                eid = T.por_nombre(dep, rs, nombre)
+                h = T.buscar(dep, rs, eid) if eid else None
+            if h:
+                pend.append((g, lado, dep, h))
+            else:
+                faltan.append(f"{dep}: {nombre}")
+    cal = {}
+
+    def baja(k):
+        try:
+            return k, calendario(*k, bajar=bajar)
+        except Exception as e:  # noqa: BLE001
+            print("calendario", k, type(e).__name__)
+            return k, None
+    with ThreadPoolExecutor(8) as ex:
+        for k, c in ex.map(baja, {(dep, h[0], h[4]["id"]) for _, _, dep, h in pend}):
+            cal[k] = c
+    out = {"juegos": {}, "equipos": {}, "tablas": {}}
+    for g, lado, dep, (r, i, nom, fs, f) in pend:
+        jug, por = cal.get((dep, r, f["id"])) or ([], [])
+        kt, ke = f"{r}|{i}", f"{g['id']}|{lado}"
+        out["equipos"][ke] = dict(equipo(dep, f, T.t.values(), jug, por, g["inicio"], lin.get(dep)), tabla=kt)
+        if not (cal.get((dep, r, f["id"]))):
+            out["equipos"][ke]["sin_cal"] = True
+        out["tablas"].setdefault(kt, {"nombre": nom, "cab": CAB[dep], "filas": [[x["corto"], x["logo"], (x["zona"] or [None, None])[1], *celdas(dep, x)] for x in fs],
+                                      "zonas": sorted({tuple(x["zona"]) for x in fs if x["zona"]}, key=lambda z: "brm".index(z[1]))})
+        out["juegos"].setdefault(g["id"], {})[lado] = ke
+    return out, faltan
+
+
+def main():
+    t0 = time.time()
+    J = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
+    out, faltan = armar(J)
+    print(f"{len(out['juegos'])} de {len(J)} juegos, {len(out['equipos'])} equipos, {len(out['tablas'])} tablas en {time.time() - t0:.0f} s; sin tabla: {faltan}")
+    if not out["juegos"] and J:
+        print("no llegó nada: se deja el archivo anterior")
+        return 0
+    out = dict(generado=datetime.now(CCS).isoformat(timespec="minutes"), fuente="ESPN", **out)
+    if "--volcar" in sys.argv:
+        import base64
+        import gzip
+        b = base64.b64encode(gzip.compress(json.dumps(out, ensure_ascii=False).encode())).decode()
+        for i in range(0, len(b), 4000):
+            print("VOLCADO", b[i:i + 4000])
+        return 0
+    with open(SALIDA, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
