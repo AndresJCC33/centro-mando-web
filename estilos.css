@@ -1414,3 +1414,12 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .an-equipos .an-racha { flex: none; overflow: visible; }
 #an-nota { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4rem; } .an-ml-nota .logo-tb { margin: 0; }
 @media (max-width: 560px) { .an-equipos .an-ml { padding-left: 0.35rem; margin-right: 0.3rem; } }
+
+/* 23-dic (Andrés): probabilidad de cada equipo en su línea; la del favorito, en blanco */
+.an-equipos .fav::after { content: none; }
+.an-equipos .an-ml { font-weight: 500; font-size: 0.92rem; color: var(--tinta-suave); margin-right: 0; }
+.an-equipos .an-p { order: 2; flex: none; min-width: 3.3rem; text-align: right; font: condensed 780 1.25rem/1 var(--f); font-variant-numeric: tabular-nums; color: var(--tinta-suave); }
+.an-equipos .an-p.si { color: var(--tinta); }
+.an-equipos .an-nom + .an-p, .an-equipos .an-racha + .an-p { margin-left: auto; }
+.an-row { grid-template-columns: 4.6rem minmax(0, 1fr) auto; }
+@media (max-width: 560px) { .an-row { grid-template-columns: 2.5rem minmax(0, 1fr); } .an-row > .an-chip, .an-chips { grid-column: 2; justify-self: start; } .an-equipos .an-p { min-width: 3rem; } }

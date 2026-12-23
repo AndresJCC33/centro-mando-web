@@ -2128,6 +2128,15 @@
       b.setAttribute('aria-label', `paga ${amTB(o.cuota)} en TriunfoBet`);
       return b;
     };
+    // 23-dic (Andrés): cada equipo con su probabilidad en su misma línea (antes había una sola, suelta entre los dos)
+    const fin = ((g.fuentes || []).find((f) => f.n === 'FINAL') || {}).p;
+    const pDe = (lado) => {
+      if (fin && fin.length === 3) return fin[{ l: 0, e: 1, v: 2 }[lado]];
+      if (lado === 'e') return null;
+      const pl = fin && fin.length ? fin[0] : g.p_fav == null ? null : g.favorito === g.local ? g.p_fav : 1 - g.p_fav;
+      return pl == null ? null : lado === 'l' ? pl : 1 - pl;
+    };
+    const prob = (lado, fav) => el('b', 'an-p' + (fav ? ' si' : ''), pDe(lado) == null ? '' : pct0(pDe(lado)));
     for (const [n, lado] of [[g.local, 'l'], [g.visita, 'v']]) {
       const w = el('span', g.favorito === n ? 'fav' : '');
       const e = escudoEq(n);
@@ -2135,6 +2144,7 @@
       w.append(el('span', 'an-nom', n));
       const ml = mlTB(lado);
       if (ml) w.append(ml);
+      w.append(prob(lado, g.favorito === n));
       // racha de 5 o más: flecha con el número (el detalle va en la tarjeta)
       for (const r of (g.rachas || []).filter((x) => x.eq === n)) {
         const m = el('span', 'an-racha ' + (r.signo > 0 ? 'pos' : 'neg'), `${r.signo > 0 ? '▲' : '▼'}${r.n}`);
@@ -2144,10 +2154,14 @@
       }
       eq.append(w);
     }
-    const mlE = g.tres ? mlTB('e') : null;
-    if (mlE) { const w = el('span', 'an-emp'); w.append(el('span', 'an-nom', 'Empate'), mlE); eq.append(w); }
+    if (g.tres && pDe('e') != null) {
+      const w = el('span', 'an-emp'), mlE = mlTB('e');
+      w.append(el('span', 'an-nom', 'Empate'));
+      if (mlE) w.append(mlE);
+      w.append(prob('e', g.favorito === 'Empate'));
+      eq.append(w);
+    }
     s.append(eq);
-    s.append(el('span', 'an-pfav', `${g.favorito === 'Empate' ? 'E ' : ''}${pct0(g.p_fav)}`));
     // la etiqueta dice en qué sección de Picks está el juego (CTF, Batacazo o Pick): un juego va en una sola
     const empezo = yaEmpezoG(g);
     const pdsJ = [...(PD && PD.ahora ? PD.ahora : []).filter((x) => x.juego === g.id),
@@ -2196,7 +2210,7 @@
     const semanal = ['NFL', 'NCAAF'].includes(dep);
     const delDep = JA.juegos.filter((g) => (dep === 'Todos' || g.deporte === dep) && (semanal || diaDe(g) <= mananaDia()));
     anotar('analisis', delDep);
-    { const w = el('span', 'an-ml-nota'); w.append(logoTB(), 'Cuota a ganador en TriunfoBet'); $('#an-nota').replaceChildren(`${actTxt(JA.generado)} · `, w); }
+    { const w = el('span', 'an-ml-nota'); w.append(logoTB(), 'Cuota en TriunfoBet y probabilidad de ganar'); $('#an-nota').replaceChildren(actTxt(JA.generado), w); }
     if (dep === 'MLB') { fueraDeTemporada(caja); return; }
     if (!delDep.length) {
       caja.append(el('p', 'vacio', ['NBA', 'NFL', 'Fútbol', 'LVBP', 'NCAAB', 'NCAAF', 'NHL', 'Todos'].includes(dep)
