@@ -136,7 +136,7 @@ def ordenar(dep, fs):
 
 def celdas(dep, f):
     pct = "" if f["pct"] is None else f"{f['pct']:.3f}".lstrip("0") if f["pct"] < 1 else "1.000"
-    sg = lambda x: "" if x is None else f"{x:+d}" if x else "0"  # noqa: E731
+    sg = lambda x: "" if x is None else f"{int(x):+d}" if int(x) else "0"  # noqa: E731
     guion = lambda x: x if x not in (None, "") else "–"  # noqa: E731
     return {"NBA": [f["rec"], pct, guion(f["jd"]).replace("-", "–"), guion(f["u10"]), guion(f["racha"])],
             "NFL": [f["rec"], pct, guion(f["div"]), sg(f.get("dift")), guion(f["racha"])],
