@@ -2210,7 +2210,10 @@
     const semanal = ['NFL', 'NCAAF'].includes(dep);
     const delDep = JA.juegos.filter((g) => (dep === 'Todos' || g.deporte === dep) && (semanal || diaDe(g) <= mananaDia()));
     anotar('analisis', delDep);
-    { const w = el('span', 'an-ml-nota'); w.append(logoTB(), 'Cuota en TriunfoBet y probabilidad de ganar'); $('#an-nota').replaceChildren(actTxt(JA.generado), w); }
+    {   // 23-dic (Andrés): de dónde sale cada número de la lista
+      const w = el('span', 'an-ml-nota'); w.append(logoTB(), 'Cuota: lo que paga TriunfoBet');
+      $('#an-nota').replaceChildren(actTxt(JA.generado), w, el('span', 'an-pct-nota', '%: probabilidad de ganar según las cuotas de Pinnacle, sin su margen. Si no hay Pinnacle, como en la LVBP, según nuestro motor.'));
+    }
     if (dep === 'MLB') { fueraDeTemporada(caja); return; }
     if (!delDep.length) {
       caja.append(el('p', 'vacio', ['NBA', 'NFL', 'Fútbol', 'LVBP', 'NCAAB', 'NCAAF', 'NHL', 'Todos'].includes(dep)

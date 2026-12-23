@@ -1423,3 +1423,4 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .an-equipos .an-nom + .an-p, .an-equipos .an-racha + .an-p { margin-left: auto; }
 .an-row { grid-template-columns: 4.6rem minmax(0, 1fr) auto; }
 @media (max-width: 560px) { .an-row { grid-template-columns: 2.5rem minmax(0, 1fr); } .an-row > .an-chip, .an-chips { grid-column: 2; justify-self: start; } .an-equipos .an-p { min-width: 3rem; } }
+#an-nota .an-pct-nota { flex-basis: 100%; font-size: 0.86rem; line-height: 1.4; margin-top: 0.15rem; }
