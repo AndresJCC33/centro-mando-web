@@ -45,9 +45,9 @@
 "detectado": "2026-12-22T05:34-04:00",
 "p_cierre": 0.3014,
 "clv": 0.1601,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "71-67",
+"unidades": 2.849,
 "foto_cierre": "2026-12-22T18:39-04:00"
 },
 {
@@ -70,9 +70,9 @@
 "detectado": "2026-12-22T18:39-04:00",
 "p_cierre": 0.3486,
 "clv": 0.0458,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "73-57",
+"unidades": -1.0
 },
 {
 "id": "8f737a82e2d8ae728675798fc66d635f|Buffalo Bulls",
@@ -94,9 +94,9 @@
 "detectado": "2026-12-22T18:39-04:00",
 "p_cierre": 0.2849,
 "clv": 0.0399,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "67-59",
+"unidades": -1.0
 },
 {
 "id": "9536629c7d2edf902f2dd7eac0729c35|Los Angeles Clippers",
