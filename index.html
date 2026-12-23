@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Centro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="estilos.css?v=20261223c">
+<link rel="stylesheet" href="estilos.css?v=20261223d">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
@@ -104,13 +104,11 @@
   <section id="hoy" data-tab="oculto">
     <div id="hoy-bloque-picks">
     <h2>Picks de hoy</h2>
-    <p class="nota">Solo lo que pasó todos los filtros de su deporte. Si no hay ninguno, hoy no se apuesta.</p>
     <div id="hoy-picks"></div>
     <div id="hoy-vigilante"></div>
     </div>
     <div id="hoy-bloque-motor">
     <h3>Lo que el motor ve en cada juego</h3>
-    <p class="nota">Que vea un ganador no es una apuesta: solo cuenta lo marcado como pick confiable.</p>
     <div class="juegos" id="hoy-juegos"></div>
     <h3>Picks esperando resultado</h3>
     <div class="caja"><table id="hoy-pend"><thead><tr><th>Fecha</th><th>Juego</th><th>Pick</th><th class="n">Cuota</th><th>Tipo</th></tr></thead><tbody></tbody></table></div>
@@ -119,18 +117,14 @@
 
   <section id="precios" data-tab="precios">
     <h2>Precios: pronóstico y cuota mínima</h2>
-    <p class="nota">Si tu casa paga la <b>cuota mínima</b> o más, esa apuesta tiene al menos 4 % de valor.</p>
-    <details class="nota-mas"><summary>Cómo se lee</summary><p>Pronóstico = probabilidad justa de Pinnacle, la casa más precisa, sin su margen. La cuota mínima es la que deja 4 % de valor sobre ese precio justo.</p></details>
     <p class="nota" id="pre-nota"></p>
     <div id="pre-picks"></div>
     <div class="juegos" id="pre-juegos"></div>
     <button type="button" class="mas-btn" id="pre-mas" hidden>Ver más partidos</button>
     <h3>Historial del vigilante</h3>
-    <details class="nota-mas"><summary>Cómo se lee</summary><p>Cada pick se guarda con la mejor cuota de una casa blanda. CLV = cuánto le ganó esa cuota al último precio de Pinnacle antes del partido: positivo de forma sostenida es la señal de que el método funciona.</p></details>
     <div id="pre-resumen"></div>
     <div class="caja"><table id="pre-hist"><thead><tr><th>Fecha</th><th>Juego</th><th>Pick</th><th class="n">Cuota</th><th class="n">Ventaja</th><th class="n">CLV</th><th>Resultado</th><th>Tipo</th></tr></thead><tbody></tbody></table></div>
     <h3>Dónde la cartelera paga más que el precio justo</h3>
-    <p class="nota">Lados de la cartelera de los motores con ventaja positiva contra el precio sin margen de una casa de referencia.</p>
     <div class="caja"><table id="hoy-precio"><thead><tr><th>Juego</th><th>Lado</th><th class="n">Cuota</th><th class="n">Ventaja</th><th>Referencia</th></tr></thead><tbody></tbody></table></div>
   </section>
 
@@ -139,7 +133,6 @@
     <p class="nota" id="fut-nota"></p>
     <div id="fut-picks"></div>
     <div class="juegos" id="fut-juegos"></div>
-    <p class="nota">Probabilidad = mezcla del motor con el mercado, sin margen. Ventaja = cuánto paga la cuota por encima de esa probabilidad. Sin cuotas de otras casas (referencia), la ventaja es solo del modelo y no basta para apostar.</p>
   </section>
 
   <section id="resultados" data-tab="oculto">
@@ -163,7 +156,6 @@
     <details class="his-viejo">
     <summary>Antes del 26 de noviembre: picks del hub y motores en Colab</summary>
     <h2 id="his-titulo">Historial</h2>
-    <p class="nota">Todos los picks guardados desde el primer día, del deporte que elijas arriba. Real = se apostó una unidad; simulado = señal en prueba, sin dinero.</p>
     <div class="marcador" id="his-kpis"></div>
     <div class="controles">
       <label>Tipo <select id="his-tipo"><option value="todos">Todos</option><option value="real">Reales</option><option value="sim">Simulados</option></select></label>
@@ -196,7 +188,6 @@
     <details class="his-viejo">
     <summary>Rendimiento de los picks del hub (antes del 26 de noviembre)</summary>
     <h2>Rendimiento de los picks reales</h2>
-    <p class="nota">Una unidad por pick. Los simulados (señales en prueba, sin dinero) van aparte.</p>
     <div class="marcador" id="ren-kpis"></div>
     <div class="grafico" id="ren-grafico" role="img" aria-label="Unidades acumuladas por día"></div>
     <div class="caja"><table id="ren-motores"><thead><tr><th>Motor</th><th>Estado</th><th class="n">Récord</th><th class="n">Unidades</th><th class="n">ROI</th><th class="n">Pendientes</th><th class="n">Simulados (u)</th></tr></thead><tbody></tbody></table></div>
@@ -205,7 +196,6 @@
 
   <section id="motor" data-tab="oculto">
     <h2>El motor contra el mercado</h2>
-    <p class="nota">Error de pronóstico (log-loss) en juegos terminados con cuota: más bajo es mejor. Si el mercado tiene menos error, las cuotas saben más que el motor.</p>
     <div class="caja"><table id="mot-calidad"><thead><tr><th>Motor</th><th class="n">Juegos</th><th class="n">Favorito acertado</th><th class="n">Error del motor</th><th class="n">Error del mercado</th><th>Afina más</th></tr></thead><tbody></tbody></table></div>
     <h3>Juego por juego</h3>
     <div class="caja alta"><table id="mot-juegos"><thead><tr><th>Fecha</th><th>Juego</th><th>Final</th><th class="n">Motor</th><th class="n">Mercado</th><th>Favorito</th></tr></thead><tbody></tbody></table></div>
@@ -213,7 +203,6 @@
 
   <section id="explorar" data-tab="oculto">
     <h2>Explorar: cómo le fue a cada filtro</h2>
-    <p class="nota">Cada lado que clasificó el motor, como si se hubiera apostado 1 unidad. Con menos de 100 terminados el resultado todavía puede ser suerte.</p>
     <div class="caja"><table id="exp-filtros"><thead><tr><th>Motor</th><th>Filtro</th><th class="n">Lados</th><th class="n">Récord</th><th class="n">Unidades</th><th class="n">ROI</th></tr></thead><tbody></tbody></table></div>
   </section>
 
@@ -221,40 +210,33 @@
     <h2>Guía</h2>
     <div class="guia">
       <article class="guia-b">
-        <h3>De dónde sale un pick</h3>
-        <p>Pinnacle es la referencia: su cuota sin margen es el <b>precio justo</b>. Hay pick cuando otra casa paga más que ese precio.</p>
-        <p><b>Valor</b> = probabilidad de Pinnacle × cuota de la casa − 1. Hace falta de 3 a 15 %: más de 15 % casi siempre es un dato malo. Sin precio de Pinnacle no hay pick.</p>
-        <p><b>TriunfoBet</b> cuenta como una casa más: si paga más que las otras, el pick sale con su cuota (también su empate no válido y su doble oportunidad). Cuando otra casa paga más, la tarjeta muestra aparte la cuota de TriunfoBet y su valor: si allá queda por debajo de 3 %, ahí no conviene. En la LVBP el valor es contra el motor, porque no hay Pinnacle.</p>
-        <p><b>Dinero en Kalshi</b>: Kalshi es un mercado de predicción de EE. UU. con dinero real. En cada juego se ve cuántos contratos se negociaron (cada uno paga US$1), cuántos siguen abiertos y qué probabilidad le da esa gente, al lado de la de Pinnacle. Es otro público y antes del juego mueve poco: es contexto, no cambia ningún pick.</p>
-      </article>
-      <article class="guia-b">
         <h3>Tipos de pick</h3>
         <dl class="glosario">
-          <dt class="g-oro">Pick dorado</dt><dd>En prueba. 6 a 15 % de valor, 46 % o más de probabilidad y cuota de 1.70 a 4.00, en la última revisión antes del juego (2 horas o menos).</dd>
-          <dt class="g-ctf">Pick CTF</dt><dd>3 a 15 % de valor, cuota de 1.70 a 4.00 y sin bajas graves de ese lado. En la NFL también: viento de 10 a 19 mph → baja del total.</dd>
-          <dt class="g-pick">Pick</dt><dd>3 a 15 % de valor con cuota menor a 1.70.</dd>
-          <dt>Informativos</dt><dd>Batacazo (cuota de más de 4.00), Props (jugadores, desde 14 % de valor) y En prueba (NCAAB desde el 13-dic; LVBP contra TriunfoBet desde el 18-dic): se muestran y se miden, pero no se apuestan.</dd>
+          <dt class="g-oro">Pick dorado</dt><dd>Valor de 6 a 15 %, probabilidad de 46 % o más y cuota de 1.70 a 4.00, a 2 horas del juego. En prueba.</dd>
+          <dt class="g-ctf">Pick CTF</dt><dd>Valor de 3 a 15 % y cuota de 1.70 a 4.00.</dd>
+          <dt class="g-pick">Pick</dt><dd>Valor de 3 a 15 % y cuota menor a 1.70.</dd>
+          <dt>Informativos</dt><dd>Se miden, no se apuestan.</dd>
         </dl>
       </article>
       <article class="guia-b">
-        <h3>Avisos al teléfono</h3>
-        <p>Llega uno con cada Pick dorado, Pick CTF y Pick que se pueda jugar en TriunfoBet: su cuota es la mejor o allá tiene 3 % o más de valor (las cuotas de TriunfoBet se revisan cada 10 minutos y, antes de avisar, se confirma el precio de Pinnacle de ese momento). Los de otras casas salen en Informativos (Otras casas), sin aviso, y se miden igual en el historial; ahí el filtro Casa separa TriunfoBet de las otras. Al tocar el aviso se abre el partido en TriunfoBet. Si un pick avisado se cae en las 2 horas siguientes llega otro, sin sonido, con la razón; después solo queda en la página. De 11 pm a 7 am no suenan: llegan a las 7.</p>
-        <p>Tómalo cuando llega el aviso. Si se cae después y ya lo tomaste, mantenlo: los CTF que se cayeron han rendido igual que los que siguieron.</p>
+        <h3>Términos</h3>
+        <dl class="glosario">
+          <dt>S/TriunfoBet</dt><dd>Lo que paga TriunfoBet.</dd>
+          <dt>S/Análisis</dt><dd>Probabilidad según las cuotas de Pinnacle sin su margen. Sin Pinnacle (LVBP), según el motor.</dd>
+          <dt>Valor</dt><dd>Probabilidad × cuota − 1.</dd>
+          <dt>Cierre</dt><dd>La cuota tomada contra la de Pinnacle justo antes del juego. Positivo: buen precio.</dd>
+          <dt>Unidad (u)</dt><dd>La apuesta base.</dd>
+          <dt>Se cayó</dt><dd>Dejó de cumplir antes del juego. Los CTF y Dorado cuentan igual en el récord.</dd>
+          <dt>Dinero fuerte</dt><dd>Mucho dinero en pocos boletos. No cambia los picks.</dd>
+          <dt>≥ ≤ ≈</dt><dd>Valor aproximado: TriunfoBet tiene otra línea que Pinnacle.</dd>
+          <dt>Muestra chica</dt><dd>Menos de 100 picks: puede ser suerte.</dd>
+        </dl>
       </article>
-      <article class="guia-b como-motor">
-        <h3 id="motor-titulo">Cómo trabaja el motor</h3>
+      <details class="guia-b como-motor">
+        <summary id="motor-titulo">Cómo trabaja el motor</summary>
         <ol class="pasos" id="motor-pasos"></ol>
         <p class="nota" id="motor-nota"></p>
-      </article>
-      <article class="guia-b">
-        <h3>Palabras que se repiten</h3>
-        <dl class="glosario">
-          <dt>Al cierre</dt><dd>La cuota tomada contra el precio justo de Pinnacle justo antes del juego, haya seguido el pick o se haya caído. Positivo: se tomó buen precio. Es la mejor señal de si hay ventaja: no depende de la suerte.</dd>
-          <dt>Unidad</dt><dd>La apuesta base. Ganada: cuota decimal − 1. Perdida: −1.</dd>
-          <dt>Se cayó</dt><dd>Dejó de cumplir antes del juego (la casa bajó la cuota, Pinnacle se movió o apareció una baja). Los Pick CTF y Dorado cuentan igual en el récord (con la cuota con que salieron); los informativos que se caen no cuentan.</dd>
-          <dt>Muestra chica</dt><dd>Menos de 100 picks (30 en el Dorado): el resultado todavía puede ser suerte.</dd>
-        </dl>
-      </article>
+      </details>
     </div>
   </section>
 </main>
@@ -262,9 +244,9 @@
 <footer class="pie">
   <div class="ancho">
     <p id="pie-fecha">—</p>
-    <p>Esto es un registro de modelos estadísticos, no una recomendación de apuesta. Las cuotas son las del momento en que se tomaron y pueden haber cambiado. Solo para mayores de 18 años: apuesta solo lo que puedas perder.</p>
+    <p>Modelos estadísticos, no recomendación de apuesta. Solo mayores de 18 años.</p>
   </div>
 </footer>
-<script src="app.js?v=20261223c"></script>
+<script src="app.js?v=20261223d"></script>
 </body>
 </html>
