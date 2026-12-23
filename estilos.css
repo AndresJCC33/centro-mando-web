@@ -1405,3 +1405,12 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 /* 21-dic: enlace al simulador (CENTROBET AUTO) entre las pestañas */
 .pestanas .pest-enlace { flex: 0 0 auto; color: var(--tiza-2); font: 600 0.9375rem/1 var(--f); padding: 0.95rem 0.7rem 0.8rem; border-bottom: 3px solid transparent; }
 .pestanas .pest-enlace:hover { color: var(--tiza); border-bottom-color: transparent; }
+
+/* 23-dic (Andrés): cuota del ganador en TriunfoBet al lado de cada equipo, en Análisis */
+.an-equipos .an-nom { white-space: normal; overflow: visible; min-width: 0; line-height: 1.2; }
+.an-equipos .an-ml { order: 1; margin-left: auto; padding-left: 0.5rem; flex: none; font: 600 0.95rem/1 var(--f); font-variant-numeric: tabular-nums; color: var(--tinta); }
+.an-equipos .an-emp .an-nom { color: var(--tinta-suave); font-size: 0.92rem; }
+.an-ml-nota { display: inline-flex; align-items: center; gap: 0.35rem; } .an-ml-nota .logo-tb { width: 1.05rem; height: 1.05rem; }
+.an-equipos .an-racha { flex: none; overflow: visible; }
+#an-nota { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4rem; } .an-ml-nota .logo-tb { margin: 0; }
+@media (max-width: 560px) { .an-equipos .an-ml { padding-left: 0.35rem; margin-right: 0.3rem; } }

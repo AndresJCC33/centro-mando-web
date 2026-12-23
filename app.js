@@ -2119,11 +2119,22 @@
     const s = el('summary', 'an-row');
     s.append(el('span', 'an-hora', g.sin_hora ? '—' : new Date(g.inicio).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })));
     const eq = el('span', 'an-equipos');
-    for (const n of [g.local, g.visita]) {
+    // 23-dic (Andrés): al lado de cada equipo, lo que paga TriunfoBet a que gane (en fútbol, también el empate)
+    const mlTB = (lado) => {
+      const o = !yaEmpezoG(g) && g.tb ? g.tb.op.find((x) => x.m === 'ml' && x.lado === lado && x.cuota) : null;
+      if (!o) return null;
+      const b = el('b', 'an-ml', amTB(o.cuota));
+      b.title = `TriunfoBet: ${o.cuota.toFixed(2)}`;
+      b.setAttribute('aria-label', `paga ${amTB(o.cuota)} en TriunfoBet`);
+      return b;
+    };
+    for (const [n, lado] of [[g.local, 'l'], [g.visita, 'v']]) {
       const w = el('span', g.favorito === n ? 'fav' : '');
       const e = escudoEq(n);
       if (e) w.append(e);
-      w.append(document.createTextNode(n));
+      w.append(el('span', 'an-nom', n));
+      const ml = mlTB(lado);
+      if (ml) w.append(ml);
       // racha de 5 o más: flecha con el número (el detalle va en la tarjeta)
       for (const r of (g.rachas || []).filter((x) => x.eq === n)) {
         const m = el('span', 'an-racha ' + (r.signo > 0 ? 'pos' : 'neg'), `${r.signo > 0 ? '▲' : '▼'}${r.n}`);
@@ -2133,6 +2144,8 @@
       }
       eq.append(w);
     }
+    const mlE = g.tres ? mlTB('e') : null;
+    if (mlE) { const w = el('span', 'an-emp'); w.append(el('span', 'an-nom', 'Empate'), mlE); eq.append(w); }
     s.append(eq);
     s.append(el('span', 'an-pfav', `${g.favorito === 'Empate' ? 'E ' : ''}${pct0(g.p_fav)}`));
     // la etiqueta dice en qué sección de Picks está el juego (CTF, Batacazo o Pick): un juego va en una sola
@@ -2183,7 +2196,7 @@
     const semanal = ['NFL', 'NCAAF'].includes(dep);
     const delDep = JA.juegos.filter((g) => (dep === 'Todos' || g.deporte === dep) && (semanal || diaDe(g) <= mananaDia()));
     anotar('analisis', delDep);
-    $('#an-nota').textContent = actTxt(JA.generado);
+    { const w = el('span', 'an-ml-nota'); w.append(logoTB(), 'Cuota a ganador en TriunfoBet'); $('#an-nota').replaceChildren(`${actTxt(JA.generado)} · `, w); }
     if (dep === 'MLB') { fueraDeTemporada(caja); return; }
     if (!delDep.length) {
       caja.append(el('p', 'vacio', ['NBA', 'NFL', 'Fútbol', 'LVBP', 'NCAAB', 'NCAAF', 'NHL', 'Todos'].includes(dep)
