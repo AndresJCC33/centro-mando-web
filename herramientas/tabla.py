@@ -267,10 +267,11 @@ def txt3(a):
     return f"{a[0]}-{a[1]}" + (f"-{a[2]}" if a[2] else "") if sum(a) else None
 
 
-def equipo(dep, f, tablas_dep, jugados, porjugar, inicio, lineas):
-    """La ficha de un equipo para un partido."""
+def equipo(dep, f, rivales, jugados, porjugar, inicio, lineas):
+    """La ficha de un equipo para un partido. rivales: {id: fila} SOLO de su deporte (los números de ESPN se repiten entre deportes)."""
     d = {k: f.get(k) for k in ("eq", "corto", "pos", "rec", "casa", "fuera", "u10", "racha", "dif", "pf", "pc", "pts", "sem", "zona", "conf", "pj") if f.get(k) not in (None, "")}
-    d["regular"] = None
+    if dep not in ("NHL", "Fútbol"):
+        d.pop("pts", None)
     reg = [j for j in jugados if str(j["tipo"] or "").lower() not in ("pre", "preseason")]
     if dep == "Fútbol" and reg:
         s = lambda js: "-".join(map(str, gep(js)))  # noqa: E731
@@ -293,13 +294,13 @@ def equipo(dep, f, tablas_dep, jugados, porjugar, inicio, lineas):
         t = datetime.fromisoformat(j["t"].replace("Z", "+00:00"))
         if t <= t0 + timedelta(hours=2):
             continue
-        r = next((x for gs in tablas_dep for _, fs in gs for x in fs if x["id"] == j["rid"]), None)
+        r = rivales.get(j["rid"])
         x = {"f": t.astimezone(CCS).isoformat(timespec="minutes"), "casa": j["casa"], "rival": j["rival"], "logo": j["logo"]}
         if j["neutral"]:
             x["neutral"] = True
         if j["sin_hora"]:
             x["sin_hora"] = True
-            x["f"] = (t - timedelta(hours=6)).date().isoformat()      # ESPN pone medianoche del Este cuando no hay hora
+            x["f"] = (t - timedelta(hours=4)).date().isoformat()      # sin hora, ESPN pone la medianoche del Este
         if r and r["pj"]:
             x["rec"], x["rpct"] = r["rec"], r["pct"]
         if dep == "Fútbol" and j["liga"]:
@@ -376,11 +377,35 @@ def armar(juegos, bajar=get, rutas=None, lin=None):
     with ThreadPoolExecutor(8) as ex:
         for k, c in ex.map(baja, {(dep, h[0], h[4]["id"]) for _, _, dep, h in pend}):
             cal[k] = c
+    # un nombre que no se reconoció («Olympiakos Piraeus» / «Olympiacos»): el calendario del otro equipo dice contra quién juega
+    for g, lado, dep, (r, _, _, _, f) in list(pend):
+        otro = "v" if lado == "l" else "l"
+        if any(x[0] is g and x[1] == otro for x in pend):
+            continue
+        t0 = datetime.fromisoformat(g["inicio"])
+        cerca = [j for js in (cal.get((dep, r, f["id"])) or ([], [])) for j in js
+                 if abs((datetime.fromisoformat(j["t"].replace("Z", "+00:00")) - t0).total_seconds()) < 3 * 3600]
+        nombre = g["local"] if otro == "l" else g["visita"]
+        if len(cerca) == 1 and emparejar.parecido(nombre, cerca[0]["rnom"]) >= 0.5:
+            h = T.buscar(dep, [r], cerca[0]["rid"])
+            if h:
+                pend.append((g, otro, dep, h))
+                k = (dep, h[0], h[4]["id"])
+                if k not in cal:
+                    cal[k] = baja(k)[1]
+                faltan.remove(f"{dep}: {nombre}")
+    por_dep = {}
+    for ruta, gs in T.t.items():
+        dep = next((d for d, x in RUTA.items() if x == ruta), "Fútbol")
+        # en el fútbol, el récord del rival es el de su liga, no el de la fase de Europa
+        for _, fs in gs if ".uefa" not in ruta and "/uefa" not in ruta else []:
+            for x in fs:
+                por_dep.setdefault(dep, {})[x["id"]] = x
     out = {"juegos": {}, "equipos": {}, "tablas": {}}
     for g, lado, dep, (r, i, nom, fs, f) in pend:
         jug, por = cal.get((dep, r, f["id"])) or ([], [])
         kt, ke = f"{r}|{i}", f"{g['id']}|{lado}"
-        out["equipos"][ke] = dict(equipo(dep, f, T.t.values(), jug, por, g["inicio"], lin.get(dep)), tabla=kt)
+        out["equipos"][ke] = dict(equipo(dep, f, por_dep.get(dep, {}), jug, por, g["inicio"], lin.get(dep)), tabla=kt)
         if not (cal.get((dep, r, f["id"]))):
             out["equipos"][ke]["sin_cal"] = True
         out["tablas"].setdefault(kt, {"nombre": nom, "cab": CAB[dep], "filas": [[x["corto"], x["logo"], (x["zona"] or [None, None])[1], *celdas(dep, x)] for x in fs],
