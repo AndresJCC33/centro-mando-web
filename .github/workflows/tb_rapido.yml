@@ -23,6 +23,9 @@ jobs:
       - name: Reparto de DraftKings (dinero, boletos y sus cuotas de ahora)
         continue-on-error: true
         run: cp datos/dk_splits.json /tmp/dk_prev.json 2>/dev/null; python herramientas/dk_splits.py && cp datos/dk_splits.json /tmp/dk_nuevo.json
+      - name: Recomendado por el dinero (en prueba) y su registro
+        continue-on-error: true
+        run: python herramientas/dinero.py
       - name: Cuotas de TriunfoBet contra el precio justo y avisos
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -48,6 +51,7 @@ jobs:
             python herramientas/tb_rapido.py --guardar-marcas /tmp/marcas.json
             git fetch -q origin main && git reset -q --hard origin/main
             [ -f /tmp/dk_nuevo.json ] && cp /tmp/dk_nuevo.json datos/dk_splits.json
+            python herramientas/dinero.py || true
             python herramientas/tb_rapido.py --marcas /tmp/marcas.json
             sleep $((i * 3))
           done

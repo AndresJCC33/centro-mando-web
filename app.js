@@ -578,6 +578,7 @@
   let EXX = null;   // árbitros NBA y pronóstico de ESPN (espn_extra.json)
   let DSC = null;   // descanso y calendario de cada equipo (descanso.json)
   let TAB = null;   // posiciones, próximos juegos y récords (tabla.json)
+  let DIN = null;   // 24-dic: recomendado según el dinero y la línea, con su registro (dinero.json)
   let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
   let LA = null;   // LVBP: abridores y alineación oficial (lvbp_abridores.json)
   // 21-dic: las barras van con el color de cada equipo (cada tarjeta pone --bl y --bv); más/menos y sí/no, con colores aparte
@@ -1404,17 +1405,43 @@
   };
   const MER_DK = { ml: 'ganador', spread: 'hándicap', total: 'total' };
   const selDK = (t) => String(t).replace(/^Over /, 'Más de ').replace(/^Under /, 'Menos de ');
+  // 24-dic (Andrés): arriba de Mercado, un recomendado según los boletos, el dinero y el movimiento de la línea (dinero.py)
+  const recBD = (r) => (r && r.g + r.p ? `${r.g}-${r.p}` : '');
+  const bloqueRecDinero = (g) => {
+    const d = DKS && DKS.juegos ? DKS.juegos[g.id] : null, r = DIN && DIN.rec ? DIN.rec[g.id] : null;
+    if (!DIN || (!d && !r)) return null;
+    const s = el('section', 'din-rec' + (r && r.si ? '' : ' no'));
+    if (!r || !r.si) {
+      s.append(el('b', 'din-t', 'Sin recomendado por el dinero'));
+      const n = r && r.no;
+      s.append(el('p', 'din-d', !n ? 'Ningún lado junta la mayoría del dinero con pocos boletos.'
+        : `El dinero va con ${n.apuesta} (${n.din} %, con ${n.bol} % de los boletos), pero la línea ${n.por === 'contra' ? `se movió en contra (${n.de} → ${n.a})` : 'no se ha movido hacia ese lado'}.`));
+      return s;
+    }
+    s.append(el('span', 'din-n', r.si.length > 1 ? 'Recomendados por el dinero' : 'Recomendado por el dinero'));
+    for (const x of r.si) {
+      const b = el('div', 'din-x');
+      const t = el('b', 'din-t'); t.append(conSello(g, x.apuesta, x.lado)); b.append(t);
+      b.append(el('p', 'din-d', `${x.din} % del dinero con ${x.bol} % de los boletos · la línea pasó de ${x.de} a ${x.a}`));
+      if (g.tb) b.append(lineaTB(tbDe(g, { m: x.m, lado: x.lado, linea: x.linea })));
+      s.append(b);
+    }
+    const R = DIN.resumen || {}, v = recBD(R.vivo && R.vivo.todo), m = recBD(R.medida && R.medida.todo);
+    s.append(el('p', 'din-r', `En prueba: ${v ? `${v} (${F.u(R.vivo.todo.u)} u) desde el 24-dic` : 'se cuenta desde el 24-dic'}${m ? ` · ${m} al medir la regla (21 al 23-dic)` : ''}`));
+    return s;
+  };
   const bloqueDinero = (g) => {
     const d = DKS && DKS.juegos ? DKS.juegos[g.id] : null;
     if (!d || !d.mercados) return null;
     const s = el('section', 'an-bloque dk-sec');
     s.append(el('h4', '', '¿Dónde está el dinero? · DraftKings'));
-    const shs = [sharpDK(d), sharpDK(d, true)].filter(Boolean);
-    const caja = el('div', 'dk-sharp' + (shs.length ? '' : ' nada'));
-    caja.append(el('b', '', shs.length ? '🔎 Dinero fuerte (posibles sharps)' : 'Sin señal clara de dinero fuerte'));
+    // 24-dic: lo que ya dice el recomendado de arriba no se repite aquí
+    const rd = DIN && DIN.rec ? DIN.rec[g.id] || {} : {}, dichos = new Set([...(rd.si || []), ...(rd.no && !rd.si ? [rd.no] : [])].map((x) => x.m));
+    const shs = [sharpDK(d), sharpDK(d, true)].filter((x) => x && !dichos.has(x.mer === 'total' ? 'tot' : 'hcp'));
+    const caja = el('div', 'dk-sharp');
+    caja.append(el('b', '', '🔎 Dinero fuerte (posibles sharps)'));
     for (const x of shs) caja.append(el('p', '', `${MER_DK[x.mer][0].toUpperCase() + MER_DK[x.mer].slice(1)}: ${selDK(x.sel)} — ${x.din} % del dinero con solo ${x.bol} % de los boletos (+${x.dif} puntos).`));
-    if (!shs.length) caja.append(el('p', '', 'En el hándicap y el total ningún lado junta la mayoría del dinero con la minoría de los boletos.'));
-    s.append(caja);
+    if (shs.length) s.append(caja);
     const NOMS = { ml: 'Ganador', spread: 'Hándicap', total: 'Total' };
     const tr = (t) => String(t).replace(/^Over /, 'Más de ').replace(/^Under /, 'Menos de ');
     const lecturas = [];
@@ -2060,7 +2087,7 @@
       smk = el('section', 'an-bloque mk-sec');
       smk.append(el('h4', '', '¿A dónde va el mercado?'), bloqueMercado(mk, g));
     }
-    panel('mer', 'Mercado', smk, bloqueDinero(g), bloqueOtrosMercados(g));   // 21-dic: primero la gráfica de siempre
+    panel('mer', 'Mercado', bloqueRecDinero(g), smk, bloqueDinero(g), bloqueOtrosMercados(g));   // 21-dic: primero la gráfica de siempre
     // jugadores: bajas y líneas por jugador
     const jx = jugadoresDe(g.local, g.visita);
     const jb = jx ? bloqueBajas(jx) : null, ja = jx ? bloqueJugadores(jx, g.deporte) : null;
@@ -3459,6 +3486,33 @@
     }
     return out;
   };
+  // 24-dic: registro del «Recomendado por el dinero» (dinero.json): lo de después del 24-dic y lo que dio al medir la regla
+  const histDinero = (caja) => {
+    const xs = DIN && DIN.hist ? Object.values(DIN.hist).filter((h) => dep === 'Todos' || h.d === dep) : [];
+    if (!xs.length) return;
+    caja.append(el('h3', 'pk-tit', 'Recomendado por el dinero (en prueba)'));
+    const cu = (f) => { const v = xs.filter((h) => h.r && f(h)); return { g: v.filter((h) => h.r === 'G').length, p: v.filter((h) => h.r === 'P').length, u: v.reduce((a, h) => a + h.u, 0) }; };
+    const t = el('table', 'mh-tabla mh-apretada'), th = el('thead'), tr0 = el('tr'), tb = el('tbody');
+    ['', 'Desde 24-dic', 'Unid.', '21 al 23-dic', 'Unid.'].forEach((h, i) => tr0.append(el('th', i ? 'n' : '', h))); th.append(tr0); t.append(th);
+    for (const [n, m] of [['Hándicap', 'hcp'], ['Total', 'tot'], ['Todo', '']]) {
+      const tr = el('tr'); tr.append(el('td', '', n));
+      for (const bf of [false, true]) {
+        const o = cu((h) => !!h.bf === bf && (!m || h.m === m)), hay = o.g + o.p > 0;
+        tr.append(el('td', 'n', hay ? `${o.g}-${o.p}` : '—'), el('td', 'n ' + (!hay ? '' : o.u > 0 ? 'pos' : o.u < 0 ? 'neg' : ''), hay ? F.u(o.u) : '—'));
+      }
+      tb.append(tr);
+    }
+    t.append(tb); const cj = el('div', 'caja mh-caja'); cj.append(t); caja.append(cj);
+    caja.append(el('p', 'nota', 'Del 21 al 23-dic se escogió la regla: lo que cuenta es lo de después. Unidades a la cuota de DraftKings.'));
+    const de = el('details', 'din-lista'); de.append(el('summary', '', `Ver las ${xs.length}`));
+    for (const h of xs) {
+      const q = el('p', 'mhm-m'), ic = el('i', h.r === 'G' ? 'si' : h.r === 'P' ? 'no' : '', h.r === 'G' ? '✓' : h.r === 'P' ? '✗' : h.r ? '=' : '·');
+      ic.setAttribute('aria-label', h.r === 'G' ? 'Se dio' : h.r === 'P' ? 'No se dio' : h.r ? 'No cuenta' : 'Pendiente');
+      q.append(ic, el('span', '', `${h.apuesta} (${F.am(h.am)}) · ${h.m === 'hcp' ? (h.lado === 'l' ? 'vs ' + h.visita : '@ ' + h.local) : `${h.visita} @ ${h.local}`} · ${h.res ? (h.m === 'hcp' && h.lado === 'l' ? `${h.res[0]}-${h.res[1]}` : `${h.res[1]}-${h.res[0]}`) : `${F.dia(h.inicio)} ${hhmm(h.inicio)}`}`));
+      de.append(q);
+    }
+    caja.append(de);
+  };
   const pintarMercadoHist = (caja) => {
     if (!MH_) {
       caja.append(el('p', 'vacio', 'Cargando el historial del mercado…'));
@@ -3468,6 +3522,7 @@
     }
     const todos = Object.values(MH_.juegos).filter((r) => dep === 'Todos' || r.d === dep).map((r) => ({ r, m: movsDe(r) }));
     notaCab('#mh-nota', `Desde el ${F.dia(MH_.desde + 'T12:00-04:00')} · actualizado ${MH_.generado.slice(11, 16)}`);
+    histDinero(caja);
     const sb = el('div', 'chips mh-secs'); sb.setAttribute('role', 'group'); sb.setAttribute('aria-label', 'Qué movimientos se cuentan');
     for (const [v, t] of [[true, 'Movimientos fuertes'], [false, 'Todos']]) {
       const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === mhmFuerte));
@@ -4547,9 +4602,10 @@
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
     leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
-    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab]) => {
+    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null), leer('datos/dinero.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab, din]) => {
       TAB = tab;
+      DIN = din;
       MXH = mxh;
       LA = la;
       DKS = dks;
