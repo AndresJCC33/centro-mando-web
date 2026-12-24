@@ -20,9 +20,9 @@
 "detectado": "2026-12-23T03:50-04:00",
 "p_cierre": 0.2544,
 "clv": -0.0206,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "114-127",
+"unidades": 2.85,
 "foto_cierre": "2026-12-23T19:51-04:00"
 },
 {
@@ -45,9 +45,9 @@
 "detectado": "2026-12-23T19:33-04:00",
 "p_cierre": 0.1899,
 "clv": 0.0445,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "90-94",
+"unidades": -1.0,
 "foto_cierre": "2026-12-23T19:51-04:00"
 },
 {
