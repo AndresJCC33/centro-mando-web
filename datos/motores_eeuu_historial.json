@@ -3312,8 +3312,8 @@
 "p_final": 0.4813,
 "pts_local": 2.7,
 "pts_visita": 2.9,
-"marcador": "4-2",
-"gano_local": true
+"marcador": "3-5",
+"gano_local": false
 },
 {
 "id": "NHL|DET|TBL|2026-12-20",
@@ -13332,7 +13332,7 @@
 "p_final": 0.5166,
 "pts_local": 74.0,
 "pts_visita": 69.1,
-"marcador": "59-69",
+"marcador": "57-69",
 "gano_local": false
 },
 {
