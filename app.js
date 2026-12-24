@@ -578,6 +578,8 @@
   let EXX = null;   // árbitros NBA y pronóstico de ESPN (espn_extra.json)
   let DSC = null;   // descanso y calendario de cada equipo (descanso.json)
   let TAB = null;   // posiciones, próximos juegos y récords (tabla.json)
+  // 24-dic (Andrés): «Ayer» en Análisis. Cada juego como estaba antes de empezar (datos/dias/AAAA-MM-DD.json, dias.py)
+  const FOTOS = {};   // día -> {juegos: {id: foto}} | 'cargando' | 'error'
   let DIN = null;   // 24-dic: recomendado según el dinero y la línea, con su registro (dinero.json)
   let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
   let LA = null;   // LVBP: abridores y alineación oficial (lvbp_abridores.json)
@@ -2318,7 +2320,7 @@
     return f;
   };
   const yaEmpezoG = (g) => g.en_juego || (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) < new Date();
-  const filaJuego = (g) => {
+  const filaJuego = (g, foto) => {   // foto: juego de «Ayer», con la tarjeta como estaba antes de empezar
     const d = el('details', 'an-juego' + (g.apostar ? ' verde' : ''));
     d.dataset.id = g.id;
     const s = el('summary', 'an-row');
@@ -2326,7 +2328,7 @@
     const eq = el('span', 'an-equipos');
     // 23-dic (Andrés): al lado de cada equipo, lo que paga TriunfoBet a que gane (en fútbol, también el empate)
     const mlTB = (lado) => {
-      const o = !yaEmpezoG(g) && g.tb ? g.tb.op.find((x) => x.m === 'ml' && x.lado === lado && x.cuota) : null;
+      const o = (foto || !yaEmpezoG(g)) && g.tb ? g.tb.op.find((x) => x.m === 'ml' && x.lado === lado && x.cuota) : null;
       if (!o) return null;
       const b = el('b', 'an-ml', amTB(o.cuota));
       b.title = `TriunfoBet: ${o.cuota.toFixed(2)}`;
@@ -2403,9 +2405,108 @@
     }
     d.append(s);
     d.addEventListener('toggle', () => {
-      if (d.open && d.childElementCount === 1) d.append(tarjetaAnalisis(g));
+      if (d.open && d.childElementCount === 1) d.append(foto ? conFoto(foto, () => { const a = tarjetaAnalisis(g); a.prepend(cajaQueSeDio(foto)); return a; }) : tarjetaAnalisis(g));
     });
     return d;
+  };
+  // ---- «Ayer»: la tarjeta con los datos de esa foto (los globales se cambian solo mientras se arma) y qué se dio
+  const conFoto = (f, fn) => {
+    const g = f.g, antes = [MK, DKS, DIN, JG, TAB, CL, DSC, EXX, PR, LA];
+    MK = { juegos: f.mk ? [f.mk] : [] };
+    DKS = { juegos: f.dk ? { [g.id]: f.dk } : {} };
+    DIN = { ...(DIN || {}), rec: f.din ? { [g.id]: f.din } : {} };
+    JG = { ...(JG || {}), juegos: f.jg ? [f.jg] : [] };
+    TAB = f.tab || null;
+    CL = { juegos: f.cl || {} };
+    DSC = { equipos: f.dsc || {} };
+    EXX = { ...(EXX || {}), arbitros: f.arb || {} };
+    PR = { ligas: f.pr ? [{ partidos: [f.pr] }] : [] };
+    LA = f.la ? { x: f.la } : null;
+    try { return fn(); } finally { [MK, DKS, DIN, JG, TAB, CL, DSC, EXX, PR, LA] = antes; }
+  };
+  const finalDe = (id) => (AH && AH.juegos ? AH.juegos.find((x) => x.id === id && x.res) : null) || null;
+  // ¿se dio? true / false / null (push, prórroga de fútbol o sin marcador)
+  const seDio = (meta, rh) => {
+    if (!meta || !rh) return null;
+    const [l, v] = rh.res, x = meta.lado;
+    if (rh.prorroga) return ['ml', '1x2'].includes(meta.m) ? x === 'e' : null;   // fútbol: a los 90' fue empate
+    if (meta.m === 'ml' || meta.m === '1x2') return x === 'l' ? l > v : x === 'v' ? v > l : l === v;
+    const d = meta.m === 'hcp' ? (l - v + meta.linea) * (x === 'l' ? 1 : -1) : meta.m === 'tot' ? (l + v - meta.linea) * (x === 'o' ? 1 : -1) : null;
+    return d ? d > 0 : null;
+  };
+  // lo que decía cada parte de la tarjeta y si se dio: [clave, qué es, apuesta, ok, unidades]
+  const loQueDecia = (f) => {
+    const g = f.g, rh = finalDe(g.id), out = [];
+    const u = (ok, c) => (ok == null || !c ? null : ok ? c - 1 : -1);
+    const mas = (m) => { const xs = (g.valor || []).filter((x) => x.meta && x.meta.m === m && x.p != null); return xs.length ? xs.reduce((a, b) => (b.p > a.p ? b : a)) : null; };
+    const pon = (k, t, ap, meta, c) => { const ok = seDio(meta, rh); out.push([k, t, ap, ok, u(ok, c)]); };
+    if (g.favorito) pon('fav', 'Favorito', `${g.favorito === 'Empate' ? 'Empate' : g.favorito} · ${pct0(g.p_fav)}`, { m: 'ml', lado: g.favorito === g.local ? 'l' : g.favorito === g.visita ? 'v' : 'e' });
+    const h = g.tres ? null : mas('hcp'), t = mas('tot');
+    if (h) pon('hcp', 'Hándicap', `${h.apuesta} · ${pct0(h.p)}`, h.meta);
+    if (t) pon('tot', 'Total', `${t.meta.lado === 'o' ? 'Más' : 'Menos'} de ${t.meta.linea} · ${pct0(t.p)}`, t.meta);
+    if (g.mejor && g.mejor.meta) pon(g.mejor.ev >= 0.03 ? 'val' : 'val0', 'Mejor valor', `${selDK(g.mejor.apuesta)} a ${g.mejor.cuota.toFixed(2)} (${F.pcts(g.mejor.ev)})`, g.mejor.meta, g.mejor.cuota);
+    for (const x of (f.din && f.din.si) || []) pon('din', 'Por el dinero', `${x.apuesta} a ${x.cuota.toFixed(2)}`, x, x.cuota);
+    if (f.mk && f.mk.p0 && f.mk.p) {   // a quién se fue el mercado (ganador), si se movió 1,5 puntos o más
+      const ks = Object.keys(f.mk.p).filter((k) => f.mk.p0[k] != null).sort((a, b) => (f.mk.p[b] - f.mk.p0[b]) - (f.mk.p[a] - f.mk.p0[a])), k = ks[0];
+      if (k && f.mk.p[k] - f.mk.p0[k] >= 0.015) pon('mov', 'El mercado se fue con', `${k === 'l' ? g.local : k === 'v' ? g.visita : 'Empate'} (${pct0(f.mk.p0[k])} → ${pct0(f.mk.p[k])})`, { m: 'ml', lado: k });
+    }
+    return out;
+  };
+  const marcaOk = (ok, fin) => { const i = el('i', ok == null ? '' : ok ? 'si' : 'no', ok == null ? (fin ? '=' : '·') : ok ? '✓' : '✗'); i.setAttribute('aria-label', ok == null ? (fin ? 'No cuenta' : 'Pendiente') : ok ? 'Se dio' : 'No se dio'); return i; };
+  const cajaQueSeDio = (f) => {
+    const g = f.g, rh = finalDe(g.id), s = el('section', 'ay-caja');
+    const c = el('div', 'ay-fin');
+    if (rh) {
+      for (const [n, p, r] of [[g.local, rh.res[0], rh.res[1]], [g.visita, rh.res[1], rh.res[0]]]) {
+        const w = el('span', p > r ? 'gana' : ''); const e = escudoEq(n); if (e) { e.className = 'mini-esc'; w.append(e); }
+        w.append(el('span', '', n), el('b', '', String(p))); c.append(w);
+      }
+    } else c.append(el('span', '', 'Todavía sin marcador final'));
+    s.append(c);
+    const ul = el('ul', 'ay-l');
+    for (const [, t, ap, ok, u] of loQueDecia(f)) {
+      const li = el('li'); li.append(marcaOk(ok, rh), el('span', 'ay-t', t), el('span', 'ay-a', ap));
+      if (u != null) li.append(el('b', u >= 0 ? 'pos' : 'neg', `${F.u(u)} u`));
+      ul.append(li);
+    }
+    s.append(ul, el('p', 'nota', f.tarde ? 'Lo de abajo se guardó con el juego ya empezado.' : `Lo de abajo es como estaba a las ${hhmm(f.t)}, antes de empezar.`));
+    return s;
+  };
+  const pintarAyer = (caja) => {
+    const dia = ayerDia(), D_ = FOTOS[dia];
+    if (!D_) {
+      FOTOS[dia] = 'cargando';
+      leerJSON(`datos/dias/${dia}.json`).then((d) => { FOTOS[dia] = d; }).catch(() => { FOTOS[dia] = 'error'; })
+        .then(() => { if (fDia === 'ayer') { seguro(pintarAnalisis); pintarFiltros(); } });
+    }
+    $('#an-nota').textContent = 'Cada juego como estaba antes de empezar';
+    if (!FOTOS[dia].juegos) { caja.append(el('p', 'vacio', FOTOS[dia] === 'error' ? 'No hay juegos guardados de ayer.' : 'Cargando los juegos de ayer…')); return; }
+    const fs = Object.values(FOTOS[dia].juegos).filter((f) => (dep === 'Todos' || f.g.deporte === dep) && pasaLiga(f.g.liga));
+    if (!fs.length) { vacioFiltro(caja, `No hay juegos${conFiltro()}.`, (JA.juegos || []).filter((g) => dep === 'Todos' || g.deporte === dep)); return; }
+    const cab = el('h2', 'an-dia'); cab.append(el('span', '', etqDia(dia)), el('span', 'an-dia-n', `${fs.length} juego${fs.length === 1 ? '' : 's'}`)); caja.append(cab);
+    // resumen del día: cuántas se dieron de cada cosa
+    const R = new Map();
+    for (const f of fs) for (const [k, t, , ok, u] of loQueDecia(f)) { if (ok == null) continue; const o = R.get(k) || { t, g: 0, p: 0, u: 0, hay: false }; o[ok ? 'g' : 'p'] += 1; if (u != null) { o.u += u; o.hay = true; } R.set(k, o); }
+    if (R.size) {
+      const t = el('table', 'mh-tabla mh-apretada'), th = el('thead'), tr0 = el('tr'), tb = el('tbody');
+      ['Qué se dio', 'Récord', 'Acierto', 'Unid.'].forEach((h, i) => tr0.append(el('th', i ? 'n' : '', h))); th.append(tr0); t.append(th);
+      for (const [k, n] of [['fav', 'Favorito'], ['hcp', 'Hándicap más probable'], ['tot', 'Total más probable'], ['val', 'Mejor valor, 3 % o más'], ['val0', 'Mejor valor, menos de 3 %'], ['din', 'Por el dinero'], ['mov', 'A quien se fue el mercado']]) {
+        const o = R.get(k); if (!o) continue;
+        const tr = el('tr'); tr.append(el('td', '', n), el('td', 'n', `${o.g}-${o.p}`), el('td', 'n', pct0(o.g / (o.g + o.p))), el('td', 'n ' + (!o.hay ? '' : o.u > 0 ? 'pos' : o.u < 0 ? 'neg' : ''), o.hay ? F.u(o.u) : '—')); tb.append(tr);
+      }
+      t.append(tb); const cj = el('div', 'caja mh-caja'); cj.append(t); caja.append(cj);
+    }
+    const ligas = new Map();
+    for (const f of [...fs].sort((a, b) => new Date(a.g.inicio) - new Date(b.g.inicio))) { if (!ligas.has(f.g.liga)) ligas.set(f.g.liga, []); ligas.get(f.g.liga).push(f); }
+    for (const liga of [...ligas.keys()].sort((a, b) => a.localeCompare(b, 'es'))) {
+      const grupo = el('section', 'an-grupo'), ch = el('h3', 'an-grupo-cab');
+      { const w = marcaLiga(liga); w.classList.add('cab-agua'); ch.append(w); }
+      ch.append(marcaLiga(liga), el('span', '', liga), el('span', 'an-n', String(ligas.get(liga).length)));
+      const co = el('div', 'an-cols'); co.append(el('span', '', 'S/TriunfoBet'), el('span', '', 'S/Análisis'));
+      grupo.append(ch, co);
+      for (const f of ligas.get(liga)) grupo.append(filaJuego(f.g, f));
+      caja.append(grupo);
+    }
   };
   const pintarAnalisis = () => {
     const caja = $('#an-juegos');
@@ -2415,6 +2516,10 @@
     const semanal = ['NFL', 'NCAAF'].includes(dep);
     const delDep = JA.juegos.filter((g) => (dep === 'Todos' || g.deporte === dep) && (semanal || diaDe(g) <= mananaDia()));
     anotar('analisis', delDep);
+    const fA = FOTOS[ayerDia()], deAyerF = (fA && fA.juegos ? Object.values(fA.juegos).map((f) => f.g) : (AH && AH.juegos) || [])
+      .filter((g) => diaDe(g) === ayerDia() && (dep === 'Todos' || g.deporte === dep));
+    CUENTAS.analisis = [...CUENTAS.analisis.filter((x) => x.dia !== ayerDia()), ...deAyerF.map((g) => ({ dia: ayerDia(), liga: g.liga, foto: 1 }))];
+    if (fDia === 'ayer') { pintarAyer(caja); return; }
     $('#an-nota').textContent = actTxt(JA.generado);
     if (dep === 'MLB') { fueraDeTemporada(caja); return; }
     if (!delDep.length) {
@@ -4305,7 +4410,7 @@
 
   // ---------------------------------------------------------------- Filtro de día y liga (barra fija bajo las pestañas)
   // Un solo filtro para Picks, Análisis, Mercado, Bajas y Precios: se elige una vez y vale en todas.
-  let fDia = 'hoy';          // hoy | manana | todos
+  let fDia = 'hoy';          // ayer (solo en Análisis) | hoy | manana | todos
   let fDiaTocado = false;    // mientras no se toque, el día sigue a la cabecera: hoy, o mañana si hoy ya no queda pick
   let fLiga = '';            // '' = todas
   const FILTRABLES = new Set(['picks', 'analisis', 'mercado', 'bajas', 'precios']);
@@ -4313,7 +4418,7 @@
   const mananaDia = () => new Date(Date.parse(hoy() + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
   const ayerDia = () => new Date(Date.parse(hoy() + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
   const diaDe = (x) => (x.sin_hora || /^\d{4}-\d{2}-\d{2}$/.test(String(x.inicio)) ? String(x.inicio).slice(0, 10) : diaCcs(x.inicio));
-  const diaSel = () => (fDia === 'hoy' ? hoy() : fDia === 'manana' ? mananaDia() : '');
+  const diaSel = () => (fDia === 'hoy' ? hoy() : fDia === 'manana' ? mananaDia() : fDia === 'ayer' ? ayerDia() : '');
   // 21-dic: después de medianoche, «Hoy» sigue mostrando los juegos de ayer que están en juego
   const pasaDia = (x) => fDia === 'todos' || diaDe(x) === diaSel() || (fDia === 'hoy' && x.en_juego && diaDe(x) < hoy());
   const pasaLiga = (liga) => !fLiga || liga === fLiga;
@@ -4323,7 +4428,7 @@
   const paisDe = (l) => (l.includes(' · ') ? l.split(' · ')[0] : EEUU.has(l) ? 'Estados Unidos' : l === 'LVBP' ? 'Venezuela'
     : /Champions|Europa League|Conference/.test(l) ? 'Europa (UEFA)' : l);
   const ligaCorta = (l) => (l.includes(' · ') ? l.split(' · ').slice(1).join(' · ') : l);
-  const conFiltro = () => `${fDia === 'todos' ? '' : fDia === 'hoy' ? ' para hoy' : ' para mañana'}${fLiga ? ` en ${fLiga}` : ''}`;
+  const conFiltro = () => `${fDia === 'todos' ? '' : fDia === 'hoy' ? ' para hoy' : fDia === 'ayer' ? ' de ayer' : ' para mañana'}${fLiga ? ` en ${fLiga}` : ''}`;
   // el día que se muestra si nadie lo ha elegido: el mismo de la cabecera
   const diaAuto = () => {
     const { dale, bata, verdes } = picksVivos();
@@ -4381,10 +4486,10 @@
     const xs = CUENTAS[tabActual];
     bar.hidden = !FILTRABLES.has(tabActual) || !xs;
     if (bar.hidden) { altoBarra(); return; }
-    const n = (d) => xs.filter((x) => (!d || x.dia === d) && pasaLiga(x.liga)).length;
+    const n = (d) => xs.filter((x) => (d ? x.dia === d : !x.foto) && pasaLiga(x.liga)).length;
     const seg = $('#f-dia');
     seg.replaceChildren();
-    for (const [v, t, d] of [['hoy', 'Hoy', hoy()], ['manana', 'Mañana', mananaDia()], ['todos', 'Todos', '']]) {
+    for (const [v, t, d] of [...(tabActual === 'analisis' ? [['ayer', 'Ayer', ayerDia()]] : []), ['hoy', 'Hoy', hoy()], ['manana', 'Mañana', mananaDia()], ['todos', 'Todos', '']]) {
       const b = el('button', '');
       b.type = 'button';
       b.append(el('span', '', t), el('span', 'f-n', String(n(d))));
@@ -4394,11 +4499,11 @@
       seg.append(b);
     }
     const sel = $('#f-liga');
-    const delDia = xs.filter((x) => fDia === 'todos' || x.dia === diaSel());
+    const delDia = xs.filter((x) => (fDia === 'todos' ? !x.foto : x.dia === diaSel()));
     const cuenta = new Map();
     for (const x of delDia) cuenta.set(x.liga, (cuenta.get(x.liga) || 0) + 1);
     if (fLiga && !cuenta.has(fLiga)) cuenta.set(fLiga, 0);   // la elegida queda a la vista aunque aquí no tenga nada
-    sel.replaceChildren(new Option('Liga: todas', ''));
+    sel.replaceChildren(new Option('Ligas', ''));
     const grupos = new Map();
     for (const l of cuenta.keys()) { const p = paisDe(l); if (!grupos.has(p)) grupos.set(p, []); grupos.get(p).push(l); }
     for (const p of [...grupos.keys()].sort((a, b) => a.localeCompare(b, 'es'))) {
@@ -4440,6 +4545,7 @@
   const mostrar = (tab) => {
     if (!PESTANAS.includes(tab) || !tabVisible(tab)) tab = 'picks';
     tabActual = tab;
+    if (fDia === 'ayer' && tab !== 'analisis' && FILTRABLES.has(tab)) { fDia = 'hoy'; repintarFiltrables(); }   // «Ayer» solo existe en Análisis
     document.querySelectorAll('main > section[data-tab]').forEach((s) => s.classList.toggle('fuera', s.dataset.tab !== tab));
     document.querySelectorAll('.pestanas button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     if (location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab);

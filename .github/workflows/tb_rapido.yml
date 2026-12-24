@@ -33,6 +33,9 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: python herramientas/tb_rapido.py
+      - name: Foto de cada juego antes de empezar (botón «Ayer»)
+        continue-on-error: true
+        run: python herramientas/dias.py
       - name: Publicar si cambió (si otra corrida publicó antes, se rehace sobre lo nuevo)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -53,6 +56,7 @@ jobs:
             [ -f /tmp/dk_nuevo.json ] && cp /tmp/dk_nuevo.json datos/dk_splits.json
             python herramientas/dinero.py || true
             python herramientas/tb_rapido.py --marcas /tmp/marcas.json
+            python herramientas/dias.py || true
             sleep $((i * 3))
           done
           exit 1
