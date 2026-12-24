@@ -1854,7 +1854,12 @@ def picks_historial(juegos, ahora):
     for x in H.values():
         # los de fútbol ya calificados antes de la regla de 90' se revisan una vez más por si hubo prórroga
         revisar = x["resultado"] != "PENDIENTE" and x["deporte"] == "Fútbol" and "(prórroga)" not in (x.get("marcador") or "") and x["inicio"] >= "2026-11-25"
-        if x["resultado"] != "PENDIENTE" and not revisar:
+        if x["resultado"] != "PENDIENTE" and not revisar and x["deporte"] != "LVBP" and x.get("local") and x.get("marcador"):
+            rx = R.buscar_exacto(x["deporte"], x["local"], x["visita"], x["inicio"])   # 23-dic: si el marcador se corrigió, el pick también
+            revisar_m = rx is not None and "{}-{}".format(*rx) != x["marcador"].split(" ")[0]
+        else:
+            revisar_m = False
+        if x["resultado"] != "PENDIENTE" and not revisar and not revisar_m:
             continue
         r = None
         # 1) marcador final de ESPN (todos los deportes menos la LVBP), con nuestros nombres

@@ -8,7 +8,7 @@ import json
 import os
 import re
 import unicodedata
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 RESULTADOS = os.path.join(DATOS, "resultados.json")
@@ -76,10 +76,23 @@ def _marcador(x, par):
     return m
 
 
+# 23-dic (Andrés): Warriors–Clippers salió «ganado» al minuto de empezar con el marcador de Warriors–Mavericks de la noche
+# anterior, porque se aceptaban partidos a 30 h y bastaba con un equipo igual y el otro parecido. Ahora el marcador tiene que
+# ser de un partido que empezó a menos de 12 h del nuestro (en ese tiempo un equipo no juega dos veces), el más cercano, y
+# ningún juego se califica antes de una hora de haber empezado.
+HORAS_RES = 12
+ESPERA_RES = timedelta(minutes=60)
+
+
+def _lejos(a, b):
+    return abs((_fecha(a) - _fecha(b)).total_seconds()) / 3600
+
+
 class Resultados:
     """Marcadores finales de ESPN. buscar() devuelve (goles/puntos del local, de la visita) según NUESTRO local."""
 
-    def __init__(self, ruta=RESULTADOS):
+    def __init__(self, ruta=RESULTADOS, ahora=None):
+        self.ahora = ahora
         try:
             self.r = json.load(open(ruta, encoding="utf-8"))
         except (OSError, ValueError):
@@ -95,29 +108,31 @@ class Resultados:
         return _marcador(x, (x["gv"], x["gl"]) if inv else (x["gl"], x["gv"]))
 
     def buscar_exacto(self, deporte, local, visita, inicio):
-        """Solo por el enlace guardado antes del juego (sin parecido de nombres)."""
+        """Solo por el enlace guardado antes del juego (sin parecido de nombres). Si los mismos equipos juegan dos días
+        seguidos, el partido más cercano a la hora del nuestro."""
+        if not self._ya(inicio):
+            return None
+        ks = [k for k in self.exacto.get((deporte, local, visita), []) if _lejos(self.r[k]["inicio"], inicio) <= HORAS_RES]
+        if not ks:
+            return None
+        x = self.r[min(ks, key=lambda k: _lejos(self.r[k]["inicio"], inicio))]
+        return self._nuestro(x, bool(x.get("invertido")))
+
+    def _ya(self, inicio):
+        """¿Ya pudo terminar? Antes de una hora de juego no hay marcador final que valga."""
         try:
             ini = _fecha(inicio)
         except ValueError:
-            return None
-        for k in self.exacto.get((deporte, local, visita), []):
-            x = self.r[k]
-            if abs((_fecha(x["inicio"]) - ini).total_seconds()) <= 30 * 3600:
-                return self._nuestro(x, bool(x.get("invertido")))
-        return None
+            return False
+        return (self.ahora or datetime.now(timezone.utc)) >= ini + ESPERA_RES
 
     def buscar(self, deporte, local, visita, inicio):
         """(puntos de nuestro local, de nuestra visita) o None. Primero por el enlace guardado antes del juego;
-        si no, por parecido de nombres (también con local y visita cruzados) y fecha (±30 h)."""
-        try:
-            ini = _fecha(inicio)
-        except ValueError:
-            return None
-        for k in self.exacto.get((deporte, local, visita), []):
-            x = self.r[k]
-            if abs((_fecha(x["inicio"]) - ini).total_seconds()) <= 30 * 3600:
-                return self._nuestro(x, bool(x.get("invertido")))
-        u = unir(local, visita, inicio, self.por_dep.get(deporte, []), horas=30)
+        si no, por parecido de nombres (también con local y visita cruzados) y hora (±12 h)."""
+        r = self.buscar_exacto(deporte, local, visita, inicio)
+        if r is not None or not self._ya(inicio):
+            return r
+        u = unir(local, visita, inicio, self.por_dep.get(deporte, []), horas=HORAS_RES)
         if not u:
             return None
         return self._nuestro(self.r[u[0]], u[1])

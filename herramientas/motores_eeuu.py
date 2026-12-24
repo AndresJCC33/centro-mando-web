@@ -415,14 +415,21 @@ def correr():
                               p_final=j["p_final"], pts_local=j["pts_local"], pts_visita=j["pts_visita"],
                               marcador=H.get(hid, {}).get("marcador"), gano_local=H.get(hid, {}).get("gano_local"))
         # calificar con marcadores (la fecha de la fuente puede ir un día antes o después por la zona horaria)
+        # 23-dic: si los mismos equipos juegan dos días seguidos, cada juego con el marcador de su día (Stars–Jets, 19 y 20-dic)
+        def _k(x, f):
+            k = (x["k_local"], x["k_visita"], f)
+            return (int(k[0]), int(k[1]), k[2]) if dep == "NCAAB" else k
+        dias = {_k(x, x["fecha"]) for x in H.values() if x["deporte"] == dep}
         for x in H.values():
-            if x["deporte"] != dep or x.get("marcador"):
+            if x["deporte"] != dep:
                 continue
             f0 = datetime.strptime(x["fecha"], "%Y-%m-%d").date()
             for dd in (0, -1, 1):
-                k = (x["k_local"], x["k_visita"], (f0 + timedelta(days=dd)).isoformat())
-                if dep == "NCAAB":
-                    k = (int(k[0]), int(k[1]), k[2])
+                if dd and x.get("marcador"):
+                    break   # ya calificado: solo se corrige con el marcador de su mismo día
+                k = _k(x, (f0 + timedelta(days=dd)).isoformat())
+                if dd and k in dias:
+                    continue   # ese marcador es del otro juego
                 if k in res:
                     gl, gv = res[k]
                     x["marcador"] = f"{gl}-{gv}"

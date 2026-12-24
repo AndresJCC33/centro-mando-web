@@ -17,7 +17,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
-from emparejar import unir, DATOS, Resultados  # noqa: E402
+from emparejar import unir, DATOS, ESPERA_RES, Resultados  # noqa: E402
 
 HIST = os.path.join(DATOS, "analisis_historial.json")
 PICKS = os.path.join(DATOS, "picks_historial.json")
@@ -194,6 +194,10 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
 def calificar_pendientes(H, ahora, R=None, res_extra=None):
     R = R or Resultados()
     for s in H.values():
+        if s.get("res") and ahora < _ini(s["inicio"]) + ESPERA_RES:   # 23-dic: nadie termina en menos de una hora
+            for q in ("res", "gano", "prorroga"):
+                s.pop(q, None)
+            continue
         # LVBP: hasta el 5-dic se calificaba con el marcador de ayer si el de hoy no estaba; se corrige con el del mismo día
         if s.get("res") and s["deporte"] == "LVBP" and res_extra:
             r = res_extra(s)

@@ -664,6 +664,14 @@ def correr(ahora=None):
         # los retirados también se califican cuando se juegan, solo para saber qué habría pasado: nunca cuentan en el récord
         caido = h.get("estado") == "retirado" and _empezo(h, ahora)
         regrado = h.get("juego") in H and H[h["juego"]][2] and "(prórroga)" not in (h.get("marcador") or "")  # calificado antes de la regla de 90'
+        # 23-dic: el pick sigue al marcador del juego. Si se corrigió (o se quitó porque el juego no ha terminado), el pick también
+        if h.get("marcador") and h.get("tipo") != "jugador" and h.get("resultado") not in (None, "PENDIENTE"):
+            if h.get("juego") in H and h["marcador"].split(" ")[0] != "{}-{}".format(*H[h["juego"]][:2]):
+                regrado = True
+            elif h.get("juego") not in H and ahora < _ini(h["inicio"]) + timedelta(hours=6):
+                h["resultado"] = "PENDIENTE"
+                for q in ("marcador", "unidades", "unidades_tb", "clv"):
+                    h.pop(q, None)
         if (h.get("estado") != "jugado" and not caido) or (h.get("resultado") not in (None, "PENDIENTE") and not regrado):
             continue
         if h["tipo"] == "jugador":
