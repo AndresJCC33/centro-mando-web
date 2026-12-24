@@ -7,6 +7,7 @@ Escribe reloj/index.html. Uso: python herramientas/reloj.py   (lo corre tb_rapid
 """
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from html import escape
@@ -61,6 +62,8 @@ def corto(g, lado):
     n = g["local"] if lado == "l" else g["visita"]
     if g["deporte"] in ("NBA", "NFL", "NHL"):
         return next((d for d in DOS if n.endswith(d)), n.split()[-1])
+    if g["deporte"] == "LVBP":   # «Leones del Caracas» → «Leones»
+        return "La Guaira" if "La Guaira" in n else n.split()[0]
     if g["deporte"] in ("NCAAB", "NCAAF") and len(g.get("cod") or []) == 2:
         return g["cod"][0 if lado == "l" else 1]
     return n
@@ -90,11 +93,47 @@ def picks(PD, G, ahora):
     return sorted(out, key=lambda x: x[0])
 
 
+def quien(x, ap):
+    """El equipo del pick (por su nombre en la apuesta); en un total, el local."""
+    return x["visita"] if str(ap).startswith(x.get("visita") or "\0") else x.get("local")
+
+
 def _over(t):
     return t.replace("Over ", "Más de ").replace("Under ", "Menos de ")
 
 
-def fila(g, rec):
+def _rgb(h):
+    return [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def _lum(h):
+    r, g, b = _rgb(h)
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+
+
+def tono(COL, n, rival=None):
+    """El color del equipo, con la misma regla de la página: ni casi negro, ni casi blanco, ni igual al del rival."""
+    cs = [c for c in COL.get(n) or [] if re.fullmatch(r"#[0-9a-fA-F]{6}", str(c))]
+    if not cs:
+        return "#3a3f4a"
+    for c in cs:
+        if 0.05 < _lum(c) < 0.86 and (not rival or sum((a - b) ** 2 for a, b in zip(_rgb(c), _rgb(rival))) ** 0.5 > 90):
+            return c
+    return "#59606c"
+
+
+def logo(u, cls, px=112):
+    """Escudo de ESPN en tamaño chico (el original pesa mucho para el reloj); si no carga, el original; si tampoco, nada."""
+    if not u:
+        return ""
+    q = u.split("espncdn.com", 1)
+    chico = f"{q[0]}espncdn.com/combiner/i?img={q[1]}&w={px}&h={px}" if len(q) == 2 and q[1].startswith("/i/") else u
+    return (f'<img class="{cls}" src="{escape(chico)}" alt="" loading="lazy" '
+            f"onerror=\"this.onerror=function(){{this.remove()}};this.src='{escape(u)}'\">")
+
+
+def fila(g, rec, LG=None, COL=None):
+    LG, COL = LG or {}, COL or {}
     fin = next((f["p"] for f in g.get("fuentes") or [] if f["n"] == "FINAL"), None)
     if fin and len(fin) == 3:
         P = {"l": fin[0], "e": fin[1], "v": fin[2]}
@@ -102,34 +141,46 @@ def fila(g, rec):
         pl = fin[0] if fin else None if g.get("p_fav") is None else g["p_fav"] if g.get("favorito") == g["local"] else 1 - g["p_fav"]
         P = {"l": pl, "v": None if pl is None else 1 - pl}
     ml = {o["lado"]: o["cuota"] for o in (g.get("tb") or {}).get("op") or [] if o.get("m") == "ml" and o.get("cuota")}
-    top = max((p for p in P.values() if p is not None), default=None)
-    h = [f'<div class="j"><p class="h">{hora(g)}</p>']
-    for k in ("l", "v", "e"):
-        if k not in P:
-            continue
-        nom = "Empate" if k == "e" else corto(g, k)
-        h.append(f'<p class="e{" f" if P[k] is not None and P[k] == top else ""}"><span>{escape(nom)}</span>'
-                 f'<i>{am(ml[k]) if k in ml else ""}</i><b>{"—" if P[k] is None else f"{P[k] * 100:.0f} %"}</b></p>')
+    pc = lambda k: "—" if P.get(k) is None else f"{P[k] * 100:.0f} %"
+    cl = tono(COL, g["local"])
+    cv = tono(COL, g["visita"], cl)
+    E = LG.get("equipos") or {}
+    h = [f'<div class="j"><div class="m" style="--l:{cl};--v:{cv}">{logo(E.get(g["local"]), "g l")}{logo(E.get(g["visita"]), "g v")}<b class="t">{hora(g)}</b>'
+         f'<div class="q"><b>{pc("l")}</b><b>{pc("v")}</b></div></div><div class="w">']
+    for k in ("l", "v"):
+        h.append(f'<p><span>{escape(corto(g, k))}</span><i>{am(ml[k]) if k in ml else ""}</i></p>')
+    h.append("</div>")
+    if "e" in P:
+        h.append(f'<p class="x">Empate {pc("e")}{" <i>" + am(ml["e"]) + "</i>" if "e" in ml else ""}</p>')
     for x in (rec.get(g["id"]) or {}).get("si") or []:
         t = x["apuesta"]
         for lado in ("l", "v"):
             t = t.replace(g["local"] if lado == "l" else g["visita"], corto(g, lado))
-        h.append(f'<p class="d">Dinero: {escape(t)}</p>')
+        h.append(f'<p class="d"><small>Por el dinero</small>{escape(t)}</p>')
     return "".join(h) + "</div>"
 
 
-CSS = """*{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;color:#fff;font:15px/1.25 -apple-system,system-ui,sans-serif;padding:4px 6px 24px;-webkit-text-size-adjust:100%}
-h1{font-size:17px;color:#ff6b2c}h2{font-size:16px;margin:14px 0 4px}small,.h,.n{color:#9aa0ab;font-size:12px;font-weight:400}
-.p{border:1px solid #22a552;background:#0c2415;border-radius:10px;padding:7px 9px;margin-top:6px}.p b{display:block;font-size:16px}.p em{font-style:normal;color:#4ade80;font-weight:700}
-.p.oro{border-color:#f5b942;background:#2a2008}.p.oro em{color:#f5b942}
-.j{background:#15181e;border-radius:10px;padding:6px 9px;margin-top:5px}
-.e{display:flex;gap:6px;align-items:baseline;color:#b9bec8}.e span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.e i{font-style:normal;font-size:12px;color:#9aa0ab}.e b{min-width:40px;text-align:right}.e.f{color:#fff}.e.f span{font-weight:700}
-.d{color:#f5b942;font-size:13px;margin-top:3px}summary{padding:7px 0;font-weight:700;font-size:15px}summary small{font-weight:400}"""
+CSS = """@font-face{font-family:A;src:url(../fuentes/archivo-reloj.woff2) format("woff2");font-weight:500 800;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font:500 15px/1.25 A,-apple-system,system-ui,sans-serif;padding:8px 5px 28px;-webkit-text-size-adjust:100%}
+h1{font-size:18px;font-weight:800;color:#ff6b2c;padding:0 4px}h1 small{float:right;padding-top:4px}
+h2{font-size:19px;font-weight:800;margin:16px 4px 6px}small,.n{color:#9aa0ab;font-size:12px;font-weight:500}.n{padding:4px}
+.k{display:flex;gap:8px;align-items:center;border-radius:14px;background:linear-gradient(120deg,#12803a,#0a3a1c);padding:9px 10px;margin-top:7px}.k.o{background:linear-gradient(120deg,#b07a10,#3a2804)}
+.k div{flex:1;min-width:0}.k b{display:block;font-size:16px;line-height:1.15}.k small{color:#e6eae7}.k em{font-style:normal;font-weight:800;font-size:17px}.k img{width:38px;height:38px;object-fit:contain;flex:none}
+.j{background:#15181e;border-radius:14px;overflow:hidden;margin-top:7px}
+.m{position:relative;height:92px;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72)),linear-gradient(105deg,var(--l) 49%,#000 49.3% 50.7%,var(--v) 51%)}
+.g{position:absolute;top:7px;width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}.g.l{left:9px}.g.v{right:9px}
+.t{position:absolute;top:7px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);border-radius:7px;padding:2px 5px;font-size:12px;white-space:nowrap}
+.q{position:absolute;left:10px;right:10px;bottom:3px;display:flex;justify-content:space-between;font-size:22px;line-height:1.1}.q b{font-weight:800}
+.w{display:flex;justify-content:space-between;gap:8px;padding:5px 10px 7px}.w p{min-width:0;flex:1}.w p+p{text-align:right}.w span{display:block;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w i,.x i{font-style:normal;color:#aab0bb;font-size:13px}.x{padding:0 10px 7px;text-align:center;font-size:13px;color:#cfd3da}
+.d{border-top:1px solid #2c3039;color:#f5b942;font-weight:700;padding:5px 10px 7px}.d small{display:block;color:#9aa0ab}
+summary{display:flex;align-items:center;gap:7px;padding:8px 4px 1px;font-weight:700;font-size:15px;list-style:none}summary::-webkit-details-marker{display:none}
+summary img{width:24px;height:24px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex:none}summary span{flex:1;min-width:0}"""
 
 
-def armar(PD, JA, DIN, ahora):
+def armar(PD, JA, DIN, ahora, LG=None, COL=None):
+    LG, COL = LG or {}, COL or {}
     G = [g for g in JA.get("juegos") or [] if ini(g) > ahora and not g.get("en_juego")]
     hoy = ahora.astimezone(CCS).date()
     man = (hoy + timedelta(days=1)).isoformat()
@@ -141,7 +192,7 @@ def armar(PD, JA, DIN, ahora):
          f"<h1>Centro <small>{_h(ahora)}</small></h1>"]
     for _, cat, ap, c, x in ps:
         cuando = "" if dia(x) == hoy else "mañana, " if dia(x) == man else f"{dia(x)[8:]}/{dia(x)[5:7]}, "
-        h.append(f'<div class="p{" oro" if cat == "Dorado" else ""}"><small>{cat} · {escape(x["deporte"])}</small><b>{escape(_over(ap))}</b><em>{am(c)}</em> <small>{cuando}{hora(x)}</small></div>')
+        h.append(f'<div class="k{" o" if cat == "Dorado" else ""}"><div><small>{cat} · {cuando}{hora(x)}</small><b>{escape(_over(ap))}</b><em>{am(c)}</em></div>{logo((LG.get("equipos") or {}).get(quien(x, ap)), "e", 96)}</div>')
     if not ps:
         h.append('<p class="n">Sin picks en TriunfoBet ahora.</p>')
     rec = DIN.get("rec") or {}
@@ -157,7 +208,7 @@ def armar(PD, JA, DIN, ahora):
             ligas.setdefault((ORDEN.index(g["deporte"]) if g["deporte"] in ORDEN else 9, g["liga"]), []).append(g)
         for (_, liga), js in sorted(ligas.items()):
             ab = " open" if len(xs) <= ABIERTAS else ""
-            h.append(f"<details{ab}><summary>{escape(liga)} <small>{len(js)}</small></summary>{''.join(fila(g, rec) for g in js)}</details>")
+            h.append(f"<details{ab}><summary>{logo((LG.get("ligas") or {}).get(liga), "z", 56)}<span>{escape(liga)}</span><small>{len(js)}</small></summary>{''.join(fila(g, rec, LG, COL) for g in js)}</details>")
     if not hay:
         h.append('<p class="n">No hay juegos cargados para hoy ni mañana.</p>')
     return "".join(h) + "</main></body></html>\n"
@@ -165,7 +216,7 @@ def armar(PD, JA, DIN, ahora):
 
 def correr(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
-    t = armar(leer("pick_dale"), leer("juegos_analisis"), leer("dinero"), ahora)
+    t = armar(leer("pick_dale"), leer("juegos_analisis"), leer("dinero"), ahora, leer("logos"), leer("colores"))
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     with open(SALIDA, "w", encoding="utf-8") as f:
         f.write(t)
