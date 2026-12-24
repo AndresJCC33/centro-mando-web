@@ -612,8 +612,8 @@
 "p_final": 0.2797,
 "pts_local": 68.8,
 "pts_visita": 76.2,
-"marcador": null,
-"gano_local": null
+"marcador": "74-92",
+"gano_local": false
 },
 {
 "id": "NCAAB|41|46|2026-12-23",
@@ -627,8 +627,8 @@
 "p_final": 0.899,
 "pts_local": 83.6,
 "pts_visita": 72.6,
-"marcador": null,
-"gano_local": null
+"marcador": "87-63",
+"gano_local": true
 },
 {
 "id": "NCAAB|2086|269|2026-12-23",
@@ -642,8 +642,8 @@
 "p_final": 0.2332,
 "pts_local": 69.1,
 "pts_visita": 73.7,
-"marcador": null,
-"gano_local": null
+"marcador": "77-80",
+"gano_local": false
 },
 {
 "id": "NCAAB|9|70|2026-12-23",
@@ -657,8 +657,8 @@
 "p_final": 0.9176,
 "pts_local": 82.8,
 "pts_visita": 67.3,
-"marcador": null,
-"gano_local": null
+"marcador": "72-60",
+"gano_local": true
 },
 {
 "id": "NCAAB|167|68|2026-12-23",
@@ -672,8 +672,8 @@
 "p_final": 0.5853,
 "pts_local": 85.4,
 "pts_visita": 84.5,
-"marcador": null,
-"gano_local": null
+"marcador": "73-61",
+"gano_local": true
 },
 {
 "id": "NCAAB|204|2541|2026-12-23",
@@ -687,8 +687,8 @@
 "p_final": 0.592,
 "pts_local": 88.4,
 "pts_visita": 85.9,
-"marcador": null,
-"gano_local": null
+"marcador": "85-100",
+"gano_local": false
 },
 {
 "id": "NCAAB|2550|2599|2026-12-23",
@@ -702,8 +702,8 @@
 "p_final": 0.233,
 "pts_local": 67.6,
 "pts_visita": 71.0,
-"marcador": null,
-"gano_local": null
+"marcador": "68-75",
+"gano_local": false
 },
 {
 "id": "NCAAB|2681|2885|2026-12-23",
@@ -717,8 +717,8 @@
 "p_final": 0.6738,
 "pts_local": 67.7,
 "pts_visita": 60.4,
-"marcador": null,
-"gano_local": null
+"marcador": "71-69",
+"gano_local": true
 },
 {
 "id": "NCAAB|2168|2545|2026-12-23",
@@ -732,8 +732,8 @@
 "p_final": 0.8489,
 "pts_local": 78.8,
 "pts_visita": 67.2,
-"marcador": null,
-"gano_local": null
+"marcador": "71-54",
+"gano_local": true
 },
 {
 "id": "NCAAF|Miami (OH)|Delaware|2026-12-22",
