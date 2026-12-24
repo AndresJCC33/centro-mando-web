@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "85a2379bc49135f2759709e55af0c4c6|Golden State Warriors",
+"evento": "85a2379bc49135f2759709e55af0c4c6",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2026-12-25",
+"inicio": "2026-12-25T23:30-04:00",
+"partido": "Golden State Warriors vs Denver Nuggets",
+"seleccion": "Golden State Warriors",
+"clave": "Golden State Warriors",
+"cuota": 158,
+"cuota_dec": 2.58,
+"casa": "1xBet",
+"p_justa": 0.4039,
+"ventaja": 0.042,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-24T08:28-04:00",
+"p_cierre": 0.4039,
+"clv": 0.042,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "f1da6293477b9faa2c3a31ffa5fbf3f4|Utah Jazz",
 "evento": "f1da6293477b9faa2c3a31ffa5fbf3f4",
 "deporte_api": "basketball_nba",
