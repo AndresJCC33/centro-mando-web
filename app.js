@@ -2005,12 +2005,14 @@
   const NO_JUEGA_N = /^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)/;
   // 24-dic (Andrés): campana para que el teléfono y el reloj avisen al terminar un juego. ntfy no acepta envíos desde páginas web, así que
   // abre en GitHub un pedido ya escrito (repo medidor-cloudbet); al tocar «Create», el vigía lo anota y contesta con un aviso.
-  const CAMP = { on: {}, t: 0 };
+  const CAMP = { on: {}, t: 0, mias: [] };   // mias: las que tocó «La puse», aunque el pick se haya caído después
   const leerCampanas = () => {
     if (Date.now() - CAMP.t < 20e3) return;
     CAMP.t = Date.now();
     fetch(`https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/tb.json?t=${Math.floor(Date.now() / 20e3)}`).then((r) => r.json()).then((j) => {
       CAMP.on = j.juegos || {};
+      CAMP.mias = Object.values(j.picks || {}).filter((x) => x.estado === 'puesta').map((x) => ({ juego: x.juego, apuesta: x.apuesta, local: x.local, visita: x.visita, mia: true, meta: { m: x.m, lado: x.lado, linea: x.linea } }));
+      seguro(() => { pintarFranja(); for (const d of document.querySelectorAll('#an-juegos .an-juego')) pintarMas(d); });
       for (const b of document.querySelectorAll('.an-camp')) if (b.pinta) b.pinta();
     }).catch(() => {});
   };
@@ -5027,7 +5029,11 @@
     if (m.m === 'tot' && m.linea != null) return (x.l + x.v - m.linea) * (m.lado === 'o' ? 1 : -1);
     return null;
   };
-  const picksDe = (id) => (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.juego === id && h.estado !== 'retirado' && CAT_FUERTE.has(catDe(h)) && jugableTB(h.casa, h.tb, h.en_tb));
+  const picksCentro = (id) => (PD && PD.hist ? Object.values(PD.hist) : []).filter((h) => h.juego === id && h.estado !== 'retirado' && CAT_FUERTE.has(catDe(h)) && jugableTB(h.casa, h.tb, h.en_tb));
+  const picksDe = (id) => {   // los del Centro y los que él puso, sin repetir
+    const n = (h) => `${h.meta && h.meta.m === '1x2' ? 'ml' : (h.meta || {}).m}|${(h.meta || {}).lado}|${(h.meta || {}).linea ?? ''}`, c = picksCentro(id), ya = new Set(c.map(n));
+    return [...c, ...CAMP.mias.filter((h) => h.juego === id && !ya.has(n(h)))];
+  };
   const NOM2 = /(Trail Blazers|Blue Jackets|Maple Leafs|Golden Knights|Red Wings|Red Sox|White Sox)$/;
   const nomCorto = (g, n) => {
     const a = apodo(g, n);
