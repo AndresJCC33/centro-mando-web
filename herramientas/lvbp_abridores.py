@@ -286,7 +286,7 @@ def main():
         print("Pedir señal del motor LVBP", f_, ":", pedir_senal(f_))
     traer_senal()
     # se guardan los últimos 120 días
-    corte = str(hoy - timedelta(days=120))
+    corte = str(hoy - timedelta(days=800))
     reg = {k: v for k, v in reg.items() if v.get("fecha", "") >= corte}
     if cambios:
         with open(ARCHIVO, "w", encoding="utf-8") as f:
