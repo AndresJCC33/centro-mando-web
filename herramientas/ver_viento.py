@@ -18,18 +18,24 @@ for x in g.itertuples():
     t = datetime.fromisoformat(f"{x.gameday}T{x.gametime}").replace(tzinfo=ZoneInfo("America/New_York")).astimezone(ZoneInfo("UTC"))
     filas.append((x.game_id, *C[x.stadium_id], t))
 print("SON juegos", len(filas))
-sal, lotes = {}, [filas[i:i + 50] for i in range(0, len(filas), 50)]
+sal, lotes = {}, [filas[i:i + 30] for i in range(0, len(filas), 30)]
 def pide(l):
     q = dict(latitude=",".join(str(f[1]) for f in l), longitude=",".join(str(f[2]) for f in l), start_date=",".join(f[3].date().isoformat() for f in l),
              end_date=",".join((f[3] + timedelta(hours=3)).date().isoformat() for f in l), hourly="wind_speed_10m,wind_gusts_10m,temperature_2m,precipitation", timezone="UTC")
-    for i in range(6):
-        r = R.get(API, params=q, timeout=90)
-        if r.status_code == 200:
-            return r.json()
-        time.sleep(20 if r.status_code == 429 else 4); ult = r.text[:160]
+    ult = ""
+    for i in range(4):
+        try:
+            r = R.get(API, params=q, timeout=30)
+            if r.status_code == 200:
+                return r.json()
+            ult = r.text[:160]; time.sleep(20 if r.status_code == 429 else 3)
+        except Exception as e:
+            ult = type(e).__name__; time.sleep(3)
     print("SON fallo", ult); return None
 t0 = time.time()
 for n, l in enumerate(lotes):
+    if time.time() - t0 > 690:
+        print("SON corto en", n, "de", len(lotes)); break
     d = pide(l)
     if d:
         d = d if isinstance(d, list) else [d]
@@ -40,6 +46,6 @@ for n, l in enumerate(lotes):
                 w = [h["wind_speed_10m"][j] for j in js]
                 if None not in w:
                     sal[f[0]] = [w[0], max(w), max(h["wind_gusts_10m"][j] or 0 for j in js), h["temperature_2m"][i], round(sum(h["precipitation"][j] or 0 for j in js), 1)]
-    time.sleep(max(0, (n + 1) * 6.2 - (time.time() - t0)))
+    time.sleep(max(0, (n + 1) * 3.4 - (time.time() - t0)))
 print("SON listos", len(sal), round(time.time() - t0), "s")
 print("CRU viento_%s_%d" % (modo, a), base64.b64encode(gzip.compress(json.dumps(sal).encode())).decode())
