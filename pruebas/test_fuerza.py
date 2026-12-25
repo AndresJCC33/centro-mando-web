@@ -29,6 +29,15 @@ class Fuerza(unittest.TestCase):
         b = Z.correr("NBA", {"1": L["1"]})[0].pron("A", "B")
         self.assertEqual(a, b)
 
+    def test_temporada_nueva(self):
+        """Tras el receso largo la ventaja se encoge y los juegos se cuentan de cero, sin tocar nada a mano."""
+        L = {str(i): fila(f"2026-11-{i + 1:02d}", "A", "B", -10.0) for i in range(8)}
+        a = Z.correr("NBA", L)[0]
+        L["9"] = fila("2027-10-20", "C", "D", -1.0)
+        b = Z.correr("NBA", L)[0]
+        self.assertLess(b.R["A"] - b.R["B"], 0.6 * (a.R["A"] - a.R["B"]))
+        self.assertEqual(b.n.get("A", 0), 0)
+
     def test_mover_llega_y_conserva_numeros(self):
         rng = np.random.default_rng(1)
         M = np.rint(rng.normal(2, 12, 200_000))

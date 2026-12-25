@@ -55,12 +55,19 @@ class Fuerza:
 
     def __init__(self, q, rv, arrastre, ini, h=0.0, signo=-1, base=None, paso=.004):
         self.q, self.rv, self.ini, self.h, self.signo, self.paso = q, rv, ini, h, signo, paso
-        self.R, self.S, self.n = {}, {}, {}
+        self.arrastre, self.R, self.S, self.n = arrastre, {}, {}, {}
         if base:
             self.h = base["h"]
-            mu = sum(v[0] for v in base["eq"].values()) / max(1, len(base["eq"])) if signo < 0 else 0.0
             for e, (r, s) in base["eq"].items():
-                self.R[e], self.S[e] = mu + (r - mu) * arrastre, min(s + ini * .35, ini)
+                self.R[e], self.S[e] = r, s
+            self.receso()
+
+    def receso(self):
+        """Temporada nueva: cada equipo vuelve en parte hacia la media, crece la duda y se cuentan los juegos de cero."""
+        mu = sum(self.R.values()) / max(1, len(self.R)) if self.signo < 0 else 0.0
+        for e in self.R:
+            self.R[e], self.S[e] = mu + (self.R[e] - mu) * self.arrastre, min(self.S[e] + self.ini * .35, self.ini)
+        self.n = {}
 
     def _prep(self, *eqs):
         for e in eqs:
@@ -110,7 +117,12 @@ def correr(dep, lineas, base=None, hasta=None):
         if hasta is None or d < hasta:
             m = (_lo(v[8]) if v[8] else None) if dep == "NHL" else (-v[6] if v[6] is not None and abs(v[6]) <= 65 else None)
             dias.setdefault(d, []).append((v[1], v[2], v[3], m, v[7] if v[7] and v[7] >= TOT_MIN[dep] else None))
+    ant = None
     for d in sorted(dias):
+        if ant and (datetime.fromisoformat(d) - datetime.fromisoformat(ant)).days > 75:   # empezó otra temporada
+            F.receso()
+            G.receso()
+        ant = d
         F.dia([(l, v, n, m) for l, v, n, m, _ in dias[d]])
         G.dia([(l, v, n, t) for l, v, n, _, t in dias[d]])
     return F, G
