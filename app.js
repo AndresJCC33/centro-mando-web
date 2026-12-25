@@ -1887,6 +1887,14 @@
     }
     return s.childElementCount ? s : null;
   };
+  // en la tarjeta del pick: si ya salió la alineación y quién falta
+  const lineaAli = (g) => {
+    const o = g && aliDe(g); if (!o) return null;
+    if (o.ojo) return el('p', 'pk-bajas', o.ojo[0]);
+    const of = LADOS.filter(([k]) => o[k] && o[k].est === 'oficial'); if (!of.length) return null;
+    const f = of.filter(([k]) => (o[k].falta || []).length).map(([k, q]) => `${nomCorto(g, g[q])} sin ${o[k].falta.join(', ')}`);
+    return el('p', f.length ? 'pk-bajas' : 'pk-mercado pos', f.length ? `Alineación oficial: ${f.join(' · ')}` : of.length === 2 ? 'Alineación oficial: salen los habituales' : 'Alineación oficial de ' + nomCorto(g, g[of[0][1]]));
+  };
   // fútbol: el once sale ~1 h antes; el teléfono lo pide directo a ESPN para no esperar la próxima corrida
   const onceFutbol = (g) => {
     if (g.deporte !== 'Fútbol' || !ALI || !VE) return;
@@ -4083,6 +4091,7 @@
       if (['dale', 'oro'].includes(x.cat)) marcaRef(c, jugableTB(x.casa, o, x.en_tb));
     }
     c.append(el('p', 'pk-espera', esperado(x.p)));
+    { const la = lineaAli(gx); if (la) c.append(la); }
     const shp = x.dk && x.dk.sharp;
     if (shp) c.append(el('p', 'an-dk-aviso ' + (shp.con ? 'con' : 'contra'), `${shp.con ? '🔎 Dinero fuerte en DraftKings con este lado' : '⚠️ Dinero fuerte en DraftKings con el otro lado'}: ${MER_DK[shp.mer]} ${selDK(shp.sel)}, ${shp.dinero} % del dinero con ${shp.boletos} % de los boletos.`));
     const pq = x.por_que || [];
@@ -4109,6 +4118,7 @@
     const bg = g.bajas_graves || {};
     const lb = [...(bg.l || []).map((t) => `${g.local}: ${t}`), ...(bg.v || []).map((t) => `${g.visita}: ${t}`)];
     if (lb.length) c.append(el('p', 'pk-bajas', `Bajas: ${lb.slice(0, 2).join(' · ')}`));
+    { const la = lineaAli(g); if (la) c.append(la); }
     const mk = mercadoDe(g.local, g.visita);
     const cm = mercadoConPick(g, mk);
     if (cm) c.append(el('p', 'pk-mercado ' + (cm === 'a favor' ? 'pos' : 'neg'), cm === 'a favor'
