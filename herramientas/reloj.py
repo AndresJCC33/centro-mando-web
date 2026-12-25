@@ -505,13 +505,15 @@ h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:
 .vd{font-size:11.5px;font-weight:600;color:#cfd3da;padding-top:4px}.vd:empty,.vt:empty{display:none}.vd b{color:#ff7a70}
 .vp{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #2c3039;margin-top:6px;padding-top:5px;font-size:12px;font-weight:700}.vp b{white-space:nowrap;color:#cfd3da}.vp.si b{color:#4ade80}.vp.no b{color:#f87171}
 .vt{margin-top:5px;border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}.vt th:first-child{width:40%}.vt td,.vt th{border-top:1px solid #262b34;padding:3px 0;text-align:center}.vt th{border:0;color:#a3a9b4;font-size:10.5px;font-weight:500;text-align:center}.vt td:first-child{text-align:left;font-weight:700}.vt td:last-child{font-weight:800}
-.px{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#15181e;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:12px;font-weight:700}.px small{text-align:right;white-space:nowrap}.vh{text-align:center}
+.px{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#15181e;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:12px;font-weight:700}.px small{text-align:right;white-space:nowrap}.vh{text-align:center}.cv{background:#3a2a12;color:#ffc861;border-radius:10px;padding:6px 8px;margin:4px 0 6px;font-size:12px;font-weight:700;text-align:center}
 @media(min-width:200px){nav.n4_ label{font-size:12.5px}.m{height:74px}.g{width:44px;height:44px}.fi label{height:43px}.fi .ic{width:24px;height:24px}}"""
 
 # El único programa de la página: recuerda pestaña y liga mientras está abierta, trae el marcador de lo que ya empezó (ESPN, y
 # statsapi.mlb.com para la LVBP; unos 3 KB por juego, cada 20 segundos en «En vivo» y en la ficha, cada minuto en lo demás, solo de las
-# tarjetas a la vista; con más de 24 en curso, primero las que se ven en la pantalla y las demás por turnos) y vuelve a cargar si pasaron más de 15 minutos dormida.
-JS = """(function(){var D=document,T0=Date.now(),B='https://site.api.espn.com/apis/site/v2/sports/',M='https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk=',Z=D.querySelector('.s4'),tic=0,U={};
+# tarjetas a la vista; con más de 24 en curso, primero las que se ven en la pantalla y las demás por turnos) y, si la página tiene
+# más de 15 minutos de HECHA (no de abierta: el reloj guarda copias viejas, 25-dic), pregunta a r/v.txt si hay otra más nueva y la abre.
+# El número de «En vivo» solo cuenta juegos que el marcador confirma.
+JS = """(function(){var D=document,B='https://site.api.espn.com/apis/site/v2/sports/',M='https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk=',Z=D.querySelector('.s4'),tic=0,U={},G=+D.documentElement.dataset.g||0,TV=0;
 function L(k){try{return sessionStorage.getItem(k)}catch(e){}}function S(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 function A(x,s){return[].slice.call((x||D).querySelectorAll(s))}function vx(n,si){if(n)n.classList.toggle('vx',si)}
 ['p','f','t'].forEach(function(k){var e=L(k)&&D.getElementById(L(k));if(e&&e.name==k)e.checked=true});
@@ -534,7 +536,7 @@ if(m=='hcp')return(l-v+x)*(s=='l'?1:-1);if(m=='tot')return(l+v-x)*(s=='o'?1:-1);
 function como(n,l,v,f,ok){var g=va(n,l,v);if(g===null||f&&!ok)return'';if(f)return g>0?'ganado':g<0?'perdido':'nulo';return n.dataset.m=='tot'?'van '+(l+v):g>0?'va ganando':g<0?'va perdiendo':'empatado'}
 function pc(x){return Math.round(x*100)+'\u00a0%'}
 function pinta(n,o){var z=Z&&Z.contains(n),i=!!n.dataset.i,l=i?o.a:o.h,v=i?o.h:o.a;if(o.st=='pre'&&z)vx(n,true);if(!o.st||o.st=='pre'||isNaN(l)||isNaN(v))return;
-var f=o.st=='post',ok=f&&o.ok;n.fin=f;n.classList.toggle('vv',!f);vx(n,false);n.querySelector('.t').textContent=f?(ok?'Final':'Suspendido'):o.x;
+var f=o.st=='post',ok=f&&o.ok;n.fin=f;n.si=!f;n.classList.toggle('vv',!f);vx(n,false);n.querySelector('.t').textContent=f?(ok?'Final':'Suspendido'):o.x;
 if(n.classList.contains('j')){var q=n.querySelectorAll('.q b');q[0].textContent=l;q[1].textContent=v;if(ok&&l!=v)n.querySelector('.m').classList.add(l>v?'gl':'gv');debajo(n,o,i,l,v,f,ok)}
 else{var g=va(n,l,v),r=como(n,l,v,f,ok);n.querySelector('.rs').textContent=l+' \u2013 '+v+'\\n'+r;if(ok&&g<0)n.classList.add('p');n.classList.add('vv')}
 if(z&&f&&!n.closest('.vf')){var w=D.createElement('div');w.dataset.l=n.closest('.bl').dataset.l;w.appendChild(n);Z.querySelector('.vf').appendChild(w)}}
@@ -543,8 +545,15 @@ if(b){vx(b,f);if(o.ph!=null){var p=i?o.pa:o.ph,q=i?o.ph:o.pa,c=b.children;c[0].t
 d.textContent=f?'':o.nt||(o.dn?(o.b?'Bal\u00f3n '+N[(o.b=='h')==i?1:0]+', ':'')+o.dn:'');if(!f&&o.rz&&o.dn){var r=D.createElement('b');r.textContent=' \u00b7 zona roja';d.appendChild(r)}
 if(t&&o.ls.length){t.textContent='';[['',0],[N[0],i?2:1],[N[1],i?1:2]].forEach(function(x,k){var R=t.insertRow(),K=function(y){var e=D.createElement(k?'td':'th');e.textContent=y==null?'\u2013':y;R.appendChild(e)};K(x[0]);o.ls.forEach(function(y){K(y[x[1]])});K(k?k==1?l:v:o.nt==null?'T':'C')})}
 A(E,'.vp').forEach(function(x){var g=va(x,l,v);x.lastChild.textContent=como(x,l,v,f,ok);var c=f||x.dataset.m!='tot'?0:x.dataset.s=='o'?1:-1;x.classList.toggle('si',g>0&&c>=0);x.classList.toggle('no',g<0&&c<=0)})}
-function cuenta(){if(!Z)return;var F=D.querySelector('.i[name=f]:checked').id.slice(2),n=0,m=0,G={},ter=[],a=Date.now()/1e3;
-A(Z,'.bl').forEach(function(b){var k=A(b,'.lv:not(.vx)').length,c=b.dataset.l;vx(b,!k);n+=k;if(k)G[c]=(G[c]||0)+k;if(F=='todas'||F==c)m+=k});
+function edad(){return G?Date.now()/1e3-G:0}
+function nuevo(){if(edad()<900||D.hidden||Date.now()-TV<6e4)return;TV=Date.now();var p=location.pathname;
+fetch(p.replace(/\\/(r|reloj)\\/.*$/,'/r/v.txt')+'?'+TV,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){t=+t;var n=(L('n')||'').split(' ');
+if(t>G+60&&!(n[0]==t&&TV-n[1]<3e5)){S('n',t+' '+TV);S('y',p+' '+scrollY);var u=p+'?'+t;if(p.indexOf('/j/')<0)location.replace(u+location.hash);else fetch(u,{cache:'no-store'}).then(function(r){location.replace(r.ok?u+location.hash:p.replace(/\\/(r|reloj)\\/.*$/,'/r/?'+t))})}else copia(5400)}).catch(function(){copia(2700)})}
+function copia(s){var e=D.querySelector('.cv');if(edad()<s){if(e)e.remove();return}if(e)return;var d=new Date(G*1e3),h=new Date();e=D.createElement('p');e.className='cv';
+e.textContent='Datos de '+(d.toDateString()==h.toDateString()?'las ':d.toDateString()==new Date(h-864e5).toDateString()?'ayer, ':d.getDate()+'/'+(d.getMonth()+1)+', ')+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+(d.getHours()<12?' am':' pm');
+e.onclick=function(){location.replace(location.pathname+'?'+Date.now()+location.hash)};var m=D.querySelector('main');m.insertBefore(e,m.firstChild)}
+function cuenta(){if(!Z)return;var F=D.querySelector('.i[name=f]:checked').id.slice(2),n=0,m=0,G={},ter=[],a=Date.now()/1e3,vj=edad()>2400;
+A(Z,'.bl').forEach(function(b){if(vj)A(b,'.lv:not(.vx)').forEach(function(x){if(!x.si)vx(x,true)});var q=A(b,'.lv:not(.vx)'),k=q.filter(function(x){return x.si}).length,c=b.dataset.l;vx(b,!q.length);n+=k;if(k)G[c]=(G[c]||0)+k;if(F=='todas'||F==c)m+=q.length});
 A(Z,'.vf>div').forEach(function(d){ter.push(d.dataset.l)});var h=Z.querySelector('.vf h2');vx(h,!ter.length);h.dataset.l=ter.join(' ');
 A(Z,'.fi label').forEach(function(x){var c=x.htmlFor.slice(2),s=x.querySelector('small');if(s){s.textContent=G[c]||'';x.classList.toggle('ce',!G[c])}});
 vx(Z.querySelector('.fi'),F=='todas'&&Object.keys(G).length<2);vx(Z.querySelector('.vm'),m>0);vx(Z.querySelector('.vh'),!m);A(Z,'.px').forEach(function(x){vx(x,x.dataset.t<a)});D.querySelector('.vn').textContent=n||''}
@@ -552,8 +561,9 @@ function vivo(){if(D.hidden)return;var a=Date.now()/1e3,E={};A(D,'[data-e]').for
 var K=Object.keys(E),H=innerHeight,W={};K.forEach(function(e){W[e]=(U[e]||0)-(E[e].some(function(n){var r=n.offsetParent&&n.getBoundingClientRect();return r&&r.bottom>-H&&r.top<2*H})?1e13:0)});
 K.sort(function(x,y){return W[x]-W[y]}).slice(0,tic?24:90).forEach(function(e){U[e]=Date.now();var b=e.slice(0,4)=='mlb/';fetch(b?M+e.slice(4):B+e).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var o=b?mlb(j):espn(j,e);E[e].forEach(function(n){n.ya=1;pinta(n,o)});cuenta();
 var h=Z&&Z.querySelector('.vh'),d=new Date();if(h)h.textContent=D.querySelector('.vn').textContent?'Marcador de las '+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2):''}).catch(function(){})})}
-D.addEventListener('visibilitychange',function(){if(!D.hidden){if(Date.now()-T0>9e5)location.reload();else vivo()}});cuenta();vivo();
-setInterval(function(){tic++;var p=D.getElementById('p4');if(tic%3==0||!Z||p&&p.checked)vivo()},2e4)})()"""
+D.addEventListener('visibilitychange',function(){if(!D.hidden){vivo();nuevo()}});['pageshow','focus','touchstart'].forEach(function(x){addEventListener(x,nuevo,{passive:true})});
+var y=(L('y')||'').split(' ');if(y[1]>0&&y[0]==location.pathname)setTimeout(function(){scrollTo(0,+y[1])},60);S('y','');cuenta();vivo();nuevo();
+setInterval(function(){tic++;nuevo();var p=D.getElementById('p4');if(tic%3==0||!Z||p&&p.checked)vivo()},2e4)})()"""
 
 
 def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=None, FI=()):
@@ -649,14 +659,15 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
                    f'#f-{c}:checked~main .so[data-l~={c}]{{display:block}}#f-{c}:checked~main h3.so[data-l~={c}],#f-{c}:checked~main .v[data-l~={c}]{{display:flex}}#f-{c}:checked~main .gr[data-l~={c}]>.j{{display:block}}')
     est.append("#f-todas:checked~main [for=f-todas]{border-color:#ff6b2c;background:#33251d}")
     pest = 1 if np else 2
-    h = ['<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    h = [f'<!DOCTYPE html><html lang="es" data-g="{int(ahora.timestamp())}"><head>'
+         '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
          '<meta name="disabled-adaptations" content="watch"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>Centro</title>'
          '<link rel="apple-touch-icon" href="../iconos/icono-180.png">', f"<style>{CSS}\n{''.join(est)}</style></head><body>",
          '<input class="i" type="radio" name="f" id="f-todas" autocomplete="off" checked>',
          *(f'<input class="i" type="radio" name="f" id="f-{CL(k)}" autocomplete="off">' for k in ks),
          "<main>"]
     h += [f'<input class="i" type="radio" name="p" id="p{i}" autocomplete="off"{" checked" if i == pest else ""}>' for i in (1, 4, 2, 3)]
-    h.append(f'<nav class="n4_"><label for="p1">Picks{" " + str(sum(np.values())) if np else ""}</label><label for="p4">En vivo<b class="vn">{len(envivo) or ""}</b></label><label for="p2">Juegos</label><label for="p3">Ayer</label></nav>')
+    h.append(f'<nav class="n4_"><label for="p1">Picks{" " + str(sum(np.values())) if np else ""}</label><label for="p4">En vivo<b class="vn"></b></label><label for="p2">Juegos</label><label for="p3">Ayer</label></nav>')
     h.append(f'<section class="s1">{chips(ks, np, LG, {g["deporte"] for g, _ in din})}{"".join(a)}</section><section class="s4">{s4}</section><section class="s2">{chips(ks, nj, LG)}{"".join(b)}</section>'
              f'<section class="s3">{chips(ks, ny, LG)}{hy}</section>')
     return "".join(h) + f"<footer>Centro de Mando<small>Actualizado {_h(ahora)}</small></footer></main><script>{JS}</script></body></html>\n"
@@ -689,7 +700,7 @@ def correr(ahora=None):
         print("marcador en vivo:", type(e).__name__, e)
     css = CSS + J.CSS
     V = J.version(css, JS)
-    FI = J.escribir(fs, V, _h(ahora))
+    FI = J.escribir(fs, V, _h(ahora), int(ahora.timestamp()))
     for n, t in (("v.css", css), ("v.js", JS + "\n")):
         with open(os.path.join(RAIZ, "reloj", n), "w", encoding="utf-8") as f:
             f.write(t)
@@ -698,6 +709,8 @@ def correr(ahora=None):
         os.makedirs(os.path.dirname(s), exist_ok=True)
         with open(s, "w", encoding="utf-8") as f:
             f.write(t)
+    with open(os.path.join(RAIZ, "r", "v.txt"), "w", encoding="utf-8") as f:   # la hora de la última página: el reloj la pregunta para no quedarse con una copia
+        f.write(str(int(ahora.timestamp())))
     print(f"reloj: {len(t.encode()) / 1024:.1f} KB")
 
 

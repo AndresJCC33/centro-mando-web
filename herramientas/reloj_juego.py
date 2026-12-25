@@ -673,7 +673,7 @@ class Ficha:
         return r
 
     # ------------------------------------------------------------ la página
-    def html(self, V, hora):
+    def html(self, V, hora, hecha=0):
         g = self.g
         un = {"NHL": "Goles", "Fútbol": "Goles", "LVBP": "Carreras"}.get(g["deporte"], "Puntos")
         ps = [(k, n, c) for k, n, c in (("res", "Resumen", self.resumen()), ("mer", "Mercado", self.mercado()), ("gol", un, self.puntos()), ("for", "Forma", self.forma()),
@@ -689,7 +689,7 @@ class Ficha:
             c = R.cartel(g, self.LG, self.COL, R.hora(g), (pc(P["l"]), pc(P["v"])))
         d = R.vivo(g, self.EV) if not self.res else ""
         ev = f'<div class="ve{"" if self.estado == "vivo" else " vx"}">{R.en_curso(g, self.PD, True)}</div>' if d else ""
-        h = (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="disabled-adaptations" content="watch">'
+        h = (f'<!DOCTYPE html><html lang="es"{"" if self.res else f' data-g="{hecha}"'}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="disabled-adaptations" content="watch">'
              f'<meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>{esc(self.L)} – {esc(self.V)}</title><link rel="stylesheet" href="../v.css?v={V}"></head>'
              f'<body class="f_" style="--l:{self.cl};--v:{self.cv};--l0:{self.cl};--v0:{self.cv}">')
         h += "".join(f'<input class="i" type="radio" name="t" id="t-{k}" autocomplete="off"{" checked" if i == 0 else ""}>' for i, (k, _, _) in enumerate(ps))
@@ -752,14 +752,14 @@ def version(css, js):
     return hashlib.md5((css + js).encode()).hexdigest()[:8]
 
 
-def escribir(fichas, V, hora):
+def escribir(fichas, V, hora, hecha=0):
     """Escribe las fichas y borra las que ya no se enlazan."""
     os.makedirs(CARPETA, exist_ok=True)
     hechas, mal, n = set(), [], 0
     for f in fichas:
         a = ficha(f.g["id"]) + ".html"
         try:
-            t = f.html(V, hora)
+            t = f.html(V, hora, hecha)
         except Exception as e:   # un dato raro en un juego no puede dejar sin página a los demás
             mal.append(f'{f.g["id"]}: {type(e).__name__} {e}')
             continue
