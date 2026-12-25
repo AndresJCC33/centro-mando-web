@@ -2715,6 +2715,7 @@
       .filter((g) => diaDe(g) === ayerDia() && (dep === 'Todos' || g.deporte === dep));
     CUENTAS.analisis = [...CUENTAS.analisis.filter((x) => x.dia !== ayerDia()), ...deAyerF.map((g) => ({ dia: ayerDia(), liga: g.liga, foto: 1 }))];
     if (fDia === 'ayer') { pintarAyer(caja); return; }
+    if (fDia === 'vivo') { pintarEnVivo(caja); return; }
     $('#an-nota').textContent = actTxt(JA.generado);
     if (dep === 'MLB') { fueraDeTemporada(caja); return; }
     if (!delDep.length) {
@@ -4606,7 +4607,7 @@
 
   // ---------------------------------------------------------------- Filtro de día y liga (barra fija bajo las pestañas)
   // Un solo filtro para Picks, Análisis, Mercado, Bajas y Precios: se elige una vez y vale en todas.
-  let fDia = 'hoy';          // ayer (solo en Análisis) | hoy | manana | todos
+  let fDia = 'hoy';          // ayer y vivo (solo en Análisis) | hoy | manana | todos
   let fDiaTocado = false;    // mientras no se toque, el día sigue a la cabecera: hoy, o mañana si hoy ya no queda pick
   let fLiga = '';            // '' = todas
   const FILTRABLES = new Set(['picks', 'analisis', 'mercado', 'bajas', 'precios']);
@@ -4616,7 +4617,7 @@
   const diaDe = (x) => (x.sin_hora || /^\d{4}-\d{2}-\d{2}$/.test(String(x.inicio)) ? String(x.inicio).slice(0, 10) : diaCcs(x.inicio));
   const diaSel = () => (fDia === 'hoy' ? hoy() : fDia === 'manana' ? mananaDia() : fDia === 'ayer' ? ayerDia() : '');
   // 21-dic: después de medianoche, «Hoy» sigue mostrando los juegos de ayer que están en juego
-  const pasaDia = (x) => fDia === 'todos' || diaDe(x) === diaSel() || (fDia === 'hoy' && x.en_juego && diaDe(x) < hoy() && !finalAH(x));
+  const pasaDia = (x) => fDia === 'vivo' ? enCurso(x) : fDia === 'todos' || diaDe(x) === diaSel() || (fDia === 'hoy' && x.en_juego && diaDe(x) < hoy() && !finalAH(x));
   const pasaLiga = (liga) => !fLiga || liga === fLiga;
   const pasaF = (x, liga = x.liga) => pasaDia(x) && pasaLiga(liga);
   const anotar = (tab, xs, ligaDe = (x) => x.liga) => { CUENTAS[tab] = xs.map((x) => ({ dia: diaDe(x), liga: ligaDe(x) })); };
@@ -4624,7 +4625,7 @@
   const paisDe = (l) => (l.includes(' · ') ? l.split(' · ')[0] : EEUU.has(l) ? 'Estados Unidos' : l === 'LVBP' ? 'Venezuela'
     : /Champions|Europa League|Conference/.test(l) ? 'Europa (UEFA)' : l);
   const ligaCorta = (l) => (l.includes(' · ') ? l.split(' · ').slice(1).join(' · ') : l);
-  const conFiltro = () => `${fDia === 'todos' ? '' : fDia === 'hoy' ? ' para hoy' : fDia === 'ayer' ? ' de ayer' : ' para mañana'}${fLiga ? ` en ${fLiga}` : ''}`;
+  const conFiltro = () => `${fDia === 'todos' ? '' : fDia === 'hoy' ? ' para hoy' : fDia === 'ayer' ? ' de ayer' : fDia === 'vivo' ? ' en vivo' : ' para mañana'}${fLiga ? ` en ${fLiga}` : ''}`;
   // el día que se muestra si nadie lo ha elegido: el mismo de la cabecera
   const diaAuto = () => {
     const { dale, bata, verdes } = picksVivos();
@@ -4676,6 +4677,47 @@
     }
     cont.append(p);
   };
+  // 24-dic (Andrés): «En vivo» al lado de «Todos»: los juegos en curso (y los que acaban de terminar), con el deporte y la liga elegidos
+  const enVivoF = () => juegosEnCurso().filter((g) => (dep === 'Todos' || g.deporte === dep) && pasaLiga(g.liga) && (VIVO[g.id] || {}).estado !== 'pre');
+  const pintarMas = (d) => {   // debajo de cada equipo: quién gana ahora, el balón y cómo va el pick
+    const c = d.querySelector('.viv-mas'), x = VIVO[d.dataset.id], g = c && JA.juegos.find((q) => q.id === d.dataset.id);
+    if (!g || !x) return;
+    c.replaceChildren();
+    if (x.wp && !x.fin) {
+      const p = el('span', 'viv-ah'), b = el('i'), [cl, cv] = coloresDe(g);
+      b.style.background = `linear-gradient(90deg, ${cl} ${100 * x.wp[0]}%, ${cv} ${100 * x.wp[0]}%)`;
+      p.append(el('span', '', 'Ahora'), el('b', '', pct0(x.wp[0])), b, el('b', '', pct0(x.wp[1]))); c.append(p);
+    }
+    const t = x.fin ? '' : x.sit || (x.down && x.corto !== 'Descanso' ? `${x.bal ? `Balón ${nomCorto(g, x.bal === 'l' ? g.local : g.visita)}, ` : ''}${x.down[0]}.º y ${x.gol ? 'gol' : x.down[1]}` : '');
+    if (t) { const p = el('span', 'viv-sit', t); if (x.roja) p.append(el('b', '', ' · zona roja')); c.append(p); }
+    for (const h of picksDe(g.id)) c.append(lineaPick(h, x));
+  };
+  const horaVivo = () => { const t = Math.max(0, ...enVivoF().map((g) => (VIVO[g.id] || {}).t || 0)); return t ? `Marcador de las ${new Date(t).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: 'America/Caracas' })}` : ''; };
+  const pintarEnVivo = (caja) => {
+    const xs = enVivoF();
+    $('#an-nota').textContent = horaVivo();
+    if (!xs.length) {
+      const v = el('div', 'vacio f-vacio'); v.append(el('span', '', `Nada en vivo ahora${dep === 'Todos' ? '' : ` de ${dep}`}${fLiga ? ` en ${ligaCorta(fLiga)}` : ''}.`));
+      const pr = JA.juegos.filter((g) => !g.sin_hora && !yaEmpezoG(g) && (dep === 'Todos' || g.deporte === dep) && pasaLiga(g.liga)).sort((a, b) => new Date(a.inicio) - new Date(b.inicio))[0];
+      caja.append(v);
+      if (pr) { const b = el('button', 'f-btn', 'Ver el próximo juego'); b.type = 'button'; b.addEventListener('click', () => abrirJuego(pr.id)); v.append(b); v.append(el('span', 'viv-prox', `${nomCorto(pr, pr.local)} – ${nomCorto(pr, pr.visita)}, ${diaDe(pr) === hoy() ? horaAli(pr.inicio) : diaDe(pr) === mananaDia() ? `mañana ${horaAli(pr.inicio)}` : hora_(pr.inicio)}`)); }
+      return;
+    }
+    const grupo = (ys, cab) => {
+      const s = el('section', 'an-grupo'), k = el('div', 'an-cols'); if (cab) s.append(cab);
+      k.append(el('span', '', 'Marcador'), el('span', '', 'Antes')); s.append(k);
+      for (const g of ys) { const d = filaJuego(g); d.firstElementChild.append(el('span', 'viv-mas')); seguro(ponVivo, d); seguro(pintarMas, d); s.append(d); }
+      caja.append(s);
+    };
+    const van = xs.filter((g) => !(VIVO[g.id] || {}).fin), fin = xs.filter((g) => (VIVO[g.id] || {}).fin), con = (g) => !!picksDe(g.id).length, ligas = new Map();
+    for (const g of van) { if (!ligas.has(g.liga)) ligas.set(g.liga, []); ligas.get(g.liga).push(g); }
+    for (const [liga, ys] of [...ligas].sort((a, b) => b[1].some(con) - a[1].some(con) || a[0].localeCompare(b[0], 'es'))) {
+      const cab = el('h3', 'an-grupo-cab'), w = marcaLiga(liga); w.classList.add('cab-agua');
+      cab.append(w, marcaLiga(liga), el('span', '', liga), el('span', 'an-n', String(ys.length)));
+      grupo(ys.sort((a, b) => con(b) - con(a)), cab);
+    }
+    if (fin.length) { const h = el('h2', 'an-dia'); h.append(el('span', '', 'Recién terminados')); caja.append(h); grupo(fin); }
+  };
   const pintarFiltros = () => {
     const bar = $('#filtros');
     if (!bar) return;
@@ -4685,17 +4727,18 @@
     const n = (d) => xs.filter((x) => (d ? x.dia === d : !x.foto) && pasaLiga(x.liga)).length;
     const seg = $('#f-dia');
     seg.replaceChildren();
-    for (const [v, t, d] of [...(tabActual === 'analisis' ? [['ayer', 'Ayer', ayerDia()]] : []), ['hoy', 'Hoy', hoy()], ['manana', 'Mañana', mananaDia()], ['todos', 'Todos', '']]) {
-      const b = el('button', '');
+    for (const [v, t, d] of [...(tabActual === 'analisis' ? [['ayer', 'Ayer', ayerDia()]] : []), ['hoy', 'Hoy', hoy()], ['manana', 'Mañana', mananaDia()], ['todos', 'Todos', ''], ...(tabActual === 'analisis' ? [['vivo', 'En vivo', null]] : [])]) {
+      const b = el('button', d === null ? 'f-vivo' : '');
       b.type = 'button';
-      b.append(el('span', '', t), el('span', 'f-n', String(n(d))));
+      const k = d === null ? enVivoF().filter((g) => !(VIVO[g.id] || {}).fin).length : n(d);
+      if (d === null) { if (k) b.append(el('i', 'viv-punto')); b.append(el('span', '', t)); if (k) b.append(el('span', 'f-n', String(k))); } else b.append(el('span', '', t), el('span', 'f-n', String(k)));
       b.setAttribute('aria-pressed', String(fDia === v));
-      b.setAttribute('aria-label', `${t}: ${n(d)}`);
+      b.setAttribute('aria-label', `${t}: ${k}`);
       b.addEventListener('click', () => { if (fDia !== v) elegirDia(v); else fDiaTocado = true; });
       seg.append(b);
     }
     const sel = $('#f-liga');
-    const delDia = xs.filter((x) => (fDia === 'todos' ? !x.foto : x.dia === diaSel()));
+    const delDia = fDia === 'vivo' ? juegosEnCurso().filter((g) => (dep === 'Todos' || g.deporte === dep) && (VIVO[g.id] || {}).estado !== 'pre') : xs.filter((x) => (fDia === 'todos' ? !x.foto : x.dia === diaSel()));
     const cuenta = new Map();
     for (const x of delDia) cuenta.set(x.liga, (cuenta.get(x.liga) || 0) + 1);
     if (fLiga && !cuenta.has(fLiga)) cuenta.set(fLiga, 0);   // la elegida queda a la vista aunque aquí no tenga nada
@@ -4743,7 +4786,8 @@
     if (!PESTANAS.includes(tab) || !tabVisible(tab)) tab = 'picks';
     tabActual = tab;
     if (tab === 'posiciones') seguro(pintarTablas);
-    if (fDia === 'ayer' && tab !== 'analisis' && FILTRABLES.has(tab)) { fDia = 'hoy'; repintarFiltrables(); }   // «Ayer» solo existe en Análisis
+    if (JA) seguro(pintarFranja);
+    if (['ayer', 'vivo'].includes(fDia) && tab !== 'analisis' && FILTRABLES.has(tab)) { fDia = 'hoy'; repintarFiltrables(); }   // «Ayer» y «En vivo» solo existen en Análisis
     document.querySelectorAll('main > section[data-tab]').forEach((s) => s.classList.toggle('fuera', s.dataset.tab !== tab));
     document.querySelectorAll('.pestanas button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     if (location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab);
@@ -4945,6 +4989,11 @@
     const [n, m] = r.liga === 'mens-college-basketball' ? [2, 20] : [4, 12];
     return s.period > n ? null : ((s.period - 1) * m + m - (s.clock || 0) / 60) / (n * m);
   };
+  const wpDe = (q, r, s) => {   // probabilidad de ganar ahora según ESPN: [local, visita]
+    const p = (q.lastPlay || {}).probability;
+    if (!p || p.homeWinPercentage == null || s.type.state !== 'in') return null;
+    return r.inv ? [p.awayWinPercentage, p.homeWinPercentage] : [p.homeWinPercentage, p.awayWinPercentage];
+  };
   const leerMarcador = (r) => (r.ruta === 'mlb'
     ? fetch(`https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore`).then((x) => x.json()).then((j) => {
       const g = j.dates[0].games[0], q = g.linescore || {}, e = g.status.abstractGameState, t = q.teams || {};
@@ -4962,7 +5011,7 @@
       const n = Math.max((L.linescores || []).length, (V.linescores || []).length);
       const [corto, largo] = relojVivo(s, r);
       const q = c.situation || {}, bal = q.possession ? (String(L.id) === String(q.possession) ? 'l' : String(V.id) === String(q.possession) ? 'v' : '') : '';
-      return { estado: s.type.state, susp: s.type.state === 'post' && !s.type.completed, l: +L.score || 0, v: +V.score || 0, corto, largo, bal, down: q.down > 0 ? [q.down, q.distance] : null, roja: !!q.isRedZone, frac: fracJugada(s, r),
+      return { estado: s.type.state, susp: s.type.state === 'post' && !s.type.completed, l: +L.score || 0, v: +V.score || 0, corto, largo, bal, down: q.down > 0 ? [q.down, q.distance] : null, roja: !!q.isRedZone, frac: fracJugada(s, r), gol: /goal/i.test(q.shortDownDistanceText || ''), wp: wpDe(q, r, s),
         ls: Array.from({ length: n }, (_, i) => [L, V].map((x) => ((x.linescores || [])[i] || {}).value)), idL: String(L.id) };
     }));
   // cómo va una apuesta con el marcador de ahora: > 0 va ganando, < 0 va perdiendo
@@ -4998,7 +5047,7 @@
     const c = $('#vivo');
     if (!c) return;
     const xs = juegosEnCurso().filter((g) => (dep === 'Todos' || g.deporte === dep) && pasaLiga(g.liga) && VIVO[g.id] && VIVO[g.id].estado !== 'pre');
-    c.hidden = !xs.length;
+    c.hidden = !xs.length || (fDia === 'vivo' && tabActual === 'analisis');   // en «En vivo» ya está la lista
     const cx = (c.querySelector('.viv-fila') || {}).scrollLeft || 0;
     c.replaceChildren();
     if (!xs.length) return;
@@ -5240,14 +5289,36 @@
       VIVO[g.id] = x;
     }).catch(() => {}))).then(() => {
       seguro(pintarFranja);
+      // si uno arrancó o terminó, cambian la lista de «En vivo» y su número
+      const fm = xs.map((g) => `${g.id}${(VIVO[g.id] || {}).estado}`).join();
+      if (fm !== tocVivo.fm) { tocVivo.fm = fm; seguro(pintarFiltros); if (fDia === 'vivo' && !document.querySelector('#an-juegos .an-juego[open]')) seguro(pintarAnalisis); }
       for (const d of document.querySelectorAll('.an-juego[data-id], .cartel[data-viv]')) seguro(ponVivo, d);
+      if (fDia === 'vivo') { $('#an-nota').textContent = horaVivo(); for (const d of document.querySelectorAll('#an-juegos .an-juego')) seguro(pintarMas, d); }
       for (const c of document.querySelectorAll('.viv-panel')) { const g = JA.juegos.find((q) => q.id === c.dataset.viv); if (g && c.offsetParent) seguro(pintarDetalle, c, g); }
       detallesVivo();
     });
   };
   // la página recuerda cuándo cargó: si vuelve de estar dormida más de 15 min, se recarga; si sigue abierta y hay cuotas nuevas, avisa
   const cargada = Date.now();
+  // 24-dic: Andrés siguió viendo la versión anterior porque la app se quedó abierta. Si index.html ya pide otro app.js, al volver a la
+  // página se recarga sola; si la está usando, sale el botón. Una sola recarga por versión.
+  const miVersion = ((document.querySelector('script[src*="app.js"]') || {}).src || '').split('v=')[1] || '';
+  let verT = 0;
+  const revisarVersion = (volvio) => {
+    if (document.hidden || !miVersion || Date.now() - verT < 45e3) return;
+    verT = Date.now();
+    fetch(`index.html?t=${verT}`, { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => {
+      const v = (t.match(/app\.js\?v=(\w+)/) || [])[1];
+      if (!v || v === miVersion) return;
+      let ya = ''; try { ya = sessionStorage.getItem('version'); } catch (e) { /* sin memoria */ }
+      if (volvio && ya !== v) { try { sessionStorage.setItem('version', v); } catch (e) { return; } location.reload(); return; }
+      let b = $('#hay-nuevo');
+      if (!b) { b = el('button', 'hay-nuevo'); b.id = 'hay-nuevo'; b.type = 'button'; b.addEventListener('click', () => location.reload()); document.body.append(b); }
+      b.textContent = 'Hay una versión nueva · Actualizar';
+    }).catch(() => {});
+  };
   const revisarNuevo = () => {
+    revisarVersion(false);
     if (document.hidden || !VE) return;
     leerJSON('datos/vivo_enlaces.json').then((d) => {
       if (!d || !d.juegos) return;
@@ -5262,7 +5333,7 @@
     leerJSON('datos/vivo_enlaces.json').then((d) => { VE = d; tocVivo(true); }).catch(() => {});
     setInterval(tocVivo, 5000);
     setInterval(revisarNuevo, 5 * 60e3);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Date.now() - cargada > 15 * 60e3) location.reload(); else tocVivo(true); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Date.now() - cargada > 15 * 60e3) location.reload(); else { tocVivo(true); revisarVersion(true); } });
   };
 
   const leer = leerJSON;

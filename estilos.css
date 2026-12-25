@@ -1569,3 +1569,13 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .tb-ligas { display: flex; gap: 0.45rem; overflow-x: auto; margin: 0 calc(-1 * var(--lado, 1rem)) 0.8rem; padding: 0.2rem var(--lado, 1rem); scrollbar-width: none; } .tb-ligas::-webkit-scrollbar { display: none; }
 .tb-ligas button { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0.3rem 0.85rem 0.3rem 0.6rem; border: 1px solid #2c3039; border-radius: 99px; background: #15181e; color: #d5d9e0; font: 650 0.88rem/1 var(--f); white-space: nowrap; } .tb-ligas button[aria-pressed="true"] { background: #f3f4f6; border-color: #f3f4f6; color: #0d0f13; }
 .tb-pos h2 { margin: 0; font-size: 1.25rem; } .tb-pos .pos-t { font-size: 0.93rem; } .tb-pos .pos-t th { font-size: 0.78rem; } .tb-pos .pos-t td { padding-block: 0.55rem; } .tb-pos .pos-t .mini-esc { width: 1.4rem; height: 1.4rem; vertical-align: -0.32em; } .tb-pos .pos-grupo { font-size: 0.95rem; color: var(--tinta); margin-top: 0.9rem; }
+
+/* Análisis › «En vivo», al lado de «Todos» */
+#f-dia .f-vivo { white-space: nowrap; align-items: center; } #f-dia .f-vivo .viv-punto { width: 0.45rem; height: 0.45rem; } #f-dia .f-vivo .f-n { display: inline; }
+@media (max-width: 419px) { #f-dia .f-vivo .f-n { display: none; } }
+@media (max-width: 480px) { #f-dia button:not(.f-vivo) .f-n { display: none; } #f-dia button { padding-inline: 0.46rem; } .indice .filtros { gap: 0.4rem; } #f-liga { padding-inline: 0.5rem 0.3rem; } }
+@media (max-width: 385px) { #f-dia button { padding-inline: 0.36rem; } }
+.viv-mas { grid-column: 1 / -1; display: grid; gap: 0.35rem; margin-top: 0.15rem; } .viv-mas:empty { display: none; }
+.viv-ah { display: flex; align-items: center; gap: 0.55rem; font-size: 0.86rem; color: var(--tinta-suave); } .viv-ah b { color: #fff; font-variant-numeric: tabular-nums; } .viv-ah i { flex: 1; height: 0.45rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+.viv-sit { font-size: 0.86rem; color: #cfd3da; } .viv-sit b { color: #ff7a70; font-weight: 700; } .viv-mas .viv-pick { border-top: 1px solid #262b34; }
+.viv-prox { flex-basis: 100%; color: var(--tinta-suave); }
