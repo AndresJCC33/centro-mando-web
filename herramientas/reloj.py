@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from html import escape
 
@@ -106,6 +107,11 @@ def picks(PD, G, ahora):
         if jugable_tb({"casa": m.get("casa"), "tb": dict(o, conf=not o.get("viejo")) if o else None}):
             out.append((ini(g), "Pick", m["apuesta"], m["cuota"] if m["casa"] == "TriunfoBet" else o["cuota"], g))
     return sorted(out, key=lambda x: x[0])
+
+
+def J_igual(a, b):
+    n = lambda t: unicodedata.normalize("NFD", str(t)).encode("ascii", "ignore").decode().lower().split()
+    return n(a) == n(b)
 
 
 def quien(x, ap):
@@ -582,6 +588,11 @@ def correr(ahora=None):
         if ini(f["g"]) <= ahora:
             r = H.get(f["g"]["id"]) or {}
             fs.append(J.Ficha(f, PD, LG, COL, EV, D["dinero"], d0, "vivo" if ini(f["g"]) > ahora - timedelta(hours=5) else "pasado", r.get("res"), bool(r.get("prorroga"))))
+    try:
+        import vivo_enlaces
+        vivo_enlaces.escribir([*(D["juegos_analisis"].get("juegos") or []), *(f["g"] for f in [*(FO.get("juegos") or {}).values(), *(FH.get("juegos") or {}).values()])], EN, ahora)
+    except Exception as e:   # sin marcador en vivo la página sigue igual
+        print("marcador en vivo:", type(e).__name__, e)
     css = CSS + J.CSS
     V = J.version(css, JS)
     FI = J.escribir(fs, V, _h(ahora))
