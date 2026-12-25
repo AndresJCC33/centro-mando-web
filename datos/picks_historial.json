@@ -1,6 +1,45 @@
 {
 "picks": [
 {
+"id": "F|Hull City|Liverpool|2026-12-26|Liverpool",
+"juego": "F|Hull City|Liverpool|2026-12-26",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Premier League",
+"inicio": "2026-12-26T13:30-04:00",
+"sin_hora": false,
+"partido": "Liverpool @ Hull City",
+"local": "Hull City",
+"visita": "Liverpool",
+"apuesta": "Liverpool",
+"casa": "1xBet",
+"cuota": 1.57,
+"p": 0.66,
+"ultimo": {
+"casa": "1xBet",
+"cuota": 1.57,
+"p": 0.66,
+"ev": 0.0372
+},
+"estado": "vivo",
+"ev": 0.0372,
+"meta": {
+"m": "1x2",
+"lado": "v"
+},
+"res": [
+"F",
+"Hull",
+"Liverpool",
+"2026-12-26"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-25T17:02+00:00",
+"actualizado": "2026-12-25T17:02+00:00",
+"avisado": null
+},
+{
 "id": "NFL|SEA|LA|2026-12-25|Seattle Seahawks gana",
 "juego": "NFL|SEA|LA|2026-12-25",
 "deporte": "NFL",
