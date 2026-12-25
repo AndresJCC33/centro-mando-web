@@ -18,12 +18,12 @@
 "ventaja": 0.0487,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T10:05-04:00",
-"p_cierre": 0.1234,
-"clv": 0.0487,
+"p_cierre": 0.1175,
+"clv": -0.0015,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:00-04:00"
+"foto_cierre": "2026-12-25T13:24-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:00-04:00"
+"foto_cierre": "2026-12-25T13:24-04:00"
 },
 {
 "id": "32a32463c9642d094b2b9904ac953a75|Draw",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:00-04:00"
+"foto_cierre": "2026-12-25T13:24-04:00"
 },
 {
 "id": "e2a2fa09d2bd02cdc67c863c701b4d39|Brighton and Hove Albion",
@@ -94,10 +94,11 @@
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-25T13:00-04:00",
 "p_cierre": 0.5292,
-"clv": 0.0426,
+"clv": 0.0425,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-25T13:24-04:00"
 },
 {
 "id": "7064340b123ba9c9621fc6e531258efa|Sunderland",
@@ -118,10 +119,11 @@
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T13:00-04:00",
 "p_cierre": 0.2174,
-"clv": 0.0434,
+"clv": 0.0433,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-25T13:24-04:00"
 },
 {
 "id": "79dcbbbd67ed17ef1ca23339107867dc|Derby County",
@@ -141,11 +143,12 @@
 "ventaja": 0.0364,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.3513,
-"clv": 0.0364,
+"p_cierre": 0.3494,
+"clv": 0.0307,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-25T13:24-04:00"
 },
 {
 "id": "85a2379bc49135f2759709e55af0c4c6|Golden State Warriors",
@@ -165,12 +168,12 @@
 "ventaja": 0.042,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-24T08:28-04:00",
-"p_cierre": 0.3561,
-"clv": -0.0813,
+"p_cierre": 0.3736,
+"clv": -0.0361,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:00-04:00"
+"foto_cierre": "2026-12-25T13:24-04:00"
 },
 {
 "id": "f1da6293477b9faa2c3a31ffa5fbf3f4|Utah Jazz",
