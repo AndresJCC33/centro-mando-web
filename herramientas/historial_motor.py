@@ -105,6 +105,8 @@ def foto(g, t, mk=None):
         if g.get("marcador"):
             s["marc"] = g["marcador"]
             s["tot_esp"] = g.get("total_esp")
+            if g.get("tot_corr"):
+                s["tc"] = g["tot_corr"]   # corrección aplicada: se quita al medir el sesgo
         h = g.get("hcp") or {}
         if h.get("linea") is not None:
             s["hcp"] = h["linea"]

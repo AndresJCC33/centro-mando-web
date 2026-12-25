@@ -48,6 +48,23 @@ VALOR_MAX = 0.15     # más de 15 % de valor contra Pinnacle casi siempre es un 
 C_PICK_MAX = 1.70    # Pick (verde): cuota menor a 1.70; de 1.70 a 4.00 es Pick CTF (pick_dale.py); más de 4.00, Batacazo (informativo)
 SIN_PINNACLE = ("cuota típica", "cierre nflverse")   # opciones cuyo precio justo no es el de Pinnacle: nunca son pick
 SD_NBA = (12.66, 17.93)
+# 25-dic: los motores de NBA y NCAAB esperan más puntos de los que caen (−4,1 ± 1,3 en 183 juegos y −2,3 ± 0,5 en 1.025). Se
+# corrige con los últimos 150 juegos calificados (suma de errores / (juegos + 60)); hacia adelante bajó el error de los dos
+# (NCAAB 1,5 %, z 2,1). En NFL, NHL, NCAAF y fútbol no mejoraba: sin corrección. Solo afecta el pronóstico, no los picks.
+_SESGO = {}
+
+
+def sesgo_total(dep, n=150, freno=60):
+    if dep not in _SESGO:
+        try:
+            J = json.load(open(os.path.join(DATOS, "analisis_historial.json"), encoding="utf-8")).get("juegos") or []
+            J = J.values() if isinstance(J, dict) else J
+            e = sorted((j["inicio"], sum(j["res"]) - (j["tot_esp"] - (j.get("tc") or 0.0))) for j in J
+                       if j.get("deporte") == dep and j.get("res") and j.get("tot_esp"))[-n:]
+            _SESGO[dep] = round(sum(x[1] for x in e) / (len(e) + freno), 2) if e else 0.0
+        except (OSError, ValueError, KeyError, TypeError):
+            _SESGO[dep] = 0.0
+    return _SESGO[dep]
 # Copas nacionales (COPAS, en analisis.py): el motor junta las divisiones del país (football-data no trae las copas).
 LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas del vigilante con datos en football-data
              # sin motor (no están en football-data): solo precio, como la Champions
@@ -388,7 +405,7 @@ def nba(hoy, ahora):
         if r["deporte"] != "NBA" or r["fecha"] not in fechas or r.get("marcador") or r.get("margen_pred") is None:
             continue
         L, V_ = r["local"], r["visitante"]
-        mu, tot = float(r["margen_pred"]), float(r["total_pred"])
+        mu, tot = float(r["margen_pred"]), float(r["total_pred"]) + sesgo_total("NBA")
         rng = np.random.default_rng(zlib.crc32(f"{L}{V_}{r['fecha']}".encode()))
         M = np.rint(rng.normal(mu, SD_NBA[0], 200_000))
         M = np.where(M == 0, np.where(rng.random(len(M)) < norm.cdf(mu / SD_NBA[0]), 1, -1), M)  # prórroga: nadie empata
@@ -718,7 +735,7 @@ def ncaab(hoy):
         if j["inicio"][:10] not in dias or datetime.fromisoformat(j["inicio"]) < ahora - timedelta(hours=3):
             continue
         il, iv = j.get("id_local"), j.get("id_visita")
-        mu, tm = j["pts_local"] - j["pts_visita"], j["pts_local"] + j["pts_visita"]
+        mu, tm = j["pts_local"] - j["pts_visita"], j["pts_local"] + j["pts_visita"] + sesgo_total("NCAAB")
         rng = np.random.default_rng(zlib.crc32(f"{il}{iv}{j['inicio']}".encode()))
         M = np.rint(rng.normal(mu, ME.SD_NCAAB[0], 200_000))
         M = np.where(M == 0, np.where(rng.random(len(M)) < norm.cdf(mu / ME.SD_NCAAB[0]), 1, -1), M)
@@ -1707,7 +1724,7 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
         pocas.append(("Apuesta con valor: " if apostar else "Mejor valor esperado: ") + f"{mejor['apuesta']} en {mejor['casa']} a {mejor['cuota']:.2f} ({mejor['ev']:+.1%}).")
     return {"id": f"{dep}|{l}|{v}|{p['inicio'][:10]}", "deporte": dep, "liga": liga, "inicio": p["inicio"], "sin_hora": p.get("sin_hora", False),
             "local": p["local"], "visita": p["visita"], "cod": [l, v], "tres": False, "fuentes": fuentes,
-            "favorito": fav, "p_fav": round(pf, 4), "marcador": [round(pl_, 1), round(pv_, 1)], "total_esp": round(tm, 1),
+            "favorito": fav, "p_fav": round(pf, 4), "marcador": [round(pl_, 1), round(pv_, 1)], "total_esp": round(tm, 1), **({"tot_corr": sesgo_total(dep)} if dep in ("NBA", "NCAAB") and motores else {}),
             "hcp": {"linea": hcp, "tramos": tramos_hcp(MARG, hcp, l, v)} if hcp is not None else None,
             "total": t, "valor": V, "apostar": apostar, "razon": razon, "mejor": mejor, "datos": datos, "pocas": pocas}
 
