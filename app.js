@@ -4885,6 +4885,7 @@
 
 
   // ---------------------------------------------------------------- Cómo trabaja el motor (por deporte)
+  const FUERZA = ['Líneas de cierre', 'Aprende la fuerza de cada equipo de las cuotas con que cerraron sus juegos anteriores: dicen más que el marcador, que tiene mucho azar.'];
   const MOTOR = {
     Todos: { t: 'Cómo trabaja el motor', p: [
       ['Historia', 'Baja los resultados y las estadísticas de cada temporada de cada liga.'],
@@ -4895,6 +4896,7 @@
     NBA: { t: 'Cómo trabaja el motor de la NBA', p: [
       ['Jugada por jugada', 'Baja el play-by-play oficial de nba.com de toda la temporada y arma, posesión por posesión, el ritmo y la eficiencia de cada equipo y de cada quinteto.'],
       ['Plantillas y lesiones', 'Usa las plantillas oficiales del día y el reporte de lesiones de la NBA: si falta un jugador clave, el equipo se recalcula sin él.'],
+      FUERZA,
       ['Simulación', 'Juega el partido miles de veces y saca la probabilidad de ganar, de cubrir el hándicap y del total de puntos.'],
       ['Opinión', 'Su probabilidad se muestra en cada análisis; el pick lo decide el valor contra Pinnacle (3 a 15 %).']] },
     LVBP: { t: 'Cómo trabaja el motor de la LVBP', p: [
@@ -4905,17 +4907,20 @@
     'Fútbol': { t: 'Cómo trabaja el motor de fútbol', p: [
       ['Historia', 'Baja los resultados de las ligas europeas (football-data) y de la Champions, y mide la fuerza de ataque y de defensa de cada equipo.'],
       ['Goles esperados', 'Calcula cuántos goles debería marcar cada equipo en ese partido, según su fuerza y si juega en casa.'],
+      FUERZA,
       ['Simulación', 'Juega cada partido 200 000 veces: probabilidad de local, empate y visita, de más o menos goles, de que anoten los dos y los marcadores más repetidos.'],
       ['Opinión', 'Su pronóstico se muestra junto al de Pinnacle; el pick lo decide el valor contra Pinnacle (3 a 15 %).']] },
     NCAAB: { t: 'Cómo trabaja el motor de la NCAAB', p: [
       ['Posesiones', 'Con las cajas de ESPN de cada juego cuenta las posesiones y mide los puntos por cada 100 posesiones que anota y que permite cada equipo, ajustados por rival, y su ritmo.'],
       ['Temporada anterior', 'Al inicio del año parte del rating de la temporada pasada y lo va soltando a medida que hay juegos; las palizas se recortan para que no inflen a nadie.'],
+      FUERZA,
       ['Simulación', 'Juega el partido 20 000 veces con el ritmo y la eficiencia de los dos (con prórroga si empatan) y saca la probabilidad de ganar y el marcador proyectado.'],
       ['Opinión', 'Desde el 5-dic la probabilidad final es la de Pinnacle y el motor queda como opinión. Desde el 13-dic los picks de NCAAB están en prueba: en vivo no mostraron ventaja.']],
       n: 'Con pocos juegos el motor se equivoca más que el mercado: diferencias grandes al inicio de la temporada no son valor.' },
     NHL: { t: 'Cómo trabaja el motor de la NHL', p: [
       ['Tiros y goles', 'Con esta temporada y la anterior mide cuántos tiros a puerta genera y permite cada equipo, y cuántos goles, ajustado por rival (los juegos recientes pesan más).'],
       ['Porteros', 'Toma el portero probable de cada equipo (el que más juegos empezó últimamente; en el segundo de dos días seguidos, el suplente) y su % de atajadas, ajustado a la media de la liga. Goles esperados = tiros esperados x (1 − atajadas del portero rival).'],
+      FUERZA,
       ['Simulación', 'Juega el partido 20 000 veces: tiempo regular y, si empatan, prórroga 3 contra 3 y shootout. De ahí salen la probabilidad de ganar, de la prórroga, de ganar por 2 o más (−1.5) y los marcadores más repetidos.'],
       ['Precio', 'El pick lo decide el valor contra Pinnacle sin margen (3 a 15 %). Los totales no se comparan: las casas europeas los dan a 60 minutos y Pinnacle cuenta la prórroga.'],
       ['En prueba', 'Con tiros y porteros el motor mejoró en el backtest 2016-2023 (log-loss de 0,671 a 0,667), pero el cierre sigue un poco mejor (0,662): decide el precio y el motor se mide aparte hasta demostrar que suma.']] },
@@ -4923,12 +4928,14 @@
       ['EPA', 'Con cada jugada de nflverse mide cuántos puntos esperados gana o pierde cada ataque y cada defensa por jugada, ajustado por rival, sin los minutos de la basura.'],
       ['Puntos', 'Suma los puntos a favor y en contra ajustados por rival y la ventaja de local.'],
       ['Mariscal', 'Mide a cada QB por EPA por jugada de pase (los que tienen poco historial parten como suplentes). Si el titular del juego es mejor o peor que quien venía lanzando, ajusta el margen.'],
+      FUERZA,
       ['Simulación', 'El margen y el total salen de miles de juegos reales con un margen esperado parecido, así respeta los números clave (3, 7, 10).'],
       ['En prueba', 'En el backtest 2014-2026 su error medio fue 10,28 puntos (10,33 sin el ajuste del mariscal) contra 9,92 del cierre: decide el precio y el motor se mide aparte.']],
       n: 'El titular sale del calendario de nflverse; lesiones del resto del equipo todavía no entran.' },
     NCAAF: { t: 'Cómo trabaja el motor de la NCAAF', p: [
       ['Puntos', 'Con todos los marcadores de la temporada (y la anterior como punto de partida) calcula cuánto anota y cuánto permite cada equipo, ajustado por la fuerza de cada rival y la ventaja de local.'],
       ['Elo', 'Lo combina con el Elo de CFBD de cada equipo antes del juego. Juntos fallan el margen por 15,95 puntos de media (2023-2026), parecido al cierre de las casas.'],
+      FUERZA,
       ['Simulación', 'Juega el partido 200.000 veces con ese margen y ese total para sacar ganador, hándicap y total.'],
       ['Precio', 'El pick lo decide el valor contra el precio justo de Pinnacle (3 a 15 %); el motor no se exige.']],
       n: 'Sábado es la jornada grande: los juegos salen desde el jueves. El motor no sabe de lesiones.' },
