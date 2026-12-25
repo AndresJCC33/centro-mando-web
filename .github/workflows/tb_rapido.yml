@@ -33,6 +33,9 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: python herramientas/tb_rapido.py
+      - name: Alineaciones (oficiales, esperadas y probables)
+        continue-on-error: true
+        run: python herramientas/alineaciones.py && cp datos/alineaciones.json /tmp/ali_nuevo.json && cp datos/cache/formaciones.json /tmp/form_nuevo.json
       - name: Foto de cada juego antes de empezar (botón «Ayer»)
         continue-on-error: true
         run: python herramientas/dias.py
@@ -57,6 +60,8 @@ jobs:
             python herramientas/tb_rapido.py --guardar-marcas /tmp/marcas.json
             git fetch -q origin main && git reset -q --hard origin/main
             [ -f /tmp/dk_nuevo.json ] && cp /tmp/dk_nuevo.json datos/dk_splits.json
+            [ -f /tmp/ali_nuevo.json ] && cp /tmp/ali_nuevo.json datos/alineaciones.json
+            [ -f /tmp/form_nuevo.json ] && cp /tmp/form_nuevo.json datos/cache/formaciones.json
             python herramientas/dinero.py || true
             python herramientas/tb_rapido.py --marcas /tmp/marcas.json
             python herramientas/dias.py || true

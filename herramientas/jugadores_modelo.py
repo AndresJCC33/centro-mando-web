@@ -897,6 +897,53 @@ def _noticias(cache, js, ahora, errores):
     return N
 
 
+CUANTOS = {"NBA": 5, "NCAAB": 5, "Fútbol": 11, "LVBP": 9}
+NO_JUEGA = re.compile(r"^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)")
+
+
+def titulares(L, h, jsx, bajas):
+    """Alineación probable (24-dic, Andrés): los que más arrancaron en los últimos 5 partidos, sin los que ya se sabe que no juegan.
+    {"n": partidos mirados, "xs": [[nombre, pos, veces]], "fijos": [los que arrancan casi siempre, jueguen hoy o no]}."""
+    if not jsx:
+        return None
+    n = min(5, len(jsx))
+    desde = len(jsx) - n
+    fuera = {_n(b["nombre"]) for b in bajas if NO_JUEGA.match(str(b.get("estado") or ""))}
+    if L.dep in ("NFL", "NCAAF"):   # no hay titulares en el boxscore: los que más se usaron en los últimos 3 partidos
+        d3 = len(jsx) - min(3, len(jsx))
+
+        def uso(x, *ks):
+            return sum((st.get(k) or 0) for i, st, _ in x["apar"] if i >= d3 for k in ks)
+        out, ya = [], set()
+        for pos, ks, m in (("QB", ("pass_att",), 1), ("RB", ("rush_att",), 1), ("WR", ("rec_yds",), 3)):
+            for x in sorted(h.values(), key=lambda x: -uso(x, *ks)):
+                if m and uso(x, *ks) > 0 and x["pid"] not in ya and _n(x["nombre"]) not in fuera:
+                    out.append([x["nombre"], pos, sum(1 for i, _, _ in x["apar"] if i >= d3)])
+                    ya.add(x["pid"])
+                    m -= 1
+        return {"n": len(jsx) - d3, "xs": out, "fijos": []} if out else None
+    m = CUANTOS.get(L.dep)
+    if not m:
+        return None
+    ar = []
+    for x in h.values():
+        v = [i for i, _, t in x["apar"] if t and i >= desde]
+        if v and not (L.dep == "LVBP" and x["pos"] in ("P", "Abridor")):
+            ar.append((len(v), max(v), x))
+    ar.sort(key=lambda t: (-t[0], -t[1]))
+    xs, porteros = [], 0
+    for v, _, x in ar:
+        if len(xs) == m or _n(x["nombre"]) in fuera:
+            continue
+        g = L.dep == "Fútbol" and x["pos"] in ("G", "GK")
+        if g and porteros or L.dep == "Fútbol" and not g and not porteros and len(xs) == m - 1:
+            continue   # un portero, ni dos ni ninguno
+        porteros += g
+        xs.append([x["nombre"], x["pos"], v])
+    fijos = [x["nombre"] for v, _, x in ar if v >= 0.6 * n]
+    return {"n": n, "xs": xs, "fijos": fijos} if len(xs) >= m - 1 else None
+
+
 def armar(cache, js, ahora, errores=None):
     errores = list(errores or [])
     cal = cache.calendarios()
@@ -996,6 +1043,12 @@ def armar(cache, js, ahora, errores=None):
             lados[lado] = {"bajas": b[:12], "claves": [h[p]["nombre"] for p in cl if p in h], "props": pr, "partidos": len(jsx),
                            "noticias": (N.get(f"{j['ruta']}|{tid}") or {}).get("a", [])[:3],
                            "alineacion": bool(ALI.get((j["id"], str(tid))))}
+            try:
+                tt = titulares(L, h, jsx, b)
+                if tt:
+                    lados[lado]["tit"] = tt
+            except Exception as e:  # noqa: BLE001
+                errores.append(f"titulares: {type(e).__name__}")
         eq = []
         if L.dep == "Fútbol":
             for k in EQ:

@@ -21,7 +21,7 @@ CARPETA = os.path.join(DATOS, "dias")
 CCS = timezone(timedelta(hours=-4))
 ANTES = timedelta(minutes=50)     # desde cuándo se guarda; cada corrida la refresca hasta que empieza
 GUARDAR_DIAS = 60
-FUENTES = ("juegos_analisis", "mercado", "dk_splits", "dinero", "jugadores", "tabla", "clima", "descanso", "espn_extra", "precios", "lvbp_abridores")
+FUENTES = ("juegos_analisis", "mercado", "dk_splits", "dinero", "jugadores", "tabla", "clima", "descanso", "espn_extra", "precios", "lvbp_abridores", "alineaciones")
 
 
 def ini(t):
@@ -69,6 +69,7 @@ def foto(g, D):
         f["tab"] = {"generado": T.get("generado"), "juegos": {g["id"]: {l: k for l, k in ks.items() if k in eq}}, "equipos": eq, "tablas": tb}
     k = f"{g['deporte']}|{g['local']}|{g['visita']}|{str(g['inicio'])[:10]}"
     f["cl"] = {k: c} if (c := (D["clima"].get("juegos") or {}).get(k)) else None
+    f["ali"] = ((D.get("alineaciones") or {}).get("juegos") or {}).get(g["id"])
     f["dsc"] = {q: v for q, v in (D["descanso"].get("equipos") or {}).items() if q in (f"{g['deporte']}|{g['local']}", f"{g['deporte']}|{g['visita']}")} or None
     k = f"NBA|{g['local']}|{g['visita']}"
     f["arb"] = {k: r} if (r := (D["espn_extra"].get("arbitros") or {}).get(k)) else None
