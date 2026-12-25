@@ -4,8 +4,12 @@ Rating del QB = EPA por jugada de pase (dropback) con decaimiento y encogimiento
 Base del equipo = rating promedio de los QB que jugaron sus pases recientes (lo que ya está metido en sus ratings).
 Ajuste del juego = (rating del titular - base del equipo) x jugadas de pase por juego.
 """
+import csv
 import glob
+import json
 import os
+import re
+import unicodedata
 
 import numpy as np
 import pandas as pd
@@ -56,3 +60,48 @@ class QB:
         if qb_id is None or (isinstance(qb_id, float) and np.isnan(qb_id)) or equipo not in base:
             return 0.0
         return (r.get(qb_id, M0) - base[equipo]) * PASES
+
+
+# ---------------------------------------------------------------- quién sale hoy (24-dic)
+# nflverse anota al último que arrancó y a veces se queda atrás (24-dic: Milton por McKee en Filadelfia, Slovis por Beck en Arizona, McCord por
+# Willis en Miami). La formación de ESPN, sin los que están fuera, la baja alineaciones.py a datos/alineaciones.json.
+NUEVO = "sin historial"     # mariscal que no está en nflverse: QB.ajuste le da el nivel de suplente
+
+
+def _n(t):
+    t = unicodedata.normalize("NFD", str(t or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z]", "", re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", t))
+
+
+def _ids():
+    out = {}
+    try:
+        with open(os.path.join(DIR, "nfl_players.csv"), encoding="utf-8") as f:
+            for x in csv.DictReader(f):
+                if x.get("position") == "QB" and x.get("gsis_id"):
+                    k = _n(x["display_name"])
+                    if k not in out or (x.get("last_season") or "") >= out[k][1]:
+                        out[k] = (x["gsis_id"], x.get("last_season") or "")
+    except (OSError, KeyError):
+        return {}
+    return {k: v[0] for k, v in out.items()}
+
+
+def quien_sale(local, visita, inicio, qb_l, qb_v, ruta):
+    """qb_l y qb_v = (id, nombre) de nflverse. Devuelve los dos ya corregidos con la formación de ESPN y la lista de cambios."""
+    try:
+        t = pd.Timestamp(inicio)
+        fecha = str((t.tz_convert("America/Caracas") if t.tzinfo else t).date())
+        with open(ruta, encoding="utf-8") as f:
+            m = (json.load(f).get("mariscales") or {}).get(f"{local}|{visita}|{fecha}")
+    except (OSError, ValueError, TypeError):
+        m = None
+    sal, cambios = [], []
+    for eq, (i, n), nuevo in zip((local, visita), (qb_l, qb_v), m or (None, None)):
+        if nuevo and _n(nuevo) != _n(n):
+            ids = _ids()
+            if ids:      # sin la lista de jugadores no se toca nada
+                cambios.append(f"{eq}: {nuevo} (nflverse decía {n})")
+                i, n = ids.get(_n(nuevo), NUEVO), nuevo
+        sal.append((i, n))
+    return sal[0], sal[1], cambios

@@ -8,7 +8,7 @@
 
 datos/alineaciones.json {generado, juegos: {id: {ojo: [..], l: lado, v: lado}}}
   lado = {est, fuente, t (cuándo salió la oficial), form, f: [[puesto, nombre, marca]], f2: [título, [[puesto, nombre, marca]]], falta: [nombres]}
-  marca: «duda» si está en duda en el reporte. falta: habituales que no arrancan.
+  marca: «duda» si está en duda en el reporte; «esperado» portero sin confirmar; «3/5» arrancó 3 de los últimos 5. En fútbol, 4.º = dorsal. falta: habituales que no arrancan.
 Lo corre tb_rapido.yml (~15 min). Uso: python herramientas/alineaciones.py
 """
 import json
@@ -190,7 +190,7 @@ def futbol_once(j):
         if len(t) >= 11:
             pos = lambda p: (p.get("position") or {}).get("abbreviation") if isinstance(p.get("position"), dict) else p.get("position") or ""
             out[str((r.get("team") or {}).get("id"))] = {"est": "oficial", "fuente": "ESPN", "form": r.get("formation") or "",
-                                                         "f": [[pos(p) or "", (p.get("athlete") or {}).get("displayName") or "", ""] for p in t[:11]]}
+                                                         "f": [[pos(p) or "", (p.get("athlete") or {}).get("displayName") or "", "", str(p.get("jersey") or "")] for p in t[:11]]}
     return out
 
 
@@ -248,7 +248,7 @@ def correr(ahora=None):
     with open(CACHE, "w", encoding="utf-8") as h:
         json.dump(FC, h, ensure_ascii=False, separators=(",", ":"))
 
-    out, cuenta = {}, {}
+    out, cuenta, qbs = {}, {}, {}
     for g in J:
         x = JG.get((g["local"], g["visita"], dia(g))) or {}
         o = {}
@@ -274,7 +274,7 @@ def correr(ahora=None):
                 if al.get("bateadores"):
                     s = {"est": "oficial", "fuente": "MLB", "f": ([["Abridor", sp, ""]] if sp else []) + [[str(q + 1), y, ""] for q, y in enumerate(al["bateadores"])], "falta": al.get("faltan") or []}
             if not s and t.get("xs"):
-                s = {"est": "probable", "n": t["n"], "fuente": "", "f": [[p, n, ""] for n, p, _ in t["xs"]]}
+                s = {"est": "probable", "n": t["n"], "fuente": "", "f": [[p, n, "" if z >= t["n"] else f'{z}/{t["n"]}'] for n, p, z in t["xs"]]}
             if not s:
                 continue
             if "falta" not in s:
@@ -288,6 +288,8 @@ def correr(ahora=None):
             cuenta[(dep, s["est"])] = cuenta.get((dep, s["est"]), 0) + 1
         if not o:
             continue
+        if g["deporte"] == "NFL":
+            qbs[f'{g["local"]}|{g["visita"]}|{dia(g)}'] = [next((y[1] for y in (o.get(k) or {}).get("f") or [] if y[0] == "QB"), None) for k in ("l", "v")]
         # NFL: el mariscal que usó el motor contra el que sale en la formación
         ojo = []
         m = next((re.match(r"Mariscales: (.+?) y (.+?)(?: \(ajuste.*)?$", l) for l in g.get("pocas") or [] if l.startswith("Mariscales:")), None)
@@ -300,7 +302,7 @@ def correr(ahora=None):
             o["ojo"] = ojo
         out[g["id"]] = o
     with open(SALIDA, "w", encoding="utf-8") as h:
-        json.dump({"generado": ahora.astimezone(CCS).isoformat(timespec="minutes"), "juegos": out}, h, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"generado": ahora.astimezone(CCS).isoformat(timespec="minutes"), "mariscales": qbs, "juegos": out}, h, ensure_ascii=False, separators=(",", ":"))
     print(f"alineaciones: {len(out)} de {len(J)} juegos | formaciones pedidas {len(pedir)} | " + ", ".join(f"{d} {e} {n}" for (d, e), n in sorted(cuenta.items())))
     for k, o in out.items():
         for x in o.get("ojo") or []:

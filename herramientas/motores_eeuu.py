@@ -250,9 +250,20 @@ def motor_nhl(partidos, hoy):
 
 
 # ---------------------------------------------------------------- NFL
+ALINEACIONES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "alineaciones.json")
+
+
+def _jugadores_nfl():
+    try:
+        _bajar(f"{NFLV}/players/players.csv", "nfl_players.csv")
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"lista de jugadores NFL: {type(e).__name__}")
+
+
 def motor_nfl(partidos, hoy):
     t = hoy.year if hoy.month >= 8 else hoy.year - 1
     _bajar(f"{NFLV}/schedules/games.csv", "nfl_games.csv")
+    _jugadores_nfl()
     for y in (t - 2, t - 1, t):
         _bajar(f"{NFLV}/pbp/play_by_play_{y}.parquet", f"nfl_pbp_{y}.parquet")
     qr, qbase = nfl_qb.QB(nfl_qb.dropbacks()).ratings(pd.Timestamp(hoy))
@@ -270,16 +281,19 @@ def motor_nfl(partidos, hoy):
         fila = G1[(G1.home_team == al) & (G1.away_team == av) & G1.result.isna()]
         neu = bool(fila.neutral.iloc[0]) if len(fila) else False
         f = nfl_motor.rasgos(R, al, av, neu)
-        qb_l = fila.home_qb_id.iloc[0] if len(fila) else None
-        qb_v = fila.away_qb_id.iloc[0] if len(fila) else None
-        aj_l = nfl_qb.QB.ajuste(qr, qbase, al, qb_l)
-        aj_v = nfl_qb.QB.ajuste(qr, qbase, av, qb_v)
+        qb_l = (fila.home_qb_id.iloc[0], fila.home_qb_name.iloc[0]) if len(fila) else (None, None)
+        qb_v = (fila.away_qb_id.iloc[0], fila.away_qb_name.iloc[0]) if len(fila) else (None, None)
+        if len(fila):
+            qb_l, qb_v, cam = nfl_qb.quien_sale(p["local"], p["visita"], p["inicio"], qb_l, qb_v, ALINEACIONES)
+            AVISOS.extend("mariscal " + x for x in cam)
+        aj_l = nfl_qb.QB.ajuste(qr, qbase, al, qb_l[0])
+        aj_v = nfl_qb.QB.ajuste(qr, qbase, av, qb_v[0])
         mu = (NFL_B[0] * f["epa_dif"] + NFL_B[1] * f["pts_dif"] + NFL_B[2] * f["loc"] + NFL_B[3] * (aj_l - aj_v) + NFL_B[4])
         tot = NFL_BT[0] * f["pts_tot"] + NFL_BT[1]
         r = sim.probabilidades(mu, tot)
         sal.append(dict(p_local=r["p_local"], pts_local=(tot + mu) / 2, pts_visita=(tot - mu) / 2, _p=p,
-                        qb_local=fila.home_qb_name.iloc[0] if len(fila) else None,
-                        qb_visita=fila.away_qb_name.iloc[0] if len(fila) else None,
+                        qb_local=qb_l[1],
+                        qb_visita=qb_v[1],
                         ajuste_qb_local=round(aj_l, 1), ajuste_qb_visita=round(aj_v, 1),
                         id_local=al, id_visita=av, pj_local=None, pj_visita=None))
     if sin:

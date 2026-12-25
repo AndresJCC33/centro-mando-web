@@ -250,6 +250,7 @@ def nfl(partidos, hoy, ahora):
         return []
     t = hoy.year if hoy.month >= 8 else hoy.year - 1
     ME._bajar(f"{ME.NFLV}/schedules/games.csv", "nfl_games.csv")
+    ME._jugadores_nfl()
     for y in (t - 2, t - 1, t):
         ME._bajar(f"{ME.NFLV}/pbp/play_by_play_{y}.parquet", f"nfl_pbp_{y}.parquet")
     d = pd.Timestamp(hoy)
@@ -274,7 +275,10 @@ def nfl(partidos, hoy, ahora):
         if not al or not av or fila.empty:
             AVISOS.append(f"NFL sin datos: {p['visita']} @ {p['local']}")
             continue
-        x = fila.iloc[0]
+        x = fila.iloc[0].copy()
+        (x["home_qb_id"], x["home_qb_name"]), (x["away_qb_id"], x["away_qb_name"]), cam = nfl_qb.quien_sale(
+            p["local"], p["visita"], p["inicio"], (x.home_qb_id, x.home_qb_name), (x.away_qb_id, x.away_qb_name), ME.ALINEACIONES)
+        AVISOS.extend("mariscal " + c_ for c_ in cam)
         f = nfl_motor.rasgos(R, al, av, bool(x.neutral))
         aj = nfl_qb.QB.ajuste(qr, qbase, al, x.home_qb_id) - nfl_qb.QB.ajuste(qr, qbase, av, x.away_qb_id)
         B = ME.NFL_B
