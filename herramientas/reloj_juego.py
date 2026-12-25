@@ -620,10 +620,30 @@ class Ficha:
         return "".join((self.recomendado(), self.movimiento(), self.dinero(), self.otros()))
 
     # ------------------------------------------------------------ Jugadores
+    def alineacion(self):
+        o, r = self.f.get("ali") or {}, ""
+        for t in o.get("ojo") or []:
+            r += f'<div class="b"><p class="ti dud">{esc(t)}</p></div>'
+        fila = lambda x: f'<p class="al"><small>{esc(x[0])}</small><b>{esc(x[1])}</b>{f"""<i{' class="dud"' if x[2] == "duda" else ""}>{esc(x[2])}</i>""" if x[2] else ""}</p>'
+        for k, n in (("l", self.g["local"]), ("v", self.g["visita"])):
+            x = o.get(k)
+            if not x:
+                continue
+            est = {"oficial": "Oficial", "esperada": "Esperada"}.get(x["est"], f'Probable, últimos {x.get("n", 5)}')
+            if x["est"] == "oficial" and x.get("t"):
+                est += " a las " + R._h(datetime.fromisoformat(x["t"]))
+            h = f'<p class="es{" si" if x["est"] == "oficial" else ""}">{est}{" · " + esc(x["form"]) if x.get("form") else ""}</p>' + "".join(map(fila, x["f"]))
+            if x.get("f2"):
+                h += f'<details class="pl"><summary>{esc(x["f2"][0])}</summary>{"".join(map(fila, x["f2"][1]))}</details>'
+            if x.get("falta"):
+                h += f'<p class="nt">No salen: {esc(", ".join(x["falta"]))}</p>'
+            r += sec(f"Alineación de {esc(self.eq(n))}", h)
+        return r
+
     def jugadores(self):
-        j, r = self.f.get("jg"), ""
+        j, r = self.f.get("jg"), self.alineacion()
         if not j:
-            return ""
+            return r
         for k, n in (("l", self.g["local"]), ("v", self.g["visita"])):
             bs = (j.get(k) or {}).get("bajas") or []
             if not bs and not (j.get(k) or {}).get("partidos"):
@@ -718,6 +738,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td.nu{font-size:11.5px}
 .dk+.dk{border-top:1px solid #2c3039;margin-top:10px}.dk .c2{font-size:11.5px;padding-top:2px}
 .pl{border-top:1px solid #262b34}.pl:first-of-type{border:0}.pl summary{padding:8px 16px 8px 0;font-weight:700;font-size:13px;position:relative}.pl summary:after{content:"";position:absolute;right:3px;top:13px;width:6px;height:6px;border:solid #7b828e;border-width:0 2px 2px 0;transform:rotate(45deg)}.pl[open] summary:after{transform:rotate(225deg);top:17px}.pl table{margin-bottom:6px}
 .bj{padding:5px 0 5px 8px;border-left:3px solid #7b828e;margin-top:6px}.bj.alta{border-color:#ef4444}.bj.media{border-color:#f59e0b}.bj b,.bj span{display:block}.bj b{display:inline;margin-right:5px}.bj span{font-size:12px;color:#dfe3e9}
+.al{display:flex;align-items:baseline;gap:7px;border-top:1px solid #262b34;padding:4px 0;font-size:12.5px;line-height:1.2}.al small{flex:0 0 43px;color:#a3a9b4;font-size:10.5px;font-weight:700}.al b{font-weight:600;flex:1;min-width:0}.al i{font-style:normal;font-size:10.5px;color:#a3a9b4}.al i.dud,.dud{color:#ffc24d!important}.es{font-size:11.5px;font-weight:700;color:#c9ced7;padding-bottom:4px}
 .jr{border-top:1px solid #262b34;padding:6px 0}h2+.jr{border:0;padding-top:0}.jr b{font-weight:700}.jr p{display:flex;flex-wrap:wrap;gap:1px 11px;font-size:12px}.jr span{white-space:nowrap}
 .ot{font-size:11px}.ot th.nu,.ot td.nu{padding-left:5px}.pj small{white-space:normal}.pj td.nu:last-child{white-space:normal}
 footer .vo{padding:12px}

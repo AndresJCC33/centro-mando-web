@@ -158,11 +158,11 @@ def lado_nhl(D, rep, portero):
     for i, et in enumerate(("1.ª línea", "2.ª línea", "3.ª línea", "4.ª línea")):
         x = [s[k][i] for k in ("lw", "c", "rw") if len(s[k]) > i]
         if len(x) >= 2:
-            c.append([et, " · ".join(x), ""])
+            c.append([et, ", ".join(x), ""])
     for i, et in enumerate(("1.er par", "2.º par", "3.er par")):
         x = [s[k][i] for k in ("ld", "rd") if len(s[k]) > i]
         if len(x) == 2:
-            c.append([et, " · ".join(x), ""])
+            c.append([et, ", ".join(x), ""])
     falta = [x[0] for k in ("c", "lw", "rw", "ld", "rd") for x in (P.get(k) or [])[:2] if x not in sanos(P.get(k), rep)]
     return {"est": "oficial" if g and g[1] == "Confirmed" else "esperada", "fuente": "ESPN", "f": c, "falta": falta} if c else None
 
@@ -301,6 +301,10 @@ def correr(ahora=None):
         if ojo:
             o["ojo"] = ojo
         out[g["id"]] = o
+    # los que ya empezaron se quedan con lo último que se supo (hasta 10 h), para «En vivo» y «Ayer»
+    for g in leer("juegos_analisis").get("juegos") or []:
+        if g["id"] not in out and g["id"] in antes and not g.get("sin_hora") and ahora - timedelta(hours=10) < ini(g["inicio"]) <= ahora:
+            out[g["id"]] = antes[g["id"]]
     with open(SALIDA, "w", encoding="utf-8") as h:
         json.dump({"generado": ahora.astimezone(CCS).isoformat(timespec="minutes"), "mariscales": qbs, "juegos": out}, h, ensure_ascii=False, separators=(",", ":"))
     print(f"alineaciones: {len(out)} de {len(J)} juegos | formaciones pedidas {len(pedir)} | " + ", ".join(f"{d} {e} {n}" for (d, e), n in sorted(cuenta.items())))
