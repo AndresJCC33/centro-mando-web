@@ -12,7 +12,7 @@ with sync_playwright() as p:
     F="[...document.querySelectorAll('.viv-j')].map(e=>e.innerText.replace(/\\n+/g,' | '))"
     g.goto("https://andresjcc33.github.io/centro-mando-web/",wait_until="networkidle"); g.wait_for_timeout(4000)
     print("SON franja",json.dumps(g.evaluate(F),ensure_ascii=False)); foto("1")
-    g.wait_for_timeout(32000); print("SON 32 s después, sin tocar nada",json.dumps(g.evaluate(F),ensure_ascii=False),len(ped),"pedidos")
+    [(g.wait_for_timeout(45000),print("SON +45 s sin tocar",json.dumps(g.evaluate(F),ensure_ascii=False),len(ped),"pedidos")) for _ in range(5)]
     if g.locator(".viv-j").count():
         g.locator(".viv-j").first.tap(); g.wait_for_timeout(4000); e=g.locator(".an-juego[open]").first; print("SON panel",json.dumps(e.locator(".viv-panel").inner_text()[:1500],ensure_ascii=False))
         e.screenshot(path="s.png"); i=Image.open("s.png").convert("RGB"); i=i.crop((0,0,i.width,min(i.height,3400))); i.save("s.jpg",quality=68); print("IMG 2",base64.b64encode(open("s.jpg","rb").read()).decode())

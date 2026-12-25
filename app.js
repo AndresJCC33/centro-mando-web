@@ -4893,6 +4893,8 @@
         t: r.dep === 'football' ? (ANOTA.find(([re]) => re.test(tt)) || [0, 'Anotación'])[1] : /red card/i.test(tt) ? `Roja: ${quien(p)}` : (quien(p) || 'Gol') + (/own goal/i.test(tt) ? ' (en contra)' : /penalty/i.test(tt) ? ' (penal)' : ''),
         m: p.homeScore != null ? (r.inv ? [p.awayScore, p.homeScore] : [p.homeScore, p.awayScore]) : null });
     }
+    // el punto extra viene como otra anotación con la misma hora: se queda una sola, con el marcador final
+    if (r.dep === 'football') o.an = o.an.filter((a, i) => { const q = o.an[i + 1]; return !(q && q.cu === a.cu && q.lado === a.lado); });
     const w = (j.winprobability || []).slice(-1)[0];
     if (w && w.homeWinPercentage != null) { const h = w.homeWinPercentage, e = w.tiePercentage || 0; o.wp = r.inv ? 1 - h - e : h; }
     return o;
