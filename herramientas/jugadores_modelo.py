@@ -63,6 +63,10 @@ def _n(s):
     return " ".join(re.findall(r"[a-z0-9]+", s.replace(".", "").replace("'", "")))
 
 
+def _ns(s):   # sin «Jr.», «III»…: el boxscore y la formación no siempre los traen igual
+    return re.sub(r" (jr|sr|ii|iii|iv)$", "", _n(s))
+
+
 # ---------------------------------------------------------------- datos por equipo
 class Liga:
     """Partidos de un deporte/liga con acceso por equipo en orden de fecha."""
@@ -751,7 +755,7 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False, plan
 
 
 # ---------------------------------------------------------------- props de un equipo para el próximo juego
-def props_equipo(L, M, h, js, riv, Q, bajas, cl, abridor=None):
+def props_equipo(L, M, h, js, riv, Q, bajas, cl, abridor=None, mariscal=None):
     """Q: {stat: (lin, Empirica)}. abridor: [id, nombre] del abridor anunciado (béisbol). Lista de props por jugador."""
     dep, n = L.dep, len(js)
     fuera = {_n(b["nombre"]) for b in bajas if b["sev"] == "alta" or b["estado"] in GRAVE}
@@ -770,6 +774,8 @@ def props_equipo(L, M, h, js, riv, Q, bajas, cl, abridor=None):
                 por_rol[rol(dep, x)].append(x)
         def tot(x, k):
             return sum(_f(st.get(k)) or 0 for _, st, _ in x["apar"])
+        if mariscal:   # NFL: solo el que sale en la formación de hoy (24-dic: salían líneas de Milton, lesionado)
+            por_rol["QB"] = [x for x in h.values() if _ns(x["nombre"]) == _ns(mariscal) and len(x["apar"]) >= MIN_APARICIONES]
         if por_rol["QB"]:
             elegidos.append((max(por_rol["QB"], key=lambda x: tot(x, "pass_att")), ["pass_yds", "pass_td"]))
         for x in sorted(por_rol["RB"], key=lambda x: -tot(x, "rush_att"))[:2]:
@@ -897,6 +903,19 @@ def _noticias(cache, js, ahora, errores):
     return N
 
 
+def _mariscal(j, lado):
+    """El mariscal de la formación de ESPN (alineaciones.py) o None."""
+    if j.get("deporte") != "NFL":
+        return None
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "alineaciones.json"), encoding="utf-8") as f:
+            m = json.load(f).get("mariscales") or {}
+        dia = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=-4))).date().isoformat()
+        return (m.get(f'{j["local"]}|{j["visita"]}|{dia}') or (None, None))[lado == "v"]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 CUANTOS = {"NBA": 5, "NCAAB": 5, "Fútbol": 11, "LVBP": 9}
 NO_JUEGA = re.compile(r"^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)")
 
@@ -908,7 +927,7 @@ def titulares(L, h, jsx, bajas):
         return None
     n = min(5, len(jsx))
     desde = len(jsx) - n
-    fuera = {_n(b["nombre"]) for b in bajas if NO_JUEGA.match(str(b.get("estado") or ""))}
+    fuera = {_ns(b["nombre"]) for b in bajas if NO_JUEGA.match(str(b.get("estado") or ""))}
     if L.dep in ("NFL", "NCAAF"):   # no hay titulares en el boxscore: los que más se usaron en los últimos 3 partidos
         d3 = len(jsx) - min(3, len(jsx))
 
@@ -917,7 +936,7 @@ def titulares(L, h, jsx, bajas):
         out, ya = [], set()
         for pos, ks, m in (("QB", ("pass_att",), 1), ("RB", ("rush_att",), 1), ("WR", ("rec_yds",), 3)):
             for x in sorted(h.values(), key=lambda x: -uso(x, *ks)):
-                if m and uso(x, *ks) > 0 and x["pid"] not in ya and _n(x["nombre"]) not in fuera:
+                if m and uso(x, *ks) > 0 and x["pid"] not in ya and _ns(x["nombre"]) not in fuera:
                     out.append([x["nombre"], pos, sum(1 for i, _, _ in x["apar"] if i >= d3)])
                     ya.add(x["pid"])
                     m -= 1
@@ -933,7 +952,7 @@ def titulares(L, h, jsx, bajas):
     ar.sort(key=lambda t: (-t[0], -t[1]))
     xs, porteros = [], 0
     for v, _, x in ar:
-        if len(xs) == m or _n(x["nombre"]) in fuera:
+        if len(xs) == m or _ns(x["nombre"]) in fuera:
             continue
         g = L.dep == "Fútbol" and x["pos"] in ("G", "GK")
         if g and porteros or L.dep == "Fútbol" and not g and not porteros and len(xs) == m - 1:
@@ -1039,7 +1058,7 @@ def armar(cache, js, ahora, errores=None):
                 except Exception as e:  # noqa: BLE001
                     errores.append(f"reporte oficial NBA: {type(e).__name__}")
             b, cl = bajas_equipo(L, h, jsx, r_, ALI.get((j["id"], str(tid))), L.dep in rep, pl)
-            pr = props_equipo(L, M, h, jsx, riv, Q.get(g, {}), b, cl, j.get("abr_" + lado)) if jsx else []
+            pr = props_equipo(L, M, h, jsx, riv, Q.get(g, {}), b, cl, j.get("abr_" + lado), _mariscal(j, lado)) if jsx else []
             lados[lado] = {"bajas": b[:12], "claves": [h[p]["nombre"] for p in cl if p in h], "props": pr, "partidos": len(jsx),
                            "noticias": (N.get(f"{j['ruta']}|{tid}") or {}).get("a", [])[:3],
                            "alineacion": bool(ALI.get((j["id"], str(tid))))}

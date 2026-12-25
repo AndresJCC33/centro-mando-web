@@ -620,7 +620,7 @@ class Ficha:
         return "".join((self.recomendado(), self.movimiento(), self.dinero(), self.otros()))
 
     # ------------------------------------------------------------ Jugadores
-    def alineacion(self):
+    def alineaciones(self):
         o, r = self.f.get("ali") or {}, ""
         for t in o.get("ojo") or []:
             r += f'<div class="b"><p class="ti dud">{esc(t)}</p></div>'
@@ -641,7 +641,7 @@ class Ficha:
         return r
 
     def jugadores(self):
-        j, r = self.f.get("jg"), self.alineacion()
+        j, r = self.f.get("jg"), self.alineaciones()
         if not j:
             return r
         for k, n in (("l", self.g["local"]), ("v", self.g["visita"])):
