@@ -2277,5 +2277,48 @@ null
 4.701,
 "Lovaina",
 "Bélgica"
+],
+"Salford|England": [
+53.488,
+-2.29,
+"Salford",
+"Reino Unido"
+],
+"Bradford|England": [
+53.794,
+-1.752,
+"Bradford",
+"Reino Unido"
+],
+"Burton-upon-Trent, Staffordshire|England": null,
+"Huddersfield|England": [
+53.649,
+-1.784,
+"Huddersfield",
+"Reino Unido"
+],
+"Luton|England": [
+51.88,
+-0.417,
+"Luton",
+"Reino Unido"
+],
+"Milton Keynes|England": [
+52.042,
+-0.756,
+"Milton Keynes",
+"Reino Unido"
+],
+"Oxford|England": [
+51.752,
+-1.256,
+"Oxford",
+"Reino Unido"
+],
+"Stevenage|England": [
+51.902,
+-0.203,
+"Stevenage",
+"Reino Unido"
 ]
 }
