@@ -4767,15 +4767,18 @@
   const repintarFiltrables = () => {
     seguro(pintarFranja);
     preTope = 20;
-    for (const f of [pintarAnalisis, pintarPicks, pintarMercado, pintarBajas, pintarPrecios, pintarCarteleraPrecio, pintarFondoLiga]) seguro(f);
+    for (const f of [pintarAnalisis, pintarPicks, pintarPrecios, pintarCarteleraPrecio, pintarFondoLiga]) seguro(f);
     pintarFiltros();
     if (window.scrollY > topeContenido()) window.scrollTo({ top: topeContenido() });
   };
+  $('#ir-guia').addEventListener('click', () => { mostrar('mas'); window.scrollTo({ top: topeContenido() }); });
   $('#f-liga').addEventListener('change', (e) => { fLiga = e.target.value; repintarFiltrables(); });
   $('#pk-mas').addEventListener('click', () => { pkDias += 5; seguro(pintarPicks); });
 
   // ---------------------------------------------------------------- Pestañas
-  const PESTANAS = ['picks', 'analisis', 'posiciones', 'historial', 'mercado', 'bajas', 'mas'];
+  // 24-dic (Andrés): arriba quedan Picks, Análisis, Posiciones, Historial y Simulador. Mercado y Bajas ya están dentro de cada juego;
+  // la Guía se abre desde el pie.
+  const PESTANAS = ['picks', 'analisis', 'posiciones', 'historial', 'mas'];
   const tabVisible = () => true;   // 13-dic: «Precios» (reglas viejas del vigilante) salió de la barra
   let tabActual = 'picks';
   const ajustarTabs = () => {
@@ -4783,6 +4786,7 @@
     if (!tabVisible(tabActual)) mostrar('analisis');
   };
   const mostrar = (tab) => {
+    if (['mercado', 'bajas'].includes(tab)) tab = 'analisis';   // enlaces viejos
     if (!PESTANAS.includes(tab) || !tabVisible(tab)) tab = 'picks';
     tabActual = tab;
     if (tab === 'posiciones') seguro(pintarTablas);
@@ -4928,11 +4932,11 @@
     const dia = seguro(pintarCabecera);
     seguro(pintarHoy, dia);
     for (const f of [pintarFutbol, pintarPrecios, pintarVigilanteHoy, pintarResultados, pintarHistorial, pintarAnalisis, pintarPicks,
-      pintarMercado, pintarBajas, pintarMotorHist, pintarLigas, pintarRendimiento, pintarMotor, pintarExplorar]) seguro(f);
+      pintarMotorHist, pintarLigas, pintarRendimiento, pintarMotor, pintarExplorar]) seguro(f);
     // una liga elegida que no existe en el deporte nuevo se suelta
     if (fLiga && !Object.values(CUENTAS).some((xs) => xs.some((x) => x.liga === fLiga))) {
       fLiga = '';
-      for (const f of [pintarAnalisis, pintarPicks, pintarMercado, pintarBajas, pintarPrecios]) seguro(f);
+      for (const f of [pintarAnalisis, pintarPicks, pintarPrecios]) seguro(f);
     }
     seguro(pintarCarteleraPrecio);
     seguro(pintarPortada);
