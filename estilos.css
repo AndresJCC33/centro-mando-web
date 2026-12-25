@@ -1588,3 +1588,7 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 }
 .pie-guia { padding: 0.5rem 0; border: 0; background: none; color: var(--acento); font: 650 0.95rem/1.2 var(--f); cursor: pointer; }
 @media (max-width: 385px) { #f-liga { font-size: 0.78rem; padding-inline: 0.4rem 0; } }
+
+/* la campana en las filas: dibujo bajo la hora; en «En vivo», el botón entero */
+.an-hora .an-camp { display: grid; place-items: center; width: 2.5rem; height: 2.3rem; min-height: 0; margin: 0.1rem 0 -0.5rem -0.35rem; padding: 0; border: 0; background: none; color: #7b828e; } .an-hora .an-camp svg { width: 1.2rem; height: 1.2rem; } .an-hora .an-camp.on { background: none; color: #ff6b2c; } .an-camp.pd { color: #f5b942; }
+.an-row > .an-camp { grid-column: 1 / -1; justify-content: center; margin-top: 0.35rem; min-height: 2.6rem; }

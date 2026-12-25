@@ -2005,30 +2005,39 @@
   const NO_JUEGA_N = /^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)/;
   // 24-dic (Andrés): campana para que el teléfono y el reloj avisen al terminar un juego. ntfy no acepta envíos desde páginas web, así que
   // abre en GitHub un pedido ya escrito (repo medidor-cloudbet); al tocar «Create», el vigía lo anota y contesta con un aviso.
-  const CAMP = { on: {}, t: 0, mias: [] };   // mias: las que tocó «La puse», aunque el pick se haya caído después
+  const CAMP = { on: {}, t: 0, mias: [], auto: new Set(), pend: {} };   // auto: juegos con pick, que avisan solos; pend: pedidos recién abiertos
+  //   // mias: las que tocó «La puse», aunque el pick se haya caído después
   const leerCampanas = () => {
     if (Date.now() - CAMP.t < 20e3) return;
     CAMP.t = Date.now();
-    fetch(`https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/tb.json?t=${Math.floor(Date.now() / 20e3)}`).then((r) => r.json()).then((j) => {
+    // con un pedido recién abierto se lee sin la copia de unos minutos que guarda GitHub
+    const espera = Object.values(CAMP.pend).some((t) => Date.now() - t < 4 * 60e3);
+    (espera ? fetch('https://api.github.com/repos/AndresJCC33/medidor-cloudbet/contents/datos/tb.json', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' })
+      : fetch(`https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/tb.json?t=${Math.floor(Date.now() / 20e3)}`)).then((r) => r.json()).then((j) => {
+      if (!j.picks) return;
       CAMP.on = j.juegos || {};
+      CAMP.auto = new Set(Object.values(j.picks).filter((x) => ['puesta', 'avisado', 'sin respuesta'].includes(x.estado) && x.u == null).map((x) => x.juego));
       CAMP.mias = Object.values(j.picks || {}).filter((x) => x.estado === 'puesta').map((x) => ({ juego: x.juego, apuesta: x.apuesta, local: x.local, visita: x.visita, mia: true, meta: { m: x.m, lado: x.lado, linea: x.linea } }));
       seguro(() => { pintarFranja(); for (const d of document.querySelectorAll('#an-juegos .an-juego')) pintarMas(d); });
       for (const b of document.querySelectorAll('.an-camp')) if (b.pinta) b.pinta();
     }).catch(() => {});
   };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) leerCampanas(); });
+  setInterval(() => { if (!document.hidden && Object.values(CAMP.pend).some((t) => Date.now() - t < 4 * 60e3)) leerCampanas(); }, 21e3);
   const SVG_CAMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z M10 21h4"/></svg>';
-  const campana = (g) => {
+  const campana = (g, chica) => {   // chica: solo el dibujo, para las filas
     if (!g.id || g.sin_hora || fDia === 'ayer' || Date.now() - Date.parse(g.inicio) > 6 * 3600e3 || (VIVO[g.id] || {}).fin) return null;
-    const w = el('div', 'an-campw'), b = el('a', 'an-camp'); b.target = '_blank'; b.rel = 'noopener'; w.append(b);
+    const b = el('a', 'an-camp' + (chica ? ' chica' : '')); b.target = '_blank'; b.rel = 'noopener';
     b.pinta = () => {
-      const si = !!CAMP.on[g.id];
-      b.classList.toggle('on', si); b.innerHTML = SVG_CAMP; b.append(el('span', '', si ? 'Te aviso al terminar' : 'Avisarme al terminar'));
+      const si = !!CAMP.on[g.id] || CAMP.auto.has(g.id) || picksCentro(g.id).length > 0, pd = !si && Date.now() - (CAMP.pend[g.id] || 0) < 4 * 60e3;
+      const t = si ? 'Te aviso al terminar' : pd ? 'Esperando la confirmación' : 'Avisarme al terminar';
+      b.classList.toggle('on', si); b.classList.toggle('pd', pd); b.innerHTML = SVG_CAMP; b.setAttribute('aria-label', t); if (!chica) b.append(el('span', '', t));
       if (si) b.removeAttribute('href');
       else b.href = `https://github.com/AndresJCC33/medidor-cloudbet/issues/new?title=${encodeURIComponent(`Avisar: ${g.local} – ${g.visita}`)}&body=${encodeURIComponent(`Toca «Create» y te llega el aviso de confirmación.\n\njuego: ${g.id}`)}`;
     };
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (!b.href) { if (chica) e.preventDefault(); return; } CAMP.pend[g.id] = Date.now(); setTimeout(() => { for (const x of document.querySelectorAll('.an-camp')) if (x.pinta) x.pinta(); }, 800); });
     b.pinta();
-    return w;
+    return b;
   };
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
@@ -2036,7 +2045,7 @@
     for (const [k, c] of [['--bl', bl], ['--bv', bv]]) { a.style.setProperty(k, c); a.style.setProperty(k + '0', c); }
     const sub = g.tres ? String(g.sub || '').replace(/^./, (c) => (/^xG/.test(g.sub) ? c : c.toUpperCase())) : `Marcador medio ${g.cod[0]} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.cod[1]} · Total esperado ${nf(1).format(g.total_esp)}`;
     a.append(cartel(g));   // 21-dic (Andrés eligió «Mezcla»): cartel con los colores de cada equipo
-    { const cp = seguro(campana, g); if (cp) a.append(cp); }
+    { const cp = seguro(campana, g); if (cp) { const w = el('div', 'an-campw'); w.append(cp); a.append(w); } }
     a.append(el('p', 'an-sub', sub));
     // 23-dic (Andrés): lo que cambió en el reporte de lesiones, con su hora (reportes.py)
     if ((g.novedades || []).length) {
@@ -2518,7 +2527,9 @@
     const d = el('details', 'an-juego' + (g.apostar ? ' verde' : ''));
     d.dataset.id = g.id;
     const s = el('summary', 'an-row');
-    s.append(el('span', 'an-hora', g.sin_hora ? '—' : new Date(g.inicio).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' })));
+    const hr = el('span', 'an-hora', g.sin_hora ? '—' : new Date(g.inicio).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Caracas' }));
+    s.append(hr);
+    if (!foto && fDia !== 'vivo') { const cp = seguro(campana, g, true); if (cp) hr.append(cp); }   // 25-dic (Andrés): la campana a la vista, sin abrir el juego
     const eq = el('span', 'an-equipos');
     // 23-dic (Andrés): al lado de cada equipo, lo que paga TriunfoBet a que gane (en fútbol, también el empate)
     const mlTB = (lado) => {
@@ -4708,7 +4719,7 @@
     const grupo = (ys, cab) => {
       const s = el('section', 'an-grupo'), k = el('div', 'an-cols'); if (cab) s.append(cab);
       k.append(el('span', '', 'Marcador'), el('span', '', 'Antes')); s.append(k);
-      for (const g of ys) { const d = filaJuego(g); d.firstElementChild.append(el('span', 'viv-mas')); seguro(ponVivo, d); seguro(pintarMas, d); s.append(d); }
+      for (const g of ys) { const d = filaJuego(g); d.firstElementChild.append(el('span', 'viv-mas')); { const cp = seguro(campana, g); if (cp) d.firstElementChild.append(cp); } seguro(ponVivo, d); seguro(pintarMas, d); s.append(d); }
       caja.append(s);
     };
     const van = xs.filter((g) => !(VIVO[g.id] || {}).fin), fin = xs.filter((g) => (VIVO[g.id] || {}).fin), con = (g) => !!picksDe(g.id).length, ligas = new Map();
@@ -5089,6 +5100,7 @@
     if (raiz.classList.contains('an-juego')) {
       const s = raiz.firstElementChild, eqs = s.querySelectorAll('.an-equipos > span');
       raiz.classList.toggle('envivo', !x.fin);
+      if (x.fin) for (const b of raiz.querySelectorAll('.an-camp')) b.remove();   // ya terminó: no hay qué avisar
       [x.l, x.v].forEach((n, i) => {
         if (!eqs[i]) return;
         let m = eqs[i].querySelector('.an-marc');
