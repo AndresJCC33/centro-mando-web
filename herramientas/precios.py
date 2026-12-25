@@ -225,6 +225,18 @@ def consenso(e, ahora, vias, tot=None, hcp=None):
     return out
 
 
+def betfair(e, ahora, vias):
+    """Ganador según Betfair Exchange (apostadores contra apostadores, casi sin margen): {clave: prob.} o None. Llega en la misma
+    consulta que Pinnacle. Solo si es de ahora y su mercado está vivo (las cuotas suman entre 99 y 104 %)."""
+    b = next((b for b in e["bookmakers"] if b["key"].startswith("betfair_ex")), None)
+    m = next((m for m in (b or {}).get("markets") or [] if m["key"] == "h2h"), None)
+    h = _hace(m.get("last_update") or b.get("last_update"), ahora) if m else None
+    q = {o["name"]: 1 / o["price"] for o in (m or {}).get("outcomes") or [] if o.get("price", 0) > 1}
+    if h is None or h > FRESCA or set(q) != set(vias) or not 0.99 <= sum(q.values()) <= 1.04:
+        return None
+    return {k: round(v / sum(q.values()), 4) for k, v in q.items()}
+
+
 def analizar_evento(e, ahora):
     a = _analizar(e, ahora)
     if a:
@@ -233,6 +245,9 @@ def analizar_evento(e, ahora):
         c = consenso(e, ahora, [l["clave"] for l in a.get("lados") or []], (a.get("tot") or {}).get("linea"), (a.get("hcp") or {}).get("linea"))
         if c:
             a["cons"] = c
+        bf = betfair(e, ahora, [l["clave"] for l in a.get("lados") or []])
+        if bf:
+            a["bf"] = bf
     return a
 
 

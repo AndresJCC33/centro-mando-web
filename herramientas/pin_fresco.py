@@ -143,6 +143,8 @@ class Indice:
                 cons.pop(q, None)
                 if e[q].get("cons") is not None:
                     cons[q] = e[q]["cons"]
+                if q == "ml":
+                    x["bf"] = e[q].get("bf")
         x["cons"] = cons
         return x, ts
 
@@ -319,6 +321,12 @@ def testigo(j, me, D):
             if sd and abs(k - ln) <= 3 and 0.01 < p < 0.99:   # otra línea: se pasa por los puntos de diferencia
                 N = NormalDist()
                 return "DraftKings", N.cdf(N.inv_cdf(p) + {"l": -1, "v": 1, "o": 1, "u": -1}[lado] * (k - ln) / sd), D["dk_t"]
+    if j.get("tres") and D.get("idx") and m in ("ml", "dnb", "dc"):   # 25-dic: en fútbol, Betfair primero (se adelanta a Pinnacle)
+        y, ts = D["idx"].de(j)
+        b = (y or {}).get("bf") or {}
+        p = _derivada({"l": b.get(y["local"]), "v": b.get(y["visita"]), "e": b.get("Draw")}, m, lado) if b else None
+        if p:
+            return "Betfair", p, ts.get("ml")
     x = (D.get("mk") or {}).get((j.get("deporte"), j["local"], j["visita"]))   # DraftKings según ESPN (fútbol y lo que falte)
     if x and m in ("ml", "dnb", "dc") and x.get("p"):
         p = _derivada(x["p"], m, lado)
@@ -377,7 +385,7 @@ def revisar(juegos, ahora, F, D):
             if w:
                 r["quien"], r["ev_testigo"] = w[0], _ev_con(w[1], c, me, j)
             if w and r["ev_testigo"] < TESTIGO_MIN:
-                r["falta"] = f"{w[0]} no lo {'ve' if w[0] == 'DraftKings' else 'ven'}: con su precio vale {r['ev_testigo']:+.1%}".replace(".", ",").replace("%", " %").replace("-", "−")
+                r["falta"] = f"{w[0]} no lo {'ven' if w[0] == 'las otras casas' else 've'}: con su precio vale {r['ev_testigo']:+.1%}".replace(".", ",").replace("%", " %").replace("-", "−")
             elif not confirmado(j, m, ahora):
                 r["falta"] = "espera un precio nuevo de Pinnacle"
             elif not w:
@@ -520,7 +528,8 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None, D=None):
                     if lu and P._hace(lu, ahora) > SUSPENDIDO:
                         print(f"  Pinnacle tiene suspendido ese mercado: {e['home_team']} ({m})")
                         continue
-                    r[m] = {"t": lu or t, "x": a[campo], "cons": (a.get("cons") or {}).get(m)}
+                    r[m] = {"t": lu or t, "x": a[campo], "cons": (a.get("cons") or {}).get(m),
+                            **({"bf": a["bf"]} if m == "ml" and a.get("bf") else {})}
             cambio.append(evs[e["id"]][1])
     if cambio:
         antes = {j["id"]: [(o["apuesta"], o["ev"]) for o, _ in _opciones_tb(j)] for j in cambio}
