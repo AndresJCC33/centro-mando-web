@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "66cb0f1b125af7ca4659af3183762b24|Crystal Palace",
+"evento": "66cb0f1b125af7ca4659af3183762b24",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-27",
+"inicio": "2026-12-27T15:00-04:00",
+"partido": "Crystal Palace vs Arsenal",
+"seleccion": "Crystal Palace",
+"clave": "Crystal Palace",
+"cuota": 750,
+"cuota_dec": 8.498,
+"casa": "Unibet (SE)",
+"p_justa": 0.1234,
+"ventaja": 0.0487,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-25T10:05-04:00",
+"p_cierre": 0.1234,
+"clv": 0.0487,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
 "evento": "ed51126bb981ccdc5f5eb1ce0a811f95",
 "deporte_api": "soccer_italy_serie_b",
@@ -23,7 +47,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T06:51-04:00"
+"foto_cierre": "2026-12-25T10:05-04:00"
 },
 {
 "id": "32a32463c9642d094b2b9904ac953a75|Draw",
@@ -48,7 +72,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T06:51-04:00"
+"foto_cierre": "2026-12-25T10:05-04:00"
 },
 {
 "id": "85a2379bc49135f2759709e55af0c4c6|Golden State Warriors",
@@ -73,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T06:51-04:00"
+"foto_cierre": "2026-12-25T10:05-04:00"
 },
 {
 "id": "f1da6293477b9faa2c3a31ffa5fbf3f4|Utah Jazz",
