@@ -47,7 +47,7 @@ def cuota_tb(local, visita, inicio_utc):
         return None
     t0 = datetime.fromisoformat(inicio_utc.replace("Z", "+00:00"))
     for e in d.get("eventos", []):
-        if e.get("torneo") != "LVBP":
+        if e.get("dep") not in (None, "Béisbol") or (not e.get("dep") and "LVBP" not in str(e.get("torneo"))):   # 25-dic: en postemporada el torneo cambia de nombre; mandan equipos y hora
             continue
         try:
             te = datetime.fromisoformat(e["inicio"])

@@ -172,7 +172,7 @@ def nba():
 def lvbp():
     hoy = datetime.now(CARACAS).date()
     ini = hoy.replace(month=10, day=1) if hoy.month >= 9 else hoy.replace(year=hoy.year - 1, month=10, day=1)
-    url = ("https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=R"
+    url = ("https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=R,F,D,L,W"   # 25-dic: también comodín, Round Robin y final
            f"&startDate={ini}&endDate={hoy}")
     js = json.loads(bajar(url))
     juegos = []

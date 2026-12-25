@@ -243,7 +243,7 @@ def lvbp_temporada(hoy):
     """Todos los juegos terminados de la temporada: {team_id: [[pk, fecha, rival, local]]}."""
     if "t" not in _LV_TEMP:
         ini = hoy.replace(month=10, day=1) if hoy.month >= 9 else hoy.replace(year=hoy.year - 1, month=10, day=1)
-        d = _j(f"{STATSAPI}/schedule?sportId=17&leagueId=135&gameType=R&startDate={ini}&endDate={hoy}")
+        d = _j(f"{STATSAPI}/schedule?sportId=17&leagueId=135&gameType=R,F,D,L,W&startDate={ini}&endDate={hoy}")
         out = {}
         for x in d.get("dates", []):
             for g in x.get("games", []):

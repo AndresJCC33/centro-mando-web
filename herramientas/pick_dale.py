@@ -172,6 +172,14 @@ def _clv(h, c):
 EV_ABRIDOR_AVISO = 0.05   # LVBP con abridores: aviso desde 5 %
 
 
+def _kalshi_lvbp(g, meta):
+    """25-dic: lo que paga Kalshi (dinero real, el único precio aparte de TriunfoBet en la LVBP) por el mismo equipo."""
+    k = g.get("kalshi") or {}
+    if meta.get("m") != "ml" or not k.get("p") or len(k["p"]) != 2:
+        return []
+    return [f"Kalshi le da {k['p'][0 if meta['lado'] == 'l' else 1]:.0%} ({k.get('vol') or 0:,} contratos).".replace(",", ".")]
+
+
 def _clave(me):
     import pin_fresco
     return pin_fresco.clave(me)
@@ -262,7 +270,7 @@ def candidatos(ahora):
                                     cuota=c, p=round(pm, 4), ev=round(ev, 4), meta=meta, v=2,
                                     por_que=[f"Abridores: {sj.get('sp_visita')} ({g['visita']}) vs {sj.get('sp_local')} ({g['local']}).",
                                              f"TriunfoBet paga {c:.2f}; el motor LVBP con esos abridores le da {pm:.0%} (justa {1 / pm:.2f}): {ev:+.1%} de valor.",
-                                             "LVBP con abridores, en prueba: se registra sin aviso y se mide."]))
+                                             *_kalshi_lvbp(g, meta), "LVBP con abridores: en prueba, se mide."]))
         # ---- viento (NFL)
         cl = CL.get(f"{g['deporte']}|{g['local']}|{g['visita']}|{g['inicio'][:10]}")
         lt = (g.get("total") or {}).get("linea")

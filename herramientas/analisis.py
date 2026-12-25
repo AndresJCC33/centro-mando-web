@@ -406,7 +406,7 @@ def lvbp(avisos):
     cache = _cache("lvbp_cajas.json")
     hoy = datetime.now(CARACAS).date()
     ini = hoy.replace(month=10, day=1) if hoy.month >= 9 else hoy.replace(year=hoy.year - 1, month=10, day=1)
-    js = json.loads(bajar("https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=R"
+    js = json.loads(bajar("https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=R,F,D,L,W"
                           f"&startDate={ini}&endDate={hoy}"))
     terminados = [(str(g["gamePk"]), d["date"]) for d in js.get("dates", []) for g in d.get("games", [])
                   if g.get("status", {}).get("codedGameState") == "F"]

@@ -20,7 +20,8 @@ from emparejar import parecido  # noqa: E402
 
 BASE = "https://api.elections.kalshi.com/trade-api/v2"
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
-EEUU = {"NBA": ["KXNBAGAME"], "NFL": ["KXNFLGAME"], "NHL": ["KXNHLGAME"], "NCAAB": ["KXNCAAMBGAME"], "NCAAF": ["KXNCAAFGAME"]}
+EEUU = {"NBA": ["KXNBAGAME"], "NFL": ["KXNFLGAME"], "NHL": ["KXNHLGAME"], "NCAAB": ["KXNCAAMBGAME"], "NCAAF": ["KXNCAAFGAME"],
+        "LVBP": ["KXLVBPGAME"]}   # 25-dic: la LVBP no tiene Pinnacle; Kalshi es su único precio con dinero real
 # liga del análisis → series de Kalshi (lista de series de juegos sondeada el 19-dic)
 FUTBOL = {
     "Inglaterra · Premier League": ["KXEPLGAME"], "Inglaterra · Championship": ["KXEFLCHAMPIONSHIPGAME"],

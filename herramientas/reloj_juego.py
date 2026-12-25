@@ -201,7 +201,7 @@ class Ficha:
                 filas.append((FILA.get(x["n"], x["n"]), x["p"]))
         for k, n, mn in (("kalshi", "Kalshi", KS_MIN), ("poly", "Polymarket", PM_MIN)):
             x = g.get(k) or {}
-            if x.get("p") and (x.get("vol") or 0) >= mn:
+            if x.get("p") and ((x.get("vol") or 0) >= mn or g.get("deporte") == "LVBP"):
                 filas.append((n, x["p"]))
         if (g.get("espn") or {}).get("p"):
             filas.append(("ESPN", g["espn"]["p"]))

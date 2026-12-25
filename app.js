@@ -1776,7 +1776,7 @@
     if (!k && !pm) return null;
     const sec = el('section', 'an-bloque an-ks');
     sec.append(el('h4', '', k && pm ? 'Kalshi y Polymarket' : k ? 'Dinero en Kalshi' : 'Dinero en Polymarket'));
-    const pin = (g.fuentes || []).find((f) => f.n.startsWith('Mercado') && f.n !== 'Mercado (TriunfoBet)' && f.n !== 'Mercado (≈ por hándicap)');
+    const pin = (g.fuentes || []).find((f) => f.n.startsWith('Mercado') && (g.deporte === 'LVBP' || f.n !== 'Mercado (TriunfoBet)') && f.n !== 'Mercado (≈ por hándicap)');
     const pp = pin ? (pin.p.length === 3 ? pin.p : [pin.p[0], 1 - pin.p[0]]) : null;
     const n3 = (k || pm).p.length === 3;
     const nombres = n3 ? [g.local, 'Empate', g.visita] : [g.local, g.visita];
@@ -1785,7 +1785,7 @@
     const cols = [['', '']];
     if (k) cols.push(['Kalshi', 'n']);
     if (pm) cols.push(['Polymarket', 'n']);
-    cols.push([g.sin_pinnacle ? 'DraftKings' : 'Pinnacle', 'n']);
+    cols.push([g.deporte === 'LVBP' ? 'TriunfoBet' : g.sin_pinnacle ? 'DraftKings' : 'Pinnacle', 'n']);
     for (const [h, cl] of cols) th.append(el('th', cl, h));
     t.append(th);
     const celda = (p, i) => {
@@ -2129,7 +2129,7 @@
       fila.append(barraApilada(partes, f.n === 'FINAL' ? 30 : 24));
       if (f.n === 'FINAL') filaFinal.push(fila); else q.append(fila);
     }
-    if (g.kalshi && g.kalshi.p && g.kalshi.vol >= KS_MIN) {   // 19-dic: Kalshi (dinero real): referencia aparte, no entra en FINAL
+    if (g.kalshi && g.kalshi.p && (g.kalshi.vol >= KS_MIN || g.deporte === 'LVBP')) {   // 19-dic: Kalshi (dinero real): referencia aparte, no entra en FINAL
       const k = g.kalshi.p;
       const fila = el('div', 'an-fila an-ks-fila');
       fila.append(el('span', 'an-et', 'Kalshi'));

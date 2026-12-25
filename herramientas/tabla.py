@@ -420,6 +420,40 @@ def armar(juegos, bajar=get, rutas=None, lin=None, T=None):
 
 SIEMPRE = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa"]
 MLB = "https://statsapi.mlb.com/api/v1/standings?leagueId=135&hydrate=team&season={}"
+MLB_RR = "https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=L&startDate={}-12-20&endDate={}-02-10"
+
+
+def _corto_lvbp(n):
+    return "La Guaira" if "La Guaira" in n else n.split()[-1] if "Magallanes" in n else n.split()[0]
+
+
+def round_robin(d, escudo):
+    """La tabla del Round Robin a partir del calendario (la liga no la publica como posiciones). None si aún no hay juegos."""
+    e, js = {}, []
+    for x in d.get("dates") or []:
+        for g in x.get("games") or []:
+            h, a = g["teams"]["home"], g["teams"]["away"]
+            for t in (h, a):
+                e.setdefault(t["team"]["name"], {"g": 0, "p": 0, "d": 0, "r": []})
+            if (g.get("status") or {}).get("codedGameState") == "F" and None not in (h.get("score"), a.get("score")):
+                js.append((g.get("gameDate") or "", h["team"]["name"], a["team"]["name"], h["score"], a["score"]))
+    if not js:
+        return None
+    for _, h, a, ph, pa in sorted(js):
+        for yo, f, c in ((h, ph, pa), (a, pa, ph)):
+            t = e[yo]
+            t["g" if f > c else "p"] += 1
+            t["d"] += f - c
+            t["r"].append("G" if f > c else "P")
+    x = sorted(e.items(), key=lambda kv: (-(kv[1]["g"] - kv[1]["p"]), -kv[1]["g"], -kv[1]["d"], kv[0]))
+    g0, p0, fs = x[0][1]["g"], x[0][1]["p"], []
+    for i, (n, t) in enumerate(x):
+        jd, r, k = ((g0 - t["g"]) + (t["p"] - p0)) / 2, t["r"], 0
+        while k < len(r) and r[-1 - k] == r[-1]:
+            k += 1
+        fs.append([_corto_lvbp(n), escudo(n), "b" if i < 2 else None, f'{t["g"]}-{t["p"]}', "–" if jd <= 0 else f"{jd:g}", f'{t["d"]:+d}',
+                   f'{r[-10:].count("G")}-{r[-10:].count("P")}' if r else "–", f"{r[-1]}{k}" if r else "–"])
+    return {"nombre": "Round Robin", "cab": ["G-P", "JD", "Dif", "U10", "Racha"], "filas": fs, "zonas": [["A la final", "b"]]}
 
 
 def lvbp(bajar=get, hoy=None):
@@ -439,14 +473,24 @@ def lvbp(bajar=get, hoy=None):
             continue
         g0, p0 = x[0]["wins"], x[0]["losses"]
         fs = []
-        for t in x:
+        for i, t in enumerate(x):
             n, g, p = t["team"]["name"], t["wins"], t["losses"]
             jd = ((g0 - g) + (p - p0)) / 2
             u = next((f'{s["wins"]}-{s["losses"]}' for s in (t.get("records") or {}).get("splitRecords") or [] if s["type"] == "lastTen"), "–")
             c = (t.get("streak") or {}).get("streakCode") or ""
-            corto = "La Guaira" if "La Guaira" in n else n.split()[-1] if "Magallanes" in n else n.split()[0]
-            fs.append([corto, por.get(llano(n)), None, f"{g}-{p}", "–" if jd <= 0 else f"{jd:g}", f'{t.get("runDifferential", 0):+d}', u, c.replace("W", "G").replace("L", "P") or "–"])
-        ts.append({"nombre": "", "cab": ["G-P", "JD", "Dif", "U10", "Racha"], "filas": fs, "zonas": []})
+            z = "b" if i < 4 else "r" if i < 6 else None   # 2026-27: 4 directos al Round Robin; 5.º y 6.º juegan el comodín
+            fs.append([_corto_lvbp(n), por.get(llano(n)), z, f"{g}-{p}", "–" if jd <= 0 else f"{jd:g}", f'{t.get("runDifferential", 0):+d}', u, c.replace("W", "G").replace("L", "P") or "–"])
+        ts.append({"nombre": "", "cab": ["G-P", "JD", "Dif", "U10", "Racha"], "filas": fs, "zonas": [["Round Robin", "b"], ["Comodín", "r"]]})
+    if hoy.month in (12, 1, 2):   # 25-dic: en enero manda el Round Robin; va arriba y la ronda regular queda debajo
+        a = hoy.year if hoy.month == 12 else hoy.year - 1
+        try:
+            rr = round_robin(bajar(MLB_RR.format(a, a + 1)), lambda n: por.get(llano(n)))
+        except Exception as ex:  # noqa: BLE001
+            print("Round Robin LVBP", type(ex).__name__, ex)
+            rr = None
+        if rr:
+            ts[0]["nombre"] = "Ronda regular"
+            ts.insert(0, rr)
     return ts
 
 

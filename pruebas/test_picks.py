@@ -1,5 +1,5 @@
 """Pruebas de las reglas de los picks (25-dic): python -m unittest discover pruebas"""
-import json, os, subprocess, sys, tempfile, unittest
+import json, os, subprocess, sys, tempfile, unittest, unittest.mock
 from datetime import datetime, timedelta, timezone
 AQUI = os.path.dirname(os.path.abspath(__file__)); HER = os.path.join(AQUI, "..", "herramientas"); sys.path.insert(0, HER)
 import emparejar as E, pick_dale as D, pin_fresco as PF, precios as P, publicar as PU, triunfobet as TB
@@ -112,6 +112,42 @@ class Publicar(unittest.TestCase):
         r = subprocess.run([sys.executable, os.path.abspath(os.path.join(HER, "publicar.py")), "Prueba"], cwd=w["m"], capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr)
         x = json.loads(sh("git show main:datos/pick_dale.json", os.path.join(d, "o.git"))); self.assertEqual(set(x["hist"]), {"a", "b", "lakers"}); self.assertEqual(x["hist"]["a"]["estado"], "retirado"); self.assertEqual(x["hist"]["a"]["avisado"], "2026-12-24T20:10")
         self.assertEqual(x["hist"]["b"]["cuota"], 3); self.assertEqual({h["id"] for h in x["ahora"]}, {"b", "lakers"})
+
+
+class Lvbp(unittest.TestCase):   # 25-dic: postemporada, Kalshi y Round Robin
+    INI = "2027-01-03T23:00:00Z"
+    def ev(self, torneo="LVBP Round Robin", dep="Béisbol"):
+        return {"dep": dep, "torneo": torneo, "pais": "Venezuela", "local": "Leones Del Caracas", "visita": "Tigres de Aragua", "inicio": "2027-01-03T23:00:00Z", "ml": [1.8, None, 1.9],
+                "tot": [{"linea": 11.5, "o": 1.87, "u": 1.83}]}
+    def test_torneo_con_otro_nombre(self):
+        import lvbp_abridores as A
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "datos")); viejo = A.DATOS if hasattr(A, "DATOS") else None
+            for t, dep, hay in (("LVBP", "Béisbol", 1), ("LVBP Round Robin", "Béisbol", 1), ("Playoffs", "Béisbol", 1), ("NBA", "Baloncesto", 0)):
+                doc = {"generado": "x", "eventos": [self.ev(t, dep)]}
+                with unittest.mock.patch.object(A.json, "load", return_value=doc), unittest.mock.patch("builtins.open", unittest.mock.mock_open(read_data="{}")):
+                    self.assertEqual(bool(A.cuota_tb("Leones del Caracas", "Tigres de Aragua", self.INI)), bool(hay), t)
+    def test_kalshi(self):
+        import kalshi as K
+        e = [{"ev": "KXLVBPGAME-27JAN031800ARACAR", "serie": "KXLVBPGAME", "occ": "2027-01-04T03:00:00Z", "lados": [
+            {"n": "Tigres de Aragua", "empate": False, "p": .44, "bid": .42, "ask": .46, "prev": .45, "vol": 300., "vol24": 300., "oi": 200.},
+            {"n": "Leones de Caracas", "empate": False, "p": .58, "bid": .56, "ask": .6, "prev": .55, "vol": 500., "vol24": 500., "oi": 200.}]}]
+        j = {"deporte": "LVBP", "local": "Leones", "visita": "Tigres", "inicio": "2027-01-03T18:00:00-05:00"}
+        self.assertEqual(K.series_de([j]), ["KXLVBPGAME"]); r = K.emparejar(j, e); self.assertEqual(r[1]["n"], "Leones de Caracas")
+        k = K.resumen(*r); self.assertAlmostEqual(k["p"][0], .5686, 3)
+        self.assertEqual(D._kalshi_lvbp({"kalshi": k}, {"m": "ml", "lado": "v"}), ["Kalshi le da 43% (800 contratos)."]); self.assertEqual(D._kalshi_lvbp({"kalshi": k}, {"m": "tot", "lado": "o"}), [])
+    def test_round_robin(self):
+        import tabla as TA
+        g = lambda f, h, a, ph, pa, s="F": {"gameDate": f, "status": {"codedGameState": s}, "teams": {"home": {"team": {"name": h}, "score": ph}, "away": {"team": {"name": a}, "score": pa}}}
+        L, C, T = "Cardenales de Lara", "Leones del Caracas", "Tiburones de La Guaira"
+        d = {"dates": [{"games": [g("2027-01-02", L, C, 5, 3), g("2027-01-03", C, T, 9, 2), g("2027-01-04", T, L, 1, 4), g("2027-01-05", L, C, None, None, "S")]}]}
+        t = TA.round_robin(d, lambda n: n[:3]); self.assertEqual([(x[0], x[2], x[3], x[4], x[5], x[7]) for x in t["filas"]],
+            [("Cardenales", "b", "2-0", "–", "+5", "G2"), ("Leones", "b", "1-1", "1", "+5", "G1"), ("La Guaira", None, "0-2", "2", "-10", "P2")])
+        self.assertIsNone(TA.round_robin({"dates": [{"games": [g("2027-01-02", L, C, None, None, "S")]}]}, str))
+        st = {"records": [{"teamRecords": [{"team": {"name": f"Equipo{i} de X"}, "wins": 30 - i, "losses": 26 + i, "leagueRank": str(i + 1)} for i in range(8)]}]}
+        x = TA.lvbp(lambda u: d if "schedule" in u else st, datetime(2027, 1, 6)); self.assertEqual([y["nombre"] for y in x], ["Round Robin", "Ronda regular"])
+        self.assertEqual([f[2] for f in x[1]["filas"]], ["b"] * 4 + ["r"] * 2 + [None] * 2)
+        x = TA.lvbp(lambda u: {} if "schedule" in u else st, datetime(2026, 12, 26)); self.assertEqual([y["nombre"] for y in x], [""])
 
 
 if __name__ == "__main__":
