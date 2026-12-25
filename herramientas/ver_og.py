@@ -23,7 +23,8 @@ for f in F:
     if time.time()-T0>MX: print("SON sin tiempo, quedó en",f["startTime"]); break
     t=D(f["startTime"]); r={}
     for cs in sys.argv[7:]:
-        h=g("historical-odds",fixtureId=f["fixtureId"],bookmakers=cs)
+        ex={"outcomeId":[o[0] for k,v in MK.items() if v[1]==("1x2" if SID==10 else "moneyline") and v[2] in("fulltime","result") for o in v[3]][0]} if cs=="betfair-ex" else {}
+        h=g("historical-odds",fixtureId=f["fixtureId"],bookmakers=cs,**ex)
         for bk,v in ((h or {}).get("bookmakers") or {}).items():
             q={}
             for mid,mm in v.get("markets",{}).items():
