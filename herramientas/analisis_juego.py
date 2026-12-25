@@ -1688,6 +1688,12 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
             motores, MARG, TOT, fz = fuerza.aplicar(dep, p, motores, MARG, TOT, p.get("_ids"))
             if fz and pk is None:
                 pfin = float(np.mean([z[1] for z in motores if z[1] is not None]))
+            for o in V if fz and pk is not None else []:   # la opinión del ganador también cambia de lado o de fuerza
+                mt = o.get("meta") or {}
+                if mt.get("m") == "ml" and mt.get("lado") in ("l", "v"):
+                    q, k_ = float(np.mean([z[1] for z in motores if z[1] is not None])), pk
+                    q, k_ = (q, k_) if mt["lado"] == "l" else (1 - q, 1 - k_)
+                    o["motor_ok"], o["lejos"] = bool(k_ <= q <= k_ + 0.20), bool(q > k_ + 0.20)
         except Exception as e:  # noqa: BLE001
             AVISOS.append(f"fuerza {dep} {p.get('local')}: {type(e).__name__}: {e}")
     if dep in ("NFL", "NBA", "NCAAB", "NHL", "NCAAF"):
