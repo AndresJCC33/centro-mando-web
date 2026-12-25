@@ -6,10 +6,10 @@ a{color:inherit;text-decoration:none}summary{list-style:none;display:block}summa
 .i{position:absolute;opacity:0;pointer-events:none}
 footer{text-align:center;color:#ff6b2c;font-weight:800;font-size:12px;padding:16px 8px 0}footer small{display:block}
 nav{position:sticky;top:0;z-index:5;display:flex;background:#000;border-bottom:1px solid #2c3039}
-nav label{flex:1;text-align:center;padding:8px 0 7px;color:#a3a9b4;font-weight:700;font-size:13px;line-height:1.2;border-bottom:3px solid transparent}
+nav label{flex:1;text-align:center;padding:8px 0 7px;color:#a3a9b4;font-weight:700;font-size:13px;line-height:1.2;border-bottom:3px solid transparent}nav.n4_ label{flex:auto;padding:8px 1px 7px;font-size:11.5px;white-space:nowrap}.vn:not(:empty):before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff3b45;margin:0 2px 1px 2px}.vn{font-weight:700}
 section{display:none;padding:0 5px}
-#p1:checked~nav [for=p1],#p2:checked~nav [for=p2],#p3:checked~nav [for=p3]{color:#fff;border-color:#ff6b2c}
-#p1:checked~.s1,#p2:checked~.s2,#p3:checked~.s3{display:block}
+#p1:checked~nav [for=p1],#p2:checked~nav [for=p2],#p3:checked~nav [for=p3],#p4:checked~nav [for=p4]{color:#fff;border-color:#ff6b2c}
+#p1:checked~.s1,#p2:checked~.s2,#p3:checked~.s3,#p4:checked~.s4{display:block}
 .fi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
 .fi label{position:relative;height:40px;border-radius:11px;background:#1b1f27;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:11.5px;border:2px solid transparent}.fi b{font-size:10.5px;line-height:1.1;font-weight:700}
 .fi small{position:absolute;right:3px;top:1px;font-size:10.5px;font-weight:700;color:#d5d9e0}.fi .ce{display:none}
@@ -34,7 +34,13 @@ h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:
 .ok{display:flex;gap:4px 10px;flex-wrap:wrap;padding:0 10px 8px;font-size:11.5px;color:#cfd3da}.ok span:before{content:"✓ ";color:#4ade80;font-weight:800}.ok .no:before{content:"✗ ";color:#f87171}
 .v{gap:5px;margin-top:7px}.v:not(.so){display:flex}.v p{flex:1;background:#15181e;border-radius:12px;padding:6px 3px;text-align:center}.v b{display:block;font-size:15px}.v small{display:block;font-size:11px;line-height:1.1;min-height:0}
 .c{display:flex;gap:8px;padding-top:7px;font-weight:700}.c small{display:block}.c:before{content:"·";width:14px;font-weight:800}.c.si:before{content:"✓";color:#4ade80}.c.no:before{content:"✗";color:#f87171}
-@media(min-width:200px){.m{height:74px}.g{width:44px;height:44px}.fi label{height:43px}.fi .ic{width:24px;height:24px}}
+.vx{display:none!important}.lv .w{padding-bottom:2px}.lv .w span{font-size:12.5px}
+.ve{padding:0 9px 7px}.vb{display:flex;align-items:center;gap:6px;font-size:12px}.vb small{flex:none}.vb i{flex:1;height:7px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);background:linear-gradient(90deg,var(--l) var(--a),#59606c var(--a) var(--b),var(--v) var(--b))}
+.vd{font-size:11.5px;font-weight:600;color:#cfd3da;padding-top:4px}.vd:empty,.vt:empty{display:none}.vd b{color:#ff7a70}
+.vp{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #2c3039;margin-top:6px;padding-top:5px;font-size:12px;font-weight:700}.vp b{white-space:nowrap;color:#cfd3da}.vp.si b{color:#4ade80}.vp.no b{color:#f87171}
+.vt{margin-top:5px;border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}.vt th:first-child{width:40%}.vt td,.vt th{border-top:1px solid #262b34;padding:3px 0;text-align:center}.vt th{border:0;color:#a3a9b4;font-size:10.5px;font-weight:500;text-align:center}.vt td:first-child{text-align:left;font-weight:700}.vt td:last-child{font-weight:800}
+.px{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#15181e;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:12px;font-weight:700}.px small{text-align:right;white-space:nowrap}.vh{text-align:center}
+@media(min-width:200px){nav.n4_ label{font-size:12.5px}.m{height:74px}.g{width:44px;height:44px}.fi label{height:43px}.fi .ic{width:24px;height:24px}}
 .f_ main{padding:0 5px}.f_ section{padding:0}.f_ .j{margin-top:0}
 .ar{display:flex;justify-content:space-between;align-items:center;padding-right:6px}.ar small{font-size:12px;font-weight:700;color:#d5d9e0}
 .vo{display:inline-block;color:#ff6b2c;font-weight:700;font-size:13px;text-decoration:none;padding:7px 14px 7px 5px}

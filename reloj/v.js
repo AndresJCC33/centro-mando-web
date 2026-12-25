@@ -1,18 +1,43 @@
-(function(){var D=document,T0=Date.now(),B='https://site.api.espn.com/apis/site/v2/sports/';
+(function(){var D=document,T0=Date.now(),B='https://site.api.espn.com/apis/site/v2/sports/',M='https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk=',Z=D.querySelector('.s4'),tic=0,U={};
 function L(k){try{return sessionStorage.getItem(k)}catch(e){}}function S(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function A(x,s){return[].slice.call((x||D).querySelectorAll(s))}function vx(n,si){if(n)n.classList.toggle('vx',si)}
 ['p','f','t'].forEach(function(k){var e=L(k)&&D.getElementById(L(k));if(e&&e.name==k)e.checked=true});
 if(location.hash){var hh=D.getElementById('t-'+location.hash.slice(1));if(hh)hh.checked=true}
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.vo');if(a&&D.referrer.indexOf(location.origin)==0&&history.length>1){e.preventDefault();history.back()}});
-D.addEventListener('change',function(e){if(e.target.className=='i'){S(e.target.name,e.target.id);var b=e.target.name=='t'&&D.querySelector('.tb');if(b)scrollTo(0,Math.min(scrollY,b.offsetTop-4));else scrollTo(0,0);vivo()}});
-function reloj(s,d){var n=s.period||0,c=s.displayClock||'',t=s.type||{};if(t.name=='STATUS_HALFTIME')return'Medio';if(d[0]=='soccer')return c||'En juego';
+D.addEventListener('change',function(e){if(e.target.className=='i'){S(e.target.name,e.target.id);var b=e.target.name=='t'&&D.querySelector('.tb');if(b)scrollTo(0,Math.min(scrollY,b.offsetTop-4));else scrollTo(0,0);cuenta();vivo()}});
+function reloj(s,d){var n=s.period||0,c=s.displayClock||'',t=s.type||{};if(t.name=='STATUS_HALFTIME')return'Medio';if(d[0]=='soccer')return c||'En juego';if(c=='0:00'||c=='0.0')c='fin';
 if(d[0]=='hockey')return(n>3?'TE':'P'+n)+' '+c;if(d[1]=='mens-college-basketball')return(n>2?'TE':n+'T')+' '+c;return(n>4?'TE':'C'+n)+' '+c}
+function espn(j,e){var d=e.split('/'),c=(j.competitions||[])[0]||{},s=c.status||j.status||{},t=s.type||{},q=c.situation||{},P=(q.lastPlay||{}).probability,o={st:t.state,ok:t.completed,ls:[]},h,a;
+(c.competitors||[]).forEach(function(x){if(x.homeAway=='home')h=x;else a=x});if(!h||!a)return o;o.h=+h.score;o.a=+a.score;o.x=reloj(s,d);
+if(t.state=='in'){if(P&&P.homeWinPercentage!=null){o.ph=P.homeWinPercentage;o.pa=P.awayWinPercentage}
+if(d[0]=='football'&&q.down>0&&t.name!='STATUS_HALFTIME'){o.b=q.possession==h.id?'h':q.possession==a.id?'a':'';o.dn=q.down+'.º y '+(/goal/i.test(q.shortDownDistanceText||'')?'gol':q.distance);o.rz=q.isRedZone}}
+var x=h.linescores||[],y=a.linescores||[],r=d[0]=='hockey'?3:d[0]=='soccer'||d[1]=='mens-college-basketball'?2:4;
+for(var i=0;i<Math.max(x.length,y.length);i++)o.ls.push([i<r?i+1:'TE',(x[i]||{}).value,(y[i]||{}).value]);return o}
+function mlb(j){var g=j.dates[0].games[0],q=g.linescore||{},e=g.status.abstractGameState,n=q.currentInning,m=q.inningState=='Middle'||q.inningState=='End',t=q.teams||{},h=t.home||{},a=t.away||{};
+return{st:e=='Final'?'post':e=='Live'?'in':'pre',ok:1,h:+g.teams.home.score||0,a:+g.teams.away.score||0,x:n?(m?'Fin ':q.isTopInning?'▲ ':'▼ ')+n:'En juego',
+nt:e=='Live'&&q.outs!=null&&!m?q.outs+(q.outs==1?' out':' outs'):'',ls:h.hits==null?[]:[['H',h.hits,a.hits],['E',h.errors,a.errors]]}}
 function va(n,l,v){var m=n.dataset.m,s=n.dataset.s,x=parseFloat(n.dataset.n);if(m=='ml'||m=='1x2')return s=='l'?l-v:s=='v'?v-l:l==v?1:-1;
 if(m=='hcp')return(l-v+x)*(s=='l'?1:-1);if(m=='tot')return(l+v-x)*(s=='o'?1:-1);return null}
-function pinta(n,j){var c=(j.competitions||[])[0]||{},s=c.status||j.status||{},t=s.type||{},l,v;if(!t.state||t.state=='pre')return;
-(c.competitors||[]).forEach(function(q){if((q.homeAway=='home')!=!!n.dataset.i)l=+q.score;else v=+q.score});if(isNaN(l)||isNaN(v))return;
-var f=t.state=='post',ok=f&&t.completed,h=f?(ok?'Final':'Suspendido'):reloj(s,n.dataset.e.split('/'));n.fin=f;n.classList.toggle('vv',!f);n.querySelector('.t').textContent=h;
-if(n.classList.contains('j')){var q=n.querySelectorAll('.q b');q[0].textContent=l;q[1].textContent=v;if(ok&&l!=v)n.querySelector('.m').classList.add(l>v?'gl':'gv')}
-else{var g=va(n,l,v),r=l+' – '+v+'\n';if(ok&&g!==null)r+=g>0?'ganado':g<0?'perdido':'nulo';else if(!f&&g!==null)r+=n.dataset.m=='tot'?'van '+(l+v):g>0?'va ganando':g<0?'va perdiendo':'empatado';n.querySelector('.rs').textContent=r;if(ok&&g<0)n.classList.add('p');n.classList.add('vv')}}
-function vivo(){if(D.hidden)return;var a=Date.now()/1e3,E={};[].forEach.call(D.querySelectorAll('[data-e]'),function(n){var t=a-n.dataset.t;if(!n.fin&&t>0&&t<21600&&n.offsetParent)(E[n.dataset.e]=E[n.dataset.e]||[]).push(n)});
-Object.keys(E).slice(0,20).forEach(function(e){fetch(B+e).then(function(r){return r.json()}).then(function(j){E[e].forEach(function(n){pinta(n,j)})}).catch(function(){})})}
-D.addEventListener('visibilitychange',function(){if(!D.hidden){if(Date.now()-T0>9e5)location.reload();else vivo()}});vivo();setInterval(vivo,6e4)})()
+function como(n,l,v,f,ok){var g=va(n,l,v);if(g===null||f&&!ok)return'';if(f)return g>0?'ganado':g<0?'perdido':'nulo';return n.dataset.m=='tot'?'van '+(l+v):g>0?'va ganando':g<0?'va perdiendo':'empatado'}
+function pc(x){return Math.round(x*100)+' %'}
+function pinta(n,o){var z=Z&&Z.contains(n),i=!!n.dataset.i,l=i?o.a:o.h,v=i?o.h:o.a;if(o.st=='pre'&&z)vx(n,true);if(!o.st||o.st=='pre'||isNaN(l)||isNaN(v))return;
+var f=o.st=='post',ok=f&&o.ok;n.fin=f;n.classList.toggle('vv',!f);vx(n,false);n.querySelector('.t').textContent=f?(ok?'Final':'Suspendido'):o.x;
+if(n.classList.contains('j')){var q=n.querySelectorAll('.q b');q[0].textContent=l;q[1].textContent=v;if(ok&&l!=v)n.querySelector('.m').classList.add(l>v?'gl':'gv');debajo(n,o,i,l,v,f,ok)}
+else{var g=va(n,l,v),r=como(n,l,v,f,ok);n.querySelector('.rs').textContent=l+' – '+v+'\n'+r;if(ok&&g<0)n.classList.add('p');n.classList.add('vv')}
+if(z&&f&&!n.closest('.vf')){var w=D.createElement('div');w.dataset.l=n.closest('.bl').dataset.l;w.appendChild(n);Z.querySelector('.vf').appendChild(w)}}
+function debajo(n,o,i,l,v,f,ok){var E=n.querySelector('.ve');if(!E)return;vx(E,false);var b=E.querySelector('.vb'),d=E.querySelector('.vd'),t=E.querySelector('.vt'),N=A(n,'.w span').map(function(x){return x.textContent});
+if(b){vx(b,f);if(o.ph!=null){var p=i?o.pa:o.ph,q=i?o.ph:o.pa,c=b.children;c[0].textContent='Ahora';c[1].textContent=pc(p);c[3].textContent=pc(q);c[2].style.setProperty('--a',p*100+'%');c[2].style.setProperty('--b',100-q*100+'%')}}
+d.textContent=f?'':o.nt||(o.dn?(o.b?'Balón '+N[(o.b=='h')==i?1:0]+', ':'')+o.dn:'');if(!f&&o.rz&&o.dn){var r=D.createElement('b');r.textContent=' · zona roja';d.appendChild(r)}
+if(t&&o.ls.length){t.textContent='';[['',0],[N[0],i?2:1],[N[1],i?1:2]].forEach(function(x,k){var R=t.insertRow(),K=function(y){var e=D.createElement(k?'td':'th');e.textContent=y==null?'–':y;R.appendChild(e)};K(x[0]);o.ls.forEach(function(y){K(y[x[1]])});K(k?k==1?l:v:o.nt==null?'T':'C')})}
+A(E,'.vp').forEach(function(x){var g=va(x,l,v);x.lastChild.textContent=como(x,l,v,f,ok);var c=f||x.dataset.m!='tot'?0:x.dataset.s=='o'?1:-1;x.classList.toggle('si',g>0&&c>=0);x.classList.toggle('no',g<0&&c<=0)})}
+function cuenta(){if(!Z)return;var F=D.querySelector('.i[name=f]:checked').id.slice(2),n=0,m=0,G={},ter=[],a=Date.now()/1e3;
+A(Z,'.bl').forEach(function(b){var k=A(b,'.lv:not(.vx)').length,c=b.dataset.l;vx(b,!k);n+=k;if(k)G[c]=(G[c]||0)+k;if(F=='todas'||F==c)m+=k});
+A(Z,'.vf>div').forEach(function(d){ter.push(d.dataset.l)});var h=Z.querySelector('.vf h2');vx(h,!ter.length);h.dataset.l=ter.join(' ');
+A(Z,'.fi label').forEach(function(x){var c=x.htmlFor.slice(2),s=x.querySelector('small');if(s){s.textContent=G[c]||'';x.classList.toggle('ce',!G[c])}});
+vx(Z.querySelector('.fi'),F=='todas'&&Object.keys(G).length<2);vx(Z.querySelector('.vm'),m>0);vx(Z.querySelector('.vh'),!m);A(Z,'.px').forEach(function(x){vx(x,x.dataset.t<a)});D.querySelector('.vn').textContent=n||''}
+function vivo(){if(D.hidden)return;var a=Date.now()/1e3,E={};A(D,'[data-e]').forEach(function(n){var t=a-n.dataset.t;if(!n.fin&&t>0&&t<21600&&(n.offsetParent||Z&&Z.contains(n)&&(!n.ya||D.getElementById('p4').checked)))(E[n.dataset.e]=E[n.dataset.e]||[]).push(n)});
+var K=Object.keys(E),H=innerHeight,W={};K.forEach(function(e){W[e]=(U[e]||0)-(E[e].some(function(n){var r=n.offsetParent&&n.getBoundingClientRect();return r&&r.bottom>-H&&r.top<2*H})?1e13:0)});
+K.sort(function(x,y){return W[x]-W[y]}).slice(0,tic?24:90).forEach(function(e){U[e]=Date.now();var b=e.slice(0,4)=='mlb/';fetch(b?M+e.slice(4):B+e).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var o=b?mlb(j):espn(j,e);E[e].forEach(function(n){n.ya=1;pinta(n,o)});cuenta();
+var h=Z&&Z.querySelector('.vh'),d=new Date();if(h)h.textContent=D.querySelector('.vn').textContent?'Marcador de las '+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2):''}).catch(function(){})})}
+D.addEventListener('visibilitychange',function(){if(!D.hidden){if(Date.now()-T0>9e5)location.reload();else vivo()}});cuenta();vivo();
+setInterval(function(){tic++;var p=D.getElementById('p4');if(tic%3==0||!Z||p&&p.checked)vivo()},2e4)})()

@@ -2,7 +2,9 @@
 
 El reloj abre páginas desde Mensajes o Mail, pero la página completa baja más de 6 MB de datos. Esta es una sola página de pocos
 KB, ya armada: los picks que se juegan en TriunfoBet, los juegos y lo de ayer, con filtro por liga. Usa los mismos archivos que la página.
-Las pestañas y el filtro son solo estilos; el único programa (JS) trae de ESPN el marcador de los juegos que ya empezaron.
+Las pestañas y el filtro son solo estilos; el único programa (JS) trae el marcador de los juegos que ya empezaron.
+24-dic, 23:00 (Andrés): pestaña «En vivo» con todos los juegos en curso. Lleva escondidos los que empiezan en las próximas 3 horas y
+el programa los enseña cuando arrancan, sin esperar la próxima corrida.
 24-dic, 19:00: rehecha para un Series 11 (187 × 223 y 208 × 248 puntos). El reloj no baja letras de páginas: todo tiene que verse
 bien también con la letra del sistema.
 
@@ -216,9 +218,23 @@ def ir(id_, FI, cls, ancla=""):
     return ("a", f'<a class="{cls}" href="../reloj/j/{f}.html{ancla}"') if f in FI else ("div", f'<div class="{cls}"')
 
 
+LVBP = {}
+
+
+def lvbp(g):
+    """El juego de la LVBP en statsapi.mlb.com (ESPN no la lleva), o None."""
+    if g["deporte"] != "LVBP" or g.get("sin_hora"):
+        return None
+    if not LVBP:
+        LVBP.update({k: x for k, x in leer("lvbp_abridores").items() if isinstance(x, dict) and x.get("inicio")} or {"": None})
+    return next((k for k, x in LVBP.items() if x and J_igual(x["local"], g["local"]) and J_igual(x["visita"], g["visita"])
+                 and abs((ini(x) - ini(g)).total_seconds()) < 8 * 3600), None)
+
+
 def vivo(g, EV):
-    """Lo que necesita el programa del marcador: el evento de ESPN, si allá va con la localía al revés y cuándo empieza."""
-    e = EV.get((g["local"], g["visita"], dia(g)))
+    """Lo que necesita el programa del marcador: el evento (ESPN o statsapi), si allá va con la localía al revés y cuándo empieza."""
+    k = lvbp(g)
+    e = ("mlb/" + k, False) if k else EV.get((g["local"], g["visita"], dia(g)))
     if not e or g.get("sin_hora"):
         return ""
     return f' data-e="{e[0]}" data-t="{int(ini(g).timestamp())}"' + (' data-i="1"' if e[1] else "")
@@ -275,6 +291,38 @@ def pick(x, ap, cuota, cat, LG, EV, FI, cuando_="", u=None, estado=""):
                     f'><p class="kt"><b>{cat}</b><span class="t">{cuando_}</span></p><div class="kb"><b>{escape(acorta(ap, x))}</b>{logo((LG.get("equipos") or {}).get(q), "e", 96)}</div>',
                     f'<p class="kc"><em>{am(cuota) if u is None else _u(u) + " u"}</em><span class="rs">{escape(corto(x, "l"))} – {escape(corto(x, "v"))}</span></p>',
                     f'<p class="kp"><span>Prob. {_pc(p)}</span><span>Valor {_ev(ev)}</span></p>' if p is not None and u is None else "", f"</{e}>"])
+
+
+def apuestas(PD, id_):
+    """Los picks de TriunfoBet sin resultado de un juego: [(apuesta, mercado)]."""
+    out = {}
+    for x in (PD.get("hist") or {}).values():
+        if x.get("juego") == id_ and x.get("cat") in CAT and x.get("tipo") != "jugador" and x.get("estado") != "retirado" and x.get("resultado") == "PENDIENTE" and de_tb(x):
+            out[x["apuesta"]] = x.get("meta") or {}
+    return list(out.items())
+
+
+def en_curso(g, PD, tabla=False):
+    """Lo que va debajo del marcador de un juego en curso. Sale con lo de antes del juego y el programa pone lo de ahora: quién gana
+    según ESPN, el balón, la tabla por periodo (solo en la ficha) y cómo va cada pick."""
+    P, h = probs(g), ""
+    if P["l"] is not None:
+        a, b = P["l"] * 100, (1 - P["v"]) * 100
+        h += f'<p class="vb"><small>Antes</small><b>{_pc(P["l"])}</b><i style="--a:{a:.0f}%;--b:{b:.0f}%"></i><b>{_pc(P["v"])}</b></p>'
+    h += '<p class="vd"></p>' + ('<table class="vt"></table>' if tabla else "")
+    for ap, m in apuestas(PD, g["id"]):
+        h += (f'<p class="vp" data-m="{m.get("m", "")}" data-s="{m.get("lado", "")}" data-n="{m.get("linea") if m.get("linea") is not None else ""}">'
+              f'<span>{escape(acorta(ap, g))}</span><b></b></p>')
+    return h
+
+
+def viva(g, LG, COL, EV, FI, PD, falta=False):
+    """La tarjeta de «En vivo». falta: todavía no empieza; va escondida (vx) hasta que el marcador diga que arrancó."""
+    c = cartel(g, LG, COL, hora(g) if falta else "En juego", ("–", "–"))
+    e, a = ir(g["id"], FI, "j lv" + (" vx" if falta else " vv"))
+    cl = tono(COL, g["local"])
+    return (f'{a}{vivo(g, EV)} style="--l:{cl};--v:{tono(COL, g["visita"], cl)}">{c}<div class="w"><p>{nombre(g, "l")}</p><p>{nombre(g, "v")}</p></div>'
+            f'<div class="ve">{en_curso(g, PD)}</div></{e}>')
 
 
 # ---------------------------------------------------------------- ayer
@@ -424,10 +472,10 @@ a{color:inherit;text-decoration:none}summary{list-style:none;display:block}summa
 .i{position:absolute;opacity:0;pointer-events:none}
 footer{text-align:center;color:#ff6b2c;font-weight:800;font-size:12px;padding:16px 8px 0}footer small{display:block}
 nav{position:sticky;top:0;z-index:5;display:flex;background:#000;border-bottom:1px solid #2c3039}
-nav label{flex:1;text-align:center;padding:8px 0 7px;color:#a3a9b4;font-weight:700;font-size:13px;line-height:1.2;border-bottom:3px solid transparent}
+nav label{flex:1;text-align:center;padding:8px 0 7px;color:#a3a9b4;font-weight:700;font-size:13px;line-height:1.2;border-bottom:3px solid transparent}nav.n4_ label{flex:auto;padding:8px 1px 7px;font-size:11.5px;white-space:nowrap}.vn:not(:empty):before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff3b45;margin:0 2px 1px 2px}.vn{font-weight:700}
 section{display:none;padding:0 5px}
-#p1:checked~nav [for=p1],#p2:checked~nav [for=p2],#p3:checked~nav [for=p3]{color:#fff;border-color:#ff6b2c}
-#p1:checked~.s1,#p2:checked~.s2,#p3:checked~.s3{display:block}
+#p1:checked~nav [for=p1],#p2:checked~nav [for=p2],#p3:checked~nav [for=p3],#p4:checked~nav [for=p4]{color:#fff;border-color:#ff6b2c}
+#p1:checked~.s1,#p2:checked~.s2,#p3:checked~.s3,#p4:checked~.s4{display:block}
 .fi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
 .fi label{position:relative;height:40px;border-radius:11px;background:#1b1f27;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:11.5px;border:2px solid transparent}.fi b{font-size:10.5px;line-height:1.1;font-weight:700}
 .fi small{position:absolute;right:3px;top:1px;font-size:10.5px;font-weight:700;color:#d5d9e0}.fi .ce{display:none}
@@ -452,28 +500,60 @@ h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:
 .ok{display:flex;gap:4px 10px;flex-wrap:wrap;padding:0 10px 8px;font-size:11.5px;color:#cfd3da}.ok span:before{content:"✓ ";color:#4ade80;font-weight:800}.ok .no:before{content:"✗ ";color:#f87171}
 .v{gap:5px;margin-top:7px}.v:not(.so){display:flex}.v p{flex:1;background:#15181e;border-radius:12px;padding:6px 3px;text-align:center}.v b{display:block;font-size:15px}.v small{display:block;font-size:11px;line-height:1.1;min-height:0}
 .c{display:flex;gap:8px;padding-top:7px;font-weight:700}.c small{display:block}.c:before{content:"·";width:14px;font-weight:800}.c.si:before{content:"✓";color:#4ade80}.c.no:before{content:"✗";color:#f87171}
-@media(min-width:200px){.m{height:74px}.g{width:44px;height:44px}.fi label{height:43px}.fi .ic{width:24px;height:24px}}"""
+.vx{display:none!important}.lv .w{padding-bottom:2px}.lv .w span{font-size:12.5px}
+.ve{padding:0 9px 7px}.vb{display:flex;align-items:center;gap:6px;font-size:12px}.vb small{flex:none}.vb i{flex:1;height:7px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);background:linear-gradient(90deg,var(--l) var(--a),#59606c var(--a) var(--b),var(--v) var(--b))}
+.vd{font-size:11.5px;font-weight:600;color:#cfd3da;padding-top:4px}.vd:empty,.vt:empty{display:none}.vd b{color:#ff7a70}
+.vp{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #2c3039;margin-top:6px;padding-top:5px;font-size:12px;font-weight:700}.vp b{white-space:nowrap;color:#cfd3da}.vp.si b{color:#4ade80}.vp.no b{color:#f87171}
+.vt{margin-top:5px;border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}.vt th:first-child{width:40%}.vt td,.vt th{border-top:1px solid #262b34;padding:3px 0;text-align:center}.vt th{border:0;color:#a3a9b4;font-size:10.5px;font-weight:500;text-align:center}.vt td:first-child{text-align:left;font-weight:700}.vt td:last-child{font-weight:800}
+.px{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#15181e;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:12px;font-weight:700}.px small{text-align:right;white-space:nowrap}.vh{text-align:center}
+@media(min-width:200px){nav.n4_ label{font-size:12.5px}.m{height:74px}.g{width:44px;height:44px}.fi label{height:43px}.fi .ic{width:24px;height:24px}}"""
 
-# El único programa de la página: recuerda pestaña y liga mientras está abierta, trae de ESPN el marcador de lo que ya empezó
-# (3 KB por juego, cada minuto, solo de las tarjetas a la vista) y vuelve a cargar si pasaron más de 15 minutos dormida.
-JS = """(function(){var D=document,T0=Date.now(),B='https://site.api.espn.com/apis/site/v2/sports/';
+# El único programa de la página: recuerda pestaña y liga mientras está abierta, trae el marcador de lo que ya empezó (ESPN, y
+# statsapi.mlb.com para la LVBP; unos 3 KB por juego, cada 20 segundos en «En vivo» y en la ficha, cada minuto en lo demás, solo de las
+# tarjetas a la vista; con más de 24 en curso, primero las que se ven en la pantalla y las demás por turnos) y vuelve a cargar si pasaron más de 15 minutos dormida.
+JS = """(function(){var D=document,T0=Date.now(),B='https://site.api.espn.com/apis/site/v2/sports/',M='https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk=',Z=D.querySelector('.s4'),tic=0,U={};
 function L(k){try{return sessionStorage.getItem(k)}catch(e){}}function S(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function A(x,s){return[].slice.call((x||D).querySelectorAll(s))}function vx(n,si){if(n)n.classList.toggle('vx',si)}
 ['p','f','t'].forEach(function(k){var e=L(k)&&D.getElementById(L(k));if(e&&e.name==k)e.checked=true});
 if(location.hash){var hh=D.getElementById('t-'+location.hash.slice(1));if(hh)hh.checked=true}
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.vo');if(a&&D.referrer.indexOf(location.origin)==0&&history.length>1){e.preventDefault();history.back()}});
-D.addEventListener('change',function(e){if(e.target.className=='i'){S(e.target.name,e.target.id);var b=e.target.name=='t'&&D.querySelector('.tb');if(b)scrollTo(0,Math.min(scrollY,b.offsetTop-4));else scrollTo(0,0);vivo()}});
-function reloj(s,d){var n=s.period||0,c=s.displayClock||'',t=s.type||{};if(t.name=='STATUS_HALFTIME')return'Medio';if(d[0]=='soccer')return c||'En juego';
+D.addEventListener('change',function(e){if(e.target.className=='i'){S(e.target.name,e.target.id);var b=e.target.name=='t'&&D.querySelector('.tb');if(b)scrollTo(0,Math.min(scrollY,b.offsetTop-4));else scrollTo(0,0);cuenta();vivo()}});
+function reloj(s,d){var n=s.period||0,c=s.displayClock||'',t=s.type||{};if(t.name=='STATUS_HALFTIME')return'Medio';if(d[0]=='soccer')return c||'En juego';if(c=='0:00'||c=='0.0')c='fin';
 if(d[0]=='hockey')return(n>3?'TE':'P'+n)+' '+c;if(d[1]=='mens-college-basketball')return(n>2?'TE':n+'T')+' '+c;return(n>4?'TE':'C'+n)+' '+c}
+function espn(j,e){var d=e.split('/'),c=(j.competitions||[])[0]||{},s=c.status||j.status||{},t=s.type||{},q=c.situation||{},P=(q.lastPlay||{}).probability,o={st:t.state,ok:t.completed,ls:[]},h,a;
+(c.competitors||[]).forEach(function(x){if(x.homeAway=='home')h=x;else a=x});if(!h||!a)return o;o.h=+h.score;o.a=+a.score;o.x=reloj(s,d);
+if(t.state=='in'){if(P&&P.homeWinPercentage!=null){o.ph=P.homeWinPercentage;o.pa=P.awayWinPercentage}
+if(d[0]=='football'&&q.down>0&&t.name!='STATUS_HALFTIME'){o.b=q.possession==h.id?'h':q.possession==a.id?'a':'';o.dn=q.down+'.\u00ba\u00a0y\u00a0'+(/goal/i.test(q.shortDownDistanceText||'')?'gol':q.distance);o.rz=q.isRedZone}}
+var x=h.linescores||[],y=a.linescores||[],r=d[0]=='hockey'?3:d[0]=='soccer'||d[1]=='mens-college-basketball'?2:4;
+for(var i=0;i<Math.max(x.length,y.length);i++)o.ls.push([i<r?i+1:'TE',(x[i]||{}).value,(y[i]||{}).value]);return o}
+function mlb(j){var g=j.dates[0].games[0],q=g.linescore||{},e=g.status.abstractGameState,n=q.currentInning,m=q.inningState=='Middle'||q.inningState=='End',t=q.teams||{},h=t.home||{},a=t.away||{};
+return{st:e=='Final'?'post':e=='Live'?'in':'pre',ok:1,h:+g.teams.home.score||0,a:+g.teams.away.score||0,x:n?(m?'Fin ':q.isTopInning?'\u25b2 ':'\u25bc ')+n:'En juego',
+nt:e=='Live'&&q.outs!=null&&!m?q.outs+(q.outs==1?' out':' outs'):'',ls:h.hits==null?[]:[['H',h.hits,a.hits],['E',h.errors,a.errors]]}}
 function va(n,l,v){var m=n.dataset.m,s=n.dataset.s,x=parseFloat(n.dataset.n);if(m=='ml'||m=='1x2')return s=='l'?l-v:s=='v'?v-l:l==v?1:-1;
 if(m=='hcp')return(l-v+x)*(s=='l'?1:-1);if(m=='tot')return(l+v-x)*(s=='o'?1:-1);return null}
-function pinta(n,j){var c=(j.competitions||[])[0]||{},s=c.status||j.status||{},t=s.type||{},l,v;if(!t.state||t.state=='pre')return;
-(c.competitors||[]).forEach(function(q){if((q.homeAway=='home')!=!!n.dataset.i)l=+q.score;else v=+q.score});if(isNaN(l)||isNaN(v))return;
-var f=t.state=='post',ok=f&&t.completed,h=f?(ok?'Final':'Suspendido'):reloj(s,n.dataset.e.split('/'));n.fin=f;n.classList.toggle('vv',!f);n.querySelector('.t').textContent=h;
-if(n.classList.contains('j')){var q=n.querySelectorAll('.q b');q[0].textContent=l;q[1].textContent=v;if(ok&&l!=v)n.querySelector('.m').classList.add(l>v?'gl':'gv')}
-else{var g=va(n,l,v),r=l+' – '+v+'\\n';if(ok&&g!==null)r+=g>0?'ganado':g<0?'perdido':'nulo';else if(!f&&g!==null)r+=n.dataset.m=='tot'?'van '+(l+v):g>0?'va ganando':g<0?'va perdiendo':'empatado';n.querySelector('.rs').textContent=r;if(ok&&g<0)n.classList.add('p');n.classList.add('vv')}}
-function vivo(){if(D.hidden)return;var a=Date.now()/1e3,E={};[].forEach.call(D.querySelectorAll('[data-e]'),function(n){var t=a-n.dataset.t;if(!n.fin&&t>0&&t<21600&&n.offsetParent)(E[n.dataset.e]=E[n.dataset.e]||[]).push(n)});
-Object.keys(E).slice(0,20).forEach(function(e){fetch(B+e).then(function(r){return r.json()}).then(function(j){E[e].forEach(function(n){pinta(n,j)})}).catch(function(){})})}
-D.addEventListener('visibilitychange',function(){if(!D.hidden){if(Date.now()-T0>9e5)location.reload();else vivo()}});vivo();setInterval(vivo,6e4)})()"""
+function como(n,l,v,f,ok){var g=va(n,l,v);if(g===null||f&&!ok)return'';if(f)return g>0?'ganado':g<0?'perdido':'nulo';return n.dataset.m=='tot'?'van '+(l+v):g>0?'va ganando':g<0?'va perdiendo':'empatado'}
+function pc(x){return Math.round(x*100)+'\u00a0%'}
+function pinta(n,o){var z=Z&&Z.contains(n),i=!!n.dataset.i,l=i?o.a:o.h,v=i?o.h:o.a;if(o.st=='pre'&&z)vx(n,true);if(!o.st||o.st=='pre'||isNaN(l)||isNaN(v))return;
+var f=o.st=='post',ok=f&&o.ok;n.fin=f;n.classList.toggle('vv',!f);vx(n,false);n.querySelector('.t').textContent=f?(ok?'Final':'Suspendido'):o.x;
+if(n.classList.contains('j')){var q=n.querySelectorAll('.q b');q[0].textContent=l;q[1].textContent=v;if(ok&&l!=v)n.querySelector('.m').classList.add(l>v?'gl':'gv');debajo(n,o,i,l,v,f,ok)}
+else{var g=va(n,l,v),r=como(n,l,v,f,ok);n.querySelector('.rs').textContent=l+' \u2013 '+v+'\\n'+r;if(ok&&g<0)n.classList.add('p');n.classList.add('vv')}
+if(z&&f&&!n.closest('.vf')){var w=D.createElement('div');w.dataset.l=n.closest('.bl').dataset.l;w.appendChild(n);Z.querySelector('.vf').appendChild(w)}}
+function debajo(n,o,i,l,v,f,ok){var E=n.querySelector('.ve');if(!E)return;vx(E,false);var b=E.querySelector('.vb'),d=E.querySelector('.vd'),t=E.querySelector('.vt'),N=A(n,'.w span').map(function(x){return x.textContent});
+if(b){vx(b,f);if(o.ph!=null){var p=i?o.pa:o.ph,q=i?o.ph:o.pa,c=b.children;c[0].textContent='Ahora';c[1].textContent=pc(p);c[3].textContent=pc(q);c[2].style.setProperty('--a',p*100+'%');c[2].style.setProperty('--b',100-q*100+'%')}}
+d.textContent=f?'':o.nt||(o.dn?(o.b?'Bal\u00f3n '+N[(o.b=='h')==i?1:0]+', ':'')+o.dn:'');if(!f&&o.rz&&o.dn){var r=D.createElement('b');r.textContent=' \u00b7 zona roja';d.appendChild(r)}
+if(t&&o.ls.length){t.textContent='';[['',0],[N[0],i?2:1],[N[1],i?1:2]].forEach(function(x,k){var R=t.insertRow(),K=function(y){var e=D.createElement(k?'td':'th');e.textContent=y==null?'\u2013':y;R.appendChild(e)};K(x[0]);o.ls.forEach(function(y){K(y[x[1]])});K(k?k==1?l:v:o.nt==null?'T':'C')})}
+A(E,'.vp').forEach(function(x){var g=va(x,l,v);x.lastChild.textContent=como(x,l,v,f,ok);var c=f||x.dataset.m!='tot'?0:x.dataset.s=='o'?1:-1;x.classList.toggle('si',g>0&&c>=0);x.classList.toggle('no',g<0&&c<=0)})}
+function cuenta(){if(!Z)return;var F=D.querySelector('.i[name=f]:checked').id.slice(2),n=0,m=0,G={},ter=[],a=Date.now()/1e3;
+A(Z,'.bl').forEach(function(b){var k=A(b,'.lv:not(.vx)').length,c=b.dataset.l;vx(b,!k);n+=k;if(k)G[c]=(G[c]||0)+k;if(F=='todas'||F==c)m+=k});
+A(Z,'.vf>div').forEach(function(d){ter.push(d.dataset.l)});var h=Z.querySelector('.vf h2');vx(h,!ter.length);h.dataset.l=ter.join(' ');
+A(Z,'.fi label').forEach(function(x){var c=x.htmlFor.slice(2),s=x.querySelector('small');if(s){s.textContent=G[c]||'';x.classList.toggle('ce',!G[c])}});
+vx(Z.querySelector('.fi'),F=='todas'&&Object.keys(G).length<2);vx(Z.querySelector('.vm'),m>0);vx(Z.querySelector('.vh'),!m);A(Z,'.px').forEach(function(x){vx(x,x.dataset.t<a)});D.querySelector('.vn').textContent=n||''}
+function vivo(){if(D.hidden)return;var a=Date.now()/1e3,E={};A(D,'[data-e]').forEach(function(n){var t=a-n.dataset.t;if(!n.fin&&t>0&&t<21600&&(n.offsetParent||Z&&Z.contains(n)&&(!n.ya||D.getElementById('p4').checked)))(E[n.dataset.e]=E[n.dataset.e]||[]).push(n)});
+var K=Object.keys(E),H=innerHeight,W={};K.forEach(function(e){W[e]=(U[e]||0)-(E[e].some(function(n){var r=n.offsetParent&&n.getBoundingClientRect();return r&&r.bottom>-H&&r.top<2*H})?1e13:0)});
+K.sort(function(x,y){return W[x]-W[y]}).slice(0,tic?24:90).forEach(function(e){U[e]=Date.now();var b=e.slice(0,4)=='mlb/';fetch(b?M+e.slice(4):B+e).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var o=b?mlb(j):espn(j,e);E[e].forEach(function(n){n.ya=1;pinta(n,o)});cuenta();
+var h=Z&&Z.querySelector('.vh'),d=new Date();if(h)h.textContent=D.querySelector('.vn').textContent?'Marcador de las '+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2):''}).catch(function(){})})}
+D.addEventListener('visibilitychange',function(){if(!D.hidden){if(Date.now()-T0>9e5)location.reload();else vivo()}});cuenta();vivo();
+setInterval(function(){tic++;var p=D.getElementById('p4');if(tic%3==0||!Z||p&&p.checked)vivo()},2e4)})()"""
 
 
 def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=None, FI=()):
@@ -485,8 +565,10 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
     hoy, man, ay = d0.isoformat(), (d0 + timedelta(days=1)).isoformat(), (d0 - timedelta(days=1)).isoformat()
     RES = {x["id"]: x["res"] for x in HI.get("juegos") or [] if x.get("res")}
     fotos = {f["g"]["id"]: f for F in (FO, FH) for f in ((F or {}).get("juegos") or {}).values()}
-    ya = sorted((f["g"] for f in fotos.values() if ini(f["g"]) <= ahora), key=ini)
-    envivo = [g for g in ya if g["id"] not in RES and ini(g) > ahora - timedelta(hours=5)]
+    ya = sorted({**{g["id"]: g for g in T if not g.get("sin_hora")}, **{i: f["g"] for i, f in fotos.items()}}.values(), key=ini)
+    ya = [g for g in ya if ini(g) <= ahora]
+    envivo = [g for g in ya if g["id"] not in RES and ini(g) > ahora - timedelta(hours=6 if vivo(g, EV) else 2.5)]     # sin marcador no se sabe cuándo acaba
+    pronto = [g for g in G if not g.get("sin_hora") and ini(g) < ahora + timedelta(hours=3) and vivo(g, EV)]     # arrancan antes de la próxima corrida
     fin = [g for g in ya if g["id"] in RES and dia(g) == hoy]
     nom = lambda d: nom_dia(d, d0)
     cu = lambda x: cuando(x, d0)
@@ -511,8 +593,6 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
     # ---- Juegos
     haz = lambda g: tarjeta(g, LG, COL, EV, FI, (rec.get(g["id"]) or {}).get("si") or [])
     b = []
-    if envivo:
-        b.append(titulo("En juego", envivo) + por_liga(envivo, LG, lambda g: tarjeta(g, LG, COL, EV, FI, estado="vivo"), False))
     prox = [g for g in G if dia(g) <= man]
     for d in (hoy, man):
         xs = [g for g in prox if dia(g) == d]
@@ -525,9 +605,9 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
         for d in sorted({dia(g) for g in sem if g["deporte"] == k}):
             xs = [g for g in sem if g["deporte"] == k and dia(g) == d]
             b.append(f'<div class="so" data-l="{CL(k)}"><h2>{nom(d)}</h2>{"".join(haz(g) for g in xs)}</div>')
-    nj = cont([*envivo, *prox, *fin, *sem])
+    nj, nv = cont([*prox, *fin, *sem]), cont(envivo)
     hy, ny = ayer(FO or {}, HI, PD, ay, LG, COL, FI)
-    ks = sorted({*np, *nj, *ny}, key=lambda k: (orden(k), k))
+    ks = sorted({*np, *nj, *ny, *nv}, key=lambda k: (orden(k), k))
 
     if not np:
         a.append('<p class="n" data-l="">Sin picks en TriunfoBet ahora.</p>')
@@ -544,10 +624,22 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
         cl = " ".join(sorted(set(re.findall(r'<div data-l="([a-z0-9]+)"', t))))
         a.append(f'<h2 data-l="{cl}">Terminados hoy</h2>{t}')
     if not b:
-        b.append('<p class="n">No hay juegos cargados para hoy ni mañana.</p>')
+        b.append('<p class="n">No hay más juegos cargados para hoy ni mañana.</p>')
     b += [f'<p class="n so" data-l="{CL(k)}">No hay juegos de {escape(k)} hoy ni mañana.</p>' for k in ks if not nj.get(k)]
     if ny:
         hy += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos guardados de {escape(k)} de ayer.</p>' for k in ks if not ny.get(k))
+
+    # ---- En vivo: los que van y, escondidos, los que están por empezar; si no hay nada, los próximos
+    faltan = {g["id"] for g in pronto}
+    v = por_liga([*envivo, *pronto], LG, lambda g: viva(g, LG, COL, EV, FI, PD, g["id"] in faltan), False)
+    px, vistos = "", set()
+    for i, g in enumerate(g for g in G if not g.get("sin_hora")):
+        if i < 3 or g["deporte"] not in vistos:
+            px += (f'<p class="px{"" if i < 3 else " so"}" data-l="{CL(g["deporte"])}" data-t="{int(ini(g).timestamp())}"><span>{escape(corto(g, "l"))} – {escape(corto(g, "v"))}</span>'
+                   f'<small>{cu(g)}</small></p>')
+        vistos.add(g["deporte"])
+    s4 = (f'{chips(ks, nv, LG)}<div class="vm{" vx" if envivo else ""}"><p class="n">Nada en vivo ahora.{" Lo próximo:" if px else ""}</p>{px}</div>{v}'
+          f'<div class="vf"><h2 class="vx">Recién terminados</h2></div><p class="n vh"></p>')
 
     # ---- la página
     est = []
@@ -563,9 +655,9 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
          '<input class="i" type="radio" name="f" id="f-todas" autocomplete="off" checked>',
          *(f'<input class="i" type="radio" name="f" id="f-{CL(k)}" autocomplete="off">' for k in ks),
          "<main>"]
-    h += [f'<input class="i" type="radio" name="p" id="p{i}" autocomplete="off"{" checked" if i == pest else ""}>' for i in (1, 2, 3)]
-    h.append(f'<nav><label for="p1">Picks{" " + str(sum(np.values())) if np else ""}</label><label for="p2">Juegos</label><label for="p3">Ayer</label></nav>')
-    h.append(f'<section class="s1">{chips(ks, np, LG, {g["deporte"] for g, _ in din})}{"".join(a)}</section><section class="s2">{chips(ks, nj, LG)}{"".join(b)}</section>'
+    h += [f'<input class="i" type="radio" name="p" id="p{i}" autocomplete="off"{" checked" if i == pest else ""}>' for i in (1, 4, 2, 3)]
+    h.append(f'<nav class="n4_"><label for="p1">Picks{" " + str(sum(np.values())) if np else ""}</label><label for="p4">En vivo<b class="vn">{len(envivo) or ""}</b></label><label for="p2">Juegos</label><label for="p3">Ayer</label></nav>')
+    h.append(f'<section class="s1">{chips(ks, np, LG, {g["deporte"] for g, _ in din})}{"".join(a)}</section><section class="s4">{s4}</section><section class="s2">{chips(ks, nj, LG)}{"".join(b)}</section>'
              f'<section class="s3">{chips(ks, ny, LG)}{hy}</section>')
     return "".join(h) + f"<footer>Centro de Mando<small>Actualizado {_h(ahora)}</small></footer></main><script>{JS}</script></body></html>\n"
 
@@ -584,10 +676,12 @@ def correr(ahora=None):
     for g in D["juegos_analisis"].get("juegos") or []:
         if ini(g) > ahora and not g.get("en_juego") and (dia(g) <= man or g["deporte"] in SEMANA and dia(g) <= fin):
             fs.append(J.Ficha(dias.foto(g, D), PD, LG, COL, EV, D["dinero"], d0))
-    for f in [*(FO.get("juegos") or {}).values(), *(FH.get("juegos") or {}).values()]:
+    con = {f["g"]["id"] for F in (FO, FH) for f in (F.get("juegos") or {}).values()}
+    sin = [dias.foto(g, D) for g in D["juegos_analisis"].get("juegos") or [] if g["id"] not in con and not g.get("sin_hora") and ini(g) <= ahora]
+    for f in [*(FO.get("juegos") or {}).values(), *(FH.get("juegos") or {}).values(), *sin]:
         if ini(f["g"]) <= ahora:
             r = H.get(f["g"]["id"]) or {}
-            fs.append(J.Ficha(f, PD, LG, COL, EV, D["dinero"], d0, "vivo" if ini(f["g"]) > ahora - timedelta(hours=5) else "pasado", r.get("res"), bool(r.get("prorroga"))))
+            fs.append(J.Ficha(f, PD, LG, COL, EV, D["dinero"], d0, "vivo" if ini(f["g"]) > ahora - timedelta(hours=6) else "pasado", r.get("res"), bool(r.get("prorroga"))))
     try:
         import vivo_enlaces
         vivo_enlaces.escribir([*(D["juegos_analisis"].get("juegos") or []), *(f["g"] for f in [*(FO.get("juegos") or {}).values(), *(FH.get("juegos") or {}).values()])], EN, ahora)
