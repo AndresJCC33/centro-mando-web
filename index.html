@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Centro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="estilos.css?v=20261225b">
+<link rel="stylesheet" href="estilos.css?v=20261225c">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
@@ -71,6 +71,7 @@
     <div id="pk-oro" class="pk-sec"></div>
     <div id="pk-dale" class="pk-sec"></div>
     <div id="pk-ahora" class="pk-sec"></div>
+    <div id="pk-espera" class="pk-sec"></div>
     <div id="pk-precio"></div>
     <div id="pk-info" class="pk-sec pk-info"></div>
     <div id="pk-caidos"></div>
@@ -227,9 +228,10 @@
           <dt>S/TriunfoBet</dt><dd>Lo que paga TriunfoBet.</dd>
           <dt>S/Análisis</dt><dd>Probabilidad según las cuotas de Pinnacle sin su margen. Sin Pinnacle (LVBP), según el motor.</dd>
           <dt>Valor</dt><dd>Probabilidad × cuota − 1.</dd>
-          <dt>Cierre</dt><dd>La cuota tomada contra la de Pinnacle justo antes del juego. Positivo: buen precio.</dd>
+          <dt>Cierre</dt><dd>La cuota tomada contra el último precio de Pinnacle publicado después del pick. Positivo: buen precio.</dd>
+          <dt>Por confirmar</dt><dd>TriunfoBet muestra valor, pero falta que DraftKings esté de acuerdo o la segunda lectura.</dd>
           <dt>Unidad (u)</dt><dd>La apuesta base.</dd>
-          <dt>Se cayó</dt><dd>Dejó de cumplir antes del juego. Los CTF y Dorado cuentan igual en el récord.</dd>
+          <dt>Se cayó</dt><dd>Dejó de cumplir antes del juego. Los CTF, Dorado y Pick cuentan igual en el récord.</dd>
           <dt>Dinero fuerte</dt><dd>Mucho dinero en pocos boletos. No cambia los picks.</dd>
           <dt>Contra la línea</dt><dd>Veces que cubrió el hándicap y veces que no.</dd>
           <dt>JD y U10</dt><dd>Juegos detrás del primero; récord en los últimos 10.</dd>
@@ -256,6 +258,6 @@
     <p>Modelos estadísticos, no recomendación de apuesta. Solo mayores de 18 años.</p>
   </div>
 </footer>
-<script src="app.js?v=20261225b"></script>
+<script src="app.js?v=20261225c"></script>
 </body>
 </html>

@@ -269,7 +269,9 @@ def fundir(xs, dep, equipo, inicio, doc=None):
     hora, out = str(doc.get("hora_nba") or "")[11:16], []
     for r in xs or []:
         v = of.pop(_n(r.get("nombre")), None)
-        out.append(r if not v or v[1] == r["estado"] else _oficial(v, hora, r))
+        if not v:
+            continue   # 25-dic (Andrés): si la NBA ya publicó el equipo, vale solo su lista; el que no sale en ella está disponible
+        out.append(r if v[1] == r["estado"] else _oficial(v, hora, r))
     return out + [_oficial(v, hora) for v in of.values()]
 
 

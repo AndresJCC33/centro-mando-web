@@ -652,6 +652,12 @@ def claves(L, h, js):
     return out
 
 
+# 25-dic (auditoría): «isn't expected to play» o «is not available» se leían como «Probable» (12 de 63 notas)
+NEGADA = re.compile(r"won't|will not|not be available|unavailable|ruled out|out for|will miss|not expected"
+                    r"|(?:isn't|is not|aren't|doesn't|does not|didn't|unlikely|uncertain|doubtful|no guarantee|non-?committal|wasn't willing|not certain|unclear)\b"
+                    r"[^.]{0,80}?(?:play|available|return|expect)|when asked if|if .{0,40} will (?:play|return)")
+
+
 def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False, plantel=None):
     """Lista de bajas: reporte de lesiones + jugadores clave que no jugaron los últimos partidos + alineación."""
     n = len(js)
@@ -673,7 +679,7 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False, plan
             continue
         # el estado del reporte a veces va atrás de la nota más reciente («upgraded to probable», «will play»)
         nota = (r.get("nota") or "").lower()
-        negada = re.search(r"won't|will not|not be available|unavailable|ruled out|out for|will miss|not expected", nota)
+        negada = NEGADA.search(nota)
         if r["estado"] in GRAVE | {"Duda", "Día a día"} and not negada and re.search(
                 r"upgraded to probable|will play|expected to play|cleared to play|will return|set to return|available", nota):
             r = dict(r, estado="Probable (según la nota más reciente)")

@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
+from emparejar import al_reves  # noqa: E402
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 SALIDA = os.path.join(DATOS, "mercado.json")
@@ -484,6 +485,10 @@ def correr():
                     continue
                 vistos.add(ev["id"])
                 escudo = {}
+                en = enlaces.get(ev["id"]) or {}
+                if en.get("n_local"):   # quién es el local para ESPN ahora mismo (el marcador en vivo y el aviso final lo usan)
+                    ids = {c.get("homeAway"): str((c.get("team") or {}).get("id") or "") for c in ((ev.get("competitions") or [{}])[0] or {}).get("competitors") or []}
+                    en["invertido"] = al_reves({"tl": ids.get("home"), "tv": ids.get("away")}, en)
                 for c in ((ev.get("competitions") or [{}])[0] or {}).get("competitors") or []:
                     t = (c or {}).get("team") or {}
                     if t.get("logo") and t.get("displayName"):
@@ -491,7 +496,8 @@ def correr():
                         logos["equipos"][t["displayName"]] = t["logo"]
                 r = marcador_final(ev, dep, liga, ruta)
                 if r:
-                    r.update({kk: vv for kk, vv in (enlaces.get(ev["id"]) or {}).items() if kk in ("n_local", "n_visita", "invertido")})
+                    if en.get("n_local"):
+                        r.update(n_local=en["n_local"], n_visita=en["n_visita"], invertido=al_reves(r, en))
                     resultados[ev["id"]] = r
                     continue
                 if k < 0:
@@ -545,6 +551,9 @@ def correr():
     # fotos de juegos viejos fuera
     fotos = {k: v for k, v in fotos.items()
              if datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > ahora - timedelta(days=2)}
+    for k_, r_ in resultados.items():   # los guardados antes del 25-dic con la marca vieja
+        if r_.get("n_local") and enlaces.get(k_):
+            r_["invertido"] = al_reves(r_, enlaces[k_])
     lim = ahora - timedelta(days=45)
     resultados = {k: v for k, v in resultados.items() if datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > lim}
     enlaces = {k: v for k, v in enlaces.items() if datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > lim}

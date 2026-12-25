@@ -61,7 +61,7 @@ SUPERCOPAS = {"soccer/ita.super_cup": "COPA:I1+I2", "soccer/esp.super_cup": "COP
               "soccer/fra.super_cup": "COPA:F1+F2", "soccer/eng.charity": "COPA:E0+E1+E2+E3+EC", "soccer/uefa.super_cup": None}
 LIGAS_FUT.update({"super:" + k: v for k, v in SUPERCOPAS.items()})
 DE_ESPN = {"Internazionale": "Inter Milan"}   # nombre de ESPN → el que usa la página
-SIN_PINNACLE = "este torneo no trae precio de Pinnacle: informativo, sin pick"
+TXT_SIN_PINNACLE = "este torneo no trae precio de Pinnacle: informativo, sin pick"
 
 
 def supercopas(dias, ahora):
@@ -1512,7 +1512,7 @@ def futbol(partidos, hoy):
             FD_USADAS.update(cod[5:].split("+") if cod.startswith("COPA:") else [cod])
         sal[-1]["res"] = ["F", l, v, p["inicio"][:10]]
         if p.get("_mercado"):
-            sal[-1].update(sin_pinnacle=True, valor=[], mejor=None, apostar=False, razon=SIN_PINNACLE)
+            sal[-1].update(sin_pinnacle=True, valor=[], mejor=None, apostar=False, razon=TXT_SIN_PINNACLE)
             sal[-1]["fuentes"] = [dict(f, n=f"Mercado ({p['_mercado']})") if f["n"].startswith("Mercado") else f for f in sal[-1]["fuentes"]]
         mx_ = MX.get(p.get("id")) if p.get("id") else None
         if mx_ and mx_.get("mercados"):
@@ -1781,6 +1781,8 @@ def calificar(meta, gl, gv, prorroga=False):
             return "GANADO" if lado == "e" else "PERDIDO"
         return "NULO"
     if m in ("ml", "1x2"):
+        if m == "ml" and gl == gv:   # 25-dic: empate en la NFL: la casa devuelve
+            return "PUSH"
         gano = {"l": gl > gv, "v": gl < gv, "e": gl == gv}[lado]
         return "GANADO" if gano else "PERDIDO"
     if m == "hcp":
@@ -1812,6 +1814,25 @@ def _razon_caida_verde(x, g, pid_nuevo):
     return g.get("razon") or "dejó de cumplir las reglas"
 
 
+_LV = {}
+
+
+def _lvbp_final(local, visita, dia):
+    """Marcador oficial de la liga (statsapi, en lvbp_abridores.json): la vitrina solo lo trae cuando se corre CORRER_TODO en Colab
+    (25-dic: tres juegos del 22-dic seguían sin resultado). El registro guarda [visita, local]."""
+    if not _LV:
+        try:
+            for x in json.load(open(os.path.join(DATOS, "lvbp_abridores.json"), encoding="utf-8")).values():
+                f = x.get("final")
+                if f and None not in f and x.get("estado_final") == "Final":
+                    _LV.setdefault((_corto(x["local"]), _corto(x["visita"]), x["fecha"]), []).append((f[1], f[0]))
+        except (OSError, ValueError, KeyError, AttributeError):
+            pass
+        _LV.setdefault("", [])
+    xs = _LV.get((_corto(local), _corto(visita), dia)) or []
+    return xs[0] if len(xs) == 1 else None   # doble juego: no se sabe cuál es cuál
+
+
 def picks_historial(juegos, ahora):
     try:
         H = {x["id"]: x for x in json.load(open(HIST, encoding="utf-8"))["picks"]}
@@ -1830,9 +1851,11 @@ def picks_historial(juegos, ahora):
             if not empezo:
                 prev = H.get(pid, {})
                 nuevo = pid not in H
+                # 25-dic: cuenta la cuota con que apareció, igual que los CTF; la de ahora va en «ultimo»
+                pri = prev if prev.get("cuota") else m
                 H[pid] = dict(id=pid, juego=g["id"], deporte=g["deporte"], liga=g["liga"], inicio=g["inicio"], sin_hora=g.get("sin_hora", False),
-                              partido=f"{g['visita']} @ {g['local']}", local=g["local"], visita=g["visita"], apuesta=m["apuesta"], casa=m["casa"], cuota=m["cuota"], p=m["p"],
-                              ev=m["ev"], meta=m["meta"], res=g.get("res"), resultado="PENDIENTE", unidades=None, marcador=None,
+                              partido=f"{g['visita']} @ {g['local']}", local=g["local"], visita=g["visita"], apuesta=m["apuesta"], casa=pri["casa"], cuota=pri["cuota"], p=pri["p"],
+                              ultimo={k: m[k] for k in ("casa", "cuota", "p", "ev")}, estado="vivo", ev=pri["ev"], meta=m["meta"], res=g.get("res"), resultado="PENDIENTE", unidades=None, marcador=None,
                               guardado=prev.get("guardado") or ahora.isoformat(timespec="minutes"), actualizado=ahora.isoformat(timespec="minutes"),
                               avisado=prev.get("avisado"))
                 # aviso al teléfono (ntfy) la primera vez que sale el Pick
@@ -1845,15 +1868,15 @@ def picks_historial(juegos, ahora):
                             H[pid]["avisado"] = ahora.isoformat(timespec="minutes")
                     except Exception as e:  # noqa: BLE001
                         print("aviso pick:", type(e).__name__, e)
-        if not empezo:  # un pick que dejó de ser verde antes de empezar se retira
-            for k in [k for k, x in H.items() if x["juego"] == g["id"] and x["resultado"] == "PENDIENTE" and k != pid]:
+        if not empezo:  # un pick que dejó de ser verde antes de empezar se retira (25-dic: queda en el récord, antes se borraba)
+            for k in [k for k, x in H.items() if x["juego"] == g["id"] and x["resultado"] == "PENDIENTE" and k != pid and x.get("estado") != "retirado"]:
+                H[k].update(estado="retirado", retirado_t=ahora.astimezone(CARACAS).isoformat(timespec="minutes"), motivo=_razon_caida_verde(H[k], g, pid))
                 if H[k].get("avisado"):
                     try:
                         import avisar
-                        avisar.aviso_caida(dict(H[k], cat="verde"), _razon_caida_verde(H[k], g, pid))
+                        avisar.aviso_caida(dict(H[k], cat="verde"), H[k]["motivo"])
                     except Exception as e:  # noqa: BLE001
                         print("aviso caída:", type(e).__name__, e)
-                del H[k]
     R = Resultados()
     for x in H.values():
         # los de fútbol ya calificados antes de la regla de 90' se revisan una vez más por si hubo prórroga
@@ -1878,8 +1901,8 @@ def picks_historial(juegos, ahora):
             f0 = datetime.strptime(f, "%Y-%m-%d").date()
             for dd in ((0,) if dep == "LVBP" else (0, -1, 1)):   # LVBP: series de días seguidos, solo el mismo día
                 k = (dep, l, v, (f0 + timedelta(days=dd)).isoformat())
-                if k in RES:
-                    r = RES[k]
+                r = RES.get(k) or (_lvbp_final(*k[1:]) if dep == "LVBP" else None)
+                if r:
                     break
         if revisar and not getattr(r, "prorroga", False):
             continue
@@ -2165,7 +2188,7 @@ def correr():
             elif l["clave"] in LIGAS_FUT:
                 sel["Fútbol"].append(dict(p, _clave=l["clave"], _liga=l["nombre"]))
     sel["Fútbol"] += supercopas(dias, ahora)
-    juegos = []
+    juegos, fallo = [], set()
     for nombre, fn in (("NFL", lambda: nfl(sel["NFL"], hoy, ahora)), ("NBA", lambda: nba(hoy, ahora)),
                        ("Fútbol", lambda: futbol(sel["Fútbol"], hoy)), ("LVBP", lambda: lvbp(hoy)), ("NCAAB", lambda: ncaab(hoy)),
                        ("NCAAF", lambda: ncaaf(hoy)), ("NHL", lambda: nhl(hoy))):
@@ -2175,12 +2198,21 @@ def correr():
             import traceback
             traceback.print_exc()
             AVISOS.append(f"{nombre}: {type(e).__name__}: {e}")
+            fallo.add(nombre)
     # juegos que ya empezaron: las fuentes (Odds API, ESPN) los quitan al empezar; se conserva la tarjeta de antes
     try:
         previo = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
     except (OSError, ValueError, KeyError):
         previo = []
     ids = {j["id"] for j in juegos}
+    # 25-dic (auditoría): si la fuente de un deporte falló, sus juegos se quedan con la tarjeta de la corrida anterior (antes desaparecían
+    # y se tumbaban sus picks con un motivo falso)
+    for g in previo:
+        if g.get("deporte") in fallo and g["id"] not in ids and not HM._empezo(g, ahora):
+            juegos.append(dict(g, conservado=True))
+            ids.add(g["id"])
+    if fallo:
+        print("fuente caída, se conservan las tarjetas de antes:", sorted(fallo), sum(bool(j.get("conservado")) for j in juegos))
     for g in previo:
         # 21-dic (Andrés): pasada la medianoche también se conservan los de ayer que empezaron hace menos de 8 h (en juego)
         ini = datetime.fromisoformat(g["inicio"]) if len(g["inicio"]) > 10 else None
@@ -2245,7 +2277,7 @@ def correr():
             for j in juegos:
                 x_ = idx_.crudo(j) if not j.get("en_juego") else None
                 if x_ and x_.get("act"):
-                    j["pin_t"] = {q: x_["act"] for q in ("ml", "hcp", "tot")}
+                    j["pin_t"] = PF.horas(x_)
             n_f = PF.poner_al_dia(juegos, ahora, idx_)
             if n_f:
                 TB.anotar(juegos, doc_tb, _pre)
@@ -2318,14 +2350,14 @@ def correr():
             # solo el marcador del MISMO día: en la LVBP los mismos equipos juegan días seguidos (serie) y buscar el de
             # ayer le ponía al juego de hoy el resultado de ayer (7 de 18 mal calificados hasta el 5-dic)
             k = ("LVBP", s_["local"], s_["visita"], datetime.fromisoformat(s_["inicio"]).date().isoformat())
-            return RES.get(k)
+            return RES.get(k) or _lvbp_final(*k[1:])
         HM.escribir(HM.actualizar(juegos, ahora, Resultados(), lvbp_res), picks)
     except Exception as e:  # noqa: BLE001
         import traceback
         traceback.print_exc()
         AVISOS.append(f"historial del motor: {type(e).__name__}: {e}")
     doc = {"generado": datetime.now(CARACAS).isoformat(timespec="minutes"), "dias": sorted(dias), "juegos": juegos,
-           "picks": picks[:300], "avisos": AVISOS}
+           "picks": [{k: v for k, v in x.items() if k not in ("ultimo", "res", "actualizado", "guardado")} for x in picks], "avisos": AVISOS}
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(sin_nan(doc), f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     try:   # Pick Dale y Batacazo (lee lo que se acaba de escribir)

@@ -17,6 +17,7 @@ import math
 import zlib
 import os
 import sys
+import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 
@@ -55,8 +56,15 @@ AVISOS = []
 def _bajar(url, nombre):
     ruta = os.path.join(TMP, nombre)
     if not os.path.exists(ruta):
+        for i in range(3):   # 25-dic: el 23-dic el archivo de la NFL llegó vacío y se perdieron 16 juegos; vacío cuenta como fallo
+            b = bajar(url, timeout=180)
+            if len(b) > 500:
+                break
+            time.sleep(10 * (i + 1))
+        else:
+            raise ValueError(f"{nombre} llegó vacío ({len(b)} bytes)")
         with open(ruta, "wb") as f:
-            f.write(bajar(url, timeout=180))
+            f.write(b)
     return ruta
 
 

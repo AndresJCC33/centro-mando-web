@@ -166,7 +166,7 @@ def cargar():
 ALIAS = {"wolves": "wolverhampton wanderers", "qpr": "queens park rangers", "man utd": "manchester united",
          "man city": "manchester city", "spurs": "tottenham hotspur", "psg": "paris saint germain",
          "west brom": "west bromwich albion", "sheff utd": "sheffield united", "sheff wed": "sheffield wednesday",
-         "loyala": "loyola"}
+         "loyala": "loyola", "southern methodist": "smu", "mississippi rebels": "ole miss rebels", "north carolina state": "nc state"}
 COMUNES = {"state", "university", "college", "saint", "north", "northern", "south", "southern", "east", "eastern", "west",
            "western", "central", "city", "united", "real", "sporting", "athletic", "atletico", "club", "deportivo", "union",
            "national", "international", "county", "town", "rovers", "wanderers", "albion", "athletics", "unidos"}
@@ -185,13 +185,19 @@ def _sin_ciudad(n):
     return " ".join(t[1:]) if len(t) >= 2 and re.fullmatch(r"[A-Z]{2,4}", t[0]) else n
 
 
-def _simil(a, b):
+def _simil(a, b, uni=False):
     """Parecido entre un nombre de TriunfoBet (a) y uno nuestro (b): nombre entero, sin la sigla de ciudad, con alias
     («Wolves», «QPR») o compartiendo una palabra propia de 5 letras o más («College of Charleston» / «Charleston Cougars»)."""
-    s = max(parecido(a, b), parecido(_sin_ciudad(a), b), parecido(_alias(a), b))
+    # 25-dic (auditoría): en la universitaria «LSU» no es una ciudad y el apodo se repite (Tigers): LSU–Louisiana tomó las cuotas de
+    # Louisiana Tech–Jackson State. Ahí ni se quita la sigla ni cuenta que solo compartan el apodo
+    s = max(parecido(a, b), 0 if uni else parecido(_sin_ciudad(a), b), parecido(_alias(a), b))
     if s < 0.8:
         ta = {w for w in re.findall(r"[a-z]+", norm(_alias(a))) if len(w) >= 5 and w not in COMUNES}
         tb = {w for w in re.findall(r"[a-z]+", norm(b)) if len(w) >= 5 and w not in COMUNES}
+        if uni:
+            fin = lambda t: (re.findall(r"[a-z]+", norm(t)) or [""])[-1]  # noqa: E731
+            if fin(a) == fin(b):
+                ta.discard(fin(a))
         if ta & tb:
             s = 0.8
     return s
@@ -207,13 +213,14 @@ def buscar(j, eventos):
     except (KeyError, ValueError):
         return None, False
     mejor, puntos, inv_m = None, 0.0, False
+    uni = j.get("deporte") in ("NCAAB", "NCAAF")
     for e in eventos:
         if e["dep"] != dep_tb or (torneos and not any(t.lower() in (e["torneo"] + " " + e["pais"]).lower() for t in torneos)):
             continue
         if abs((datetime.fromisoformat(e["inicio"]) - ini).total_seconds()) > 3 * 3600:
             continue
         for inv, (a, b) in ((False, (e["local"], e["visita"])), (True, (e["visita"], e["local"]))):
-            pa, pb = _simil(a, j["local"]), _simil(b, j["visita"])
+            pa, pb = (_simil(a, j["local"], uni), _simil(b, j["visita"], uni))
             s = min(pa, pb)
             if s < 0.72 and max(pa, pb) >= 0.9 and s >= 0.45:   # un lado igual, el otro solo parecido
                 s = 0.72

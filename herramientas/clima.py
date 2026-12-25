@@ -29,6 +29,8 @@ SEDE_LVBP = {"Tigres de Aragua": ("Maracay", "Venezuela"), "Tiburones de La Guai
              "Leones del Caracas": ("Caracas", "Venezuela"), "Navegantes del Magallanes": ("Valencia", "Venezuela"),
              "Cardenales de Lara": ("Barquisimeto", "Venezuela"), "Aguilas del Zulia": ("Maracaibo", "Venezuela"),
              "Caribes de Anzoategui": ("Puerto La Cruz", "Venezuela"), "Bravos de Margarita": ("Porlamar", "Venezuela")}
+# 25-dic (auditoría): ESPN marca SoFi como abierto y tiene techo fijo. Los demás son respaldo por si ESPN falla
+TECHADOS = ("SoFi", "Allegiant", "Caesars Superdome", "Ford Field", "U.S. Bank Stadium")
 CODIGO = {0: "despejado", 1: "casi despejado", 2: "parcialmente nublado", 3: "nublado", 45: "niebla", 48: "niebla",
           51: "llovizna", 53: "llovizna", 55: "llovizna intensa", 61: "lluvia ligera", 63: "lluvia", 65: "lluvia fuerte",
           66: "lluvia helada", 67: "lluvia helada", 71: "nieve ligera", 73: "nieve", 75: "nieve fuerte", 77: "granizo fino",
@@ -150,7 +152,7 @@ def correr(ahora=None):
             continue
         clave = f"{x['deporte']}|{x['n_local']}|{x['n_visita']}|{datetime.fromisoformat(x['inicio'].replace('Z', '+00:00')).astimezone(CARACAS).date()}"
         nombre = v.get("fullName") or ""
-        if v.get("indoor"):
+        if v.get("indoor") or any(t in nombre for t in TECHADOS):
             sal[clave] = {"estadio": nombre, "techado": True}
             continue
         ad = v.get("address") or {}

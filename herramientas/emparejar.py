@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 RESULTADOS = os.path.join(DATOS, "resultados.json")
+RES_ODDS = os.path.join(DATOS, "resultados_odds.json")   # ligas que ESPN no trae (Suiza): marcadores de The Odds API (precios.py)
 QUITAR = {"fc", "cf", "afc", "sc", "ac", "cd", "ud", "club", "de", "the", "1", "sv", "vfb", "vfl", "rc", "ssc", "as", "us",
           "ca", "cs", "sd", "fk", "bk", "if", "aik", "kv", "krc", "rsc", "tsg", "fsv", "spvgg", "calcio"}
 
@@ -88,6 +89,18 @@ def _lejos(a, b):
     return abs((_fecha(a) - _fecha(b)).total_seconds()) / 3600
 
 
+def al_reves(r, e):
+    """¿Nuestro local es la visita en ESPN? En cancha neutral ESPN a veces cambia quién es el local entre el último precio y el final:
+    la marca guardada antes no sirve (25-dic: 8 marcadores quedaron volteados). Mandan los números de equipo. e["tl"] = nuestro local."""
+    a = str(e.get("tl") or "")
+    if a and str(r.get("tl") or "") != str(r.get("tv") or ""):
+        if a == str(r.get("tl")):
+            return False
+        if a == str(r.get("tv")):
+            return True
+    return bool(e.get("invertido"))
+
+
 class Resultados:
     """Marcadores finales de ESPN. buscar() devuelve (goles/puntos del local, de la visita) según NUESTRO local."""
 
@@ -97,6 +110,11 @@ class Resultados:
             self.r = json.load(open(ruta, encoding="utf-8"))
         except (OSError, ValueError):
             self.r = {}
+        if ruta == RESULTADOS:
+            try:
+                self.r = {**json.load(open(RES_ODDS, encoding="utf-8")), **self.r}
+            except (OSError, ValueError):
+                pass
         self.por_dep, self.exacto = {}, {}
         for k, x in self.r.items():
             self.por_dep.setdefault(x["deporte"], []).append((k, x["local"], x["visita"], x["inicio"]))

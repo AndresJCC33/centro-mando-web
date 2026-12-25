@@ -87,6 +87,8 @@ def _calificar(meta, gl, gv, prorroga=False):
             return "GANADO" if lado == "e" else "PERDIDO"
         return "NULO"
     if m in ("ml", "1x2"):
+        if m == "ml" and gl == gv:   # 25-dic: empate en la NFL (ganador a dos lados): la casa devuelve
+            return "PUSH"
         return "GANADO" if {"l": gl > gv, "v": gl < gv, "e": gl == gv}[lado] else "PERDIDO"
     if m == "hcp":
         d = gl - gv + meta["linea"]
@@ -104,9 +106,8 @@ def _nn(t):
 
 SENAL_LVBP = []
 MER_PIN = {"ml": "ml", "1x2": "ml", "dnb": "ml", "dc": "ml", "hcp": "hcp", "tot": "tot"}
-CONF_MIN = 30            # minutos: antigüedad máxima del precio de Pinnacle para que salga un pick nuevo de TriunfoBet
 VIVOS_ANTES = set()      # ids de los picks que ya estaban vivos (esos siguen con la regla de siempre)
-SIN_CONFIRMAR = []
+SIN_CARTA_MIN = 90       # minutos sin aparecer en ninguna fuente para dar por perdido un juego (25-dic: una descarga vacía tumbó 3 picks)
 
 
 def _hora(t):
@@ -159,12 +160,21 @@ def _clv(h, c):
     x = h.get("cierre") or {}
     if h.get("tipo") in ("viento", "jugador", "abridor") or h.get("deporte") == "LVBP" or not x.get("p") or not x.get("t"):
         return None
+    # 25-dic (auditoría): tiene que ser un precio POSTERIOR al pick; con el mismo precio con que salió se comparaba consigo mismo
+    foto = h["ultimo"] if h.get("cat") == "oro" else h["primero"]
+    if _ini(x["t"]) <= _ini(foto["t"]) + timedelta(minutes=1):
+        return None
     if _ini(h["inicio"]) - _ini(x["t"]) > timedelta(hours=CIERRE_HORAS):
         return None
     return round(c * x["p"] - 1, 4)
 
 
 EV_ABRIDOR_AVISO = 0.05   # LVBP con abridores: aviso desde 5 %
+
+
+def _clave(me):
+    import pin_fresco
+    return pin_fresco.clave(me)
 
 
 def candidatos(ahora):
@@ -197,15 +207,12 @@ def candidatos(ahora):
             lado = {"le": "l", "ev": "v"}.get(m.get("lado"), m.get("lado"))
             if lado in ("l", "v") and bg.get(lado):
                 continue   # baja grave en ese lado
-            # 21-dic (auditoría): la cuota de TriunfoBet se lee cada 10 min y la de Pinnacle cada 1-3 h; contra un Pinnacle
-            # viejo parecía haber valor y no lo había (66 opciones: +5,1 % en el papel, −0,1 % real). Un pick NUEVO de
-            # TriunfoBet solo sale con el precio de Pinnacle de hace 30 minutos o menos (pin_fresco.py lo pide).
+            # 25-dic (auditoría externa): un pick NUEVO de TriunfoBet solo sale si pasó las tres pruebas de pin_fresco.revisar:
+            # precio de Pinnacle reciente por su propia hora, otro precio (DraftKings o las casas) de acuerdo, y dos lecturas.
             t_pin = (g.get("pin_t") or {}).get(MER_PIN.get(m["m"])) if m["m"] != "ambos" else (g.get("mk_extra") or {}).get("t")
-            if o.get("tb") and f"{g['id']}|{o['apuesta']}" not in VIVOS_ANTES:
-                n_ = max((_ini(c_["t"]) for c_ in g.get("novedades") or []), default=None)   # 23-dic: noticia después del precio
-                if not t_pin or ahora - _ini(t_pin) > timedelta(minutes=CONF_MIN) or (n_ and _ini(t_pin) < n_):
-                    SIN_CONFIRMAR.append((g["id"], o["apuesta"], ev))
-                    continue
+            rv = (g.get("tb_conf") or {}).get(_clave(m)) or {}
+            if o.get("tb") and f"{g['id']}|{o['apuesta']}" not in VIVOS_ANTES and not rv.get("ok"):
+                continue
             cats = []
             if C_MIN <= c <= C_MAX and ev <= EV_MAX_CTF and g["deporte"] in EN_PRUEBA:
                 cats.append("prueba")
@@ -221,7 +228,7 @@ def candidatos(ahora):
                 if hacia and lado in ("l", "v"):
                     pq.append("El mercado se viene moviendo hacia este lado." if hacia == lado else "Ojo: el mercado se viene moviendo hacia el otro lado.")
                 if o.get("tb") and t_pin:
-                    pq.append(f"Precio de Pinnacle confirmado a las {_hora(t_pin)}.")
+                    pq.append(f"Precio de Pinnacle de las {_hora(t_pin)}.")
                 if cat == "oro":
                     pq.append(f"Faltan {faltan:.1f} h: es la última foto de precios antes del juego, la que vale para el dorado.")
                     pq.append("En prueba: se registra sin dinero hasta tener 30 picks con CLV positivo.")
@@ -230,7 +237,10 @@ def candidatos(ahora):
                 if cat == "prueba":
                     pq.append(f"{g['deporte']} en prueba: hasta ahora sus picks no mostraron ventaja; se registra sin aviso y se sigue midiendo.")
                 out.append(dict(base, id=f"{g['id']}|{o['apuesta']}" + ("|oro" if cat == "oro" else ""), cat=cat, tipo="precio",
-                                apuesta=o["apuesta"], casa=o.get("casa"), cuota=c, p=o["p"], ev=ev, meta=m, por_que=pq, v=2))
+                                apuesta=o["apuesta"], casa=o.get("casa"), cuota=c, p=o["p"], ev=ev, meta=m, por_que=pq, v=2,
+                                **({"testigo": {"quien": rv["quien"], "ev": rv["ev_testigo"]}} if rv.get("ok") else {})))
+                if rv.get("ok"):
+                    pq.append(f"TriunfoBet, comprobado: con el precio de {rv['quien']} el valor es {rv['ev_testigo']:+.1%}, en dos lecturas seguidas.")
         # 21-dic (Andrés): la LVBP solo sale con abridores publicados (abajo); se quitó la versión con lanzador promedio.
         # ---- LVBP con abridores (19-dic, en prueba): cuando salen los dos abridores, el motor corre con ellos y las cuotas
         # de TriunfoBet (repo privado → datos/lvbp_senal.json). Mismas reglas del CTF; informativo y sin aviso hasta medirlo.
@@ -269,6 +279,7 @@ def candidatos(ahora):
                             cuota=c, p=P_VIENTO, ev=round(P_VIENTO * c - 1, 4), meta={"m": "tot", "lado": "u", "linea": lt},
                             por_que=[f"Viento pronosticado de {cl['viento'] / 1.609:.0f} mph (ráfagas de {cl['rafagas'] / 1.609:.0f}) en {cl.get('estadio') or 'el estadio'}.",
                                      "Con viento de 10 a 19 mph la baja acertó 55,9 % desde 2010 (953 juegos, +8,9 % con la cuota real de cierre).",
+                                     "Con el viento pronosticado antes del juego: 60 % en 316 juegos desde 2021 y 54 % desde 2024.",
                                      "Depende del pronóstico: si el viento baja, la ventaja se va."] + extra))
     # un solo pick por precio por juego y tipo (el de más valor): ganador y hándicap del mismo equipo van juntos
     mejor = {}
@@ -293,8 +304,8 @@ def candidatos(ahora):
                 c["url_tb"] = url   # 19-dic: el aviso abre el partido en TriunfoBet
             if o:
                 c["tb"] = {k: o.get(k) for k in ("apuesta", "cuota", "ev", "cmp", "linea", "misma_linea")}
-                t_ = ((gm.get(c["juego"]) or {}).get("pin_t") or {}).get(MER_PIN.get((c.get("meta") or {}).get("m")))
-                c["tb"]["conf"] = bool(c["tipo"] == "viento" or c["deporte"] == "LVBP" or (t_ and ahora - _ini(t_) <= timedelta(minutes=CONF_MIN)))
+                rv = ((gm.get(c["juego"]) or {}).get("tb_conf") or {}).get(_clave(c.get("meta") or {})) or {}
+                c["tb"]["conf"] = bool(c["tipo"] == "viento" or c["deporte"] == "LVBP" or rv.get("ok"))
                 if c["tipo"] == "viento":   # la ventaja del viento es la de la baja con viento, no la de Pinnacle
                     c["tb"]["ev"] = round(P_VIENTO * o["cuota"] - 1, 4) if o["misma_linea"] else None
                     c["tb"]["cmp"] = "=" if o["misma_linea"] else None
@@ -378,9 +389,9 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
         return "cuota de más de 10 o valor de más de 15 %: casi siempre es un dato malo"
     g = cartas.get(h.get("juego"))
     if not g:
-        return "Pinnacle ya no publica ese juego (o no quedan casas con precio), así que salió del análisis"
+        return "lleva más de hora y media sin salir en ninguna fuente de precios"
     if h["tipo"] == "viento":
-        return "el pronóstico de viento salió del rango de 10 a 19 mph, o el estadio no está abierto"
+        return "el pronóstico de viento salió del rango de 10 a 19 mph en dos lecturas seguidas; si vuelve, el pick vuelve"
     if h.get("juego") in choque:
         return "el viento y el precio se contradicen en el total: no se da ninguno"
     # 19-dic: una baja clave en ese lado frena el pick (se revisa antes que la cuota)
@@ -488,6 +499,43 @@ def _dk_sharp(d, total=False):
     return mejor
 
 
+def _senales(S, cartas, vivos, H, ahora, t):
+    """25-dic: toda cuota de TriunfoBet que mostró valor, haya pasado o no las tres pruebas, con lo que valió después. Así se ve si
+    el filtro separa bien. Devuelve (registro, las que esperan ahora)."""
+    espera = []
+    for g in cartas.values():
+        if g.get("en_juego") or _empezo(g, ahora):
+            continue
+        for r in (g.get("tb_conf") or {}).values():
+            i = f"{g['id']}|{r['apuesta']}"
+            s = S.setdefault(i, {"t": t, "juego": g["id"], "deporte": g["deporte"], "inicio": g["inicio"], "sin_hora": g.get("sin_hora", False),
+                                 "meta": r["meta"], **{k: r[k] for k in ("apuesta", "cuota", "p", "ev")}, "ev_testigo": r.get("ev_testigo")})
+            if r["ok"] and not s.get("ok"):
+                s["ok"] = {"t": t, "cuota": r["cuota"], "p": r["p"], "ev": r["ev"], "ev_testigo": r.get("ev_testigo")}
+            if not r["ok"] and i not in vivos and g["deporte"] not in EN_PRUEBA and 1.4 <= r["cuota"] <= C_MAX:
+                espera.append({"id": i, "juego": g["id"], **{k: g.get(k) for k in ("deporte", "liga", "inicio", "local", "visita")}, "sin_hora": g.get("sin_hora", False),
+                               "url_tb": (g.get("tb") or {}).get("url"), **{k: r.get(k) for k in ("apuesta", "meta", "cuota", "p", "ev", "quien", "ev_testigo", "falta")}})
+    for i, s in S.items():
+        g = cartas.get(s["juego"])
+        if g and not g.get("en_juego") and not _empezo(s, ahora):
+            try:
+                p_ = _p_ahora(g, s["meta"])
+            except Exception:  # noqa: BLE001
+                p_ = None
+            tp = (g.get("pin_t") or {}).get(MER_PIN.get(s["meta"].get("m")))
+            if p_ and tp:
+                s["cierre"] = {"t": tp, "p": round(p_, 4)}
+        elif "clv" not in s and _empezo(s, ahora):
+            x, f = s.get("cierre") or {}, s.get("ok") or s
+            vale = x and _ini(x["t"]) > _ini(f["t"]) + timedelta(minutes=1) and _ini(s["inicio"]) - _ini(x["t"]) <= timedelta(hours=CIERRE_HORAS)
+            s["clv"] = round(f["cuota"] * x["p"] - 1, 4) if vale else None
+        if "resultado" not in s and s["juego"] in H:
+            gl, gv, pr = H[s["juego"]]
+            s["resultado"] = _calificar(s["meta"], gl, gv, pr)
+    espera.sort(key=lambda e: (e["ev_testigo"] is None or e["ev_testigo"] < 0, e["inicio"]))
+    return S, espera
+
+
 def correr(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     doc = _leer(SALIDA, {"hist": {}})
@@ -508,10 +556,7 @@ def correr(ahora=None):
                      motivo=f"Pinnacle le daba {(h.get('ultimo') or h)['p']:.0%} y desde el 6-dic el dorado pide 46 % o más")
     VIVOS_ANTES.clear()
     VIVOS_ANTES.update(k[:-4] if k.endswith("|oro") else k for k, h in hist.items() if h.get("estado") == "vivo")
-    SIN_CONFIRMAR.clear()
     vivos = candidatos(ahora) + candidatos_jugador(ahora)
-    if SIN_CONFIRMAR:
-        print("TriunfoBet con valor sin confirmar (no salen):", [(j, a, f"{e:+.1%}") for j, a, e in SIN_CONFIRMAR[:8]])
     # 19-dic (auditoría): el modelo de jugadores está bien calibrado en general, pero en los props que elige (donde más
     # difiere de DraftKings) acierta bastante menos de lo que dice. Cada prop lleva su récord real para no engañar.
     cal = [h for h in hist.values() if catDe_(h) == "prop" and h.get("resultado") in ("GANADO", "PERDIDO")]
@@ -536,6 +581,11 @@ def correr(ahora=None):
     por_avisar = []
     for c in vivos:
         h = hist.get(c["id"])
+        if h and h.get("estado") == "retirado" and c["tipo"] == "viento":
+            # 25-dic (auditoría): el pronóstico va y viene; lo que cuenta es el último antes del juego. Si vuelve al rango, el pick vuelve
+            h.update(estado="vivo", volvio=t)
+            for q in ("motivo", "retirado_t", "fuera"):
+                h.pop(q, None)
         if h and h.get("estado") != "vivo":
             continue
         if h and c["tipo"] != "viento" and c["cat"] != "oro" and c["p"] < h["primero"]["p"] - 0.01:
@@ -546,11 +596,12 @@ def correr(ahora=None):
         ids.add(c["id"])
         if h and c["cat"] == "prueba" and h.get("cat") == "dale" and not h.get("avisado"):
             h["cat"] = "prueba"
-        ult = {"t": t, "cuota": c["cuota"], "p": c["p"], "ev": c["ev"]}
+        ult = {"t": t, "cuota": c["cuota"], "p": c["p"], "ev": c["ev"], "casa": c.get("casa")}
         if h:
             h.update({k: c[k] for k in ("cuota", "p", "ev", "casa", "por_que")}, ultimo=ult)
-            if c.get("url_tb"):
-                h["url_tb"] = c["url_tb"]
+            for q in ("url_tb", "testigo"):
+                if c.get(q):
+                    h[q] = c[q]
             if c.get("tb"):
                 h["tb"] = c["tb"]
             else:
@@ -622,8 +673,25 @@ def correr(ahora=None):
     vivos_por_juego = {}
     for c in vivos:
         vivos_por_juego.setdefault(c.get("juego"), []).append(c)
+    CL = _leer(os.path.join(DATOS, "clima.json"), {"juegos": {}})
     for k, h in hist.items():
+        if k in ids or h.get("juego") in cartas:
+            h.pop("sin_carta", None)
+        if k in ids:
+            h.pop("fuera", None)
         if h.get("estado") == "vivo" and k not in ids and not _empezo(h, ahora):
+            # 25-dic: que falte el juego una vez suele ser una fuente que llegó vacía, no un cambio de verdad
+            if h.get("tipo") != "jugador" and h.get("juego") not in cartas:
+                h.setdefault("sin_carta", t)
+                if ahora - _ini(h["sin_carta"]) < timedelta(minutes=SIN_CARTA_MIN):
+                    continue
+            elif h.get("tipo") == "viento" and h.get("juego") not in choque:
+                cl = CL["juegos"].get(f"{h['deporte']}|{h['local']}|{h['visita']}|{h['inicio'][:10]}")
+                if not cl or (not cl.get("techado") and VIENTO[0] <= cl["viento"] < VIENTO[1]):
+                    continue                 # sin pronóstico o sin línea esta vez: no se sabe, sigue como estaba
+                h.setdefault("fuera", CL.get("generado") or t)
+                if not cl.get("techado") and _ini(CL.get("generado") or t) - _ini(h["fuera"]) < timedelta(minutes=30):
+                    continue                 # hace falta que lo repita el pronóstico siguiente
             h.update(estado="retirado", motivo=_por_que_se_cayo(h, cartas, vivos_por_juego, choque), retirado_t=t)
             _avisar_caida(h)
         elif h.get("estado") == "retirado" and h.get("motivo", "") == "la cuota de TriunfoBet salió del rango de 1.70 a 4.00 o el valor pasó de 15 %" and not _empezo(h, ahora):
@@ -637,7 +705,6 @@ def correr(ahora=None):
             fijas = ("el juego ya es Pick CTF", "cuota de más de 10", "desde el 29-nov")
             h["motivo"] = m if m.startswith(fijas) or m.startswith("dejó de cumplir") else f"según los precios de ahora, {m}"
     # 21-dic: precio de Pinnacle de esa misma apuesta hasta que empieza el juego, siga vivo el pick o no (cierre real)
-    gen = _leer(os.path.join(DATOS, "juegos_analisis.json"), {}).get("generado")
     for h in hist.values():
         g = cartas.get(h.get("juego"))
         if not g or g.get("en_juego") or h.get("tipo") in ("jugador", "abridor") or h.get("deporte") == "LVBP" or _empezo(h, ahora):
@@ -646,8 +713,9 @@ def correr(ahora=None):
             p_ = _p_ahora(g, h.get("meta") or {})
         except Exception:  # noqa: BLE001
             p_ = None
-        if p_:
-            h["cierre"] = {"t": (g.get("pin_t") or {}).get(MER_PIN.get(h["meta"].get("m"))) or gen or t, "p": round(p_, 4)}
+        t_ = (g.get("mk_extra") or {}).get("t") if h["meta"].get("m") == "ambos" else (g.get("pin_t") or {}).get(MER_PIN.get(h["meta"].get("m")))
+        if p_ and t_:   # sin la hora del precio no se sabe si es posterior al pick: no cuenta
+            h["cierre"] = {"t": t_, "p": round(p_, 4)}
     # los calificados antes del 21-dic: cierre reconstruido con las fotos guardadas del análisis (datos/cierres_previos.json)
     prev = _leer(os.path.join(DATOS, "cierres_previos.json"), {})
     for k, h in hist.items():
@@ -692,18 +760,25 @@ def correr(ahora=None):
             ct = (h.get("en_tb") or {}).get("cuota")
             if ct:   # lo que dio a la cuota de TriunfoBet
                 h["unidades_tb"] = round(ct - 1, 3) if h["resultado"] == "GANADO" else -1.0 if h["resultado"] == "PERDIDO" else 0.0
-    # 60 días
-    lim = (ahora - timedelta(days=60)).isoformat()
-    hist = {k: v for k, v in hist.items() if v["inicio"] >= lim[:10]}
+    # 25-dic (auditoría): antes se borraban los de más de 60 días y con ellos se iba el récord. Quedan todos; a los viejos solo
+    # se les quita el texto de «por qué» y el detalle de TriunfoBet para que el archivo no crezca
+    lim = (ahora - timedelta(days=60)).isoformat()[:10]
+    for h in hist.values():
+        if h["inicio"] < lim:
+            for q in ("por_que", "tb", "dk", "url_tb"):
+                h.pop(q, None)
+    senales, espera = _senales(doc.get("senales") or {}, cartas, {h["id"] for h in hist.values() if h.get("estado") == "vivo"}, H, ahora, t)
     ahora_l = [h for h in hist.values() if h.get("estado") == "vivo"]
     ahora_l.sort(key=lambda h: (h["cat"], -h["ev"]))
     out = {"generado": t, "reglas": {"ev_min": EV_MIN, "cuota_min": C_MIN, "cuota_max": C_MAX, "ev_jugador": EV_JUG, "ev_max_ctf": EV_MAX_CTF,
                                     "ev_oro": EV_ORO, "p_oro": P_ORO, "oro_horas": ORO_HORAS, "stats_jugador": list(STATS_JUG), "desde_v2": "2026-12-05",
                                     "en_prueba": sorted(EN_PRUEBA), "prueba_desde": PRUEBA_DESDE},
-           "ahora": ahora_l, "hist": hist}
+           "ahora": ahora_l, "espera": espera, "hist": hist, "senales": senales}
     with open(SALIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
     n = lambda k: sum(h["cat"] == k for h in ahora_l)  # noqa: E731
+    if espera:
+        print("TriunfoBet por confirmar:", [(e["id"], f"{e['ev']:+.1%}", e["falta"]) for e in espera[:8]])
     print(f"pick dale: {n('oro')} dorados, {n('dale')} CTF, {n('prueba')} en prueba, {n('bata')} batacazos, {n('prop')} props ahora | historial {len(hist)}")
 
 

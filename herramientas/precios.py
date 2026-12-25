@@ -77,6 +77,7 @@ LIGAS = {
 # Las cuotas de una liga solo se piden (1 crédito) si tiene partidos en las próximas HORAS_PEDIR horas; la lista de
 # partidos (/events) es gratis. Así se pueden seguir muchas ligas sin gastar créditos en días sin juegos.
 HORAS_PEDIR = 36
+SIN_ESPN = ("soccer_switzerland_superleague",)   # ESPN no publica sus marcadores
 # 15-dic: NFL y NCAAF juegan una vez por semana: se piden y se guardan los de los próximos 8 días
 SEMANALES = {"americanfootball_nfl", "americanfootball_ncaaf"}
 HORAS_SEMANA = 8 * 24
@@ -167,7 +168,75 @@ def sin_margen(inv):
     return {n: v ** k / tot for n, v in inv.items()}
 
 
+def _hace(t, ahora):
+    try:
+        return (ahora - datetime.fromisoformat(str(t).replace("Z", "+00:00"))).total_seconds()
+    except ValueError:
+        return None
+
+
+def horas_reales(pin):
+    """25-dic (auditoría): a qué hora vio The Odds API cada precio de Pinnacle. Si Pinnacle suspende el mercado, este reloj se
+    para aunque el precio viejo siga llegando unos 15 minutos; por eso no vale la hora en que se bajó."""
+    out = {}
+    for q, k in (("ml", "h2h"), ("hcp", "spreads"), ("tot", "totals")):
+        t = next((m.get("last_update") or pin.get("last_update") for m in pin["markets"] if m["key"] == k), None)
+        if t:
+            out[q] = datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(CARACAS).isoformat(timespec="seconds")
+    return out
+
+
+CASAS_MIN = 5          # con menos casas no hay consenso
+FRESCA = 240           # segundos: la cuota de la casa tiene que ser de ahora
+
+
+def consenso(e, ahora, vias, tot=None, hcp=None):
+    """Probabilidad sin margen de las otras casas (la mediana), en los mismos mercados y líneas que Pinnacle: segunda opinión
+    para saber si el precio de Pinnacle va atrasado. Solo cuotas recién vistas, de 5 casas o más."""
+    from statistics import median
+    V = {}
+    for b in e["bookmakers"]:
+        if b["key"] == SHARP:
+            continue
+        for m in b["markets"]:
+            h = _hace(m.get("last_update") or b.get("last_update"), ahora)
+            if h is None or h > FRESCA:
+                continue
+            os_ = [o for o in m["outcomes"] if o.get("price", 0) > 1]
+            if m["key"] == "h2h":
+                q = {o["name"]: 1 / o["price"] for o in os_}
+                if len(q) >= 2:
+                    V.setdefault(("ml", len(q)), []).append(sin_margen(q))
+            elif m["key"] == "spreads" and hcp is not None:
+                q = {o["name"]: 1 / o["price"] for o in os_ if o.get("point") is not None and float(o["point"]) == (hcp if o["name"] == e["home_team"] else -hcp)}
+                if len(q) == 2:
+                    V.setdefault("hcp", []).append(sin_margen(q)[e["home_team"]])
+            elif m["key"] == "totals" and tot is not None:
+                q = {o["name"]: 1 / o["price"] for o in os_ if o.get("point") is not None and float(o["point"]) == tot}
+                if len(q) == 2 and "Over" in q:
+                    V.setdefault("tot", []).append(sin_margen(q)["Over"])
+    out = {}
+    xs = [x for x in V.get(("ml", len(vias))) or [] if set(x) == set(vias)]
+    if vias and len(xs) >= CASAS_MIN:
+        out["ml"] = {k: round(median(x[k] for x in xs), 4) for k in vias}
+    for q in ("hcp", "tot"):
+        if len(V.get(q) or []) >= CASAS_MIN:
+            out[q] = round(median(V[q]), 4)
+    return out
+
+
 def analizar_evento(e, ahora):
+    a = _analizar(e, ahora)
+    if a:
+        pin = next(b for b in e["bookmakers"] if b["key"] == SHARP)
+        a["lu"] = horas_reales(pin)
+        c = consenso(e, ahora, [l["clave"] for l in a.get("lados") or []], (a.get("tot") or {}).get("linea"), (a.get("hcp") or {}).get("linea"))
+        if c:
+            a["cons"] = c
+    return a
+
+
+def _analizar(e, ahora):
     pin = next((b for b in e["bookmakers"] if b["key"] == SHARP), None)
     if pin is None:
         return None
@@ -386,9 +455,20 @@ def correr(ventana=None):
         if parar:
             break
     # Calificar con marcadores (solo deportes con picks ya jugados hace más de 3 horas)
+    # 25-dic: ligas que ESPN no trae: su marcador sale de aquí (2 créditos cuando hay un partido sin resultado) y va a resultados_odds.json
+    ruta_ro = os.path.join(DATOS, "resultados_odds.json")
+    RO = leer(ruta_ro, {})
+    sin_res = set()
+    if ventana is None:
+        NOM = {LIGAS[k][0]: k for k in SIN_ESPN}
+        for x in leer(os.path.join(DATOS, "analisis_historial.json"), {"juegos": []})["juegos"]:
+            ini = datetime.fromisoformat(x["inicio"])
+            if x.get("liga") in NOM and not x.get("res") and timedelta(hours=2.2) < ahora - ini < timedelta(days=3) \
+                    and not any(r["local"] == x["local"] and r["visita"] == x["visita"] and abs((datetime.fromisoformat(r["inicio"].replace("Z", "+00:00")) - ini).total_seconds()) < 43200 for r in RO.values()):
+                sin_res.add(NOM[x["liga"]])
     por_calificar = {p["deporte_api"] for p in picks.values() if p["resultado"] == "PENDIENTE"
                      and datetime.fromisoformat(p["inicio"]) < ahora - timedelta(hours=3)} if ventana is None else set()
-    for k in sorted(por_calificar):
+    for k in sorted(por_calificar | sin_res):
         try:
             evs, info = api(f"/sports/{k}/scores", clave, daysFrom=3)
             creditos = info.get("x-requests-remaining")
@@ -396,12 +476,21 @@ def correr(ventana=None):
             avisos.append(f"marcadores {k}: {ex}")
             continue
         res = {ev["id"]: ganador(ev) for ev in evs}
+        if k in SIN_ESPN:
+            for ev in evs:
+                if res[ev["id"]][0]:
+                    gl, gv = (int(z) for z in res[ev["id"]][1].split("-"))
+                    RO[ev["id"]] = {"deporte": LIGAS[k][1], "liga": LIGAS[k][0], "inicio": ev["commence_time"], "local": ev["home_team"], "visita": ev["away_team"],
+                                    "n_local": ev["home_team"], "n_visita": ev["away_team"], "invertido": False, "gl": gl, "gv": gv, "detalle": "FT", "fuente": "The Odds API"}
         for p in picks.values():
             if p["deporte_api"] == k and p["resultado"] == "PENDIENTE" and res.get(p["evento"], (None, None))[0]:
                 g, marc = res[p["evento"]]
                 p["marcador"] = marc
                 p["resultado"] = "GANADO" if g == p["clave"] else "PERDIDO"
                 p["unidades"] = round(p["cuota_dec"] - 1, 3) if p["resultado"] == "GANADO" else -1.0
+    if RO:
+        with open(ruta_ro, "w", encoding="utf-8") as f:
+            json.dump(RO, f, ensure_ascii=False, separators=(",", ":"))
     with open(MOV, "w", encoding="utf-8") as f:
         json.dump(mov, f, ensure_ascii=False, separators=(",", ":"))
     lista = sorted(picks.values(), key=lambda p: p["inicio"], reverse=True)

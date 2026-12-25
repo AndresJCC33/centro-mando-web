@@ -14,6 +14,14 @@ Qué hace:
   4. 23-dic (Jazz–Knicks): también se pide el precio cuando un jugador clave cambió de estado después del último precio
      (reportes.py), cuando DraftKings (gratis, cada ~15 min) se alejó de él, o cuando TriunfoBet «da» más de 15 % o el lado
      tiene una baja. Antes esos casos se saltaban y la página enseñaba un valor falso. Sin confirmar, el valor no se enseña.
+
+25-dic (auditoría externa): el precio «confirmado» era el de la hora de la descarga, no el de cuando Pinnacle lo puso, y ante una
+noticia TriunfoBet se mueve antes. De 44 señales medidas con un precio posterior, prometían +5,7 % y valían −5,2 %. Ahora una
+opción de TriunfoBet solo es pick si pasa las tres (revisar):
+  a. el precio de Pinnacle es reciente según su propia hora (last_update), no la de la descarga;
+  b. otro precio de ahora le da la razón: DraftKings (gratis, cada ~15 min) o, donde no lo hay, la mediana de 5 casas o más;
+  c. sigue valiendo en una segunda lectura, 8 minutos o más después, con precios nuevos de los dos.
+Las que esperan se enseñan en Picks como «Por confirmar», con lo que les falta.
 """
 import json
 import os
@@ -36,6 +44,9 @@ VIEJO_VISTA = 60                  # minutos entre pedidos del mismo partido cuan
 HORAS_VISTA = 12                  # solo partidos que empiezan pronto
 MOV = {"NBA": (0.04, 2.0, 3.0), "NFL": (0.04, 1.5, 2.0), "NHL": (0.04, 9, 9)}   # cuánto se alejó DraftKings: ganador, hándicap, total
 CONF_MAX = 30                     # minutos: hasta aquí el precio cuenta como confirmado
+SUSPENDIDO = 180                  # segundos: si al bajarlo la hora de Pinnacle es más vieja que esto, tiene el mercado suspendido
+TESTIGO_MIN = 0.02                # lo que el otro precio (DraftKings o las casas) tiene que ver de valor, como poco
+ESPERA = 8                        # minutos entre la primera y la segunda lectura
 EV_MIN, EV_MAX, C_MAX = 0.03, 0.15, 4.0
 EEUU = ("NBA", "NCAAB", "NHL", "NFL", "NCAAF")
 MER = {"ml": "ml", "1x2": "ml", "dnb": "ml", "dc": "ml", "hcp": "hcp", "tot": "tot"}   # de qué mercado sale el precio justo
@@ -58,13 +69,15 @@ def _edad(s, ahora):
 def cargar():
     a = P.leer(RUTA, {})
     b = P.leer(TMP, {})
-    out = {"dia": a.get("dia"), "gastado": a.get("gastado") or 0, "restantes": a.get("restantes"), "ev": dict(a.get("ev") or {})}
+    out = {"dia": a.get("dia"), "gastado": a.get("gastado") or 0, "restantes": a.get("restantes"), "ev": dict(a.get("ev") or {}),
+           "senal": dict(a.get("senal") or {})}
     if b:
         if b.get("dia") == out["dia"]:
             out["gastado"] = max(out["gastado"], b.get("gastado") or 0)
         elif (b.get("dia") or "") > (out["dia"] or ""):
             out.update(dia=b["dia"], gastado=b.get("gastado") or 0)
         out["restantes"] = b.get("restantes") or out["restantes"]
+        out["senal"].update(b.get("senal") or {})
         for k, e in (b.get("ev") or {}).items():
             m = out["ev"].setdefault(k, {"ini": e.get("ini")})
             m.setdefault("pedido", {}).update(e.get("pedido") or {})
@@ -76,9 +89,16 @@ def cargar():
 
 def guardar(F, ahora):
     F["ev"] = {k: e for k, e in F["ev"].items() if _t(e.get("ini")) and _t(e["ini"]) > ahora}
+    F["senal"] = {k: e for k, e in (F.get("senal") or {}).items() if _t(e["ini"]) > ahora}
     for r in (RUTA, TMP):
         with open(r, "w", encoding="utf-8") as f:
             json.dump(F, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def horas(x):
+    """{mercado: a qué hora vio The Odds API el precio de Pinnacle}. Los bajados antes del 25-dic solo traen la hora de la descarga."""
+    lu, act = x.get("lu") or {}, x.get("act")
+    return {q: t for q in ("ml", "hcp", "tot") for t in [lu.get(q) or (act if not lu else None)] if t}
 
 
 def _norm(n):
@@ -115,12 +135,15 @@ class Indice:
         x = self.crudo(j)
         if not x:
             return None, {}
-        x, act = dict(x), x.get("act")
-        ts = {q: act for q in ("ml", "hcp", "tot")} if act else {}
+        x, ts, cons = dict(x), horas(x), dict(x.get("cons") or {})
         e = self.F["ev"].get(x["id"]) or {}
         for q, campo in (("ml", "lados"), ("hcp", "hcp"), ("tot", "tot")):
-            if e.get(q) and (not act or _t(e[q]["t"]) > _t(act)):
+            if e.get(q) and (not ts.get(q) or _t(e[q]["t"]) > _t(ts[q])):
                 x[campo], ts[q] = e[q]["x"], e[q]["t"]
+                cons.pop(q, None)
+                if e[q].get("cons") is not None:
+                    cons[q] = e[q]["cons"]
+        x["cons"] = cons
         return x, ts
 
 
@@ -232,6 +255,158 @@ def _opciones_tb(j):
     return out
 
 
+def _cuota_tb(j, o):
+    """La cuota de TriunfoBet para esa opción (la opción puede traer la de otra casa que paga más)."""
+    import triunfobet as TB
+    return o["cuota"] if o.get("tb") else (TB.para_pick(j, o.get("meta")) or {}).get("cuota")
+
+
+def clave(me):
+    m, ln = {"1x2": "ml"}.get(me.get("m"), me.get("m")), me.get("linea")
+    return f"{m}|{me.get('lado')}" + (f"|{ln:g}" if m in ("hcp", "tot") and ln is not None else "")
+
+
+def _am(c):
+    return 100 / (c + 100) if c > 0 else -c / (100 - c)
+
+
+def _apodo(n):
+    return " ".join(_norm(n).split()[-1:])
+
+
+def _derivada(P, m, lado):
+    """Empate no válido y doble oportunidad salen del 1X2."""
+    if m == "ml":
+        return P.get(lado)
+    if not {"l", "e", "v"} <= set(P):
+        return None
+    return {("dnb", "l"): P["l"] / (P["l"] + P["v"]), ("dnb", "v"): P["v"] / (P["l"] + P["v"]), ("dc", "le"): P["l"] + P["e"],
+            ("dc", "ev"): P["e"] + P["v"], ("dc", "lv"): P["l"] + P["v"]}.get((m, lado))
+
+
+def testigo(j, me, D):
+    """Otro precio de ahora para la misma apuesta: (quién, probabilidad sin margen, hora) o None. Primero DraftKings; donde no
+    lo hay, la mediana de las otras casas. D: datos ya leídos (ver leer_testigos)."""
+    from pick_dale import SD_CIERRE
+    from statistics import NormalDist
+    m, lado, ln = {"1x2": "ml"}.get(me.get("m"), me.get("m")), me.get("lado"), me.get("linea")
+    d = (D.get("dk") or {}).get(j["id"])
+    M = (d or {}).get("mercados") or {}
+    if d and m == "ml" and not j.get("tres"):
+        q = {("l" if _apodo(n) == _apodo(d["local"]) else "v"): _am(c) for n, c, *_ in M.get("ml") or [] if c}
+        if len(q) == 2:
+            return "DraftKings", P.sin_margen(q)[lado], D["dk_t"]
+    if d and m in ("hcp", "tot") and ln is not None:
+        pares = {}
+        for n, c, *_ in M.get("spread" if m == "hcp" else "total") or []:
+            a, _, v = n.rpartition(" ")
+            try:
+                v = 0.0 if v.upper() in ("PK", "0") else float(v.replace("−", "-"))
+            except ValueError:
+                continue
+            if m == "tot":
+                pares.setdefault(v, {})["o" if a == "Over" else "u"] = _am(c)
+            else:
+                es_l = _apodo(a) == _apodo(d["local"])
+                pares.setdefault(v if es_l else -v, {})["l" if es_l else "v"] = _am(c)
+        pares = {k: q for k, q in pares.items() if len(q) == 2}
+        if pares:
+            k = min(pares, key=lambda k: abs(k - ln))
+            p = P.sin_margen(pares[k])[lado]
+            sd = SD_CIERRE.get((j.get("deporte"), m))
+            if abs(k - ln) < 1e-9:
+                return "DraftKings", p, D["dk_t"]
+            if sd and abs(k - ln) <= 3 and 0.01 < p < 0.99:   # otra línea: se pasa por los puntos de diferencia
+                N = NormalDist()
+                return "DraftKings", N.cdf(N.inv_cdf(p) + {"l": -1, "v": 1, "o": 1, "u": -1}[lado] * (k - ln) / sd), D["dk_t"]
+    x = (D.get("mk") or {}).get((j.get("deporte"), j["local"], j["visita"]))   # DraftKings según ESPN (fútbol y lo que falte)
+    if x and m in ("ml", "dnb", "dc") and x.get("p"):
+        p = _derivada(x["p"], m, lado)
+        if p:
+            return "DraftKings", p, D["mk_t"]
+    if D.get("idx"):
+        y, ts = D["idx"].de(j)
+        c = (y or {}).get("cons") or {}
+        if m in ("ml", "dnb", "dc") and c.get("ml"):
+            p = _derivada({"l": c["ml"].get(y["local"]), "v": c["ml"].get(y["visita"]), "e": c["ml"].get("Draw")} if j.get("tres") else
+                          {"l": c["ml"].get(y["local"]), "v": c["ml"].get(y["visita"])}, m, lado)
+            if p:
+                return "las otras casas", p, ts.get("ml")
+        linea = ((y or {}).get(m) or {}).get("linea") if m in ("hcp", "tot") else None
+        if m in ("hcp", "tot") and c.get(m) is not None and linea is not None and ln is not None and abs(linea - ln) < 1e-9:
+            return "las otras casas", c[m] if lado in ("l", "o") else 1 - c[m], ts.get(m)
+    return None
+
+
+def leer_testigos(ahora, idx=None):
+    """DraftKings directo (dk_splits.json) y por ESPN (mercado.json), solo si se leyeron hace poco."""
+    dk = P.leer(os.path.join(DATOS, "dk_splits.json"), {})
+    mk = P.leer(os.path.join(DATOS, "mercado.json"), {})
+    D = {"idx": idx, "dk_t": dk.get("generado"), "mk_t": mk.get("generado")}
+    if _edad(dk.get("generado"), ahora) <= 40:
+        D["dk"] = dk.get("juegos") or {}
+    if _edad(mk.get("generado"), ahora) <= 75:
+        D["mk"] = {(x["deporte"], x["n_local"], x["n_visita"]): x for x in mk.get("juegos") or [] if x.get("n_local") and x.get("estado") == "pre"}
+    return D
+
+
+def _ev_con(p, c, me, j):
+    """Valor de la cuota c con la probabilidad p. En el empate no válido cuenta la devolución."""
+    pe = next((o["p"] for o in j.get("valor") or [] if (o.get("meta") or {}).get("lado") == "e" and o.get("p")), 0) if me.get("m") == "dnb" else 0
+    return round((p * c - 1) * (1 - pe), 4)
+
+
+def revisar(juegos, ahora, F, D):
+    """Las tres pruebas a cada opción de TriunfoBet que muestra valor. Deja j["tb_conf"] = {clave: {ok, falta, …}}."""
+    S = F.setdefault("senal", {})
+    for j in juegos:
+        j.pop("tb_conf", None)
+        if not _por_empezar(j, ahora):
+            continue
+        vistas, out = set(), {}
+        for o, m in _opciones_tb(j):
+            me, c = o["meta"], _cuota_tb(j, o)
+            if not c:
+                continue
+            k = clave(me)
+            ks = f"{j['id']}|{k}"
+            t_pin = (j.get("pin_t") or {}).get(m)
+            ev = o["ev"] if o.get("tb") else round(o["p"] * c - 1, 4)
+            r = {"apuesta": o["apuesta"], "meta": me, "cuota": c, "p": o["p"], "ev": ev, "ok": False}
+            w = testigo(j, me, D)
+            if w:
+                r["quien"], r["ev_testigo"] = w[0], _ev_con(w[1], c, me, j)
+            if w and r["ev_testigo"] < TESTIGO_MIN:
+                r["falta"] = f"{w[0]} no lo {'ve' if w[0] == 'DraftKings' else 'ven'}: con su precio vale {r['ev_testigo']:+.1%}".replace(".", ",").replace("%", " %").replace("-", "−")
+            elif not confirmado(j, m, ahora):
+                r["falta"] = "espera un precio nuevo de Pinnacle"
+            elif not w:
+                r["falta"] = "no hay otro precio con qué comprobarlo"
+            else:
+                e = S.get(ks)
+                vistas.add(ks)
+                ult = max(ahora, _t(t_pin), _t(w[2]))
+                if not e:
+                    S[ks] = e = {"ini": j["inicio"], "t1": ult.astimezone(CCS).isoformat(timespec="seconds")}
+                t1 = _t(e["t1"])
+                if e.get("ok") or (ahora - t1 >= timedelta(minutes=ESPERA) and _t(t_pin) > t1 and _t(w[2]) > t1):
+                    e["ok"] = e.get("ok") or ahora.astimezone(CCS).isoformat(timespec="minutes")
+                    r["ok"] = True
+                else:
+                    r["falta"] = f"falta la segunda lectura (la primera, a las {_hora(e['t1'])})"
+                r["t1"] = e["t1"]
+            out[k] = r
+        for ks in [q for q in S if q.startswith(j["id"] + "|") and q not in vistas]:
+            del S[ks]            # dejó de valer entre lecturas: si vuelve, empieza de cero
+        if out:
+            j["tb_conf"] = out
+
+
+def _hora(t):
+    d = _t(t).astimezone(CCS)
+    return f"{d.hour % 12 or 12}:{d:%M} {'am' if d.hour < 12 else 'pm'}"
+
+
 def _dudosas(j):
     """Mercados donde TriunfoBet «da» valor pero no puede ser pick (más de 15 %, o baja en ese lado): casi siempre es una noticia
     que Pinnacle, con el precio viejo, todavía no refleja."""
@@ -267,10 +442,10 @@ def _vivos():
     pd = P.leer(os.path.join(DATOS, "pick_dale.json"), {})
     v = {(x.get("juego"), x.get("apuesta")) for x in pd.get("ahora") or [] if (x.get("casa") == "TriunfoBet" or x.get("en_tb")) and x.get("estado") == "vivo"}
     return v | {(x.get("juego"), x.get("apuesta")) for x in P.leer(os.path.join(DATOS, "picks_historial.json"), {}).get("picks") or []
-                if x.get("casa") == "TriunfoBet" and x.get("resultado") == "PENDIENTE"}
+                if (x.get("ultimo") or x).get("casa") == "TriunfoBet" and x.get("resultado") == "PENDIENTE" and x.get("estado") != "retirado"}
 
 
-def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None):
+def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None, D=None):
     """Pide a The Odds API los partidos donde TriunfoBet muestra valor contra un Pinnacle viejo y recalcula esas tarjetas.
     pedir(clave_liga, mercados, ids) → (eventos, créditos gastados, restantes); por defecto, la API real."""
     import triunfobet as TB
@@ -281,6 +456,8 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None):
     if dk is None:
         dk = P.leer(os.path.join(DATOS, "dk_splits.json"), {})
         dk = dk.get("juegos") or {} if _edad(dk.get("generado"), ahora) <= 40 else {}
+    D = D or leer_testigos(ahora, idx)
+    S = F.setdefault("senal", {})
     for j in juegos:
         if not _por_empezar(j, ahora):
             continue
@@ -289,9 +466,15 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None):
         x = idx.crudo(j)
         ped = (F["ev"].get(x["id"]) or {}).get("pedido") or {} if x else {}
         for o, m in _opciones_tb(j):
-            edad = _edad(pt.get(m), ahora)
-            if edad > (VIEJO_NUEVO if (j["id"], o["apuesta"]) not in vivos else VIEJO_VIVO if horas <= 3 else 240) or _antes(pt.get(m), nov):
-                if x and (_edad(ped.get(m), ahora) > VIEJO_NUEVO or _antes(ped.get(m), nov)):   # si Pinnacle no lo tiene, no se pide de nuevo en cada corrida
+            edad, vivo = _edad(pt.get(m), ahora), (j["id"], o["apuesta"]) in vivos
+            if not vivo:   # si DraftKings (gratis) ya dice que no vale, no se gasta un crédito en preguntarle a Pinnacle
+                w, c = testigo(j, o["meta"], D), _cuota_tb(j, o)
+                if w and w[0] == "DraftKings" and c and _ev_con(w[1], c, o["meta"], j) < TESTIGO_MIN:
+                    continue
+            t1 = (S.get(f"{j['id']}|{clave(o['meta'])}") or {}).get("t1")
+            segunda = bool(t1 and ahora - _t(t1) >= timedelta(minutes=ESPERA) and pt.get(m) and _t(pt[m]) <= _t(t1))
+            if segunda or edad > (VIEJO_NUEVO if not vivo else VIEJO_VIVO if horas <= 3 else 240) or _antes(pt.get(m), nov):
+                if x and (segunda or _edad(ped.get(m), ahora) > VIEJO_NUEVO or _antes(ped.get(m), nov)):   # si Pinnacle no lo tiene, no se pide de nuevo en cada corrida
                     faltan.setdefault(x["_clave"], {}).setdefault(x["id"], [set(), j])[0].add(m)
         # solo para que la página no enseñe un precio viejo: noticia, mercado movido o un valor que no puede ser
         if x and j["deporte"] in EEUU and horas <= HORAS_VISTA and F["gastado"] < TOPE_VISTA:
@@ -302,7 +485,7 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None):
                 if ms:
                     faltan.setdefault(x["_clave"], {}).setdefault(x["id"], [set(), j])[0].update(ms)
                     motivo[j["id"]] = por
-    cambio, clave = [], None
+    cambio, llave = [], None
     for k, evs in sorted(faltan.items(), key=lambda x: ("ncaab" in x[0], x[0])):   # la NCAAB (en prueba) de última
         mers = sorted({m for ms, _ in evs.values() for m in ms})
         if F["gastado"] + len(mers) > TOPE_DIA or (F.get("restantes") is not None and float(F["restantes"]) < RESERVA):
@@ -310,8 +493,8 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None):
             continue
         try:
             if pedir is None:
-                clave = clave or P.clave_odds()
-                datos, info = P.api(f"/sports/{k}/odds", clave, regions=P.REGIONES, markets=",".join(API_MER[m] for m in mers),
+                llave = llave or P.clave_odds()
+                datos, info = P.api(f"/sports/{k}/odds", llave, regions=P.REGIONES, markets=",".join(API_MER[m] for m in mers),
                                     oddsFormat="decimal", eventIds=",".join(evs))
                 gasto, resta = int(float(info.get("x-requests-last") or len(mers))), info.get("x-requests-remaining")
             else:
@@ -333,7 +516,11 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None):
             r["ini"] = e["commence_time"]
             for m, campo in (("ml", "lados"), ("hcp", "hcp"), ("tot", "tot")):
                 if m in mers and a and a.get(campo):
-                    r[m] = {"t": t, "x": a[campo]}
+                    lu = (a.get("lu") or {}).get(m)
+                    if lu and P._hace(lu, ahora) > SUSPENDIDO:
+                        print(f"  Pinnacle tiene suspendido ese mercado: {e['home_team']} ({m})")
+                        continue
+                    r[m] = {"t": lu or t, "x": a[campo], "cons": (a.get("cons") or {}).get(m)}
             cambio.append(evs[e["id"]][1])
     if cambio:
         antes = {j["id"]: [(o["apuesta"], o["ev"]) for o, _ in _opciones_tb(j)] for j in cambio}
@@ -351,6 +538,7 @@ def confirmar(juegos, tb, ahora, idx, F, pedir=None, dk=None):
             quedan = {o["apuesta"]: o["ev"] for o, _ in _opciones_tb(j)}
             for a_, e_ in antes[j["id"]]:
                 print(f"  confirmado con Pinnacle fresco: {j['local']} vs {j['visita']} · {a_}: {e_:+.1%} →", f"{quedan[a_]:+.1%}" if a_ in quedan else "sin valor")
+    revisar(juegos, ahora, F, D)
     marcar(juegos, ahora)
     return cambio
 
@@ -366,13 +554,15 @@ def confirmado(j, m, ahora):
 
 
 def marcar(juegos, ahora):
-    """conf en cada opción de TriunfoBet: ¿el precio justo tiene 30 minutos o menos? Los juegos con pick vivo lo conservan.
+    """conf en cada opción de TriunfoBet: ¿pasó las tres pruebas (revisar)? Los juegos con pick vivo lo conservan.
     Las que «dan» valor sin confirmar no se enseñan como valor: en la lista vuelve la otra casa y en «En TriunfoBet» llevan viejo."""
     vivos = _vivos()
     for j in juegos:
+        rev = j.get("tb_conf") or {}
         for o in j.get("valor") or []:
             if o.get("tb") and j.get("deporte") != "LVBP":
-                o["conf"] = (j["id"], o["apuesta"]) in vivos or confirmado(j, MER.get((o.get("meta") or {}).get("m")), ahora)
+                r = rev.get(clave(o.get("meta") or {}))
+                o["conf"] = (j["id"], o["apuesta"]) in vivos or (r["ok"] if r else confirmado(j, MER.get((o.get("meta") or {}).get("m")), ahora))
                 if not o["conf"] and o.get("otra") and ((o["otra"].get("ev") or 0) >= EV_MIN or (o.get("ev") or 0) >= EV_MIN):
                     o.update(o.pop("otra"))   # sin confirmar no ocupa el lugar de la otra casa
                     o.pop("tb", None)
@@ -383,7 +573,7 @@ def marcar(juegos, ahora):
             o.pop("viejo", None)
             q = MER.get(o.get("m"))
             if q and (j["tb"].get("ref") == "Pinnacle") and (o.get("ev") or 0) >= EV_MIN and o.get("cmp") != "≤" \
-                    and (j["id"], o.get("apuesta")) not in vivos and not confirmado(j, q, ahora):
+                    and (j["id"], o.get("apuesta")) not in vivos and not (rev[clave(o)]["ok"] if clave(o) in rev else confirmado(j, q, ahora)):
                 o["viejo"] = True
 
 
