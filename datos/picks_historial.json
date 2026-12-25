@@ -20,7 +20,7 @@
 "p": 0.66,
 "ev": 0.0372
 },
-"estado": "vivo",
+"estado": "retirado",
 "ev": 0.0372,
 "meta": {
 "m": "1x2",
@@ -37,7 +37,9 @@
 "marcador": null,
 "guardado": "2026-12-25T17:02+00:00",
 "actualizado": "2026-12-25T17:10+00:00",
-"avisado": null
+"avisado": null,
+"retirado_t": "2026-12-25T13:25-04:00",
+"motivo": "la mejor cuota bajó de 1.57 a 1.55: el valor quedó en +2.3% (hace falta 3 %)"
 },
 {
 "id": "NFL|SEA|LA|2026-12-25|Seattle Seahawks gana",
