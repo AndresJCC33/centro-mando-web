@@ -419,7 +419,7 @@ def armar(juegos, bajar=get, rutas=None, lin=None, T=None):
 
 
 SIEMPRE = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa"]
-MLB = "https://statsapi.mlb.com/api/v1/standings?leagueId=135&season={}"
+MLB = "https://statsapi.mlb.com/api/v1/standings?leagueId=135&hydrate=team&season={}"
 
 
 def lvbp(bajar=get, hoy=None):

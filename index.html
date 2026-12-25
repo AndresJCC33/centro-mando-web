@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Centro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="estilos.css?v=20261224g">
+<link rel="stylesheet" href="estilos.css?v=20261224h">
 </head>
 <body data-dep="Todos">
 <header class="cancha" id="inicio">
@@ -44,6 +44,7 @@
   <div class="ancho pestanas" role="tablist">
     <button type="button" role="tab" data-tab="picks">Picks</button>
     <button type="button" role="tab" data-tab="analisis">Análisis</button>
+    <button type="button" role="tab" data-tab="posiciones">Posiciones</button>
     <button type="button" role="tab" data-tab="historial">Historial</button>
     <button type="button" role="tab" data-tab="mercado">Mercado</button>
     <button type="button" role="tab" data-tab="bajas">Bajas</button>
@@ -85,6 +86,10 @@
       <div id="pk-hist"></div>
       <button type="button" class="mas-btn" id="pk-mas" hidden>Ver días anteriores</button>
     </div>
+  </section>
+
+  <section id="tablas" data-tab="posiciones">
+    <div id="tb-cuerpo"></div>
   </section>
 
   <section id="mercado" data-tab="mercado">
@@ -253,6 +258,6 @@
     <p>Modelos estadísticos, no recomendación de apuesta. Solo mayores de 18 años.</p>
   </div>
 </footer>
-<script src="app.js?v=20261224g"></script>
+<script src="app.js?v=20261224h"></script>
 </body>
 </html>

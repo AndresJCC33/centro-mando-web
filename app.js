@@ -1292,6 +1292,49 @@
     }
     return sec;
   };
+  // 24-dic (Andrés): las tablas completas de todas las ligas, haya juego o no (tablas.json, tabla.py). Se bajan al abrir la pestaña.
+  let TBL = null, tblLiga = '', tblPide = false;
+  const pintarTablas = () => {
+    const c = $('#tb-cuerpo');
+    if (!c || tabActual !== 'posiciones') return;
+    if (!TBL) {
+      c.replaceChildren(el('p', 'vacio', 'Cargando…'));
+      if (!tblPide) { tblPide = true; leerJSON('datos/tablas.json').then((d) => { TBL = d; pintarTablas(); }).catch(() => { c.replaceChildren(el('p', 'vacio', 'No se pudo cargar. Toca la pestaña otra vez.')); }).finally(() => { tblPide = false; }); }
+      return;
+    }
+    const ls = TBL.ligas.filter((x) => dep === 'Todos' || x.dep === dep);
+    if (!ls.length) { c.replaceChildren(el('p', 'vacio', `No hay tabla de ${dep} ahora.`)); return; }
+    const act = ls.find((x) => x.liga === tblLiga) || ls[0];
+    const fr = [];
+    if (ls.length > 1) {
+      const f = el('div', 'tb-ligas'); fr.push(f);
+      for (const x of ls) {
+        const b = el('button', ''); b.type = 'button'; b.setAttribute('aria-pressed', String(x === act)); b.append(marcaLiga(x.liga), document.createTextNode(ligaCorta(x.liga)));
+        b.addEventListener('click', () => { tblLiga = x.liga; const sx = f.scrollLeft; pintarTablas(); const n = $('#tb-cuerpo .tb-ligas'); if (n) n.scrollLeft = sx; }); f.append(b);
+      }
+    }
+    const sec = el('section', 'an-forma an-pos tb-pos');
+    const h = el('div', 'pos-cab'); h.append(el('h2', '', ligaCorta(act.liga)));
+    h.append(el('span', '', `al ${new Date(act.t || TBL.generado).toLocaleString('es-VE', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Caracas' })}`)); sec.append(h);
+    const zonas = new Map();
+    for (const T of act.tablas) {
+      if (T.nombre) sec.append(el('p', 'pos-grupo', T.nombre));
+      const t = el('table', 'pos-t'), thr = el('tr'), th = el('thead'), tb = el('tbody');
+      thr.append(el('th', 'p', '#'), el('th', 'q', 'Equipo'), ...T.cab.map((x) => el('th', 'n', x))); th.append(thr);
+      T.filas.forEach((f, i) => {
+        const tr = el('tr'), q = el('td', 'q'), e = f[1] && escudoUrl(f[1], 'mini-esc'); if (e) q.append(e); q.append(document.createTextNode(f[0]));
+        tr.append(el('td', 'p' + (f[2] ? ' z-' + f[2] : ''), String(i + 1)), q, ...f.slice(3).map((x, j) => {
+          const v = String(x), rr = T.cab[j] === 'Racha' && /^[GPE]\d/.test(v);
+          return el('td', 'n' + (rr ? ' ll-r ' + v[0] : ''), v.replace(/^-(?=\d+$)/, '−').replace(/^(\d+)\.5$/, '$1,5'));
+        }));
+        tb.append(tr);
+      });
+      t.append(th, tb); sec.append(t);
+      for (const [n, k] of T.zonas || []) zonas.set(n, k);
+    }
+    if (zonas.size) { const z = el('p', 'pos-zonas'); for (const [n, k] of zonas) z.append(el('span', 'z-' + k, n)); sec.append(z); }
+    c.replaceChildren(...fr, sec);
+  };
   const bloqueProximos = (g) => {
     const L = fichaTab(g, 'l'), V = fichaTab(g, 'v');
     if (!L && !V) return null;
@@ -1960,44 +2003,28 @@
     jug: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.8-4 3.700-6 7.200-6s6.400 2 7.200 6"/>',
   };
   const NO_JUEGA_N = /^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)/;
-  // 24-dic (Andrés): campana para que el teléfono y el reloj avisen al terminar un juego. La recibe el vigía (repo medidor-cloudbet) por un
-  // canal propio; el código llega en un aviso y se guarda solo en este teléfono: aquí no va ningún canal.
-  const RE_CLAVE = /cmj[0-9a-f]{24}/;
-  const guardaL = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sin memoria: vale hasta cerrar */ } guardaL.m[k] = v; };
-  guardaL.m = {};
-  const leeL = (k) => { if (k in guardaL.m) return guardaL.m[k]; try { return localStorage.getItem(k); } catch (e) { return null; } };
-  { const m = location.hash.match(RE_CLAVE); if (m) { guardaL('avisos', m[0]); history.replaceState(null, '', '#analisis'); } }
-  const CAMP = { srv: {}, t: 0 };
-  const campLocal = () => { try { return JSON.parse(leeL('campana') || '{}'); } catch (e) { return {}; } };
-  const campOn = (id) => { const x = campLocal()[id]; return x && (Date.now() - x[1] < 15 * 60e3 || !CAMP.t) ? !!x[0] : CAMP.t ? !!CAMP.srv[id] : false; };
-  const leerCampanas = () => {   // lo que el vigía tiene anotado, por si se marcó en otro aparato
-    if (!leeL('avisos')) return;
-    fetch('https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/tb.json').then((r) => r.json()).then((j) => {
-      CAMP.srv = j.juegos || {}; CAMP.t = Date.now();
+  // 24-dic (Andrés): campana para que el teléfono y el reloj avisen al terminar un juego. ntfy no acepta envíos desde páginas web, así que
+  // abre en GitHub un pedido ya escrito (repo medidor-cloudbet); al tocar «Create», el vigía lo anota y contesta con un aviso.
+  const CAMP = { on: {}, t: 0 };
+  const leerCampanas = () => {
+    if (Date.now() - CAMP.t < 20e3) return;
+    CAMP.t = Date.now();
+    fetch(`https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/tb.json?t=${Math.floor(Date.now() / 20e3)}`).then((r) => r.json()).then((j) => {
+      CAMP.on = j.juegos || {};
       for (const b of document.querySelectorAll('.an-camp')) if (b.pinta) b.pinta();
     }).catch(() => {});
   };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) leerCampanas(); });
   const SVG_CAMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z M10 21h4"/></svg>';
   const campana = (g) => {
-    const t = Date.parse(g.inicio);
-    if (!g.id || g.sin_hora || fDia === 'ayer' || Date.now() - t > 6 * 3600e3 || (VIVO[g.id] || {}).fin) return null;
-    const w = el('div', 'an-campw'), b = el('button', 'an-camp'); b.type = 'button'; w.append(b);
-    b.pinta = () => { const si = !!leeL('avisos') && campOn(g.id); b.setAttribute('aria-pressed', String(si)); b.innerHTML = SVG_CAMP; b.append(el('span', '', si ? 'Te aviso al terminar' : 'Avisarme al terminar')); };
-    const manda = () => {
-      const v = campOn(g.id) ? 0 : 1, l = campLocal(), antes = l[g.id];
-      l[g.id] = [v, Date.now()]; guardaL('campana', JSON.stringify(l)); b.pinta(); b.disabled = true;
-      fetch('https://ntfy.sh/' + leeL('avisos'), { method: 'POST', body: JSON.stringify({ j: g.id, v }) }).then((r) => { if (!r.ok) throw new Error(r.status); })
-        .catch(() => { if (antes) l[g.id] = antes; else delete l[g.id]; guardaL('campana', JSON.stringify(l)); b.pinta(); b.lastChild.textContent = 'No se pudo, toca otra vez'; })
-        .finally(() => { b.disabled = false; });
+    if (!g.id || g.sin_hora || fDia === 'ayer' || Date.now() - Date.parse(g.inicio) > 6 * 3600e3 || (VIVO[g.id] || {}).fin) return null;
+    const w = el('div', 'an-campw'), b = el('a', 'an-camp'); b.target = '_blank'; b.rel = 'noopener'; w.append(b);
+    b.pinta = () => {
+      const si = !!CAMP.on[g.id];
+      b.classList.toggle('on', si); b.innerHTML = SVG_CAMP; b.append(el('span', '', si ? 'Te aviso al terminar' : 'Avisarme al terminar'));
+      if (si) b.removeAttribute('href');
+      else b.href = `https://github.com/AndresJCC33/medidor-cloudbet/issues/new?title=${encodeURIComponent(`Avisar: ${g.local} – ${g.visita}`)}&body=${encodeURIComponent(`Toca «Create» y te llega el aviso de confirmación.\n\njuego: ${g.id}`)}`;
     };
-    b.addEventListener('click', () => {
-      if (leeL('avisos')) { manda(); return; }
-      if (w.querySelector('form')) { w.lastChild.remove(); return; }
-      const f = el('form', 'an-campf'), i = el('input'); i.placeholder = 'Código del aviso'; i.setAttribute('aria-label', 'Código del aviso'); i.autocapitalize = 'off'; i.autocomplete = 'off';
-      const ok = el('button', '', 'Guardar'), e = el('p', '', 'Te llegó en el aviso «Enciende la campana».');
-      f.append(i, ok, e); w.append(f); i.focus();
-      f.addEventListener('submit', (ev) => { ev.preventDefault(); const m = i.value.match(RE_CLAVE); if (!m) { e.textContent = 'Ese código no es válido. Cópialo del aviso.'; return; } guardaL('avisos', m[0]); f.remove(); manda(); });
-    });
     b.pinta();
     return w;
   };
@@ -2691,9 +2718,8 @@
     $('#an-nota').textContent = actTxt(JA.generado);
     if (dep === 'MLB') { fueraDeTemporada(caja); return; }
     if (!delDep.length) {
-      caja.append(el('p', 'vacio', ['NBA', 'NFL', 'Fútbol', 'LVBP', 'NCAAB', 'NCAAF', 'NHL', 'Todos'].includes(dep)
-        ? 'No hay juegos analizados de este deporte para hoy ni mañana. Los de NBA y LVBP aparecen cuando corren sus motores con la cartelera (desde las 10:30 am).'
-        : 'El análisis por juego está disponible para NBA, NFL, NCAAF, NCAAB, NHL, LVBP y fútbol.'));
+      const v = el('div', 'vacio f-vacio'); v.append(el('span', '', dep === 'Todos' ? 'No hay juegos hoy ni mañana.' : `No hay juegos de ${dep} hoy ni mañana.`));
+      const b = el('button', 'f-btn', 'Ver posiciones'); b.type = 'button'; b.addEventListener('click', () => mostrar('posiciones')); v.append(b); caja.append(v);
       return;
     }
     const xs = delDep.filter((g) => pasaF(g));
@@ -4706,7 +4732,7 @@
   $('#pk-mas').addEventListener('click', () => { pkDias += 5; seguro(pintarPicks); });
 
   // ---------------------------------------------------------------- Pestañas
-  const PESTANAS = ['picks', 'analisis', 'historial', 'mercado', 'bajas', 'mas'];
+  const PESTANAS = ['picks', 'analisis', 'posiciones', 'historial', 'mercado', 'bajas', 'mas'];
   const tabVisible = () => true;   // 13-dic: «Precios» (reglas viejas del vigilante) salió de la barra
   let tabActual = 'picks';
   const ajustarTabs = () => {
@@ -4716,6 +4742,7 @@
   const mostrar = (tab) => {
     if (!PESTANAS.includes(tab) || !tabVisible(tab)) tab = 'picks';
     tabActual = tab;
+    if (tab === 'posiciones') seguro(pintarTablas);
     if (fDia === 'ayer' && tab !== 'analisis' && FILTRABLES.has(tab)) { fDia = 'hoy'; repintarFiltrables(); }   // «Ayer» solo existe en Análisis
     document.querySelectorAll('main > section[data-tab]').forEach((s) => s.classList.toggle('fuera', s.dataset.tab !== tab));
     document.querySelectorAll('.pestanas button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
@@ -4762,6 +4789,8 @@
     if (e.key === 'Escape') cerrarBusqueda();
     if (e.key === 'Enter') { const p = $('#busq-res .busq-it'); if (p) p.click(); }
   });
+  try { localStorage.removeItem('avisos'); localStorage.removeItem('campana'); } catch (e) { /* nada que limpiar */ }
+  if (/^#avisos=/.test(location.hash)) history.replaceState(null, '', '#analisis');
   mostrar(location.hash.slice(1));
   leerCampanas();
 
@@ -4838,6 +4867,8 @@
 
   const pintar = () => {
     document.body.dataset.dep = dep;
+    seguro(pintarFranja);
+    seguro(pintarTablas);
     ajustarTabs();
     $('#hoy-bloque-picks').hidden = dep === 'MLB';
     $('#hoy-picks').hidden = SOLO_PRECIO.has(dep);
@@ -4966,7 +4997,7 @@
   const pintarFranja = () => {
     const c = $('#vivo');
     if (!c) return;
-    const xs = juegosEnCurso().filter((g) => (dep === 'Todos' || g.deporte === dep) && VIVO[g.id] && VIVO[g.id].estado !== 'pre');
+    const xs = juegosEnCurso().filter((g) => (dep === 'Todos' || g.deporte === dep) && pasaLiga(g.liga) && VIVO[g.id] && VIVO[g.id].estado !== 'pre');
     c.hidden = !xs.length;
     const cx = (c.querySelector('.viv-fila') || {}).scrollLeft || 0;
     c.replaceChildren();
