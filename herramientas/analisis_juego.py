@@ -548,12 +548,13 @@ def _senal_de(senales, L, V_, inicio):
     for s in senales:
         t = datetime.fromisoformat(s["inicio"].replace("Z", "+00:00"))
         if s.get("local") == L and s.get("visita") == V_ and abs((t - t0).total_seconds()) < 8 * 3600 and s.get("sp_local") and s.get("sp_visita"):
-            pl = next((m["p_final"] for m in s.get("mercados") or [] if m["mercado"] == "moneyline" and m["lado"] == "local"), None)
-            if pl is None:
+            ml = next((m for m in s.get("mercados") or [] if m["mercado"] == "moneyline" and m["lado"] == "local"), None)
+            if not ml or ml.get("p_final") is None:
                 continue
+            fin = lambda m: float(m["p_mezcla"] if m.get("p_mezcla") is not None else m["p_final"])  # noqa: E731  25-dic: motor y TriunfoBet combinados, lo mismo que usan los picks
             ov = next((m for m in s["mercados"] if m["mercado"] == "total" and m["lado"] == "over" and m.get("linea") is not None), None)
-            return {"l": s["sp_local"], "v": s["sp_visita"], "gen": s.get("generado"), "p": float(pl),
-                    "linea": float(ov["linea"]) if ov else None, "over": float(ov["p_final"]) if ov else None}
+            return {"l": s["sp_local"], "v": s["sp_visita"], "gen": s.get("generado"), "p": float(ml["p_final"]), "pf": fin(ml),
+                    "linea": float(ov["linea"]) if ov else None, "over": fin(ov) if ov else None}
     return None
 
 
@@ -597,8 +598,9 @@ def aplicar_abridores(juegos, ahora):
 
 def _tarjeta_lvbp(L, V_, p, p_obj, tot, lt, datos, s, k):
     """s = la corrida con abridores publicados (_senal_de) o None (provisional, con abridor promedio)."""
+    motor = p_obj
     if s:
-        p_obj, lt = s["p"], s["linea"] or lt
+        motor, p_obj, lt = s["p"], s["pf"], s["linea"] or lt
         tot = _total_lvbp(p_obj, s["linea"], s["over"], k) if s["linea"] else (tot or 12.0)
     rng = np.random.default_rng(zlib.crc32(f"{L}{V_}{p['inicio'][:10]}".encode()))
     sh = _reparto_lvbp(p_obj, tot, k)
@@ -607,7 +609,7 @@ def _tarjeta_lvbp(L, V_, p, p_obj, tot, lt, datos, s, k):
     gana_l = rng.random(len(A)) < sh
     A, B = A + (emp & gana_l), B + (emp & ~gana_l)
     M, T = (A - B).astype(float), (A + B).astype(float)
-    g = _tarjeta("LVBP", "LVBP", p, _corto(L), _corto(V_), None, [("Motor LVBP", p_obj)], p_obj, M, T, -1.5 if p_obj >= 0.5 else 1.5,
+    g = _tarjeta("LVBP", "LVBP", p, _corto(L), _corto(V_), None, [("Motor LVBP", motor)], p_obj, M, T, -1.5 if p_obj >= 0.5 else 1.5,
                  lt, [], True, datos,
                  extra=[f"Abridores: {s['v']} ({_corto(V_)}) vs {s['l']} ({_corto(L)})." if s else
                         "Provisional: sin abridores publicados, el motor usa un lanzador promedio. Se actualiza solo cuando salgan.",
