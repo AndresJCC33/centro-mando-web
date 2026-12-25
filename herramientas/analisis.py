@@ -150,7 +150,8 @@ def filas_fd(cod, temporadas, dias=None):
         if (r.get("League") or "").strip() != lg or not r.get("Home") or _num(r, "HG") is None:
             continue
         filas.append({"Date": r["Date"], "HomeTeam": r["Home"].strip(), "AwayTeam": r["Away"].strip(),
-                      "FTHG": r["HG"], "FTAG": r["AG"], "Season": (r.get("Season") or "").strip()})
+                      "FTHG": r["HG"], "FTAG": r["AG"], "Season": (r.get("Season") or "").strip(),
+                      **{k: r[k] for k in ("PSCH", "PSCD", "PSCA", "AvgCH", "AvgCD", "AvgCA", "B365CH", "B365CD", "B365CA") if r.get(k)}})
     if not filas:
         return filas
     if dias is None:

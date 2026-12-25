@@ -28,6 +28,7 @@ from scipy.stats import norm, poisson
 
 sys.path.insert(0, os.path.dirname(__file__))
 import motores_eeuu as ME  # noqa: E402  (descargas, TMP, nombres)
+import fuerza  # noqa: E402
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 from analisis import ALIAS, API_FD, COPAS, EXTRA_FD, LIGAS_FD, RELLENO, _buscar, filas_fd  # noqa: E402
 from emparejar import Resultados  # noqa: E402
@@ -48,23 +49,6 @@ VALOR_MAX = 0.15     # más de 15 % de valor contra Pinnacle casi siempre es un 
 C_PICK_MAX = 1.70    # Pick (verde): cuota menor a 1.70; de 1.70 a 4.00 es Pick CTF (pick_dale.py); más de 4.00, Batacazo (informativo)
 SIN_PINNACLE = ("cuota típica", "cierre nflverse")   # opciones cuyo precio justo no es el de Pinnacle: nunca son pick
 SD_NBA = (12.66, 17.93)
-# 25-dic: los motores de NBA y NCAAB esperan más puntos de los que caen (−4,1 ± 1,3 en 183 juegos y −2,3 ± 0,5 en 1.025). Se
-# corrige con los últimos 150 juegos calificados (suma de errores / (juegos + 60)); hacia adelante bajó el error de los dos
-# (NCAAB 1,5 %, z 2,1). En NFL, NHL, NCAAF y fútbol no mejoraba: sin corrección. Solo afecta el pronóstico, no los picks.
-_SESGO = {}
-
-
-def sesgo_total(dep, n=150, freno=60):
-    if dep not in _SESGO:
-        try:
-            J = json.load(open(os.path.join(DATOS, "analisis_historial.json"), encoding="utf-8")).get("juegos") or []
-            J = J.values() if isinstance(J, dict) else J
-            e = sorted((j["inicio"], sum(j["res"]) - (j["tot_esp"] - (j.get("tc") or 0.0))) for j in J
-                       if j.get("deporte") == dep and j.get("res") and j.get("tot_esp"))[-n:]
-            _SESGO[dep] = round(sum(x[1] for x in e) / (len(e) + freno), 2) if e else 0.0
-        except (OSError, ValueError, KeyError, TypeError):
-            _SESGO[dep] = 0.0
-    return _SESGO[dep]
 # Copas nacionales (COPAS, en analisis.py): el motor junta las divisiones del país (football-data no trae las copas).
 LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas del vigilante con datos en football-data
              # sin motor (no están en football-data): solo precio, como la Champions
@@ -405,7 +389,7 @@ def nba(hoy, ahora):
         if r["deporte"] != "NBA" or r["fecha"] not in fechas or r.get("marcador") or r.get("margen_pred") is None:
             continue
         L, V_ = r["local"], r["visitante"]
-        mu, tot = float(r["margen_pred"]), float(r["total_pred"]) + sesgo_total("NBA")
+        mu, tot = float(r["margen_pred"]), float(r["total_pred"])
         rng = np.random.default_rng(zlib.crc32(f"{L}{V_}{r['fecha']}".encode()))
         M = np.rint(rng.normal(mu, SD_NBA[0], 200_000))
         M = np.where(M == 0, np.where(rng.random(len(M)) < norm.cdf(mu / SD_NBA[0]), 1, -1), M)  # prórroga: nadie empata
@@ -735,7 +719,7 @@ def ncaab(hoy):
         if j["inicio"][:10] not in dias or datetime.fromisoformat(j["inicio"]) < ahora - timedelta(hours=3):
             continue
         il, iv = j.get("id_local"), j.get("id_visita")
-        mu, tm = j["pts_local"] - j["pts_visita"], j["pts_local"] + j["pts_visita"] + sesgo_total("NCAAB")
+        mu, tm = j["pts_local"] - j["pts_visita"], j["pts_local"] + j["pts_visita"]
         rng = np.random.default_rng(zlib.crc32(f"{il}{iv}{j['inicio']}".encode()))
         M = np.rint(rng.normal(mu, ME.SD_NCAAB[0], 200_000))
         M = np.where(M == 0, np.where(rng.random(len(M)) < norm.cdf(mu / ME.SD_NCAAB[0]), 1, -1), M)
@@ -762,7 +746,7 @@ def ncaab(hoy):
             filas = [[n, f"{R['r'].get(e, (0, 0, 0))[0]:+.1f} / {R['r'].get(e, (0, 0, 0))[1]:+.1f}", str(pos.get(e, '—'))]
                      for n, e in ((j["local"], il), (j["visita"], iv))]
             datos.append({"t": "Rating ajustado por rival (ataque / defensa, pts por 100 posesiones sobre la media)", "cab": ["", "ataque / defensa", f"puesto de {len(orden)}"], "filas": filas})
-        p = {"local": j["local"], "visita": j["visita"], "inicio": j["inicio"]}
+        p = {"local": j["local"], "visita": j["visita"], "inicio": j["inicio"], "neutral": j.get("neutral"), "_ids": (str(il), str(iv)) if il and iv else None}
         sal.append(_tarjeta("NCAAB", "NCAAB", p, _sigla(j["local"]), _sigla(j["visita"]), pk, [("Motor NCAAB", pm)], pf, M, T, None, None, V, True, datos,
                             extra=[f"Posesiones esperadas: {j.get('posesiones', 0):.0f}" + (" · cancha neutral" if j.get("neutral") else ""),
                                    "Pocos juegos esta temporada: el motor se apoya en la anterior." if (j.get("pj_local") or 0) < 5 or (j.get("pj_visita") or 0) < 5 else ""]))
@@ -1161,6 +1145,29 @@ def _poisson_div(g, fecha, vida=240.0, ancla=8.0):
             "niveles": {dv: (round(float(A[i]), 3), round(float(D[i]), 3)) for i, dv in enumerate(divs)}}
 
 
+def _poisson_cierre(g, fecha, R0, cierre, vida=50.0, ancla=0.15):
+    """El mismo motor de goles, alimentado con los goles implícitos en la cuota de cierre de cada partido (22 ligas, 2024-26,
+    15.206 partidos: log-loss 1,0225 → 1,0085; el cierre, 0,9983). Sin más/menos de 2,5 el total sale del motor de goles.
+    None si faltan cuotas o algún equipo queda fuera."""
+    q = [cierre.get((r.div, r.fecha, r.local, r.visita)) for r in g.itertuples()]
+    ok = np.array([x is not None for x in q])
+    rec = (g.fecha >= fecha - pd.Timedelta(days=120)).values & (g.fecha < fecha).values
+    if ok.sum() < 60 or not rec.any() or ok[rec].mean() < 0.8:
+        return None
+    h = g[ok].copy()
+    q = [x for x in q if x is not None]
+    T = np.array([sum(_esperados(R0, l, v)) if l in R0["r"] and v in R0["r"] else np.nan for l, v in zip(h.local, h.visita)])
+    pO = np.array([np.nan if x[2] is None else x[2] for x in q], float)
+    con = ~np.isnan(pO)
+    if con.any():
+        a, b = fuerza.goles_cierre([x[0] for x, c_ in zip(q, con) if c_], [x[1] for x, c_ in zip(q, con) if c_], pO[con])
+        T[con] = a + b
+    h["gl"], h["gv"] = fuerza.goles_cierre([x[0] for x in q], [x[1] for x in q], T=np.where(np.isnan(T), 2.6, T))
+    R = _poisson_ratings(h, fecha, vida=vida, ancla=ancla)
+    act = g[rec]
+    return R if (set(act.local) | set(act.visita)) <= set(R["r"]) else None
+
+
 def _esperados(R, l, v):
     al, dl = R["r"][l]
     av, dv = R["r"][v]
@@ -1309,7 +1316,7 @@ def futbol(partidos, hoy):
     temps = [f"{str(a - 1)[2:]}{str(a)[2:]}", f"{str(a)[2:]}{str(a + 1)[2:]}"]
     modelos = {}
     d = pd.Timestamp(hoy)
-    cache_fd = {}
+    cache_fd, CIERRE, R_GOLES = {}, {}, {}
     try:   # otros mercados de fútbol (precios.py → mercados_extra.py): por id de evento de The Odds API
         MX = json.load(open(os.path.join(DATOS, "mercados_extra.json"), encoding="utf-8")).get("partidos", {})
     except (OSError, ValueError):
@@ -1329,6 +1336,7 @@ def futbol(partidos, hoy):
                     dd = r["Date"]
                     f = datetime.strptime(dd, "%d/%m/%Y" if len(dd) == 10 else "%d/%m/%y")
                     filas.append((f, r["HomeTeam"], r["AwayTeam"], int(float(r["FTHG"])), int(float(r["FTAG"])), c))
+                    CIERRE[(c, f, r["HomeTeam"], r["AwayTeam"])] = fuerza.cierre_fd(r)
                     _guardar_est(r, f, c)
             except Exception as e:  # noqa: BLE001
                 AVISOS.append(f"football-data {c}: {e}")
@@ -1349,7 +1357,11 @@ def futbol(partidos, hoy):
             R = _poisson_div(g, d)
             print(f"motor copa {cod}: {len(R['r'])} equipos, niveles (ataque, defensa) {R['niveles']}")
         else:
-            R = _poisson_ratings(g, d)
+            R = R_GOLES[cod] = _poisson_ratings(g, d)
+            try:   # 25-dic: la fuerza se aprende de los goles que esperaba el cierre, no de los que cayeron
+                R = _poisson_cierre(g, d, R, CIERRE) or R
+            except Exception as e:  # noqa: BLE001
+                AVISOS.append(f"fuerza {cod}: {type(e).__name__}: {e}")
         # empates: cociente real / Poisson en los partidos del último año (sirve igual para ligas de año calendario)
         act = g[g.fecha >= d - pd.Timedelta(days=365)]
         pe = [np.trace(_matriz(*_esperados(R, r.local, r.visita), 1.0)) for r in act.itertuples()
@@ -1364,7 +1376,7 @@ def futbol(partidos, hoy):
     R_EQ, EQ_LIGA = {}, {}
     for c in [c for c in LIGAS_FUT.values() if c and not c.startswith("COPA:")] + list(LIGAS_SOLO_EST):
         if c in modelos:
-            Rc = modelos[c][0]
+            Rc = R_GOLES.get(c) or modelos[c][0]   # las copas UEFA siguen con su motor de goles (así se calibró)
         else:
             fil = cache_fd.get(c) or []
             if len(fil) < 60:
@@ -1670,6 +1682,14 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
                 pfin = mezcla2(float(np.mean([z[1] for z in motores])) if motores else None, pk)
         except Exception as e:  # noqa: BLE001
             AVISOS.append(f"NBA Pinnacle {p.get('local')}: {type(e).__name__}")
+    fz = p.get("_fz")
+    if dep in fuerza.PAR and "_fz" not in p:   # 25-dic: el motor se junta con la fuerza que dan las líneas de cierre pasadas
+        try:
+            motores, MARG, TOT, fz = fuerza.aplicar(dep, p, motores, MARG, TOT, p.get("_ids"))
+            if fz and pk is None:
+                pfin = float(np.mean([z[1] for z in motores if z[1] is not None]))
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"fuerza {dep} {p.get('local')}: {type(e).__name__}: {e}")
     if dep in ("NFL", "NBA", "NCAAB", "NHL", "NCAAF"):
         try:
             pm_ml = float(np.mean([z[1] for z in motores if z[1] is not None])) if motores and any(z[1] is not None for z in motores) else None
@@ -1724,7 +1744,7 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
         pocas.append(("Apuesta con valor: " if apostar else "Mejor valor esperado: ") + f"{mejor['apuesta']} en {mejor['casa']} a {mejor['cuota']:.2f} ({mejor['ev']:+.1%}).")
     return {"id": f"{dep}|{l}|{v}|{p['inicio'][:10]}", "deporte": dep, "liga": liga, "inicio": p["inicio"], "sin_hora": p.get("sin_hora", False),
             "local": p["local"], "visita": p["visita"], "cod": [l, v], "tres": False, "fuentes": fuentes,
-            "favorito": fav, "p_fav": round(pf, 4), "marcador": [round(pl_, 1), round(pv_, 1)], "total_esp": round(tm, 1), **({"tot_corr": sesgo_total(dep)} if dep in ("NBA", "NCAAB") and motores else {}),
+            "favorito": fav, "p_fav": round(pf, 4), "marcador": [round(pl_, 1), round(pv_, 1)], "total_esp": round(tm, 1), **({"fz": fz} if fz else {}),
             "hcp": {"linea": hcp, "tramos": tramos_hcp(MARG, hcp, l, v)} if hcp is not None else None,
             "total": t, "valor": V, "apostar": apostar, "razon": razon, "mejor": mejor, "datos": datos, "pocas": pocas}
 
@@ -1759,7 +1779,12 @@ def ncaaf(hoy):
         M = np.rint(rng.normal(mu, ME.NCAAF_SD[0], 200_000))
         M = np.where(M == 0, np.where(rng.random(len(M)) < norm.cdf(mu / ME.NCAAF_SD[0]), 1, -1), M)  # prórroga
         T = np.rint(rng.normal(tm, ME.NCAAF_SD[1], 200_000))
-        pm, pk = j["p_motor"], j.get("p_mercado")
+        pm, pk, fz = j["p_motor"], j.get("p_mercado"), None
+        try:   # 25-dic: junta la fuerza de las líneas de cierre pasadas
+            [(_, pm)], M, T, fz = fuerza.aplicar("NCAAF", {"local": j["local"], "visita": j["visita"], "neutral": j.get("neutral")}, [("Motor NCAAF", pm)], M, T)
+            mu, tm = float(M.mean()), float(T.mean())
+        except Exception as e:  # noqa: BLE001
+            AVISOS.append(f"fuerza NCAAF {j['local']}: {type(e).__name__}: {e}")
         pfin = mezcla2(pm, pk)
         ap = []
         for lado in j.get("lados", []):
@@ -1778,13 +1803,13 @@ def ncaaf(hoy):
             ["Elo previo (CFBD)", f"{j['elo_local']:.0f}" if j.get("elo_local") else "—", f"{j['elo_visita']:.0f}" if j.get("elo_visita") else "—"],
             ["Juegos esta temporada", str(j.get("pj_local") or 0), str(j.get("pj_visita") or 0)],
         ]}]
-        extra = [f"Margen esperado {j['local']} {mu:+.1f} (modelo de puntos {j['margen_puntos']:+.1f}); total {tm:.1f}."
+        extra = [f"Margen esperado {j['local']} {mu:+.1f}; total {tm:.1f}."
                  + (" Cancha neutral." if j.get("neutral") else ""),
                  "Hándicap y total con la línea de DraftKings, sin cuota: sirven de referencia, el valor se mide en el ganador." if (hcp is not None or lt) else ""]
         if pk is not None and abs(pm - pk) >= 0.12:
             extra.append(f"El motor se aparta {abs(pm - pk):.0%} del mercado: casi siempre es una noticia que el motor no ve "
                          "(lesión del mariscal, suspensiones, clima). Revisa antes de apostar.")
-        p = {"local": j["local"], "visita": j["visita"], "inicio": j["inicio"]}
+        p = {"local": j["local"], "visita": j["visita"], "inicio": j["inicio"], "_fz": fz}
         sal.append(_tarjeta("NCAAF", "NCAAF", p, _sigla(j["local"]), _sigla(j["visita"]), pk, motores, pfin,
                             M, T, hcp, lt, V, True, datos, extra=extra))
         sal[-1]["res"] = ["NCAAF", str(j["id_local"]), str(j["id_visita"]), j["inicio"][:10]]

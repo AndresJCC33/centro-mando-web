@@ -23,6 +23,9 @@ jobs:
       - name: Simular NCAAB, NHL y NFL
         continue-on-error: true
         run: python herramientas/motores_eeuu.py
+      - name: Líneas de cierre de los juegos terminados (motor de fuerza)
+        continue-on-error: true
+        run: python herramientas/lineas_eeuu.py 3
       - name: Análisis a fondo por juego (NFL, NBA, fútbol)
         env:
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
