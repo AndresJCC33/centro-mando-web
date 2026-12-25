@@ -18,12 +18,12 @@
 "ventaja": 0.0487,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T10:05-04:00",
-"p_cierre": 0.1175,
-"clv": -0.0015,
+"p_cierre": 0.1176,
+"clv": -0.0006,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:24-04:00"
+"foto_cierre": "2026-12-25T19:33-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -43,12 +43,12 @@
 "ventaja": 0.0498,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T04:05-04:00",
-"p_cierre": 0.3442,
-"clv": 0.0498,
+"p_cierre": 0.3551,
+"clv": 0.0831,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:24-04:00"
+"foto_cierre": "2026-12-25T19:33-04:00"
 },
 {
 "id": "32a32463c9642d094b2b9904ac953a75|Draw",
@@ -73,7 +73,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:24-04:00"
+"foto_cierre": "2026-12-25T19:33-04:00"
+},
+{
+"id": "ea74062cacb8d0c5b9267b578f2c63db|Newcastle United",
+"evento": "ea74062cacb8d0c5b9267b578f2c63db",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-26",
+"inicio": "2026-12-26T16:00-04:00",
+"partido": "Newcastle United vs Manchester City",
+"seleccion": "Newcastle United",
+"clave": "Newcastle United",
+"cuota": 300,
+"cuota_dec": 4.0,
+"casa": "Unibet (SE)",
+"p_justa": 0.2607,
+"ventaja": 0.0427,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-25T19:33-04:00",
+"p_cierre": 0.2607,
+"clv": 0.0427,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "e2a2fa09d2bd02cdc67c863c701b4d39|Brighton and Hove Albion",
@@ -98,7 +122,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:24-04:00"
+"foto_cierre": "2026-12-25T19:33-04:00"
 },
 {
 "id": "7064340b123ba9c9621fc6e531258efa|Sunderland",
@@ -118,12 +142,12 @@
 "ventaja": 0.0434,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.2174,
-"clv": 0.0433,
+"p_cierre": 0.2158,
+"clv": 0.0356,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:24-04:00"
+"foto_cierre": "2026-12-25T19:33-04:00"
 },
 {
 "id": "79dcbbbd67ed17ef1ca23339107867dc|Derby County",
@@ -143,12 +167,36 @@
 "ventaja": 0.0364,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.3494,
-"clv": 0.0307,
+"p_cierre": 0.3617,
+"clv": 0.067,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T13:24-04:00"
+"foto_cierre": "2026-12-25T19:33-04:00"
+},
+{
+"id": "9f478edaec4fc063be0265735992857e|Swansea City",
+"evento": "9f478edaec4fc063be0265735992857e",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-26",
+"inicio": "2026-12-26T11:00-04:00",
+"partido": "Wolverhampton Wanderers vs Swansea City",
+"seleccion": "Swansea City",
+"clave": "Swansea City",
+"cuota": 540,
+"cuota_dec": 6.4,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.1644,
+"ventaja": 0.0521,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-25T19:33-04:00",
+"p_cierre": 0.1644,
+"clv": 0.0521,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "85a2379bc49135f2759709e55af0c4c6|Golden State Warriors",
@@ -168,12 +216,12 @@
 "ventaja": 0.042,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-24T08:28-04:00",
-"p_cierre": 0.381,
-"clv": -0.017,
+"p_cierre": 0.3803,
+"clv": -0.0188,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T15:22-04:00"
+"foto_cierre": "2026-12-25T19:33-04:00"
 },
 {
 "id": "f1da6293477b9faa2c3a31ffa5fbf3f4|Utah Jazz",
