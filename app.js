@@ -2559,8 +2559,8 @@
       const ml = mlTB(lado);
       if (ml) w.append(ml);
       w.append(prob(lado, g.favorito === n));
-      // racha de 5 o más: flecha con el número (el detalle va en la tarjeta)
-      for (const r of (g.rachas || []).filter((x) => x.eq === n)) {
+      // racha de 5 o más: flecha con el número (el detalle va en la tarjeta). 25-dic (Andrés): solo antes de empezar; junto al marcador parece la ventaja
+      for (const r of (!foto && yaEmpezoG(g) ? [] : g.rachas || []).filter((x) => x.eq === n)) {
         const m = el('span', 'an-racha ' + (r.signo > 0 ? 'pos' : 'neg'), `${r.signo > 0 ? '▲' : '▼'}${r.n}`);
         m.title = `${r.n} ${r.tipo}`;
         m.setAttribute('aria-label', `${r.n} ${r.tipo}`);
@@ -5139,7 +5139,7 @@
       [x.l, x.v].forEach((n, i) => {
         if (!eqs[i]) return;
         let m = eqs[i].querySelector('.an-marc');
-        if (!m) { m = el('b', 'an-marc'); const p = eqs[i].querySelector('.an-p'); if (p) p.before(m); else eqs[i].append(m); }
+        if (!m) { eqs[i].querySelectorAll('.an-racha').forEach((r) => r.remove()); m = el('b', 'an-marc'); const p = eqs[i].querySelector('.an-p'); if (p) p.before(m); else eqs[i].append(m); }
         m.textContent = n;
       });
       let ch = s.querySelector('.an-chip-viv');
