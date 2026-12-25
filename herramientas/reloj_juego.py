@@ -691,7 +691,7 @@ class Ficha:
         ev = f'<div class="ve{"" if self.estado == "vivo" else " vx"}">{R.en_curso(g, self.PD, True)}</div>' if d else ""
         h = (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="disabled-adaptations" content="watch">'
              f'<meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>{esc(self.L)} – {esc(self.V)}</title><link rel="stylesheet" href="../v.css?v={V}"></head>'
-             f'<body class="f_" style="--l:{self.cl};--v:{self.cv};--l0:{self.cl};--v0:{self.cv}">')
+             f'<body class="f_"{"" if self.res else f" data-g={chr(34)}{esc(g['id'])}{chr(34)}"} style="--l:{self.cl};--v:{self.cv};--l0:{self.cl};--v0:{self.cv}">')
         h += "".join(f'<input class="i" type="radio" name="t" id="t-{k}" autocomplete="off"{" checked" if i == 0 else ""}>' for i, (k, _, _) in enumerate(ps))
         h += (f'<main><p class="ar"><a class="vo" href="../">‹ Volver</a><small>{R.nom_dia(R.dia(g), self.d0)}</small></p><div class="j{" vv" if self.estado == "vivo" and not self.res else ""}"{d}>{c}<div class="w"><p>{R.nombre(g, "l")}</p><p>{R.nombre(g, "v")}</p></div>{ev}</div>{nav}')
         h += "".join(f'<section class="t-{k}">{c}</section>' for k, _, c in ps)

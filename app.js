@@ -1960,12 +1960,54 @@
     jug: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.8-4 3.700-6 7.200-6s6.400 2 7.200 6"/>',
   };
   const NO_JUEGA_N = /^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)/;
+  // 24-dic (Andrés): campana para que el teléfono y el reloj avisen al terminar un juego. La recibe el vigía (repo medidor-cloudbet) por un
+  // canal propio; el código llega en un aviso y se guarda solo en este teléfono: aquí no va ningún canal.
+  const RE_CLAVE = /cmj[0-9a-f]{24}/;
+  const guardaL = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sin memoria: vale hasta cerrar */ } guardaL.m[k] = v; };
+  guardaL.m = {};
+  const leeL = (k) => { if (k in guardaL.m) return guardaL.m[k]; try { return localStorage.getItem(k); } catch (e) { return null; } };
+  { const m = location.hash.match(RE_CLAVE); if (m) { guardaL('avisos', m[0]); history.replaceState(null, '', '#analisis'); } }
+  const CAMP = { srv: {}, t: 0 };
+  const campLocal = () => { try { return JSON.parse(leeL('campana') || '{}'); } catch (e) { return {}; } };
+  const campOn = (id) => { const x = campLocal()[id]; return x && (Date.now() - x[1] < 15 * 60e3 || !CAMP.t) ? !!x[0] : CAMP.t ? !!CAMP.srv[id] : false; };
+  const leerCampanas = () => {   // lo que el vigía tiene anotado, por si se marcó en otro aparato
+    if (!leeL('avisos')) return;
+    fetch('https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/tb.json').then((r) => r.json()).then((j) => {
+      CAMP.srv = j.juegos || {}; CAMP.t = Date.now();
+      for (const b of document.querySelectorAll('.an-camp')) if (b.pinta) b.pinta();
+    }).catch(() => {});
+  };
+  const SVG_CAMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z M10 21h4"/></svg>';
+  const campana = (g) => {
+    const t = Date.parse(g.inicio);
+    if (!g.id || g.sin_hora || fDia === 'ayer' || Date.now() - t > 6 * 3600e3 || (VIVO[g.id] || {}).fin) return null;
+    const w = el('div', 'an-campw'), b = el('button', 'an-camp'); b.type = 'button'; w.append(b);
+    b.pinta = () => { const si = !!leeL('avisos') && campOn(g.id); b.setAttribute('aria-pressed', String(si)); b.innerHTML = SVG_CAMP; b.append(el('span', '', si ? 'Te aviso al terminar' : 'Avisarme al terminar')); };
+    const manda = () => {
+      const v = campOn(g.id) ? 0 : 1, l = campLocal(), antes = l[g.id];
+      l[g.id] = [v, Date.now()]; guardaL('campana', JSON.stringify(l)); b.pinta(); b.disabled = true;
+      fetch('https://ntfy.sh/' + leeL('avisos'), { method: 'POST', body: JSON.stringify({ j: g.id, v }) }).then((r) => { if (!r.ok) throw new Error(r.status); })
+        .catch(() => { if (antes) l[g.id] = antes; else delete l[g.id]; guardaL('campana', JSON.stringify(l)); b.pinta(); b.lastChild.textContent = 'No se pudo, toca otra vez'; })
+        .finally(() => { b.disabled = false; });
+    };
+    b.addEventListener('click', () => {
+      if (leeL('avisos')) { manda(); return; }
+      if (w.querySelector('form')) { w.lastChild.remove(); return; }
+      const f = el('form', 'an-campf'), i = el('input'); i.placeholder = 'Código del aviso'; i.setAttribute('aria-label', 'Código del aviso'); i.autocapitalize = 'off'; i.autocomplete = 'off';
+      const ok = el('button', '', 'Guardar'), e = el('p', '', 'Te llegó en el aviso «Enciende la campana».');
+      f.append(i, ok, e); w.append(f); i.focus();
+      f.addEventListener('submit', (ev) => { ev.preventDefault(); const m = i.value.match(RE_CLAVE); if (!m) { e.textContent = 'Ese código no es válido. Cópialo del aviso.'; return; } guardaL('avisos', m[0]); f.remove(); manda(); });
+    });
+    b.pinta();
+    return w;
+  };
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
     const [bl, bv] = coloresBarra(g);
     for (const [k, c] of [['--bl', bl], ['--bv', bv]]) { a.style.setProperty(k, c); a.style.setProperty(k + '0', c); }
     const sub = g.tres ? String(g.sub || '').replace(/^./, (c) => (/^xG/.test(g.sub) ? c : c.toUpperCase())) : `Marcador medio ${g.cod[0]} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.cod[1]} · Total esperado ${nf(1).format(g.total_esp)}`;
     a.append(cartel(g));   // 21-dic (Andrés eligió «Mezcla»): cartel con los colores de cada equipo
+    { const cp = seguro(campana, g); if (cp) a.append(cp); }
     a.append(el('p', 'an-sub', sub));
     // 23-dic (Andrés): lo que cambió en el reporte de lesiones, con su hora (reportes.py)
     if ((g.novedades || []).length) {
@@ -4721,6 +4763,7 @@
     if (e.key === 'Enter') { const p = $('#busq-res .busq-it'); if (p) p.click(); }
   });
   mostrar(location.hash.slice(1));
+  leerCampanas();
 
 
   // ---------------------------------------------------------------- Cómo trabaja el motor (por deporte)
