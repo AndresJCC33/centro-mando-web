@@ -2005,7 +2005,7 @@
   const NO_JUEGA_N = /^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)/;
   // 24-dic (Andrés): campana para que el teléfono y el reloj avisen al terminar un juego. ntfy no acepta envíos desde páginas web, así que
   // abre en GitHub un pedido ya escrito (repo medidor-cloudbet); al tocar «Create», el vigía lo anota y contesta con un aviso.
-  const CAMP = { on: {}, t: 0, mias: [], auto: new Set(), pend: {} };   // auto: juegos con pick, que avisan solos; pend: pedidos recién abiertos
+  const CAMP = { on: {}, t: 0, mias: [], fin: {}, auto: new Set(), pend: {} };   // auto: juegos con pick, que avisan solos; pend: pedidos recién abiertos
   //   // mias: las que tocó «La puse», aunque el pick se haya caído después
   const leerCampanas = () => {
     if (Date.now() - CAMP.t < 20e3) return;
@@ -2015,7 +2015,7 @@
     (espera ? fetch('https://api.github.com/repos/AndresJCC33/medidor-cloudbet/contents/datos/tb.json', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' })
       : fetch(`https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/tb.json?t=${Math.floor(Date.now() / 20e3)}`)).then((r) => r.json()).then((j) => {
       if (!j.picks) return;
-      CAMP.on = j.juegos || {};
+      CAMP.on = j.juegos || {}; CAMP.fin = j.fin || {};
       CAMP.auto = new Set(Object.values(j.picks).filter((x) => ['puesta', 'avisado', 'sin respuesta'].includes(x.estado) && x.u == null).map((x) => x.juego));
       CAMP.mias = Object.values(j.picks || {}).filter((x) => x.estado === 'puesta').map((x) => ({ juego: x.juego, apuesta: x.apuesta, local: x.local, visita: x.visita, mia: true, meta: { m: x.m, lado: x.lado, linea: x.linea } }));
       seguro(() => { pintarFranja(); for (const d of document.querySelectorAll('#an-juegos .an-juego')) pintarMas(d); });
@@ -2026,9 +2026,10 @@
   setInterval(() => { if (!document.hidden && Object.values(CAMP.pend).some((t) => Date.now() - t < 4 * 60e3)) leerCampanas(); }, 21e3);
   const SVG_CAMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z M10 21h4"/></svg>';
   const campana = (g, chica) => {   // chica: solo el dibujo, para las filas
-    if (!g.id || g.sin_hora || fDia === 'ayer' || Date.now() - Date.parse(g.inicio) > 6 * 3600e3 || (VIVO[g.id] || {}).fin) return null;
+    if (!g.id || g.sin_hora || fDia === 'ayer' || Date.now() - Date.parse(g.inicio) > 6 * 3600e3 || (VIVO[g.id] || {}).fin || CAMP.fin[g.id]) return null;
     const b = el('a', 'an-camp' + (chica ? ' chica' : '')); b.target = '_blank'; b.rel = 'noopener';
     b.pinta = () => {
+      if (CAMP.fin[g.id]) { (b.parentNode && b.parentNode.className === 'an-campw' ? b.parentNode : b).remove(); return; }   // ya se avisó el final
       const si = !!CAMP.on[g.id] || CAMP.auto.has(g.id) || picksCentro(g.id).length > 0, pd = !si && Date.now() - (CAMP.pend[g.id] || 0) < 4 * 60e3;
       const t = si ? 'Te aviso al terminar' : pd ? 'Esperando la confirmación' : 'Avisarme al terminar';
       b.classList.toggle('on', si); b.classList.toggle('pd', pd); b.innerHTML = SVG_CAMP; b.setAttribute('aria-label', t); if (!chica) b.append(el('span', '', t));
