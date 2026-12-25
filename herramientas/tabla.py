@@ -4,6 +4,9 @@ Todo gratis, de ESPN: tabla oficial de cada liga (posición, casa y visita, últ
 El récord contra la línea y de altas/bajas se calcula aquí con las líneas de cierre: NBA (DraftKings, las que ya guarda
 arbitros_cache.json por juego) y NFL (nflverse). El que publica ESPN no sirve: no cuadra con los récords de los equipos.
 
+Además (24-dic, Andrés: «quería revisar la tabla de la LVBP y como no hay juego no la puedo ver») datos/tablas.json: las posiciones
+completas de todas las ligas, haya juego o no, para la pestaña «Posiciones». La LVBP sale de statsapi.mlb.com.
+
 Escribe datos/tabla.json {generado, juegos: {id: {l, v}}, equipos: {clave: {...}}, tablas: {clave: {nombre, cab, filas}}}
 Solo contexto: no cambia ningún pick.
 """
@@ -14,6 +17,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -339,11 +343,11 @@ def ruta_de(g, rutas):
     return RUTA.get(g["deporte"]) or next((r for r, (d, n) in rutas.items() if d == g["deporte"] and n == g.get("liga")), None)
 
 
-def armar(juegos, bajar=get, rutas=None, lin=None):
+def armar(juegos, bajar=get, rutas=None, lin=None, T=None):
     if rutas is None:
         import mercado
         rutas = mercado.RUTAS
-    T, en = Tablas(bajar), enlaces(juegos)
+    T, en = T or Tablas(bajar), enlaces(juegos)
     lin = lin if lin is not None else {"NBA": lineas_nba() if any(g["deporte"] == "NBA" for g in juegos) else {},
                                        "NFL": lineas_nfl(bajar) if any(g["deporte"] == "NFL" for g in juegos) else {}}
     pend, faltan = [], []
@@ -414,10 +418,85 @@ def armar(juegos, bajar=get, rutas=None, lin=None):
     return out, faltan
 
 
+SIEMPRE = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa"]
+MLB = "https://statsapi.mlb.com/api/v1/standings?leagueId=135&season={}"
+
+
+def lvbp(bajar=get, hoy=None):
+    """La tabla de la ronda regular de la LVBP (statsapi.mlb.com, la misma fuente de los abridores)."""
+    hoy = hoy or datetime.now(CCS)
+    d = bajar(MLB.format(hoy.year if hoy.month >= 8 else hoy.year - 1))
+    try:
+        esc = json.load(open(os.path.join(DATOS, "logos.json"), encoding="utf-8")).get("equipos") or {}
+    except (OSError, ValueError):
+        esc = {}
+    llano = lambda t: unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()  # noqa: E731
+    por = {llano(k): v for k, v in esc.items()}
+    ts = []
+    for r in d.get("records") or []:
+        x = sorted(r.get("teamRecords") or [], key=lambda t: (int(t.get("leagueRank") or 99), -float(t.get("winningPercentage") or 0)))
+        if not x:
+            continue
+        g0, p0 = x[0]["wins"], x[0]["losses"]
+        fs = []
+        for t in x:
+            n, g, p = t["team"]["name"], t["wins"], t["losses"]
+            jd = ((g0 - g) + (p - p0)) / 2
+            u = next((f'{s["wins"]}-{s["losses"]}' for s in (t.get("records") or {}).get("splitRecords") or [] if s["type"] == "lastTen"), "–")
+            c = (t.get("streak") or {}).get("streakCode") or ""
+            corto = "La Guaira" if "La Guaira" in n else n.split()[-1] if "Magallanes" in n else n.split()[0]
+            fs.append([corto, por.get(llano(n)), None, f"{g}-{p}", "–" if jd <= 0 else f"{jd:g}", f'{t.get("runDifferential", 0):+d}', u, c.replace("W", "G").replace("L", "P") or "–"])
+        ts.append({"nombre": "", "cab": ["G-P", "JD", "Dif", "U10", "Racha"], "filas": fs, "zonas": []})
+    return ts
+
+
+def completas(T, rutas, usadas=(), bajar=get):
+    """[{dep, liga, tablas}] de todas las ligas. T trae las que ya se bajaron: no se piden dos veces."""
+    out = []
+    for dep in ("NBA", "NFL", "LVBP", "Fútbol", "NHL", "NCAAF", "NCAAB"):
+        if dep == "LVBP":
+            try:
+                ts = lvbp(bajar)
+            except Exception as e:  # noqa: BLE001
+                print("tabla LVBP", type(e).__name__, e)
+                ts = []
+            if ts:
+                out.append({"dep": dep, "liga": dep, "tablas": ts})
+            continue
+        rs = [RUTA[dep]] if dep in RUTA else list(dict.fromkeys([*("soccer/" + x for x in SIEMPRE), *sorted(r for r in usadas if r.startswith("soccer/"))]))
+        for r in rs:
+            liga = dep if dep in RUTA else (rutas.get(r) or (None, None))[1]
+            ts = [{"nombre": n, "cab": CAB[dep], "filas": [[x["corto"], x["logo"], (x["zona"] or [None, None])[1], *celdas(dep, x)] for x in fs],
+                   "zonas": sorted({tuple(x["zona"]) for x in fs if x["zona"]}, key=lambda z: "brm".index(z[1]))} for n, fs in T.de(dep, r) if fs]
+            if liga and ts and any(re.search("[1-9]", str(c)) for t in ts for f in t["filas"] for c in f[3:]):
+                out.append({"dep": dep, "liga": liga, "tablas": ts})
+    return out
+
+
 def main():
     t0 = time.time()
     J = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
-    out, faltan = armar(J)
+    T = Tablas()
+    out, faltan = armar(J, T=T)
+    try:
+        import mercado
+        L = completas(T, mercado.RUTAS, list(T.t))
+        ya = {}
+        sal = os.path.join(DATOS, "tablas.json")
+        if os.path.exists(sal):
+            ya = {x["liga"]: x for x in json.load(open(sal, encoding="utf-8")).get("ligas") or []}
+        ahora = datetime.now(CCS).isoformat(timespec="minutes")
+        for x in L:
+            x["t"] = ahora
+        # una liga que hoy no respondió se queda con su última tabla y su hora
+        L += [x for n, x in ya.items() if n not in {y["liga"] for y in L} and datetime.fromisoformat(x["t"]) > datetime.now(CCS) - timedelta(days=3)]
+        orden = ["NBA", "NFL", "LVBP", "Fútbol", "NHL", "NCAAF", "NCAAB"]
+        L.sort(key=lambda x: orden.index(x["dep"]))
+        with open(sal, "w", encoding="utf-8") as f:
+            json.dump({"generado": ahora, "ligas": L}, f, ensure_ascii=False, separators=(",", ":"))
+        print("tablas completas:", ", ".join(f"{x['liga']} ({sum(len(t['filas']) for t in x['tablas'])})" for x in L))
+    except Exception as e:  # noqa: BLE001  sin esto, lo demás sigue igual
+        print("tablas completas:", type(e).__name__, e)
     print(f"{len(out['juegos'])} de {len(J)} juegos, {len(out['equipos'])} equipos, {len(out['tablas'])} tablas en {time.time() - t0:.0f} s; sin tabla: {faltan}")
     if not out["juegos"] and J:
         print("no llegó nada: se deja el archivo anterior")

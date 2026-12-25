@@ -2,11 +2,6 @@
 function L(k){try{return sessionStorage.getItem(k)}catch(e){}}function S(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 function A(x,s){return[].slice.call((x||D).querySelectorAll(s))}function vx(n,si){if(n)n.classList.toggle('vx',si)}
 ['p','f','t'].forEach(function(k){var e=L(k)&&D.getElementById(L(k));if(e&&e.name==k)e.checked=true});
-var K=(location.hash.match(/cmj[0-9a-f]{24}/)||[])[0];try{if(K)localStorage.setItem('avisos',K);else K=localStorage.getItem('avisos')}catch(e){}
-(function(){var g=D.body.dataset.g,j=D.querySelector('main>.j');if(!g||!K||!j||!j.dataset.t||Date.now()/1e3-j.dataset.t>21600)return;
-function l(){try{return JSON.parse(localStorage.getItem('campana')||'{}')}catch(e){return{}}}var b=D.createElement('button'),x=l()[g],on=!!(x&&x[0]),mio=0;b.className='cmp';function p(t){b.textContent=t||(on?'Te aviso al terminar':'Avisarme al terminar');b.classList.toggle('on',on)}
-b.onclick=function(){on=!on;mio=1;p();fetch('https://ntfy.sh/'+K,{method:'POST',body:JSON.stringify({j:g,v:on?1:0})}).then(function(r){if(!r.ok)throw 0;var o=l();o[g]=[on?1:0,Date.now()];try{localStorage.setItem('campana',JSON.stringify(o))}catch(e){}}).catch(function(){on=!on;p('No se pudo, toca otra vez')})};
-p();j.after(b);if(!x||Date.now()-x[1]>9e5)fetch('https://raw.githubusercontent.com/AndresJCC33/medidor-cloudbet/main/datos/tb.json').then(function(r){return r.json()}).then(function(t){if(!mio){on=!!(t.juegos||{})[g];p()}}).catch(function(){})})();
 if(location.hash){var hh=D.getElementById('t-'+location.hash.slice(1));if(hh)hh.checked=true}
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.vo');if(a&&D.referrer.indexOf(location.origin)==0&&history.length>1){e.preventDefault();history.back()}});
 D.addEventListener('change',function(e){if(e.target.className=='i'){S(e.target.name,e.target.id);var b=e.target.name=='t'&&D.querySelector('.tb');if(b)scrollTo(0,Math.min(scrollY,b.offsetTop-4));else scrollTo(0,0);cuenta();vivo()}});
