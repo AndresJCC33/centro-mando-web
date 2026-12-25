@@ -1,15 +1,8 @@
-import subprocess,sys,uuid,json
-subprocess.run([sys.executable,"-m","pip","install","-q","playwright"]); subprocess.run([sys.executable,"-m","playwright","install","--with-deps","webkit"],stdout=subprocess.DEVNULL)
-from playwright.sync_api import sync_playwright
+import uuid,subprocess
 T="cmj"+uuid.uuid4().hex[:24]
-with sync_playwright() as p:
-    b=p.webkit.launch(); g=b.new_page(); g.on("console",lambda m:print("SON con",m.text[:300])); g.on("requestfailed",lambda r:print("SON fallo",r.failure,r.url[:18]) if "ntfy" in r.url else None)
-    g.on("response",lambda r:print("SON resp",r.status,{k:v for k,v in r.headers.items() if "access" in k or "retry" in k},r.text()[:200].replace(T,"T")) if "ntfy" in r.url else None)
-    g.goto("https://andresjcc33.github.io/centro-mando-web/"); g.wait_for_timeout(3000)
-    J="JSON.stringify({j:'NBA|NYK|SAS|2026-12-25',v:1})"
-    for n,q in (("GET","fetch('https://ntfy.sh/'+t+'/publish?message='+encodeURIComponent("+J+"),{cache:'no-store'})"),("POST","fetch('https://ntfy.sh/'+t,{method:'POST',body:"+J+"})"),("POST vacio","fetch('https://ntfy.sh/'+t+'?message=vacio',{method:'POST'})"),("PUT","fetch('https://ntfy.sh/'+t,{method:'PUT',body:'put'})")):
-        for k in range(3):
-            print("SON",n,g.evaluate("([t,q])=>eval(q).then(r=>r.status).catch(e=>'ERR '+e.message)",[T,q])); g.wait_for_timeout(1200)
-    import urllib.request
-    print("SON llegaron",[json.loads(l).get("message") for l in urllib.request.urlopen("https://ntfy.sh/"+T+"/json?poll=1").read().decode().splitlines()])
-    b.close()
+UA="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+def c(n,srv,*h):
+    r=subprocess.run(["curl","-s","-i","-m","15","-X","POST","-d","prueba "+n,*sum((["-H",x] for x in h),[]),f"https://{srv}/{T}"],capture_output=True,text=True).stdout
+    print("SON",srv,n,"|"," ".join(l for l in r.replace("\r","").split("\n") if l.startswith("HTTP") or "allow-origin" in l.lower() or "server" in l.lower()),"|",r.split("\r\n\r\n")[-1][:260].replace("\n"," ").replace(T,"T"))
+G="https://andresjcc33.github.io"
+c("sin nada","ntfy.sh"); c("ua","ntfy.sh","User-Agent: "+UA); c("origin","ntfy.sh","Origin: "+G); c("referer","ntfy.sh","Referer: "+G+"/centro-mando-web/"); c("todo","ntfy.sh","User-Agent: "+UA,"Origin: "+G,"Referer: "+G+"/"); c("otro origin","ntfy.sh","Origin: https://example.org")
