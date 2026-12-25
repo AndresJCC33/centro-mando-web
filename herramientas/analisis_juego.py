@@ -280,6 +280,7 @@ def nfl(partidos, hoy, ahora):
         (x["home_qb_id"], x["home_qb_name"]), (x["away_qb_id"], x["away_qb_name"]), cam = nfl_qb.quien_sale(
             p["local"], p["visita"], p["inicio"], (x.home_qb_id, x.home_qb_name), (x.away_qb_id, x.away_qb_name), ME.ALINEACIONES)
         AVISOS.extend("mariscal " + c_ for c_ in cam)
+        p = dict(p, neutral=bool(x.neutral))
         f = nfl_motor.rasgos(R, al, av, bool(x.neutral))
         aj = nfl_qb.QB.ajuste(qr, qbase, al, x.home_qb_id) - nfl_qb.QB.ajuste(qr, qbase, av, x.away_qb_id)
         B = ME.NFL_B

@@ -46,5 +46,14 @@ class Betfair(unittest.TestCase):
         self.assertEqual(q[:2], ("las otras casas", .51))
 
 
+class Historial(unittest.TestCase):
+    def test_partido_que_cambio_de_dia(self):
+        import historial_motor as HM
+        f = lambda d, res=None, l="Monterrey": {"deporte": "Fútbol", "local": l, "visita": "Guadalajara", "inicio": f"2026-12-{d:02d}T20:00-04:00", **({"res": res} if res else {})}
+        H = {"viejo": f(1), "bueno": f(3, [0, 0]), "otro": f(1, l="América"), "hoy": f(25)}
+        HM.quitar_aplazados(H, T0)
+        self.assertEqual(set(H), {"bueno", "otro", "hoy"})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -189,8 +189,21 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
                 continue
             H[g["id"]] = foto(g, t, mk)
     calificar_pendientes(H, ahora, R, res_extra)
+    quitar_aplazados(H, ahora)
     lista = sorted(H.values(), key=lambda x: x["inicio"], reverse=True)
     return lista
+
+
+def quitar_aplazados(H, ahora):
+    """Fútbol: si un partido cambió de día, la ficha con la fecha vieja nunca tendrá marcador; se queda solo la que se jugó."""
+    jug = {}
+    for s in H.values():
+        if s["deporte"] == "Fútbol" and s.get("res"):
+            jug.setdefault((s["local"], s["visita"]), []).append(_ini(s["inicio"]))
+    for k, s in list(H.items()):
+        if s["deporte"] == "Fútbol" and not s.get("res") and _ini(s["inicio"]) < ahora - timedelta(days=1) \
+                and any(timedelta(0) < t - _ini(s["inicio"]) < timedelta(days=10) for t in jug.get((s["local"], s["visita"]), [])):
+            del H[k]
 
 
 def calificar_pendientes(H, ahora, R=None, res_extra=None):
