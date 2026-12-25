@@ -2,7 +2,8 @@
 
 Lee de ESPN los juegos terminados y la última línea de DraftKings que ESPN guarda de cada uno (gratis, sin llave).
 Escribe datos/lineas_eeuu.json: {dep: {id: [fecha UTC, id local, id visita, neutral, pts local, pts visita,
-hándicap de cierre del local, total de cierre, prob. local sin margen, hándicap de apertura, total de apertura]}}.
+hándicap de cierre del local, total de cierre, prob. local sin margen, hándicap de apertura, total de apertura]}} y
+"_nombres": {dep: {id: nombre}}.
 Uso: python herramientas/lineas_eeuu.py [dias]          últimos días (4 por defecto)
      python herramientas/lineas_eeuu.py desde AAAA-MM-DD [DEP]   para llenar la temporada
 """
@@ -74,6 +75,15 @@ def linea(dep, eid):
     return [None] * 5
 
 
+NOMBRES = {}
+
+
+def equipos(dep):
+    s, lg, _ = LIGAS[dep]
+    d = get(f"https://site.api.espn.com/apis/site/v2/sports/{s}/{lg}/teams?limit=1000") or {}
+    return {str(t["team"]["id"]): t["team"]["displayName"] for x in d.get("sports") or [] for l in x.get("leagues") or [] for t in l.get("teams") or []}
+
+
 def terminados(dep, dia):
     s, lg, ex = LIGAS[dep]
     d = get(f"https://site.api.espn.com/apis/site/v2/sports/{s}/{lg}/scoreboard?dates={dia:%Y%m%d}{ex}") or {}
@@ -83,6 +93,10 @@ def terminados(dep, dia):
         if not ((e.get("status") or {}).get("type") or {}).get("completed") or (e.get("season") or {}).get("type") == 1:
             continue
         q = {x.get("homeAway"): x for x in c.get("competitors") or []}
+        for x in q.values():
+            t = x.get("team") or {}
+            if t.get("id") and t.get("displayName"):
+                NOMBRES.setdefault(dep, {})[str(t["id"])] = t["displayName"]
         try:
             out[str(e["id"])] = [e["date"], str(q["home"]["team"]["id"]), str(q["away"]["team"]["id"]), int(bool(c.get("neutralSite"))),
                                  int(q["home"]["score"]), int(q["away"]["score"])]
@@ -105,6 +119,10 @@ def actualizar(desde, hasta, deps=None):
             falta = [k for k in nue if k not in D or D[k][6:8] == [None, None]]
             for k, l in zip(falta, ex.map(lambda k: linea(dep, k), falta)):
                 D[k] = nue[k] + l
+        N = J.setdefault("_nombres", {}).setdefault(dep, {})
+        N.update(NOMBRES.get(dep) or {})
+        if {x for v in D.values() for x in v[1:3]} - set(N):   # equipos sin nombre todavía
+            N.update({k: v for k, v in equipos(dep).items() if k not in N})
         print(dep, "juegos", len(D), "nuevos", len(falta), "con hándicap", sum(v[6] is not None for v in D.values()))
     json.dump(J, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
