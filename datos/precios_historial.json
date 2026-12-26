@@ -144,7 +144,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T12:39-04:00"
+"foto_cierre": "2026-12-26T12:59-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -214,12 +214,12 @@
 "ventaja": 0.0427,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T19:33-04:00",
-"p_cierre": 0.2511,
-"clv": 0.0044,
+"p_cierre": 0.2525,
+"clv": 0.01,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T12:39-04:00"
+"foto_cierre": "2026-12-26T12:59-04:00"
 },
 {
 "id": "680ffa7384c1137e4ff2049506e55af2|Hull City",
@@ -239,12 +239,36 @@
 "ventaja": 0.0453,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T03:48-04:00",
-"p_cierre": 0.1754,
-"clv": 0.1403,
+"p_cierre": 0.1871,
+"clv": 0.2163,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T12:39-04:00"
+"foto_cierre": "2026-12-26T12:59-04:00"
+},
+{
+"id": "680ffa7384c1137e4ff2049506e55af2|Draw",
+"evento": "680ffa7384c1137e4ff2049506e55af2",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-26",
+"inicio": "2026-12-26T13:30-04:00",
+"partido": "Hull City vs Liverpool",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 370,
+"cuota_dec": 4.699,
+"casa": "Unibet (SE)",
+"p_justa": 0.223,
+"ventaja": 0.0479,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-26T12:59-04:00",
+"p_cierre": 0.223,
+"clv": 0.0479,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "e2a2fa09d2bd02cdc67c863c701b4d39|Brighton and Hove Albion",
