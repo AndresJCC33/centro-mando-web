@@ -1716,3 +1716,6 @@ body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1
 .viv-mas > summary { cursor: pointer; font: condensed 700 1.15rem/1.2 var(--f); color: #f2f3f5; }
 .viv-lj .n { min-width: 0; white-space: normal; } .viv-lj .n b, .viv-lj .n small { white-space: normal; } .viv-lj .n small { display: inline-block; }
 .viv-lj .n small { margin-left: 0; } .viv-lj .n b { margin-right: 0.45rem; }
+
+.mer-f tr.antes td { color: var(--tinta-suave); } .mer-f tr.pin td { font-weight: 650; } .mer-f th.n { white-space: normal; line-height: 1.15; vertical-align: bottom; }
+.mer-foto { display: contents; }

@@ -631,11 +631,11 @@ class Ficha:
 
     def claro(self):
         """26-dic (Andrés: «no entiendo mucho»): lo que dice el mercado, en tres frases."""
-        j, r, f = self.f.get("mk") or {}, self.f.get("din") or {}, []
+        j, r, f = self.mk() or {}, self.f.get("din") or {}, []
         nom, P, P0 = {"l": self.L, "v": self.V, "e": "Empate"}, j.get("p") or {}, j.get("p0") or {}
         k = j.get("hacia")
         if k and (j.get("dp") or 0) >= .015 and P.get(k) is not None and P0.get(k) is not None:
-            f.append(("Cuota", f"Se movió hacia <b>{esc(nom[k])}</b>: abrió en {pc(P0[k])} y va en {pc(P[k])}."))
+            f.append(("Cuota", f"Se movió hacia <b>{esc(nom[k])}</b>: abrió en {pc(P0[k])} y {"cerró" if self.res or self.estado else "va"} en {pc(P[k])}."))
         elif P:
             f.append(("Cuota", "Casi no se ha movido desde que abrió." if P0 or j.get("apertura_propia") else "No hay apertura para comparar."))
         t, ya = self.reparto()
@@ -644,10 +644,47 @@ class Ficha:
             n = r.get("no")
             f.append(("Señal", f'Sí, hacia <b>{self.ap(r["si"][0]["apuesta"])}</b> (en prueba).' if r.get("si") else "Todavía no se puede leer." if not ya else
                       f'No. El dinero va con {self.ap(n["apuesta"])}, pero la línea no lo sigue.' if n else "Ninguna en este juego."))
+        elif f and self.g.get("tres") and not re.search(r"· Premier League$|^(Champions|Europa) League$", self.g["liga"]):
+            f.append(("Público", "DraftKings no publica el reparto de esta liga."))
         return sec("En pocas palabras", "".join(f'<p class="ep"><small>{a}</small>{b}</p>' for a, b in f))
 
+    def mk(self):
+        """El movimiento de DraftKings (ESPN); en fútbol, si esa liga no lo trae, el de Pinnacle. Igual en la página (mercadoPin)."""
+        pr, g = self.f.get("pr") or {}, self.g
+        if self.f.get("mk") or not g.get("tres") or not pr:
+            return self.f.get("mk")
+        q = {x.get("clave"): x for x in pr.get("lados") or []}
+        X = {k: q.get(n) or {} for k, n in (("l", g["local"]), ("e", "Draw"), ("v", g["visita"]))}
+        if any(x.get("p") is None for x in X.values()):
+            return None
+        p, p0 = {k: x["p"] for k, x in X.items()}, {k: x["p_apertura"] for k, x in X.items() if x.get("p_apertura") is not None}
+        k = max(p, key=lambda y: p[y] - p0[y]) if len(p0) == 3 else None
+        return {"p": p, "p0": p0 if k else None, "hacia": k, "dp": p[k] - p0[k] if k else 0, "casa": "Pinnacle", "tot": (pr.get("tot") or {}).get("linea")}
+
+    def fuentes(self):
+        """Fútbol: la probabilidad que da cada mercado. Igual en la página (fuentesMer)."""
+        g, pr, F = self.g, self.f.get("pr") or {}, []
+        if not g.get("tres"):
+            return ""
+        q, ks = {x.get("clave"): x for x in pr.get("lados") or []}, (g["local"], "Draw", g["visita"])
+        def pon(n, xs):
+            if len(xs) == 3 and None not in xs:
+                F.append([n, *(pc(x) for x in xs)])
+        pon("Pinnacle abrió", [(q.get(k) or {}).get("p_apertura") for k in ks])
+        pon("<b>Pinnacle</b>", [(q.get(k) or {}).get("p") for k in ks])
+        n = (q.get(g["local"]) or {}).get("casas")
+        pon(f"{n} casas" if n else "Casas", [((pr.get("cons") or {}).get("ml") or {}).get(k) for k in ks])
+        pon("Betfair", [(pr.get("bf") or {}).get(k) for k in ks])
+        pon("Kalshi", (g.get("kalshi") or {}).get("p") or [])
+        pon("Polymarket", (g.get("poly") or {}).get("p") or [])
+        c = [next((o["cuota"] for o in (g.get("tb") or {}).get("op") or [] if o["m"] == "ml" and o["lado"] == k), None) for k in "lev"]
+        if all(c):
+            s = sum(1 / x for x in c)
+            pon("TriunfoBet", [1 / x / s for x in c])
+        return sec("Cada mercado", tabla(["", "Local", "Emp.", "Visita"], F, "fm")) if len(F) > 1 else ""
+
     def movimiento(self):
-        j = self.f.get("mk")
+        j = self.mk()
         if not j:
             return ""
         nom = {"l": self.L, "v": self.V, "e": "Empate"}
@@ -701,7 +738,7 @@ class Ficha:
         return sec("Otros mercados", h)
 
     def mercado(self):
-        return "".join((self.recomendado(), self.claro(), self.movimiento(), self.dinero(), self.otros()))
+        return "".join((self.recomendado(), self.claro(), self.movimiento(), self.fuentes(), self.dinero(), self.otros()))
 
     # ------------------------------------------------------------ Jugadores
     def alineaciones(self):

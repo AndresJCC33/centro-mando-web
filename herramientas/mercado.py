@@ -175,7 +175,9 @@ def _norm(s):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
     s = s.replace("&", " and ").replace("st.", "saint").replace("utd", "united").replace("internazionale", "inter milan")
     quitar = {"fc", "cf", "afc", "sc", "ac", "cd", "ud", "club", "de", "the", "1", "sv", "vfb", "vfl", "rc"}
-    return " ".join(t for t in re.findall(r"[a-z0-9]+", s) if t not in quitar)
+    s = " ".join(t for t in re.findall(r"[a-z0-9]+", s) if t not in quitar)
+    s = re.sub(r"^man (?=city$|united$)", "manchester ", s)      # así los escribe DraftKings
+    return {"hearts": "heart midlothian", "heart of midlothian": "heart midlothian", "waasland beveren": "beveren", "sk beveren": "beveren"}.get(s, s)
 
 
 def _parecido(a, b):

@@ -1507,7 +1507,7 @@
     const pc = (x) => `${Math.round(x * 100)} %`, nom = { l: g.local, v: g.visita, e: 'el empate' };
     if (j && j.p) {
       const k = j.hacia, a = k && (j.p0 || {})[k], b = k && j.p[k];
-      if (k && j.dp >= 0.015 && a != null && b != null) F.push(['Cuota', ['Se movió hacia ', nom[k], `: abrió en ${pc(a)} y va en ${pc(b)}.`]]);
+      if (k && j.dp >= 0.015 && a != null && b != null) F.push(['Cuota', ['Se movió hacia ', nom[k], `: abrió en ${pc(a)} y ${new Date(j.inicio) <= new Date() ? 'cerró' : 'va'} en ${pc(b)}.`]]);
       else F.push(['Cuota', [j.p0 || j.apertura_propia ? 'Casi no se ha movido desde que abrió.' : 'No hay apertura para comparar.']]);
     }
     if (d && d.mercados && Object.keys(d.mercados).length) {
@@ -1523,6 +1523,7 @@
       F.push(['Público', t || ['Todavía hay muy pocas apuestas.']]);
       F.push(['Señal', r.si ? ['Sí, hacia ', r.si[0].apuesta, ' (en prueba).'] : !t ? ['Todavía no se puede leer.'] : r.no ? [`No. El dinero va con ${r.no.apuesta}, pero la línea no lo sigue.`] : ['Ninguna en este juego.']]);
     }
+    else if (F.length && g.tres && !/· Premier League$|^(Champions|Europa) League$/.test(g.liga)) F.push(['Público', ['DraftKings no publica el reparto de esta liga.']]);
     if (!F.length) return null;
     const s = el('section', 'an-bloque mer-claro'); s.append(el('h4', '', 'En pocas palabras'));
     for (const [n, x] of F) { const p = el('p'); p.append(el('small', '', n)); x.forEach((t, i) => p.append(i === 1 ? el('b', '', t) : document.createTextNode(t))); s.append(p); }
@@ -1625,6 +1626,53 @@
     if (d.mov_linea) s.append(el('p', 'nota', 'Línea en DraftKings: ' + d.mov_linea));
     if (d.mov_reparto) s.append(el('p', 'nota', 'Reparto: ' + d.mov_reparto));
     return s;
+  };
+  // 26-dic: fútbol. La probabilidad que da cada mercado, en una tabla: Pinnacle al abrir y ahora, las demás casas, Betfair, Kalshi,
+  // Polymarket y TriunfoBet (sin su margen). Igual en el reloj (reloj_juego.py, fuentes)
+  const fuentesMer = (g) => {
+    const pr = movimientoDe(g.local, g.visita), ks = pr ? [g.local, 'Draw', g.visita] : [], F = [];
+    const lado = (k) => pr.lados.find((x) => x.clave === k) || {}, tres = (n, xs, cl) => { if (xs.length === 3 && xs.every((x) => x != null)) F.push([n, xs, cl]); };
+    if (pr) {
+      tres('Pinnacle, al abrir', ks.map((k) => lado(k).p_apertura), 'antes');
+      tres('Pinnacle, ahora', ks.map((k) => lado(k).p), 'pin');
+      const c = (pr.cons || {}).ml, n = lado(g.local).casas;
+      if (c) tres(n ? `Promedio de ${n} casas` : 'Promedio de casas', ks.map((k) => c[k]));
+      if (pr.bf) tres('Betfair', ks.map((k) => pr.bf[k]));
+    }
+    if (g.kalshi && g.kalshi.p) tres('Kalshi', g.kalshi.p);
+    if (g.poly && g.poly.p) tres('Polymarket', g.poly.p);
+    const tb = ['l', 'e', 'v'].map((k) => (((g.tb || {}).op || []).find((o) => o.m === 'ml' && o.lado === k) || {}).cuota);
+    if (tb.every(Boolean)) { const s = tb.reduce((a, c) => a + 1 / c, 0); tres('TriunfoBet', tb.map((c) => 1 / c / s)); }
+    return { F, tot: pr && pr.tot };
+  };
+  const bloqueFuentesMer = (g) => {
+    if (!g.tres) return null;
+    const { F, tot } = fuentesMer(g);
+    if (F.length < 2) return null;
+    const s = el('section', 'an-bloque an-ks'), t = el('table', 'pj-tabla an-ks-t mer-f'), th = el('tr');
+    s.append(el('h4', '', 'Qué probabilidad da cada mercado'));
+    for (const n of ['', nomCorto(g, g.local), 'Empate', nomCorto(g, g.visita)]) th.append(el('th', n ? 'n' : '', n));
+    t.append(th);
+    const pin = (F.find((f) => f[2] === 'pin') || [])[1];
+    for (const [n, ps, cl] of F) {
+      const tr = el('tr', cl || ''); tr.append(el('td', '', n));
+      ps.forEach((p, i) => { const d = pin && !cl ? p - pin[i] : 0; tr.append(el('td', 'n' + (d >= 0.03 ? ' pos' : d <= -0.03 ? ' neg' : ''), pct0(p))); });
+      t.append(tr);
+    }
+    s.append(t);
+    if (tot && tot.p_over != null) s.append(el('p', 'nota', `Total ${tot.linea} en Pinnacle: Más ${pct0(tot.p_over)}, Menos ${pct0(1 - tot.p_over)}`));
+    const v = [g.kalshi && g.kalshi.p && g.kalshi.vol ? `Kalshi ${miles(g.kalshi.vol)} contratos` : '', g.poly && g.poly.p && g.poly.vol ? `Polymarket ${usd(g.poly.vol)}` : ''].filter(Boolean);
+    if (v.length) s.append(el('p', 'nota', `Negociado: ${v.join(' y ')}`));
+    return s;
+  };
+  // sin DraftKings en ESPN (algunas ligas), el movimiento sale de Pinnacle
+  const mercadoPin = (g) => {
+    const pr = g.tres ? movimientoDe(g.local, g.visita) : null;
+    if (!pr) return null;
+    const p = {}, p0 = {};
+    for (const [k, n] of [['l', g.local], ['e', 'Draw'], ['v', g.visita]]) { const x = pr.lados.find((q) => q.clave === n); if (!x || x.p == null) return null; p[k] = x.p; if (x.p_apertura != null) p0[k] = x.p_apertura; }
+    const hay = Object.keys(p0).length === 3, hacia = hay ? Object.keys(p).reduce((a, b) => (p[b] - p0[b] > p[a] - p0[a] ? b : a)) : null;
+    return { p, p0: hay ? p0 : null, hacia, dp: hay ? p[hacia] - p0[hacia] : 0, casa: 'Pinnacle', inicio: pr.inicio, tot: (pr.tot || {}).linea, po: (pr.tot || {}).p_over, n_local: g.local, n_visita: g.visita };
   };
   const bloqueOtrosMercados = (g) => {
     const m = g.mk_extra;
@@ -2320,7 +2368,7 @@
     if (otras.length) { const ul = el('ul', 'an-pocas'); for (const l of otras) ul.append(el('li', /^Baja/.test(l) ? 'baja' : '', l)); resumen.append(ul); }
     const conVivo = enCurso(g), conFin = !conVivo && terminoG(g);   // 26-dic (Andrés): al terminar no se borra, queda como «Final»
     if (conVivo || conFin) panel('viv', conFin ? 'Final' : 'En vivo', cajaVivo(g));
-    panel('res', 'Resumen', resumen, q, avisoAli(g), bloqueTB(g), ve, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), bloqueKalshi(g));
+    panel('res', 'Resumen', resumen, q, avisoAli(g), bloqueTB(g), ve, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), g.tres ? null : bloqueKalshi(g));
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {
@@ -2397,13 +2445,23 @@
     }
     panel('est', 'Estadísticas', bloqueEstad(g), datos);
     // mercado: hacia dónde se mueve y otros mercados
-    const mk = mercadoDe(g.local, g.visita);
-    let smk = null;
-    if (mk) {
-      smk = el('section', 'an-bloque mk-sec');
-      smk.append(el('h4', '', '¿A dónde va el mercado?'), bloqueMercado(mk, g));
-    }
-    panel('mer', 'Mercado', bloqueRecDinero(g), bloqueClaro(g, mercadoDe(g.local, g.visita)), smk, bloqueDinero(g), bloqueOtrosMercados(g));   // 21-dic: primero la gráfica de siempre
+    const armaMer = (q) => {
+      const mk = mercadoDe(q.local, q.visita) || mercadoPin(q);
+      let smk = null;
+      if (mk) {
+        smk = el('section', 'an-bloque mk-sec');
+        smk.append(el('h4', '', '¿A dónde va el mercado?'), bloqueMercado(mk, q));
+      }
+      return [bloqueRecDinero(q), bloqueClaro(q, mk), smk, bloqueFuentesMer(q), bloqueDinero(q), bloqueOtrosMercados(q)].filter(Boolean);   // 21-dic: primero la gráfica de siempre
+    };
+    // 26-dic (Andrés: «¿por qué no veo mayor detalle en el mercado de fútbol?»): al empezar el juego las fuentes lo quitan; se usa la foto de antes
+    if (conVivo || conFin) {
+      const c = el('div', 'mer-foto'), pon = (f) => { c.replaceChildren(...(f ? conFoto(f, () => armaMer(f.g)) : armaMer(g))); if (!c.childElementCount) c.append(el('p', 'nota', 'Este juego no tiene datos de mercado guardados.')); };
+      const f = fotoHoy(g);
+      if (f) pon(f);
+      else { c.append(el('p', 'nota', 'Cargando el mercado…')); traerFotoHoy(g).then(pon); }
+      panel('mer', 'Mercado', c);
+    } else panel('mer', 'Mercado', ...armaMer(g));
     // jugadores: bajas y líneas por jugador
     const jx = jugadoresDe(g.local, g.visita);
     const jb = jx ? bloqueBajas(jx) : null, ja = jx ? bloqueJugadores(jx, g.deporte, g.id) : null;
@@ -5632,16 +5690,20 @@
   const cajaVivo = (g) => { const c = el('div', 'viv-panel'); c.dataset.viv = g.id; VG[g.id] = g; jgDe(g); if (!VDET[g.id]) VDET[g.id] = { t: 0, d: null }; if (!VIVO[g.id]) VDET[g.id].mal = 0; pintarDetalle(c, g); lineasDeHoy(g); setTimeout(detallesVivo, 60); return c; };
   const repintarViv = (id) => { for (const q of document.querySelectorAll('.viv-panel')) if (q.dataset.viv === id && VG[id]) seguro(pintarDetalle, q, VG[id]); };
   // un juego de hoy que ya empezó sale de jugadores.json: sus líneas quedan en la foto del día
-  const lineasDeHoy = (g) => {
-    const dia = diaDe(g), F_ = FOTOS[dia];
-    if (JGF[g.id]) return;
-    const pon = () => { const f = ((FOTOS[dia] || {}).juegos || {})[g.id]; if (f && f.jg) { JGF[g.id] = f.jg; repintarViv(g.id); } };
-    if (F_ && F_.juegos && F_.juegos[g.id]) { JGF[g.id] = F_.juegos[g.id].jg || null; return; }
-    if (F_ === 'cargando' || Date.now() - (lineasDeHoy.t[dia] || 0) < 60e3) { setTimeout(pon, 2500); return; }
-    lineasDeHoy.t[dia] = Date.now();
-    leerJSON(`datos/dias/${dia}.json`).then((j) => { FOTOS[dia] = j; pon(); }).catch(() => {});
+  const fotoHoy = (g) => ((FOTOS[diaDe(g)] || {}).juegos || {})[g.id] || null;
+  const DIA_P = {};    // día -> { t, p }: el archivo del día se pide una vez por minuto como mucho, lo usen cuantos lo usen
+  const traerFotoHoy = (g) => {
+    const dia = diaDe(g), y = DIA_P[dia];
+    if (fotoHoy(g)) return Promise.resolve(fotoHoy(g));
+    if (!y || Date.now() - y.t > 60e3) DIA_P[dia] = { t: Date.now(), p: leerJSON(`datos/dias/${dia}.json`).then((j) => { FOTOS[dia] = j; }).catch(() => { DIA_P[dia].t = 0; }) };
+    return DIA_P[dia].p.then(() => fotoHoy(g));
   };
-  lineasDeHoy.t = {};
+  const lineasDeHoy = (g) => {
+    if (JGF[g.id]) return;
+    const f = fotoHoy(g);
+    if (f) { JGF[g.id] = f.jg || null; return; }
+    traerFotoHoy(g).then((q) => { if (q && q.jg) { JGF[g.id] = q.jg; repintarViv(g.id); } });
+  };
   // juego terminado: el marcador se pide una sola vez (los que están en curso los trae tocVivo)
   const traerFinal = (id) => {
     const D_ = VDET[id], r = refVivo(id);
