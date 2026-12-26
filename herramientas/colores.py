@@ -31,7 +31,7 @@ def clave(url):
 ALIAS = {"Sporting Lisbon": "Sporting CP", "Inter Milan": "Internazionale", "1. FC Köln": "FC Cologne", "FC Copenhagen": "F.C. København",
          "Olympiakos Piraeus": "Olympiacos", "Gazişehir Gaziantep": "Gaziantep FK", "Hearts": "Heart of Midlothian", "Rennes": "Stade Rennais",
          "OB Odense BK": "Odense Boldklub", "Atletico Paranaense": "Athletico-PR", "Atletico Mineiro": "Atlético-MG", "Bragantino-SP": "Red Bull Bragantino",
-         "SK Beveren": "Beveren", "Grasshopper Zürich": "Grasshoppers", "FC St Gallen": "St. Gallen", "UMass Minutemen": "Massachusetts Minutemen",
+         "SK Beveren": "Waasland-Beveren", "Grasshopper Zürich": "Grasshoppers", "FC St Gallen": "St. Gallen", "UMass Minutemen": "Massachusetts Minutemen",
          "Sam Houston State Bearkats": "Sam Houston Bearkats", "Southern Mississippi Golden Eagles": "Southern Miss Golden Eagles", "Brondby IF": "Brøndby", "SonderjyskE": "Sønderjyske"}
 
 
@@ -135,7 +135,18 @@ def main():
         viejo = {}
     # la lista de equipos de ESPN casi no cambia: se baja una vez al día, o si apareció un equipo sin color
     dia = datetime.now(timezone(timedelta(hours=-4))).date().isoformat()
-    if viejo.get("_dia") == dia and all(n in viejo for n in eq if n not in viejo.get("_sin", [])):
+    # el mismo equipo con otro nombre ya tiene escudo
+    otros = {n: eq[a] for n, a in ALIAS.items() if n not in eq and a in eq}
+    if otros:
+        eq.update(otros)
+        with open(r_logos, "w", encoding="utf-8") as f:
+            json.dump(logos, f, ensure_ascii=False, separators=(",", ":"))
+    try:
+        hoy = {n for g in json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"] for n in (g["local"], g["visita"])}
+    except (OSError, ValueError, KeyError):
+        hoy = set()
+    nuevos = {n for n in hoy if n not in eq and n not in viejo.get("_sin_escudo", [])}   # 26-dic: uno que aparece a media tarde no espera a mañana
+    if viejo.get("_dia") == dia and not nuevos and all(n in viejo for n in eq if n not in viejo.get("_sin", [])):
         print("colores: al día")
         return
     (E, T), out, faltan = de_espn(), {"_dia": dia}, []
@@ -154,6 +165,7 @@ def main():
         for (n, _), c in zip(faltan, ex.map(lambda x: del_escudo(x[1]), faltan)):
             if c:
                 out[n] = c
+    out["_sin_escudo"] = sorted(n for n in hoy if n not in eq)
     out["_sin"] = [n for n, _ in faltan if n not in out]
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

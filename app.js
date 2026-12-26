@@ -1,7 +1,8 @@
 // Centro de Mando, página pública. Lee datos/vitrina.json (lo escribe el hub después de cada corrida).
 (() => {
   const $ = (s) => document.querySelector(s);
-  const nf = (d) => new Intl.NumberFormat('es-VE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const NF = [], nf = (d) => NF[d] || (NF[d] = new Intl.NumberFormat('es-VE', { minimumFractionDigits: d, maximumFractionDigits: d }));
+  const FMT_DM = new Intl.DateTimeFormat('es-VE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const F = {
     u: (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf(2).format(Math.abs(v))),
     pct: (v, d = 0) => (v == null ? '—' : nf(d).format(v * 100) + ' %'),
@@ -10,7 +11,7 @@
     ll: (v) => (v == null ? '—' : nf(3).format(v)),
     dia: (f) => {
       const d = new Date(String(f).slice(0, 10) + 'T12:00:00Z');
-      return Number.isNaN(+d) ? String(f) : d.toLocaleDateString('es-VE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      return Number.isNaN(+d) ? String(f) : FMT_DM.format(d);
     },
   };
   const signo = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
@@ -32,7 +33,9 @@
   };
   const T = {};
   const deDep = (filas) => (dep === 'Todos' ? filas : filas.filter((r) => r.deporte === dep));
-  const hoy = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Caracas' });
+  // 26-dic: pedirle la fecha a toLocaleDateString miles de veces tardaba segundos; un solo formato y cada fecha se calcula una vez
+  const FMT_DIA = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const hoy = () => FMT_DIA.format(new Date());
   const menos = (f, n) => new Date(Date.parse(f + 'T12:00:00Z') - n * 86400000).toISOString().slice(0, 10);
   const corto = (r, eq) => (r.deporte === 'LVBP' ? String(eq || '').split(' ')[0] : String(eq || ''));
   const final = (r) => {
@@ -2132,7 +2135,7 @@
   setInterval(() => { if (!document.hidden && Object.values(CAMP.pend).some((t) => Date.now() - t < 4 * 60e3)) leerCampanas(); }, 21e3);
   const SVG_CAMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z M10 21h4"/></svg>';
   const campana = (g, chica) => {   // chica: solo el dibujo, para las filas
-    if (!g.id || g.sin_hora || fDia === 'ayer' || Date.now() - Date.parse(g.inicio) > 6 * 3600e3 || (VIVO[g.id] || {}).fin || CAMP.fin[g.id]) return null;
+    if (!g.id || g.sin_hora || fDia === 'ayer' || Date.now() - Date.parse(g.inicio) > 6 * 3600e3 || (VIVO[g.id] || {}).fin || finalDe(g.id) || CAMP.fin[g.id]) return null;
     const b = el('a', 'an-camp' + (chica ? ' chica' : '')); b.target = '_blank'; b.rel = 'noopener';
     b.pinta = () => {
       if (CAMP.fin[g.id]) { (b.parentNode && b.parentNode.className === 'an-campw' ? b.parentNode : b).remove(); return; }   // ya se avisó el final
@@ -2527,7 +2530,7 @@
   const cartel = (g, abajo) => {
     const [cl, cv] = coloresDe(g);
     const c = el('div', 'cartel');
-    if (g.id && enCurso(g)) c.dataset.viv = g.id;
+    if (g.id && fDia !== 'ayer' && (enCurso(g) || terminoG(g))) c.dataset.viv = g.id;   // terminado también: el resultado, no el porcentaje de antes
     c.style.setProperty('--cl', cl); c.style.setProperty('--cv', cv);
     for (const [k, n] of [['l', g.local], ['v', g.visita]]) {
       const m = el('div', 'cartel-m cartel-' + k);
@@ -2886,12 +2889,12 @@
     $('#an-nota').textContent = /^Actualizado \d/.test(actTxt(JA.generado)) ? '' : actTxt(JA.generado);   // la hora de hoy ya está arriba
     if (dep === 'MLB') { fueraDeTemporada(caja); return; }
     if (!delDep.length) {
-      const v = el('div', 'vacio f-vacio'); v.append(el('span', '', dep === 'Todos' ? 'No hay juegos hoy ni mañana.' : `No hay juegos de ${dep} hoy ni mañana.`));
+      const v = el('div', 'vacio f-vacio'); v.append(el('span', '', `Todavía no hay juegos${dep === 'Todos' ? '' : ` de ${dep}`} con cuota para hoy ni mañana.`));
       const b = el('button', 'f-btn', 'Ver posiciones'); b.type = 'button'; b.addEventListener('click', () => mostrar('posiciones')); v.append(b); caja.append(v);
       return;
     }
     const xs = delDep.filter((g) => pasaF(g));
-    if (!xs.length) { vacioFiltro(caja, `No hay juegos${conFiltro()}.`, delDep); return; }
+    if (!xs.length) { vacioFiltro(caja, fDia === 'manana' ? `Todavía no hay cuotas${dep === 'Todos' ? '' : ` de ${dep}`} para mañana${fLiga ? ` en ${fLiga}` : ''}.` : `No hay juegos${conFiltro()}.`, delDep); return; }
     // rachas de 5 o más de los juegos por jugar (con el filtro de día y liga): toca una para abrir su juego
     const conRacha = xs.filter((g) => !yaEmpezoG(g) && (g.rachas || []).length)
       .flatMap((g) => g.rachas.map((r) => ({ g, r }))).sort((a, b) => b.r.n - a.r.n || new Date(a.g.inicio) - new Date(b.g.inicio));
@@ -3060,7 +3063,8 @@
   let mhFiltro = 'todos';   // todos | pick | sin
   let mhLiga = '';          // '' = todas
   let mhDia = '';           // '' = todos, si no AAAA-MM-DD (Caracas)
-  const diaCcs = (iso) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Caracas' });
+  const DIA_MEMO = new Map();
+  const diaCcs = (iso) => { let d = DIA_MEMO.get(iso); if (!d) { const t = new Date(iso); d = Number.isNaN(+t) ? 'Invalid Date' : FMT_DIA.format(t); DIA_MEMO.set(iso, d); } return d; };
   // 19-dic (Andrés): casa del pick. TriunfoBet = se podía jugar allá (desde el 19-dic se marca al salir); Otras = informativo
   let mhCasa = '';          // '' | tb | otras
   const casaDe = (x) => (x.partido && x.casa ? (x.casa === 'TriunfoBet' ? 'tb' : 'otras') : x.primero ? (x.en_tb ? 'tb' : 'otras') : x.apostar && x.mejor ? (x.mejor.casa === 'TriunfoBet' ? 'tb' : 'otras') : null);
@@ -4025,7 +4029,7 @@
       const h = pc(sel('h', (x) => x.d === d)), t = pc(sel('t', (x) => x.d === d)); return h.n || t.n ? [d, col(h), String(h.n), col(t), String(t.n)] : null; }));
     // la lista: primero lo de hoy sin terminar, después lo jugado
     const conM = todos.map(({ r, m }) => ({ r, m: m.filter(vale) })).filter((x) => x.m.length);
-    const ahora = Date.now(), dia = (r) => new Date(r.i).toLocaleDateString('en-CA', { timeZone: 'America/Caracas' });
+    const ahora = Date.now(), dia = (r) => diaCcs(r.i);
     const fila = ({ r, m }) => {
       const d = el('div', 'mhm-j'), cab = el('div', 'mhm-cab');
       const p = el('span', 'mk-partido'); p.append(marcaLiga(r.lg), partidoConEscudos(r.v, r.l));
@@ -5319,8 +5323,9 @@
     f.scrollLeft = cx;
   };
   // el marcador en la fila del juego y en el cartel de su tarjeta
+  const deHistorial = (id) => { const f = finalDe(id); return f ? { l: f.res[0], v: f.res[1], estado: 'post', fin: true, corto: 'Final' } : null; };
   const ponVivo = (raiz) => {
-    const x = VIVO[raiz.dataset.id || raiz.dataset.viv];
+    const x = VIVO[raiz.dataset.id || raiz.dataset.viv] || deHistorial(raiz.dataset.id || raiz.dataset.viv);
     if (!x || x.estado === 'pre' || raiz.dataset.foto) return;
     if (raiz.classList.contains('an-juego')) {
       const s = raiz.firstElementChild, eqs = s.querySelectorAll('.an-equipos > span');
@@ -5669,7 +5674,7 @@
   const arrancarVivo = () => {
     const enlaces = (n) => (VE ? Promise.resolve(VE) : leerJSON('datos/vivo_enlaces.json')).then((d) => {
       VE = d; tocVivo(true);
-      traerRespaldo().then(() => { if (juegosEnCurso().filter((g) => usarRespaldo(g.id)).length) pintarVivos(); });   // lo último publicado sale de una vez y el de ahora lo reemplaza
+      traerRespaldo().then(() => { if ((JA && JA.juegos ? JA.juegos : []).filter((g) => yaEmpezoG(g) && !finalAH(g) && usarRespaldo(g.id)).length) { tocVivo(true); pintarVivos(); } });   // lo último publicado sale de una vez y el de ahora lo reemplaza
     }).catch(() => { if (n < 5) setTimeout(enlaces, 4000, n + 1); });
     enlaces(0);
     leerJSON('datos/tb_jugadores.json').then((d) => { TJ = d; for (const id of Object.keys(VG)) repintarViv(id); }).catch(() => {});

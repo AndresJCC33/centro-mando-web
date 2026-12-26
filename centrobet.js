@@ -11,7 +11,7 @@
   const pc = (x, s) => (x == null ? 'sin datos' : `${s && x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x * 100).toLocaleString('es-VE', { maximumFractionDigits: 1 })} %`);
   const cl = (x) => (x > 0 ? 'pos' : x < 0 ? 'neg' : '');
   const Z = 'America/Caracas';
-  const hora = (t) => new Date(t).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', timeZone: Z });
+  const hora = (t) => new Date(t).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', timeZone: Z }).replace(/\s?([ap])\.\s?m\./i, ' $1m');
   const diaClave = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: Z });
   const dia = (t) => {
     const k = diaClave(t), h = new Date();

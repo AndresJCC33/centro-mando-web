@@ -526,10 +526,10 @@ label.ir:after{content:"";width:7px;height:7px;border:solid #a3a9b4;border-width
 .dn{border-radius:14px;background:#15181e;border:1px solid rgba(245,185,66,.55);display:flex;align-items:center;gap:8px;padding:5px 9px;margin-top:6px}.dn p{flex:1;min-width:0}.dn b{display:block;font-size:15px;line-height:1.12}.dn small{display:block}.dn img{width:32px;height:32px;flex:none}
 .j{display:block;background:#15181e;border-radius:14px;overflow:hidden;margin-top:6px}
 .m{position:relative;height:68px;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.74)),linear-gradient(105deg,var(--l) 49%,#000 49.3% 50.7%,var(--v) 51%)}
-.g{position:absolute;top:4px;width:39px;height:39px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}.g.l{left:9px}.g.v{right:9px;margin:0}
+.g{position:absolute;top:4px;width:39px;height:39px;filter:drop-shadow(0 0 1.2px rgba(255,255,255,.75)) drop-shadow(0 1px 3px rgba(0,0,0,.6))}.g.l{left:9px}.g.v{right:9px;margin:0}
 .m .t{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);border-radius:7px;padding:2px 5px;font-size:10.5px;white-space:nowrap}.j.vv .t{background:#d3212c}.k.vv .kt .t{font-weight:800}
 .q{position:absolute;left:10px;right:10px;bottom:2px;display:flex;justify-content:space-between;font-size:19px;line-height:1.1}.gl .q b+b,.gv .q b:first-child{opacity:.6}
-.w{display:flex;justify-content:space-between;gap:8px;padding:4px 9px 6px}.w p{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px}.w p+p{text-align:right;justify-content:flex-end}.w span{display:block;font-weight:700;font-size:12px;line-height:1.12;overflow-wrap:anywhere}.w .la{font-size:11px}
+.w{display:flex;justify-content:space-between;gap:8px;padding:4px 9px 6px}.w p{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px}.w p+p{text-align:right;justify-content:flex-end}.w span{display:block;font-weight:700;font-size:12px;line-height:1.12;overflow-wrap:anywhere}.w .la{font-size:11px}
 .w i,.x i{color:#b3b9c4;font-size:12px}.x{padding:0 10px 7px;text-align:center;font-size:11.5px;color:#cfd3da}
 .d{border-top:1px solid #2c3039;color:#f5b942;font-weight:700;padding:5px 10px 7px}.d small{display:block}
 .ok{display:flex;gap:4px 10px;flex-wrap:wrap;padding:0 10px 8px;font-size:11.5px;color:#cfd3da}.ok span:before{content:"✓ ";color:#4ade80;font-weight:800}.ok .no:before{content:"✗ ";color:#f87171}
@@ -674,9 +674,9 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
         a.append(f'<h2 data-l="{cl}">Terminados hoy</h2>{t}')
     otro = lambda n, d, t: f' <label for="d{d}">Ver {t} ({n})</label>' if n else ""
     b1 = b1 or f'<p class="n" data-l="">No quedan juegos hoy.{otro(len(D2), 2, "mañana")}</p>'
-    b2 = b2 or f'<p class="n" data-l="">No hay juegos cargados para mañana.{otro(len(D1), 1, "hoy")}</p>'
+    b2 = b2 or f'<p class="n" data-l="">Todavía no hay cuotas para mañana.{otro(len(D1), 1, "hoy")}</p>'
     b1 += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos de {escape(k)} hoy.{otro(n2.get(k), 2, "mañana") or otro(n3.get(k), 3, "la semana")}</p>' for k in ks if not n1.get(k))
-    b2 += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos de {escape(k)} mañana.{otro(n1.get(k), 1, "hoy") or otro(n3.get(k), 3, "la semana")}</p>' for k in ks if not n2.get(k))
+    b2 += "".join(f'<p class="n so" data-l="{CL(k)}">Todavía no hay cuotas de {escape(k)} para mañana.{otro(n1.get(k), 1, "hoy") or otro(n3.get(k), 3, "la semana")}</p>' for k in ks if not n2.get(k))
     cs_ = " ".join(CL(k) for k in SEMANA if n3.get(k))
     s2 = (f'<div class="dt"><label for="d1">Hoy<small>{len(D1) or ""}</small></label><label for="d2">Mañana<small>{len(D2) or ""}</small></label>'
           + (f'<label for="d3" class="so" data-l="{cs_}">Semana</label>' if cs_ else "") + "</div>"

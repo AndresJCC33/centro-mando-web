@@ -29,8 +29,11 @@ FLUJOS = {
     "pickdale_prueba.yml": (70, 70),
     "tb_rapido.yml": (12, 100000),
     "lvbp_abridores.yml": (12, 100000),   # 20-dic: su horario de GitHub corrió solo 3 veces el domingo; perdió 3 de 4 abridores   # 19-dic: TriunfoBet cada 10 min de día (de noche lo cubre su propio horario)
+    "centrobet.yml": (20, 45),   # 26-dic: se activa al terminar otros flujos, pero GitHub no avisa si los lanzó la guardia; estuvo 4 h sin revisar
     "precios.yml": (175, 360),   # gasta créditos de The Odds API: ~6 corridas de día y a lo más 1-2 de noche
 }
+# 26-dic: de 11 pm a 1:59 am de Caracas todavía hay juegos (NBA y NHL del Pacífico): la foto de antes de empezar, las cuotas y el reloj siguen
+TRASNOCHE, FLUJOS_TRASNOCHE = {3, 4, 5}, {"tb_rapido.yml": 12}
 DURACION_MIN = 340
 CADA_MIN = 5
 
@@ -48,7 +51,7 @@ def api(ruta, datos=None, repo=None, token=None):
 def revisar(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     for wf, (de_dia, de_noche) in FLUJOS.items():
-        maximo = de_dia if ahora.hour in HORAS_MOTORES else de_noche
+        maximo = de_dia if ahora.hour in HORAS_MOTORES else FLUJOS_TRASNOCHE.get(wf, de_noche) if ahora.hour in TRASNOCHE else de_noche
         try:
             runs = api(f"actions/workflows/{wf}/runs?per_page=5").get("workflow_runs", [])
             if any(r["status"] in ("queued", "in_progress", "pending", "waiting", "requested") for r in runs):
