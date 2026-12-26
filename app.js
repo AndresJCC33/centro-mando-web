@@ -1083,6 +1083,7 @@
   // en los textos va primero el local, con su casita: «Fulham ⌂ vs Brighton»; con marcador, «Bears ⌂ 21 – 19 Packers»
   const duelo = (x, cola, res) => {
     const w = el('span', 'duelo');
+    if (!x.local || !x.visita) { const p = String(x.juego || x.id || '').split('|'); x = { ...x, local: p[1] || '', visita: p[2] || '' }; }   // los picks viejos solo guardaban el juego
     w.append(nomLocal(x.local), document.createTextNode(res ? ` ${res[0]} – ${res[1]} ${x.visita}` : ` vs ${x.visita}`), document.createTextNode(cola || ''));
     return w;
   };
@@ -5201,8 +5202,15 @@
     if (!p || p.homeWinPercentage == null || s.type.state !== 'in') return null;
     return r.inv ? [p.awayWinPercentage, p.homeWinPercentage] : [p.homeWinPercentage, p.awayWinPercentage];
   };
-  const leerMarcador = (r) => (r.ruta === 'mlb'
-    ? fetch(`https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore`).then((x) => x.json()).then((j) => {
+  // 26-dic (Andrés: «tiene rato buscando marcador»): una consulta colgada dejaba a todos sin marcador. Ahora cada una se corta a los 8 s,
+  // cada juego se pinta por su cuenta y, si ESPN no responde, sale el respaldo que publica marcadores.py en el mismo sitio de la página.
+  const pedir = (u, ms = 8000) => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    return fetch(u, { signal: c.signal }).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); }).finally(() => clearTimeout(t));
+  };
+  const leerMarcador = (r) => pedir(r.ruta === 'mlb' ? `https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore` : `${ESPN_V}${r.ruta}/scoreboard/${r.ev}`).then((j) => deMarcador(r, j));
+  const deMarcador = (r, j) => {
+    if (r.ruta === 'mlb') {
       const g = j.dates[0].games[0], q = g.linescore || {}, e = g.status.abstractGameState, t = q.teams || {};
       const n = q.currentInning, me = q.inningState === 'Middle' || q.inningState === 'End', alta = q.isTopInning;
       const o = { estado: e === 'Final' ? 'post' : e === 'Live' ? 'in' : 'pre', l: +g.teams.home.score || 0, v: +g.teams.away.score || 0,
@@ -5210,8 +5218,7 @@
         ls: (q.innings || []).map((i) => [i.home.runs, i.away.runs]), sit: e === 'Live' && q.outs != null && !me ? `${q.outs} out${q.outs === 1 ? '' : 's'}` : '' };
       if (t.home) o.est = [['Hits', t.home.hits, t.away.hits], ['Errores', t.home.errors, t.away.errors], ['Dejados en base', t.home.leftOnBase, t.away.leftOnBase]];
       return o;
-    })
-    : fetch(`${ESPN_V}${r.ruta}/scoreboard/${r.ev}`).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); }).then((j) => {
+    }
       const c = j.competitions[0], s = c.status || j.status, cs = c.competitors || [];
       let [L, V] = ['home', 'away'].map((k) => cs.find((x) => x.homeAway === k));
       if (r.inv) [L, V] = [V, L];
@@ -5220,7 +5227,28 @@
       const q = c.situation || {}, bal = q.possession ? (String(L.id) === String(q.possession) ? 'l' : String(V.id) === String(q.possession) ? 'v' : '') : '';
       return { estado: s.type.state, susp: s.type.state === 'post' && !s.type.completed, l: +L.score || 0, v: +V.score || 0, corto, largo, bal, down: q.down > 0 ? [q.down, q.distance] : null, roja: !!q.isRedZone, frac: fracJugada(s, r), gol: /goal/i.test(q.shortDownDistanceText || ''), wp: wpDe(q, r, s),
         ls: Array.from({ length: n }, (_, i) => [L, V].map((x) => ((x.linescores || [])[i] || {}).value)), idL: String(L.id) };
-    }));
+  };
+  let MV = null, mvT = 0, mvP = Promise.resolve();    // datos/marcadores.json
+  const anotarVivo = (id, x, t) => {
+    x.t = t || Date.now(); x.fin = x.estado === 'post';
+    if (x.fin) { x.corto = x.susp ? 'Suspendido' : 'Final'; x.finT = x.t; }
+    VIVO[id] = x;
+  };
+  const usarRespaldo = (id) => {   // solo si es más nuevo que lo que hay; uno en juego de hace más de 40 min ya no dice nada
+    const r = refVivo(id), m = r && MV && MV.juegos ? MV.juegos[`${r.ruta}/${r.ev}`] : null, v = VIVO[id];
+    if (!m || (v && v.t >= m.t * 1000)) return false;
+    let x; try { x = deMarcador(r, m.j); } catch (e) { return false; }
+    if (x.estado === 'pre' || (x.estado === 'in' && Date.now() - m.t * 1000 > 40 * 60e3)) return false;
+    if (x.estado === 'in') { const h = hhmm(new Date(m.t * 1000).toISOString()); x.resp = h; x.corto = `${x.corto} (${h})`; }
+    anotarVivo(id, x, m.t * 1000);
+    return true;
+  };
+  const traerRespaldo = () => {
+    if (Date.now() - mvT < 60e3) return mvP;
+    mvT = Date.now();
+    mvP = pedir(`datos/marcadores.json?t=${Math.floor(mvT / 60e3)}`).then((d) => { MV = d; }).catch(() => {});
+    return mvP;
+  };
   // cómo va una apuesta con el marcador de ahora: > 0 va ganando, < 0 va perdiendo
   const vaApuesta = (m, x) => {
     const d = x.l - x.v;
@@ -5323,7 +5351,7 @@
   const JUG_FED = { passing: ['Pase', [['C/ATT', ''], ['YDS', 'yds'], ['TD', 'TD'], ['INT', 'int']]], rushing: ['Tierra', [['CAR', 'acarreos'], ['YDS', 'yds'], ['TD', 'TD']]], receiving: ['Recepción', [['REC', 'rec'], ['YDS', 'yds'], ['TD', 'TD']]] };
   const ANOTA = [[/two.?point|2pt/i, 'Conversión de 2'], [/safety/i, 'Safety'], [/field goal/i, 'Gol de campo'], [/passing touchdown|pass.*touchdown/i, 'Touchdown por pase'], [/rushing touchdown/i, 'Touchdown por tierra'],
     [/interception/i, 'Touchdown de intercepción'], [/fumble/i, 'Touchdown de balón suelto'], [/kick.*touchdown|punt.*touchdown|return.*touchdown/i, 'Touchdown de regreso'], [/touchdown/i, 'Touchdown']];
-  const leerDetalle = (r) => (r.ruta === 'mlb' ? Promise.resolve({}) : fetch(`${ESPN_V}${r.ruta}/summary?event=${r.ev}`).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); }).then((j) => {
+  const leerDetalle = (r) => (r.ruta === 'mlb' ? Promise.resolve({}) : pedir(`${ESPN_V}${r.ruta}/summary?event=${r.ev}`, 15000).then((j) => {
     const cs = (((j.header || {}).competitions || [])[0] || {}).competitors || [];
     const idL = String((cs.find((x) => x.homeAway === (r.inv ? 'away' : 'home')) || {}).id || '');
     const ladoDe = (id) => (id == null ? '' : String(id) === idL ? 'l' : 'v');
@@ -5472,8 +5500,8 @@
   const pintarDetalle = (caja, g) => {
     const x = VIVO[g.id], d = (VDET[g.id] || {}).d || {}, r = refVivo(g.id);
     caja.replaceChildren();
-    if (!x || x.estado === 'pre') { caja.append(el('p', 'nota', x ? 'Todavía no arranca.' : (VDET[g.id] || {}).mal > 2 ? 'No se pudo traer el marcador.' : 'Buscando el marcador…'));
-      if (!x && (VDET[g.id] || {}).mal > 2) { const b = el('button', 'f-btn', 'Probar otra vez'); b.type = 'button'; b.addEventListener('click', () => { VDET[g.id].mal = 0; pintarDetalle(caja, g); detallesVivo(); }); caja.append(b); }
+    if (!x || x.estado === 'pre') { caja.append(el('p', 'nota', x ? 'Todavía no arranca.' : (VDET[g.id] || {}).mal > 1 ? 'El marcador no responde. Se sigue intentando solo.' : 'Buscando el marcador…'));
+      if (!x && (VDET[g.id] || {}).mal > 1) { const b = el('button', 'f-btn', 'Probar ahora'); b.type = 'button'; b.addEventListener('click', () => { VDET[g.id].mal = 0; mvT = 0; pintarDetalle(caja, g); tocVivo(true); detallesVivo(); }); caja.append(b); }
       return;
     }
     const s0 = el('section', 'an-bloque viv-b');
@@ -5527,7 +5555,7 @@
       }
       caja.append(s);
     }
-    caja.append(el('p', 'nota', x.fin ? 'Terminó.' : `Se actualiza solo · ${new Date(x.t).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: 'America/Caracas' }).replace(AMPM, '\u00a0$1m')}`));
+    caja.append(el('p', 'nota', x.fin ? 'Terminó.' : x.resp || Date.now() - x.t > 90e3 ? `Marcador de las ${x.resp || hhmm(new Date(x.t).toISOString())}. Se sigue intentando.` : `Se actualiza solo · ${new Date(x.t).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: 'America/Caracas' }).replace(AMPM, '\u00a0$1m')}`));
   };
   const cajaVivo = (g) => { const c = el('div', 'viv-panel'); c.dataset.viv = g.id; VG[g.id] = g; jgDe(g); if (!VDET[g.id]) VDET[g.id] = { t: 0, d: null }; if (!VIVO[g.id]) VDET[g.id].mal = 0; pintarDetalle(c, g); lineasDeHoy(g); setTimeout(detallesVivo, 60); return c; };
   const repintarViv = (id) => { for (const q of document.querySelectorAll('.viv-panel')) if (q.dataset.viv === id && VG[id]) seguro(pintarDetalle, q, VG[id]); };
@@ -5545,12 +5573,11 @@
   // juego terminado: el marcador se pide una sola vez (los que están en curso los trae tocVivo)
   const traerFinal = (id) => {
     const D_ = VDET[id], r = refVivo(id);
-    if (!r || !D_ || D_.pide || VIVO[id] || (D_.mal || 0) > 2) return;
+    if (!r || !D_ || D_.pide || VIVO[id]) return;
     D_.pide = true;
-    leerMarcador(r).then((x) => {
-      x.t = Date.now(); x.fin = x.estado === 'post'; if (x.fin) { x.corto = x.susp ? 'Suspendido' : 'Final'; x.finT = 0; }
-      VIVO[id] = x;
-    }).catch(() => { D_.mal = (D_.mal || 0) + 1; }).then(() => { D_.pide = false; repintarViv(id); if (VIVO[id]) detallesVivo(); else setTimeout(detallesVivo, 3000); });
+    leerMarcador(r).then((x) => { anotarVivo(id, x); x.finT = 0; })
+      .catch(() => { D_.mal = (D_.mal || 0) + 1; return traerRespaldo().then(() => usarRespaldo(id)); })
+      .then(() => { D_.pide = false; repintarViv(id); if (VIVO[id]) detallesVivo(); else setTimeout(detallesVivo, Math.min(30, 3 * D_.mal) * 1000); });
   };
   const detallesVivo = () => {
     for (const c of document.querySelectorAll('.viv-panel')) {
@@ -5571,12 +5598,26 @@
       if (antes !== '' || ids) { if (fDia !== 'ayer' && !document.querySelector('#an-juegos .an-juego[open]')) seguro(pintarAnalisis); }
     }
     if (!activos.length) { seguro(pintarFranja); return; }
-    if (!ya && Date.now() - vivoUlt < (activos.length > 12 ? 40e3 : 14e3)) return;
+    // el que todavía no tiene marcador se pide cada 5 s las primeras veces
+    if (!ya && Date.now() - vivoUlt < (activos.some((g) => !VIVO[g.id] && (VMAL[g.id] || 0) < 5) ? 4e3 : activos.length > 12 ? 40e3 : 14e3)) return;
     vivoUlt = Date.now();
-    Promise.all(activos.map((g) => leerMarcador(refVivo(g.id)).then((x) => {
-      x.t = Date.now(); x.fin = x.estado === 'post'; if (x.fin) { x.corto = x.susp ? 'Suspendido' : 'Final'; x.finT = Date.now(); }
-      VIVO[g.id] = x;
-    }).catch(() => {}))).then(() => {
+    for (const g of activos) {
+      const id = g.id;
+      if (VPIDE.has(id)) continue;   // la anterior sigue en camino; se corta sola a los 8 s
+      VPIDE.add(id);
+      leerMarcador(refVivo(id)).then((x) => { VMAL[id] = 0; anotarVivo(id, x); }).catch(() => {
+        VMAL[id] = (VMAL[id] || 0) + 1; if (VDET[id]) VDET[id].mal = VMAL[id];
+        return traerRespaldo().then(() => usarRespaldo(id));
+      }).then(() => { VPIDE.delete(id); pintarVivos(); });
+    }
+  };
+  const VPIDE = new Set(), VMAL = {};
+  let pintaT = 0;
+  const pintarVivos = () => {   // cada marcador se pinta al llegar, sin esperar a los demás (juntos si llegan a la vez)
+    if (pintaT) return;
+    pintaT = setTimeout(() => {
+      pintaT = 0;
+      const xs = juegosEnCurso();
       seguro(pintarFranja);
       // si uno arrancó o terminó, cambian la lista de «En vivo» y su número
       const fm = xs.map((g) => `${g.id}${(VIVO[g.id] || {}).estado}`).join();
@@ -5585,7 +5626,7 @@
       if (fDia === 'vivo') { $('#an-nota').textContent = horaVivo(); for (const d of document.querySelectorAll('#an-juegos .an-juego')) seguro(pintarMas, d); }
       for (const c of document.querySelectorAll('.viv-panel')) { const g = JA.juegos.find((q) => q.id === c.dataset.viv); if (g && c.offsetParent) seguro(pintarDetalle, c, g); }
       detallesVivo();
-    });
+    }, 120);
   };
   // la página recuerda cuándo cargó: si vuelve de estar dormida más de 15 min, se recarga; si sigue abierta y hay cuotas nuevas, avisa
   const cargada = Date.now();
@@ -5619,7 +5660,11 @@
     }).catch(() => {});
   };
   const arrancarVivo = () => {
-    leerJSON('datos/vivo_enlaces.json').then((d) => { VE = d; tocVivo(true); }).catch(() => {});
+    const enlaces = (n) => (VE ? Promise.resolve(VE) : leerJSON('datos/vivo_enlaces.json')).then((d) => {
+      VE = d; tocVivo(true);
+      traerRespaldo().then(() => { if (juegosEnCurso().filter((g) => usarRespaldo(g.id)).length) pintarVivos(); });   // lo último publicado sale de una vez y el de ahora lo reemplaza
+    }).catch(() => { if (n < 5) setTimeout(enlaces, 4000, n + 1); });
+    enlaces(0);
     leerJSON('datos/tb_jugadores.json').then((d) => { TJ = d; for (const id of Object.keys(VG)) repintarViv(id); }).catch(() => {});
     setInterval(tocVivo, 5000);
     setInterval(revisarNuevo, 5 * 60e3);
@@ -5630,8 +5675,9 @@
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
     leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
-    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null), leer('datos/dinero.json').catch(() => null), leer('datos/alineaciones.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab, din, ali]) => {
+    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null), leer('datos/dinero.json').catch(() => null), leer('datos/alineaciones.json').catch(() => null), leer('datos/vivo_enlaces.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab, din, ali, ve]) => {
+      VE = ve;   // antes de pintar: si no, el juego abierto de primero salía sin «En vivo»
       ALI = ali;
       TAB = tab;
       DIN = din;

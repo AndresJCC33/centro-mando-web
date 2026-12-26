@@ -45,6 +45,9 @@ jobs:
       - name: Versión para el Apple Watch
         continue-on-error: true
         run: python herramientas/reloj.py
+      - name: Marcadores de respaldo (si ESPN no le responde al teléfono)
+        continue-on-error: true
+        run: python herramientas/marcadores.py && cp datos/marcadores.json /tmp/marc_nuevo.json
       - name: Publicar si cambió (si otra corrida publicó antes, se rehace sobre lo nuevo)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -67,6 +70,7 @@ jobs:
             [ -f /tmp/tbj_nuevo.json ] && cp /tmp/tbj_nuevo.json datos/tb_jugadores.json
             [ -f /tmp/form_nuevo.json ] && cp /tmp/form_nuevo.json datos/cache/formaciones.json
             [ -f /tmp/dors_nuevo.json ] && cp /tmp/dors_nuevo.json datos/cache/dorsales.json
+            [ -f /tmp/marc_nuevo.json ] && cp /tmp/marc_nuevo.json datos/marcadores.json
             python herramientas/dinero.py || true
             python herramientas/tb_rapido.py --marcas /tmp/marcas.json
             python herramientas/dias.py || true

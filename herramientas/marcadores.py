@@ -1,0 +1,93 @@
+"""Respaldo del marcador (26-dic, Andrés: «tiene rato buscando marcador»).
+
+El teléfono pide el marcador a ESPN (statsapi.mlb.com para la LVBP). Si esa consulta se cuelga o no pasa, la página y el reloj usan
+este archivo, que está en el mismo sitio que ellos: datos/marcadores.json {juegos: {"ruta/evento": {t: segundos, j: lo mínimo de la
+respuesta}}}. Lleva los juegos en curso y los terminados de los últimos dos días. Gratis; en cada corrida de tb_rapido.yml.
+"""
+import json
+import os
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+import reloj as R
+
+ARCHIVO = os.path.join(R.DATOS, "marcadores.json")
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
+MLB = "https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk="
+
+
+def bajar(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=10) as r:
+        return json.loads(r.read())
+
+
+def _de(x, *ks):
+    return {k: x[k] for k in ks if x.get(k) is not None}
+
+
+def minimo(k, j):
+    """Solo lo que leen app.js y el reloj, con la misma forma de la fuente. Lanza KeyError o IndexError si no viene completo."""
+    if k.startswith("mlb/"):
+        g = j["dates"][0]["games"][0]
+        q = g.get("linescore") or {}
+        ls = _de(q, "currentInning", "inningState", "isTopInning", "outs")
+        ls["innings"] = [{s: _de(i.get(s) or {}, "runs") for s in ("home", "away")} for i in q.get("innings") or []]
+        ls["teams"] = {s: _de((q.get("teams") or {}).get(s) or {}, "hits", "errors", "leftOnBase") for s in ("home", "away")}
+        return {"dates": [{"games": [{"status": _de(g["status"], "abstractGameState"), "teams": {s: _de(g["teams"][s], "score") for s in ("home", "away")}, "linescore": ls}]}]}
+    c = j["competitions"][0]
+    s = c.get("status") or j["status"]
+    est = {**_de(s, "period", "clock", "displayClock"), "type": {"state": s["type"]["state"], **_de(s["type"], "name", "completed")}}
+    cs = [{"id": x["id"], "homeAway": x["homeAway"], "score": x.get("score"), "linescores": [_de(i, "value") for i in x.get("linescores") or []]} for x in c["competitors"]]
+    if {x["homeAway"] for x in cs} != {"home", "away"}:
+        raise KeyError("competitors")
+    return {"competitions": [{"status": est, "competitors": cs}]}
+
+
+def fase(k, j):
+    if k.startswith("mlb/"):
+        return {"Final": "post", "Live": "in"}.get(j["dates"][0]["games"][0]["status"].get("abstractGameState"), "pre")
+    return j["competitions"][0]["status"]["type"]["state"]
+
+
+def actualizar(antes, inicios, ahora, abrir=bajar):
+    """antes: lo publicado; inicios: {enlace: hora de inicio en segundos}. Un final no se vuelve a pedir; si falla, queda lo que había."""
+    out = {k: v for k, v in antes.items() if k in inicios and ahora - inicios[k] < 50 * 3600}
+    pedir = [k for k, t in inicios.items() if 0 < ahora - t < 50 * 3600 and not (k in out and fase(k, out[k]["j"]) == "post")
+             and (ahora - t < 8 * 3600 or k not in out)]
+
+    def uno(k):
+        try:
+            return k, minimo(k, abrir(MLB + k[4:] if k.startswith("mlb/") else "{}{}/scoreboard/{}".format(ESPN, *k.rsplit("/", 1))))
+        except Exception as e:  # noqa: BLE001  la fuente falla de mil maneras; se cuenta y se sigue
+            return k, e
+    mal = 0
+    with ThreadPoolExecutor(8) as ex:
+        for k, j in ex.map(uno, pedir):
+            if isinstance(j, Exception):
+                mal += 1
+            elif fase(k, j) != "pre":
+                out[k] = {"t": int(ahora), "j": j}
+    return out, len(pedir), mal
+
+
+def main():
+    lee = lambda n: json.load(open(os.path.join(R.DATOS, n), encoding="utf-8"))
+    ini = {g["id"]: g["inicio"] for g in lee("juegos_analisis.json").get("juegos") or [] if not g.get("sin_hora")}
+    dias = os.path.join(R.DATOS, "dias")
+    for n in sorted(os.listdir(dias))[-3:]:
+        for i, f in (lee(os.path.join("dias", n)).get("juegos") or {}).items():
+            ini.setdefault(i, f["g"]["inicio"])
+    inicios = {e.lstrip("!"): R.datetime.fromisoformat(ini[i]).timestamp() for i, e in lee("vivo_enlaces.json")["juegos"].items() if i in ini}
+    try:
+        antes = lee("marcadores.json")["juegos"]
+    except (OSError, ValueError, KeyError):
+        antes = {}
+    out, n, mal = actualizar(antes, inicios, time.time())
+    with open(ARCHIVO, "w", encoding="utf-8") as f:
+        json.dump({"juegos": out}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"marcadores de respaldo: {len(out)} juegos ({n} pedidos, {mal} fallaron), {os.path.getsize(ARCHIVO) / 1024:.1f} KB")
+
+
+if __name__ == "__main__":
+    main()
