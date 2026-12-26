@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
+"evento": "3cbc4bf7f4501bec1088b15aa1fd19e7",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-29",
+"inicio": "2026-12-29T16:15-04:00",
+"partido": "Southampton vs West Ham United",
+"seleccion": "West Ham United",
+"clave": "West Ham United",
+"cuota": 160,
+"cuota_dec": 2.6,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.4043,
+"ventaja": 0.0512,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-26T12:39-04:00",
+"p_cierre": 0.4043,
+"clv": 0.0512,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "1464e5b2d666925ef7cf20fdc9540e0e|Bolton Wanderers",
 "evento": "1464e5b2d666925ef7cf20fdc9540e0e",
 "deporte_api": "soccer_efl_champ",
@@ -18,8 +42,81 @@
 "ventaja": 0.1201,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T11:02-04:00",
-"p_cierre": 0.1179,
-"clv": 0.1201,
+"p_cierre": 0.1272,
+"clv": 0.2084,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-26T12:39-04:00"
+},
+{
+"id": "d81204c5ccbb5c398f828485430bd212|Bristol City",
+"evento": "d81204c5ccbb5c398f828485430bd212",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-29",
+"inicio": "2026-12-29T15:45-04:00",
+"partido": "Bristol City vs Stoke City",
+"seleccion": "Bristol City",
+"clave": "Bristol City",
+"cuota": 220,
+"cuota_dec": 3.2,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.3271,
+"ventaja": 0.0468,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-26T12:39-04:00",
+"p_cierre": 0.3271,
+"clv": 0.0468,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "99af2e7079e930122d2be1d425da4bb7|Lincoln City",
+"evento": "99af2e7079e930122d2be1d425da4bb7",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-29",
+"inicio": "2026-12-29T15:45-04:00",
+"partido": "Burnley vs Lincoln City",
+"seleccion": "Lincoln City",
+"clave": "Lincoln City",
+"cuota": 260,
+"cuota_dec": 3.6,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.2882,
+"ventaja": 0.0375,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-26T12:39-04:00",
+"p_cierre": 0.2882,
+"clv": 0.0375,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "329f6584171248cf65e86ad42b7934fb|Charlton Athletic",
+"evento": "329f6584171248cf65e86ad42b7934fb",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-29",
+"inicio": "2026-12-29T15:45-04:00",
+"partido": "Norwich City vs Charlton Athletic",
+"seleccion": "Charlton Athletic",
+"clave": "Charlton Athletic",
+"cuota": 575,
+"cuota_dec": 6.75,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.1545,
+"ventaja": 0.0429,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-26T12:39-04:00",
+"p_cierre": 0.1545,
+"clv": 0.0429,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -47,7 +144,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T12:29-04:00"
+"foto_cierre": "2026-12-26T12:39-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -67,12 +164,12 @@
 "ventaja": 0.0498,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T04:05-04:00",
-"p_cierre": 0.3466,
-"clv": 0.0571,
+"p_cierre": 0.344,
+"clv": 0.0492,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T11:02-04:00"
+"foto_cierre": "2026-12-26T12:39-04:00"
 },
 {
 "id": "32a32463c9642d094b2b9904ac953a75|Draw",
@@ -97,7 +194,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T11:02-04:00"
+"foto_cierre": "2026-12-26T12:39-04:00"
 },
 {
 "id": "ea74062cacb8d0c5b9267b578f2c63db|Newcastle United",
@@ -117,12 +214,12 @@
 "ventaja": 0.0427,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T19:33-04:00",
-"p_cierre": 0.2554,
-"clv": 0.0216,
+"p_cierre": 0.2511,
+"clv": 0.0044,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T12:29-04:00"
+"foto_cierre": "2026-12-26T12:39-04:00"
 },
 {
 "id": "680ffa7384c1137e4ff2049506e55af2|Hull City",
@@ -142,12 +239,12 @@
 "ventaja": 0.0453,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T03:48-04:00",
-"p_cierre": 0.1707,
-"clv": 0.1097,
+"p_cierre": 0.1754,
+"clv": 0.1403,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T12:29-04:00"
+"foto_cierre": "2026-12-26T12:39-04:00"
 },
 {
 "id": "e2a2fa09d2bd02cdc67c863c701b4d39|Brighton and Hove Albion",
@@ -318,9 +415,9 @@
 "detectado": "2026-12-26T08:09-04:00",
 "p_cierre": 0.2785,
 "clv": 0.0306,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "2-0",
+"unidades": -1.0
 },
 {
 "id": "85a2379bc49135f2759709e55af0c4c6|Golden State Warriors",
