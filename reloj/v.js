@@ -53,4 +53,14 @@ if(o.st=='in')o.x+=' ('+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)
 D.addEventListener('visibilitychange',function(){if(!D.hidden){vivo();nuevo()}});['pageshow','focus','touchstart'].forEach(function(x){addEventListener(x,nuevo,{passive:true})});
 var y=(L('y')||'').split(' ');if(y[1]>0&&y[0]==location.pathname)setTimeout(function(){scrollTo(0,+y[1])},60);S('y','');
 var K=A(D,'.lg'),ab=(L('o')||'').split(',');K.forEach(function(d,i){d.k=(d.closest('section')||{}).className+i;if(ab.indexOf(d.k)>=0)d.open=true;d.addEventListener('toggle',function(){S('o',K.filter(function(x){return x.open}).map(function(x){return x.k}).join(','))})});cuenta();vivo();nuevo();
-setInterval(function(){tic++;nuevo();var p=D.getElementById('p4');if(tic%3==0||!Z||p&&p.checked)vivo()},2e4)})()
+// ficha de un juego que ya empezó: quién anotó, tarjetas y estadísticas (datos/detalle, 26-dic)
+var X=D.getElementById('dt'),XT=0;function N(p,t,c,x){var n=D.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;p.appendChild(n);return n}
+function deta(){if(!X||D.hidden||X.fin||Date.now()/1e3<+X.dataset.i||Date.now()-XT<12e4)return;XT=Date.now();
+pide('../../datos/detalle/'+X.dataset.d+'.json?'+Math.floor(XT/6e4)).then(function(o){var w=o.w,b=/^mlb/.test(X.dataset.d),k;X.textContent='';X.fin=o.fin;
+function caja(t){var s=N(X,'div','b');N(s,'h2','',t);return s}
+if(w.an.length){k=caja(b?'Carreras':/^soccer|^hockey/.test(X.dataset.d)?'Goles':'Anotaciones');w.an.forEach(function(a){var p=N(k,'p','g1 '+a[1]),n;N(p,'small','',a[0]);N(p,'i',a[1]);n=N(p,'span','',a[2]);if(a[3])N(n,'em','',a[3]);if(a[4]&&a[4][0]!=null)N(p,'b','',a[4][0]+'–'+a[4][1])})}
+if(w.jug.length){k=caja(b?'Lanzadores':'Los que más anotaron');w.jug.forEach(function(a){var p=N(k,'p','g1 '),n;if(a[2])N(p,'i',a[2]);n=N(p,'span','',b?a[1]:a[0]);N(n,'em','',b?a[0]:a[1])})}
+if(w.est.length){k=caja('Estadísticas');w.est.forEach(function(a){var e=N(k,'div','e1'),p=N(e,'p',''),x=parseFloat(a[1])||0,y=parseFloat(a[2])||0,q;N(p,'b','',a[1]);N(p,'span','',a[0]);N(p,'b','',a[2]);if(x+y>0){q=N(e,'div','');N(q,'u','').style.flex=x+' 1 0';N(q,'u','').style.flex=y+' 1 0'}})}
+if(w.tar.length){k=caja('Tarjetas');w.tar.forEach(function(a){var p=N(k,'p','g1 '+a[1]);N(p,'small','',a[0]);N(p,'i',a[2]);N(p,'span','',a[3])})}
+if(!o.fin&&X.firstChild){var d=new Date(o.t*1e3);N(X,'p','nt','Goles y estadísticas hasta las '+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2))}}).catch(function(){})}deta();D.addEventListener('visibilitychange',deta);
+setInterval(function(){tic++;nuevo();deta();var p=D.getElementById('p4');if(tic%3==0||!Z||p&&p.checked)vivo()},2e4)})()
