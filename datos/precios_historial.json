@@ -22,7 +22,8 @@
 "clv": 0.1232,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -46,7 +47,8 @@
 "clv": 0.0474,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -67,10 +69,11 @@
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
 "p_cierre": 0.2442,
-"clv": 0.0404,
+"clv": 0.0403,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
@@ -95,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T15:52-04:00"
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "da614c397d7e606863247ea98b998b13|Cardiff City",
@@ -116,10 +119,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T15:52-04:00",
 "p_cierre": 0.2523,
-"clv": 0.0345,
+"clv": 0.0344,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "1464e5b2d666925ef7cf20fdc9540e0e|Bolton Wanderers",
@@ -144,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T15:52-04:00"
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "d81204c5ccbb5c398f828485430bd212|Bristol City",
@@ -169,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T15:52-04:00"
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "99af2e7079e930122d2be1d425da4bb7|Lincoln City",
@@ -194,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T15:52-04:00"
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "329f6584171248cf65e86ad42b7934fb|Charlton Athletic",
@@ -219,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T15:52-04:00"
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Brighton and Hove Albion",
@@ -239,8 +243,33 @@
 "ventaja": 0.0305,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.386,
-"clv": 0.0305,
+"p_cierre": 0.3797,
+"clv": 0.0138,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-26T16:29-04:00"
+},
+{
+"id": "7b8e9fbe2e01f6d226912da50200056b|Draw",
+"evento": "7b8e9fbe2e01f6d226912da50200056b",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-29",
+"inicio": "2026-12-29T15:30-04:00",
+"partido": "Tottenham Hotspur vs Brighton and Hove Albion",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 265,
+"cuota_dec": 3.651,
+"casa": "Unibet (SE)",
+"p_justa": 0.285,
+"ventaja": 0.0404,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-26T16:29-04:00",
+"p_cierre": 0.285,
+"clv": 0.0404,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -263,12 +292,12 @@
 "ventaja": 0.0487,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T10:05-04:00",
-"p_cierre": 0.1155,
-"clv": -0.0185,
+"p_cierre": 0.11,
+"clv": -0.0652,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T15:52-04:00"
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -288,12 +317,12 @@
 "ventaja": 0.0498,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T04:05-04:00",
-"p_cierre": 0.3403,
-"clv": 0.0379,
+"p_cierre": 0.344,
+"clv": 0.0492,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T15:52-04:00"
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "32a32463c9642d094b2b9904ac953a75|Draw",
@@ -318,7 +347,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T15:52-04:00"
+"foto_cierre": "2026-12-26T16:29-04:00"
 },
 {
 "id": "ea74062cacb8d0c5b9267b578f2c63db|Newcastle United",
