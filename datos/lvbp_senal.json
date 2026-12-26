@@ -853,6 +853,61 @@
     }
    ],
    "generado": "2026-12-26T15:48-04:00"
+  },
+  "869879": {
+   "game_pk": "869879",
+   "local": "Aguilas del Zulia",
+   "visita": "Leones del Caracas",
+   "inicio": "2026-12-27T00:00:00Z",
+   "sp_local": "Ian Kahaloa",
+   "sp_visita": "Erick Leal",
+   "tb_t": "2026-12-26T18:30-04:00",
+   "tb_ml": [
+    1.833,
+    1.87
+   ],
+   "tb_tot": [
+    null,
+    null,
+    null
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.833,
+     "p_final": 0.5502426846059405,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.5324021752185454,
+     "ev": 0.008594840882688914,
+     "ev_mezcla": -0.024106812824406354,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Ian Kahaloa",
+     "abridor_visit": "Erick Leal",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 137 · MiLB/MLB 0)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 712 · MiLB/MLB 328)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.87,
+     "p_final": 0.4497573153940595,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.4675978247814547,
+     "ev": -0.15895382021310867,
+     "ev_mezcla": -0.12559206765867964,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Ian Kahaloa",
+     "abridor_visit": "Erick Leal",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 137 · MiLB/MLB 0)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 712 · MiLB/MLB 328)"
+    }
+   ],
+   "generado": "2026-12-26T18:36-04:00"
   }
  }
 }
