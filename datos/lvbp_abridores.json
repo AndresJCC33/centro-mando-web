@@ -1229,6 +1229,21 @@
      "u": 1.87
     }
    ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-26T14:16-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
   }
  },
  "869877": {
@@ -1237,7 +1252,7 @@
   "local": "Caribes de Anzoategui",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
-   "t": "2026-12-26T14:16-04:00",
+   "t": "2026-12-26T14:31-04:00",
    "ml": [
     1.769,
     null,
@@ -1258,7 +1273,7 @@
   "local": "Cardenales de Lara",
   "visita": "Tiburones de La Guaira",
   "tb_ultima": {
-   "t": "2026-12-26T14:16-04:00",
+   "t": "2026-12-26T14:31-04:00",
    "ml": [
     1.647,
     null,
@@ -1279,7 +1294,7 @@
   "local": "Aguilas del Zulia",
   "visita": "Leones del Caracas",
   "tb_ultima": {
-   "t": "2026-12-26T14:16-04:00",
+   "t": "2026-12-26T14:31-04:00",
    "ml": [
     1.833,
     null,
