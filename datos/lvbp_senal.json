@@ -764,6 +764,95 @@
     }
    ],
    "generado": "2026-12-22T17:40-04:00"
+  },
+  "869885": {
+   "game_pk": "869885",
+   "local": "Cardenales de Lara",
+   "visita": "Tiburones de La Guaira",
+   "inicio": "2026-12-26T22:00:00Z",
+   "sp_local": "Anderson Espinoza",
+   "sp_visita": "Chris Devenski",
+   "tb_t": "2026-12-26T15:47-04:00",
+   "tb_ml": [
+    1.647,
+    2.1
+   ],
+   "tb_tot": [
+    11.5,
+    1.87,
+    1.833
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.647,
+     "p_final": 0.528231930747781,
+     "p_mercado": 0.5604483586869495,
+     "p_mezcla": 0.5410188630896752,
+     "ev": -0.13000201005840473,
+     "ev_mezcla": -0.10894193249130496,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Anderson Espinoza",
+     "abridor_visit": "Chris Devenski",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 172 · MiLB/MLB 361)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 83 · MiLB/MLB 653)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.1,
+     "p_final": 0.47176806925221904,
+     "p_mercado": 0.43955164131305047,
+     "p_mezcla": 0.45898113691032477,
+     "ev": -0.009287054570339959,
+     "ev_mezcla": -0.036139612488317985,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Anderson Espinoza",
+     "abridor_visit": "Chris Devenski",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 172 · MiLB/MLB 361)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 83 · MiLB/MLB 653)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 11.5,
+     "cuota": 1.87,
+     "p_final": 0.4711860565092361,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.4734889178100837,
+     "ev": -0.11888207432772846,
+     "ev_mezcla": -0.11457572369514352,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.9031464860477498,
+     "abridor_local": "Anderson Espinoza",
+     "abridor_visit": "Chris Devenski",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 172 · MiLB/MLB 361)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 83 · MiLB/MLB 653)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 11.5,
+     "cuota": 1.833,
+     "p_final": 0.5288139434907638,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.5265110821899163,
+     "ev": -0.0306840415814299,
+     "ev_mezcla": -0.03490518634588352,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.9031464860477498,
+     "abridor_local": "Anderson Espinoza",
+     "abridor_visit": "Chris Devenski",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 172 · MiLB/MLB 361)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 83 · MiLB/MLB 653)"
+    }
+   ],
+   "generado": "2026-12-26T15:48-04:00"
   }
  }
 }
