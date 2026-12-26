@@ -2229,16 +2229,16 @@
     return L.join('\n').slice(0, 4500);
   };
   const preguntarIA = (g) => {
-    const s = el('div', 'ia'), i = el('input', 'ia-i'), b = el('a', 'ia-b', 'Preguntar'); i.type = 'text'; i.maxLength = 300; i.enterKeyHint = 'go'; i.autocomplete = 'off';
+    const s = el('div', 'ia'), i = el('input', 'ia-i'), b = el('a', 'ia-b'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6l6 6-6 6"/></svg>'; b.setAttribute('aria-label', 'Preguntar'); i.type = 'text'; i.maxLength = 300; i.enterKeyHint = 'go'; i.autocomplete = 'off';
     const van = enCurso(g), fin = !van && terminoG(g);
-    i.placeholder = fin ? '¿Por qué terminó así?' : van ? '¿Cómo va este juego?' : '¿Cómo ves este juego?'; i.setAttribute('aria-label', 'Pregunta para Claude sobre este juego');
+    i.placeholder = 'Pregúntale a Claude'; const base = fin ? '¿Por qué terminó así?' : van ? '¿Cómo va este juego?' : '¿Cómo ves este juego?'; i.setAttribute('aria-label', 'Pregunta para Claude sobre este juego');
     b.target = '_blank'; b.rel = 'noopener';
-    const arma = () => { const t = textoIA(g, i.value.trim() || i.placeholder); b.href = `https://claude.ai/new?q=${encodeURIComponent(t)}`; return t; };
+    const arma = () => { const t = textoIA(g, i.value.trim() || base); b.href = `https://claude.ai/new?q=${encodeURIComponent(t)}`; return t; };
     b.href = 'https://claude.ai/new';
     b.addEventListener('click', () => { try { navigator.clipboard.writeText(arma()).then(() => { av.hidden = false; }).catch(() => {}); } catch (e) { arma(); } });
     i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); b.click(); } });
     const f = el('div', 'ia-f'), av = el('p', 'nota', 'Pregunta copiada. Si Claude abre vacío, pégala.'); av.hidden = true;
-    f.append(i, b); s.append(el('h4', '', 'Pregúntale a Claude'), f, av);
+    f.append(i, b); s.append(f, av);
     return s;
   };
   const tarjetaAnalisis = (g) => {
