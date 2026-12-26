@@ -2197,6 +2197,50 @@
     b.pinta();
     return b;
   };
+  // 26-dic (Andrés: «con un botón, que yo le pregunte»): abre su Claude con la pregunta y los datos de este juego ya escritos. La página es
+  // pública y no puede guardar una clave, así que la conversación va en su cuenta. También se copia, por si la app no trae el texto puesto.
+  const textoIA = (g, pregunta) => {
+    const L = [], pon = (t, xs) => { const y = xs.filter(Boolean); if (y.length) L.push('', `${t}:`, ...y.map((x) => `- ${x}`)); };
+    const x = VIVO[g.id] && VIVO[g.id].estado !== 'pre' ? VIVO[g.id] : deHistorial(g.id), pr = (ps) => (ps.length === 3 ? `${g.local} ${pct0(ps[0])}, empate ${pct0(ps[1])}, ${g.visita} ${pct0(ps[2])}` : `${g.local} ${pct0(ps[0])}, ${g.visita} ${pct0(1 - ps[0])}`);
+    const hora = (t) => (t ? h12(String(t).slice(11, 16)) : '');
+    L.push(pregunta, '', `Juego: ${g.local} (local) contra ${g.visita} (visitante). ${g.liga}, ${String(g.inicio).slice(0, 10)}${g.sin_hora ? '' : `, ${hora(g.inicio)} hora de Caracas`}.`);
+    if (x) L.push(`Marcador ${x.fin ? 'final' : 'ahora'}: ${g.local} ${x.l}, ${g.visita} ${x.v}${x.fin ? '' : ` (${x.largo || x.corto})`}.`);
+    L.push('Los datos de abajo son de mi página. Antes de responder, busca en la web las noticias, bajas y alineaciones más recientes. Responde en español, corto. No inventes datos: si algo no lo sabes, dilo.' + (x && x.fin ? '' : ' Si lo mejor es no apostar, dilo también.'));
+    const ab = g.deporte === 'LVBP' && LA ? Object.values(LA).find((q) => q && q.sp_local && _nq(q.local) === _nq(g.local) && _nq(q.visita) === _nq(g.visita) && Math.abs(Date.parse(q.inicio) - Date.parse(g.inicio)) < 8 * 3600e3) : null;
+    if (ab) pon('Abridores', [`${ab.sp_local} (${g.local})`, `${ab.sp_visita} (${g.visita})`]);
+    pon('Probabilidad de ganar', [...(g.fuentes || []).map((f) => `${f.n === 'FINAL' ? 'Final de la página' : f.n}: ${pr(f.p)}`),
+      ...[['Kalshi', g.kalshi], ['Polymarket', g.poly]].map(([n, k]) => (k && k.p && k.p.every((v) => v != null) ? `${n}: ${pr(k.p)}` : ''))]);
+    if (g.tres && g.extras) pon('Goles', [g.extras.xg ? `Esperados: ${g.extras.xg[0]} – ${g.extras.xg[1]}` : '', g.extras.o25 != null ? `Más de 2.5: ${pct0(g.extras.o25)}` : '', g.extras.ambos != null ? `Ambos anotan: ${pct0(g.extras.ambos)}` : '']);
+    else if (g.marcador) pon('Marcador medio según el motor', [`${g.local} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.visita}`]);
+    pon('Picks que ya tengo en este juego', picksDe(g.id).map((p) => `${p.apuesta}${p.cuota ? ` a ${(+p.cuota).toFixed(2)}` : ''}`));
+    if (!x) pon(`Cuotas de TriunfoBet (donde apuesto), ${hora((g.tb || {}).act)}${((g.tb || {}).op || []).some((o) => o.ev != null && o.cmp === '=') ? `, con su valor contra ${g.tb.ref || 'el mercado'}` : ''}`, ((g.tb || {}).op || []).slice(0, 14).map((o) => `${selDK(o.apuesta)}: ${o.cuota.toFixed(2)}${o.ev != null && o.cmp === '=' ? ` (${F.pcts(o.ev)})` : ''}`));
+    const mk = mercadoDe(g.local, g.visita) || mercadoPin(g), dk = ((DKS || {}).juegos || {})[g.id];
+    pon('Mercado', [mk ? titularMercado(mk) : '', mk && mk.hcp != null ? `Hándicap ${g.local}: ${mk.hcp0 != null ? `${hcpTxt(mk.hcp0)} → ` : ''}${hcpTxt(mk.hcp)}` : '', mk && mk.tot != null ? `Total: ${mk.tot0 != null ? `${mk.tot0} → ` : ''}${mk.tot}` : '',
+      ...(dk ? ['ml', 'spread', 'total'].map((k) => { const f = paresDK(dk, k); return f ? `DraftKings, ${{ ml: 'ganador', spread: 'hándicap', total: 'total' }[k]}: ${f.map((q) => `${q[0]} ${q[1]} % del dinero y ${q[2]} % de los boletos`).join('; ')}` : ''; }) : [])]);
+    const jg = JGF[g.id] || jugadoresDe(g.local, g.visita);
+    for (const [k, n] of [['l', g.local], ['v', g.visita]]) {
+      const b = (((jg || {})[k] || {}).bajas || []).filter((q) => q.sev !== 'baja').slice(0, 6);
+      pon(`Bajas de ${n}`, b.length ? b.map((q) => `${q.nombre}${q.pos ? ` (${q.pos})` : ''}: ${q.estado}${q.impacto ? `, ${q.impacto}` : ''}`) : (g.bajas_graves || {})[k] || []);
+    }
+    const T = TAB && TAB.juegos && TAB.juegos[g.id];
+    pon('Tabla', T ? ['l', 'v'].map((k) => { const e = (TAB.equipos || {})[T[k]]; return e ? [`${e.eq}: ${e.rec}`, e.casa && `en casa ${e.casa}`, e.fuera && `fuera ${e.fuera}`, e.u10 && `últimos 10 ${e.u10}`].filter(Boolean).join(', ') : ''; }) : []);
+    const fo = (k) => ((g.forma || {})[k] || []).slice(0, 5).map((q) => `${q.r} ${q.m} ${q.casa ? 'vs' : 'en'} ${q.rival}`).join('; ');
+    pon('Últimos juegos', [['l', g.local], ['v', g.visita]].map(([k, n]) => (fo(k) ? `${n}: ${fo(k)}` : '')));
+    return L.join('\n').slice(0, 4500);
+  };
+  const preguntarIA = (g) => {
+    const s = el('div', 'ia'), i = el('input', 'ia-i'), b = el('a', 'ia-b', 'Preguntar'); i.type = 'text'; i.maxLength = 300; i.enterKeyHint = 'go'; i.autocomplete = 'off';
+    const van = enCurso(g), fin = !van && terminoG(g);
+    i.placeholder = fin ? '¿Por qué terminó así?' : van ? '¿Cómo va este juego?' : '¿Cómo ves este juego?'; i.setAttribute('aria-label', 'Pregunta para Claude sobre este juego');
+    b.target = '_blank'; b.rel = 'noopener';
+    const arma = () => { const t = textoIA(g, i.value.trim() || i.placeholder); b.href = `https://claude.ai/new?q=${encodeURIComponent(t)}`; return t; };
+    b.href = 'https://claude.ai/new';
+    b.addEventListener('click', () => { try { navigator.clipboard.writeText(arma()).then(() => { av.hidden = false; }).catch(() => {}); } catch (e) { arma(); } });
+    i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); b.click(); } });
+    const f = el('div', 'ia-f'), av = el('p', 'nota', 'Pregunta copiada. Si Claude abre vacío, pégala.'); av.hidden = true;
+    f.append(i, b); s.append(el('h4', '', 'Pregúntale a Claude'), f, av);
+    return s;
+  };
   const tarjetaAnalisis = (g) => {
     const a = el('article', 'an-card');
     const [bl, bv] = coloresBarra(g);
@@ -2364,11 +2408,12 @@
     if (m) ficha(F.pcts(m.ev), `Mejor valor: ${selDK(m.apuesta)} a ${m.cuota.toFixed(2)} en ${m.casa}`, null, m.ev >= 0.03 ? 'si' : m.ev > 0 ? 'casi' : 'no');
     resumen.append(fichas);
     const yaEsta = /^(Gana |Lo más probable es|Hándicap |Total |Mejor valor esperado|Apuesta con valor|Goles esperados|Marcador más probable)/;
-    const otras = (g.pocas || []).filter((l) => !yaEsta.test(l));
+    const deBaja = (l) => (String(l).match(/^Baja importante en [^:]+:/) || [])[0];
+    const otras = (g.pocas || []).filter((l, i, xs) => !yaEsta.test(l) && !(deBaja(l) && xs.slice(i + 1).some((q) => deBaja(q) === deBaja(l))));   // de cada equipo, la última
     if (otras.length) { const ul = el('ul', 'an-pocas'); for (const l of otras) ul.append(el('li', /^Baja/.test(l) ? 'baja' : '', l)); resumen.append(ul); }
     const conVivo = enCurso(g), conFin = !conVivo && terminoG(g);   // 26-dic (Andrés): al terminar no se borra, queda como «Final»
     if (conVivo || conFin) panel('viv', conFin ? 'Final' : 'En vivo', cajaVivo(g));
-    panel('res', 'Resumen', resumen, q, avisoAli(g), bloqueTB(g), ve, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), g.tres ? null : bloqueKalshi(g));
+    panel('res', 'Resumen', resumen, g.id && fDia !== 'ayer' ? preguntarIA(g) : null, q, avisoAli(g), bloqueTB(g), ve, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), g.tres ? null : bloqueKalshi(g));
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {

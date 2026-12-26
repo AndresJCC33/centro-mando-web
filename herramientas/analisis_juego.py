@@ -2196,6 +2196,7 @@ def frenar_por_bajas(juegos):
         for lado, bs in graves.items():
             if bs:
                 eq = g["local"] if lado == "l" else g["visita"]
+                g["pocas"] = [p for p in g["pocas"] if not str(p).startswith(f"Baja importante en {eq}:")]   # un juego empezado se arrastra: no repetir
                 g["pocas"].append(f"Baja importante en {eq}: " + "; ".join(f"{b['nombre']} ({b['estado'].lower()})" for b in bs[:2]) + ".")
         V = g.get("valor") or []
         for m in V:
