@@ -2,7 +2,7 @@
 
 La página lo pide directo desde el teléfono, gratis y sin créditos: ESPN para casi todo y statsapi.mlb.com para la LVBP. Aquí solo se
 escribe qué evento es cada juego: datos/vivo_enlaces.json {generado, juegos: {id: "ruta/evento"}}; con «!» delante, la fuente tiene al
-local y al visitante al revés. Lo llama reloj.py (tb_rapido.yml, cada ~15 min).
+local y al visitante al revés. Los terminados siguen dos días (26-dic): la página enseña los puntos de cada jugador al final. Lo llama reloj.py (tb_rapido.yml, cada ~15 min).
 """
 import json
 import os
@@ -15,7 +15,7 @@ def escribir(juegos, EN, ahora):
     EV = R.eventos(EN)
     out = {}
     for g in juegos:
-        if g.get("sin_hora") or not ahora - timedelta(hours=8) < R.ini(g) < ahora + timedelta(hours=40):
+        if g.get("sin_hora") or not ahora - timedelta(hours=50) < R.ini(g) < ahora + timedelta(hours=40):
             continue
         e = EV.get((g["local"], g["visita"], R.dia(g)))
         if e:

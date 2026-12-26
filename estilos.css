@@ -1592,3 +1592,11 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 /* la campana en las filas: dibujo bajo la hora; en «En vivo», el botón entero */
 .an-hora .an-camp { display: grid; place-items: center; width: 2.5rem; height: 2.3rem; min-height: 0; margin: 0.1rem 0 -0.5rem -0.35rem; padding: 0; border: 0; background: none; color: #7b828e; } .an-hora .an-camp svg { width: 1.2rem; height: 1.2rem; } .an-hora .an-camp.on { background: none; color: #ff6b2c; } .an-camp.pd { color: #f5b942; }
 .an-row > .an-camp { grid-column: 1 / -1; justify-content: center; margin-top: 0.35rem; min-height: 2.6rem; }
+
+/* 26-dic (Andrés): puntos de cada jugador, en vivo y al terminar */
+.viv-box { width: 100%; border-collapse: collapse; margin: 0.3rem 0 1rem; font-variant-numeric: tabular-nums; }
+.viv-box :is(th, td) { padding: 0.42rem 0.2rem; border: 0; border-top: 1px solid #1c1f25; text-align: center; vertical-align: top; font-size: 0.92rem; line-height: 1.15; }
+.viv-box th { border-top: 0; color: var(--tinta-suave); font: 600 0.78rem/1 var(--f); vertical-align: middle; } .viv-box :is(th, td):first-child { text-align: left; padding-left: 0; } .viv-box th:first-child { color: var(--tinta); font-size: 0.95rem; }
+.viv-box td.m { color: var(--tinta-suave); } .viv-box td.p { font-weight: 800; } .viv-box td small { display: block; margin-top: 0.12rem; font-size: 0.7rem; font-weight: 500; color: var(--tinta-suave); }
+.viv-box td.si { color: #4ade80; } .viv-box td.no { color: #f87171; }
+.viv-lj .v i { display: inline-block; height: auto; margin-left: 0.45rem; background: none; overflow: visible; font-style: normal; font-weight: 800; } .viv-lj .v i::before { content: none; } .viv-lj .v i.si { color: #4ade80; } .viv-lj .v i.no { color: #f87171; }
