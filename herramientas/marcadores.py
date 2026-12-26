@@ -6,6 +6,7 @@ respuesta}}}. Lleva los juegos en curso y los terminados de los últimos dos dí
 """
 import json
 import os
+import re
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -34,7 +35,7 @@ def minimo(k, j):
         ls = _de(q, "currentInning", "inningState", "isTopInning", "outs")
         ls["innings"] = [{s: _de(i.get(s) or {}, "runs") for s in ("home", "away")} for i in q.get("innings") or []]
         ls["teams"] = {s: _de((q.get("teams") or {}).get(s) or {}, "hits", "errors", "leftOnBase") for s in ("home", "away")}
-        return {"dates": [{"games": [{"status": _de(g["status"], "abstractGameState"), "teams": {s: _de(g["teams"][s], "score") for s in ("home", "away")}, "linescore": ls}]}]}
+        return {"dates": [{"games": [{"status": _de(g["status"], "abstractGameState", "detailedState"), "teams": {s: _de(g["teams"][s], "score") for s in ("home", "away")}, "linescore": ls}]}]}
     c = j["competitions"][0]
     s = c.get("status") or j["status"]
     est = {**_de(s, "period", "clock", "displayClock"), "type": {"state": s["type"]["state"], **_de(s["type"], "name", "completed")}}
@@ -50,10 +51,19 @@ def fase(k, j):
     return j["competitions"][0]["status"]["type"]["state"]
 
 
+def termino(k, j):
+    """Final de verdad. Uno suspendido o aplazado también llega como «post», pero puede seguir: se vuelve a pedir."""
+    if fase(k, j) != "post":
+        return False
+    if k.startswith("mlb/"):
+        return not re.search("postpon|suspend|cancel", j["dates"][0]["games"][0]["status"].get("detailedState") or "", re.I)
+    return j["competitions"][0]["status"]["type"].get("completed", True)
+
+
 def actualizar(antes, inicios, ahora, abrir=bajar):
     """antes: lo publicado; inicios: {enlace: hora de inicio en segundos}. Un final no se vuelve a pedir; si falla, queda lo que había."""
     out = {k: v for k, v in antes.items() if k in inicios and ahora - inicios[k] < 50 * 3600}
-    pedir = [k for k, t in inicios.items() if 0 < ahora - t < 50 * 3600 and not (k in out and fase(k, out[k]["j"]) == "post")
+    pedir = [k for k, t in inicios.items() if 0 < ahora - t < 50 * 3600 and not (k in out and termino(k, out[k]["j"]))
              and (ahora - t < 8 * 3600 or k not in out)]
 
     def uno(k):

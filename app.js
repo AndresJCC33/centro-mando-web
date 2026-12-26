@@ -5224,7 +5224,7 @@
     if (r.ruta === 'mlb') {
       const g = j.dates[0].games[0], q = g.linescore || {}, e = g.status.abstractGameState, t = q.teams || {};
       const n = q.currentInning, me = q.inningState === 'Middle' || q.inningState === 'End', alta = q.isTopInning;
-      const o = { estado: e === 'Final' ? 'post' : e === 'Live' ? 'in' : 'pre', l: +g.teams.home.score || 0, v: +g.teams.away.score || 0,
+      const o = { estado: e === 'Final' ? 'post' : e === 'Live' ? 'in' : 'pre', susp: e === 'Final' && /postpon|suspend|cancel/i.test(g.status.detailedState || ''), l: +g.teams.home.score || 0, v: +g.teams.away.score || 0,
         corto: n ? `${me ? 'Fin' : alta ? '▲' : '▼'} ${n}` : 'En juego', largo: n ? `${me ? 'Entre innings' : alta ? 'Alta' : 'Baja'} del ${n}.º` : 'En juego',
         ls: (q.innings || []).map((i) => [i.home.runs, i.away.runs]), sit: e === 'Live' && q.outs != null && !me ? `${q.outs} out${q.outs === 1 ? '' : 's'}` : '' };
       if (t.home) o.est = [['Hits', t.home.hits, t.away.hits], ['Errores', t.home.errors, t.away.errors], ['Dejados en base', t.home.leftOnBase, t.away.leftOnBase]];
@@ -5241,8 +5241,9 @@
   };
   let MV = null, mvT = 0, mvP = Promise.resolve();    // datos/marcadores.json
   const anotarVivo = (id, x, t) => {
+    const a = VIVO[id];
     x.t = t || Date.now(); x.fin = x.estado === 'post';
-    if (x.fin) { x.corto = x.susp ? 'Suspendido' : 'Final'; x.finT = x.t; }
+    if (x.fin) { x.corto = x.susp ? 'Suspendido' : 'Final'; x.finT = a && a.fin && !a.susp === !x.susp ? a.finT : x.t; }
     VIVO[id] = x;
   };
   const usarRespaldo = (id) => {   // solo si es más nuevo que lo que hay; uno en juego de hace más de 40 min ya no dice nada
@@ -5263,7 +5264,7 @@
   // cómo va una apuesta con el marcador de ahora: > 0 va ganando, < 0 va perdiendo
   const vaApuesta = (m, x) => {
     const d = x.l - x.v;
-    if (!m) return null;
+    if (!m || x.susp) return null;
     if (m.m === 'ml' || m.m === '1x2') return m.lado === 'l' ? d : m.lado === 'v' ? -d : d === 0 ? 1 : -1;
     if (m.m === 'hcp' && m.linea != null) return (d + m.linea) * (m.lado === 'l' ? 1 : -1);
     if (m.m === 'tot' && m.linea != null) return (x.l + x.v - m.linea) * (m.lado === 'o' ? 1 : -1);
@@ -5557,9 +5558,10 @@
       if (!x && (VDET[g.id] || {}).mal > 1) { const b = el('button', 'f-btn', 'Probar ahora'); b.type = 'button'; b.addEventListener('click', () => { VDET[g.id].mal = 0; mvT = 0; pintarDetalle(caja, g); tocVivo(true); detallesVivo(); }); caja.append(b); }
       return;
     }
-    if (x.fin) { const t = caja.closest('.an-card'), b = t && t.querySelector('.an-tab[data-k="viv"]'), w = b && [...b.querySelectorAll('*'), b].reverse().find((q) => [...q.childNodes].some((n) => n.nodeType === 3 && /En vivo/.test(n.nodeValue))); if (w) for (const n of w.childNodes) if (n.nodeType === 3) n.nodeValue = 'Final'; }
+    { const t = caja.closest('.an-card'), b = t && t.querySelector('.an-tab[data-k="viv"]'), w = b && [...b.querySelectorAll('*'), b].reverse().find((q) => [...q.childNodes].some((n) => n.nodeType === 3 && /^\s*(En vivo|Final|Suspendido)\s*$/.test(n.nodeValue))); if (w) for (const n of w.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) n.nodeValue = x.fin ? x.corto : 'En vivo'; }
+    const cerro = x.fin && !x.susp;
     const s0 = el('section', 'an-bloque viv-b');
-    const cab = el('div', 'viv-cab'); cab.append(el('i', 'viv-punto' + (x.fin ? ' no' : '')), el('b', '', x.fin ? 'Final' : x.largo));
+    const cab = el('div', 'viv-cab'); cab.append(el('i', 'viv-punto' + (x.fin ? ' no' : '')), el('b', '', x.fin ? x.corto : x.largo));
     const sit = x.down && !x.fin ? `${x.down[0]}.º y ${x.down[1]}${x.bal ? ` · balón de ${nomCorto(g, x.bal === 'l' ? g.local : g.visita)}` : ''}${x.roja ? ' · zona roja' : ''}` : x.sit || '';
     if (sit) cab.append(el('span', '', sit));
     s0.append(cab);
@@ -5605,10 +5607,10 @@
       bEst(); bLinea('Tarjetas', d.tar); bLinea('Cambios', d.cam, true);
       const D_ = VDET[g.id] || {};
       if (!D_.d) caja.append(el('p', 'nota', D_.malD ? 'Goles y estadísticas: la fuente no responde. Se sigue intentando solo.' : 'Cargando goles y estadísticas…'));
-      else if (x.fin && r.dep === 'soccer' && x.l + x.v > (d.an || []).length) caja.append(el('p', 'nota', 'ESPN no publicó todos los goleadores de este juego.'));
+      else if (cerro && r.dep === 'soccer' && x.l + x.v > (d.an || []).length) caja.append(el('p', 'nota', 'ESPN no publicó todos los goleadores de este juego.'));
     }
-    const lj = lineasVivo(g, d.lleva, x.fin, d.nom, d.eqJ); if (lj) caja.append(lj);
-    const tj = r.dep === 'basketball' ? tablaJug(g, d.box, x.fin, d.nom) : null; if (tj) caja.append(tj);
+    const lj = lineasVivo(g, d.lleva, cerro, d.nom, d.eqJ); if (lj) caja.append(lj);
+    const tj = r.dep === 'basketball' ? tablaJug(g, d.box, cerro, d.nom) : null; if (tj) caja.append(tj);
     if (!antes) { bLinea('Anotaciones', d.an); bEst(); }
     const J = d.jug || {};
     if (!tj && ((J.l || []).length || (J.v || []).length)) {
@@ -5621,7 +5623,7 @@
       }
       caja.append(s);
     }
-    caja.append(el('p', 'nota', x.fin ? 'Terminó.' : x.resp || Date.now() - x.t > 90e3 ? `Marcador de las ${x.resp || hhmm(new Date(x.t).toISOString())}. Se sigue intentando.` : `Se actualiza solo · ${new Date(x.t).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: 'America/Caracas' }).replace(AMPM, '\u00a0$1m')}`));
+    caja.append(el('p', 'nota', cerro ? 'Terminó.' : x.susp ? 'No terminó. Si sigue, se actualiza solo.' : x.resp || Date.now() - x.t > 90e3 ? `Marcador de las ${x.resp || hhmm(new Date(x.t).toISOString())}. Se sigue intentando.` : `Se actualiza solo · ${new Date(x.t).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: 'America/Caracas' }).replace(AMPM, '\u00a0$1m')}`));
   };
   const cajaVivo = (g) => { const c = el('div', 'viv-panel'); c.dataset.viv = g.id; VG[g.id] = g; jgDe(g); if (!VDET[g.id]) VDET[g.id] = { t: 0, d: null }; if (!VIVO[g.id]) VDET[g.id].mal = 0; pintarDetalle(c, g); lineasDeHoy(g); setTimeout(detallesVivo, 60); return c; };
   const repintarViv = (id) => { for (const q of document.querySelectorAll('.viv-panel')) if (q.dataset.viv === id && VG[id]) seguro(pintarDetalle, q, VG[id]); };
@@ -5652,14 +5654,17 @@
       if (!r || !D_ || !c.offsetParent || !x || x.estado === 'pre' || D_.fin || Date.now() - D_.t < 28e3) continue;
       D_.t = Date.now();
 const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
-      leerDetalle(r, !!x.fin, (d) => { if (!D_.d) llega(d); }).then((d) => { D_.fin = !!x.fin; llega(d); })
+      leerDetalle(r, x.fin && !x.susp, (d) => { if (!D_.d) llega(d); }).then((d) => { D_.fin = x.fin && !x.susp; llega(d); })
         .catch(() => { D_.malD = (D_.malD || 0) + 1; D_.t = Date.now() - 28e3 + Math.min(27, 4 * D_.malD) * 1000; repintarViv(id); setTimeout(detallesVivo, Math.min(28, 4 * D_.malD + 1) * 1000); });
     }
   };
   let vivoAnt = '', vivoUlt = 0;
   const tocVivo = (ya) => {
     if (document.hidden || !JA || !VE) return;
-    const xs = juegosEnCurso(), activos = xs.filter((g) => !(VIVO[g.id] && VIVO[g.id].fin));
+    const xs = juegosEnCurso(), activos = JA.juegos.filter((g) => {   // un suspendido puede seguir (Rotherham–Rochdale, 26-dic): se mira cada 2 min
+      const v = VIVO[g.id];
+      return v && v.susp ? !finalAH(g) && Date.now() - new Date(g.inicio) < 6 * 3600e3 && Date.now() - v.t > 12e4 : enCurso(g) && !(v && v.fin);
+    });
     const ids = xs.map((g) => g.id).join();
     if (ids !== vivoAnt) {   // empezó o terminó alguno con la página abierta: pasa solo a «En juego»
       const antes = vivoAnt; vivoAnt = ids;

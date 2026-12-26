@@ -22,6 +22,16 @@ class Marcadores(unittest.TestCase):
         b, _, _ = M.actualizar(a, {K: 0}, 2 * H, lambda u: espn("post", 2))
         self.assertEqual(M.actualizar(b, {K: 0}, 3 * H, lambda u: self.fail("un final no se vuelve a pedir"))[0], b)
 
+    def test_un_suspendido_puede_seguir(self):
+        s = espn("post")
+        s["competitions"][0]["status"]["type"]["completed"] = False
+        a, _, _ = M.actualizar({}, {K: 0}, H, lambda u: s)
+        self.assertFalse(M.termino(K, a[K]["j"]))
+        b, n, _ = M.actualizar(a, {K: 0}, 2 * H, lambda u: espn("post", 2, 2))
+        self.assertEqual((n, M.termino(K, b[K]["j"])), (1, True))
+        m = lambda d: {"dates": [{"games": [{"status": {"abstractGameState": "Final", "detailedState": d}}]}]}  # noqa: E731
+        self.assertEqual([M.termino("mlb/1", m(d)) for d in ("Final", "Postponed", "Suspended: Rain")], [True, False, False])
+
     def test_un_fallo_no_borra(self):
         a, _, _ = M.actualizar({}, {K: 0}, H, lambda u: espn("in"))
 

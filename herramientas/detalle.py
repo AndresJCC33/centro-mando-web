@@ -137,7 +137,7 @@ def actualizar(marc, inv, d=DIR, ahora=None, abrir=M.bajar):
 
     def uno(k):
         r = os.path.join(d, archivo(k))
-        fin = M.fase(k, marc[k]["j"]) == "post"
+        fin = M.termino(k, marc[k]["j"])
         try:
             with open(r, encoding="utf-8") as f:
                 if json.load(f).get("fin"):
