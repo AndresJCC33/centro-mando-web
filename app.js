@@ -1466,17 +1466,38 @@
   const selDK = (t) => String(t).replace(/^Over /, 'Más de ').replace(/^Under /, 'Menos de ');
   // 24-dic (Andrés): arriba de Mercado, un recomendado según los boletos, el dinero y el movimiento de la línea (dinero.py)
   const recBD = (r) => (r && r.g + r.p ? `${r.g}-${r.p}` : '');
+  // 26-dic (Andrés: «no entiendo mucho»): lo que dice el mercado, en tres frases. Igual que en el reloj (reloj_juego.py, claro)
+  const bloqueClaro = (g, j) => {
+    const d = DKS && DKS.juegos ? DKS.juegos[g.id] : null, r = (DIN && DIN.rec ? DIN.rec[g.id] : null) || {}, F = [];
+    const pc = (x) => `${Math.round(x * 100)} %`, nom = { l: g.local, v: g.visita, e: 'el empate' };
+    if (j && j.p) {
+      const k = j.hacia, a = k && (j.p0 || {})[k], b = k && j.p[k];
+      if (k && j.dp >= 0.015 && a != null && b != null) F.push(['Cuota', ['Se movió hacia ', nom[k], `: abrió en ${pc(a)} y va en ${pc(b)}.`]]);
+      else F.push(['Cuota', [j.p0 || j.apertura_propia ? 'Casi no se ha movido desde que abrió.' : 'No hay apertura para comparar.']]);
+    }
+    if (d && d.mercados && Object.keys(d.mercados).length) {
+      let t = null;
+      for (const k of ['ml', 'spread']) {
+        const fs = d.mercados[k] || [];
+        if (t || fs.length < 2 || fs.some((f) => f[2] >= 97 || f[3] >= 97)) continue;
+        const x = fs.reduce((a, b) => (b[2] > a[2] ? b : a)), q = selDK(x[0]);
+        t = x[2] < 55 && x[3] >= 45 && x[3] <= 55 ? ['Muy repartido entre los dos.']
+          : x[3] >= 50 ? ['La mayoría va con ', q, `: ${x[2]} % del dinero y ${x[3]} % de los boletos.`]
+            : ['Hay más dinero con ', q, ` (${x[2]} %), pero solo ${x[3]} % de los boletos: ahí apuestan más fuerte.`];
+      }
+      F.push(['Público', t || ['Todavía hay muy pocas apuestas.']]);
+      F.push(['Señal', r.si ? ['Sí, hacia ', r.si[0].apuesta, ' (en prueba).'] : !t ? ['Todavía no se puede leer.'] : r.no ? [`No. El dinero va con ${r.no.apuesta}, pero la línea no lo sigue.`] : ['Ninguna en este juego.']]);
+    }
+    if (!F.length) return null;
+    const s = el('section', 'an-bloque mer-claro'); s.append(el('h4', '', 'En pocas palabras'));
+    for (const [n, x] of F) { const p = el('p'); p.append(el('small', '', n)); x.forEach((t, i) => p.append(i === 1 ? el('b', '', t) : document.createTextNode(t))); s.append(p); }
+    return s;
+  };
   const bloqueRecDinero = (g) => {
     const d = DKS && DKS.juegos ? DKS.juegos[g.id] : null, r = DIN && DIN.rec ? DIN.rec[g.id] : null;
     if (!DIN || (!d && !r)) return null;
     const s = el('section', 'din-rec' + (r && r.si ? '' : ' no'));
-    if (!r || !r.si) {
-      s.append(el('b', 'din-t', 'Sin recomendado por el dinero'));
-      const n = r && r.no;
-      s.append(el('p', 'din-d', !n ? 'Ningún lado junta la mayoría del dinero con pocos boletos.'
-        : `El dinero va con ${n.apuesta} (${n.din} %, con ${n.bol} % de los boletos), pero la línea ${n.por === 'contra' ? `se movió en contra (${n.de} → ${n.a})` : 'no se ha movido hacia ese lado'}.`));
-      return s;
-    }
+    if (!r || !r.si) return null;   // sin recomendado, lo dice «En pocas palabras»
     s.append(el('span', 'din-n', r.si.length > 1 ? 'Recomendados por el dinero' : 'Recomendado por el dinero'));
     for (const x of r.si) {
       const b = el('div', 'din-x');
@@ -2294,7 +2315,7 @@
       smk = el('section', 'an-bloque mk-sec');
       smk.append(el('h4', '', '¿A dónde va el mercado?'), bloqueMercado(mk, g));
     }
-    panel('mer', 'Mercado', bloqueRecDinero(g), smk, bloqueDinero(g), bloqueOtrosMercados(g));   // 21-dic: primero la gráfica de siempre
+    panel('mer', 'Mercado', bloqueRecDinero(g), bloqueClaro(g, mercadoDe(g.local, g.visita)), smk, bloqueDinero(g), bloqueOtrosMercados(g));   // 21-dic: primero la gráfica de siempre
     // jugadores: bajas y líneas por jugador
     const jx = jugadoresDe(g.local, g.visita);
     const jb = jx ? bloqueBajas(jx) : null, ja = jx ? bloqueJugadores(jx, g.deporte, g.id) : null;

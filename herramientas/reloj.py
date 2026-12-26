@@ -338,12 +338,26 @@ def se_dio(meta, res, prorroga=False):
     return None if d == 0 else d > 0
 
 
+GRANDES = ["Champions League", "Inglaterra · Premier League", "España · LaLiga", "Italia · Serie A", "Alemania · Bundesliga", "Francia · Ligue 1",
+           "Europa League", "Conference League", "España · Copa del Rey", "Inglaterra · FA Cup", "Inglaterra · EFL Cup", "Italia · Coppa Italia",
+           "Italia · Supercoppa", "Alemania · DFB-Pokal", "Francia · Coupe de France", "Portugal · Primeira Liga", "Países Bajos · Eredivisie",
+           "Inglaterra · Championship", "España · LaLiga 2", "Italia · Serie B", "Alemania · 2. Bundesliga", "Francia · Ligue 2"]
+
+
+def peso(k, liga):
+    """Orden de las ligas dentro de un deporte: en fútbol, primero las grandes."""
+    return GRANDES.index(liga) if k == "Fútbol" and liga in GRANDES else len(GRANDES)
+
+
 def bloque(k, liga, tarjetas, LG, muchos, solo=False):
     """Una liga. En «Todas» lleva su nombre (o, si el día viene cargado, es un botón que la filtra); al filtrar sobra, salvo en fútbol."""
     varias = k == "Fútbol"
     n = escape(liga.split(" · ")[-1] if varias else liga)
+    pais = f'<i>{escape(liga.split(" · ")[0])}</i>' if " · " in liga and liga not in GRANDES else ""   # «Pro League» sola no dice de dónde es
+    if muchos and varias:   # 26-dic (Andrés): en fútbol cada liga se abre tocándola, en «Todas» y al filtrar; sin bajar por las demás
+        return f'<details class="bl lg" data-l="{CL(k)}"><summary class="ir">{icono(k, LG, liga)}<span>{n}{pais}</span><small>{len(tarjetas)}</small></summary>{"".join(tarjetas)}</details>'
     if muchos:
-        cab = f'<label class="ir" for="f-{CL(k)}" data-l="">{icono(k, LG, liga)}<span>{n}</span><small>{len(tarjetas)}</small></label>' + (f'<h3 class="so" data-l="{CL(k)}">{icono(k, LG, liga)}{n}</h3>' if varias else "")
+        cab = f'<label class="ir" for="f-{CL(k)}" data-l="">{icono(k, LG, liga)}<span>{n}</span><small>{len(tarjetas)}</small></label>'
     else:
         cab = "" if solo else f'<h3{"" if varias else " data-l=" + chr(34) * 2}>{icono(k, LG, liga)}{n}</h3>'
     return f'<div class="bl{" gr" if muchos else ""}" data-l="{CL(k)}">{cab}{"".join(tarjetas)}</div>'
@@ -381,9 +395,9 @@ def por_liga(js, LG, haz, muchos=None):
     """Agrupa por deporte y liga y arma los bloques."""
     ligas = {}
     for g in js:
-        ligas.setdefault((orden(g["deporte"]), g["liga"], g["deporte"]), []).append(haz(g))
+        ligas.setdefault((orden(g["deporte"]), peso(g["deporte"], g["liga"]), g["liga"], g["deporte"]), []).append(haz(g))
     muchos = len(js) > ABIERTAS if muchos is None else muchos
-    return "".join(bloque(k[2], k[1], t, LG, muchos) for k, t in sorted(ligas.items()))
+    return "".join(bloque(k[3], k[2], t, LG, muchos) for k, t in sorted(ligas.items()))
 
 
 def orden(k):
@@ -483,6 +497,7 @@ section{display:none;padding:0 5px}
 h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;margin:9px 5px 0}h3 .ic{width:20px;height:20px;padding:0}
 .n{color:#a3a9b4;font-size:12px;padding:12px 6px 2px}
 .ir{display:flex;align-items:center;gap:8px;min-height:40px;background:#1b1f27;border-radius:12px;padding:5px 10px;margin-top:6px;font-weight:700}.ir span{flex:1;min-width:0}.ir small{font-size:12px}
+.lg>summary{list-style:none;cursor:pointer}.lg>summary::-webkit-details-marker{display:none}.lg>summary:after{content:"";width:7px;height:7px;border:solid #a3a9b4;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 2px}.lg[open]>summary:after{transform:rotate(225deg);margin-top:4px}.lg[open]>summary{background:#33251d}.lg summary i{display:block;font-style:normal;font-weight:500;font-size:11.5px;line-height:1.1;color:#a3a9b4}
 .so,.gr>.j{display:none}
 .k{display:block;padding:7px 10px 8px;border-radius:14px;background:linear-gradient(120deg,#12803a,#0a3a1c);margin-top:7px;overflow:hidden}.k.o{background:linear-gradient(120deg,#b07a10,#3a2804)}.k.p{background:linear-gradient(120deg,#8f1d1d,#3a0d0d)}
 .kp{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#e8ece9;border-top:1px solid rgba(255,255,255,.18);margin-top:5px;padding-top:5px}.kt{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#e8ece9}.kt span{white-space:nowrap}
@@ -562,7 +577,8 @@ var K=Object.keys(E),H=innerHeight,W={};K.forEach(function(e){W[e]=(U[e]||0)-(E[
 K.sort(function(x,y){return W[x]-W[y]}).slice(0,tic?24:90).forEach(function(e){U[e]=Date.now();var b=e.slice(0,4)=='mlb/';fetch(b?M+e.slice(4):B+e).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var o=b?mlb(j):espn(j,e);E[e].forEach(function(n){n.ya=1;pinta(n,o)});cuenta();
 var h=Z&&Z.querySelector('.vh'),d=new Date();if(h)h.textContent=D.querySelector('.vn').textContent?'Marcador de las '+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2):''}).catch(function(){})})}
 D.addEventListener('visibilitychange',function(){if(!D.hidden){vivo();nuevo()}});['pageshow','focus','touchstart'].forEach(function(x){addEventListener(x,nuevo,{passive:true})});
-var y=(L('y')||'').split(' ');if(y[1]>0&&y[0]==location.pathname)setTimeout(function(){scrollTo(0,+y[1])},60);S('y','');cuenta();vivo();nuevo();
+var y=(L('y')||'').split(' ');if(y[1]>0&&y[0]==location.pathname)setTimeout(function(){scrollTo(0,+y[1])},60);S('y','');
+var K=A(D,'.lg'),ab=(L('o')||'').split(',');K.forEach(function(d,i){d.k=(d.closest('section')||{}).className+i;if(ab.indexOf(d.k)>=0)d.open=true;d.addEventListener('toggle',function(){S('o',K.filter(function(x){return x.open}).map(function(x){return x.k}).join(','))})});cuenta();vivo();nuevo();
 setInterval(function(){tic++;nuevo();var p=D.getElementById('p4');if(tic%3==0||!Z||p&&p.checked)vivo()},2e4)})()"""
 
 

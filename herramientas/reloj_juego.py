@@ -547,29 +547,46 @@ class Ficha:
             h = "".join(f'<div class="pk dd"><small>Por el dinero</small><b>{self.ap(x["apuesta"])}</b><p>{x["din"]} % del dinero con {x["bol"]} % de los boletos. La línea pasó de {esc(str(x["de"]))} a {esc(str(x["a"]))}.</p></div>' for x in r["si"])
             v = ((self.DIN.get("resumen") or {}).get("vivo") or {}).get("todo") or {}
             return h + nota("En prueba" + (f': {v["g"]}-{v["p"]} ({R._u(v["u"])} u) desde el 24‑dic' if v.get("g", 0) + v.get("p", 0) else ", se cuenta desde el 24‑dic") + ".")
-        n = r.get("no")
-        t = "Ningún lado junta la mayoría del dinero con pocos boletos." if not n else \
-            f'El dinero va con {self.ap(n["apuesta"])} ({n["din"]} %, con {n["bol"]} % de los boletos), pero la línea ' + (f'se movió en contra ({esc(str(n["de"]))} → {esc(str(n["a"]))}).' if n.get("por") == "contra" else "no se ha movido hacia ese lado.")
-        return f'<div class="ca"><b>Sin recomendado por el dinero</b><p>{t}</p></div>'
+        return ""
+
+    def reparto(self):
+        """(texto del público, ¿ya se puede leer?) con el mercado de ganador o, si aún está casi vacío, el de hándicap."""
+        d = self.f.get("dk") or {}
+        for k in ("ml", "spread"):
+            F = [x for x in (d.get("mercados") or {}).get(k) or [] if len(x) > 3]
+            if len(F) < 2 or any(v >= 97 for x in F for v in (x[2], x[3])):
+                continue
+            x = max(F, key=lambda y: y[2])
+            q, a, b = f"<b>{self.sel_dk(d, x[0])}</b>", x[2], x[3]
+            if a < 55 and 45 <= b <= 55:
+                return "Muy repartido entre los dos.", True
+            if b >= 50:
+                return f"La mayoría va con {q}: {a} % del dinero y {b} % de los boletos.", True
+            return f"Hay más dinero con {q} ({a} %), pero solo {b} % de los boletos: ahí apuestan más fuerte.", True
+        return ("Todavía hay muy pocas apuestas.", False) if d.get("mercados") else ("", False)
+
+    def claro(self):
+        """26-dic (Andrés: «no entiendo mucho»): lo que dice el mercado, en tres frases."""
+        j, r, f = self.f.get("mk") or {}, self.f.get("din") or {}, []
+        nom, P, P0 = {"l": self.L, "v": self.V, "e": "Empate"}, j.get("p") or {}, j.get("p0") or {}
+        k = j.get("hacia")
+        if k and (j.get("dp") or 0) >= .015 and P.get(k) is not None and P0.get(k) is not None:
+            f.append(("Cuota", f"Se movió hacia <b>{esc(nom[k])}</b>: abrió en {pc(P0[k])} y va en {pc(P[k])}."))
+        elif P:
+            f.append(("Cuota", "Casi no se ha movido desde que abrió." if P0 or j.get("apertura_propia") else "No hay apertura para comparar."))
+        t, ya = self.reparto()
+        if t:
+            f.append(("Público", t))
+            n = r.get("no")
+            f.append(("Señal", f'Sí, hacia <b>{self.ap(r["si"][0]["apuesta"])}</b> (en prueba).' if r.get("si") else "Todavía no se puede leer." if not ya else
+                      f'No. El dinero va con {self.ap(n["apuesta"])}, pero la línea no lo sigue.' if n else "Ninguna en este juego."))
+        return sec("En pocas palabras", "".join(f'<p class="ep"><small>{a}</small>{b}</p>' for a, b in f))
 
     def movimiento(self):
         j = self.f.get("mk")
         if not j:
             return ""
         nom = {"l": self.L, "v": self.V, "e": "Empate"}
-        ap = j.get("apertura_propia")
-        dp = j.get("dp") or 0
-        if j.get("hacia") and dp >= .015:
-            t = f'Se fue con {esc(nom[j["hacia"]])} (+{round(dp * 100)} pts)'
-        elif j.get("hacia") and j.get("dhcp"):
-            t = f'Se fue con {esc(nom[j["hacia"]])}'
-        else:
-            t = "Mercado quieto" if j.get("p0") or ap else "Sin apertura fiable"
-        s = j.get("serie") or []
-        gr = ""
-        if len(s) >= 3 and max(s) > min(s):
-            lo, r = min(s), max(max(s) - min(s), .02)
-            gr = f'<svg class="se" viewBox="0 0 160 40" aria-hidden="true"><polyline points="{" ".join(f"{i / (len(s) - 1) * 156 + 2:.0f},{36 - (v - lo) / r * 32:.0f}" for i, v in enumerate(s))}" fill="none" stroke="#ff6b2c" stroke-width="2"/></svg>' + nota(f"Desde que se mide: {esc(self.L)}, de {pc(s[0])} a {pc(s[-1])}")
         filas = []
         fl = lambda a, b: "→" if a is None or b is None else "↑" if b - a >= .015 else "↓" if b - a <= -.015 else "="
         P, P0 = j.get("p") or {}, j.get("p0") or {}
@@ -587,14 +604,17 @@ class Ficha:
         nt = nota("Cambió el favorito desde la apertura.") if j.get("volteo") else ""
         if j.get("reciente") and j.get("d3h"):
             nt += nota(f'En 3 horas se movió {round(abs(j["d3h"]) * 100)} pts hacia {esc(self.L if j["d3h"] > 0 else self.V)}.')
-        return sec("¿A dónde va el mercado?", f'<p class="ti">{t}</p>', gr, tabla(["", "Abrió", "Ahora"], filas), nt, nota("Líneas de " + esc(str(j.get("casa") or "DraftKings").replace("Draft Kings", "DraftKings"))))
+        return sec("Cuotas: antes y ahora", tabla(["", "Abrió", "Ahora"], filas), nt, nota("El % es la probabilidad de ganar que da la cuota. Líneas de " + esc(str(j.get("casa") or "DraftKings").replace("Draft Kings", "DraftKings"))))
 
     def dinero(self):
         d = self.f.get("dk") or {}
-        h = ""
+        h, pocas = "", []
         for k, n in (("ml", "Ganador"), ("spread", "Hándicap"), ("total", "Total")):
             F = (d.get("mercados") or {}).get(k) or []
             if len(F) < 2:
+                continue
+            if any(v >= 97 for x in F for v in x[2:4]):   # casi todo de un lado: aún no hay volumen, la barra confunde
+                pocas.append(n.lower())
                 continue
             if k == "total" and str(F[0][0]).startswith("Under") or k != "total" and self.lado_dk(d, F[0][0]) == "v":
                 F = [F[1], F[0], *F[2:]]
@@ -602,7 +622,9 @@ class Ficha:
             a, b = F[:2]
             h += (f'<div class="dk"><h3>{n}</h3><p class="c2"><span>{self.sel_dk(d, a[0])}</span><span>{self.sel_dk(d, b[0])}</span></p>'
                   + "".join(f'<div class="fq lad"><small>{t}</small>{pila([(a[i] / 100, c[0], str(a[i]) + " %"), (b[i] / 100, c[1], str(b[i]) + " %")], minimo=.23)}</div>' for t, i in (("Dinero", 2), ("Boletos", 3))) + "</div>")
-        return sec("¿Dónde está el dinero?", h, nota("DraftKings") if h else "")
+        if pocas and h:
+            h += nota(f"Pocas apuestas todavía en {' y '.join(pocas)}.")
+        return sec("Qué apuesta la gente", h, nota("Boletos: cuántas apuestas. Dinero: cuánta plata. En DraftKings.") if h else "")
 
     def otros(self):
         m, h = self.g.get("mk_extra") or {}, ""
@@ -617,7 +639,7 @@ class Ficha:
         return sec("Otros mercados", h)
 
     def mercado(self):
-        return "".join((self.recomendado(), self.movimiento(), self.dinero(), self.otros()))
+        return "".join((self.recomendado(), self.claro(), self.movimiento(), self.dinero(), self.otros()))
 
     # ------------------------------------------------------------ Jugadores
     def alineaciones(self):
@@ -715,7 +737,7 @@ CSS = """
 #t-res:checked~main [for=t-res],#t-mer:checked~main [for=t-mer],#t-gol:checked~main [for=t-gol],#t-for:checked~main [for=t-for],#t-est:checked~main [for=t-est],#t-jug:checked~main [for=t-jug]{border-color:#ff6b2c;background:#33251d;color:#fff}
 #t-res:checked~main .t-res,#t-mer:checked~main .t-mer,#t-gol:checked~main .t-gol,#t-for:checked~main .t-for,#t-est:checked~main .t-est,#t-jug:checked~main .t-jug{display:block}
 .b{background:#15181e;border-radius:14px;padding:8px 9px 9px;margin-top:6px}.b h2{font-size:15px;line-height:1.1;margin:0 0 6px}.b h3{margin:8px 0 0;font-size:12px}
-.nt{color:#a3a9b4;font-size:11.5px;padding-top:6px}.ti{font-weight:700;font-size:14px;line-height:1.15}.mal{color:#ff9a8f!important}.si,.bien{color:#4ade80!important}.te{color:#b3b9c4}
+.nt{color:#a3a9b4;font-size:11.5px;padding-top:6px}.ep{font-size:13px;line-height:1.28;padding:6px 0;border-top:1px solid #262b34}.b h2+.ep{border:0;padding-top:0}.ep small{display:block;color:#ff9a66;font-weight:700;font-size:11.5px;margin-bottom:1px}.ti{font-weight:700;font-size:14px;line-height:1.15}.mal{color:#ff9a8f!important}.si,.bien{color:#4ade80!important}.te{color:#b3b9c4}
 .f_ ul{list-style:none;font-size:12px}.f_ li{padding:4px 0;border-top:1px solid #262b34}.f_ li:first-child{border:0;padding-top:0}
 .me{width:18px;height:18px;flex:none}.c2{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:12px;line-height:1.15}.c2 span{display:flex;align-items:center;gap:5px;min-width:0}.c2.ch{font-size:11px}.c2.ch .me{width:17px;height:17px}.c2 span+span{text-align:right}.ps{padding-top:2px}
 .fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:7px}.fs p{background:#15181e;border-radius:12px;padding:5px 8px 6px}.b .fs p{background:#0d0f13}.fs b{display:block;font-size:17.5px;line-height:1.1}.fs small{display:block;line-height:1.15;overflow-wrap:anywhere}.fs .si{background:#103a22}.fs .si small{color:#c9efd6!important}.fs p:last-child:nth-child(odd){grid-column:1/3}
