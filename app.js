@@ -5219,7 +5219,11 @@
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
     return fetch(u, { signal: c.signal }).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); }).finally(() => clearTimeout(t));
   };
-  const leerMarcador = (r) => pedir(r.ruta === 'mlb' ? `https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore` : `${ESPN_V}${r.ruta}/scoreboard/${r.ev}`).then((j) => deMarcador(r, j));
+  const leerMarcador = (r) => pedir(r.ruta === 'mlb' ? `https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore` : `${ESPN_V}${r.ruta}/scoreboard/${r.ev}`).then((j) => {
+    const x = deMarcador(r, j);
+    // a ratos ESPN sigue diciendo «suspendido» de un juego que ya se reanudó (26-dic): manda el resumen del juego
+    return x.susp && r.ruta !== 'mlb' ? pedir(`${ESPN_V}${r.ruta}/summary?event=${r.ev}`).then((q) => deMarcador(r, q.header)).catch(() => x) : x;
+  });
   const deMarcador = (r, j) => {
     if (r.ruta === 'mlb') {
       const g = j.dates[0].games[0], q = g.linescore || {}, e = g.status.abstractGameState, t = q.teams || {};

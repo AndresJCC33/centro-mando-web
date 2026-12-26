@@ -25,6 +25,8 @@ class Marcadores(unittest.TestCase):
     def test_un_suspendido_puede_seguir(self):
         s = espn("post")
         s["competitions"][0]["status"]["type"]["completed"] = False
+        c, _, _ = M.actualizar({}, {K: 0}, H, lambda u: {"header": espn("in", 1, 1)} if "summary" in u else s)     # el resumen dice que ya se reanudó
+        self.assertEqual(M.fase(K, c[K]["j"]), "in")
         a, _, _ = M.actualizar({}, {K: 0}, H, lambda u: s)
         self.assertFalse(M.termino(K, a[K]["j"]))
         b, n, _ = M.actualizar(a, {K: 0}, 2 * H, lambda u: espn("post", 2, 2))

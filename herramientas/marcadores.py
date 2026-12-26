@@ -68,9 +68,15 @@ def actualizar(antes, inicios, ahora, abrir=bajar):
 
     def uno(k):
         try:
-            return k, minimo(k, abrir(MLB + k[4:] if k.startswith("mlb/") else "{}{}/scoreboard/{}".format(ESPN, *k.rsplit("/", 1))))
+            j = minimo(k, abrir(MLB + k[4:] if k.startswith("mlb/") else "{}{}/scoreboard/{}".format(ESPN, *k.rsplit("/", 1))))
         except Exception as e:  # noqa: BLE001  la fuente falla de mil maneras; se cuenta y se sigue
             return k, e
+        if fase(k, j) == "post" and not termino(k, j) and not k.startswith("mlb/"):
+            try:         # a ratos ESPN sigue diciendo «suspendido» de un juego que ya se reanudó (26-dic): manda el resumen del juego
+                j = minimo(k, abrir("{}{}/summary?event={}".format(ESPN, *k.rsplit("/", 1)))["header"])
+            except Exception as e:  # noqa: BLE001
+                print("sin confirmar", k, type(e).__name__)
+        return k, j
     mal = 0
     with ThreadPoolExecutor(8) as ex:
         for k, j in ex.map(uno, pedir):
