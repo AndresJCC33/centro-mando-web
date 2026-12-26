@@ -33,6 +33,9 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: python herramientas/tb_rapido.py
+      - name: Líneas por jugador de TriunfoBet (NBA y NFL)
+        continue-on-error: true
+        run: python herramientas/tb_jugadores.py && cp datos/tb_jugadores.json /tmp/tbj_nuevo.json
       - name: Alineaciones (oficiales, esperadas y probables)
         continue-on-error: true
         run: python herramientas/alineaciones.py && cp datos/alineaciones.json /tmp/ali_nuevo.json && cp datos/cache/formaciones.json /tmp/form_nuevo.json
@@ -61,6 +64,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             [ -f /tmp/dk_nuevo.json ] && cp /tmp/dk_nuevo.json datos/dk_splits.json
             [ -f /tmp/ali_nuevo.json ] && cp /tmp/ali_nuevo.json datos/alineaciones.json
+            [ -f /tmp/tbj_nuevo.json ] && cp /tmp/tbj_nuevo.json datos/tb_jugadores.json
             [ -f /tmp/form_nuevo.json ] && cp /tmp/form_nuevo.json datos/cache/formaciones.json
             python herramientas/dinero.py || true
             python herramientas/tb_rapido.py --marcas /tmp/marcas.json

@@ -598,6 +598,16 @@
   const PDIA = {};           // detalle por día, se baja al abrirlo
   let mhVista = 'juegos';    // juegos | altas
   let mhSec = 'picks';       // historial: picks | ligas | juegos | acierto
+  // 26-dic (Andrés): líneas por jugador de TriunfoBet (datos/tb_jugadores.json): {id: {t, l: [[jugador, {k: [línea, más, menos]}]], v}}
+  let TJ = null;
+  const clavJ = (n) => _nq(n).replace(/[^a-z ]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
+  const tbJug = (id, k) => (((TJ || {}).juegos || {})[id] || {})[k] || [];
+  const tbDeJug = (id, k, nombre) => {   // el nombre igual; si no, el único con la misma inicial y apellido
+    const c = clavJ(nombre), xs = tbJug(id, k), q = xs.find(([n]) => clavJ(n) === c);
+    if (q || !c) return q ? q[1] : null;
+    const ab = (n) => { const w = n.split(' '); return w.length > 1 ? w[0][0] + ' ' + w.slice(1).join(' ') : n; }, ys = xs.filter(([n]) => ab(clavJ(n)) === ab(c));
+    return ys.length === 1 ? ys[0][1] : null;
+  };
   const jugadoresDe = (local, visita) => {
     if (!JG || !JG.juegos) return null;
     return JG.juegos.find((x) => x.local === local && x.visita === visita) || null;
@@ -778,6 +788,7 @@
       const td0 = el('td', 'pj-quien');
       td0.append(el('b', '', f.nombre));
       if (f.sub) td0.append(el('span', '', f.sub));
+      if (f.tb) { const q = el('span', 'pj-tb'); q.append(logoTB(), document.createTextNode(`${nf(1).format(f.tb[0])} · más ${f.tb[1].toFixed(2)} · menos ${f.tb[2].toFixed(2)}`)); q.setAttribute('aria-label', `En TriunfoBet, línea ${f.tb[0]}: más paga ${f.tb[1]}, menos paga ${f.tb[2]}`); td0.append(q); }
       tr.append(td0, el('td', 'n pj-proy', fmtN(st.media, k)), el('td', 'n', nf(1).format(c.linea)),
         celdaLado(c.p_mas, c.justa_mas, c.p_mas >= 0.5), celdaLado(1 - c.p_mas, c.justa_menos, c.p_mas < 0.5));
       const det = el('tr', 'pj-row-det');
@@ -793,7 +804,7 @@
     t.append(tb);
     return t;
   };
-  const bloqueJugadores = (x, dep) => {
+  const bloqueJugadores = (x, dep, id) => {
     const eq = x.equipo || [];
     const n = x.l.props.length + x.v.props.length + eq.length;
     if (!n) return null;
@@ -858,7 +869,7 @@
         if (q) cuerpo.append(el('p', 'pj-cal' + (q.flojo ? ' flojo' : ''), (q.flojo ? '⚠ ' : '✓ ') + q.txt));
         const filas = props.map((p) => {
           const st = p.stats.find((s2) => s2.k === stat);
-          return st ? { nombre: p.jugador, sub: [posTxt(dep, p.pos), p.nota && /solo vale|confirma/.test(p.nota) ? p.nota.split(' · ').pop() : ''].filter(Boolean).join(' · '), st, nota: p.nota } : null;
+          return st ? { nombre: p.jugador, tb: ((id && tbDeJug(id, vista, p.jugador)) || {})[stat], sub: [posTxt(dep, p.pos), p.nota && /solo vale|confirma/.test(p.nota) ? p.nota.split(' · ').pop() : ''].filter(Boolean).join(' · '), st, nota: p.nota } : null;
         }).filter(Boolean).sort((a, b) => b.st.media - a.st.media);
         cuerpo.append(pizarra(filas, stat));
       }
@@ -2285,7 +2296,7 @@
     panel('mer', 'Mercado', bloqueRecDinero(g), smk, bloqueDinero(g), bloqueOtrosMercados(g));   // 21-dic: primero la gráfica de siempre
     // jugadores: bajas y líneas por jugador
     const jx = jugadoresDe(g.local, g.visita);
-    const jb = jx ? bloqueBajas(jx) : null, ja = jx ? bloqueJugadores(jx, g.deporte) : null;
+    const jb = jx ? bloqueBajas(jx) : null, ja = jx ? bloqueJugadores(jx, g.deporte, g.id) : null;
     const jal = bloqueAli(g); if (!conVivo || jal) setTimeout(() => seguro(onceFutbol, g), 50);
     let sel = null;
     if (ja) {   // dentro de la pestaña las líneas van abiertas, en su hoja; con bajas también, un botón cambia de una a otra
@@ -5174,7 +5185,7 @@
     const cs = (((j.header || {}).competitions || [])[0] || {}).competitors || [];
     const idL = String((cs.find((x) => x.homeAway === (r.inv ? 'away' : 'home')) || {}).id || '');
     const ladoDe = (id) => (id == null ? '' : String(id) === idL ? 'l' : 'v');
-    const o = { est: [], jug: { l: [], v: [] }, box: { l: [], v: [] }, an: [] }, bx = j.boxscore || {};
+    const o = { nom: {}, est: [], jug: { l: [], v: [] }, box: { l: [], v: [] }, an: [] }, bx = j.boxscore || {};
     const T = {}; for (const t of bx.teams || []) T[ladoDe((t.team || {}).id)] = Object.fromEntries((t.statistics || []).map((s) => [s.name, s.displayValue]));
     if (T.l && T.v) for (const [k, n] of EST_V[r.dep] || []) if (T.l[k] != null || T.v[k] != null) o.est.push([n, T.l[k], T.v[k]].map((x) => (typeof x === 'string' ? x.trim() : x)));
     for (const t of bx.players || []) {
@@ -5206,6 +5217,7 @@
     for (const t of bx.players || []) for (const s of t.statistics || []) {
       const L = s.labels || s.names || [];
       for (const a of s.athletes || []) {
+        o.nom[a.athlete.id] = a.athlete.displayName;
         const v = (k) => { const q = (a.stats || [])[L.indexOf(k)]; return q == null || q === '' ? null : parseFloat(q); }, z = o.lleva[a.athlete.id] || (o.lleva[a.athlete.id] = {});
         const n = r.dep === 'basketball' ? { pts: v('PTS'), reb: v('REB'), ast: v('AST'), tpm: v('3PT'), pra: v('PTS') == null ? null : v('PTS') + v('REB') + v('AST') }
           : r.dep === 'hockey' ? { sog: v('S') == null ? v('SOG') : v('S'), hpts: v('G') == null ? null : v('G') + v('A'), sv: v('SV') }
@@ -5250,9 +5262,9 @@
   };
   const lineaCerca = (st) => st.lineas.reduce((a, b) => (Math.abs(b.p_mas - 0.5) < Math.abs(a.p_mas - 0.5) ? b : a)).linea;
   // baloncesto: todos los que jugaron; debajo de cada número, su línea de antes del juego (verde si la pasó)
-  const tablaJug = (g, box, fin) => {
+  const tablaJug = (g, box, fin, nom) => {
     if (!box || !box.l.length && !box.v.length) return null;
-    const jx = jgDe(g), s = el('section', 'an-bloque'); let hay = false;
+    const jx = jgDe(g), tb = usaTB(g), s = el('section', 'an-bloque'); let hay = false;
     s.append(el('h4', '', 'Puntos por jugador'));
     for (const [k, q] of LADOS) {
       if (!box[k].length) continue;
@@ -5261,29 +5273,45 @@
       ['', 'Min', 'Pts', 'Reb', 'Ast', '3P'].forEach((x) => h.append(el('th', '', x)));
       h.firstChild.append(conEscudo(g[q], nomCorto(g, g[q])));
       for (const j of [...box[k]].sort((a, b) => b.pts - a.pts || b.min - a.min)) {
-        const tr = el('tr'), p = P.get(j.id); tr.append(el('td', '', j.n), el('td', 'm', String(j.min)));
+        const tr = el('tr'), p = P.get(j.id), T_ = tb ? tbDeJug(g.id, k, (nom || {})[j.id] || j.n) : null; tr.append(el('td', '', j.n), el('td', 'm', String(j.min)));
         for (const e of ['pts', 'reb', 'ast', 'tpm']) {
-          const td = el('td', e === 'pts' ? 'p' : '', String(j[e])), st = p && p.stats.find((x) => x.k === e && x.lineas.length);
-          if (st) { const li = lineaCerca(st); hay = true; if (j[e] > li) td.classList.add('si'); else if (fin) td.classList.add('no'); td.append(el('small', '', nf(1).format(li))); }
+          const td = el('td', e === 'pts' ? 'p' : '', String(j[e])), st = !tb && p && p.stats.find((x) => x.k === e && x.lineas.length), li = tb ? ((T_ || {})[e] || [])[0] : st ? lineaCerca(st) : null;
+          if (li != null) { hay = true; if (j[e] > li) td.classList.add('si'); else if (fin) td.classList.add('no'); td.append(el('small', '', nf(1).format(li))); }
           tr.append(td);
         }
         t.append(tr);
       }
       s.append(t);
     }
-    if (hay) s.append(el('p', 'nota', fin ? 'Número pequeño: su línea del motor antes del juego. Verde, la pasó; rojo, no.' : 'Número pequeño: su línea del motor antes del juego. Verde, ya la pasó.'));
+    if (hay) s.append(el('p', 'nota', `Número pequeño: su línea ${tb ? 'en TriunfoBet' : 'del motor'} antes del juego. ${fin ? 'Verde, la pasó; rojo, no.' : 'Verde, ya la pasó.'}`));
     return s;
   };
-  const lineasVivo = (g, lleva, fin) => {
-    const jx = jgDe(g);
+  // de quién son las líneas: las de TriunfoBet si las hay, o las del motor
+  let jugFuente = 'tb';
+  const NOM_ST = { pts: 'puntos', reb: 'rebotes', ast: 'asistencias', tpm: 'triples', pra: 'pts+reb+ast', pass_yds: 'yardas de pase', pass_td: 'TD de pase', rush_yds: 'yardas por tierra', rec_yds: 'yardas de recepción', rec: 'recepciones' };
+  const hayTB = (g) => ['l', 'v'].some((k) => tbJug(g.id, k).length);
+  const usaTB = (g) => hayTB(g) && (jugFuente === 'tb' || !jgDe(g));
+  const elegirFuente = (g) => {
+    if (!hayTB(g) || !jgDe(g)) return null;
+    const c = el('div', 'pj-seg viv-fu');
+    for (const [k, n] of [['tb', 'TriunfoBet'], ['mo', 'Motor']]) { const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-pressed', String((k === 'tb') === usaTB(g))); b.addEventListener('click', () => { jugFuente = k; repintarViv(g.id); }); c.append(b); }
+    return c;
+  };
+  const lineasVivo = (g, lleva, fin, nom) => {
+    const tb = usaTB(g), jx = tb ? {} : jgDe(g);
     if (!jx || !lleva) return null;
-    const s = el('section', 'an-bloque'); s.append(el('h4', '', 'Jugadores contra su línea'));
+    const s = el('section', 'an-bloque'); s.append(el('h4', '', 'Jugadores contra su línea')); { const f = elegirFuente(g); if (f) s.append(f); }
+    const base = s.childElementCount;
     for (const [k, q] of LADOS) {
       const xs = [];
       for (const p of (jx[k] || {}).props || []) {
         const z = lleva[p.pid]; if (!z) continue;
         const st = p.stats.find((e) => z[e.k] != null && e.lineas.length); if (!st) continue;
         xs.push({ n: p.jugador, e: st, li: lineaCerca(st), v: z[st.k], c: p.clave });
+      }
+      if (tb) for (const [n, st] of tbJug(g.id, k)) {
+        const id = Object.keys(nom || {}).find((i) => lleva[i] && tbDeJug(g.id, k, nom[i]) === st); if (!id) continue;
+        const e = Object.keys(NOM_ST).find((q_) => st[q_] && lleva[id][q_] != null); if (e) xs.push({ n, e: { nombre: NOM_ST[e] }, li: st[e][0], v: lleva[id][e], c: false });
       }
       xs.sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || b.v / b.li - a.v / a.li);
       if (!xs.length) continue;
@@ -5295,8 +5323,8 @@
         l.append(t, v, b); ul.append(l);
       }
     }
-    if (s.childElementCount < 2) return null;
-    s.append(el('p', 'nota', 'Línea: la del motor antes del juego'));
+    if (s.childElementCount <= base) return null;
+    s.append(el('p', 'nota', tb ? `Línea: la de TriunfoBet a las ${hhmm(TJ.juegos[g.id].t)}, antes del juego` : 'Línea: la del motor antes del juego'));
     return s;
   };
   const pintarDetalle = (caja, g) => {
@@ -5330,8 +5358,8 @@
       const fila = (n, p) => { const f = el('div', 'an-fila'); f.append(el('span', 'an-et', n), barraApilada([[p, C_LOC, pct0(p)], [1 - p, C_VIS, pct0(1 - p)]], 26)); s.append(f); };
       s.append(cabCara(g)); if (fin && fin.length === 1) fila('Antes', fin[0]); fila('Ahora', d.wp); if (d.curva) s.append(curvaVivo(g, d.curva)); s.append(el('p', 'nota', 'Ahora: modelo en vivo de ESPN')); caja.append(s);
     }
-    const lj = lineasVivo(g, d.lleva, x.fin); if (lj) caja.append(lj);
-    const tj = r.dep === 'basketball' ? tablaJug(g, d.box, x.fin) : null; if (tj) caja.append(tj);
+    const lj = lineasVivo(g, d.lleva, x.fin, d.nom); if (lj) caja.append(lj);
+    const tj = r.dep === 'basketball' ? tablaJug(g, d.box, x.fin, d.nom) : null; if (tj) caja.append(tj);
     if ((d.an || []).length) {
       const s = el('section', 'an-bloque'); s.append(el('h4', '', r.dep === 'football' ? 'Anotaciones' : 'Goles'));
       const ul = el('ul', 'viv-an');
@@ -5450,6 +5478,7 @@
   };
   const arrancarVivo = () => {
     leerJSON('datos/vivo_enlaces.json').then((d) => { VE = d; tocVivo(true); }).catch(() => {});
+    leerJSON('datos/tb_jugadores.json').then((d) => { TJ = d; for (const id of Object.keys(VG)) repintarViv(id); }).catch(() => {});
     setInterval(tocVivo, 5000);
     setInterval(revisarNuevo, 5 * 60e3);
     document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Date.now() - cargada > 15 * 60e3) location.reload(); else { tocVivo(true); revisarVersion(true); } });

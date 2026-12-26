@@ -1600,3 +1600,5 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .viv-box td.m { color: var(--tinta-suave); } .viv-box td.p { font-weight: 800; } .viv-box td small { display: block; margin-top: 0.12rem; font-size: 0.7rem; font-weight: 500; color: var(--tinta-suave); }
 .viv-box td.si { color: #4ade80; } .viv-box td.no { color: #f87171; }
 .viv-lj .v i { display: inline-block; height: auto; margin-left: 0.45rem; background: none; overflow: visible; font-style: normal; font-weight: 800; } .viv-lj .v i::before { content: none; } .viv-lj .v i.si { color: #4ade80; } .viv-lj .v i.no { color: #f87171; }
+.viv-fu { background: #1a1d23; border: 0; margin: 0.1rem 0 0.7rem; } .viv-fu button[aria-pressed="true"] { background: #2c313b; color: #fff; }
+.pj-quien .pj-tb { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.2rem; color: #d5d9e0; font-variant-numeric: tabular-nums; white-space: nowrap; } .pj-tb .logo-tb { width: 0.95rem; height: 0.95rem; margin: 0; flex: none; }
