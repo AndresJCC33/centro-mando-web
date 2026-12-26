@@ -1,4 +1,4 @@
-(function(){var D=document,B='https://site.api.espn.com/apis/site/v2/sports/',M='https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk=',Z=D.querySelector('.s4'),tic=0,U={},G=+D.documentElement.dataset.g||0,TV=0;
+(function(){var D=document,BB=['https://site.api.espn.com/apis/site/v2/sports/','https://site.web.api.espn.com/apis/site/v2/sports/'],HB=0,LS={},M='https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk=',Z=D.querySelector('.s4'),tic=0,U={},G=+D.documentElement.dataset.g||0,TV=0;
 function L(k){try{return sessionStorage.getItem(k)}catch(e){}}function S(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 function A(x,s){return[].slice.call((x||D).querySelectorAll(s))}function vx(n,si){if(n)n.classList.toggle('vx',si)}
 ['p','f','t','d'].forEach(function(k){var e=L(k)&&D.getElementById(L(k));if(e&&e.name==k)e.checked=true});
@@ -21,7 +21,7 @@ if(m=='hcp')return(l-v+x)*(s=='l'?1:-1);if(m=='tot')return(l+v-x)*(s=='o'?1:-1);
 function como(n,l,v,f,ok){var g=va(n,l,v);if(g===null||f&&!ok)return'';if(f)return g>0?'ganado':g<0?'perdido':'nulo';return n.dataset.m=='tot'?'van '+(l+v):g>0?'va ganando':g<0?'va perdiendo':'empatado'}
 function pc(x){return Math.round(x*100)+' %'}
 function pinta(n,o){var z=Z&&Z.contains(n),i=!!n.dataset.i,l=i?o.a:o.h,v=i?o.h:o.a;if(o.st=='pre'&&z)vx(n,true);if(!o.st||o.st=='pre'||isNaN(l)||isNaN(v))return;
-var f=o.st=='post',ok=f&&o.ok;n.fin=ok;n.si=!f;n.classList.toggle('vv',!f);vx(n,false);n.querySelector('.t').textContent=f?(ok?'Final':'Suspendido'):o.x;
+var f=o.st=='post',ok=f&&o.ok;n.fin=ok;n.si=!f;n.classList.toggle('at',!!o.at);n.classList.toggle('vv',!f);vx(n,false);n.querySelector('.t').textContent=f?(ok?'Final':'Suspendido'):o.x;
 if(n.classList.contains('j')){var q=n.querySelectorAll('.q b');q[0].textContent=l;q[1].textContent=v;if(ok&&l!=v)n.querySelector('.m').classList.add(l>v?'gl':'gv');debajo(n,o,i,l,v,f,ok)}
 else{var g=va(n,l,v),r=como(n,l,v,f,ok);n.querySelector('.rs').textContent=l+' – '+v+'\n'+r;if(ok&&g<0)n.classList.add('p');n.classList.add('vv')}
 if(z&&f&&!n.closest('.vf')){var w=D.createElement('div');w.dataset.l=n.closest('.bl').dataset.l;w.appendChild(n);Z.querySelector('.vf').appendChild(w)}}
@@ -32,6 +32,11 @@ if(t&&o.ls.length){t.textContent='';[['',0],[N[0],i?2:1],[N[1],i?1:2]].forEach(f
 A(E,'.vp').forEach(function(x){var g=va(x,l,v);x.lastChild.textContent=como(x,l,v,f,ok);var c=f||x.dataset.m!='tot'?0:x.dataset.s=='o'?1:-1;x.classList.toggle('si',g>0&&c>=0);x.classList.toggle('no',g<0&&c<=0)})}
 // una consulta colgada se corta a los 8 s; si ESPN no responde, sale el respaldo de marcadores.py (26-dic)
 var VT={},RP,RT=0;function pide(u){var c=new AbortController(),t=setTimeout(function(){c.abort()},8e3);return fetch(u,{signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json()}).finally(function(){clearTimeout(t)})}
+function pe(p){var h=HB;return pide(BB[h]+p).catch(function(){return pide(BB[1-h]+p).then(function(j){HB=1-h;return j})})}
+// varios juegos de una liga, en un solo pedido; el que no venga en la lista se pide solo
+function lee(e,t,C){var q=e.split('/scoreboard/'),r=q[0],d,k;if(!(C[r]>1))return pe(e);d=new Date(t*1e3).toLocaleDateString('en-CA',{timeZone:'America/New_York'}).split('-').join('');k=r+d;
+if(!LS[k]||Date.now()-LS[k].t>8e3)LS[k]={t:Date.now(),p:pe(r+'/scoreboard?dates='+d+'&limit=300'+(/college-football/.test(r)?'&groups=80':/mens-college/.test(r)?'&groups=50':''))};
+return LS[k].p.then(function(j){return(j.events||[]).filter(function(x){return x.id==q[1]})[0]||pe(e)})}
 function resp(){if(!RP||Date.now()-RT>6e4){RT=Date.now();RP=pide(location.pathname.replace(/\/(r|reloj)\/.*$/,'/datos/marcadores.json')+'?'+Math.floor(RT/6e4))}return RP}
 function edad(){return G?Date.now()/1e3-G:0}
 function nuevo(){if(edad()<900||D.hidden||Date.now()-TV<6e4)return;TV=Date.now();var p=location.pathname;
@@ -47,9 +52,9 @@ A(Z,'.fi label').forEach(function(x){var c=x.htmlFor.slice(2),s=x.querySelector(
 vx(Z.querySelector('.fi'),F=='todas'&&Object.keys(G).length<2);vx(Z.querySelector('.vm'),m>0);vx(Z.querySelector('.vh'),!m);A(Z,'.px').forEach(function(x){vx(x,x.dataset.t<a)});D.querySelector('.vn').textContent=n||''}
 function vivo(){if(D.hidden)return;var a=Date.now()/1e3,E={};A(D,'[data-e]').forEach(function(n){var t=a-n.dataset.t;if(!n.fin&&t>0&&t<21600&&(n.offsetParent||Z&&Z.contains(n)&&(!n.ya||D.getElementById('p4').checked)))(E[n.dataset.e]=E[n.dataset.e]||[]).push(n)});
 var K=Object.keys(E),H=innerHeight,W={};K.forEach(function(e){W[e]=(U[e]||0)-(E[e].some(function(n){var r=n.offsetParent&&n.getBoundingClientRect();return r&&r.bottom>-H&&r.top<2*H})?1e13:0)});
-K.sort(function(x,y){return W[x]-W[y]}).slice(0,tic?24:90).forEach(function(e){U[e]=Date.now();var b=e.slice(0,4)=='mlb/';pide(b?M+e.slice(4):B+e).then(function(j){VT[e]=Date.now()/1e3;var o=b?mlb(j):espn(j,e);E[e].forEach(function(n){n.ya=1;pinta(n,o)});cuenta();
+var C={};K.forEach(function(e){var r=e.split('/scoreboard/')[0];C[r]=(C[r]||0)+1});K.sort(function(x,y){return W[x]-W[y]}).slice(0,tic?24:90).forEach(function(e){U[e]=Date.now();var b=e.slice(0,4)=='mlb/';(b?pide(M+e.slice(4)):lee(e,+E[e][0].dataset.t,C)).then(function(j){VT[e]=Date.now()/1e3;var o=b?mlb(j):espn(j,e);E[e].forEach(function(n){n.ya=1;pinta(n,o)});cuenta();
 var h=Z&&Z.querySelector('.vh'),d=new Date();if(h)h.textContent=D.querySelector('.vn').textContent?'Marcador de las '+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2):''}).catch(function(){resp().then(function(R){var m=(R.juegos||{})[e.replace('scoreboard/','')];if(!m||VT[e]>=m.t)return;var o=b?mlb(m.j):espn(m.j,e),d=new Date(m.t*1e3);if(o.st!='post'&&(o.st!='in'||Date.now()/1e3-m.t>2400))return;
-if(o.st=='in')o.x+=' ('+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+')';VT[e]=m.t;E[e].forEach(function(n){n.ya=1;pinta(n,o)});cuenta()}).catch(function(){})})})}
+o.at=o.st=='in';VT[e]=m.t;E[e].forEach(function(n){n.ya=1;pinta(n,o)});cuenta()}).catch(function(){})})})}
 D.addEventListener('visibilitychange',function(){if(!D.hidden){vivo();nuevo()}});['pageshow','focus','touchstart'].forEach(function(x){addEventListener(x,nuevo,{passive:true})});
 var y=(L('y')||'').split(' ');if(y[1]>0&&y[0]==location.pathname)setTimeout(function(){scrollTo(0,+y[1])},60);S('y','');
 var K=A(D,'.lg'),ab=(L('o')||'').split(',');K.forEach(function(d,i){d.k=(d.closest('section')||{}).className+i;if(ab.indexOf(d.k)>=0)d.open=true;d.addEventListener('toggle',function(){S('o',K.filter(function(x){return x.open}).map(function(x){return x.k}).join(','))})});cuenta();vivo();nuevo();
