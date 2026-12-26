@@ -463,7 +463,7 @@ class Ficha:
             mios = {e["pos"] - 1: k for k, e in fs if e["tabla"] == tk}
             N, cab = len(T["filas"]), T["cab"]
             cs = [i for i, c in enumerate(cab) if c != "Racha"][:2] if not self.fut else [i for i, c in enumerate(cab) if c in ("PJ", "Pts", "PTS")][:2] or [0, len(cab) - 1]
-            cerca = lambda i: N <= 7 or any(abs(m - i) <= 2 or (m < 2 and i < 5) or (m > N - 3 and i > N - 6) for m in mios)
+            cerca = lambda i: N <= 8 or any(abs(m - i) <= 2 or (m < 2 and i < 5) or (m > N - 3 and i > N - 6) for m in mios)
             filas, salto = "", False
             for i, f in enumerate(T["filas"]):
                 if not cerca(i):

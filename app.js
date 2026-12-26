@@ -1276,7 +1276,7 @@
       thr.append(el('th', 'p', '#'), el('th', 'q', 'Equipo'), ...T.cab.map((c) => el('th', 'n', c)));
       const th = el('thead'); th.append(thr);
       const tb = el('tbody');
-      const N = T.filas.length, cerca = (i) => N <= 7 || [...mios.keys()].some((m) => Math.abs(m - i) <= 2 || (m < 2 && i < 5) || (m > N - 3 && i > N - 6));
+      const N = T.filas.length, cerca = (i) => N <= 8 || [...mios.keys()].some((m) => Math.abs(m - i) <= 2 || (m < 2 && i < 5) || (m > N - 3 && i > N - 6));
       const pinta = (todo) => {
         tb.replaceChildren();
         let salto = false;
@@ -1319,7 +1319,7 @@
     return sec;
   };
   // 24-dic (Andrés): las tablas completas de todas las ligas, haya juego o no (tablas.json, tabla.py). Se bajan al abrir la pestaña.
-  let TBL = null, tblLiga = '', tblPide = false;
+  let TBL = null, tblLiga = '', tblDep = 'Todos', tblPide = false;
   const pintarTablas = () => {
     const c = $('#tb-cuerpo');
     if (!c || tabActual !== 'posiciones') return;
@@ -1328,8 +1328,10 @@
       if (!tblPide) { tblPide = true; leerJSON('datos/tablas.json').then((d) => { TBL = d; pintarTablas(); }).catch(() => { c.replaceChildren(el('p', 'vacio', 'No se pudo cargar. Toca la pestaña otra vez.')); }).finally(() => { tblPide = false; }); }
       return;
     }
-    const ls = TBL.ligas.filter((x) => dep === 'Todos' || x.dep === dep);
-    if (!ls.length) { c.replaceChildren(el('p', 'vacio', `No hay tabla de ${dep} ahora.`)); return; }
+    // 26-dic (Andrés: «no consigo la tabla de la LVBP»): salen siempre todas; el deporte elegido en otra sección solo dice cuál se abre
+    const ls = TBL.ligas;
+    if (!ls.length) { c.replaceChildren(el('p', 'vacio', 'No hay tablas ahora.')); return; }
+    if (tblDep !== dep) { tblDep = dep; if (dep !== 'Todos') tblLiga = (ls.find((x) => x.dep === dep) || {}).liga || tblLiga; }
     const act = ls.find((x) => x.liga === tblLiga) || ls[0];
     const fr = [];
     if (ls.length > 1) {
@@ -1360,6 +1362,8 @@
     }
     if (zonas.size) { const z = el('p', 'pos-zonas'); for (const [n, k] of zonas) z.append(el('span', 'z-' + k, n)); sec.append(z); }
     c.replaceChildren(...fr, sec);
+    const f = c.querySelector('.tb-ligas'), b = f && f.querySelector('[aria-pressed="true"]');   // la elegida, a la vista
+    if (b) requestAnimationFrame(() => { const q = f.getBoundingClientRect(), r = b.getBoundingClientRect(); if (q.width && (r.left < q.left || r.right > q.right)) f.scrollLeft += r.left - q.left - (q.width - r.width) / 2; });
   };
   const bloqueProximos = (g) => {
     const L = fichaTab(g, 'l'), V = fichaTab(g, 'v');
@@ -4817,6 +4821,9 @@
     const { dale, bata, verdes } = picksVivos();
     const xs = [...dale, ...bata, ...verdes];
     if (xs.some((x) => diaDe(x) === hoy())) return 'hoy';
+    // 26-dic: si hoy quedan juegos, abre en hoy; solo pasa a mañana por un pick que se pueda jugar en TriunfoBet, no por uno informativo
+    if ((JA && JA.juegos ? JA.juegos : []).some((g) => (dep === 'Todos' || g.deporte === dep) && diaDe(g) === hoy() && !finalAH(g))
+      && !xs.some((x) => diaDe(x) === mananaDia() && jugableTB(x.casa, x.tb, x.en_tb))) return 'hoy';
     if (xs.some((x) => diaDe(x) === mananaDia())) return 'manana';
     // 15-dic: un deporte sin juegos hoy ni mañana (la NFL entre semana) muestra los próximos días
     const js = (JA && JA.juegos ? JA.juegos : []).filter((g) => dep === 'Todos' || g.deporte === dep);

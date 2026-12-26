@@ -456,10 +456,73 @@ def round_robin(d, escudo):
     return {"nombre": "Round Robin", "cab": ["G-P", "JD", "Dif", "U10", "Racha"], "filas": fs, "zonas": [["A la final", "b"]]}
 
 
-def lvbp(bajar=get, hoy=None):
+MLB_CAL = "https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=R,F,D,L,W&startDate={}&endDate={}"
+
+
+def fichas_lvbp(juegos, ts, d, cal):
+    """Lo mismo que «armar» para los juegos de la LVBP (26-dic, Andrés: «en LVBP no consigo la tabla»): cómo llega cada equipo, su tabla
+    y sus próximos juegos. ts: las tablas de lvbp(); d: la respuesta de posiciones; cal: el calendario, o None si no llegó."""
+    out = {"juegos": {}, "equipos": {}, "tablas": {}}
+    eq = {_corto_lvbp(t["team"]["name"]): t for r in d.get("records") or [] for t in r.get("teamRecords") or []}
+    claves = [("lvbp|" + (t["nombre"] or "Ronda regular"), t) for t in ts]
+    fila_de = lambda n: next(((k, t, i, f) for k, t in claves for i, f in enumerate(t["filas"]) if f[0] == n), None)  # noqa: E731
+    prox = {}
+    for x in (cal or {}).get("dates") or []:
+        for g in x.get("games") or []:
+            s = g.get("status") or {}
+            if s.get("abstractGameState") == "Final" or not g.get("gameDate"):
+                continue
+            t = datetime.fromisoformat(g["gameDate"].replace("Z", "+00:00"))
+            n = {k: _corto_lvbp(g["teams"][k]["team"]["name"]) for k in ("home", "away")}
+            for yo, el in (("home", "away"), ("away", "home")):
+                prox.setdefault(n[yo], []).append((t, yo == "home", n[el], bool(s.get("startTimeTBD")), g.get("officialDate")))
+    for g in juegos:
+        if g["deporte"] != "LVBP":
+            continue
+        t0 = datetime.fromisoformat(g["inicio"])
+        for lado, nombre in (("l", g["local"]), ("v", g["visita"])):
+            c = _corto_lvbp(nombre)
+            h, t = fila_de(c), eq.get(c)
+            if not h or not t:
+                print("LVBP sin tabla:", nombre)
+                continue
+            k, T, i, f = h
+            v = dict(zip(T["cab"], f[3:]))
+            z = next((z for z in T["zonas"] if z[1] == f[2]), None)
+            e = {"eq": nombre, "corto": c, "pos": i + 1, "rec": v["G-P"], "u10": v["U10"], "racha": v["Racha"], "zona": z, "tabla": k}
+            if T["nombre"] != "Round Robin":   # casa, visita y carreras son de la ronda regular
+                sr = {s["type"]: f'{s["wins"]}-{s["losses"]}' for s in (t.get("records") or {}).get("splitRecords") or []}
+                n = t["wins"] + t["losses"]
+                e.update(casa=sr.get("home"), fuera=sr.get("away"), pj=n)
+                if n and t.get("runDifferential") is not None:
+                    e["dif"] = round(t["runDifferential"] / n, 1)
+            if cal is None:
+                e["sin_cal"] = True
+            e["prox"] = []
+            for f_, casa, rival, tbd, dia in sorted(prox.get(c) or []):
+                if f_ <= t0 + timedelta(hours=2) or len(e["prox"]) == N_PROX:
+                    continue
+                x = {"f": dia if tbd else f_.astimezone(CCS).isoformat(timespec="minutes"), "casa": casa, "rival": rival}
+                if tbd:
+                    x["sin_hora"] = True
+                r = fila_de(rival)
+                if r:
+                    a, b = map(int, r[3][3].split("-"))
+                    x.update(logo=r[3][1], rec=r[3][3], **({"rpct": round(a / (a + b), 3)} if a + b else {}))
+                e["prox"].append(x)
+            ke = f'{g["id"]}|{lado}'
+            out["equipos"][ke] = {q: y for q, y in e.items() if y is not None}
+            out["tablas"][k] = {q: T[q] for q in ("nombre", "cab", "filas", "zonas")}
+            out["juegos"].setdefault(g["id"], {})[lado] = ke
+    return out
+
+
+def lvbp(bajar=get, hoy=None, crudo=None):
     """La tabla de la ronda regular de la LVBP (statsapi.mlb.com, la misma fuente de los abridores)."""
     hoy = hoy or datetime.now(CCS)
     d = bajar(MLB.format(hoy.year if hoy.month >= 8 else hoy.year - 1))
+    if crudo is not None:
+        crudo.update(d)
     try:
         esc = json.load(open(os.path.join(DATOS, "logos.json"), encoding="utf-8")).get("equipos") or {}
     except (OSError, ValueError):
@@ -494,13 +557,13 @@ def lvbp(bajar=get, hoy=None):
     return ts
 
 
-def completas(T, rutas, usadas=(), bajar=get):
+def completas(T, rutas, usadas=(), bajar=get, crudo=None):
     """[{dep, liga, tablas}] de todas las ligas. T trae las que ya se bajaron: no se piden dos veces."""
     out = []
     for dep in ("NBA", "NFL", "LVBP", "Fútbol", "NHL", "NCAAF", "NCAAB"):
         if dep == "LVBP":
             try:
-                ts = lvbp(bajar)
+                ts = lvbp(bajar, crudo=crudo)
             except Exception as e:  # noqa: BLE001
                 print("tabla LVBP", type(e).__name__, e)
                 ts = []
@@ -524,7 +587,18 @@ def main():
     out, faltan = armar(J, T=T)
     try:
         import mercado
-        L = completas(T, mercado.RUTAS, list(T.t))
+        crudo = {}
+        L = completas(T, mercado.RUTAS, list(T.t), crudo=crudo)
+        lv = next((x["tablas"] for x in L if x["dep"] == "LVBP"), None)
+        if lv and any(g["deporte"] == "LVBP" for g in J):
+            h = datetime.now(CCS).date()
+            try:
+                cal = get(MLB_CAL.format(h, h + timedelta(days=30)))
+            except Exception as e:  # noqa: BLE001
+                print("calendario LVBP", type(e).__name__, e)
+                cal = None
+            for k, x in fichas_lvbp(J, lv, crudo, cal).items():
+                out[k].update(x)
         ya = {}
         sal = os.path.join(DATOS, "tablas.json")
         if os.path.exists(sal):
