@@ -1708,3 +1708,11 @@ body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1
 .his-viejo > summary::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin: -0.25rem 0.15rem 0 0; border: solid #9aa1af; border-width: 0 2px 2px 0; transform: rotate(45deg); } .his-viejo[open] > summary::after { transform: rotate(225deg); margin-top: 0.25rem; } #historial, #rendimiento { padding-top: 0.6rem; } .his-viejo[open] { padding-bottom: 1rem; }
 @media (max-width: 759px) { .cancha-contenido .deportes { width: calc(100% + 2rem); max-width: none; margin-inline: -1rem; padding-inline: 1rem; } }
 .solo-tel { display: none; } @media (max-width: 759px) { .solo-tel { display: block; } .indice.principal.solo-tel .pestanas { padding-right: 0.2rem; } }
+
+/* quién anotó, tarjetas y cambios: el local a la izquierda, el visitante a la derecha */
+.viv-lt .viv-cu { flex: 0 0 auto; min-width: 2.6rem; } .viv-lt li.v { flex-direction: row-reverse; } .viv-lt li.v .viv-t { text-align: right; } .viv-lt li.v .viv-cu { text-align: right; } .viv-lt .viv-t { flex: 1; min-width: 0; font-weight: 600; color: #f2f3f5; }
+.viv-lt .viv-t small { display: block; font-weight: 400; font-size: 0.82rem; color: #9aa1ad; } .viv-lt li b { white-space: nowrap; }
+.viv-k { flex: none; width: 0.72rem; height: 1rem; border-radius: 2px; background: #f5c518; } .viv-k.r { background: #e5383b; } .viv-k.c { width: 0; height: 0; border-radius: 0; background: none; border: 0.38rem solid transparent; border-bottom: 0.62rem solid #2f9e63; border-top: 0; }
+.viv-mas > summary { cursor: pointer; font: condensed 700 1.15rem/1.2 var(--f); color: #f2f3f5; }
+.viv-lj .n { min-width: 0; white-space: normal; } .viv-lj .n b, .viv-lj .n small { white-space: normal; } .viv-lj .n small { display: inline-block; }
+.viv-lj .n small { margin-left: 0; } .viv-lj .n b { margin-right: 0.45rem; }

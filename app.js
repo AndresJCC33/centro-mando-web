@@ -5358,12 +5358,39 @@
     football: [['totalYards', 'Yardas totales'], ['netPassingYards', 'Yardas por pase'], ['rushingYards', 'Yardas por tierra'], ['firstDowns', 'Primeros downs'], ['thirdDownEff', '3er intento'], ['turnovers', 'Balones perdidos'],
       ['sacksYardsLost', 'Capturas permitidas'], ['totalPenaltiesYards', 'Castigos y yardas'], ['possessionTime', 'Posesión']],
     hockey: [['shotsTotal', 'Tiros al arco'], ['hits', 'Golpes'], ['blockedShots', 'Tiros bloqueados'], ['faceoffPercent', 'Saques ganados (%)'], ['powerPlayGoals', 'Goles con ventaja'], ['takeaways', 'Robos'], ['giveaways', 'Pérdidas'], ['penaltyMinutes', 'Minutos de castigo']],
-    soccer: [['possessionPct', 'Posesión (%)'], ['totalShots', 'Tiros'], ['shotsOnTarget', 'Al arco'], ['wonCorners', 'Córners'], ['foulsCommitted', 'Faltas'], ['yellowCards', 'Amarillas'], ['redCards', 'Rojas'], ['offsides', 'Fuera de juego'], ['saves', 'Atajadas']],
+    soccer: [['possessionPct', 'Posesión (%)'], ['totalShots', 'Tiros'], ['shotsOnTarget', 'Al arco'], ['wonCorners', 'Córners'], ['foulsCommitted', 'Faltas'], ['yellowCards', 'Amarillas'], ['redCards', 'Rojas'], ['offsides', 'Fuera de juego'], ['saves', 'Atajadas'], ['accuratePasses', 'Pases buenos'], ['blockedShots', 'Tiros bloqueados']],
   };
   const JUG_FED = { passing: ['Pase', [['C/ATT', ''], ['YDS', 'yds'], ['TD', 'TD'], ['INT', 'int']]], rushing: ['Tierra', [['CAR', 'acarreos'], ['YDS', 'yds'], ['TD', 'TD']]], receiving: ['Recepción', [['REC', 'rec'], ['YDS', 'yds'], ['TD', 'TD']]] };
   const ANOTA = [[/two.?point|2pt/i, 'Conversión de 2'], [/safety/i, 'Safety'], [/field goal/i, 'Gol de campo'], [/passing touchdown|pass.*touchdown/i, 'Touchdown por pase'], [/rushing touchdown/i, 'Touchdown por tierra'],
     [/interception/i, 'Touchdown de intercepción'], [/fumble/i, 'Touchdown de balón suelto'], [/kick.*touchdown|punt.*touchdown|return.*touchdown/i, 'Touchdown de regreso'], [/touchdown/i, 'Touchdown']];
-  const leerDetalle = (r) => (r.ruta === 'mlb' ? Promise.resolve({}) : pedir(`${ESPN_V}${r.ruta}/summary?event=${r.ev}`, 15000).then((j) => {
+  // LVBP: quién trajo cada carrera, los lanzadores que deciden y los que más batearon
+  const EV_LVBP = { Single: 'sencillo', Double: 'doble', Triple: 'triple', 'Home Run': 'jonrón', Walk: 'base por bolas', 'Intent Walk': 'base intencional', 'Hit By Pitch': 'golpeado', 'Sac Fly': 'elevado de sacrificio', 'Sac Bunt': 'toque de sacrificio',
+    Groundout: 'rodado', Forceout: 'rodado', 'Fielders Choice': 'jugada de selección', 'Fielders Choice Out': 'jugada de selección', 'Field Error': 'error', 'Grounded Into DP': 'doble play', 'Wild Pitch': 'lanzamiento desviado', 'Passed Ball': 'pasbol', Balk: 'balk' };
+  const deDetalleLVBP = (r, j) => {
+    const g = j.dates[0].games[0], o = { an: [], jug: { l: [], v: [] }, dec: [] };
+    for (const p of g.scoringPlays || []) {
+      const q = p.result || {}, a = p.about || {}, alta = a.halfInning === 'top', m = [q.homeScore, q.awayScore];
+      o.an.push({ cu: `${alta ? '↑' : '↓'}${a.inning}`, lado: alta === r.inv ? 'l' : 'v', t: ((p.matchup || {}).batter || {}).fullName || 'Carrera', sub: EV_LVBP[q.event] || '', m: r.inv ? m.reverse() : m });
+    }
+    for (const [k, n] of [['winner', 'Ganó'], ['loser', 'Perdió'], ['save', 'Salvó']]) if ((g.decisions || {})[k]) o.dec.push([n, g.decisions[k].fullName]);
+    for (const [k, c] of Object.entries(j.caja || {})) {
+      const xs = o.jug[(k === 'home') === !r.inv ? 'l' : 'v'];
+      for (const [n, h, ab, hr, ci] of c.bat || []) if (h) xs.push([n, [`${ab}-${h}`, hr ? `${hr} HR` : '', ci ? `${ci} CI` : ''].filter(Boolean).join(' · '), 'Turnos y hits, jonrones, carreras impulsadas']);
+      for (const [n, ip, er, k_] of (c.pit || []).slice(0, 2)) xs.push([n, `${ip} IL · ${er} CL · ${k_} K`, 'Innings lanzados, carreras limpias, ponches']);
+    }
+    return o;
+  };
+  // 26-dic (Andrés: «no vi quién metió el gol, la posesión, las tarjetas»): el detalle de ESPN pesa medio mega y con poca señal no llegaba.
+  // detalle.py publica uno de pocos KB: en un juego terminado basta con ese; en vivo sale primero y el de ESPN lo reemplaza.
+  const leerDetalle = (r, fin, alLlegar) => {
+    const propio = pedir(`datos/detalle/${`${r.ruta}/${r.ev}`.replace(/\//g, '-')}.json?t=${Math.floor(Date.now() / 60e3)}`).then((q) => { const d = deDetalle(r, q.j); d.t = q.t * 1000; d.fin = !!q.fin; return d; });
+    const espn = () => (r.ruta === 'mlb' ? pedir(`https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore,decisions,scoringplays`) : pedir(`${ESPN_V}${r.ruta}/summary?event=${r.ev}`, 20000)).then((j) => deDetalle(r, j));
+    if (fin) return propio.catch(() => null).then((d) => (d && d.fin ? d : espn().catch((e) => { if (d) return d; throw e; })));
+    propio.then(alLlegar).catch(() => {});
+    return espn().then((d) => (r.ruta === 'mlb' ? propio.catch(() => ({})).then((q) => { d.jug = q.jug || d.jug; return d; }) : d)).catch(() => propio);
+  };
+  const deDetalle = (r, j) => {
+    if (r.ruta === 'mlb') return deDetalleLVBP(r, j);
     const cs = (((j.header || {}).competitions || [])[0] || {}).competitors || [];
     const idL = String((cs.find((x) => x.homeAway === (r.inv ? 'away' : 'home')) || {}).id || '');
     const ladoDe = (id) => (id == null ? '' : String(id) === idL ? 'l' : 'v');
@@ -5385,12 +5412,26 @@
     }
     const per = (p) => (p ? (r.dep === 'hockey' ? `P${p}` : `C${p}`) : '');
     const quien = (p) => ((((p.participants || [])[0] || {}).athlete || {}).displayName) || '';
-    const S = r.dep === 'football' ? j.scoringPlays : r.dep === 'hockey' ? (j.plays || []).filter((p) => p.scoringPlay) : r.dep === 'soccer' ? (j.keyEvents || []).filter((p) => p.scoringPlay || /red card/i.test((p.type || {}).text)) : [];
+    const S = r.dep === 'football' ? j.scoringPlays : r.dep === 'hockey' ? (j.plays || []).filter((p) => p.scoringPlay) : [];
+    const pn = (p) => (p.participants || []).map((q) => (q.athlete || {}).displayName).filter(Boolean);
     for (const p of S || []) {
-      const tt = (p.type || {}).text || '', c = (p.clock || {}).displayValue || '';
-      o.an.push({ cu: r.dep === 'soccer' ? c : `${per((p.period || {}).number)} ${c}`, lado: ladoDe((p.team || {}).id),
-        t: r.dep === 'football' ? (ANOTA.find(([re]) => re.test(tt)) || [0, 'Anotación'])[1] : /red card/i.test(tt) ? `Roja: ${quien(p)}` : (quien(p) || 'Gol') + (/own goal/i.test(tt) ? ' (en contra)' : /penalty/i.test(tt) ? ' (penal)' : ''),
+      const tt = (p.type || {}).text || '', c = (p.clock || {}).displayValue || '', F_ = r.dep === 'football', q = F_ && (p.text || '').match(/^(.+?)\s+(\d+) Yd(?: pass from ([^(]+))?/i);
+      const que = F_ ? (ANOTA.find(([re]) => re.test(tt)) || [0, 'Anotación'])[1] : '';
+      o.an.push({ cu: `${per((p.period || {}).number)} ${c}`, lado: ladoDe((p.team || {}).id), t: F_ ? (q ? q[1] : que) : quien(p) || 'Gol',
+        sub: F_ ? (q ? `${que}, ${q[2]} yarda${q[2] === '1' ? '' : 's'}${q[3] ? `, de ${q[3].trim()}` : ''}` : '') : pn(p).length > 1 ? `Asist.: ${pn(p).slice(1, 3).join(', ')}` : '',
         m: p.homeScore != null ? (r.inv ? [p.awayScore, p.homeScore] : [p.homeScore, p.awayScore]) : null });
+    }
+    if (r.dep === 'soccer') {
+      const m = [0, 0]; o.tar = []; o.cam = [];
+      for (const p of j.keyEvents || []) {
+        const tt = (p.type || {}).text || '', cu = (p.clock || {}).displayValue || '', lado = ladoDe((p.team || {}).id), n = pn(p);
+        if (/card/i.test(tt)) o.tar.push({ cu, lado, c: /red/i.test(tt) ? 'r' : 'a', t: n[0] || 'Tarjeta' });
+        else if (/substitution/i.test(tt)) { if (n[0]) o.cam.push({ cu, lado, c: 'c', t: n[0], sub: n[1] ? `por ${n[1]}` : '' }); } else if (p.scoringPlay && !p.shootout && lado) {
+          m[lado === 'l' ? 0 : 1]++; const pro = /own goal/i.test(tt);
+          o.an.push({ cu, lado, t: (n[0] || 'Gol') + (pro ? ' (en contra)' : /penalty/i.test(tt) ? ' (penal)' : ''), sub: !pro && n[1] ? `Asist.: ${n[1]}` : '', m: [...m] });
+        }
+      }
+      for (const e of o.est) if (e[0] === 'Posesión (%)') for (const i of [1, 2]) if (!Number.isNaN(parseFloat(e[i]))) e[i] = String(Math.round(parseFloat(e[i])));
     }
     // el punto extra viene como otra anotación con la misma hora: se queda una sola, con el marcador final
     if (r.dep === 'football') o.an = o.an.filter((a, i) => { const q = o.an[i + 1]; return !(q && q.cu === a.cu && q.lado === a.lado); });
@@ -5417,7 +5458,7 @@
     const w = (j.winprobability || []).slice(-1)[0];
     if (w && w.homeWinPercentage != null) { const h = w.homeWinPercentage, e = w.tiePercentage || 0; o.wp = r.inv ? 1 - h - e : h; }
     return o;
-  }));
+  };
   // baloncesto: a dónde llega el total si siguen anotando igual (desde que pasa un cuarto del juego)
   const ritmoVivo = (g, x, r) => {
     if (r.dep !== 'basketball' || x.fin || x.frac == null || x.frac < 0.25 || x.frac >= 1) return null;
@@ -5516,6 +5557,7 @@
       if (!x && (VDET[g.id] || {}).mal > 1) { const b = el('button', 'f-btn', 'Probar ahora'); b.type = 'button'; b.addEventListener('click', () => { VDET[g.id].mal = 0; mvT = 0; pintarDetalle(caja, g); tocVivo(true); detallesVivo(); }); caja.append(b); }
       return;
     }
+    if (x.fin) { const t = caja.closest('.an-card'), b = t && t.querySelector('.an-tab[data-k="viv"]'), w = b && [...b.querySelectorAll('*'), b].reverse().find((q) => [...q.childNodes].some((n) => n.nodeType === 3 && /En vivo/.test(n.nodeValue))); if (w) for (const n of w.childNodes) if (n.nodeType === 3) n.nodeValue = 'Final'; }
     const s0 = el('section', 'an-bloque viv-b');
     const cab = el('div', 'viv-cab'); cab.append(el('i', 'viv-punto' + (x.fin ? ' no' : '')), el('b', '', x.fin ? 'Final' : x.largo));
     const sit = x.down && !x.fin ? `${x.down[0]}.º y ${x.down[1]}${x.bal ? ` · balón de ${nomCorto(g, x.bal === 'l' ? g.local : g.visita)}` : ''}${x.roja ? ' · zona roja' : ''}` : x.sit || '';
@@ -5540,22 +5582,34 @@
       const fila = (n, p) => { const f = el('div', 'an-fila'); f.append(el('span', 'an-et', n), barraApilada([[p, C_LOC, pct0(p)], [1 - p, C_VIS, pct0(1 - p)]], 26)); s.append(f); };
       s.append(cabCara(g)); if (fin && fin.length === 1) fila('Antes', fin[0]); fila('Ahora', d.wp); if (d.curva) s.append(curvaVivo(g, d.curva)); s.append(el('p', 'nota', 'Ahora: modelo en vivo de ESPN')); caja.append(s);
     }
-    const lj = lineasVivo(g, d.lleva, x.fin, d.nom, d.eqJ); if (lj) caja.append(lj);
-    const tj = r.dep === 'basketball' ? tablaJug(g, d.box, x.fin, d.nom) : null; if (tj) caja.append(tj);
-    if ((d.an || []).length) {
-      const s = el('section', 'an-bloque'); s.append(el('h4', '', r.dep === 'football' ? 'Anotaciones' : 'Goles'));
-      const ul = el('ul', 'viv-an');
-      for (const a of [...d.an].reverse()) {
-        const li = el('li'); li.append(el('span', 'viv-cu', a.cu)); const e = escudoEq(a.lado === 'l' ? g.local : g.visita); if (e) { e.className = 'mini-esc'; li.append(e); }
-        li.append(el('span', 'viv-t', a.t)); if (a.m) li.append(el('b', '', `${a.m[0]} – ${a.m[1]}`)); ul.append(li);
-      }
-      s.append(ul); caja.append(s);
-    }
+    // fútbol, hockey y béisbol: primero quién anotó y las estadísticas; después, los jugadores contra su línea
     const est = (d.est || []).length ? d.est : x.est;
-    if (est && est.length) {
+    const bEst = () => {
+      if (!est || !est.length) return;
       const s = el('section', 'an-bloque cc-sec'); s.append(el('h4', '', 'Estadísticas del juego'), cabCara(g));
       for (const [n, a, b] of est) s.append(caraACara(n, a, b)); caja.append(s);
+    };
+    const lineaT = (a) => {   // el local a la izquierda y el visitante a la derecha
+      const li = el('li', a.lado), w = el('span', 'viv-t', a.t); if (a.sub) w.append(el('small', '', a.sub));
+      li.append(el('span', 'viv-cu', a.cu)); if (a.c) li.append(el('i', 'viv-k ' + a.c)); else { const e = escudoEq(a.lado === 'l' ? g.local : g.visita); if (e) { e.className = 'mini-esc'; li.append(e); } }
+      li.append(w); if (a.m) li.append(el('b', '', `${a.m[0]} – ${a.m[1]}`)); return li;
+    };
+    const bLinea = (tit, xs, plegado) => {
+      if (!xs || !xs.length) return;
+      const s = el(plegado ? 'details' : 'section', 'an-bloque' + (plegado ? ' viv-mas' : '')), ul = el('ul', 'viv-an viv-lt'); s.append(plegado ? el('summary', '', `${tit} (${xs.length})`) : el('h4', '', tit)); xs.forEach((a) => ul.append(lineaT(a))); s.append(ul); caja.append(s);
+    };
+    const antes = r.dep !== 'basketball' && r.dep !== 'football';
+    if (antes) {
+      bLinea(r.ruta === 'mlb' ? 'Carreras' : 'Goles', d.an);
+      if ((d.dec || []).length) { const s = el('section', 'an-bloque'), ul = el('ul', 'viv-ju'); s.append(el('h4', '', 'Lanzadores')); for (const [n, t] of d.dec) { const li = el('li'); li.append(el('b', '', t), el('span', '', n)); ul.append(li); } s.append(ul); caja.append(s); }
+      bEst(); bLinea('Tarjetas', d.tar); bLinea('Cambios', d.cam, true);
+      const D_ = VDET[g.id] || {};
+      if (!D_.d) caja.append(el('p', 'nota', D_.malD ? 'Goles y estadísticas: la fuente no responde. Se sigue intentando solo.' : 'Cargando goles y estadísticas…'));
+      else if (x.fin && r.dep === 'soccer' && x.l + x.v > (d.an || []).length) caja.append(el('p', 'nota', 'ESPN no publicó todos los goleadores de este juego.'));
     }
+    const lj = lineasVivo(g, d.lleva, x.fin, d.nom, d.eqJ); if (lj) caja.append(lj);
+    const tj = r.dep === 'basketball' ? tablaJug(g, d.box, x.fin, d.nom) : null; if (tj) caja.append(tj);
+    if (!antes) { bLinea('Anotaciones', d.an); bEst(); }
     const J = d.jug || {};
     if (!tj && ((J.l || []).length || (J.v || []).length)) {
       const s = el('section', 'an-bloque'); s.append(el('h4', '', 'Los que más destacan'));
@@ -5597,7 +5651,9 @@
       if (!x && c.offsetParent && VG[id] && !enCurso(VG[id])) { traerFinal(id); continue; }
       if (!r || !D_ || !c.offsetParent || !x || x.estado === 'pre' || D_.fin || Date.now() - D_.t < 28e3) continue;
       D_.t = Date.now();
-      leerDetalle(r).then((d) => { D_.d = d; D_.fin = !!x.fin; repintarViv(id); }).catch(() => { if (x.fin && (D_.ot = (D_.ot || 0) + 1) < 4) { D_.t = 0; setTimeout(detallesVivo, 4000); } });
+const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
+      leerDetalle(r, !!x.fin, (d) => { if (!D_.d) llega(d); }).then((d) => { D_.fin = !!x.fin; llega(d); })
+        .catch(() => { D_.malD = (D_.malD || 0) + 1; D_.t = Date.now() - 28e3 + Math.min(27, 4 * D_.malD) * 1000; repintarViv(id); setTimeout(detallesVivo, Math.min(28, 4 * D_.malD + 1) * 1000); });
     }
   };
   let vivoAnt = '', vivoUlt = 0;
