@@ -2100,7 +2100,7 @@
     const r = refVivo(g.id), o = aliDe(g), falta = Date.parse(g.inicio) - Date.now();
     if (!r || falta > 80 * 60e3 || falta < -3 * 3600e3 || (o && o.l && o.v && o.l.est === 'oficial' && o.v.est === 'oficial') || Date.now() - (onceFutbol.t[g.id] || 0) < 60e3) return;
     onceFutbol.t[g.id] = Date.now();
-    fetch(`${ESPN_V}${r.ruta}/summary?event=${r.ev}`).then((x) => x.json()).then((j) => {
+    pedirEspn(`${r.ruta}/summary?event=${r.ev}`, 15000).then((j) => {
       const n = { ...(aliDe(g) || {}) }; let hay = false;
       for (const x of j.rosters || []) {
         const k = (x.homeAway === 'home') !== !!r.inv ? 'l' : 'v', t = (x.roster || []).filter((p) => p.starter).slice(0, 11);
@@ -5234,7 +5234,8 @@
   let VE = null;             // qué evento es cada juego (datos/vivo_enlaces.json)
   const VIVO = {};           // id -> { l, v, estado, corto, largo, fin, finT, ls, sit }
   const VDET = {};           // id -> { t, d } estadísticas ya bajadas
-  const ESPN_V = 'https://site.api.espn.com/apis/site/v2/sports/';
+  const ESPN_H = ['https://site.api.espn.com/apis/site/v2/sports/', 'https://site.web.api.espn.com/apis/site/v2/sports/'];   // la misma información en dos direcciones
+  let espnH = 0;
   const refVivo = (id) => {
     const r = VE && VE.juegos ? VE.juegos[id] : null;
     if (!r) return null;
@@ -5277,10 +5278,23 @@
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
     return fetch(u, { signal: c.signal }).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); }).finally(() => clearTimeout(t));
   };
-  const leerMarcador = (r) => pedir(r.ruta === 'mlb' ? `https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore` : `${ESPN_V}${r.ruta}/scoreboard/${r.ev}`).then((j) => {
+  // 26-dic: si una dirección de ESPN no responde se prueba la otra, y se sigue con la que respondió
+  const pedirEspn = (p, ms = 6000) => { const h = espnH; return pedir(ESPN_H[h] + p, ms).catch(() => pedir(ESPN_H[1 - h] + p, ms).then((j) => { espnH = 1 - h; return j; })); };
+  const F_ET = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const LISTAS = {};   // «liga|día» -> { t, p }
+  // varios juegos de una liga van en un solo pedido (un sábado eran decenas por minuto); el que no venga en la lista se pide solo
+  const leerEnLista = (r, inicio) => {
+    const d = F_ET.format(new Date(inicio)).replace(/\D/g, ''), k = `${r.ruta}|${d}`, y = LISTAS[k], gr = { 'college-football': '&groups=80', 'mens-college-basketball': '&groups=50' }[r.liga] || '';
+    if (!y || Date.now() - y.t > 8e3) LISTAS[k] = { t: Date.now(), p: pedirEspn(`${r.ruta}/scoreboard?dates=${d}&limit=300${gr}`) };
+    return LISTAS[k].p.then((j) => {
+      const e = (j.events || []).find((q) => String(q.id) === String(r.ev)), x = e ? deMarcador(r, { competitions: e.competitions, status: e.status }) : null;
+      return x && !x.susp ? x : leerMarcador(r);
+    });
+  };
+  const leerMarcador = (r) => (r.ruta === 'mlb' ? pedir(`https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore`) : pedirEspn(`${r.ruta}/scoreboard/${r.ev}`)).then((j) => {
     const x = deMarcador(r, j);
     // a ratos ESPN sigue diciendo «suspendido» de un juego que ya se reanudó (26-dic): manda el resumen del juego
-    return x.susp && r.ruta !== 'mlb' ? pedir(`${ESPN_V}${r.ruta}/summary?event=${r.ev}`).then((q) => deMarcador(r, q.header)).catch(() => x) : x;
+    return x.susp && r.ruta !== 'mlb' ? pedirEspn(`${r.ruta}/summary?event=${r.ev}`, 15000).then((q) => deMarcador(r, q.header)).catch(() => x) : x;
   });
   const deMarcador = (r, j) => {
     if (r.ruta === 'mlb') {
@@ -5313,7 +5327,7 @@
     if (!m || (v && v.t >= m.t * 1000)) return false;
     let x; try { x = deMarcador(r, m.j); } catch (e) { return false; }
     if (x.estado === 'pre' || (x.estado === 'in' && Date.now() - m.t * 1000 > 40 * 60e3)) return false;
-    if (x.estado === 'in') { const h = hhmm(new Date(m.t * 1000).toISOString()); x.resp = h; x.corto = `${x.corto} (${h})`; }
+    if (x.estado === 'in') { const h = hhmm(new Date(m.t * 1000).toISOString()); x.resp = h; }   // la hora se dice solo dentro del juego
     anotarVivo(id, x, m.t * 1000);
     return true;
   };
@@ -5369,7 +5383,7 @@
     const f = el('div', 'viv-fila');
     xs.sort((a, b) => !!VIVO[a.id].fin - !!VIVO[b.id].fin || !!picksDe(b.id).length - !!picksDe(a.id).length);
     for (const g of xs) {
-      const x = VIVO[g.id], b = el('button', 'viv-j' + (x.fin ? ' fin' : '')); b.type = 'button';
+      const x = VIVO[g.id], b = el('button', 'viv-j' + (x.fin ? ' fin' : x.resp ? ' resp' : '')); b.type = 'button';
       const [cl, cv] = coloresDe(g); b.style.setProperty('--cl', cl); b.style.setProperty('--cv', cv);
       const h = el('span', 'viv-h'); h.append(marcaLiga(g.liga), el('b', '', x.corto)); b.append(h);
       for (const [k, nom] of [['l', g.local], ['v', g.visita]]) {
@@ -5406,9 +5420,9 @@
         if (!v && x.fin && [...s.querySelectorAll('.an-chip')].some((q) => /^Final/.test(q.textContent))) return;   // ya dice el final
         ch = el('span', 'an-chip an-chip-viv'); if (v) { ch.title = v.textContent; v.replaceWith(ch); } else s.append(ch);
       }
-      ch.textContent = x.corto; ch.classList.toggle('fin', !!x.fin);
+      ch.textContent = x.corto; ch.classList.toggle('fin', !!x.fin || !!x.resp);
     } else {
-      const h = raiz.querySelector('.cartel-c > b'); if (h) { h.textContent = x.corto; h.classList.toggle('viv-r', !x.fin); }
+      const h = raiz.querySelector('.cartel-c > b'); if (h) { h.textContent = x.corto; h.classList.toggle('viv-r', !x.fin && !x.resp); }
       const ps = raiz.querySelectorAll('.cartel-p > div');
       [x.l, x.v].forEach((n, i) => { if (!ps[i]) return; let b = ps[i].querySelector('b'); if (!b) { b = el('b', ''); ps[i].prepend(b); } b.textContent = n; });
     }
@@ -5447,7 +5461,7 @@
   // detalle.py publica uno de pocos KB: en un juego terminado basta con ese; en vivo sale primero y el de ESPN lo reemplaza.
   const leerDetalle = (r, fin, alLlegar) => {
     const propio = pedir(`datos/detalle/${`${r.ruta}/${r.ev}`.replace(/\//g, '-')}.json?t=${Math.floor(Date.now() / 60e3)}`).then((q) => { const d = deDetalle(r, q.j); d.t = q.t * 1000; d.fin = !!q.fin; return d; });
-    const espn = () => (r.ruta === 'mlb' ? pedir(`https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore,decisions,scoringplays`) : pedir(`${ESPN_V}${r.ruta}/summary?event=${r.ev}`, 20000)).then((j) => deDetalle(r, j));
+    const espn = () => (r.ruta === 'mlb' ? pedir(`https://statsapi.mlb.com/api/v1/schedule?gamePk=${r.ev}&hydrate=linescore,decisions,scoringplays`) : pedirEspn(`${r.ruta}/summary?event=${r.ev}`, 15000)).then((j) => deDetalle(r, j));
     if (fin) return propio.catch(() => null).then((d) => (d && d.fin ? d : espn().catch((e) => { if (d) return d; throw e; })));
     propio.then(alLlegar).catch(() => {});
     return espn().then((d) => (r.ruta === 'mlb' ? propio.catch(() => ({})).then((q) => { d.jug = q.jug || d.jug; return d; }) : d)).catch(() => propio);
@@ -5740,11 +5754,12 @@ const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
     // el que todavía no tiene marcador se pide cada 5 s las primeras veces
     if (!ya && Date.now() - vivoUlt < (activos.some((g) => !VIVO[g.id] && (VMAL[g.id] || 0) < 5) ? 4e3 : activos.length > 12 ? 40e3 : 14e3)) return;
     vivoUlt = Date.now();
+    const porLiga = {}; for (const g of activos) { const r = refVivo(g.id); porLiga[r.ruta] = (porLiga[r.ruta] || 0) + 1; }
     for (const g of activos) {
-      const id = g.id;
+      const id = g.id, r = refVivo(id);
       if (VPIDE.has(id)) continue;   // la anterior sigue en camino; se corta sola a los 8 s
       VPIDE.add(id);
-      leerMarcador(refVivo(id)).then((x) => { VMAL[id] = 0; anotarVivo(id, x); }).catch(() => {
+      (r.ruta !== 'mlb' && porLiga[r.ruta] > 1 ? leerEnLista(r, g.inicio) : leerMarcador(r)).then((x) => { VMAL[id] = 0; anotarVivo(id, x); }).catch(() => {
         VMAL[id] = (VMAL[id] || 0) + 1; if (VDET[id]) VDET[id].mal = VMAL[id];
         return traerRespaldo().then(() => usarRespaldo(id));
       }).then(() => { VPIDE.delete(id); pintarVivos(); });

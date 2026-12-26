@@ -1719,3 +1719,4 @@ body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1
 
 .mer-f tr.antes td { color: var(--tinta-suave); } .mer-f tr.pin td { font-weight: 650; } .mer-f th.n { white-space: normal; line-height: 1.15; vertical-align: bottom; }
 .mer-foto { display: contents; }
+.viv-j.resp .viv-h b { background: #2c3039; }   /* marcador atrasado: sin rojo hasta que vuelva a llegar en directo */
