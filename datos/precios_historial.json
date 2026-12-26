@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T19:33-04:00"
+"foto_cierre": "2026-12-26T03:48-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -43,12 +43,12 @@
 "ventaja": 0.0498,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T04:05-04:00",
-"p_cierre": 0.3551,
-"clv": 0.0831,
+"p_cierre": 0.3504,
+"clv": 0.0687,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T19:33-04:00"
+"foto_cierre": "2026-12-26T03:48-04:00"
 },
 {
 "id": "32a32463c9642d094b2b9904ac953a75|Draw",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T19:33-04:00"
+"foto_cierre": "2026-12-26T03:48-04:00"
 },
 {
 "id": "ea74062cacb8d0c5b9267b578f2c63db|Newcastle United",
@@ -93,8 +93,33 @@
 "ventaja": 0.0427,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T19:33-04:00",
-"p_cierre": 0.2607,
-"clv": 0.0427,
+"p_cierre": 0.2636,
+"clv": 0.0544,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-26T03:48-04:00"
+},
+{
+"id": "680ffa7384c1137e4ff2049506e55af2|Hull City",
+"evento": "680ffa7384c1137e4ff2049506e55af2",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-26",
+"inicio": "2026-12-26T13:30-04:00",
+"partido": "Hull City vs Liverpool",
+"seleccion": "Hull City",
+"clave": "Hull City",
+"cuota": 550,
+"cuota_dec": 6.501,
+"casa": "Unibet (SE)",
+"p_justa": 0.1608,
+"ventaja": 0.0453,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-26T03:48-04:00",
+"p_cierre": 0.1608,
+"clv": 0.0453,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -117,12 +142,12 @@
 "ventaja": 0.0426,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.5292,
-"clv": 0.0425,
+"p_cierre": 0.5387,
+"clv": 0.0612,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T19:33-04:00"
+"foto_cierre": "2026-12-26T03:48-04:00"
 },
 {
 "id": "7064340b123ba9c9621fc6e531258efa|Sunderland",
@@ -142,12 +167,12 @@
 "ventaja": 0.0434,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.2158,
-"clv": 0.0356,
+"p_cierre": 0.2161,
+"clv": 0.0371,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T19:33-04:00"
+"foto_cierre": "2026-12-26T03:48-04:00"
 },
 {
 "id": "79dcbbbd67ed17ef1ca23339107867dc|Derby County",
@@ -167,12 +192,12 @@
 "ventaja": 0.0364,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.3617,
-"clv": 0.067,
+"p_cierre": 0.3508,
+"clv": 0.0349,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-25T19:33-04:00"
+"foto_cierre": "2026-12-26T03:48-04:00"
 },
 {
 "id": "9f478edaec4fc063be0265735992857e|Swansea City",
@@ -192,8 +217,33 @@
 "ventaja": 0.0521,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T19:33-04:00",
-"p_cierre": 0.1644,
-"clv": 0.0521,
+"p_cierre": 0.1682,
+"clv": 0.0765,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-26T03:48-04:00"
+},
+{
+"id": "3b30b37910c1a84cb509453cb81d898d|Draw",
+"evento": "3b30b37910c1a84cb509453cb81d898d",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-26",
+"inicio": "2026-12-26T11:00-04:00",
+"partido": "Stoke City vs Wrexham AFC",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 225,
+"cuota_dec": 3.25,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.3174,
+"ventaja": 0.0316,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-26T03:48-04:00",
+"p_cierre": 0.3174,
+"clv": 0.0316,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -218,9 +268,9 @@
 "detectado": "2026-12-24T08:28-04:00",
 "p_cierre": 0.4216,
 "clv": 0.0877,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "108-116",
+"unidades": -1.0,
 "foto_cierre": "2026-12-25T23:25-04:00"
 },
 {
