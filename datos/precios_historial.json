@@ -18,12 +18,12 @@
 "ventaja": 0.0487,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T10:05-04:00",
-"p_cierre": 0.1176,
-"clv": -0.0006,
+"p_cierre": 0.1154,
+"clv": -0.0193,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T03:48-04:00"
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -43,12 +43,12 @@
 "ventaja": 0.0498,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T04:05-04:00",
-"p_cierre": 0.3504,
-"clv": 0.0687,
+"p_cierre": 0.3465,
+"clv": 0.0568,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T03:48-04:00"
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "32a32463c9642d094b2b9904ac953a75|Draw",
@@ -68,12 +68,12 @@
 "ventaja": 0.0506,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T04:05-04:00",
-"p_cierre": 0.3086,
-"clv": 0.0647,
+"p_cierre": 0.3192,
+"clv": 0.1012,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T03:48-04:00"
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "ea74062cacb8d0c5b9267b578f2c63db|Newcastle United",
@@ -93,12 +93,12 @@
 "ventaja": 0.0427,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T19:33-04:00",
-"p_cierre": 0.2636,
-"clv": 0.0544,
+"p_cierre": 0.2701,
+"clv": 0.0804,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T03:48-04:00"
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "680ffa7384c1137e4ff2049506e55af2|Hull City",
@@ -118,11 +118,12 @@
 "ventaja": 0.0453,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T03:48-04:00",
-"p_cierre": 0.1608,
-"clv": 0.0453,
+"p_cierre": 0.1448,
+"clv": -0.0587,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "e2a2fa09d2bd02cdc67c863c701b4d39|Brighton and Hove Albion",
@@ -142,12 +143,12 @@
 "ventaja": 0.0426,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.5387,
-"clv": 0.0612,
+"p_cierre": 0.5348,
+"clv": 0.0536,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T03:48-04:00"
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "7064340b123ba9c9621fc6e531258efa|Sunderland",
@@ -167,12 +168,12 @@
 "ventaja": 0.0434,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.2161,
-"clv": 0.0371,
+"p_cierre": 0.2146,
+"clv": 0.0299,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T03:48-04:00"
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "79dcbbbd67ed17ef1ca23339107867dc|Derby County",
@@ -192,12 +193,12 @@
 "ventaja": 0.0364,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T13:00-04:00",
-"p_cierre": 0.3508,
-"clv": 0.0349,
+"p_cierre": 0.3561,
+"clv": 0.0505,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T03:48-04:00"
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "9f478edaec4fc063be0265735992857e|Swansea City",
@@ -217,12 +218,12 @@
 "ventaja": 0.0521,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T19:33-04:00",
-"p_cierre": 0.1682,
-"clv": 0.0765,
+"p_cierre": 0.1663,
+"clv": 0.0643,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T03:48-04:00"
+"foto_cierre": "2026-12-26T08:09-04:00"
 },
 {
 "id": "3b30b37910c1a84cb509453cb81d898d|Draw",
@@ -242,8 +243,57 @@
 "ventaja": 0.0316,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T03:48-04:00",
-"p_cierre": 0.3174,
-"clv": 0.0316,
+"p_cierre": 0.3183,
+"clv": 0.0345,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-26T08:09-04:00"
+},
+{
+"id": "979b7e8121315bc681757f3856426d58|Leyton Orient",
+"evento": "979b7e8121315bc681757f3856426d58",
+"deporte_api": "soccer_england_league1",
+"liga": "Inglaterra · League One",
+"deporte": "Fútbol",
+"fecha": "2026-12-26",
+"inicio": "2026-12-26T11:00-04:00",
+"partido": "Milton Keynes Dons vs Leyton Orient",
+"seleccion": "Leyton Orient",
+"clave": "Leyton Orient",
+"cuota": 350,
+"cuota_dec": 4.499,
+"casa": "Unibet (SE)",
+"p_justa": 0.2324,
+"ventaja": 0.0456,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-26T08:09-04:00",
+"p_cierre": 0.2324,
+"clv": 0.0456,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "9b2b8f1670af8c1e03edf1e9f5e2e2f7|Leeds United",
+"evento": "9b2b8f1670af8c1e03edf1e9f5e2e2f7",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-26",
+"inicio": "2026-12-26T08:30-04:00",
+"partido": "Aston Villa vs Leeds United",
+"seleccion": "Leeds United",
+"clave": "Leeds United",
+"cuota": 270,
+"cuota_dec": 3.701,
+"casa": "Unibet (SE)",
+"p_justa": 0.2785,
+"ventaja": 0.0306,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-26T08:09-04:00",
+"p_cierre": 0.2785,
+"clv": 0.0306,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
