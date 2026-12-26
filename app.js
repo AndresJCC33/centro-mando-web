@@ -2228,17 +2228,16 @@
     pon('Últimos juegos', [['l', g.local], ['v', g.visita]].map(([k, n]) => (fo(k) ? `${n}: ${fo(k)}` : '')));
     return L.join('\n').slice(0, 4500);
   };
-  const preguntarIA = (g) => {
-    const s = el('div', 'ia'), i = el('input', 'ia-i'), b = el('a', 'ia-b'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6l6 6-6 6"/></svg>'; b.setAttribute('aria-label', 'Preguntar'); i.type = 'text'; i.maxLength = 300; i.enterKeyHint = 'go'; i.autocomplete = 'off';
-    const van = enCurso(g), fin = !van && terminoG(g);
-    i.placeholder = 'Pregúntale a Claude'; const base = fin ? '¿Por qué terminó así?' : van ? '¿Cómo va este juego?' : '¿Cómo ves este juego?'; i.setAttribute('aria-label', 'Pregunta para Claude sobre este juego');
-    b.target = '_blank'; b.rel = 'noopener';
-    const arma = () => { const t = textoIA(g, i.value.trim() || base); b.href = `https://claude.ai/new?q=${encodeURIComponent(t)}`; return t; };
-    b.href = 'https://claude.ai/new';
-    b.addEventListener('click', () => { try { navigator.clipboard.writeText(arma()).then(() => { av.hidden = false; }).catch(() => {}); } catch (e) { arma(); } });
-    i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); b.click(); } });
-    const f = el('div', 'ia-f'), av = el('p', 'nota', 'Pregunta copiada. Si Claude abre vacío, pégala.'); av.hidden = true;
-    f.append(i, b); s.append(f, av);
+  const botonIA = (g) => {
+    const s = el('div', 'ia'), b = el('a', 'an-camp ia-b'), av = el('p', 'nota', 'Copiado. Si Claude abre vacío, pégalo.'); av.hidden = true;
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.800 5.200L18 11l-5.200 1.800L11 18l-1.800-5.200L4 11l5.200-1.800zM18.500 16v4M16.500 18h4"/></svg>'; b.append(el('span', '', 'Analizar con IA'));
+    b.target = '_blank'; b.rel = 'noopener'; b.href = 'https://claude.ai/new';
+    b.addEventListener('click', () => {   // se arma al tocar: lleva las cuotas y el marcador de ese momento
+      const t = textoIA(g, !enCurso(g) && terminoG(g) ? 'Analízame cómo terminó este juego y por qué.' : 'Analízame este juego.');
+      b.href = `https://claude.ai/new?q=${encodeURIComponent(t)}`;
+      try { navigator.clipboard.writeText(t).then(() => { av.hidden = false; }).catch(() => {}); } catch (e) { /* sin portapapeles */ }
+    });
+    s.append(b, av);
     return s;
   };
   const tarjetaAnalisis = (g) => {
@@ -2413,7 +2412,7 @@
     if (otras.length) { const ul = el('ul', 'an-pocas'); for (const l of otras) ul.append(el('li', /^Baja/.test(l) ? 'baja' : '', l)); resumen.append(ul); }
     const conVivo = enCurso(g), conFin = !conVivo && terminoG(g);   // 26-dic (Andrés): al terminar no se borra, queda como «Final»
     if (conVivo || conFin) panel('viv', conFin ? 'Final' : 'En vivo', cajaVivo(g));
-    panel('res', 'Resumen', resumen, g.id && fDia !== 'ayer' ? preguntarIA(g) : null, q, avisoAli(g), bloqueTB(g), ve, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), g.tres ? null : bloqueKalshi(g));
+    panel('res', 'Resumen', resumen, g.id && fDia !== 'ayer' ? botonIA(g) : null, q, avisoAli(g), bloqueTB(g), ve, bloqueAlineacion(g), bloqueDescanso(g), bloqueArbitros(g), g.tres ? null : bloqueKalshi(g));
     // goles (fútbol) o puntos: hándicap, total y clima
     const h = el('section', 'an-bloque');
     if (g.hcp) {
@@ -5452,7 +5451,7 @@
     if (raiz.classList.contains('an-juego')) {
       const s = raiz.firstElementChild, eqs = s.querySelectorAll('.an-equipos > span');
       raiz.classList.toggle('envivo', !x.fin);
-      if (x.fin) for (const b of raiz.querySelectorAll('.an-camp')) b.remove();   // ya terminó: no hay qué avisar
+      if (x.fin) for (const b of raiz.querySelectorAll('.an-camp:not(.ia-b)')) b.remove();   // ya terminó: no hay qué avisar
       [x.l, x.v].forEach((n, i) => {
         if (!eqs[i]) return;
         let m = eqs[i].querySelector('.an-marc');
