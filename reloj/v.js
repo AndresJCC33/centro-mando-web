@@ -14,14 +14,14 @@ if(d[0]=='football'&&q.down>0&&t.name!='STATUS_HALFTIME'){o.b=q.possession==h.id
 var x=h.linescores||[],y=a.linescores||[],r=d[0]=='hockey'?3:d[0]=='soccer'||d[1]=='mens-college-basketball'?2:4;
 for(var i=0;i<Math.max(x.length,y.length);i++)o.ls.push([i<r?i+1:'TE',(x[i]||{}).value,(y[i]||{}).value]);return o}
 function mlb(j){var g=j.dates[0].games[0],q=g.linescore||{},e=g.status.abstractGameState,n=q.currentInning,m=q.inningState=='Middle'||q.inningState=='End',t=q.teams||{},h=t.home||{},a=t.away||{};
-return{st:e=='Final'?'post':e=='Live'?'in':'pre',ok:1,h:+g.teams.home.score||0,a:+g.teams.away.score||0,x:n?(m?'Fin ':q.isTopInning?'▲ ':'▼ ')+n:'En juego',
+return{st:e=='Final'?'post':e=='Live'?'in':'pre',ok:!/postpon|suspend|cancel/i.test(g.status.detailedState||''),h:+g.teams.home.score||0,a:+g.teams.away.score||0,x:n?(m?'Fin ':q.isTopInning?'▲ ':'▼ ')+n:'En juego',
 nt:e=='Live'&&q.outs!=null&&!m?q.outs+(q.outs==1?' out':' outs'):'',ls:h.hits==null?[]:[['H',h.hits,a.hits],['E',h.errors,a.errors]]}}
 function va(n,l,v){var m=n.dataset.m,s=n.dataset.s,x=parseFloat(n.dataset.n);if(m=='ml'||m=='1x2')return s=='l'?l-v:s=='v'?v-l:l==v?1:-1;
 if(m=='hcp')return(l-v+x)*(s=='l'?1:-1);if(m=='tot')return(l+v-x)*(s=='o'?1:-1);return null}
 function como(n,l,v,f,ok){var g=va(n,l,v);if(g===null||f&&!ok)return'';if(f)return g>0?'ganado':g<0?'perdido':'nulo';return n.dataset.m=='tot'?'van '+(l+v):g>0?'va ganando':g<0?'va perdiendo':'empatado'}
 function pc(x){return Math.round(x*100)+' %'}
 function pinta(n,o){var z=Z&&Z.contains(n),i=!!n.dataset.i,l=i?o.a:o.h,v=i?o.h:o.a;if(o.st=='pre'&&z)vx(n,true);if(!o.st||o.st=='pre'||isNaN(l)||isNaN(v))return;
-var f=o.st=='post',ok=f&&o.ok;n.fin=f;n.si=!f;n.classList.toggle('vv',!f);vx(n,false);n.querySelector('.t').textContent=f?(ok?'Final':'Suspendido'):o.x;
+var f=o.st=='post',ok=f&&o.ok;n.fin=ok;n.si=!f;n.classList.toggle('vv',!f);vx(n,false);n.querySelector('.t').textContent=f?(ok?'Final':'Suspendido'):o.x;
 if(n.classList.contains('j')){var q=n.querySelectorAll('.q b');q[0].textContent=l;q[1].textContent=v;if(ok&&l!=v)n.querySelector('.m').classList.add(l>v?'gl':'gv');debajo(n,o,i,l,v,f,ok)}
 else{var g=va(n,l,v),r=como(n,l,v,f,ok);n.querySelector('.rs').textContent=l+' – '+v+'\n'+r;if(ok&&g<0)n.classList.add('p');n.classList.add('vv')}
 if(z&&f&&!n.closest('.vf')){var w=D.createElement('div');w.dataset.l=n.closest('.bl').dataset.l;w.appendChild(n);Z.querySelector('.vf').appendChild(w)}}
