@@ -1252,7 +1252,7 @@
   "local": "Caribes de Anzoategui",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
-   "t": "2026-12-26T15:16-04:00",
+   "t": "2026-12-26T15:32-04:00",
    "ml": [
     1.769,
     null,
@@ -1273,7 +1273,106 @@
   "local": "Cardenales de Lara",
   "visita": "Tiburones de La Guaira",
   "tb_ultima": {
-   "t": "2026-12-26T15:16-04:00",
+   "t": "2026-12-26T15:32-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Ildemaro Vargas",
+     "Jecksson Flores",
+     "Javier Sanoja",
+     "Gabriel Moreno",
+     "Rangel Ravelo",
+     "Jesús Bastidas",
+     "Danry Vasquez",
+     "Ali Sánchez",
+     "Yonny Hernández"
+    ],
+    "pos": [
+     "2B",
+     "LF",
+     "CF",
+     "DH",
+     "1B",
+     "SS",
+     "RF",
+     "C",
+     "3B"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Luisangel Acuña",
+     "Yohendrick Piñango",
+     "Carlos Pérez",
+     "Rafael Ortega"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Brayan Rocchio",
+     "Juniel Querecuto",
+     "Daniel Montano",
+     "Jose Cordova",
+     "Carlos Tocci"
+    ],
+    "pos": [
+     "CF",
+     "2B",
+     "RF",
+     "1B",
+     "SS",
+     "3B",
+     "DH",
+     "C",
+     "LF"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Sebastián Rivero",
+     "Jurickson Profar",
+     "Alcides Escobar",
+     "Luis Lara"
+    ]
+   },
+   "visto": "2026-12-26T15:47",
+   "tb_al_ver": {
+    "t": "2026-12-26T15:32-04:00",
+    "ml": [
+     1.647,
+     null,
+     2.1
+    ],
+    "tot": [
+     {
+      "linea": 11.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Anderson Espinoza",
+  "sp_visita": "Chris Devenski",
+  "visto": "2026-12-26T15:47",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-26T15:32-04:00",
    "ml": [
     1.647,
     null,
@@ -1294,7 +1393,7 @@
   "local": "Aguilas del Zulia",
   "visita": "Leones del Caracas",
   "tb_ultima": {
-   "t": "2026-12-26T15:16-04:00",
+   "t": "2026-12-26T15:32-04:00",
    "ml": [
     1.833,
     null,
