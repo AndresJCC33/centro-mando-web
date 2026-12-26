@@ -175,9 +175,9 @@ def factor_rival(L, M, riv, k, antes=None, peso=0.5, tope=0.15):
 
 
 # ---------------------------------------------------------------- historia de un jugador
-def historia(L, tid, antes=None):
+def historia(L, tid, antes=None, n=None):
     """{pid: {"nombre", "pos", "apar": [(i, stats, titular)], "n_eq": partidos del equipo}} en la ventana."""
-    js = L.juegos(tid, antes)
+    js = L.juegos(tid, antes, n)
     out = {}
     for i, (f, eid, riv) in enumerate(js):
         cj = L.caja(eid, tid)
@@ -926,9 +926,95 @@ CUANTOS = {"NBA": 5, "NCAAB": 5, "Fútbol": 11, "LVBP": 9}
 NO_JUEGA = re.compile(r"^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)")
 
 
-def titulares(L, h, jsx, bajas):
-    """Alineación probable (24-dic, Andrés): los que más arrancaron en los últimos 5 partidos, sin los que ya se sabe que no juegan.
-    {"n": partidos mirados, "xs": [[nombre, pos, veces]], "fijos": [los que arrancan casi siempre, jueguen hoy o no]}."""
+def _dias(a, b):
+    """Días entre dos fechas ISO (a − b)."""
+    f = lambda t: datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+    return (f(a) - f(b)).days
+
+
+def _linea(p):
+    """Línea de un puesto de fútbol: 0 portero, 1 defensa, 2 contención, 3 medio, 4 mediapunta, 5 ataque."""
+    for i, r in ((0, r"^(G|GK)$"), (1, r"^(RB|LB|CD|CB|D|[LR]WB)"), (2, r"^(DM|SW)"), (4, r"^AM"), (3, r"^(CM|LM|RM|M)")):
+        if re.match(r, p or ""):
+            return i
+    return 5
+
+
+def _afin(dep, puesto, jugo):
+    """Qué tan bien cubre un puesto quien jugó en otro (1 = el mismo; 0 = no puede)."""
+    if puesto == jugo:
+        return 1.0
+    if dep == "LVBP":
+        exterior = {"LF", "CF", "RF"}
+        return 0.7 if {puesto, jugo} <= exterior or puesto == "DH" else 0.0 if puesto == "C" else 0.3
+    a, b = _linea(puesto), _linea(jugo)
+    if (a == 0) != (b == 0):
+        return 0.0
+    return 0.8 if a == b else 0.6 if abs(a - b) == 1 else 0.3
+
+
+def ultimo_once(L, tid, jsx, fuera):
+    """26-dic: el último once (o los últimos nueve bateadores) con su puesto, y quién entra por los que no juegan.
+    Medido en 1.305 onces de fútbol: repetir el último acierta 8,6 de 11; «los que más arrancaron en 5», 8,2. En LVBP, igual (7,0 de 9)."""
+    m = CUANTOS[L.dep]
+    onces = []   # del más nuevo al más viejo
+    for _, eid, _ in reversed(jsx):
+        o = [p for p in L.caja(eid, tid)["pl"] if p[3] and not (L.dep == "LVBP" and p[2] in ("P", "Abridor"))]
+        if len(o) == m:
+            onces.append(o)
+    if not onces:
+        return None
+    roja = {p[0] for p in onces[0] if (_f(p[4].get("rojas")) or 0) > 0}   # expulsado: 93 % no juega el siguiente
+    libre = lambda p: _ns(p[1]) not in fuera and p[0] not in roja
+    ya = {p[0] for p in onces[0] if libre(p)}
+    out = []
+    for p in onces[0]:
+        if libre(p):
+            out.append([p[0], p[1], p[2]])
+            continue
+        punt = defaultdict(float)
+        nom = {}
+        for i, o in enumerate(onces[:8]):
+            for q in o:
+                if q[0] not in ya and libre(q):
+                    punt[q[0]] += 0.65 ** i * _afin(L.dep, p[2], q[2])
+                    nom[q[0]] = q[1]
+        mejor = max(punt, key=punt.get, default=None)
+        if mejor and punt[mejor] > 0:
+            ya.add(mejor)
+            out.append([mejor, nom[mejor], p[2]])
+    return out
+
+
+def dato_jugador(L, tid):
+    """{nombre: dato corto} para la cancha: puntos por juego (básquet), yardas (NFL y NCAAF), G y A (NHL), promedio o efectividad (LVBP)."""
+    h, _ = historia(L, tid, n=99 if L.dep == "LVBP" else None)
+    out = {}
+    for x in h.values():
+        ap = [st for _, st, _ in x["apar"]]
+        s = lambda k: sum(_f(st.get(k)) or 0 for st in ap)
+        n, t = len(ap), None
+        if not n:
+            continue
+        if L.dep in BASKET:
+            t = f"{s('pts') / n:.1f} pts"
+        elif L.dep in AMER:
+            k = {"QB": "pass_yds", "RB": "rush_yds", "WR": "rec_yds"}.get(x["pos"])
+            t = f"{s(k) / n:.0f} yds" if k and s(k) > 0 else None
+        elif L.dep == "NHL":
+            sa = s("sa")
+            t = f"{s('sv') / sa:.3f}".lstrip("0") if sa else f"{s('g'):.0f} G · {s('a'):.0f} A" if any("g" in st for st in ap) else None
+        elif L.dep == "LVBP":
+            ab, outs = s("ab"), s("outs")
+            t = f"{s('hits') / ab:.3f}".lstrip("0") if ab >= 5 else f"{s('er') * 27 / outs:.2f} EFE" if outs >= 9 else None
+        if t:
+            out[x["nombre"]] = t
+    return out
+
+
+def titulares(L, h, jsx, bajas, tid=None):
+    """Alineación probable. Fútbol y LVBP: la última, sin los que ya se sabe que no juegan. Lo demás (24-dic, Andrés): los que más arrancaron.
+    {"n": partidos mirados, "xs": [[nombre, pos, veces]], "ult": 1 si es la última, "fijos": [los que arrancan casi siempre, jueguen hoy o no]}."""
     if not jsx:
         return None
     n = min(5, len(jsx))
@@ -956,6 +1042,12 @@ def titulares(L, h, jsx, bajas):
         if v and not (L.dep == "LVBP" and x["pos"] in ("P", "Abridor")):
             ar.append((len(v), max(v), x))
     ar.sort(key=lambda t: (-t[0], -t[1]))
+    fijos = [x["nombre"] for v, _, x in ar if v >= 0.6 * n]
+    if L.dep in ("Fútbol", "LVBP") and tid is not None:
+        u = ultimo_once(L, tid, jsx, fuera)
+        if u and len(u) >= m - 1:
+            veces = {x["pid"]: v for v, _, x in ar}
+            return {"n": n, "ult": 1, "xs": [[nom, pos, veces.get(pid, 0)] for pid, nom, pos in u], "fijos": fijos}
     xs, porteros = [], 0
     for v, _, x in ar:
         if len(xs) == m or _ns(x["nombre"]) in fuera:
@@ -965,7 +1057,6 @@ def titulares(L, h, jsx, bajas):
             continue   # un portero, ni dos ni ninguno
         porteros += g
         xs.append([x["nombre"], x["pos"], v])
-    fijos = [x["nombre"] for v, _, x in ar if v >= 0.6 * n]
     return {"n": n, "xs": xs, "fijos": fijos} if len(xs) >= m - 1 else None
 
 
@@ -1069,9 +1160,18 @@ def armar(cache, js, ahora, errores=None):
                            "noticias": (N.get(f"{j['ruta']}|{tid}") or {}).get("a", [])[:3],
                            "alineacion": bool(ALI.get((j["id"], str(tid))))}
             try:
-                tt = titulares(L, h, jsx, b)
+                Lt, ht, jt = L, h, jsx
+                if L.dep == "Fútbol":   # en copas, si ese torneo no tiene un once reciente, el de su liga
+                    otras = [X for X in Ls.values() if X.dep == "Fútbol" and X is not L and X.partidos.get(str(tid))]
+                    X = max(otras, key=lambda X: X.partidos[str(tid)][-1][0], default=None)
+                    mia = L.partidos.get(str(tid)) or []
+                    if X and (not mia or _dias(X.partidos[str(tid)][-1][0], mia[-1][0]) > 30):
+                        Lt, (ht, jt) = X, historia(X, tid)
+                tt = titulares(Lt, ht, jt, b, tid)
                 if tt:
                     lados[lado]["tit"] = tt
+                if L.dep != "Fútbol":   # en fútbol los goles y asistencias vienen con el plantel (alineaciones.py)
+                    lados[lado]["dat"] = dato_jugador(L, tid)
             except Exception as e:  # noqa: BLE001
                 errores.append(f"titulares: {type(e).__name__}")
         eq = []

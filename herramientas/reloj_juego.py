@@ -108,6 +108,54 @@ def clarito(c):
     return "#" + "".join(f"{round(x + (255 - x) * k):02x}" for x in R._rgb(c))
 
 
+# ------------------------------------------------------------ la alineación en la cancha (26-dic), igual que en la página (app.js, filasAli)
+SITIO = {"CF": (50, 11), "LF": (17, 24), "RF": (83, 24), "SS": (31, 42), "2B": (69, 42), "3B": (13, 61), "1B": (85, 61), "P": (50, 59), "C": (50, 84), "DH": (85, 88)}
+
+
+def filas_ali(dep, x):
+    """Las filas de un equipo desde su arco (o aro) hacia el centro, o None si se deja en lista (NFL: son 22 y no caben en el reloj)."""
+    xs = x.get("c") or x.get("f") or []
+    por = lambda *ks: [j for k in ks for j in xs if j[0] == k][:len(ks)]
+    if dep == "Fútbol":
+        F = any(j[0] == "F" for j in xs)
+        def li(p):
+            for i, q in ((0, r"(G|GK)$"), (1, r"(RB|LB|CD|CB|D|[LR]WB)"), (2, r"(DM|SW)"), (4, r"AM"), (3, r"(CM|LM|RM|M)")):
+                if re.match(q, p):
+                    return i
+            return 4 if F and re.match(r"CF-[LR]$", p) else 5
+        la = lambda p: -2 if re.match(r"(LB|LWB|LM|LF|LW)$", p) else 2 if re.match(r"(RB|RWB|RM|RF|RW)$", p) else -1 if p.endswith("-L") or p == "LCF" else 1 if p.endswith("-R") or p == "RCF" else 0
+        fs = [sorted((j for j in xs if li(j[0]) == i), key=lambda j: la(j[0])) for i in range(6)]
+        return [f for f in fs if f] if len(xs) >= 10 else None
+    if dep == "NHL":
+        return [f for f in (por("G"), por("LD", "RD"), por("LW", "C", "RW")) if f] if x.get("c") else None
+    if dep in ("NBA", "NCAAB"):
+        if len(xs) != 5:
+            return None
+        o = por("PF", "C", "SF", "SG", "PG")
+        o = o if len(o) == 5 else sorted(xs, key=lambda j: "CFG".find(j[0][:1]))
+        return [o[:2], o[2:4], o[4:]]
+    if dep == "LVBP" and x.get("c"):
+        return [x["c"]]
+    return None
+
+
+def dibujo(dep, F, c):
+    ap, todos = lambda n: re.sub(r"^\S+ ", "", re.sub(r"\s(Jr\.?|Sr\.?|II|III|IV)$", "", n)), [j for f in F for j in f]
+    llano = lambda t: unicodedata.normalize("NFD", ap(t)).encode("ascii", "ignore").decode().lower()
+    rep = [llano(j[1]) for j in todos]
+
+    def uno(j, pos=""):
+        n = ap(j[1])
+        n = f"{j[1][0]}. {n}" if rep.count(llano(j[1])) > 1 else n
+        d = j[2] if j[2] == "duda" else f"{j[5]}.º" if len(j) > 5 and j[5] else ""
+        return (f'<p{pos}><svg viewBox="0 0 32 28"><path d="{"M9.8 1.2c.4 5.2-.9 8.7-3.6 10.8V27h19.6V12c-2.7-2.1-4-5.6-3.6-10.8h-3.3c-.5 3.7-5.3 3.7-5.8 0Z" if dep in ("NBA", "NCAAB") else "M11.4 1.8 4 4.9.9 12l5.5 2.7.9-1.7V27h17.4V13l.9 1.7L31.1 12 28 4.9l-7.4-3.1c-1.7 2.7-7.5 2.7-9.2 0Z"}"/>'
+                f'<text x="16" y="20.5">{re.sub("[^0-9]", "", j[3]) if len(j) > 3 else ""}</text></svg><b>{esc(n)}</b>{f"<i>{esc(d)}</i>" if d else ""}</p>')
+    if dep == "LVBP":
+        return (f'<div class="cp be" style="--c:{c}"><svg class="dm" viewBox="0 0 100 100"><path fill="#14492f" d="M50 92 2 42Q50-20 98 42Z"/><path fill="#5b3a22" d="M50 93 17 59Q50 16 83 59Z"/><path fill="#14492f" stroke="#ffffff70" stroke-width=".6" d="M50 87 28 64 50 41 72 64Z"/></svg>'
+                + "".join(uno(j, f' style="left:{SITIO[j[0]][0]}%;top:{SITIO[j[0]][1]}%"') for j in todos if j[0] in SITIO) + "</div>")
+    return f'<div class="cp {"ba_" if dep in ("NBA", "NCAAB") else "ho" if dep == "NHL" else "fu"}" style="--c:{c}">' + "".join(f'<div>{"".join(map(uno, f))}</div>' for f in F) + "</div>"
+
+
 class Ficha:
     def __init__(self, f, PD, LG, COL, EV, DIN, d0, estado="", res=None, prorroga=False):
         self.f, self.g, self.PD, self.LG, self.COL, self.EV, self.DIN = f, f["g"], PD, LG, COL, EV, DIN
@@ -438,7 +486,7 @@ class Ficha:
                 continue
             r = [x["r"] for x in xs]
             res = f'{r.count("G")}G {str(r.count("E")) + "E " if "E" in r else ""}{r.count("P")}P'
-            filas = "".join(f'<tr><td>{x["f"][8:10]}/{x["f"][5:7]}</td><td>{"vs" if x["casa"] else "@"} {esc(R.corto({**self.g, "local": x["rival"], "cod": None}, "l"))}</td><td class="nu">{esc(x["m"])}</td><td><i class="g{x["r"]}">{x["r"]}</i></td></tr>' for x in xs)
+            filas = "".join(f'<tr><td>{x["f"][8:10]}/{x["f"][5:7]}</td><td><small class="cf">{"casa" if x["casa"] else "fuera"}</small>{esc(R.corto({**self.g, "local": x["rival"], "cod": None}, "l"))}</td><td class="nu">{esc(x["m"])}</td><td><i class="g{x["r"]}">{x["r"]}</i></td></tr>' for x in xs)
             h += f'<p class="eq">{self.esc_(n)}<b>{esc(self.eq(n))}</b><small>{res}</small></p><table class="ul">{filas}</table>'
         return sec("Últimos 5", h)
 
@@ -466,7 +514,7 @@ class Ficha:
                 f = str(x["f"])
                 co = next((c for r, c in COPA if r in str(x.get("liga") or "").lower()), None)
                 rp = x.get("rpct")
-                filas += (f'<tr><td>{DS[datetime.fromisoformat(f[:10]).weekday()]} {int(f[8:10])}</td><td>{"n" if x.get("neutral") else "vs" if x.get("casa") else "@"} {esc(x["rival"])}</td>'
+                filas += (f'<tr><td>{DS[datetime.fromisoformat(f[:10]).weekday()]} {int(f[8:10])}</td><td><small class="cf">{"neutral" if x.get("neutral") else "casa" if x.get("casa") else "fuera"}</small>{esc(x["rival"])}</td>'
                           f'<td class="nu {"" if rp is None or co else "mal" if rp >= .6 else "si" if rp <= .4 else ""}">{esc(co or x.get("rec") or "—")}</td></tr>')
             h += f'<p class="eq">{self.esc_(n)}<b>{esc(self.eq(n))}</b></p><table class="ul">{filas}</table>'
         return sec("Próximos 5", h)
@@ -539,6 +587,22 @@ class Ficha:
         m = re.search(r"\s([+−-]?\d+(\.\d+)?)$", s)
         return esc((self.L if k == "l" else self.V) + (" " + m[1].replace("-", "−") if m else "")) if k else esc(s)
 
+    def pares(self, k):
+        """Los dos lados de un mercado: [(etiqueta, % dinero, % boletos)] con el local (o el Más) primero, o None."""
+        d = self.f.get("dk") or {}
+        F = [x for x in (d.get("mercados") or {}).get(k) or [] if len(x) > 3]
+        lado = lambda x: ("l" if str(x[0]).startswith("Over") else "v") if k == "total" else self.lado_dk(d, x[0])
+        if len(F) > 2 and any(abs(sum(x[i] for x in F) - 100) > 4 for i in (2, 3)):   # la NHL trae dos mercados de ganador: vale el primero
+            F = F[:2] if abs(F[0][2] + F[1][2] - 100) <= 2 else []
+        if len(F) == 2:
+            F = F[::-1] if lado(F[0]) == "v" else F
+            return [(self.sel_dk(d, x[0]), x[2], x[3]) for x in F]
+        s = {q: [x for x in F if lado(x) == q] for q in "lv"}
+        if not s["l"] or not s["v"]:
+            return None
+        nom = ("Más", "Menos") if k == "total" else (esc(self.L), esc(self.V))
+        return [(n, sum(x[2] for x in s[q]), sum(x[3] for x in s[q])) for n, q in zip(nom, "lv")]
+
     def recomendado(self):
         r, d = self.f.get("din") or {}, self.f.get("dk")
         if not r and not d:
@@ -553,11 +617,11 @@ class Ficha:
         """(texto del público, ¿ya se puede leer?) con el mercado de ganador o, si aún está casi vacío, el de hándicap."""
         d = self.f.get("dk") or {}
         for k in ("ml", "spread"):
-            F = [x for x in (d.get("mercados") or {}).get(k) or [] if len(x) > 3]
-            if len(F) < 2 or any(v >= 97 for x in F for v in (x[2], x[3])):
+            F = self.pares(k)
+            if not F or any(v >= 97 for x in F for v in x[1:]):
                 continue
-            x = max(F, key=lambda y: y[2])
-            q, a, b = f"<b>{self.sel_dk(d, x[0])}</b>", x[2], x[3]
+            x = max(F, key=lambda y: y[1])
+            q, a, b = f"<b>{x[0]}</b>", x[1], x[2]
             if a < 55 and 45 <= b <= 55:
                 return "Muy repartido entre los dos.", True
             if b >= 50:
@@ -610,18 +674,16 @@ class Ficha:
         d = self.f.get("dk") or {}
         h, pocas = "", []
         for k, n in (("ml", "Ganador"), ("spread", "Hándicap"), ("total", "Total")):
-            F = (d.get("mercados") or {}).get(k) or []
-            if len(F) < 2:
+            F = self.pares(k)
+            if not F:
                 continue
-            if any(v >= 97 for x in F for v in x[2:4]):   # casi todo de un lado: aún no hay volumen, la barra confunde
+            if any(v >= 97 for x in F for v in x[1:]):   # casi todo de un lado: aún no hay volumen, la barra confunde
                 pocas.append(n.lower())
                 continue
-            if k == "total" and str(F[0][0]).startswith("Under") or k != "total" and self.lado_dk(d, F[0][0]) == "v":
-                F = [F[1], F[0], *F[2:]]
             c = ("#2f9e63", "#c2574b") if k == "total" else ("var(--l)", "var(--v)")
-            a, b = F[:2]
-            h += (f'<div class="dk"><h3>{n}</h3><p class="c2"><span>{self.sel_dk(d, a[0])}</span><span>{self.sel_dk(d, b[0])}</span></p>'
-                  + "".join(f'<div class="fq lad"><small>{t}</small>{pila([(a[i] / 100, c[0], str(a[i]) + " %"), (b[i] / 100, c[1], str(b[i]) + " %")], minimo=.23)}</div>' for t, i in (("Dinero", 2), ("Boletos", 3))) + "</div>")
+            a, b = F
+            h += (f'<div class="dk"><h3>{n}</h3><p class="c2"><span>{a[0]}</span><span>{b[0]}</span></p>'
+                  + "".join(f'<div class="fq lad"><small>{t}</small>{pila([(a[i] / 100, c[0], str(a[i]) + " %"), (b[i] / 100, c[1], str(b[i]) + " %")], minimo=.23)}</div>' for t, i in (("Dinero", 1), ("Boletos", 2))) + "</div>")
         if pocas and h:
             h += nota(f"Pocas apuestas todavía en {' y '.join(pocas)}.")
         return sec("Qué apuesta la gente", h, nota("Boletos: cuántas apuestas. Dinero: cuánta plata. En DraftKings.") if h else "")
@@ -646,15 +708,25 @@ class Ficha:
         o, r = self.f.get("ali") or {}, ""
         for t in o.get("ojo") or []:
             r += f'<div class="b"><p class="ti dud">{esc(t)}</p></div>'
-        fila = lambda x: f'<p class="al"><small>{esc(x[0])}</small><b>{esc(x[1])}</b>{f"""<i{' class="dud"' if x[2] == "duda" else ""}>{esc(x[2])}</i>""" if x[2] else ""}</p>'
+        dep = self.g["deporte"]
+        def fila(x):
+            m = "" if re.match(r"\d/\d", x[2] or "") else x[2]
+            d = m or (x[4] if len(x) > 4 else "")
+            return f'<p class="al"><small>{esc(x[0])}</small><b>{esc(x[1])}</b>{f"""<i{' class="dud"' if m == "duda" else ""}>{esc(d)}</i>""" if d else ""}</p>'
         for k, n in (("l", self.g["local"]), ("v", self.g["visita"])):
             x = o.get(k)
             if not x:
                 continue
-            est = {"oficial": "Oficial", "esperada": "Esperada"}.get(x["est"], f'Probable, últimos {x.get("n", 5)}')
+            est = {"oficial": "Oficial", "esperada": "Esperada"}.get(x["est"], "Probable" + ("" if x.get("ult") else f', últimos {x.get("n", 5)}'))
             if x["est"] == "oficial" and x.get("t"):
                 est += " a las " + R._h(datetime.fromisoformat(x["t"]))
-            h = f'<p class="es{" si" if x["est"] == "oficial" else ""}">{est}{" · " + esc(x["form"]) if x.get("form") else ""}</p>' + "".join(map(fila, x["f"]))
+            F, c, resto = filas_ali(dep, x), "var(--l0)" if k == "l" else "var(--v0)", x["f"]
+            form = x.get("form") or ("-".join(str(len(q)) for q in F[1:]) if dep == "Fútbol" and len(F or ()) > 2 else "")
+            h = f'<p class="es{" si" if x["est"] == "oficial" else ""}">{est}{" · " + esc(form) if form else ""}</p>'
+            if F:
+                h += dibujo(dep, F, c)
+                resto = [y for y in x["f"] if not re.match(r"(Portero|1\.ª línea|1\.er par)$", y[0])] if dep == "NHL" else []
+            h += "".join(map(fila, resto))
             if x.get("f2"):
                 h += f'<details class="pl"><summary>{esc(x["f2"][0])}</summary>{"".join(map(fila, x["f2"][1]))}</details>'
             if x.get("falta"):
@@ -700,7 +772,7 @@ class Ficha:
         un = {"NHL": "Goles", "Fútbol": "Goles", "LVBP": "Carreras"}.get(g["deporte"], "Puntos")
         ps = [(k, n, c) for k, n, c in (("res", "Resumen", self.resumen()), ("mer", "Mercado", self.mercado()), ("gol", un, self.puntos()), ("for", "Forma", self.forma()),
                                        ("est", "Datos", self.datos()), ("jug", "Jugadores", self.jugadores())) if c]
-        nav = f'<nav class="tb{" n4" if len(ps) in (2, 4) else ""}">' + "".join(f'<label for="t-{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONO[k]}</svg>{n}</label>' for k, n, _ in ps) + "</nav>"
+        nav = f'<nav class="tb{" n4" if len(ps) in (2, 4) else ""}">' + "".join(f'<label for="t-{k}">{n}</label>' for k, n, _ in ps) + "</nav>"
         P = R.probs(g)
         if self.res:
             a, b = self.res
@@ -713,27 +785,27 @@ class Ficha:
         ev = f'<div class="ve{"" if self.estado == "vivo" else " vx"}">{R.en_curso(g, self.PD, True)}</div>' if d else ""
         h = (f'<!DOCTYPE html><html lang="es"{"" if self.res else f' data-g="{hecha}"'}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="disabled-adaptations" content="watch">'
              f'<meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>{esc(self.L)} – {esc(self.V)}</title><link rel="stylesheet" href="../v.css?v={V}"></head>'
-             f'<body class="f_" style="--l:{self.cl};--v:{self.cv};--l0:{self.cl};--v0:{self.cv}">')
+             f'<body class="f_" style="--l:{self.cl};--v:{self.cv};--l0:{self.cl};--v0:{self.cv}">{R.SIMB}')
         h += "".join(f'<input class="i" type="radio" name="t" id="t-{k}" autocomplete="off"{" checked" if i == 0 else ""}>' for i, (k, _, _) in enumerate(ps))
-        h += (f'<main><p class="ar"><a class="vo" href="../">‹ Volver</a><small>{R.nom_dia(R.dia(g), self.d0)}</small></p><div class="j{" vv" if self.estado == "vivo" and not self.res else ""}"{d}>{c}<div class="w"><p>{R.nombre(g, "l")}</p><p>{R.nombre(g, "v")}</p></div>{ev}</div>{nav}')
+        h += (f'<main><p class="ar"><a class="vo" href="../">‹ Volver</a><small>{R.nom_dia(R.dia(g), self.d0)}</small></p><div class="j{" vv" if self.estado == "vivo" and not self.res else ""}"{d}>{c}<div class="w"><p>{R.nombre(g, "l")}<small>Local</small></p><p>{R.nombre(g, "v")}<small>Visitante</small></p></div>{ev}</div>{nav}')
         h += "".join(f'<section class="t-{k}">{c}</section>' for k, _, c in ps)
         t = str(self.f.get("t") or "")
         cu = ("Como estaba a las " + R._h(datetime.fromisoformat(t))) if self.estado and t else "Actualizado " + hora
         return h + f'{nav}<footer><a class="vo" href="../">‹ Volver</a><small>{cu}</small></footer></main><script src="../v.js?v={V}"></script></body></html>\n'
 
 
-ICONO = {"res": '<path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/>', "gol": '<path d="M5 20V11M10 20V5M15 20V9M20 20V14"/>', "for": '<path d="M3 16l5-5 4 4 8-9M15 6h5v5"/>',
-         "est": '<path d="M11 6H4M11 12H7M11 18H3M13 6h5M13 12h8M13 18h6"/>', "mer": '<path d="M7 20V5M3.5 8.500 7 5l3.500 3.500M17 4v15M13.500 15.500 17 19l3.500-3.500"/>',
-         "jug": '<circle cx="12" cy="8" r="3.600"/><path d="M4.800 20c.8-4 3.700-6 7.200-6s6.400 2 7.200 6"/>'}
-
 CSS = """
 .f_ main{padding:0 5px}.f_ section{padding:0}.f_ .j{margin-top:0}
 .ar{display:flex;justify-content:space-between;align-items:center;padding-right:6px}.ar small{font-size:12px;font-weight:700;color:#d5d9e0}
 .vo{display:inline-block;color:#ff6b2c;font-weight:700;font-size:13px;text-decoration:none;padding:7px 14px 7px 5px}
 .tb{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0 0;border:0}
-.f_ .tb label{padding:4px 0 3px;border:2px solid transparent;border-radius:12px;background:#1b1f27;color:#c9ced7;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:1px}
-.tb.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.f_ .tb.n4 label{flex-direction:row;justify-content:center;gap:7px;padding:8px 0;font-size:11.5px}
-.tb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f_ .tb label{padding:9px 0;border:2px solid transparent;border-radius:11px;background:#1b1f27;color:#c9ced7;font-size:11.5px;font-weight:700;line-height:1.1;text-align:center}
+.tb.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.f_ .w p{display:block;line-height:1.15}.f_ .w small{display:block}
+.cp{border-radius:10px;margin:2px -4px 0;padding:7px 0 6px;display:grid;gap:5px;background:repeating-linear-gradient(180deg,#11402a 0 30px,#0e3824 30px 60px)}.cp.ba_{background:#46301e}.cp.ho{background:#17354a}.cp>div{display:flex;justify-content:space-evenly}
+.cp p{flex:1 1 0;min-width:0;max-width:66px;text-align:center;line-height:1.05}.cp p svg{display:block;margin:0 auto;width:25px;height:22px}.cp path{fill:var(--c);stroke:#ffffffcc;stroke-width:1.4}.cp text{font-weight:800;font-size:13px;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:2.5px}
+.cp b{display:block;font-size:9.8px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 1px;text-shadow:0 1px 2px #000}.cp i{display:block;font-size:9.5px;color:#ffc24d}
+.be{position:relative;height:186px;padding:0;background:#0c2b1c}.be .dm{position:absolute;inset:0;width:100%;height:100%}.be .dm path{stroke-width:.6}.be .dm path:first-child{fill:#14492f;stroke:none}.be .dm path:nth-child(2){fill:#5b3a22;stroke:none}.be .dm path:nth-child(3){fill:#14492f;stroke:#ffffff70}.be p{position:absolute;width:58px;transform:translate(-50%,-14px)}.be i{color:#cfd6df}
+.cf{display:inline!important;margin-right:4px}
 #t-res:checked~main [for=t-res],#t-mer:checked~main [for=t-mer],#t-gol:checked~main [for=t-gol],#t-for:checked~main [for=t-for],#t-est:checked~main [for=t-est],#t-jug:checked~main [for=t-jug]{border-color:#ff6b2c;background:#33251d;color:#fff}
 #t-res:checked~main .t-res,#t-mer:checked~main .t-mer,#t-gol:checked~main .t-gol,#t-for:checked~main .t-for,#t-est:checked~main .t-est,#t-jug:checked~main .t-jug{display:block}
 .b{background:#15181e;border-radius:14px;padding:8px 9px 9px;margin-top:6px}.b h2{font-size:15px;line-height:1.1;margin:0 0 6px}.b h3{margin:8px 0 0;font-size:12px}

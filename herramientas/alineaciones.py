@@ -7,8 +7,11 @@
   probable   si nadie la publica: los que más arrancaron en los últimos 5 partidos (jugadores.json, «tit»).
 
 datos/alineaciones.json {generado, juegos: {id: {ojo: [..], l: lado, v: lado}}}
-  lado = {est, fuente, t (cuándo salió la oficial), form, f: [[puesto, nombre, marca]], f2: [título, [[puesto, nombre, marca]]], falta: [nombres]}
-  marca: «duda» si está en duda en el reporte; «esperado» portero sin confirmar; «3/5» arrancó 3 de los últimos 5. En fútbol, 4.º = dorsal. falta: habituales que no arrancan.
+  lado = {est, fuente, t (cuándo salió la oficial), form, ult (1: es la última que usó), f: [[puesto, nombre, marca, dorsal, dato]], f2: [título, …], falta: [nombres]}
+  marca: «duda» si está en duda en el reporte; «esperado» portero sin confirmar; «3/5» arrancó 3 de los últimos 5. falta: habituales que no arrancan.
+  c, c2 (26-dic, Andrés: «ponerlo así», en la cancha): los del dibujo cuando no son los mismos de f. NFL: ataque y defensa; NHL: portero, primer par
+  y primera línea; LVBP: los nueve en su posición (6.º = orden al bate) y el lanzador. dorsal: planteles de ESPN y statsapi. dato: goles y
+  asistencias (fútbol, de su liga), puntos por juego (básquet), yardas por juego (NFL y NCAAF), G y A de sus últimos juegos (NHL), promedio (LVBP).
 Lo corre tb_rapido.yml (~15 min). Uso: python herramientas/alineaciones.py
 """
 import json
@@ -24,6 +27,7 @@ sys.path.insert(0, AQUI)
 DATOS = os.path.join(AQUI, "..", "datos")
 SALIDA = os.path.join(DATOS, "alineaciones.json")
 CACHE = os.path.join(DATOS, "cache", "formaciones.json")
+PLANTEL = os.path.join(DATOS, "cache", "dorsales.json")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 CCS = timezone(timedelta(hours=-4))
 ET = timezone(timedelta(hours=-5))      # la NBA nombra el archivo por el día del Este; basta con la hora de invierno (de noche no cruza)
@@ -105,6 +109,34 @@ def formacion(j):
     return out
 
 
+# ---------------------------------------------------------------- dorsal de cada jugador (y en fútbol, goles y asistencias en su liga)
+def plantel(j):
+    """{nombre normalizado: [dorsal, dato]} de un plantel de ESPN (lista o por grupos) o de statsapi."""
+    out = {}
+    for a in (j or {}).get("roster") or []:   # statsapi (LVBP)
+        out[n_(a["person"]["fullName"])] = [str(a.get("jerseyNumber") or ""), ""]
+    for x in (j or {}).get("athletes") or []:
+        for a in x.get("items") if "items" in x else [x]:
+            st = {s["name"]: s.get("value") or 0 for c in ((a.get("statistics") or {}).get("splits") or {}).get("categories") or [] for s in c.get("stats") or []}
+            g, s = int(st.get("totalGoals") or 0), int(st.get("goalAssists") or 0)
+            d = " · ".join(t for t in (f"{g} G" if g else "", f"{s} A" if s else "") if t) or (f'{int(st["appearances"])} PJ' if st.get("appearances") else "")
+            out[n_(a.get("displayName"))] = [str(a.get("jersey") or ""), d]
+    return out
+
+
+def vestir(xs, dor, dat):
+    """Suma dorsal y dato a cada [puesto, nombre, marca, …]."""
+    out = []
+    for x in xs or []:
+        q = dor.get(n_(x[1])) or ["", ""]
+        num = (x[3] if len(x) > 3 else "") or q[0]
+        y = [*x[:3], num, dat.get(n_(x[1])) or q[1], *x[5:6]]
+        while len(y) > 3 and not y[-1]:
+            y.pop()
+        out.append(y)
+    return out
+
+
 def sanos(xs, rep):
     return [x for x in xs or [] if not (x[1] and n_(x[0]) not in rep or FUERA.match(rep.get(n_(x[0])) or ""))]
 
@@ -140,6 +172,9 @@ def lado_nfl(D, rep):
     s = {"est": "esperada", "fuente": "ESPN", "f": f, "falta": falta + fl + fd}
     if d:
         s["f2"] = ["Defensa", d]
+    # el dibujo: 11 de ataque y 11 de defensa (sin el tercer esquinero, que entra en vez de un apoyador)
+    s["c"] = elegir(of, [(k, k.upper()) for k in ("wr1", "wr2", "wr3", "te", "lt", "lg", "c", "rg", "rt", "qb", "rb")], rep)[0]
+    s["c2"] = elegir(de, [(k, k.upper()) for k in de if k in DEF_NFL and k != "nb"], rep)[0]
     return s
 
 
@@ -164,7 +199,9 @@ def lado_nhl(D, rep, portero):
         if len(x) == 2:
             c.append([et, ", ".join(x), ""])
     falta = [x[0] for k in ("c", "lw", "rw", "ld", "rd") for x in (P.get(k) or [])[:2] if x not in sanos(P.get(k), rep)]
-    return {"est": "oficial" if g and g[1] == "Confirmed" else "esperada", "fuente": "ESPN", "f": c, "falta": falta} if c else None
+    dib = ([["G", g[0], "" if g[1] == "Confirmed" else "esperado"]] if g else []) + [
+        [k.upper(), x[0], "duda" if x[2] or marca(x[0], rep) else ""] for k in ("ld", "rd", "lw", "c", "rw") for x in sanos(P.get(k), rep)[:1]]
+    return {"est": "oficial" if g and g[1] == "Confirmed" else "esperada", "fuente": "ESPN", "f": c, "falta": falta, "c": dib} if c else None
 
 
 # ---------------------------------------------------------------- NBA: alineaciones oficiales del día
@@ -224,10 +261,22 @@ def correr(ahora=None):
     # onces de fútbol que ya deberían estar publicados
     once = {g["id"]: f'{ESPN}/{ref[g["id"]][1]}/summary?event={ref[g["id"]][0].split("/")[-1]}' for g in J
             if g["deporte"] == "Fútbol" and g["id"] in ref and ini(g["inicio"]) - ahora < timedelta(minutes=100)}
+    # planteles: una vez al día por equipo, los de juegos más cercanos primero y hasta 250 por corrida
+    PL, faltan = leer(PLANTEL), {}
+    for g in sorted(J, key=lambda g: ini(g["inicio"])):
+        x = JG.get((g["local"], g["visita"], dia(g))) or {}
+        ks = ([f'lvbp|{x[t]}' for t in ("tl", "tv") if x.get(t)] if g["deporte"] == "LVBP"
+              else [f'{ref[g["id"]][1]}|{t}' for t in tid[g["id"]]] if g["id"] in tid else [])
+        for k in ks:
+            if (k not in PL or ahora - ini(PL[k]["t"]) > timedelta(hours=20)) and len(faltan) < 250:
+                r, t = k.split("|")
+                faltan[k] = (f"https://statsapi.mlb.com/api/v1/teams/{t}/roster?rosterType=active&season={ahora.year if ahora.month > 8 else ahora.year - 1}"
+                             if r == "lvbp" else f"{ESPN}/{r}/teams/{t}/roster")
     dias_nba = sorted({ini(g["inicio"]).astimezone(ET).date() for g in J if g["deporte"] == "NBA"})
     dias_nhl = sorted({ini(g["inicio"]).astimezone(ET).date() for g in J if g["deporte"] == "NHL"})
     with ThreadPoolExecutor(12) as ex:
         fo = dict(zip(pedir, ex.map(bajar, pedir.values())))
+        pls = dict(zip(faltan, ex.map(lambda u: plantel(bajar(u)), faltan.values())))
         on = dict(zip(once, ex.map(lambda u: futbol_once(bajar(u)), once.values())))
         nb = {}
         for d, x in zip(dias_nba, ex.map(nba_dia, dias_nba)):
@@ -244,7 +293,13 @@ def correr(ahora=None):
         if f:
             FC[k] = {"t": ahora.isoformat(timespec="minutes"), "f": f}
     FC = {k: v for k, v in FC.items() if ahora - ini(v["t"]) < timedelta(days=9)}
+    for k, p in pls.items():
+        if len(p) >= 5:
+            PL[k] = {"t": ahora.isoformat(timespec="minutes"), "d": p}
+    PL = {k: v for k, v in PL.items() if ahora - ini(v["t"]) < timedelta(days=9)}
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    with open(PLANTEL, "w", encoding="utf-8") as h:
+        json.dump(PL, h, ensure_ascii=False, separators=(",", ":"))
     with open(CACHE, "w", encoding="utf-8") as h:
         json.dump(FC, h, ensure_ascii=False, separators=(",", ":"))
 
@@ -253,7 +308,7 @@ def correr(ahora=None):
         x = JG.get((g["local"], g["visita"], dia(g))) or {}
         o = {}
         for i, (lado, eq) in enumerate((("l", g["local"]), ("v", g["visita"]))):
-            dep, s = g["deporte"], None
+            dep, s, dibujo = g["deporte"], None, None
             t = (x.get(lado) or {}).get("tit") or {}
             r = rep.de(dep, eq, g["inicio"]) if dep in ("NBA", "NFL", "NHL") else {}
             D = (FC.get(f'{ref[g["id"]][1]}|{tid[g["id"]][i]}') or {}).get("f") if g["id"] in tid else None
@@ -272,15 +327,27 @@ def correr(ahora=None):
                 k = "local" if lado == "l" else "visita"
                 al, sp = (b.get("alineacion") or {}).get(k) or {}, b.get("sp_" + k)
                 if al.get("bateadores"):
+                    if len(set(al.get("pos") or [])) == 9:   # los nueve puestos completos: se puede dibujar
+                        dibujo = [[p, y, "", "", "", f"{q + 1}.º"] for q, (p, y) in enumerate(zip(al["pos"], al["bateadores"]))] + ([["P", sp, ""]] if sp else [])
                     s = {"est": "oficial", "fuente": "MLB", "f": ([["Abridor", sp, ""]] if sp else []) + [[str(q + 1), y, ""] for q, y in enumerate(al["bateadores"])], "falta": al.get("faltan") or []}
             if not s and t.get("xs"):
-                s = {"est": "probable", "n": t["n"], "fuente": "", "f": [[p, n, "" if z >= t["n"] else f'{z}/{t["n"]}'] for n, p, z in t["xs"]]}
+                s = {"est": "probable", "n": t["n"], "fuente": "", "ult": t.get("ult"), "f": [[p, n, "" if z >= t["n"] else f'{z}/{t["n"]}'] for n, p, z in t["xs"]]}
+                if dep == "LVBP" and len({p for _, p, _ in t["xs"]}) == 9:
+                    a = (x.get(lado) or {}).get("abridor")
+                    dibujo = [[p, n, ""] for n, p, _ in t["xs"]] + ([["P", a, ""]] if a else [])
             if not s:
                 continue
             if "falta" not in s:
                 van = {n_(p[1]) for p in s["f"]}
                 s["falta"] = [n for n in t.get("fijos") or [] if n_(n) not in van]
             s["falta"] = s["falta"][:6]
+            if dibujo:
+                s["c"] = dibujo
+            kp = f'lvbp|{x.get("t" + lado)}' if dep == "LVBP" else f'{ref[g["id"]][1]}|{tid[g["id"]][i]}' if g["id"] in tid else ""
+            dor, dat = (PL.get(kp) or {}).get("d") or {}, {n_(k): v for k, v in ((x.get(lado) or {}).get("dat") or {}).items()}
+            for k in ("f", "c", "c2"):
+                if s.get(k) and not (k == "f" and dep in ("NHL",)):
+                    s[k] = vestir(s[k], dor, dat)
             a = (antes.get(g["id"]) or {}).get(lado) or {}
             if s["est"] == "oficial":
                 s["t"] = a["t"] if a.get("est") == "oficial" and a.get("t") else ahora.astimezone(CCS).isoformat(timespec="minutes")
@@ -307,6 +374,8 @@ def correr(ahora=None):
             out[g["id"]] = antes[g["id"]]
     with open(SALIDA, "w", encoding="utf-8") as h:
         json.dump({"generado": ahora.astimezone(CCS).isoformat(timespec="minutes"), "mariscales": qbs, "juegos": out}, h, ensure_ascii=False, separators=(",", ":"))
+    sin = sum(1 for o in out.values() for k in "lv" if o.get(k) for y in o[k].get("c") or o[k]["f"] if len(y) < 4 or not y[3])
+    print(f"planteles: {len(PL)} guardados, {len(pls)} pedidos | jugadores sin dorsal {sin}")
     print(f"alineaciones: {len(out)} de {len(J)} juegos | formaciones pedidas {len(pedir)} | " + ", ".join(f"{d} {e} {n}" for (d, e), n in sorted(cuenta.items())))
     for k, o in out.items():
         for x in o.get("ojo") or []:

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CENTROBET AUTO · simulador con créditos virtuales</title>
 <meta name="description" content="Reproduce los picks del Centro de Mando con las cuotas de TriunfoBet y créditos virtuales.">
 <link rel="preload" href="fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-title" content="Centro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="estilos.css?v=20261221y">
-<link rel="stylesheet" href="centrobet.css?v=1">
+<link rel="stylesheet" href="estilos.css?v=20261226e">
+<link rel="stylesheet" href="centrobet.css?v=2">
 </head>
 <body data-dep="Todos">
 <header class="cb-cab">
@@ -47,6 +47,15 @@
   <p id="pie-fecha"></p>
   <p>Simulación para medir los picks. Que le vaya bien o mal con créditos no garantiza nada con dinero. Solo para mayores de 18 años.</p>
 </div></footer>
-<script src="centrobet.js?v=3"></script>
+<nav class="indice principal solo-tel" aria-label="Centro de Mando">
+  <div class="ancho pestanas">
+    <a class="pest-enlace" href="./#picks"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 9V6.5h17V9a3 3 0 0 0 0 6v2.5h-17V15a3 3 0 0 0 0-6ZM14.5 7v2M14.5 11v2M14.5 15v2"/></svg><span>Picks</span></a>
+    <a class="pest-enlace" href="./#analisis"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20.5h16M6.5 17v-5M12 17V4.5M17.5 17V8.5"/></svg><span>Análisis</span></a>
+    <a class="pest-enlace" href="./#posiciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 20V5h6v15M3.5 20v-8H9M15 20v-6h5.5v6M2.5 20h19"/></svg><span>Posiciones</span></a>
+    <a class="pest-enlace" href="./#historial"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.5 2"/></svg><span>Historial</span></a>
+    <a class="pest-enlace" href="centrobet.html" aria-current="page" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="8" width="15" height="11.5" rx="3"/><path d="M12 8V4.5M9 13v1.5M15 13v1.5M2 12.5v3M22 12.5v3"/></svg><span>Simulador</span></a>
+  </div>
+</nav>
+<script src="centrobet.js?v=4"></script>
 </body>
 </html>

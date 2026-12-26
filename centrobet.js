@@ -38,7 +38,12 @@
     $('#pie-fecha').textContent = `Ronda ${D.ronda}, empezó con ${n2(D.inicial)} créditos. ${n2(D.ciclos)} ${D.ciclos === 1 ? 'revisión' : 'revisiones'}.`;
   };
 
-  const partido = (p) => `${p.visita} @ ${p.local}`;
+  // el local primero, con su casita (igual que en el resto de la página)
+  const partido = (p, cola = '') => {
+    const e = el('p', 'duelo'), c = el('span', 'casita'); c.title = 'Local'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'local');
+    c.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>';
+    e.append(p.local, c, ` vs ${p.visita}${cola}`); return e;
+  };
   const cuando = (p) => `${dia(p.inicio)}${p.sin_hora ? '' : ', ' + hora(p.inicio)}`;
   const filaOp = (o) => {
     const li = el('li', 'cb-op'), a = el('div'), b = el('div', 'cb-der');
@@ -46,7 +51,7 @@
     if (o.tipo === 'combinada') for (const p of o.piernas) a.append(el('p', '', `${p.apuesta} a ${p.cuota.toFixed(2)}${p.estado !== 'ABIERTA' ? ` (${RES[p.estado].toLowerCase()})` : ''}`));
     else {
       const p = o.piernas[0];
-      a.append(el('p', '', partido(p) + (p.marcador ? `, ${p.marcador}` : '')), el('p', '', `${CAT[p.cat] || p.cat}, ${p.deporte}${o.estado === 'ABIERTA' ? `, ${cuando(p)}` : ''}`));
+      a.append(partido(p, p.marcador ? `, ${p.marcador}` : ''), el('p', '', `${CAT[p.cat] || p.cat}, ${p.deporte}${o.estado === 'ABIERTA' ? `, ${cuando(p)}` : ''}`));
     }
     if (o.estado === 'ABIERTA') b.append(el('b', '', o.cuota.toFixed(2)), el('small', '', `${n2(o.monto)} créditos`));
     else b.append(el('b', cl(o.neto), sg(o.neto)), el('small', '', `${RES[o.estado]} a ${o.cuota.toFixed(2)}`));
@@ -56,7 +61,7 @@
   };
   const filaRec = (r) => {
     const li = el('li', 'cb-op'), a = el('div'), b = el('div', 'cb-der');
-    a.append(el('strong', '', r.apuesta), el('p', '', partido(r)), el('p', '', `${CAT[r.cat] || r.cat}, ${r.deporte}, ${cuando(r)}`));
+    a.append(el('strong', '', r.apuesta), partido(r), el('p', '', `${CAT[r.cat] || r.cat}, ${r.deporte}, ${cuando(r)}`));
     b.append(el('b', '', r.cuota_tb ? r.cuota_tb.toFixed(2) : '—'), el('small', '', `pick a ${r.cuota_origen ? r.cuota_origen.toFixed(2) : '—'}`));
     li.append(a, b);
     if (r.motivo) li.append(el('p', 'cb-ancho cb-motivo', r.motivo));

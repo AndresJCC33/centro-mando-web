@@ -252,10 +252,26 @@ def eventos(EN):
     return out
 
 
+# 26-dic (Andrés: «no se ve quién es local o visitante»): el local va primero y lleva una casita, como en la página
+CASA = '<svg class="cs"><use href="#cs"/></svg>'
+SIMB = '<svg width="0" height="0" style="position:absolute"><symbol id="cs" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8"/></symbol></svg>'
+
+
+def duelo(g):
+    """«Hawks ⌂ – Hornets»."""
+    return f'{escape(corto(g, "l"))}{CASA} – {escape(corto(g, "v"))}'
+
+
+def pega(n):
+    """La casita no se separa de la última palabra del nombre."""
+    w = escape(n).rsplit(" ", 1)
+    return " ".join([*w[:-1], f"<bdi>{w[-1]}{CASA}</bdi>"])
+
+
 def nombre(g, lado):
     """El nombre bajo el cartel; una palabra larga (Timberwolves, Commanders) va un punto más chica para que no se parta."""
     n = corto(g, lado)
-    return f'<span{" class=" + chr(34) + "la" + chr(34) if max(map(len, n.split())) > 10 else ""}>{escape(n)}</span>'
+    return f'<span{" class=" + chr(34) + "la" + chr(34) if max(map(len, n.split())) > 10 else ""}>{pega(n) if lado == "l" else escape(n)}</span>'
 
 
 def tarjeta(g, LG, COL, EV, FI, din=(), estado="", res=None):
@@ -289,7 +305,7 @@ def pick(x, ap, cuota, cat, LG, EV, FI, cuando_="", u=None, estado=""):
     e, a = ir(x.get("juego") or x.get("id"), FI, f'k{" p" if u is not None and not gana else " o" if cat == "Dorado" else ""}{" vv" if estado else ""}')
     return "".join([a, "" if u is not None else vivo(x, EV) + f' data-m="{m.get("m", "")}" data-s="{m.get("lado", "")}" data-n="{m.get("linea") if m.get("linea") is not None else ""}"',
                     f'><p class="kt"><b>{cat}</b><span class="t">{cuando_}</span></p><div class="kb"><b>{escape(acorta(ap, x))}</b>{logo((LG.get("equipos") or {}).get(q), "e", 96)}</div>',
-                    f'<p class="kc"><em>{am(cuota) if u is None else _u(u) + " u"}</em><span class="rs">{escape(corto(x, "l"))} – {escape(corto(x, "v"))}</span></p>',
+                    f'<p class="kc"><em>{am(cuota) if u is None else _u(u) + " u"}</em><span class="rs">{duelo(x)}</span></p>',
                     f'<p class="kp"><span>Prob. {_pc(p)}</span><span>Valor {_ev(ev)}</span></p>' if p is not None and u is None else "", f"</{e}>"])
 
 
@@ -381,14 +397,14 @@ def icono(k, LG, liga=None):
     return logo(u, "ic", 68) if u else logo((LG.get("ligas") or {}).get(liga or k), "ic cl", 68) or (BALON if k == "Fútbol" else "")
 
 
-def chips(ks, n, LG, hay=()):
+def chips(ks, n, LG, hay=(), tenue=False):
     """El filtro: un botón por liga con cuántos hay en esta pestaña."""
     if len(ks) < 2:
         return ""
     si = {k for k in ks if n.get(k) or k in hay}
     ks = [*(k for k in ks if k in si), *(k for k in ks if k not in si)]     # las que no tienen nada aquí solo salen si están elegidas
     return ('<div class="fi"><label for="f-todas">Todas</label>'
-            + "".join(f'<label for="f-{CL(k)}"{"" if k in si else " class=" + chr(34) + "ce" + chr(34)} aria-label="{escape(k)}">{icono(k, LG)}<b>{escape(k)}</b><small>{n.get(k) or ""}</small></label>' for k in ks) + "</div>")
+            + "".join(f'<label for="f-{CL(k)}"{" class=" + chr(34) + "ce" + chr(34) if k not in si else " class=" + chr(34) + "c0" + chr(34) if tenue and not n.get(k) else ""} aria-label="{escape(k)}">{icono(k, LG)}<b>{escape(k)}</b><small>{n.get(k) or ""}</small></label>' for k in ks) + "</div>")
 
 
 def por_liga(js, LG, haz, muchos=None):
@@ -499,6 +515,10 @@ h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:
 .ir{display:flex;align-items:center;gap:8px;min-height:40px;background:#1b1f27;border-radius:12px;padding:5px 10px;margin-top:6px;font-weight:700}.ir span{flex:1;min-width:0}.ir small{font-size:12px}
 .lg>summary{list-style:none;cursor:pointer}.lg>summary::-webkit-details-marker{display:none}.lg>summary:after{content:"";width:7px;height:7px;border:solid #a3a9b4;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 2px}.lg[open]>summary:after{transform:rotate(225deg);margin-top:4px}.lg[open]>summary{background:#33251d}.lg summary i{display:block;font-style:normal;font-weight:500;font-size:11.5px;line-height:1.1;color:#a3a9b4}
 .so,.gr>.j{display:none}
+.cs{width:.92em;height:.92em;margin-left:3px;vertical-align:-.1em;fill:none;stroke:#8fb8ff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.lc{color:#a3a9b4;padding:2px 0}.lc .cs{margin:0 2px 0 0}
+.dt{display:flex;gap:5px;margin-top:6px}.dt label{flex:1 1 auto;text-align:center;background:#1b1f27;border-radius:11px;padding:8px 1px;font-weight:700;font-size:12.5px;line-height:1.1;white-space:nowrap;border:2px solid transparent}.dt small{margin-left:3px;font-size:10.5px}.fi .c0{opacity:.5}bdi{white-space:nowrap}.dc{display:none}.n label{display:block;margin-top:6px;color:#ff6b2c;font-weight:700}
+#d1:checked~section [for=d1],#d2:checked~section [for=d2],#d3:checked~section [for=d3]{border-color:#ff6b2c;background:#33251d;color:#fff}#d1:checked~section .d1_,#d2:checked~section .d2_,#d3:checked~section .d3_{display:block}.dc>h2:first-of-type{margin-top:12px}
+label.ir:after{content:"";width:7px;height:7px;border:solid #a3a9b4;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 3px 0 1px}
 .k{display:block;padding:7px 10px 8px;border-radius:14px;background:linear-gradient(120deg,#12803a,#0a3a1c);margin-top:7px;overflow:hidden}.k.o{background:linear-gradient(120deg,#b07a10,#3a2804)}.k.p{background:linear-gradient(120deg,#8f1d1d,#3a0d0d)}
 .kp{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#e8ece9;border-top:1px solid rgba(255,255,255,.18);margin-top:5px;padding-top:5px}.kt{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#e8ece9}.kt span{white-space:nowrap}
 .kb{display:flex;align-items:center;gap:8px;margin:3px 0 2px}.kb>b{flex:1;min-width:0;font-size:18.5px;line-height:1.08}.kb img{width:38px;height:38px;flex:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
@@ -531,7 +551,7 @@ h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:
 JS = """(function(){var D=document,B='https://site.api.espn.com/apis/site/v2/sports/',M='https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk=',Z=D.querySelector('.s4'),tic=0,U={},G=+D.documentElement.dataset.g||0,TV=0;
 function L(k){try{return sessionStorage.getItem(k)}catch(e){}}function S(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 function A(x,s){return[].slice.call((x||D).querySelectorAll(s))}function vx(n,si){if(n)n.classList.toggle('vx',si)}
-['p','f','t'].forEach(function(k){var e=L(k)&&D.getElementById(L(k));if(e&&e.name==k)e.checked=true});
+['p','f','t','d'].forEach(function(k){var e=L(k)&&D.getElementById(L(k));if(e&&e.name==k)e.checked=true});
 if(location.hash){var hh=D.getElementById('t-'+location.hash.slice(1));if(hh)hh.checked=true}
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.vo');if(a&&D.referrer.indexOf(location.origin)==0&&history.length>1){e.preventDefault();history.back()}});
 D.addEventListener('change',function(e){if(e.target.className=='i'){S(e.target.name,e.target.id);var b=e.target.name=='t'&&D.querySelector('.tb');if(b)scrollTo(0,Math.min(scrollY,b.offsetTop-4));else scrollTo(0,0);cuenta();vivo()}});
@@ -618,20 +638,19 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
 
     # ---- Juegos
     haz = lambda g: tarjeta(g, LG, COL, EV, FI, (rec.get(g["id"]) or {}).get("si") or [])
-    b = []
     prox = [g for g in G if dia(g) <= man]
-    for d in (hoy, man):
-        xs = [g for g in prox if dia(g) == d]
-        if xs:
-            b.append(titulo(nom(d), xs) + por_liga(xs, LG, haz))
-        if d == hoy and fin:
-            b.append(titulo("Terminados", fin) + por_liga(fin, LG, lambda g: tarjeta(g, LG, COL, EV, FI, estado="fin", res=RES[g["id"]])))
+    D1, D2 = ([g for g in prox if dia(g) == d] for d in (hoy, man))
+    b1 = por_liga(D1, LG, haz) if D1 else ""
+    if fin:
+        b1 += titulo("Terminados", fin) + por_liga(fin, LG, lambda g: tarjeta(g, LG, COL, EV, FI, estado="fin", res=RES[g["id"]]))
+    b2 = por_liga(D2, LG, haz) if D2 else ""
     sem = [g for g in G if dia(g) > man and g["deporte"] in SEMANA and dia(g) <= (d0 + timedelta(days=7)).isoformat()]
+    b3 = ""
     for k in SEMANA:
         for d in sorted({dia(g) for g in sem if g["deporte"] == k}):
             xs = [g for g in sem if g["deporte"] == k and dia(g) == d]
-            b.append(f'<div class="so" data-l="{CL(k)}"><h2>{nom(d)}</h2>{"".join(haz(g) for g in xs)}</div>')
-    nj, nv = cont([*prox, *fin, *sem]), cont(envivo)
+            b3 += f'<div class="so" data-l="{CL(k)}"><h2>{nom(d)}</h2>{"".join(haz(g) for g in xs)}</div>'
+    nj, nv, n1, n2, n3 = cont([*prox, *fin, *sem]), cont(envivo), cont([*D1, *fin]), cont(D2), cont(sem)
     hy, ny = ayer(FO or {}, HI, PD, ay, LG, COL, FI)
     ks = sorted({*np, *nj, *ny, *nv}, key=lambda k: (orden(k), k))
 
@@ -644,14 +663,21 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
         for g, x in din:
             q = g["local"] if x["m"] == "tot" or x["lado"] == "l" else g["visita"]
             e, ab = ir(g["id"], FI, "dn", "#mer")
-            a.append(f'<div data-l="{CL(g["deporte"])}">{ab}><p><small>{escape(corto(g, "l"))} – {escape(corto(g, "v"))}</small><b>{escape(acorta(x["apuesta"], g))}</b><small>{cu(g)}</small></p>'
+            a.append(f'<div data-l="{CL(g["deporte"])}">{ab}><p><small>{duelo(g)}</small><b>{escape(acorta(x["apuesta"], g))}</b><small>{cu(g)}</small></p>'
                      f'{logo((LG.get("equipos") or {}).get(q), "e", 96)}</{e}></div>')
     if t:
         cl = " ".join(sorted(set(re.findall(r'<div data-l="([a-z0-9]+)"', t))))
         a.append(f'<h2 data-l="{cl}">Terminados hoy</h2>{t}')
-    if not b:
-        b.append('<p class="n">No hay más juegos cargados para hoy ni mañana.</p>')
-    b += [f'<p class="n so" data-l="{CL(k)}">No hay juegos de {escape(k)} hoy ni mañana.</p>' for k in ks if not nj.get(k)]
+    otro = lambda n, d, t: f' <label for="d{d}">Ver {t} ({n})</label>' if n else ""
+    b1 = b1 or f'<p class="n" data-l="">No quedan juegos hoy.{otro(len(D2), 2, "mañana")}</p>'
+    b2 = b2 or f'<p class="n" data-l="">No hay juegos cargados para mañana.{otro(len(D1), 1, "hoy")}</p>'
+    b1 += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos de {escape(k)} hoy.{otro(n2.get(k), 2, "mañana") or otro(n3.get(k), 3, "la semana")}</p>' for k in ks if not n1.get(k))
+    b2 += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos de {escape(k)} mañana.{otro(n1.get(k), 1, "hoy") or otro(n3.get(k), 3, "la semana")}</p>' for k in ks if not n2.get(k))
+    cs_ = " ".join(CL(k) for k in SEMANA if n3.get(k))
+    s2 = (f'<div class="dt"><label for="d1">Hoy<small>{len(D1) or ""}</small></label><label for="d2">Mañana<small>{len(D2) or ""}</small></label>'
+          + (f'<label for="d3" class="so" data-l="{cs_}">Semana</label>' if cs_ else "") + "</div>"
+          + f'<div class="dc d1_">{chips(ks, n1, LG, set(nj), True)}{b1}</div><div class="dc d2_">{chips(ks, n2, LG, set(nj), True)}{b2}</div>'
+          + (f'<div class="dc d3_">{chips(ks, n3, LG)}{b3}<p class="n" data-l="">Elige NFL o NCAAF para ver su semana.</p></div>' if cs_ else ""))
     if ny:
         hy += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos guardados de {escape(k)} de ayer.</p>' for k in ks if not ny.get(k))
 
@@ -661,7 +687,7 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
     px, vistos = "", set()
     for i, g in enumerate(g for g in G if not g.get("sin_hora")):
         if i < 3 or g["deporte"] not in vistos:
-            px += (f'<p class="px{"" if i < 3 else " so"}" data-l="{CL(g["deporte"])}" data-t="{int(ini(g).timestamp())}"><span>{escape(corto(g, "l"))} – {escape(corto(g, "v"))}</span>'
+            px += (f'<p class="px{"" if i < 3 else " so"}" data-l="{CL(g["deporte"])}" data-t="{int(ini(g).timestamp())}"><span>{duelo(g)}</span>'
                    f'<small>{cu(g)}</small></p>')
         vistos.add(g["deporte"])
     s4 = (f'{chips(ks, nv, LG)}<div class="vm{" vx" if envivo else ""}"><p class="n">Nada en vivo ahora.{" Lo próximo:" if px else ""}</p>{px}</div>{v}'
@@ -678,15 +704,16 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
     h = [f'<!DOCTYPE html><html lang="es" data-g="{int(ahora.timestamp())}"><head>'
          '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
          '<meta name="disabled-adaptations" content="watch"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>Centro</title>'
-         '<link rel="apple-touch-icon" href="../iconos/icono-180.png">', f"<style>{CSS}\n{''.join(est)}</style></head><body>",
+         '<link rel="apple-touch-icon" href="../iconos/icono-180.png">', f"<style>{CSS}\n{''.join(est)}</style></head><body>{SIMB}",
          '<input class="i" type="radio" name="f" id="f-todas" autocomplete="off" checked>',
          *(f'<input class="i" type="radio" name="f" id="f-{CL(k)}" autocomplete="off">' for k in ks),
          "<main>"]
     h += [f'<input class="i" type="radio" name="p" id="p{i}" autocomplete="off"{" checked" if i == pest else ""}>' for i in (1, 4, 2, 3)]
+    h += [f'<input class="i" type="radio" name="d" id="d{i}" autocomplete="off"{" checked" if i == (1 if D1 or not D2 else 2) else ""}>' for i in (1, 2, 3)[:3 if cs_ else 2]]
     h.append(f'<nav class="n4_"><label for="p1">Picks{" " + str(sum(np.values())) if np else ""}</label><label for="p4">En vivo<b class="vn"></b></label><label for="p2">Juegos</label><label for="p3">Ayer</label></nav>')
-    h.append(f'<section class="s1">{chips(ks, np, LG, {g["deporte"] for g, _ in din})}{"".join(a)}</section><section class="s4">{s4}</section><section class="s2">{chips(ks, nj, LG)}{"".join(b)}</section>'
+    h.append(f'<section class="s1">{chips(ks, np, LG, {g["deporte"] for g, _ in din})}{"".join(a)}</section><section class="s4">{s4}</section><section class="s2">{s2}</section>'
              f'<section class="s3">{chips(ks, ny, LG)}{hy}</section>')
-    return "".join(h) + f"<footer>Centro de Mando<small>Actualizado {_h(ahora)}</small></footer></main><script>{JS}</script></body></html>\n"
+    return "".join(h) + f"<footer>Centro de Mando<small class=lc>{CASA} local</small><small>Actualizado {_h(ahora)}</small></footer></main><script>{JS}</script></body></html>\n"
 
 
 def correr(ahora=None):

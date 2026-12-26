@@ -38,7 +38,7 @@ jobs:
         run: python herramientas/tb_jugadores.py && cp datos/tb_jugadores.json /tmp/tbj_nuevo.json
       - name: Alineaciones (oficiales, esperadas y probables)
         continue-on-error: true
-        run: python herramientas/alineaciones.py && cp datos/alineaciones.json /tmp/ali_nuevo.json && cp datos/cache/formaciones.json /tmp/form_nuevo.json
+        run: python herramientas/alineaciones.py && cp datos/alineaciones.json /tmp/ali_nuevo.json && cp datos/cache/formaciones.json /tmp/form_nuevo.json && cp datos/cache/dorsales.json /tmp/dors_nuevo.json
       - name: Foto de cada juego antes de empezar (botón «Ayer»)
         continue-on-error: true
         run: python herramientas/dias.py
@@ -66,6 +66,7 @@ jobs:
             [ -f /tmp/ali_nuevo.json ] && cp /tmp/ali_nuevo.json datos/alineaciones.json
             [ -f /tmp/tbj_nuevo.json ] && cp /tmp/tbj_nuevo.json datos/tb_jugadores.json
             [ -f /tmp/form_nuevo.json ] && cp /tmp/form_nuevo.json datos/cache/formaciones.json
+            [ -f /tmp/dors_nuevo.json ] && cp /tmp/dors_nuevo.json datos/cache/dorsales.json
             python herramientas/dinero.py || true
             python herramientas/tb_rapido.py --marcas /tmp/marcas.json
             python herramientas/dias.py || true

@@ -137,7 +137,8 @@ def razon_txt(h):
 
 
 def equipos_txt(h):
-    return f"{h.get('visita')} @ {h.get('local')}" if h.get("local") and h.get("visita") else str(h.get("partido") or "")
+    """26-dic (Andrés): primero el local, con su casita, igual que en la página y el reloj."""
+    return f"{h.get('local')} 🏠 vs {h.get('visita')}" if h.get("local") and h.get("visita") else str(h.get("partido") or "")
 
 
 # emoji de color al inicio del título (ntfy no deja cambiar colores; el emoji hace de color)

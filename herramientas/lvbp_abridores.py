@@ -93,13 +93,14 @@ def resumen_lineup(g, lado):
     if len(jug) < 9:
         return None
     team = g["teams"][lado]["team"]["id"]
+    pos = [(p.get("primaryPosition") or {}).get("abbreviation") or "" for p in jug]   # aquí MLB pone el puesto de ESTE juego (el DH sale como DH)
     try:
         h = habituales(team, g.get("season"))
     except Exception as e:  # noqa: BLE001
         print("habituales:", e)
-        return {"bateadores": [p["fullName"] for p in jug]}
+        return {"bateadores": [p["fullName"] for p in jug], "pos": pos}
     ids = [p["id"] for p in jug]
-    return {"bateadores": [p["fullName"] for p in jug],
+    return {"bateadores": [p["fullName"] for p in jug], "pos": pos,
             "habituales": sum(i in h["top"] for i in ids),
             "faltan": [h["nombre"][i] for i in h["top"] if i not in ids]}
 
@@ -193,7 +194,7 @@ def avisar_descanso(r, al):
         ml = tb["ml"]
         lineas.append(f"TriunfoBet ahora: {r['local']} {ml[0]} · {r['visita']} {ml[-1]}")
     lineas.append("Puede ser descanso o refuerzos recién llegados. El motor casi no cambia por la alineación: revisa si la cuota ya lo tomó en cuenta.")
-    ok = avisar.enviar(f"LVBP: alineación de descanso · {r['visita']} @ {r['local']}", "\n".join(lineas), prioridad=3,
+    ok = avisar.enviar(f"LVBP: alineación de descanso · {r['local']} 🏠 vs {r['visita']}", "\n".join(lineas), prioridad=3,
                        tags=["warning"])
     r["alineacion"]["avisado"] = bool(ok)
     print("Aviso de descanso:", ok, lineas)

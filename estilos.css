@@ -1523,7 +1523,7 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .viv-h { display: flex; align-items: center; justify-content: space-between; } .viv-h .escudo { width: 1.45rem; height: 1.45rem; } .viv-h b { font: 750 0.82rem/1 var(--f); color: #fff; background: #d3212c; border-radius: 6px; padding: 0.28rem 0.45rem; font-variant-numeric: tabular-nums; } .viv-j.fin .viv-h b { background: #343943; }
 .viv-eq { display: flex; align-items: center; gap: 0.45rem; min-width: 0; } .viv-eq .escudo { width: 1.6rem; height: 1.6rem; } .viv-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; } .viv-eq > b { font: condensed 800 1.45rem/1 var(--f); font-variant-numeric: tabular-nums; } .viv-eq.menos { opacity: 0.6; } .viv-bal { font-style: normal; color: #f5b942; font-size: 0.55rem; }
 .viv-pick { display: block; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 0.38rem; font-size: 0.84rem; line-height: 1.25; color: #d6dae2; } .viv-pick.pos { color: #4ade80; } .viv-pick.neg { color: #ff8f86; }
-.an-marc { font: condensed 800 1.25rem/1 var(--f); margin-left: auto; padding-left: 0.6rem; font-variant-numeric: tabular-nums; color: #fff; } .an-marc + .an-p { margin-left: 0.7rem; opacity: 0.65; }
+.an-marc { font: condensed 800 1.25rem/1 var(--f); margin-left: auto; padding-left: 0.6rem; font-variant-numeric: tabular-nums; color: #fff; } .an-marc + .an-p { margin-left: 0.7rem; opacity: 0.65; } .an-marc.menos { opacity: 0.5; }
 .an-chip.an-chip-viv { background: #d3212c; border-color: #d3212c; color: #fff; font-weight: 750; font-variant-numeric: tabular-nums; } .an-chip.an-chip-viv.fin { background: #2c3039; border-color: #2c3039; }
 .cartel-c b.viv-r { background: #d3212c; font-variant-numeric: tabular-nums; }
 .viv-cab { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.6rem; } .viv-cab b { font: condensed 800 1.2rem/1 var(--f); font-variant-numeric: tabular-nums; } .viv-cab span { color: var(--tinta-suave); font-size: 0.92rem; }
@@ -1544,14 +1544,31 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .ali-h { margin: 1rem 0 0.35rem; font: 700 0.86rem/1.2 var(--f); color: #c4c9d2; } .ali-falta p { display: flex; gap: 0.5rem; align-items: baseline; margin: 0.3rem 0; font-size: 0.9rem; line-height: 1.35; } .ali-falta .con-esc { align-self: flex-start; flex: none; gap: 0; }
 .ali-ojo { margin: 0 0 0.8rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: #2a2110; color: #ffd98a; font-size: 0.9rem; line-height: 1.4; } .ali-res .ali-ojo:last-child { margin: 0; }
 .ali-no { margin: 0.25rem 0; font-size: 0.92rem; line-height: 1.4; } .ali-no .con-esc { display: inline-flex; vertical-align: -0.25em; margin-right: 0.3rem; white-space: nowrap; }
-.ali-cancha { position: relative; border-radius: 12px; overflow: hidden; background: repeating-linear-gradient(180deg, #0f3322 0 12.5%, #0d2d1e 12.5% 25%); }
-.ali-cancha::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid rgba(255, 255, 255, 0.2); } .ali-cancha::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5.2rem; height: 5.2rem; margin: -2.6rem 0 0 -2.6rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; }
-.ali-medio { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem; min-height: 19.5rem; padding: 0.6rem 0.2rem 0.9rem; } .ali-medio.v { padding: 0.9rem 0.2rem 0.6rem; }
-.ali-eq { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.5rem; font-size: 0.86rem; } .ali-eq .form { margin-left: auto; white-space: nowrap; color: rgba(255, 255, 255, 0.8); font: 600 0.8rem/1 var(--f); } .ali-eq .ali-est { color: rgba(255, 255, 255, 0.85); white-space: nowrap; } .ali-eq .ali-est small { color: rgba(255, 255, 255, 0.6); }
-.ali-fila { display: flex; justify-content: space-evenly; } .ali-j { flex: 1 1 0; min-width: 0; max-width: 6.6rem; display: grid; justify-items: center; gap: 0.18rem; text-align: center; }
-.ali-j i { width: 1.45rem; height: 1.45rem; border-radius: 50%; display: grid; place-content: center; font: 750 0.72rem/1 var(--f); font-variant-numeric: tabular-nums; color: #fff; background: var(--cl); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.75); text-shadow: 0 0 3px rgba(0, 0, 0, 0.6); } .ali-medio.v .ali-j i { background: var(--cv); }
-.ali-j i.sin { width: 0.95rem; height: 0.95rem; margin: 0.25rem; } .ali-j span { max-width: 100%; font: 600 0.76rem/1.12 var(--f); overflow-wrap: anywhere; hyphens: auto; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); } .ali-j small { color: rgba(255, 255, 255, 0.7); font-size: 0.68rem; }
-@media (max-width: 385px) { .ali-t p { font-size: 0.86rem; } .ali-j span { font-size: 0.7rem; } }
+/* 26-dic (Andrés): la alineación en la cancha de cada deporte */
+.ali-campo { position: relative; isolation: isolate; overflow: hidden; margin: 0 -0.35rem; border-radius: 12px; background: repeating-linear-gradient(180deg, #11402a 0 12.5%, #0e3824 12.5% 25%); --raya: rgba(255, 255, 255, 0.26); }
+.ali-campo > .ln { position: absolute; z-index: -1; border: 1.5px solid var(--raya); }
+.ali-campo > .medio { left: 0; right: 0; top: 50%; border-width: 1.5px 0 0; } .ali-campo > .circulo { left: 50%; top: 50%; width: 6.4rem; height: 6.4rem; margin: -3.2rem 0 0 -3.2rem; border-radius: 50%; }
+.ali-campo > .area { left: 21%; right: 21%; height: 13%; } .ali-campo > .chica { left: 36%; right: 36%; height: 5%; } .ali-campo > .arriba { top: -2px; } .ali-campo > .abajo { bottom: -2px; }
+.ali-campo.bas { background: repeating-linear-gradient(90deg, #4a2f1b 0 1.4rem, #452b18 1.4rem 2.8rem); } .ali-campo.bas > .area { left: 33%; right: 33%; height: 19%; background: rgba(0, 0, 0, 0.16); } .ali-campo.bas > .circulo { width: 5rem; height: 5rem; margin: -2.5rem 0 0 -2.5rem; }
+.ali-campo.bas > .chica { left: 5%; right: 5%; height: 30%; } .ali-campo.bas > .chica.arriba { border-radius: 0 0 50% 50% / 0 0 100% 100%; } .ali-campo.bas > .chica.abajo { border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.ali-campo.hoc { background: #17354a; border-radius: 26px; } .ali-campo.hoc > .medio { border-color: rgba(232, 72, 85, 0.75); border-top-width: 3px; } .ali-campo.hoc > .area { left: 0; right: 0; height: 35%; border-color: rgba(94, 160, 255, 0.6); border-width: 0; } .ali-campo.hoc > .area.arriba { border-bottom-width: 3px; } .ali-campo.hoc > .area.abajo { border-top-width: 3px; }
+.ali-campo.hoc > .chica { left: 40%; right: 40%; height: 7%; border-color: rgba(232, 72, 85, 0.6); } .ali-campo.hoc > .chica.arriba { border-radius: 0 0 50% 50%; } .ali-campo.hoc > .chica.abajo { border-radius: 50% 50% 0 0; }
+.ali-campo.nfl { background: repeating-linear-gradient(180deg, transparent 0 calc(3.2rem - 1.5px), rgba(255, 255, 255, 0.16) calc(3.2rem - 1.5px) 3.2rem), #10402a; } .ali-campo.nfl > .circulo, .ali-campo.nfl > .area, .ali-campo.nfl > .chica { display: none; }
+.ali-campo.uno { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; padding: 0.7rem 0.2rem; margin-top: 0.7rem; } .golpeo { height: 3px; margin: 0 -0.2rem; background: #f5b942; }
+.ali-campo.bei { margin-top: 0.7rem; background: #0c2b1c; padding: 0.7rem 0 0.9rem; } .ali-diam { position: relative; aspect-ratio: 100 / 96; margin-top: 0.2rem; } .ali-diam > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ali-diam .pasto { fill: #14492f; } .ali-diam .tierra { fill: #5b3a22; } .ali-diam .cuadro { fill: #14492f; stroke: rgba(255, 255, 255, 0.45); stroke-width: 0.5; } .ali-diam .raya { fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 0.5; } .ali-diam circle.tierra { stroke: none; }
+.ali-diam .ali-j { position: absolute; width: 6rem; transform: translate(-50%, -1.1rem); } .ali-diam .dh::before { content: "DH"; font: 700 0.66rem/1 var(--f); color: rgba(255, 255, 255, 0.75); }
+.ali-medio { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; min-height: 21rem; padding: 0.7rem 0.2rem 1.1rem; } .ali-medio.v { padding: 1.1rem 0.2rem 0.7rem; } .ali-campo.bas .ali-medio, .ali-campo.hoc .ali-medio { min-height: 17.5rem; } .ali-campo.nfl .ali-medio { min-height: 16rem; }
+.ali-eq { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.6rem; font-size: 0.92rem; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); } .ali-eq .form { font: condensed 750 0.95rem/1 var(--f); white-space: nowrap; } .ali-eq .ali-est { margin-left: auto; color: #fff; white-space: nowrap; } .ali-eq .ali-est small { color: rgba(255, 255, 255, 0.7); }
+.ali-fila { display: flex; justify-content: space-evenly; align-items: flex-start; } .ali-j { flex: 1 1 0; min-width: 0; max-width: 7rem; display: grid; justify-items: center; gap: 0.16rem; text-align: center; }
+.ali-j svg { width: 2.35rem; height: 2.05rem; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); } .ali-j text { font: 800 12.5px/1 var(--f); font-variant-numeric: tabular-nums; }
+.ali-j span { max-width: 100%; padding: 0.16rem 0.34rem 0.18rem; border-radius: 5px; background: rgba(5, 8, 12, 0.72); color: #fff; font: 650 0.76rem/1.08 var(--f); overflow-wrap: break-word; hyphens: auto; } .ali-j small { color: rgba(255, 255, 255, 0.86); font: 600 0.7rem/1.1 var(--f); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); white-space: normal; }
+.ali-campo.uno .ali-j svg { width: 2.05rem; height: 1.8rem; } .ali-campo.uno .ali-j span { font-size: 0.7rem; padding-inline: 0.24rem; }
+.ali-sin { margin: auto; padding: 0.4rem 0.8rem; font-size: 0.86rem; color: rgba(255, 255, 255, 0.8); text-align: center; } .ali-nickel { display: flex; gap: 0.5rem; align-items: center; margin: 0.6rem 0 0; font-size: 0.86rem; } .ali-nickel .con-esc { gap: 0; flex: none; }
+.ali-dos > .pj-seg { background: #1a1d23; border: 0; border-radius: 10px; padding: 3px; } .ali-dos > .pj-seg button { padding: 0.5rem 0.3rem; font: 650 0.86rem/1.15 var(--f); } .ali-dos > .pj-seg button[aria-pressed="true"] { background: #2c313b; color: #fff; }
+@media (min-width: 760px) { .ali-campo, .ali-dos { max-width: 34rem; margin-inline: auto; } .ali-diam .ali-j { width: 7.5rem; } }
+.nb { white-space: nowrap; } .casita { display: inline-flex; flex: none; vertical-align: -0.14em; color: #8fb8ff; } .casita svg { width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 385px) { .ali-t p { font-size: 0.86rem; } .ali-j span { font-size: 0.7rem; } .ali-diam .ali-j { width: 5.4rem; } .ali-eq { font-size: 0.84rem; gap: 0.35rem; padding: 0 0.45rem; } .ali-eq .con-esc { min-width: 0; } }
 .an-seg ~ .ali > h4 { display: none; } .an-jug > .an-seg { margin-bottom: 0.7rem; }
 .an-chip-ali { color: var(--gana); }
 /* en vivo: ritmo, curva de probabilidad y líneas por jugador */
@@ -1603,3 +1620,91 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .viv-fu { background: #1a1d23; border: 0; margin: 0.1rem 0 0.7rem; } .viv-fu button[aria-pressed="true"] { background: #2c313b; color: #fff; }
 .pj-quien .pj-tb { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.2rem; color: #d5d9e0; font-variant-numeric: tabular-nums; white-space: nowrap; } .pj-tb .logo-tb { width: 0.95rem; height: 0.95rem; margin: 0; flex: none; }
 .mer-claro p { margin: 0; padding: 0.6rem 0; border-top: 1px solid #1c1f25; font-size: 1rem; line-height: 1.35; } .mer-claro h4 + p { border: 0; padding-top: 0.2rem; } .mer-claro small { display: block; margin-bottom: 0.1rem; color: #ff9a66; font-weight: 700; font-size: 0.8rem; }
+
+/* ===== 26-dic · orden nuevo (Andrés: «más amigable, organizarla, que se vea mejor»; sin quitar información) =====
+   Teléfono: las secciones van en una barra abajo, la portada grande solo en Picks, cada liga es una fila que se abre y en cada
+   juego las pestañas quedan pegadas al cartel. El local lleva su casita en toda la página. */
+.duelo .casita, .eq-nombre .casita { margin: 0 0.05em 0 0.28em; } .an-equipos .casita { overflow: visible; }
+
+/* cabecera */
+.marca { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; } #act { font: 500 0.8rem/1 var(--f); letter-spacing: 0; color: var(--tiza-2); }
+.sec-tit { display: none; margin: 0; font: condensed 800 1.9rem/1.05 var(--f); letter-spacing: -0.01em; color: var(--tiza); }
+body:not([data-tab="picks"]) .sec-tit { display: block; } body:not([data-tab="picks"]) .cancha :is(.cancha-fondo, .cancha-logos, h1, .portada, .bajada, .destacado) { display: none; }
+body:not([data-tab="picks"]) .cancha-contenido { padding: 1rem 0 0.75rem; gap: 0.5rem; } body:is([data-tab="posiciones"], [data-tab="mas"]) .deportes { display: none; }
+.cancha { border-bottom: 0; } .portada:empty { display: none; }
+main > section { padding-top: 1rem; } #motor-hist > h2, #como > h2 { display: none; } #an-nota:empty { display: none; } .an-cabeza:has(> #an-nota:empty) { display: none; }
+
+/* barra de secciones */
+.pestanas svg, .lupa span { display: none; } .pestanas span { pointer-events: none; }
+@media (max-width: 759px) {
+  body { padding-bottom: calc(3.9rem + env(safe-area-inset-bottom)); }
+  .principal { background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; } .principal .filtros { border-bottom: 1px solid var(--linea); width: auto; margin: 0; padding-inline: max(1rem, env(safe-area-inset-left)); }
+  .indice.principal .pestanas { position: fixed; z-index: 30; inset: auto 0 0; width: auto; margin: 0; padding: 0.3rem 16.4% calc(0.25rem + env(safe-area-inset-bottom)) 0.2rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; overflow: visible; background: #0b0c10; border-top: 1px solid #262a33; }
+  .indice.principal .pestanas :is(button, .pest-enlace) { display: grid; justify-items: center; align-content: center; gap: 0.24rem; min-height: 3.05rem; padding: 0; border: 0; font: 600 0.69rem/1 var(--f); letter-spacing: -0.01em; color: #8f96a3; }
+  .principal .pestanas svg { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .indice.principal .pestanas [aria-selected="true"] { color: #ff6b2c; }
+  .principal .lupa { position: fixed; z-index: 31; inset: auto 0 0 auto; width: 16.4%; height: auto; min-height: 3.05rem; padding: 0.3rem 0 calc(0.25rem + env(safe-area-inset-bottom)); box-sizing: content-box; align-content: center; gap: 0.24rem; background: none; color: #8f96a3; font: 600 0.69rem/1 var(--f); }
+  .principal .lupa svg { width: 1.5rem; height: 1.5rem; } .principal .lupa span { display: block; } .principal .lupa[aria-expanded="true"] { color: #ff6b2c; }
+  .hay-nuevo { bottom: calc(4.7rem + env(safe-area-inset-bottom)); }
+}
+
+/* una fila por liga: se abre tocándola */
+.an-liga-g { margin: 0 0 0.5rem; border-radius: 14px; overflow: clip; } .an-liga-g + .an-dia, .an-liga-g + h2 { margin-top: 1.6rem; }
+.an-liga-g > summary, .mh-fil > summary { list-style: none; cursor: pointer; min-height: 3.3rem; padding: 0.5rem 0.9rem; border-bottom: 0; background: none; font: 650 1.02rem/1.15 var(--f); } :is(.an-liga-g, .mh-fil) > summary::-webkit-details-marker { display: none; }
+:is(.an-liga-g, .mh-fil) > summary::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin: -0.25rem 0.15rem 0 0.1rem; border: solid #9aa1af; border-width: 0 2px 2px 0; transform: rotate(45deg); } :is(.an-liga-g, .mh-fil)[open] > summary::after { transform: rotate(225deg); margin-top: 0.25rem; }
+.an-liga-g[open] > summary { background: #15181e; border-bottom: 1px solid var(--linea); } :is(.an-liga-g, .mh-fil) > summary:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+.an-grupo-cab .escudo-liga { width: 1.9rem; height: 1.9rem; } .lg-nom { display: grid; gap: 0.12rem; min-width: 0; } .lg-nom small { font: 500 0.8rem/1.1 var(--f); color: var(--tinta-suave); } .an-n { font: 600 0.92rem/1 var(--f); font-variant-numeric: tabular-nums; }
+.lg-pick { margin-left: auto; padding: 0.28rem 0.55rem; border-radius: 99px; background: #15803d; color: #fff; font: 700 0.78rem/1 var(--f); white-space: nowrap; } .lg-pick + .an-n { margin-left: 0; }
+.an-rachas-lista > .pk-lista { border: 0; border-radius: 0; background: none; } .an-rachas-lista > .mas-btn { margin: 0.7rem 0.9rem 0.9rem; } .an-jugados { margin-top: 0.5rem; }
+.an-cols { align-items: center; } .cols-loc { display: inline-flex; align-items: center; gap: 0.25rem; margin-right: auto; } .an-cols .cols-loc { min-width: 0; text-align: left; }
+@media (min-width: 561px) { .an-cols .cols-loc { margin-left: 5.4rem; } }
+
+/* filas: una línea de texto en vez de botoncitos; el color queda para lo que es pick */
+.an-chip { padding: 0; border: 0; background: none; font-size: 0.82rem; font-weight: 500; } .an-chips { gap: 0.15rem 0.9rem; } .an-row { row-gap: 0.4rem; }
+.an-chip:is(.si, .an-chip-viv, .an-cayo) { padding: 0.24rem 0.55rem; border: 1px solid; font-weight: 650; } .an-chip.an-chip-viv { border-color: #d3212c; } .an-chip.an-chip-viv.fin { border-color: #2c3039; } .an-chip.an-cayo { border-color: rgba(134, 239, 172, 0.45); }
+.an-chip.si { border-color: rgba(47, 209, 139, 0.6); } .an-chip.si.an-dale { border-color: #16a34a; } .an-chip.si.an-oro { border-color: #b8901a; } .an-chip.si.an-bata { border-color: #ff9233; }
+
+/* juego abierto: arriba, la campana y «Cerrar»; debajo del cartel, las pestañas, que quedan pegadas al bajar */
+.an-juego[open] > .an-row { display: flex; align-items: center; min-height: 2.9rem; padding: 0.2rem 0.9rem; background: #14161a; } .an-juego[open] > .an-row > :not(.an-hora, .an-camp) { display: none; }
+.an-juego[open] > .an-row::after { content: "Cerrar"; margin-left: auto; font: 650 0.9rem/1 var(--f); color: var(--tinta); }
+.an-juego[open] > .an-row .an-hora { display: flex; align-items: center; gap: 0.5rem; } .an-juego[open] > .an-row .an-hora .an-camp { display: inline-flex; align-items: center; gap: 0.4rem; width: auto; margin: 0; color: #d5d9e0; } .an-juego[open] > .an-row .an-hora .an-camp::after { content: attr(aria-label); font: 600 0.86rem/1 var(--f); } .an-juego[open] > .an-row .an-hora .an-camp.on { color: #ff6b2c; }
+.an-juego[open] > .an-row > .an-camp { margin: 0; min-height: 2.2rem; }
+.an-card > .cartel { margin-bottom: 0; } .cartel-p .cartel-lv { display: inline-flex; align-items: center; gap: 0.28rem; margin-top: 0.2rem; font: 600 0.78rem/1 var(--f); color: rgba(255, 255, 255, 0.78); } .cartel-lv .casita { color: inherit; } .cartel-p b { margin-bottom: 0.08rem; }
+.an-card > .an-tabs { position: sticky; top: var(--alto-fijo, 0px); z-index: 4; background: #08090b; margin: 0 -1rem 0.9rem; padding-inline: 0.65rem; border-bottom: 1px solid #1c1f25; } .an-juego > .an-card { overflow: visible; }
+.an-pick { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.8rem; padding: 0.75rem 0.9rem; border-radius: 12px; color: #fff; background: linear-gradient(135deg, #9a7412, #3b2c07); }
+.an-pick.dale { background: linear-gradient(135deg, #15803d, #0a3a1e); } .an-pick small, .an-pick span { display: block; font-size: 0.82rem; line-height: 1.3; color: rgba(255, 255, 255, 0.86); } .an-pick b { display: block; font: condensed 750 1.45rem/1.15 var(--f); } .an-pick .der { text-align: right; white-space: nowrap; }
+.an-panel[data-k="res"] > :is(.an-pick, .an-nov, .an-veredicto, .an-dk-aviso, .an-cayo-caja, .pk-tb) { margin: 0 0 0.7rem; }
+@media (max-width: 560px) { .an-card > .an-tabs { margin-inline: -0.8rem; } .an-card > .cartel { margin-inline: -0.8rem; margin-top: -0.9rem; } }
+
+/* Mercado: primero cómo se reparte, y el detalle plegado */
+.dk-rep + .dk-rep { margin-top: 0.9rem; padding-top: 0.2rem; border-top: 1px solid #1c1f25; } .dk-rep-cab { display: flex; justify-content: space-between; gap: 0.8rem; margin: 0.25rem 0 0.4rem; font-size: 0.95rem; } .dk-rep-cab .con-esc { font-weight: 650; } .dk-rep-cab .con-esc:last-child { flex-direction: row-reverse; text-align: right; }
+.dk-mer { margin-top: 0.6rem; } .dk-det { margin-top: 1rem; border-top: 1px solid #23262e; } .dk-det > summary { cursor: pointer; padding: 0.85rem 0 0.4rem; font: 650 0.92rem/1.2 var(--f); color: var(--tinta); }
+.dk-t { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.9rem; font-size: 0.9rem; font-variant-numeric: tabular-nums; } .dk-t th { position: static; background: none; padding: 0.35rem 0; font: 600 0.78rem/1 var(--f); color: var(--tinta-suave); } .dk-t th:first-child { color: #f5b942; font-size: 0.9rem; } .dk-t td { padding: 0.42rem 0; border-top: 1px solid #1c1f25; } .dk-t .n { text-align: right; width: 3.7rem; } .dk-t .cero td { color: var(--tinta-suave); }
+.an-forma-t .an-vs { width: 2.45rem; font-size: 0.76rem; }
+
+/* Picks */
+#picks:not(.fuera) { display: flex; flex-wrap: wrap; } #picks > * { flex: 0 0 100%; min-width: 0; max-width: 100%; } #picks > .pk-sec.junta { flex: 1 1 28%; margin: 0.2rem 0 0; padding: 0; } #picks > .junta + .junta { margin-left: 0.5rem; }
+.junta .pk-vacia { display: grid; gap: 0.3rem; height: 100%; padding: 0.7rem 0.75rem; border: 1px solid var(--linea); border-radius: 12px; background: var(--pizarra); font-size: 0.82rem; } .junta .pk-vacia-t { min-width: 0; font-size: 1.05rem; white-space: nowrap; } .junta .pk-vacia span { font-size: 0.8rem; } .pk-info { margin-top: 1.1rem; }
+.pk.con-cartel > .cartel { height: 9.4rem; } .pk.con-cartel > .cartel .cartel-esc { width: 5.2rem; height: 5.2rem; top: 32%; } .pk.con-cartel > .cartel .cartel-c { top: 0.7rem; }
+.pk-motivo { color: var(--tinta-suave); line-height: 1.35; } .pk-caido .pk-f1 { color: var(--tinta); text-decoration-color: rgba(255, 255, 255, 0.45); } .pk-fila { align-items: flex-start; }
+
+/* Historial */
+.mh-fil { margin: 0.2rem 0 0.7rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--panel); } .mh-fil > summary { display: flex; align-items: center; justify-content: space-between; min-height: 2.9rem; margin: 0; } .mh-fil > summary .lg-nom { font-size: 0.95rem; } .mh-fil-c { padding: 0 0.9rem 0.9rem; } .mh-fil .mh-filtros { margin: 0.2rem 0 0; }
+.mh-kpis { grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: 0.5rem; } .mh-kpi { padding: 0.65rem 0.7rem; } .mh-kpi b { white-space: normal; }
+.mh-fil + .chips { margin-top: 0; }
+
+/* hora de cada juego: «8:30 am» y debajo la campana */
+.an-hora { display: grid; justify-items: start; gap: 0.12rem; line-height: 1.1; } .an-hora b { font: 650 0.9rem/1.1 var(--f); color: var(--tinta); font-variant-numeric: tabular-nums; } .an-hora small { font-size: 0.74rem; } .an-hora .an-camp { margin: 0 0 -0.35rem -0.55rem; }
+.an-juego[open] > .an-row .an-hora b { font-size: 0.95rem; } .an-juego[open] > .an-row .an-hora small { margin-left: -0.3rem; }
+.an-equipos .an-nom .casita { margin-left: 0.4rem; font-size: 0.92rem; }
+.an-grupo-cab .an-bandera { width: 1.9rem; text-align: center; font-size: 1.5rem; } .pk.con-cartel > .pk-ref-t { padding: 0.55rem 0 0.1rem; }
+.an-cols .cols-loc .casita { min-width: 0; } @media (max-width: 759px) { .an-card > .cartel { height: 12.9rem; } .an-card > .cartel .cartel-esc { top: 34%; } } @media (min-width: 760px) { .cartel-esc { top: 42%; } }
+.an-juego[open] > .an-row::after { content: "Cerrar ✕"; }
+.an-forma-t .an-vs { width: 2.15rem; } .an-forma-t:not(.h2h) td.f { width: 3.1rem; } .an-forma-t:not(.h2h) td.n { width: 3.5rem; } .an-prox .an-forma-t td.f { width: 5.2rem; }
+.ali-eq > .con-esc { white-space: nowrap; min-width: 0; } .ali-eq .casita { font-size: 1rem; } .ali-eq .con-esc { font-weight: 700; }
+@media (min-width: 760px) { #pk-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0.4rem 1rem; align-items: start; } #pk-info > :is(h2, p) { grid-column: 1 / -1; margin-bottom: 0; } #pk-info .pk-rejilla { grid-template-columns: minmax(0, 1fr); } }
+body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.mh-kpis:has(.mh-k-d) { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); } .mh-acerto { padding-top: 0; } #mh-cuerpo > section { padding-top: 0; }
+.his-viejo { border: 1px solid var(--linea); border-radius: 14px; background: var(--panel); margin: 0; padding: 0 0.9rem; } .his-viejo > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 3.1rem; padding: 0.4rem 0; font: 600 0.95rem/1.25 var(--f); } .his-viejo > summary::-webkit-details-marker { display: none; }
+.his-viejo > summary::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin: -0.25rem 0.15rem 0 0; border: solid #9aa1af; border-width: 0 2px 2px 0; transform: rotate(45deg); } .his-viejo[open] > summary::after { transform: rotate(225deg); margin-top: 0.25rem; } #historial, #rendimiento { padding-top: 0.6rem; } .his-viejo[open] { padding-bottom: 1rem; }
+@media (max-width: 759px) { .cancha-contenido .deportes { width: calc(100% + 2rem); max-width: none; margin-inline: -1rem; padding-inline: 1rem; } }
+.solo-tel { display: none; } @media (max-width: 759px) { .solo-tel { display: block; } .indice.principal.solo-tel .pestanas { padding-right: 0.2rem; } }
