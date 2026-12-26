@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "1464e5b2d666925ef7cf20fdc9540e0e|Bolton Wanderers",
+"evento": "1464e5b2d666925ef7cf20fdc9540e0e",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2026-12-29",
+"inicio": "2026-12-29T15:45-04:00",
+"partido": "Middlesbrough vs Bolton Wanderers",
+"seleccion": "Bolton Wanderers",
+"clave": "Bolton Wanderers",
+"cuota": 850,
+"cuota_dec": 9.5,
+"casa": "LeoVegas (SE)",
+"p_justa": 0.1179,
+"ventaja": 0.1201,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-26T11:02-04:00",
+"p_cierre": 0.1179,
+"clv": 0.1201,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "66cb0f1b125af7ca4659af3183762b24|Crystal Palace",
 "evento": "66cb0f1b125af7ca4659af3183762b24",
 "deporte_api": "soccer_epl",
@@ -18,12 +42,12 @@
 "ventaja": 0.0487,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T10:05-04:00",
-"p_cierre": 0.1154,
-"clv": -0.0193,
+"p_cierre": 0.1149,
+"clv": -0.0236,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T08:09-04:00"
+"foto_cierre": "2026-12-26T11:02-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -43,12 +67,12 @@
 "ventaja": 0.0498,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T04:05-04:00",
-"p_cierre": 0.3465,
-"clv": 0.0568,
+"p_cierre": 0.3466,
+"clv": 0.0571,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T08:09-04:00"
+"foto_cierre": "2026-12-26T11:02-04:00"
 },
 {
 "id": "32a32463c9642d094b2b9904ac953a75|Draw",
@@ -73,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T08:09-04:00"
+"foto_cierre": "2026-12-26T11:02-04:00"
 },
 {
 "id": "ea74062cacb8d0c5b9267b578f2c63db|Newcastle United",
@@ -93,12 +117,12 @@
 "ventaja": 0.0427,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-25T19:33-04:00",
-"p_cierre": 0.2701,
-"clv": 0.0804,
+"p_cierre": 0.2708,
+"clv": 0.0832,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T08:09-04:00"
+"foto_cierre": "2026-12-26T11:02-04:00"
 },
 {
 "id": "680ffa7384c1137e4ff2049506e55af2|Hull City",
@@ -118,12 +142,12 @@
 "ventaja": 0.0453,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T03:48-04:00",
-"p_cierre": 0.1448,
-"clv": -0.0587,
+"p_cierre": 0.147,
+"clv": -0.0444,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-26T08:09-04:00"
+"foto_cierre": "2026-12-26T11:02-04:00"
 },
 {
 "id": "e2a2fa09d2bd02cdc67c863c701b4d39|Brighton and Hove Albion",
