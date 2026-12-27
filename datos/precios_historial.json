@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T13:31-04:00"
+"foto_cierre": "2026-12-27T14:56-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -93,12 +93,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.2426,
-"clv": 0.0335,
+"p_cierre": 0.2387,
+"clv": 0.0169,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T13:31-04:00"
+"foto_cierre": "2026-12-27T14:56-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -118,12 +118,12 @@
 "ventaja": 0.0708,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T09:53-04:00",
-"p_cierre": 0.1833,
-"clv": 0.0081,
+"p_cierre": 0.1827,
+"clv": 0.0049,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T13:31-04:00"
+"foto_cierre": "2026-12-27T14:56-04:00"
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
@@ -298,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T13:31-04:00"
+"foto_cierre": "2026-12-27T14:56-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Draw",
@@ -323,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T13:31-04:00"
+"foto_cierre": "2026-12-27T14:56-04:00"
 },
 {
 "id": "66cb0f1b125af7ca4659af3183762b24|Crystal Palace",
@@ -343,12 +343,12 @@
 "ventaja": 0.0487,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T10:05-04:00",
-"p_cierre": 0.1047,
-"clv": -0.1103,
+"p_cierre": 0.1182,
+"clv": 0.0045,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T13:31-04:00"
+"foto_cierre": "2026-12-27T14:56-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
