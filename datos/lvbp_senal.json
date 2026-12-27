@@ -916,15 +916,15 @@
    "inicio": "2026-12-27T20:00:00Z",
    "sp_local": "Rafael Marcano",
    "sp_visita": "Osmer Morales",
-   "tb_t": "2026-12-27T15:39-04:00",
+   "tb_t": "2026-12-27T15:54-04:00",
    "tb_ml": [
     1.647,
     2.1
    ],
    "tb_tot": [
-    12.5,
-    1.769,
-    1.952
+    10.5,
+    2.0,
+    1.714
    ],
    "mercados": [
     {
@@ -964,13 +964,13 @@
     {
      "mercado": "total",
      "lado": "over",
-     "linea": 12.5,
-     "cuota": 1.769,
-     "p_final": 0.25628827345296656,
-     "p_mercado": 0.5245901639344264,
-     "p_mezcla": 0.27835553275513814,
-     "ev": -0.5466260442617021,
-     "ev_mezcla": -0.5075890625561607,
+     "linea": 10.5,
+     "cuota": 2.0,
+     "p_final": 0.3914324606929788,
+     "p_mercado": 0.4614970382337103,
+     "p_mezcla": 0.3980731536676755,
+     "ev": -0.2171350786140423,
+     "ev_mezcla": -0.20385369266464903,
      "filtro": "DESCARTADO",
      "k_mezcla": 0.9031464860477498,
      "abridor_local": "Rafael Marcano",
@@ -981,13 +981,13 @@
     {
      "mercado": "total",
      "lado": "under",
-     "linea": 12.5,
-     "cuota": 1.952,
-     "p_final": 0.7437117265470332,
-     "p_mercado": 0.4754098360655738,
-     "p_mezcla": 0.7216444672448616,
-     "ev": 0.4517252902198088,
-     "ev_mezcla": 0.40865000006196994,
+     "linea": 10.5,
+     "cuota": 1.714,
+     "p_final": 0.608567539307021,
+     "p_mercado": 0.5385029617662898,
+     "p_mezcla": 0.6019268463323244,
+     "ev": 0.04308476237223402,
+     "ev_mezcla": 0.03170261461360402,
      "filtro": "CONFIABLE BLOQUEADO",
      "k_mezcla": 0.9031464860477498,
      "abridor_local": "Rafael Marcano",
@@ -996,7 +996,7 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 992 · MiLB/MLB 117)"
     }
    ],
-   "generado": "2026-12-27T15:42-04:00"
+   "generado": "2026-12-27T15:55-04:00"
   },
   "869876": {
    "game_pk": "869876",
@@ -1005,7 +1005,7 @@
    "inicio": "2026-12-27T21:30:00Z",
    "sp_local": "Enderson Franco",
    "sp_visita": "Bo Takahashi",
-   "tb_t": "2026-12-27T15:39-04:00",
+   "tb_t": "2026-12-27T15:54-04:00",
    "tb_ml": [
     1.87,
     1.833
@@ -1085,7 +1085,62 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 29 · MiLB/MLB 199)"
     }
    ],
-   "generado": "2026-12-27T15:42-04:00"
+   "generado": "2026-12-27T15:55-04:00"
+  },
+  "869878": {
+   "game_pk": "869878",
+   "local": "Aguilas del Zulia",
+   "visita": "Leones del Caracas",
+   "inicio": "2026-12-27T21:30:00Z",
+   "sp_local": "Andry Lara",
+   "sp_visita": "Albert Suárez",
+   "tb_t": "2026-12-27T15:54-04:00",
+   "tb_ml": [
+    1.714,
+    2.0
+   ],
+   "tb_tot": [
+    null,
+    null,
+    null
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.714,
+     "p_final": 0.5296309491865371,
+     "p_mercado": 0.5385029617662898,
+     "p_mezcla": 0.5331429435297736,
+     "ev": -0.09221255309427545,
+     "ev_mezcla": -0.086192994789968,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Andry Lara",
+     "abridor_visit": "Albert Suárez",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 209 · MiLB/MLB 761)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 234 · MiLB/MLB 524)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.0,
+     "p_final": 0.4703690508134629,
+     "p_mercado": 0.4614970382337103,
+     "p_mezcla": 0.4668570564702264,
+     "ev": -0.05926189837307416,
+     "ev_mezcla": -0.06628588705954724,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Andry Lara",
+     "abridor_visit": "Albert Suárez",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 209 · MiLB/MLB 761)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 234 · MiLB/MLB 524)"
+    }
+   ],
+   "generado": "2026-12-27T15:55-04:00"
   }
  }
 }
