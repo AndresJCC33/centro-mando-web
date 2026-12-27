@@ -324,7 +324,7 @@ def r_lvbp(m):
             continue
         visto = max(x for x in (r.get("visto"), r.get("cambio_sp"), (r.get("alineacion") or {}).get("cambio")) if x)
         gen = (S.get(pk) or {}).get("generado")
-        if (not gen or T(gen) < T(visto)) and (m.ahora - T(visto)).total_seconds() > 25 * 60:
+        if (not gen or T(gen) < T(visto)) and (m.ahora - T(visto)).total_seconds() > 10 * 60:   # el motor tarda 2 min; 27-dic: se cayó tres veces a 40 min del juego
             mal.append((f"lvbp_senal|{pk}", f"LVBP: {eq} tiene abridores desde las {hh(T(visto))} y el motor no ha corrido con ellos", "lvbp_abridores.yml"))
         elif gen and (m.ahora - T(gen)).total_seconds() > 25 * 60 and not (por.get(f"mlb/{pk}") or {}).get("abr"):
             mal.append((f"lvbp_pag|{pk}", f"LVBP: el motor corrió con los abridores de {eq} y la página no lo muestra", "motores_eeuu.yml"))
@@ -397,7 +397,7 @@ def r_procesos(m):
         if not r:
             return []
         if r["conclusion"] != "success":
-            return [(f"flujo|{wf}", f"{nom}: la última corrida falló a las {hh(T(r['created_at']))}", wf if repo == REPO and wf != "pruebas.yml" else None)]
+            return [(f"{'flujo' if repo == REPO else 'motor_caido'}|{wf}", f"{nom}: la última corrida falló a las {hh(T(r['created_at']))}", wf if repo == REPO and wf != "pruebas.yml" else None)]
         if repo != REPO:
             return []
         malos = [a for j in m.gh(f"actions/runs/{r['id']}/jobs", repo).get("jobs") or [] for a in m.gh(f"check-runs/{j['id']}/annotations", repo) or [] if a.get("annotation_level") == "failure"]
@@ -483,7 +483,7 @@ def revisar(m, revisiones=REVISIONES):
 
 
 # (vueltas seguidas, minutos) antes de contarla como falla de verdad: un juego recién terminado tarda hasta 17 min en publicarse
-PACIENCIA, NORMAL = {"sin_revisar": (3, 30), "lvbp_perdido": (1, 0), "lvbp_abr": (2, 10)}, (2, 20)
+PACIENCIA, NORMAL = {"sin_revisar": (3, 30), "lvbp_perdido": (1, 0), "lvbp_abr": (2, 10), "lvbp_senal": (1, 0), "motor_caido": (1, 0)}, (2, 20)
 
 
 def sumar(antes, puntos, fallas, ahora):

@@ -147,6 +147,13 @@ class Caso(unittest.TestCase):
         self.bajar = cae
         self.assertEqual(self.corre("lvbp", "calendario"), ["sin_revisar", "sin_revisar"])
 
+    def test_motor_caido_es_urgente(self):                    # 27-dic: el doble juego tumbó el motor LVBP a 40 minutos de empezar
+        g = self.gh
+        self.gh = lambda ruta, repo=None, cuerpo=None: {"workflow_runs": [{"id": 1, "status": "completed", "conclusion": "failure", "created_at": c(13, 50)}]} if "lvbp_senal" in ruta else g(ruta, repo)
+        self.assertIn("motor_caido", self.corre("procesos"))
+        d = V.sumar({}, [{"k": "procesos", "n": "", "t": ""}], [{"id": "motor_caido|lvbp_senal.yml", "k": "procesos", "txt": "", "wf": None}], A)
+        self.assertFalse(d["ok"])      # firme a la primera
+
     def test_memoria(self):
         f = lambda: [{"id": "final|x", "k": "resultados", "txt": "t", "wf": "tb_rapido.yml"}]  # noqa: E731
         p = lambda: [{"k": "resultados", "n": "Resultados", "t": ""}]  # noqa: E731
