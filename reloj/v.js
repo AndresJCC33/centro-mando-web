@@ -21,7 +21,13 @@ var x=h.linescores||[],y=a.linescores||[],r=d[0]=='hockey'?3:d[0]=='soccer'||d[1
 for(var i=0;i<Math.max(x.length,y.length);i++)o.ls.push([i<r?i+1:'TE',(x[i]||{}).value,(y[i]||{}).value]);return o}
 function mlb(j){var g=j.dates[0].games[0],q=g.linescore||{},e=/^(Warmup|Pre-Game|Delayed Start)/.test(g.status.detailedState)?'Preview':g.status.abstractGameState,n=q.currentInning,m=q.inningState=='Middle'||q.inningState=='End',t=q.teams||{},h=t.home||{},a=t.away||{};
 return{st:e=='Final'?'post':e=='Live'?'in':'pre',ok:!/postpon|suspend|cancel/i.test(g.status.detailedState||''),h:+g.teams.home.score||0,a:+g.teams.away.score||0,x:n?(m?'Fin ':q.isTopInning?'▲ ':'▼ ')+n:'En juego',
-nt:e=='Live'&&q.outs!=null&&!m?q.outs+(q.outs==1?' out':' outs'):'',ls:h.hits==null?[]:[['H',h.hits,a.hits],['E',h.errors,a.errors]]}}
+nt:e=='Live'&&q.outs!=null&&!m?q.outs+(q.outs==1?' out':' outs'):'',ls:h.hits==null?[]:[['H',h.hits,a.hits],['E',h.errors,a.errors]],dj:e=='Live'&&(q.offense||{}).batter?{m:m,b:m?[]:[q.offense.first,q.offense.second,q.offense.third],o:q.outs||0,c:(q.balls||0)+'-'+(q.strikes||0),t:q.offense.batter,p:(q.defense||{}).pitcher}:0}}
+// LVBP: el diamante con las bases (27-dic). En las tarjetas va chiquito; en la ficha, grande y con quién batea y quién lanza
+function ro(x,y,r,si){return'<path d="M'+x+' '+(y-r)+'l'+r+' '+r+'-'+r+' '+r+'-'+r+'-'+r+'z"'+(si?' class="si"':'')+'/>'}
+function ape(p){return p?p.fullName.split(' ').slice(1).join(' ')||p.fullName:''}
+function dia(d,J,big){d.textContent='';var b=J.b,w=D.createElement(big?'div':'span'),t;w.className=big?'dg':'dm_';if(!big){if(J.m)return;w.innerHTML='<svg viewBox="0 0 34 21">'+ro(17,6.5,5.6,b[1])+ro(9,14,5.6,b[2])+ro(25,14,5.6,b[0])+'</svg>';d.appendChild(w);d.appendChild(D.createTextNode(J.o+(J.o==1?' out':' outs')));return}
+w.innerHTML='<svg viewBox="0 0 170 88"><path class="ps" d="M85 86 6 38Q85-34 164 38Z"/><path class="ti" d="M85 85 38 48Q85 2 132 48Z"/><path class="cu" d="M85 74 54 49 85 24 116 49Z"/>'+ro(116,49,9,b[0])+ro(85,24,9,b[1])+ro(54,49,9,b[2])+'<text x="128" y="64"></text><text x="85" y="11" text-anchor="middle"></text><text x="42" y="64" text-anchor="end"></text></svg>';
+t=w.querySelectorAll('text');for(var i=0;i<3;i++)t[i].textContent=ape(b[i]);d.appendChild(w);[J.m?['Viene',ape(J.t)]:[J.o+(J.o==1?' out':' outs'),'Cuenta '+J.c],J.m?0:['Batea',ape(J.t)],['Lanza',ape(J.p)]].forEach(function(x){if(!x||!x[1])return;var p=D.createElement('span'),q=D.createElement('b');p.className='dl_';p.textContent=x[0];q.textContent=x[1];p.appendChild(q);d.appendChild(p)})}
 function va(n,l,v){var m=n.dataset.m,s=n.dataset.s,x=parseFloat(n.dataset.n);if(m=='ml'||m=='1x2')return s=='l'?l-v:s=='v'?v-l:l==v?1:-1;
 if(m=='hcp')return(l-v+x)*(s=='l'?1:-1);if(m=='tot')return(l+v-x)*(s=='o'?1:-1);return null}
 function como(n,l,v,f,ok){var g=va(n,l,v);if(g===null||f&&!ok)return'';if(f)return g>0?'ganado':g<0?'perdido':'nulo';return n.dataset.m=='tot'?'van '+(l+v):g>0?'va ganando':g<0?'va perdiendo':'empatado'}
@@ -33,7 +39,7 @@ else{var g=va(n,l,v),r=como(n,l,v,f,ok);n.querySelector('.rs').textContent=l+' �
 if(z&&f&&!n.closest('.vf')){var w=D.createElement('div');w.dataset.l=n.closest('.bl').dataset.l;w.appendChild(n);Z.querySelector('.vf').appendChild(w)}}
 function debajo(n,o,i,l,v,f,ok){var E=n.querySelector('.ve');if(!E)return;vx(E,false);var b=E.querySelector('.vb'),d=E.querySelector('.vd'),t=E.querySelector('.vt'),N=A(n,'.w span').map(function(x){return x.textContent});
 if(b){vx(b,f);if(o.ph!=null){var p=i?o.pa:o.ph,q=i?o.ph:o.pa,c=b.children;c[0].textContent='Ahora';c[1].textContent=pc(p);c[3].textContent=pc(q);c[2].style.setProperty('--a',p*100+'%');c[2].style.setProperty('--b',100-q*100+'%')}}
-d.textContent=f?'':o.nt||(o.dn?(o.b?'Balón '+N[(o.b=='h')==i?1:0]+', ':'')+o.dn:'');if(!f&&o.rz&&o.dn){var r=D.createElement('b');r.textContent=' · zona roja';d.appendChild(r)}
+d.classList.toggle('dj_',!f&&!!o.dj);if(!f&&o.dj)dia(d,o.dj,!!t);else d.textContent=f?'':o.nt||(o.dn?(o.b?'Balón '+N[(o.b=='h')==i?1:0]+', ':'')+o.dn:'');if(!f&&o.rz&&o.dn){var r=D.createElement('b');r.textContent=' · zona roja';d.appendChild(r)}
 if(t&&o.ls.length){t.textContent='';[['',0],[N[0],i?2:1],[N[1],i?1:2]].forEach(function(x,k){var R=t.insertRow(),K=function(y){var e=D.createElement(k?'td':'th');e.textContent=y==null?'–':y;R.appendChild(e)};K(x[0]);o.ls.forEach(function(y){K(y[x[1]])});K(k?k==1?l:v:o.nt==null?'T':'C')})}
 A(E,'.vp').forEach(function(x){var g=va(x,l,v);x.lastChild.textContent=como(x,l,v,f,ok);var c=f||x.dataset.m!='tot'?0:x.dataset.s=='o'?1:-1;x.classList.toggle('si',g>0&&c>=0);x.classList.toggle('no',g<0&&c<=0)})}
 // una consulta colgada se corta a los 8 s; si ESPN no responde, sale el respaldo de marcadores.py (26-dic)
