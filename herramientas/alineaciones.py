@@ -322,7 +322,7 @@ def correr(ahora=None):
             elif dep == "Fútbol" and g["id"] in on:
                 s = on[g["id"]].get(tid[g["id"]][i])
             elif dep == "LVBP":
-                b = next((b for b in LA.values() if isinstance(b, dict) and b.get("inicio") and n_(b["local"]) == n_(g["local"]) and n_(b["visita"]) == n_(g["visita"])
+                b = LA.get(str(g["mlb"]), {}) if g.get("mlb") else next((b for b in LA.values() if isinstance(b, dict) and b.get("inicio") and n_(b["local"]) == n_(g["local"]) and n_(b["visita"]) == n_(g["visita"])
                           and abs((ini(b["inicio"]) - ini(g["inicio"])).total_seconds()) < 8 * 3600), {})
                 k = "local" if lado == "l" else "visita"
                 al, sp = (b.get("alineacion") or {}).get(k) or {}, b.get("sp_" + k)

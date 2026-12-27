@@ -107,7 +107,7 @@ def _nombre(n):
 def emparejar(j, eventos):
     """El evento de Kalshi de un juego: misma hora (Kalshi pone el fin esperado: 2 a 4 h después del inicio) y los dos
     equipos parecidos. Devuelve (evento, lado_local, lado_visita) o None."""
-    if j.get("sin_hora"):
+    if j.get("sin_hora") or j.get("doble"):     # el segundo de un doble juego: no se sabe si el precio es de este
         return None
     try:
         ini = datetime.fromisoformat(j["inicio"])

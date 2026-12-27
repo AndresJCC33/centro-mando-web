@@ -122,7 +122,8 @@ def registrar(H, M, DK, JA, ahora):
 
 def calificar(H, R, LV, ahora):
     n = 0
-    lv = {(x["local"], x["visita"], ini(x["inicio"]).astimezone(CCS).date().isoformat()): x["final"] for x in LV.values() if x.get("final")}
+    lv = {(x["local"], x["visita"], ini(x["inicio"]).astimezone(CCS).date().isoformat()): x["final"]
+          for x in sorted(LV.values(), key=lambda q: str(q.get("inicio")), reverse=True) if x.get("final")}   # doble juego: el primero
     for k, r in H.items():
         if "r" in r or ini(r["i"]) > ahora:
             continue

@@ -227,6 +227,8 @@ def lvbp(g):
         return None
     if not LVBP:
         LVBP.update({k: x for k, x in leer("lvbp_abridores").items() if isinstance(x, dict) and x.get("inicio")} or {"": None})
+    if g.get("mlb"):
+        return str(g["mlb"])
     return next((k for k, x in LVBP.items() if x and J_igual(x["local"], g["local"]) and J_igual(x["visita"], g["visita"])
                  and abs((ini(x) - ini(g)).total_seconds()) < 8 * 3600), None)
 

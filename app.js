@@ -1917,7 +1917,7 @@
   const bloqueAlineacion = (g) => {
     if (!LA || !/LVBP/.test(g.id || '')) return null;
     const t0 = Date.parse(g.inicio);
-    const r = Object.values(LA).find((x) => _nq(x.local) === _nq(g.local) && _nq(x.visita) === _nq(g.visita)
+    const r = g.mlb ? LA[g.mlb] : Object.values(LA).find((x) => _nq(x.local) === _nq(g.local) && _nq(x.visita) === _nq(g.visita)
       && Math.abs(Date.parse(x.inicio) - t0) < 8 * 3600e3);
     if (!r || (!r.alineacion && !r.sp_local)) return null;
     const s = el('section', 'an-bloque an-alin');
@@ -2206,7 +2206,7 @@
     L.push(pregunta, '', `Juego: ${g.local} (local) contra ${g.visita} (visitante). ${g.liga}, ${String(g.inicio).slice(0, 10)}${g.sin_hora ? '' : `, ${hora(g.inicio)} hora de Caracas`}.`);
     if (x) L.push(`Marcador ${x.fin ? 'final' : 'ahora'}: ${g.local} ${x.l}, ${g.visita} ${x.v}${x.fin ? '' : ` (${x.largo || x.corto})`}.`);
     L.push('Los datos de abajo son de mi página. Antes de responder, busca en la web las noticias, bajas y alineaciones más recientes. Responde en español, corto. No inventes datos: si algo no lo sabes, dilo.' + (x && x.fin ? '' : ' Si lo mejor es no apostar, dilo también.'));
-    const ab = g.deporte === 'LVBP' && LA ? Object.values(LA).find((q) => q && q.sp_local && _nq(q.local) === _nq(g.local) && _nq(q.visita) === _nq(g.visita) && Math.abs(Date.parse(q.inicio) - Date.parse(g.inicio)) < 8 * 3600e3) : null;
+    const ab = g.deporte === 'LVBP' && LA ? g.mlb ? (LA[g.mlb] || {}).sp_local && LA[g.mlb] : Object.values(LA).find((q) => q && q.sp_local && _nq(q.local) === _nq(g.local) && _nq(q.visita) === _nq(g.visita) && Math.abs(Date.parse(q.inicio) - Date.parse(g.inicio)) < 8 * 3600e3) : null;
     if (ab) pon('Abridores', [`${ab.sp_local} (${g.local})`, `${ab.sp_visita} (${g.visita})`]);
     pon('Probabilidad de ganar', [...(g.fuentes || []).map((f) => `${f.n === 'FINAL' ? 'Final de la página' : f.n}: ${pr(f.p)}`),
       ...[['Kalshi', g.kalshi], ['Polymarket', g.poly]].map(([n, k]) => (k && k.p && k.p.every((v) => v != null) ? `${n}: ${pr(k.p)}` : ''))]);
@@ -2214,7 +2214,7 @@
     else if (g.marcador) pon('Marcador medio según el motor', [`${g.local} ${Math.round(g.marcador[0])} – ${Math.round(g.marcador[1])} ${g.visita}`]);
     pon('Picks que ya tengo en este juego', picksDe(g.id).map((p) => `${p.apuesta}${p.cuota ? ` a ${(+p.cuota).toFixed(2)}` : ''}`));
     if (!x) pon(`Cuotas de TriunfoBet (donde apuesto), ${hora((g.tb || {}).act)}${((g.tb || {}).op || []).some((o) => o.ev != null && o.cmp === '=') ? `, con su valor contra ${g.tb.ref || 'el mercado'}` : ''}`, ((g.tb || {}).op || []).slice(0, 14).map((o) => `${selDK(o.apuesta)}: ${o.cuota.toFixed(2)}${o.ev != null && o.cmp === '=' ? ` (${F.pcts(o.ev)})` : ''}`));
-    const mk = mercadoDe(g.local, g.visita) || mercadoPin(g), dk = ((DKS || {}).juegos || {})[g.id];
+    const mk = g.doble ? null : mercadoDe(g.local, g.visita) || mercadoPin(g), dk = ((DKS || {}).juegos || {})[g.id];
     pon('Mercado', [mk ? titularMercado(mk) : '', mk && mk.hcp != null ? `Hándicap ${g.local}: ${mk.hcp0 != null ? `${hcpTxt(mk.hcp0)} → ` : ''}${hcpTxt(mk.hcp)}` : '', mk && mk.tot != null ? `Total: ${mk.tot0 != null ? `${mk.tot0} → ` : ''}${mk.tot}` : '',
       ...(dk ? ['ml', 'spread', 'total'].map((k) => { const f = paresDK(dk, k); return f ? `DraftKings, ${{ ml: 'ganador', spread: 'hándicap', total: 'total' }[k]}: ${f.map((q) => `${q[0]} ${q[1]} % del dinero y ${q[2]} % de los boletos`).join('; ')}` : ''; }) : [])]);
     const jg = JGF[g.id] || jugadoresDe(g.local, g.visita);
@@ -2490,7 +2490,7 @@
     panel('est', 'Estadísticas', bloqueEstad(g), datos);
     // mercado: hacia dónde se mueve y otros mercados
     const armaMer = (q) => {
-      const mk = mercadoDe(q.local, q.visita) || mercadoPin(q);
+      const mk = q.doble ? null : mercadoDe(q.local, q.visita) || mercadoPin(q);   // el mercado va por equipos: es el del primer juego
       let smk = null;
       if (mk) {
         smk = el('section', 'an-bloque mk-sec');
@@ -2747,13 +2747,13 @@
     }
     return f;
   };
-  const yaEmpezoG = (g) => g.en_juego || (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) < new Date();
+  const yaEmpezoG = (g) => g.en_juego || (VIVO[g.id] && VIVO[g.id].estado !== 'pre') || (g.sin_hora ? new Date(String(g.inicio).slice(0, 10) + 'T23:59:00-04:00') : new Date(g.inicio)) < new Date();
   const filaJuego = (g, foto) => {   // foto: juego de «Ayer», con la tarjeta como estaba antes de empezar
     const d = el('details', 'an-juego' + (g.apostar ? ' verde' : ''));
     d.dataset.id = g.id;
     if (foto) d.dataset.foto = '1';
     const s = el('summary', 'an-row');
-    const hr = el('span', 'an-hora'), [h1, h2] = g.sin_hora ? ['—', ''] : h12(new Date(g.inicio).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Caracas' })).split('\u00a0');
+    const hr = el('span', 'an-hora'), [h1, h2] = g.sin_hora ? ['—', ''] : g.doble ? ['2.º', 'juego'] : h12(new Date(g.inicio).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Caracas' })).split('\u00a0');
     hr.append(el('b', '', h1)); if (h2) hr.append(el('small', '', h2));
     s.append(hr);
     if (!foto && fDia !== 'vivo') { const cp = seguro(campana, g, true); if (cp) hr.append(cp); }   // 25-dic (Andrés): la campana a la vista, sin abrir el juego
@@ -4458,7 +4458,7 @@
     const lb = [...(bg.l || []).map((t) => `${g.local}: ${t}`), ...(bg.v || []).map((t) => `${g.visita}: ${t}`)];
     if (lb.length) c.append(el('p', 'pk-bajas', `Bajas: ${lb.slice(0, 2).join(' · ')}`));
     { const la = lineaAli(g); if (la) c.append(la); }
-    const mk = mercadoDe(g.local, g.visita);
+    const mk = g.doble ? null : mercadoDe(g.local, g.visita);
     const cm = mercadoConPick(g, mk);
     if (cm) c.append(el('p', 'pk-mercado ' + (cm === 'a favor' ? 'pos' : 'neg'), cm === 'a favor'
       ? `Mercado a favor: se fue con ${nomLado(mk, mk.hacia)} desde la apertura.`
@@ -5288,11 +5288,12 @@
   };
   const finalAH = (g) => (AH && AH.juegos ? AH.juegos.some((x) => x.id === g.id && x.res) : false);
   const enCurso = (g) => {
-    if (!g || g.sin_hora || !refVivo(g.id) || finalAH(g)) return false;
+    if (!g || !refVivo(g.id) || finalAH(g)) return false;
     const t = Date.now() - new Date(g.inicio), v = VIVO[g.id];
+    if (g.sin_hora && !(v && v.estado !== 'pre')) return false;   // sin hora conocida, manda el marcador
     return t > 0 && t < 6 * 3600e3 && !(v && v.fin && Date.now() - v.finT > 30 * 60e3);
   };
-  const terminoG = (g) => !!g && !g.sin_hora && !!refVivo(g.id) && !enCurso(g) && (finalAH(g) || !!(VIVO[g.id] || {}).fin || Date.now() - new Date(g.inicio) > 6 * 3600e3);
+  const terminoG = (g) => !!g && !(g.sin_hora && !(VIVO[g.id] || {}).fin) && !!refVivo(g.id) && !enCurso(g) && (finalAH(g) || !!(VIVO[g.id] || {}).fin || Date.now() - new Date(g.inicio) > 6 * 3600e3);
   const juegosEnCurso = () => (JA && JA.juegos ? JA.juegos : []).filter(enCurso).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
   const ORD_P = ['', '1.er', '2.º', '3.er', '4.º', '5.º'];
   // el tiempo: [corto, largo] según el deporte

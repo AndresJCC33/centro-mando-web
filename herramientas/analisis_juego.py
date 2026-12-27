@@ -521,18 +521,35 @@ def _horas_espn(dep):
 
 
 def _horas_lvbp():
-    """Hora real de los juegos LVBP (statsapi, la trae datos/jugadores.json): {(local, visita, fecha de Caracas): [inicio]}."""
-    out = {}
+    """Hora real y número oficial de los juegos LVBP: {(local, visita, fecha de Caracas): [(inicio, gamePk)]}, por hora.
+    jugadores.json trae hoy y mañana, pero suelta el juego al empezar (26-dic: Cardenales–Tiburones quedó «sin hora», y sin hora no hay
+    marcador); lvbp_abridores.json lo conserva y manda."""
+    xs, out = {}, {}
     try:
-        jd = json.load(open(os.path.join(DATOS, "jugadores.json"), encoding="utf-8"))["juegos"]
+        xs.update({str(x["id"]): x for x in json.load(open(os.path.join(DATOS, "jugadores.json"), encoding="utf-8"))["juegos"] if x.get("deporte") == "LVBP"})
     except (OSError, ValueError, KeyError):
-        return out
-    for x in jd:
-        if x.get("deporte") != "LVBP":
-            continue
+        pass
+    try:
+        xs.update({k: x for k, x in json.load(open(os.path.join(DATOS, "lvbp_abridores.json"), encoding="utf-8")).items() if isinstance(x, dict) and x.get("inicio")})
+    except (OSError, ValueError):
+        pass
+    for k, x in xs.items():
         ini = datetime.fromisoformat(x["inicio"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=-4)))
-        out.setdefault((x["local"], x["visita"], ini.date().isoformat()), []).append(ini.isoformat(timespec="minutes"))
-    return out
+        out.setdefault((x["local"], x["visita"], ini.date().isoformat()), []).append((ini.isoformat(timespec="minutes"), k))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def _hora_lvbp(hr, n):
+    """La hora del juego n (0, 1) de esa pareja ese día. En un doble juego, el segundo sin hora fijada va 3 h 30 después del primero."""
+    if n >= len(hr):
+        return None
+    ini, pk = hr[n]
+    if n == 0:
+        return {"inicio": ini, "sin_hora": False, "mlb": pk}
+    t0, t = datetime.fromisoformat(hr[0][0]), datetime.fromisoformat(ini)
+    if t - t0 < timedelta(minutes=90):
+        ini = (t0 + timedelta(hours=3, minutes=30)).isoformat(timespec="minutes")
+    return {"inicio": ini, "sin_hora": False, "mlb": pk, "doble": 2}
 
 
 # 21-dic (Andrés): «nada con picheo promedio, sino con lanzadores publicados y alineación oficial». El motor ya corre con ellos
@@ -544,11 +561,13 @@ def _senales_lvbp():
         return []
 
 
-def _senal_de(senales, L, V_, inicio):
+def _senal_de(senales, L, V_, inicio, pk=None):
     """La corrida del motor con los abridores publicados de ese juego (misma pareja, mismo local, a menos de 8 h)."""
     t0 = datetime.fromisoformat(inicio)
     for s in senales:
         t = datetime.fromisoformat(s["inicio"].replace("Z", "+00:00"))
+        if pk and s.get("game_pk") and str(s["game_pk"]) != str(pk):   # doble juego: cada uno con sus abridores
+            continue
         if s.get("local") == L and s.get("visita") == V_ and abs((t - t0).total_seconds()) < 8 * 3600 and s.get("sp_local") and s.get("sp_visita"):
             ml = next((m for m in s.get("mercados") or [] if m["mercado"] == "moneyline" and m["lado"] == "local"), None)
             if not ml or ml.get("p_final") is None:
@@ -590,9 +609,9 @@ def aplicar_abridores(juegos, ahora):
     for g in juegos:
         if g.get("deporte") != "LVBP" or g.get("en_juego") or datetime.fromisoformat(g["inicio"]) <= ahora:
             continue
-        s = _senal_de(sen, g["local"], g["visita"], g["inicio"])
+        s = _senal_de(sen, g["local"], g["visita"], g["inicio"], g.get("mlb"))
         if s and (g.get("abr") or {}).get("gen") != s["gen"]:
-            g.update(_tarjeta_lvbp(g["local"], g["visita"], {k_: g[k_] for k_ in ("local", "visita", "inicio", "sin_hora")},
+            g.update(_tarjeta_lvbp(g["local"], g["visita"], {k_: g[k_] for k_ in ("local", "visita", "inicio", "sin_hora", "mlb", "doble") if k_ in g},
                                    None, None, None, g.get("datos") or [], s, _lvbp_k()))
             n += 1
     return n
@@ -616,6 +635,9 @@ def _tarjeta_lvbp(L, V_, p, p_obj, tot, lt, datos, s, k):
                  extra=[f"Abridores: {s['v']} ({_corto(V_)}) vs {s['l']} ({_corto(L)})." if s else
                         "Provisional: sin abridores publicados, el motor usa un lanzador promedio. Se actualiza solo cuando salgan.",
                         f"Carreras esperadas: {_corto(L)} {tot * sh:.1f} – {tot * (1 - sh):.1f} {_corto(V_)}"])
+    g.update({k_: p[k_] for k_ in ("mlb", "doble") if p.get(k_)})
+    if p.get("doble"):
+        g["id"] += f"|{p['doble']}"
     g["abr"] = {"l": s["l"], "v": s["v"], "gen": s["gen"]} if s else None
     g["aviso"] = "Sin cuotas: The Odds API no cubre la LVBP. Compara tú: cuota justa del favorito " + \
                  f"{1 / max(p_obj, 1 - p_obj):.2f} (si tu casa paga más que eso con 3 % de margen, hay valor)." if s else \
@@ -635,8 +657,11 @@ def lvbp(hoy):
     k = _lvbp_k()
     horas = _horas_lvbp()
     senales = _senales_lvbp()
-    sal = []
+    sal, van = [], {}
     for r in rows:
+        if r["deporte"] == "LVBP":
+            q = (r["local"], r["visitante"], r["fecha"])
+            van[q] = van.get(q, -1) + 1    # el doble juego trae dos filas iguales: la primera es el primero
         if r["deporte"] != "LVBP" or r["fecha"] not in fechas or r.get("marcador") or r.get("p_local") is None or not r.get("total_pred"):
             continue
         L, V_ = r["local"], r["visitante"]
@@ -651,11 +676,10 @@ def lvbp(hoy):
                                   ("total_prom", "total por juego"))]
             filas.append(["últimos 5", " ".join(x["r"] for x in a_.get("ultimos", [])), " ".join(x["r"] for x in b_.get("ultimos", []))])
             datos.append({"t": "Promedios por juego de la temporada", "cab": ["", _corto(L), _corto(V_)], "filas": filas})
-        # hora real si statsapi la tiene (un solo juego de esos equipos ese día); si no, 7 pm sin hora exacta
-        p = ({"local": L, "visita": V_, "inicio": hr[0], "sin_hora": False} if len(hr) == 1 else
-             {"local": L, "visita": V_, "inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True})
+        # hora real de statsapi; si no la tiene, 7 pm sin hora exacta
+        p = {"local": L, "visita": V_, **(_hora_lvbp(hr, van[q]) or {"inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True})}
         g = _tarjeta_lvbp(L, V_, p, p_obj, tot, float(r["linea_total"]) if r.get("linea_total") else None, datos,
-                          _senal_de(senales, L, V_, p["inicio"]), k)
+                          _senal_de(senales, L, V_, p["inicio"], p.get("mlb")), k)
         sal.append(g)
     return sal
 
@@ -1868,20 +1892,26 @@ def _razon_caida_verde(x, g, pid_nuevo):
 _LV = {}
 
 
-def _lvbp_final(local, visita, dia):
+def _lvbp_final(local, visita, dia, n=0):
     """Marcador oficial de la liga (statsapi, en lvbp_abridores.json): la vitrina solo lo trae cuando se corre CORRER_TODO en Colab
     (25-dic: tres juegos del 22-dic seguían sin resultado). El registro guarda [visita, local]."""
     if not _LV:
         try:
             for x in json.load(open(os.path.join(DATOS, "lvbp_abridores.json"), encoding="utf-8")).values():
                 f = x.get("final")
-                if f and None not in f and x.get("estado_final") == "Final":
-                    _LV.setdefault((_corto(x["local"]), _corto(x["visita"]), x["fecha"]), []).append((f[1], f[0]))
+                _LV.setdefault((_corto(x["local"]), _corto(x["visita"]), x["fecha"]), []).append(
+                    (x.get("inicio") or "", (f[1], f[0]) if f and None not in f and x.get("estado_final") == "Final" else None))
         except (OSError, ValueError, KeyError, AttributeError):
             pass
         _LV.setdefault("", [])
     xs = _LV.get((_corto(local), _corto(visita), dia)) or []
-    return xs[0] if len(xs) == 1 else None   # doble juego: no se sabe cuál es cuál
+    xs = sorted(xs, key=lambda q: q[0])    # doble juego: por orden de hora
+    return xs[n][1] if n < len(xs) else None
+
+
+def _es_segundo(i):
+    """El segundo de un doble juego lleva «|2» después de la fecha en su id."""
+    return str(i or "").split("|")[4:5] == ["2"]
 
 
 def picks_historial(juegos, ahora):
@@ -1952,7 +1982,8 @@ def picks_historial(juegos, ahora):
             f0 = datetime.strptime(f, "%Y-%m-%d").date()
             for dd in ((0,) if dep == "LVBP" else (0, -1, 1)):   # LVBP: series de días seguidos, solo el mismo día
                 k = (dep, l, v, (f0 + timedelta(days=dd)).isoformat())
-                r = RES.get(k) or (_lvbp_final(*k[1:]) if dep == "LVBP" else None)
+                dos = _es_segundo(x.get("juego") or x.get("id"))
+                r = (_lvbp_final(*k[1:], n=int(dos)) or (None if dos else RES.get(k))) if dep == "LVBP" else RES.get(k)
                 if r:
                     break
         if revisar and not getattr(r, "prorroga", False):
@@ -2256,6 +2287,15 @@ def correr():
         previo = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
     except (OSError, ValueError, KeyError):
         previo = []
+    hl = _horas_lvbp()
+    for g in previo:      # una tarjeta que se quedó sin hora la recupera
+        h = _hora_lvbp(hl.get((g["local"], g["visita"], g["inicio"][:10])) or [], 0) if g.get("deporte") == "LVBP" and g.get("sin_hora") else None
+        if h:
+            g.update(h)
+    # 26-dic: la vitrina sigue trayendo los de la LVBP ya empezados; se queda la tarjeta de antes de empezar
+    ya = {g["id"]: g for g in previo if g.get("deporte") == "LVBP" and not g.get("sin_hora")}
+    juegos = [dict(ya[j["id"]], en_juego=True) if j.get("deporte") == "LVBP" and not j.get("sin_hora") and j["id"] in ya
+              and datetime.fromisoformat(j["inicio"]) <= ahora and datetime.fromisoformat(ya[j["id"]]["inicio"]) <= ahora else j for j in juegos]
     ids = {j["id"] for j in juegos}
     # 25-dic (auditoría): si la fuente de un deporte falló, sus juegos se quedan con la tarjeta de la corrida anterior (antes desaparecían
     # y se tumbaban sus picks con un motivo falso)

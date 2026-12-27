@@ -254,6 +254,8 @@ def candidatos(ahora):
         # de TriunfoBet (repo privado → datos/lvbp_senal.json). Mismas reglas del CTF; informativo y sin aviso hasta medirlo.
         if g["deporte"] == "LVBP":
             for sj in SENAL_LVBP:
+                if g.get("mlb") and sj.get("game_pk") and str(sj["game_pk"]) != str(g["mlb"]):   # doble juego
+                    continue
                 if _nn(sj.get("local")) != _nn(g["local"]) or _nn(sj.get("visita")) != _nn(g["visita"]) or abs((_ini(sj["inicio"]) - _ini(g["inicio"])).total_seconds()) > 8 * 3600:
                     continue
                 for x in sj.get("mercados") or []:

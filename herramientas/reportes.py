@@ -216,7 +216,7 @@ def aplicar(juegos, ahora, doc=None, hora_jug=None):
         hora_jug = leer(os.path.join(DATOS, "jugadores.json"), {}).get("generado")
     por = {}
     for c in doc.get("cambios") or []:
-        dep, l, v, ini = c["juego"].split("|")
+        dep, l, v, ini = c["juego"].split("|")[:4]
         por.setdefault((dep, l, v), []).append(c)
     n = 0
     for g in juegos:

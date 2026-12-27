@@ -465,7 +465,13 @@ if __name__ == "__main__":
             if s["deporte"] != "LVBP":
                 return None
             # solo el mismo día (series de días seguidos entre los mismos equipos: el de ayer no es este juego)
-            m = lv.get((s["local"], s["visita"], _ini(s["inicio"]).date().isoformat()))
+            # 26-dic: primero el marcador oficial de la liga (cada ~12 min); la vitrina solo cambia cuando corren los motores
+            from analisis_juego import _es_segundo, _lvbp_final
+            dos, dia = _es_segundo(s["id"]), _ini(s["inicio"]).astimezone(CARACAS).date().isoformat()
+            r = _lvbp_final(s["local"], s["visita"], dia, n=int(dos))
+            if r or dos:
+                return r
+            m = lv.get((s["local"], s["visita"], dia))
             if m and "-" in str(m):
                 v_, l_ = (int(z) for z in str(m).split("-")[:2])
                 return (l_, v_)

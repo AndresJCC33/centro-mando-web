@@ -320,7 +320,7 @@ def lvbp_triunfobet(ahora, hoy, fotos, previos, avisos):
         if (ini.astimezone(CARACAS).date() - hoy).days > 1 or ini < ahora - timedelta(hours=5):
             continue
         e, inv = TB.buscar(g, evs)
-        clave = f"tb|{g['local']}|{g['visita']}|{g['inicio'][:10]}"
+        clave = f"tb|{g['local']}|{g['visita']}|{g['inicio'][:10]}" + (f"|{g['doble']}" if g.get("doble") else "")
         if not e or not e.get("ml"):
             v = previos.get(clave)   # ya empezó (TriunfoBet lo quita): queda como estaba justo antes
             if v and ini <= ahora:

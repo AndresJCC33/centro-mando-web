@@ -97,7 +97,9 @@ def _ultimo(wf, repo, token):
 
 def revisar_privado(ahora=None):
     """Repo privado (hub): la cartelera tiene que haber corrido desde las 6:00 am (y desde las 5:00 pm en la tarde) y la
-    corrida de motores no puede pasar más de 90 min sin correr de 6:50 am a 11:59 pm (hora de Caracas)."""
+    corrida de motores, después de cada una. 26-dic: antes se relanzaba cada 90 min hubiera o no algo nuevo y se llevó el 90 % de los
+    2.000 minutos gratis del mes; los marcadores y las cuotas ya no salen de ahí. El hub de la tarde (cierre NBA) también va aquí:
+    el horario de GitHub lo corría pasadas las 11 pm."""
     if not TOKEN_PRIV:
         return
     ahora = ahora or datetime.now(timezone.utc)
@@ -116,16 +118,23 @@ def revisar_privado(ahora=None):
             print(f"{ahora:%H:%M} UTC · privado cartelera_auto: no corrió desde {corte:%H:%M} → lanzada", flush=True)
     except Exception as e:  # noqa: BLE001
         print("privado cartelera_auto:", type(e).__name__, e, flush=True)
-    if not 6 * 60 + 50 <= hm:
-        return
-    try:
-        activo, ult = _ultimo("correr_todo.yml", PRIV, TOKEN_PRIV)
-        minutos = (ahora - ult).total_seconds() / 60 if ult else 1e9
-        if not activo and minutos > 90:
-            api("actions/workflows/correr_todo.yml/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"}}, PRIV, TOKEN_PRIV)
-            print(f"{ahora:%H:%M} UTC · privado correr_todo: {minutos:.0f} min sin correr → lanzado", flush=True)
-    except Exception as e:  # noqa: BLE001
-        print("privado correr_todo:", type(e).__name__, e, flush=True)
+    for wf, corte in tocan_motores(cc):
+        try:
+            activo, ult = _ultimo(wf, PRIV, TOKEN_PRIV)
+            if not activo and (ult is None or ult < corte + timedelta(hours=4)):
+                api(f"actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"} if wf == "correr_todo.yml" else {"seco": "false"}}, PRIV, TOKEN_PRIV)
+                print(f"{ahora:%H:%M} UTC · privado {wf}: no corrió desde {corte:%H:%M} → lanzado", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("privado", wf, type(e).__name__, e, flush=True)
+
+
+def tocan_motores(cc):
+    """Qué flujo privado tiene que haber corrido ya, y desde qué hora (cc: hora de Caracas)."""
+    a = lambda h, m=0: cc.replace(hour=h, minute=m, second=0, microsecond=0)  # noqa: E731
+    out = [("correr_todo.yml", a(17))] if cc >= a(18) else [("correr_todo.yml", a(6))] if cc >= a(6, 50) else []
+    if cc >= a(19, 40) and cc.year >= 2027:      # hasta que se renueven los minutos (1-ene) no se gasta en esto
+        out.append(("hub.yml", a(19)))
+    return out
 
 
 def main():
