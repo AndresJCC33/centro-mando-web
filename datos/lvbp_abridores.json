@@ -1564,6 +1564,106 @@
      "u": 1.952
     }
    ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Carlos Mendoza",
+     "Balbino Fuenmayor",
+     "Gabriel Gonzalez",
+     "Omar Alfonzo",
+     "Leonel Valera",
+     "Robert Perez Jr.",
+     "Diego Velasquez",
+     "Wilmer Perez",
+     "Antonio Pinero"
+    ],
+    "pos": [
+     "2B",
+     "1B",
+     "LF",
+     "DH",
+     "CF",
+     "RF",
+     "3B",
+     "C",
+     "SS"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Hernán Pérez",
+     "Herlis Rodriguez",
+     "Romer Cuadrado",
+     "José Sánchez",
+     "Jesús Sucre"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Lizandro Espinoza",
+     "Kevin Vicuña",
+     "Alexi Amarista",
+     "Carlos Pérez",
+     "Wilson Garcia",
+     "Pedro Martinez",
+     "Jeremy Rivas",
+     "Carlos Linarez",
+     "Jose Martinez"
+    ],
+    "pos": [
+     "CF",
+     "LF",
+     "2B",
+     "C",
+     "DH",
+     "RF",
+     "3B",
+     "1B",
+     "SS"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Edward Olivares",
+     "Moisés Gómez",
+     "Jose Herrera",
+     "Jonathan Villar"
+    ]
+   },
+   "visto": "2026-12-27T15:17",
+   "tb_al_ver": {
+    "t": "2026-12-27T15:07-04:00",
+    "ml": [
+     1.647,
+     null,
+     2.1
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.769,
+      "u": 1.952
+     }
+    ]
+   }
+  },
+  "sp_local": "Rafael Marcano",
+  "sp_visita": "Osmer Morales",
+  "visto": "2026-12-27T15:17",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-27T15:07-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
   }
  },
  "869876": {
