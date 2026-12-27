@@ -1685,6 +1685,106 @@
      "u": 1.87
     }
    ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Breyvic Valera",
+     "Orlando Arcia",
+     "Luis Sardinas",
+     "Gabriel Rincones Jr.",
+     "Rougned Odor",
+     "Thairo Estrada",
+     "Francisco Alvarez",
+     "Carlos Rodríguez",
+     "Bryant Betancourt"
+    ],
+    "pos": [
+     "LF",
+     "SS",
+     "1B",
+     "RF",
+     "3B",
+     "2B",
+     "DH",
+     "CF",
+     "C"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Renato Núñez",
+     "Angel Reyes",
+     "Eliezer Alfonzo",
+     "Tucupita Marcano",
+     "Luis Torrens"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Lorenzo Cedrola",
+     "Keyber Rodriguez",
+     "Ramón Flores",
+     "Alberth Martinez",
+     "Leobaldo Piña",
+     "José Rondon",
+     "Leobaldo Cabrera",
+     "Ricardo Genovés",
+     "Jermaine Palacios"
+    ],
+    "pos": [
+     "CF",
+     "SS",
+     "1B",
+     "LF",
+     "3B",
+     "DH",
+     "RF",
+     "C",
+     "2B"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "David Rodríguez",
+     "Gorkys Hernández",
+     "René Pinto",
+     "Jorbit Vivas"
+    ]
+   },
+   "visto": "2026-12-27T15:33",
+   "tb_al_ver": {
+    "t": "2026-12-27T15:23-04:00",
+    "ml": [
+     1.87,
+     null,
+     1.833
+    ],
+    "tot": [
+     {
+      "linea": 11.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Enderson Franco",
+  "sp_visita": "Bo Takahashi",
+  "visto": "2026-12-27T15:33",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-27T15:23-04:00",
+   "ml": [
+    1.87,
+    null,
+    1.833
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
   }
  },
  "869878": {
