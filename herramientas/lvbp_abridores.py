@@ -63,7 +63,7 @@ def cuota_tb(local, visita, inicio_utc):
 
 def empezo(st):
     """27-dic: la liga marca «Live» desde que calientan (Warmup, hasta hora y media antes): eso NO es haber empezado. Por creerlo se dejaron
-    de leer los abridores de 4 de 12 juegos (Tigres–Magallanes y Caribes–Bravos del 26-dic, y dos del 20)."""
+    de leer los abridores de Tigres–Magallanes y Caribes–Bravos el 26-dic."""
     return st.get("abstractGameState") == "Live" and not (st.get("detailedState") or "").startswith(("Warmup", "Pre-Game", "Delayed Start"))
 
 
