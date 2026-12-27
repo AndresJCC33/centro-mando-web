@@ -398,8 +398,8 @@
 "k_local": "BAL",
 "k_visita": "CLE",
 "p_motor": 0.5431,
-"p_mercado": 0.6043,
-"p_final": 0.6043,
+"p_mercado": 0.6035,
+"p_final": 0.6035,
 "pts_local": 22.4,
 "pts_visita": 20.6,
 "marcador": null,
@@ -462,8 +462,8 @@
 "p_final": 0.2229,
 "pts_local": 20.1,
 "pts_visita": 30.3,
-"marcador": null,
-"gano_local": null
+"marcador": "17-31",
+"gano_local": false
 },
 {
 "id": "NCAAF|North Carolina|Illinois|2026-12-26",
@@ -477,8 +477,8 @@
 "p_final": 0.7577,
 "pts_local": 22.3,
 "pts_visita": 21.6,
-"marcador": null,
-"gano_local": null
+"marcador": "14-35",
+"gano_local": false
 },
 {
 "id": "NCAAF|Central Michigan|Marshall|2026-12-26",
