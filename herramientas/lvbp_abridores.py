@@ -172,6 +172,45 @@ def traer_senal():
     return True
 
 
+def falta_senal(r, senal, t):
+    """26-dic (Andrés: que no se pierdan picks): están los dos abridores, hay cuota, falta más de 10 min para el juego y el motor no ha
+    contestado. «pedir» = pedirlo otra vez (a los 20 min, dos veces como mucho); «avisar» = ya se pidió y sigue sin salir."""
+    if not (r.get("sp_local") and r.get("sp_visita") and r.get("visto") and r.get("tb_ultima")) or r.get("sin_motor"):
+        return None
+    if datetime.fromisoformat(r["inicio"].replace("Z", "+00:00")) - t < timedelta(minutes=10):
+        return None
+    if ((senal or {}).get("generado") or "")[:16] >= r["visto"][:16]:
+        return None
+    ult = datetime.fromisoformat((r.get("repedido") or [r["visto"]])[-1]).replace(tzinfo=CCS)
+    if t - ult < timedelta(minutes=20):
+        return None
+    return "pedir" if len(r.get("repedido") or []) < 2 else "avisar"
+
+
+def revisar_senal(reg):
+    """Vuelve a pedir la señal que no llegó y, si tampoco sale, avisa al teléfono una sola vez. Devuelve cuántos cambió."""
+    try:
+        S = json.load(open(SENAL, encoding="utf-8")).get("juegos") or {}
+    except (OSError, ValueError):
+        S = {}
+    n, fechas, t = 0, set(), datetime.now(CCS)
+    for pk, r in reg.items():
+        q = falta_senal(r, S.get(pk), t)
+        if q == "pedir":
+            r.setdefault("repedido", []).append(ahora())
+            fechas.add(r["fecha"])
+            n += 1
+        elif q == "avisar":
+            sys.path.insert(0, AQUI)
+            import avisar
+            r["sin_motor"] = bool(avisar.enviar(f"LVBP: el motor no corrió · {r['local']} 🏠 vs {r['visita']}",
+                                                "Ya hay abridores, pero este juego se queda sin análisis del motor.", prioridad=3, tags=["warning"]))
+            n += 1
+    for f_ in sorted(fechas):
+        print("Señal que no llegó, se pide otra vez", f_, ":", pedir_senal(f_))
+    return n
+
+
 DESCANSO = 3   # con 3 o menos de sus 9 titulares habituales se avisa (a fin de temporada rotan importados y refuerzos)
 
 
@@ -286,6 +325,10 @@ def main():
     for f_ in sorted(pedir):
         print("Pedir señal del motor LVBP", f_, ":", pedir_senal(f_))
     traer_senal()
+    try:
+        cambios += revisar_senal(reg)
+    except Exception as e:  # noqa: BLE001
+        print("revisar señal:", type(e).__name__, e)
     # se guardan los últimos 120 días
     corte = str(hoy - timedelta(days=800))
     reg = {k: v for k, v in reg.items() if v.get("fecha", "") >= corte}

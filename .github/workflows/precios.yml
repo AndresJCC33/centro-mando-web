@@ -16,7 +16,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: actualizar
+  group: precios      # 26-dic: propio. Compartido con «actualizar» y «motores», GitHub cancelaba el que esperaba turno (15 de 100 corridas)
   cancel-in-progress: false
 jobs:
   precios:

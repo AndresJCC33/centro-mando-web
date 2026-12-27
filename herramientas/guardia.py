@@ -53,10 +53,9 @@ def revisar(ahora=None):
     for wf, (de_dia, de_noche) in FLUJOS.items():
         maximo = de_dia if ahora.hour in HORAS_MOTORES else FLUJOS_TRASNOCHE.get(wf, de_noche) if ahora.hour in TRASNOCHE else de_noche
         try:
-            runs = api(f"actions/workflows/{wf}/runs?per_page=5").get("workflow_runs", [])
-            if any(r["status"] in ("queued", "in_progress", "pending", "waiting", "requested") for r in runs):
+            activo, ultimo = _ultimo(wf, REPO, TOKEN)
+            if activo:
                 continue
-            ultimo = max((datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs), default=None)
             minutos = (ahora - ultimo).total_seconds() / 60 if ultimo else 1e9
             if minutos > maximo:
                 api(f"actions/workflows/{wf}/dispatches", {"ref": "main"})
@@ -90,9 +89,25 @@ def revisar_precios(ahora=None):
 
 
 def _ultimo(wf, repo, token):
-    runs = api(f"actions/workflows/{wf}/runs?per_page=5", repo=repo, token=token).get("workflow_runs", [])
+    runs = api(f"actions/workflows/{wf}/runs?per_page=10", repo=repo, token=token).get("workflow_runs", [])
     activo = any(r["status"] in ("queued", "in_progress", "pending", "waiting", "requested") for r in runs)
-    return activo, max((datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs), default=None)
+    # 26-dic: una corrida cancelada no cuenta como hecha (los precios se quedaban hasta casi 3 h sin actualizar)
+    return activo, max((datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs if r.get("conclusion") != "cancelled"), default=None)
+
+
+MINUTOS_TOPE = 1925      # de 2.000: lo que queda por encima es para la LVBP, que sin su motor no da picks
+
+
+def minutos_privado(ahora):
+    """Minutos del repo privado en el mes (UTC). Cada corrida se redondea hacia arriba; GitHub cuenta ~3 % más (26-dic: 1.801 contra 1.751)."""
+    t = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))  # noqa: E731
+    n = 0
+    for p in range(1, 11):
+        rs = api(f"actions/runs?per_page=100&page={p}&created=%3E%3D{ahora:%Y-%m}-01", repo=PRIV, token=TOKEN_PRIV).get("workflow_runs", [])
+        n += sum(-(-(t(r["updated_at"]) - t(r["run_started_at"])).total_seconds() // 60) for r in rs)
+        if len(rs) < 100:
+            break
+    return n * 1.03
 
 
 def revisar_privado(ahora=None):
@@ -105,6 +120,15 @@ def revisar_privado(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     cc = ahora - timedelta(hours=4)
     hm = cc.hour * 60 + cc.minute
+    quedan = None
+
+    def alcanza():       # se cuenta solo cuando toca lanzar algo
+        nonlocal quedan
+        if quedan is None:
+            u = minutos_privado(ahora)
+            quedan = u < MINUTOS_TOPE
+            print(f"{ahora:%H:%M} UTC · minutos del repo privado este mes: ~{u:.0f}", "" if quedan else "→ se guardan para la LVBP", flush=True)
+        return quedan
     try:
         activo, ult = _ultimo("cartelera_auto.yml", PRIV, TOKEN_PRIV)
         corte = None
@@ -113,7 +137,7 @@ def revisar_privado(ahora=None):
         elif 6 * 60 + 25 <= hm:
             corte = cc.replace(hour=6, minute=0, second=0, microsecond=0)
         corte_utc = corte + timedelta(hours=4) if corte else None   # cc es la hora de Caracas guardada como UTC
-        if corte and not activo and (ult is None or ult < corte_utc):
+        if corte and not activo and (ult is None or ult < corte_utc) and alcanza():
             api("actions/workflows/cartelera_auto.yml/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"}}, PRIV, TOKEN_PRIV)
             print(f"{ahora:%H:%M} UTC · privado cartelera_auto: no corrió desde {corte:%H:%M} → lanzada", flush=True)
     except Exception as e:  # noqa: BLE001
@@ -121,7 +145,7 @@ def revisar_privado(ahora=None):
     for wf, corte in tocan_motores(cc):
         try:
             activo, ult = _ultimo(wf, PRIV, TOKEN_PRIV)
-            if not activo and (ult is None or ult < corte + timedelta(hours=4)):
+            if not activo and (ult is None or ult < corte + timedelta(hours=4)) and alcanza():
                 api(f"actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"} if wf == "correr_todo.yml" else {"seco": "false"}}, PRIV, TOKEN_PRIV)
                 print(f"{ahora:%H:%M} UTC · privado {wf}: no corrió desde {corte:%H:%M} → lanzado", flush=True)
         except Exception as e:  # noqa: BLE001
