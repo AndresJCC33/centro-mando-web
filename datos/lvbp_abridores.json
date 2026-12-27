@@ -1803,6 +1803,89 @@
     2.0
    ],
    "tot": null
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jackson Chourio",
+     "Aron Estrada",
+     "Andrés Chaparro",
+     "Elias Díaz",
+     "Osleivis Basabe",
+     "Ali Castillo",
+     "Victor Arias",
+     "Jaison Chourio",
+     "Aeverson Arteaga"
+    ],
+    "pos": [
+     "LF",
+     "2B",
+     "1B",
+     "C",
+     "DH",
+     "3B",
+     "RF",
+     "CF",
+     "SS"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Luis Castro",
+     "Yonathan Perlaza"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Wuilfredo Antunez",
+     "Victor Bericoto",
+     "Leandro Cedeño",
+     "Lenyn Sosa",
+     "Keibert Ruiz",
+     "Josue Briceño",
+     "Wilfredo Tovar",
+     "Livan Soto",
+     "Yonathan Daza"
+    ],
+    "pos": [
+     "LF",
+     "RF",
+     "DH",
+     "3B",
+     "C",
+     "1B",
+     "2B",
+     "SS",
+     "CF"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Alfredo Duno",
+     "Brainer Bonaci"
+    ]
+   },
+   "visto": "2026-12-27T15:54",
+   "tb_al_ver": {
+    "t": "2026-12-27T15:46-04:00",
+    "ml": [
+     1.714,
+     null,
+     2.0
+    ],
+    "tot": null
+   }
+  },
+  "sp_local": "Andry Lara",
+  "sp_visita": "Albert Suárez",
+  "visto": "2026-12-27T15:54",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-27T15:46-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": null
   }
  },
  "869880": {
