@@ -5677,7 +5677,7 @@
   const ponVivo = (raiz) => {
     const x = VIVO[raiz.dataset.id || raiz.dataset.viv] || deHistorial(raiz.dataset.id || raiz.dataset.viv);
     if (x && x.estado === 'pre' && raiz.classList.contains('an-juego')) {   // pasó su hora y la liga no lo ha arrancado (27-dic, segundo juego de Caribes–Bravos)
-      const q = [...raiz.firstElementChild.querySelectorAll('.an-chip')].find((c) => /^Ya empezó/.test(c.textContent)); if (q) q.textContent = 'Por empezar';
+      const q = [...raiz.firstElementChild.querySelectorAll('.an-chip')].find((c) => /^(Ya empezó|Suspendido)/.test(c.textContent)); if (q) { q.textContent = 'Por empezar'; for (const m of raiz.firstElementChild.querySelectorAll('.an-marc')) m.remove(); }
     }
     if (!x || x.estado === 'pre') return;
     if (raiz.dataset.foto) {   // «Ayer»: si ya dice el final no hay nada que poner; si acaba de terminar, el día se vuelve a armar con su «se dio»
