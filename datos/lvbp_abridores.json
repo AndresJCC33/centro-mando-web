@@ -2071,7 +2071,7 @@
  },
  "870018": {
   "fecha": "2026-12-27",
-  "inicio": "2026-12-27T23:10:00Z",
+  "inicio": "2026-12-27T23:20:00Z",
   "local": "Caribes de Anzoategui",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
@@ -2088,6 +2088,82 @@
      "u": 1.87
     }
    ]
-  }
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "César Izturis Jr.",
+     "Balbino Fuenmayor",
+     "Robert Perez Jr.",
+     "Diego Infante",
+     "Leonel Valera",
+     "Diego Velasquez",
+     "Jesús Sucre",
+     "José Sánchez",
+     "Antonio Pinero"
+    ],
+    "pos": [
+     "3B",
+     "DH",
+     "LF",
+     "RF",
+     "CF",
+     "2B",
+     "C",
+     "1B",
+     "SS"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Gabriel Gonzalez",
+     "Herlis Rodriguez",
+     "Hernán Pérez",
+     "Carlos Mendoza",
+     "Romer Cuadrado"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Kevin Vicuña",
+     "Kelvin Melean",
+     "Pedro Martinez",
+     "Geovanny Planchart",
+     "Francisco Arcia",
+     "Cesar Idrogo",
+     "Jeremy Rivas",
+     "Jose Martinez",
+     "Carlos Linarez"
+    ],
+    "pos": [
+     "LF",
+     "2B",
+     "RF",
+     "DH",
+     "C",
+     "CF",
+     "3B",
+     "SS",
+     "1B"
+    ],
+    "habituales": 2,
+    "faltan": [
+     "Alexi Amarista",
+     "Carlos Pérez",
+     "Wilson Garcia",
+     "Moisés Gómez",
+     "Lizandro Espinoza",
+     "Jose Herrera",
+     "Jonathan Villar"
+    ]
+   },
+   "visto": "2026-12-27T18:51",
+   "tb_al_ver": null,
+   "avisado": true
+  },
+  "sp_local": "Oswald Mori",
+  "sp_visita": "Alfonso Hernández",
+  "visto": "2026-12-27T18:51",
+  "estado": "Warmup",
+  "tb_al_ver": null
  }
 }
