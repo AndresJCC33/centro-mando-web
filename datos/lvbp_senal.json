@@ -908,6 +908,184 @@
     }
    ],
    "generado": "2026-12-26T18:36-04:00"
+  },
+  "869875": {
+   "game_pk": "869875",
+   "local": "Caribes de Anzoategui",
+   "visita": "Bravos de Margarita",
+   "inicio": "2026-12-27T20:00:00Z",
+   "sp_local": "Rafael Marcano",
+   "sp_visita": "Osmer Morales",
+   "tb_t": "2026-12-27T15:39-04:00",
+   "tb_ml": [
+    1.647,
+    2.1
+   ],
+   "tb_tot": [
+    12.5,
+    1.769,
+    1.952
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.647,
+     "p_final": 0.54229983805261,
+     "p_mercado": 0.5604483586869495,
+     "p_mezcla": 0.5494948870925173,
+     "ev": -0.10683216672735141,
+     "ev_mezcla": -0.09498192095862407,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Rafael Marcano",
+     "abridor_visit": "Osmer Morales",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 147 · MiLB/MLB 273)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 992 · MiLB/MLB 117)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.1,
+     "p_final": 0.45770016194739005,
+     "p_mercado": 0.43955164131305047,
+     "p_mezcla": 0.45050511290748274,
+     "ev": -0.03882965991048082,
+     "ev_mezcla": -0.05393926289428619,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Rafael Marcano",
+     "abridor_visit": "Osmer Morales",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 147 · MiLB/MLB 273)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 992 · MiLB/MLB 117)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 12.5,
+     "cuota": 1.769,
+     "p_final": 0.25628827345296656,
+     "p_mercado": 0.5245901639344264,
+     "p_mezcla": 0.27835553275513814,
+     "ev": -0.5466260442617021,
+     "ev_mezcla": -0.5075890625561607,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.9031464860477498,
+     "abridor_local": "Rafael Marcano",
+     "abridor_visit": "Osmer Morales",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 147 · MiLB/MLB 273)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 992 · MiLB/MLB 117)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 12.5,
+     "cuota": 1.952,
+     "p_final": 0.7437117265470332,
+     "p_mercado": 0.4754098360655738,
+     "p_mezcla": 0.7216444672448616,
+     "ev": 0.4517252902198088,
+     "ev_mezcla": 0.40865000006196994,
+     "filtro": "CONFIABLE BLOQUEADO",
+     "k_mezcla": 0.9031464860477498,
+     "abridor_local": "Rafael Marcano",
+     "abridor_visit": "Osmer Morales",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 147 · MiLB/MLB 273)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 992 · MiLB/MLB 117)"
+    }
+   ],
+   "generado": "2026-12-27T15:42-04:00"
+  },
+  "869876": {
+   "game_pk": "869876",
+   "local": "Navegantes del Magallanes",
+   "visita": "Tigres de Aragua",
+   "inicio": "2026-12-27T21:30:00Z",
+   "sp_local": "Enderson Franco",
+   "sp_visita": "Bo Takahashi",
+   "tb_t": "2026-12-27T15:39-04:00",
+   "tb_ml": [
+    1.87,
+    1.833
+   ],
+   "tb_tot": [
+    11.5,
+    1.833,
+    1.87
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.87,
+     "p_final": 0.5698268407914487,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.5404188899038114,
+     "ev": 0.06557619228000922,
+     "ev_mezcla": 0.010583324120127302,
+     "filtro": "CONFIANZA SIN EV",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Enderson Franco",
+     "abridor_visit": "Bo Takahashi",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 399 · MiLB/MLB 220)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 29 · MiLB/MLB 199)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.833,
+     "p_final": 0.43017315920855126,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.4595811100961886,
+     "ev": -0.21149259917072555,
+     "ev_mezcla": -0.15758782519368625,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Enderson Franco",
+     "abridor_visit": "Bo Takahashi",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 399 · MiLB/MLB 220)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 29 · MiLB/MLB 199)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 11.5,
+     "cuota": 1.833,
+     "p_final": 0.5292292490516441,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.5268863587977607,
+     "ev": -0.029922786488336295,
+     "ev_mezcla": -0.03421730432370468,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.9031464860477498,
+     "abridor_local": "Enderson Franco",
+     "abridor_visit": "Bo Takahashi",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 399 · MiLB/MLB 220)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 29 · MiLB/MLB 199)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 11.5,
+     "cuota": 1.87,
+     "p_final": 0.4707707509483561,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.4731136412022396,
+     "ev": -0.11965869572657406,
+     "ev_mezcla": -0.11527749095181189,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.9031464860477498,
+     "abridor_local": "Enderson Franco",
+     "abridor_visit": "Bo Takahashi",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 399 · MiLB/MLB 220)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 29 · MiLB/MLB 199)"
+    }
+   ],
+   "generado": "2026-12-27T15:42-04:00"
   }
  }
 }
