@@ -59,6 +59,7 @@ class Mundo:
         self.ahora, self.datos, self.bajar = ahora or datetime.now(timezone.utc), datos, bajar
         self.gh = gh or self._gh
         self._m, self._f = {}, {}
+        self.antes, self.tam = {}, {}      # el estado de la vuelta anterior y el tamaño de los historiales
 
     def d(self, n):
         if n not in self._m:
@@ -73,6 +74,17 @@ class Mundo:
         with urllib.request.urlopen(req, timeout=30) as r:
             b = r.read()
             return json.loads(b) if b else {}
+
+    def vence(self):
+        """Cuándo vence el permiso con el que la guardia lanza los motores del repositorio privado (GitHub lo dice en cada respuesta)."""
+        req = urllib.request.Request(f"https://api.github.com/repos/{PRIV}", headers={"Authorization": f"Bearer {os.environ.get('MOTORES_TOKEN', '')}"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            v = r.headers.get("github-authentication-token-expiration")
+        return datetime.strptime(v[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) if v else None
+
+    def minutos(self):
+        import guardia as G
+        return G.minutos_privado(self.ahora)
 
     def local(self):
         return self.ahora.astimezone(CCS)
@@ -407,14 +419,38 @@ def r_ojo(m):
     return f"Abierta a las {hh(t)}: {o['mirado']}", mal
 
 
+HISTORIALES = {"analisis_historial": "juegos", "pick_dale": "hist", "picks_historial": "picks", "mercado_historial": "juegos", "motores_eeuu_historial": "juegos"}
+
+
+def r_historial(m):
+    """Los historiales solo crecen. Muchos procesos publican a la vez: si uno pisa a otro, aquí se nota y se recupera de la versión anterior."""
+    mal, antes = [], m.antes.get("tam") or {}
+    for n, k in HISTORIALES.items():
+        x, y = len(m.d(n)[k]), antes.get(n) or 0
+        m.tam[n] = x
+        if y - x > max(10, y * .02):
+            mal.append((f"historial|{n}", f"El historial {n} bajó de {y} a {x} registros", None))
+            m.tam[n] = y        # la referencia se queda en lo que había
+    return f"{m.tam['analisis_historial']:,} juegos y {m.tam['pick_dale'] + m.tam['picks_historial']:,} picks guardados".replace(",", "."), mal
+
+
 def r_creditos(m):
-    c = int(m.d("precios").get("creditos_restantes") or 0)
-    return f"Quedan {c:,}".replace(",", ".") + " consultas de cuotas", [("creditos", f"Quedan {c} consultas de The Odds API", None)] if c < 400 else []
+    """Lo que se acaba o se vence: consultas de cuotas, minutos de GitHub y el permiso para lanzar los motores."""
+    c, mal = int(m.d("precios").get("creditos_restantes") or 0), []
+    if c < 400:
+        mal.append(("creditos", f"Quedan {c} consultas de The Odds API", None))
+    q, v = m.minutos(), m.vence()
+    if q > 1960:
+        mal.append(("minutos", f"Se usaron {q:.0f} de los 2.000 minutos de GitHub del mes: los motores privados se frenan", None))
+    if v and (v - m.ahora).days < 12:
+        mal.append(("permiso", f"El {v.astimezone(CCS):%d/%m} vence el permiso de GitHub que lanza los motores", None))
+    miles = lambda x: f"{x:,.0f}".replace(",", ".")  # noqa: E731
+    return f"Quedan {miles(c)} consultas de cuotas; motores: {miles(q)} de 2.000 minutos" + (f"; el permiso vence el {v.astimezone(CCS):%d/%m/%Y}" if v else ""), mal
 
 
 REVISIONES = [("motores", "Motores", r_motores), ("lvbp", "Abridores LVBP", r_lvbp), ("bajas", "Bajas NBA", r_bajas), ("cuotas", "Cuotas", r_cuotas), ("picks", "Picks", r_picks),
               ("resultados", "Resultados", r_resultados), ("calendario", "Calendario", r_calendario), ("datos", "Datos al día", r_datos), ("pagina", "Página y reloj", r_pagina),
-              ("procesos", "Procesos", r_procesos), ("ojo", "Vista en pantalla", r_ojo), ("vigia", "Avisos", r_vigia), ("creditos", "Créditos", r_creditos)]
+              ("procesos", "Procesos", r_procesos), ("ojo", "Vista en pantalla", r_ojo), ("historial", "Historial", r_historial), ("vigia", "Avisos", r_vigia), ("creditos", "Créditos y permisos", r_creditos)]
 
 
 def revisar(m, revisiones=REVISIONES):
@@ -492,7 +528,9 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("sin estado anterior:", type(e).__name__)
         antes = {}
+    m.antes = antes
     doc = sumar(antes, *revisar(m), m.ahora)
+    doc["tam"] = m.tam or antes.get("tam") or {}
     for p in doc["puntos"]:
         print(f"{p['e']:5} {p['n']}: {p['t']}")
     for f in doc["fallas"]:

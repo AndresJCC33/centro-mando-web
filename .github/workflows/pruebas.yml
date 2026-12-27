@@ -23,6 +23,10 @@ jobs:
       - run: pip install -q curl_cffi numpy pandas scipy pyarrow pdfplumber
       - run: python -W ignore -m unittest discover pruebas
       - run: node --check app.js
+      - name: Las mismas pruebas con el calendario adelantado 7 y 40 días (cambios de mes, de año y de temporada)
+        run: |
+          sudo apt-get install -y -qq faketime >/dev/null
+          for d in 7 40; do faketime -f "+${d}d" python -W ignore -m unittest discover pruebas; done
       - name: Abrir la página ya publicada
         run: sleep 150; gh workflow run ojo.yml --ref main -R ${{ github.repository }}
         env:

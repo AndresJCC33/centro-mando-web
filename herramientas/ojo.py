@@ -6,12 +6,16 @@ Varias fallas solo se veían en la pantalla: los datos estaban bien y la página
   - Picks, Posiciones e Historial tienen contenido.
   - Reloj (42 mm): portada y una ficha de cada liga, todas las pestañas, sin desborde.
 Lo que falla se vuelve a mirar a los 80 segundos (la página pregunta sola cada minuto) y solo entonces cuenta. Deja ojo.json en la rama «ojo».
+Marcha atrás: si la página sale rota (da error o sale vacía) y su código cambió desde la última vez que se vio bien, vuelve sola a esa versión y lo
+deja anotado para que Claude lo corrija. Así un cambio malo dura minutos, no hasta que alguien lo note.
 python herramientas/ojo.py [--seco] [--base http://localhost:8129/]
 """
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 
 import revisor as V
 
@@ -125,9 +129,75 @@ def mirar(base):
     return {"generado": m.local().isoformat(timespec="minutes"), "mirado": f"{n} juegos, {len(abiertos)} abiertos por dentro y {nf} en el reloj", "fallas": [{"id": k, "txt": t} for k, t in fallas.items()]}
 
 
+CODIGO = ("app.js", "estilos.css", "index.html")
+
+
+def grave(doc):
+    return [f for f in doc["fallas"] if f["id"].split("|")[0] in ("error", "vacio", "tab") and "reloj" not in f["txt"]]
+
+
+def version(gh):
+    """El último cambio del código de la página."""
+    return max((gh(f"commits?path={a}&per_page=1")[0] for a in CODIGO), key=lambda x: x["commit"]["committer"]["date"])["sha"]
+
+
+def volver(sha, raiz=os.path.join(V.AQUI, "..")):
+    """Publica otra vez app.js, estilos.css e index.html como estaban en ese cambio. Devuelve el cambio nuevo."""
+    g = lambda *a: subprocess.run(["git", *a], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()  # noqa: E731
+    g("config", "user.name", "centro-mando-bot")
+    g("config", "user.email", "actions@users.noreply.github.com")
+    for i in range(4):
+        g("fetch", "-q", "--depth", "1", "origin", "main")
+        g("reset", "-q", "--hard", "FETCH_HEAD")
+        g("fetch", "-q", "--depth", "1", "origin", sha)
+        g("checkout", "FETCH_HEAD", "--", *CODIGO)
+        g("commit", "-qm", f"Marcha atrás: la página salía rota; vuelve a {sha[:8]}")
+        try:
+            g("push", "-q", "origin", "HEAD:main")
+            return g("rev-parse", "HEAD")
+        except subprocess.CalledProcessError:
+            time.sleep(4 * (i + 1))
+    raise RuntimeError("no pude publicar la marcha atrás")
+
+
+def decidir(doc, antes, ahora_, mirar_otra, volver_):
+    """Qué hacer con lo visto: anota la versión buena, o vuelve a ella si la de ahora sale rota dos veces seguidas."""
+    bueno, m = antes.get("bueno"), antes.get("marcha")
+    if not grave(doc):
+        doc["bueno"] = ahora_
+        if m and m["en"] == ahora_:       # se volvió atrás y nadie ha corregido todavía el cambio malo
+            doc["marcha"] = m
+    else:
+        doc["bueno"] = bueno
+        if bueno and bueno != ahora_:
+            otra = mirar_otra()
+            if grave(otra):
+                txt = grave(otra)[0]["txt"]
+                doc["marcha"] = {"de": ahora_, "a": bueno, "en": volver_(bueno), "txt": txt}
+                doc["bueno"] = doc["marcha"]["en"]
+            else:
+                doc.update(otra, bueno=ahora_)
+    if doc.get("marcha"):
+        x = doc["marcha"]
+        doc["fallas"].append({"id": "marcha|" + x["de"][:8], "txt": f"La página volvió sola a la versión anterior porque el cambio {x['de'][:8]} la rompía ({x['txt'][:90]})"})
+    return doc
+
+
 def main():
     base = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else V.SITIO
     doc = mirar(base)
+    if "--seco" not in sys.argv:
+        gh = V.Mundo().gh
+        try:
+            antes = V.bajar(f"https://raw.githubusercontent.com/{V.REPO}/ojo/ojo.json?{int(time.time())}")
+        except Exception as e:  # noqa: BLE001
+            print("sin vista anterior:", type(e).__name__)
+            antes = {}
+
+        def otra():
+            time.sleep(90)
+            return mirar(base)
+        doc = decidir(doc, antes, version(gh), otra, volver)
     print(doc["mirado"])
     for f in doc["fallas"]:
         print("  -", f["txt"])

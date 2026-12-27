@@ -47,6 +47,9 @@ class Caso(unittest.TestCase):
         self.box = {"home": {}, "away": {}}
         self.st = {"abstractGameState": "Preview", "detailedState": "Scheduled"}
         self.sitio = c(13, 50)
+        self.antes, self.min, self.vence = {}, 1880, datetime(2027, 3, 1, tzinfo=timezone.utc)
+        for n, k in V.HISTORIALES.items():
+            self.D.setdefault(n, {}).setdefault(k, [])
         self.gh = lambda ruta, repo=None, cuerpo=None: ({"workflow_runs": [{"id": 1, "status": "completed", "conclusion": "success", "created_at": c(13, 50)}, {"id": 2, "status": "in_progress", "conclusion": None, "created_at": c(11)}]}
                                                         if "/runs?" in ruta else {"jobs": [{"id": 5}]} if ruta.endswith("/jobs") else [])
 
@@ -70,6 +73,7 @@ class Caso(unittest.TestCase):
             json.dump(x, open(os.path.join(self.d, n + ".json"), "w"))
         open(os.path.join(self.t.name, "reloj", "index.html"), "w").write(f'<html data-g="{int(A.timestamp()) - 600}">')
         m = V.Mundo(A, self.d, self.bajar, self.gh)
+        m.antes, m.minutos, m.vence = self.antes, lambda: self.min, lambda: self.vence
         return [f["id"].split("|")[0] for f in V.revisar(m, [r for r in V.REVISIONES if not solo or r[0] in solo])[1]]
 
     def test_todo_bien(self):
@@ -149,6 +153,28 @@ class Caso(unittest.TestCase):
         self.assertEqual((b["ok"], b["puntos"][0]["e"], b["fallas"][0]["desde"]), (False, "mal", a["generado"]))
         z = V.sumar(copy.deepcopy(b), p(), [], A + timedelta(minutes=30))
         self.assertEqual((z["ok"], len(z["hechas"]), len(z["vueltas"])), (True, 1, 3))
+
+    def test_historial_que_encoge(self):
+        self.antes = {"tam": {"analisis_historial": 2764, "picks_historial": 5}}
+        self.assertEqual(self.corre("historial"), ["historial"])
+
+    def test_lo_que_se_vence(self):
+        self.assertEqual(self.corre("creditos"), [])
+        self.D["precios"]["creditos_restantes"], self.min, self.vence = "120", 1970, datetime(2027, 1, 4, tzinfo=timezone.utc)
+        self.assertEqual(self.corre("creditos"), ["creditos", "minutos", "permiso"])
+
+    def test_marcha_atras(self):
+        roto = lambda: {"fallas": [{"id": "error|x", "txt": "La página dio un error: x"}]}  # noqa: E731
+        bien, v = lambda: {"fallas": []}, []  # noqa: E731
+        volver = lambda s: v.append(s) or "nuevo"  # noqa: E731
+        d = O.decidir(roto(), {"bueno": "A"}, "B", roto, volver)
+        self.assertEqual((v, d["bueno"], d["fallas"][-1]["id"]), (["A"], "nuevo", "marcha|B"))
+        e = O.decidir(bien(), d, "nuevo", None, volver)                       # ya se ve bien, pero el cambio malo sigue sin corregir
+        self.assertEqual([f["id"] for f in e["fallas"]], ["marcha|B"])
+        self.assertEqual(O.decidir(bien(), e, "C", None, volver)["fallas"], [])   # corregido
+        self.assertEqual(O.decidir(roto(), {"bueno": "B"}, "B", None, volver)["bueno"], "B")   # el código no cambió: no es culpa suya
+        self.assertEqual((O.decidir(roto(), {"bueno": "A"}, "B", bien, volver)["bueno"], v), ("B", ["A"]))   # la segunda vez salió bien
+        self.assertEqual(O.grave({"fallas": [{"id": "final|x", "txt": ""}, {"id": "error|r", "txt": "La página dio un error: reloj: x"}]}), [])
 
     def test_repara_una_vez_y_no_atropella(self):
         lanz, viejo = [], [c(13)]
