@@ -150,6 +150,21 @@ class Caso(unittest.TestCase):
         z = V.sumar(copy.deepcopy(b), p(), [], A + timedelta(minutes=30))
         self.assertEqual((z["ok"], len(z["hechas"]), len(z["vueltas"])), (True, 1, 3))
 
+    def test_repara_una_vez_y_no_atropella(self):
+        lanz, viejo = [], [c(13)]
+        def gh(ruta, repo=None, cuerpo=None):
+            if cuerpo:
+                lanz.append(ruta.split("/")[2])
+                return {}
+            return {"workflow_runs": [{"status": "completed", "created_at": viejo[0]}]}
+        d = V.sumar({}, [{"k": "x", "n": "X", "t": ""}], [{"id": str(i), "k": "x", "txt": "", "wf": w} for i, w in enumerate(("mercado.yml", "mercado.yml", None))], A)
+        m = V.Mundo(A, self.d, self.bajar, gh)
+        V.reparar(m, d)
+        self.assertEqual((lanz, d["fallas"][0]["lanzado"], d["fallas"][2]["lanzado"]), (["mercado.yml"], d["generado"], None))
+        viejo[0] = c(13, 55)      # corrió hace 5 minutos: se espera
+        V.reparar(m, d)
+        self.assertEqual(lanz, ["mercado.yml"])
+
     def test_pantalla(self):
         self.corre("datos")
         m = V.Mundo(A, self.d, self.bajar, self.gh)
