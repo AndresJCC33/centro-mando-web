@@ -13,7 +13,7 @@ if(t.state=='in'){if(P&&P.homeWinPercentage!=null){o.ph=P.homeWinPercentage;o.pa
 if(d[0]=='football'&&q.down>0&&t.name!='STATUS_HALFTIME'){o.b=q.possession==h.id?'h':q.possession==a.id?'a':'';o.dn=q.down+'.º y '+(/goal/i.test(q.shortDownDistanceText||'')?'gol':q.distance);o.rz=q.isRedZone}}
 var x=h.linescores||[],y=a.linescores||[],r=d[0]=='hockey'?3:d[0]=='soccer'||d[1]=='mens-college-basketball'?2:4;
 for(var i=0;i<Math.max(x.length,y.length);i++)o.ls.push([i<r?i+1:'TE',(x[i]||{}).value,(y[i]||{}).value]);return o}
-function mlb(j){var g=j.dates[0].games[0],q=g.linescore||{},e=g.status.abstractGameState,n=q.currentInning,m=q.inningState=='Middle'||q.inningState=='End',t=q.teams||{},h=t.home||{},a=t.away||{};
+function mlb(j){var g=j.dates[0].games[0],q=g.linescore||{},e=/^(Warmup|Pre-Game|Delayed Start)/.test(g.status.detailedState)?'Preview':g.status.abstractGameState,n=q.currentInning,m=q.inningState=='Middle'||q.inningState=='End',t=q.teams||{},h=t.home||{},a=t.away||{};
 return{st:e=='Final'?'post':e=='Live'?'in':'pre',ok:!/postpon|suspend|cancel/i.test(g.status.detailedState||''),h:+g.teams.home.score||0,a:+g.teams.away.score||0,x:n?(m?'Fin ':q.isTopInning?'▲ ':'▼ ')+n:'En juego',
 nt:e=='Live'&&q.outs!=null&&!m?q.outs+(q.outs==1?' out':' outs'):'',ls:h.hits==null?[]:[['H',h.hits,a.hits],['E',h.errors,a.errors]]}}
 function va(n,l,v){var m=n.dataset.m,s=n.dataset.s,x=parseFloat(n.dataset.n);if(m=='ml'||m=='1x2')return s=='l'?l-v:s=='v'?v-l:l==v?1:-1;
