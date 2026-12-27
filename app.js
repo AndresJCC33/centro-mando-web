@@ -2981,7 +2981,7 @@
     }
     const FD = new Map(fs.map((f) => [f.g.id, f])), gs = porLiga(fs.map((f) => f.g));
     for (const [liga, xs] of gs) caja.append(grupoLiga(liga, xs, (g) => filaJuego(g, FD.get(g.id)), gs.length > 1 && fs.length > PLEGAR, dia));
-    pintarVivos();   // los que siguen en juego pasada la medianoche llevan su marcador
+    pedirSinFinal(); pintarVivos();   // los que siguen en juego pasada la medianoche llevan su marcador
   };
   const pintarAnalisis = () => {
     const caja = $('#an-juegos');
@@ -5784,6 +5784,19 @@
       .catch(() => { D_.mal = (D_.mal || 0) + 1; return traerRespaldo().then(() => usarRespaldo(id)); })
       .then(() => { D_.pide = false; repintarViv(id); if (VIVO[id]) detallesVivo(); else setTimeout(detallesVivo, Math.min(30, 3 * D_.mal) * 1000); });
   };
+  // «Ayer»: a todo juego sin final se le pregunta directo a la liga (cada minuto), esté o no en la lista de los que siguen en juego.
+  // 27-dic: Águilas–Leones pasó de 4 horas, salió de esa lista y nadie volvió a preguntar cómo quedó
+  const SINF = {};
+  const pedirSinFinal = () => {
+    if (fDia !== 'ayer' || document.hidden || !VE || !FOTOS[ayerDia()] || !FOTOS[ayerDia()].juegos) return;
+    const viv = new Set(juegosEnCurso().map((g) => g.id));
+    for (const { g } of Object.values(FOTOS[ayerDia()].juegos)) {
+      const id = g.id, r = refVivo(id);
+      if (!r || finalDe(id) || viv.has(id) || VPIDE.has(id) || Date.now() - (SINF[id] || 0) < 60e3) continue;
+      SINF[id] = Date.now(); VPIDE.add(id);
+      leerMarcador(r).then((x) => anotarVivo(id, x)).catch(() => traerRespaldo().then(() => usarRespaldo(id))).then(() => { VPIDE.delete(id); pintarVivos(); });
+    }
+  };
   const detallesVivo = () => {
     for (const c of document.querySelectorAll('.viv-panel')) {
       const id = c.dataset.viv, r = refVivo(id), x = VIVO[id], D_ = VDET[id];
@@ -5873,11 +5886,12 @@ const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
   const arrancarVivo = () => {
     const enlaces = (n) => (VE ? Promise.resolve(VE) : leerJSON('datos/vivo_enlaces.json')).then((d) => {
       VE = d; tocVivo(true);
-      traerRespaldo().then(() => { if ((JA && JA.juegos ? JA.juegos : []).filter((g) => yaEmpezoG(g) && !finalAH(g) && usarRespaldo(g.id)).length) { tocVivo(true); pintarVivos(); } if (fDia === 'ayer') seguro(pintarAnalisis); });   // lo último publicado sale de una vez y el de ahora lo reemplaza
+      traerRespaldo().then(() => { if ((JA && JA.juegos ? JA.juegos : []).filter((g) => yaEmpezoG(g) && !finalAH(g) && usarRespaldo(g.id)).length) { tocVivo(true); pintarVivos(); } pedirSinFinal(); if (fDia === 'ayer') seguro(pintarAnalisis); });   // lo último publicado sale de una vez y el de ahora lo reemplaza
     }).catch(() => { if (n < 5) setTimeout(enlaces, 4000, n + 1); });
     enlaces(0);
     leerJSON('datos/tb_jugadores.json').then((d) => { TJ = d; for (const id of Object.keys(VG)) repintarViv(id); }).catch(() => {});
     setInterval(tocVivo, 5000);
+    setInterval(pedirSinFinal, 15e3);
     setInterval(revisarNuevo, 5 * 60e3);
     document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Date.now() - cargada > 15 * 60e3) location.reload(); else { tocVivo(true); revisarVersion(true); } });
   };
