@@ -109,7 +109,7 @@ class Publicar(unittest.TestCase):
         for n in "mo": sh(f"git clone -q --depth 1 file://{d}/o.git {n}"); w[n] = os.path.join(d, n); sh(cfg, w[n])
         esc(w["o"], "2026-12-24T20:10", {"a": p("a", "2026-12-24T19:00", avisado="2026-12-24T20:10"), "b": p("b", "2026-12-24T19:00"), "lakers": p("lakers", "2026-12-24T20:10")}); sh("git add -A; git commit -qm o; git push -q origin HEAD:main", w["o"])
         esc(w["m"], "2026-12-24T20:12", {"a": dict(p("a", "2026-12-24T19:00", estado="retirado", retirado_t="2026-12-24T20:12"), ultimo={"t": "2026-12-24T19:00"}), "b": p("b", "2026-12-24T19:00", cuota=3)})
-        r = subprocess.run([sys.executable, os.path.abspath(os.path.join(HER, "publicar.py")), "Prueba"], cwd=w["m"], capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr)
+        r = subprocess.run([sys.executable, os.path.abspath(os.path.join(HER, "publicar.py")), "Prueba"], cwd=w["m"], env=dict(os.environ, GITHUB_REF_NAME="main"), capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr)
         x = json.loads(sh("git show main:datos/pick_dale.json", os.path.join(d, "o.git"))); self.assertEqual(set(x["hist"]), {"a", "b", "lakers"}); self.assertEqual(x["hist"]["a"]["estado"], "retirado"); self.assertEqual(x["hist"]["a"]["avisado"], "2026-12-24T20:10")
         self.assertEqual(x["hist"]["b"]["cuota"], 3); self.assertEqual({h["id"] for h in x["ahora"]}, {"b", "lakers"})
 
