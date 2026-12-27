@@ -5528,7 +5528,7 @@
   // cada juego se pinta por su cuenta y, si ESPN no responde, sale el respaldo que publica marcadores.py en el mismo sitio de la página.
   const pedir = (u, ms = 8000) => {
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-    return fetch(u, { signal: c.signal }).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); }).finally(() => clearTimeout(t));
+    return fetch(u, { signal: c.signal, cache: /statsapi.*(feed\/live|gamePk=)/.test(u) ? 'no-store' : 'default' }).then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); }).finally(() => clearTimeout(t));
   };
   // 26-dic: si una dirección de ESPN no responde se prueba la otra, y se sigue con la que respondió
   const pedirEspn = (p, ms = 6000) => { const h = espnH; return pedir(ESPN_H[h] + p, ms).catch(() => pedir(ESPN_H[1 - h] + p, ms).then((j) => { espnH = 1 - h; return j; })); };
@@ -5730,7 +5730,7 @@
     i.innerHTML = `<svg viewBox="0 0 34 26">${ROMBO(17, 7, 5.6, m.bas[1])}${ROMBO(9, 15, 5.6, m.bas[2])}${ROMBO(25, 15, 5.6, m.bas[0])}<circle cx="12.5" cy="23.3" r="2.2"${m.o > 0 ? ' class="si"' : ''}/><circle cx="21.5" cy="23.3" r="2.2"${m.o > 1 ? ' class="si"' : ''}/></svg>`;
     return i;
   };
-  const puntosJ = (t, n, max, c) => { const s = el('span', 'dj-c ' + c), w = el('span'); s.append(el('b', '', t)); for (let i = 0; i < max; i++) w.append(el('i', i < n ? 'si' : '')); w.setAttribute('role', 'img'); w.setAttribute('aria-label', String(n)); s.append(w); return s; };
+  const puntosJ = (t, n, max, c, voz) => { const s = el('span', 'dj-c ' + c), w = el('span'); s.append(el('b', '', t)); for (let i = 0; i < max; i++) w.append(el('i', i < n ? 'si' : '')); w.setAttribute('role', 'img'); w.setAttribute('aria-label', `${n} ${voz}`); s.append(w); return s; };
   const bloqueJugada = (g) => {
     const x = VIVO[g.id], y = JUGADA[g.id], J = y && y.d && Date.now() - y.ok < 45e3 ? y.d : (x || {}).jd, c = el('div', 'dj'); c.dataset.j = g.id;
     if (!x || x.fin || x.estado !== 'in' || !J) return c;
@@ -5742,7 +5742,7 @@
     { let i = 0; for (const p of J.bas) if (p) jf(d.querySelectorAll('text')[i++], g, J.lado, p.n, p.id); }
     d.classList.toggle('me', J.me);
     c.append(d);
-    const k = el('div', 'dj-k'); k.append(puntosJ('Bolas', J.b, 3, 'b'), puntosJ('Strikes', J.s, 2, 's'), puntosJ('Outs', J.o, 2, 'o')); c.append(k);
+    const k = el('div', 'dj-k'); k.append(puntosJ('B', J.b, 3, 'b', 'bolas'), puntosJ('S', J.s, 2, 's', 'strikes'), puntosJ('Outs', J.o, 2, 'o', 'outs')); c.append(k);
     const fila = (et, p, lado) => { if (!p) return; const f = el('div', 'dj-f'), w = el('span', 'dj-n'), e = escudoEq(eq(lado)); if (e) { e.className = 'mini-esc'; f.append(e); } w.append(jf(el('b', '', p.n), g, lado, p.n, p.id)); if (p.d) w.append(el('small', '', p.d)); f.append(w, el('span', 'dj-et', et)); c.append(f); };
     fila(J.me ? `Abre el ${J.inn}.º` : J.viene ? 'Viene a batear' : 'Batea', J.bat, J.lado); fila('Lanza', J.lan, otro);
     if (J.sig.length) { const p = el('p', 'dj-s', 'Siguen: '); J.sig.forEach((q, i) => { if (i) p.append(', '); p.append(jf(el('span', '', apeAli(q.n)), g, J.lado, q.n, q.id)); }); if (J.ult) p.append(el('span', 'u', `Último lanzamiento: ${J.ult}`)); c.append(p); }
@@ -5753,13 +5753,14 @@
     if (document.hidden) return;
     for (const c of document.querySelectorAll('.viv-panel')) {
       const id = c.dataset.viv, r = refVivo(id), x = VIVO[id], y = JUGADA[id] || (JUGADA[id] = { t: 0, ok: 0 });
-      if (!c.offsetParent || !r || r.ruta !== 'mlb' || !x || x.fin || x.estado !== 'in' || y.va || Date.now() - y.t < 9e3) continue;
+      if (!aLaVista(c) || !r || r.ruta !== 'mlb' || !x || x.fin || x.estado !== 'in' || y.va || Date.now() - y.t < 9e3) continue;
       y.t = Date.now(); y.va = true;
       pedir(`https://statsapi.mlb.com/api/v1.1/game/${r.ev}/feed/live?fields=${CAMPOS_JUG}`, 9000).then((j) => {
         // el marcador, los outs y el diamante salen de la misma lectura: así nunca se contradicen
         const q = j.liveData.linescore || {}, d = deJugada(r, q, j.liveData), T = q.teams || {}; if (!d || !T.home) return;
         const m = deMarcador(r, { dates: [{ games: [{ status: j.gameData.status || {}, teams: { home: { score: T.home.runs }, away: { score: T.away.runs } }, linescore: q }] }] });
         if (m.estado === 'pre') return;
+        if (!m.ls.length) m.ls = (VIVO[id] || {}).ls || [];   // la tabla por inning no se pierde si una lectura llega incompleta
         y.d = d; y.ok = Date.now(); anotarVivo(id, m); pintarVivos();
       }).catch(() => {}).then(() => { y.va = false; });
     }
@@ -6082,11 +6083,12 @@
       leerMarcador(r).then((x) => anotarVivo(id, x)).catch(() => traerRespaldo().then(() => usarRespaldo(id))).then(() => { VPIDE.delete(id); pintarVivos(); });
     }
   };
+  const aLaVista = (n) => !!n.offsetParent && !n.closest('details:not([open])');
   const detallesVivo = () => {
     for (const c of document.querySelectorAll('.viv-panel')) {
       const id = c.dataset.viv, r = refVivo(id), x = VIVO[id], D_ = VDET[id];
-      if (!x && c.offsetParent && VG[id] && !enCurso(VG[id])) { traerFinal(id); continue; }
-      if (!r || !D_ || !c.offsetParent || !x || x.estado === 'pre' || D_.fin || Date.now() - D_.t < 28e3) continue;
+      if (!x && aLaVista(c) && VG[id] && !enCurso(VG[id])) { traerFinal(id); continue; }
+      if (!r || !D_ || !aLaVista(c) || !x || x.estado === 'pre' || D_.fin || Date.now() - D_.t < 28e3) continue;
       D_.t = Date.now();
 const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
       leerDetalle(r, x.fin && !x.susp, (d) => { if (!D_.d) llega(d); }).then((d) => { D_.fin = x.fin && !x.susp; llega(d); })
@@ -6134,7 +6136,7 @@ const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
       if (fm !== tocVivo.fm) { tocVivo.fm = fm; seguro(pintarFiltros); if (fDia === 'vivo' && !document.querySelector('#an-juegos .an-juego[open]')) seguro(pintarAnalisis); }
       for (const d of document.querySelectorAll('.an-juego[data-id], .cartel[data-viv]')) seguro(ponVivo, d);
       if (fDia === 'vivo') { $('#an-nota').textContent = horaVivo(); for (const d of document.querySelectorAll('#an-juegos .an-juego')) seguro(pintarMas, d); }
-      for (const c of document.querySelectorAll('.viv-panel')) { const g = JA.juegos.find((q) => q.id === c.dataset.viv); if (g && c.offsetParent) seguro(pintarDetalle, c, g); }
+      for (const c of document.querySelectorAll('.viv-panel')) { const g = JA.juegos.find((q) => q.id === c.dataset.viv); if (g && aLaVista(c)) seguro(pintarDetalle, c, g); }
       detallesVivo();
     }, 120);
   };
