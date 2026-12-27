@@ -517,6 +517,7 @@ def terminados(PD, dia_, LG, FI):
 
 CSS = """@font-face{font-family:A;src:url(../fuentes/archivo-reloj.woff2) format("woff2");font-weight:500 800;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100vw}
 body{background:#000;color:#fff;font:500 13px/1.25 A,-apple-system,system-ui,sans-serif;font-stretch:condensed;padding-bottom:34px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 small{font-size:10.5px;font-weight:500;color:#a3a9b4}i{font-style:normal}b,em{font-weight:800;font-style:normal}img{object-fit:contain}
 a{color:inherit;text-decoration:none}summary{list-style:none;display:block}summary::-webkit-details-marker{display:none}

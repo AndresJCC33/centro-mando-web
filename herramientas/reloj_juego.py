@@ -139,21 +139,46 @@ def filas_ali(dep, x):
     return None
 
 
-def dibujo(dep, F, c):
-    ap, todos = lambda n: re.sub(r"^\S+ ", "", re.sub(r"\s(Jr\.?|Sr\.?|II|III|IV)$", "", n)), [j for f in F for j in f]
-    llano = lambda t: unicodedata.normalize("NFD", ap(t)).encode("ascii", "ignore").decode().lower()
-    rep = [llano(j[1]) for j in todos]
+PUESTO = {"NBA": {"PG": "Base", "SG": "Escolta", "SF": "Alero", "PF": "Ala-pívot", "C": "Pívot"},
+          "NHL": {"G": "Portero", "LD": "Defensa", "RD": "Defensa", "LW": "Ala izquierda", "C": "Centro", "RW": "Ala derecha"},
+          "LVBP": {"P": "Lanzador", "C": "Receptor", "1B": "Primera base", "2B": "Segunda base", "3B": "Tercera base", "SS": "Campocorto", "LF": "Jardín izquierdo",
+                   "CF": "Jardín central", "RF": "Jardín derecho", "DH": "Designado"}}
+PUESTO["NCAAB"] = PUESTO["NBA"]
 
+
+def puesto(dep, p):
+    if dep == "Fútbol":
+        return next((n for q, n in ((r"(G|GK)$", "Portero"), (r"(RB|LB|CD|CB|D|SW|[LR]WB)(-|$)", "Defensa"), (r"(DM|AM|CM|LM|RM|M)(-|$)", "Medio"), (r"(F|ST|CF|LF|RF|LW|RW|LCF|RCF)(-|$)", "Delantero"))
+                     if re.match(q, p)), "")
+    return PUESTO.get(dep, {}).get(p, p)
+
+
+def dorsal(j):
+    return re.sub("[^0-9]", "", str(j[3])) if len(j) > 3 and j[3] else ""
+
+
+def dibujo(dep, F):
+    """La cancha solo con camisetas y números (27-dic, Andrés: «no se leen bien las alineaciones, se salen por un lado»): 11 nombres no caben en
+    un reloj; van debajo, completos, en la lista."""
     def uno(j, pos=""):
-        n = ap(j[1])
-        n = f"{j[1][0]}. {n}" if rep.count(llano(j[1])) > 1 else n
-        d = j[2] if j[2] == "duda" else f"{j[5]}.º" if len(j) > 5 and j[5] else ""
-        return (f'<p{pos}><svg viewBox="0 0 32 28"><path d="{"M9.8 1.2c.4 5.2-.9 8.7-3.6 10.8V27h19.6V12c-2.7-2.1-4-5.6-3.6-10.8h-3.3c-.5 3.7-5.3 3.7-5.8 0Z" if dep in ("NBA", "NCAAB") else "M11.4 1.8 4 4.9.9 12l5.5 2.7.9-1.7V27h17.4V13l.9 1.7L31.1 12 28 4.9l-7.4-3.1c-1.7 2.7-7.5 2.7-9.2 0Z"}"/>'
-                f'<text x="16" y="20.5">{re.sub("[^0-9]", "", j[3]) if len(j) > 3 else ""}</text></svg><b>{esc(n)}</b>{f"<i>{esc(d)}</i>" if d else ""}</p>')
+        cam = "M9.8 1.2c.4 5.2-.9 8.7-3.6 10.8V27h19.6V12c-2.7-2.1-4-5.6-3.6-10.8h-3.3c-.5 3.7-5.3 3.7-5.8 0Z" if dep in ("NBA", "NCAAB") else "M11.4 1.8 4 4.9.9 12l5.5 2.7.9-1.7V27h17.4V13l.9 1.7L31.1 12 28 4.9l-7.4-3.1c-1.7 2.7-7.5 2.7-9.2 0Z"
+        return f'<p{pos}><svg viewBox="0 0 32 28"><path d="{cam}"/><text x="16" y="20.8">{dorsal(j)}</text></svg></p>'
     if dep == "LVBP":
-        return (f'<div class="cp be" style="--c:{c}"><svg class="dm" viewBox="0 0 100 100"><path fill="#14492f" d="M50 92 2 42Q50-20 98 42Z"/><path fill="#5b3a22" d="M50 93 17 59Q50 16 83 59Z"/><path fill="#14492f" stroke="#ffffff70" stroke-width=".6" d="M50 87 28 64 50 41 72 64Z"/></svg>'
-                + "".join(uno(j, f' style="left:{SITIO[j[0]][0]}%;top:{SITIO[j[0]][1]}%"') for j in todos if j[0] in SITIO) + "</div>")
-    return f'<div class="cp {"ba_" if dep in ("NBA", "NCAAB") else "ho" if dep == "NHL" else "fu"}" style="--c:{c}">' + "".join(f'<div>{"".join(map(uno, f))}</div>' for f in F) + "</div>"
+        return ('<div class="cp be"><svg class="dm" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#14492f" d="M50 92 2 42Q50-20 98 42Z"/><path fill="#5b3a22" d="M50 93 17 59Q50 16 83 59Z"/><path fill="#14492f" stroke="#ffffff70" stroke-width=".6" d="M50 87 28 64 50 41 72 64Z"/></svg>'
+                + "".join(uno(j, f' style="left:{SITIO[j[0]][0]}%;top:{SITIO[j[0]][1]}%"') for f in F for j in f if j[0] in SITIO) + "</div>")
+    return f'<div class="cp {"ba_" if dep in ("NBA", "NCAAB") else "ho" if dep == "NHL" else "fu"}">' + "".join(f'<div>{"".join(map(uno, f))}</div>' for f in F) + "</div>"
+
+
+def lista(dep, xs):
+    """Un jugador por renglón: número, nombre completo y debajo su puesto y su dato. Si el nombre es largo, baja de renglón: nada se corta."""
+    h = ""
+    for j in xs:
+        m, n = j[2] if len(j) > 2 else "", dorsal(j)
+        m = "" if re.match(r"\d/\d", m or "") else m or ""
+        d = [x for x in ("" if j[0] == "SUB" else puesto(dep, j[0]), j[4] if len(j) > 4 else "") if x]
+        h += (f'<p class="ju">{f"<u>{n}</u>" if n else ""}<span>{esc(j[1])}<small>{esc(" · ".join(map(str, d)))}'
+              f'{f"""{" · " if d else ""}<i{' class="dud"' if m == "duda" else ""}>{"en duda" if m == "duda" else esc(m)}</i>""" if m else ""}</small></span></p>')
+    return h
 
 
 class Ficha:
@@ -741,67 +766,66 @@ class Ficha:
         return "".join((self.recomendado(), self.claro(), self.movimiento(), self.fuentes(), self.dinero(), self.otros()))
 
     # ------------------------------------------------------------ Jugadores
-    def alineaciones(self):
-        o, r = self.f.get("ali") or {}, ""
-        for t in o.get("ojo") or []:
-            r += f'<div class="b"><p class="ti dud">{esc(t)}</p></div>'
-        dep = self.g["deporte"]
-        def fila(x):
-            m = "" if re.match(r"\d/\d", x[2] or "") else x[2]
-            d = m or (x[4] if len(x) > 4 else "")
-            return f'<p class="al"><small>{esc(x[0])}</small><b>{esc(x[1])}</b>{f"""<i{' class="dud"' if m == "duda" else ""}>{esc(d)}</i>""" if d else ""}</p>'
-        for k, n in (("l", self.g["local"]), ("v", self.g["visita"])):
-            x = o.get(k)
-            if not x:
-                continue
-            est = {"oficial": "Oficial", "esperada": "Esperada"}.get(x["est"], "Probable" + ("" if x.get("ult") else f', últimos {x.get("n", 5)}'))
-            if x["est"] == "oficial" and x.get("t"):
-                est += " a las " + R._h(datetime.fromisoformat(x["t"]))
-            F, c, resto = filas_ali(dep, x), "var(--l0)" if k == "l" else "var(--v0)", x["f"]
-            form = x.get("form") or ("-".join(str(len(q)) for q in F[1:]) if dep == "Fútbol" and len(F or ()) > 2 else "")
-            h = f'<p class="es{" si" if x["est"] == "oficial" else ""}">{est}{" · " + esc(form) if form else ""}</p>'
-            if F:
-                h += dibujo(dep, F, c)
-                resto = [y for y in x["f"] if not re.match(r"(Portero|1\.ª línea|1\.er par)$", y[0])] if dep == "NHL" else []
-            h += "".join(map(fila, resto))
-            if x.get("f2"):
-                h += f'<details class="pl"><summary>{esc(x["f2"][0])}</summary>{"".join(map(fila, x["f2"][1]))}</details>'
-            if x.get("falta"):
-                h += f'<p class="nt">No salen: {esc(", ".join(x["falta"]))}</p>'
-            r += sec(f"Alineación de {esc(self.eq(n))}", h)
-        return r
+    def alineacion_de(self, k):
+        x, dep = (self.f.get("ali") or {}).get(k), self.g["deporte"]
+        if not x:
+            return ""
+        est = {"oficial": "Oficial", "esperada": "Esperada"}.get(x["est"], "Probable" + ("" if x.get("ult") else f', últimos {x.get("n", 5)}'))
+        if x["est"] == "oficial" and x.get("t"):
+            est += " a las " + R._h(datetime.fromisoformat(x["t"]))
+        F, xs = filas_ali(dep, x), x["f"]
+        form = x.get("form") or ("-".join(str(len(q)) for q in F[1:]) if dep == "Fútbol" and len(F or ()) > 2 else "")
+        h = f'<p class="es{" si" if x["est"] == "oficial" else ""}">{est}{" · " + esc(form) if form else ""}</p>'
+        if F:
+            h += dibujo(dep, F)
+            xs = (x["f"] if dep in ("NBA", "NCAAB") else [q for f in F for q in f]) + ([y for y in x["f"] if not re.match(r"(Portero|1\.ª línea|1\.er par)$", y[0])] if dep == "NHL" else [])
+        h += lista(dep, xs)
+        if x.get("f2"):
+            h += f'<details class="pl"><summary>{esc(x["f2"][0])}</summary>{lista(dep, x["f2"][1])}</details>'
+        if x.get("falta"):
+            h += f'<p class="nt">No salen: {esc(", ".join(x["falta"]))}</p>'
+        return sec("Alineación", h)
+
+    def bajas_de(self, k):
+        j = (self.f.get("jg") or {}).get(k) or {}
+        bs = j.get("bajas") or []
+        if not bs and not j.get("partidos"):
+            return ""
+        fu, me = [b for b in bs if b["sev"] != "baja"], [b for b in bs if b["sev"] == "baja"]
+        fila = lambda b: f'<p class="bj {b["sev"]}"><b>{esc(b["nombre"])}</b><small>{esc(b["pos"] or "")}</small><span>{esc(b["estado"])}</span>{"<small>" + esc(b["impacto"]) + "</small>" if b.get("impacto") else ""}</p>'
+        h = "".join(map(fila, fu[:6])) or nota("Sin bajas importantes.")
+        resto = fu[6:] + me
+        if resto:
+            h += f'<details class="pl"><summary>{len(resto)} menor{"" if len(resto) == 1 else "es"}</summary>{"".join(map(fila, resto[:8]))}</details>'
+        return sec("Bajas", h)
+
+    def lineas_de(self, k):
+        j, h = self.f.get("jg") or {}, ""
+        for p in (j.get(k) or {}).get("props") or []:
+            filas = []
+            for s in p["stats"]:
+                if not s.get("lineas"):
+                    continue
+                c = min(s["lineas"], key=lambda x: abs(x["p_mas"] - .5))
+                mas = c["p_mas"] >= .5
+                pr = nf(s["media"], 0) if "yds" in s["k"] else nf(s["media"])
+                filas.append([f'{esc(CORTO.get(s["k"], s.get("nombre") or s["k"]))}<small>{" · ".join("—" if v is None else f"{v:g}" for v in s.get("ult5") or [])}</small>', pr,
+                              f'<b>{"Más" if mas else "Menos"} {nf(c["linea"])}</b><small>{pc(c["p_mas"] if mas else 1 - c["p_mas"])}, justa {R.am(c["justa_mas"] if mas else c["justa_menos"])}</small>'])
+            if filas:
+                h += f'<details class="pl"><summary>{esc(p["jugador"])}</summary>{tabla(["Últimos 5", "Proy.", "Línea"], filas, "pj")}</details>'
+        return sec("Líneas", h)
 
     def jugadores(self):
-        j, r = self.f.get("jg"), self.alineaciones()
-        if not j:
+        """Un equipo a la vez (27-dic): arriba se elige y debajo van su alineación, sus bajas y sus líneas."""
+        r = "".join(f'<div class="b"><p class="ti dud">{esc(t)}</p></div>' for t in (self.f.get("ali") or {}).get("ojo") or [])
+        c = {k: self.alineacion_de(k) + self.bajas_de(k) + self.lineas_de(k) for k in "lv"}
+        if not (c["l"] or c["v"]):
             return r
-        for k, n in (("l", self.g["local"]), ("v", self.g["visita"])):
-            bs = (j.get(k) or {}).get("bajas") or []
-            if not bs and not (j.get(k) or {}).get("partidos"):
-                continue
-            fu, me = [b for b in bs if b["sev"] != "baja"], [b for b in bs if b["sev"] == "baja"]
-            fila = lambda b: f'<p class="bj {b["sev"]}"><b>{esc(b["nombre"])}</b><small>{esc(b["pos"] or "")}</small><span>{esc(b["estado"])}</span>{"<small>" + esc(b["impacto"]) + "</small>" if b.get("impacto") else ""}</p>'
-            h = "".join(map(fila, fu[:6])) or nota("Sin bajas importantes.")
-            resto = fu[6:] + me
-            if resto:
-                h += f'<details class="pl"><summary>{len(resto)} menor{"" if len(resto) == 1 else "es"}</summary>{"".join(map(fila, resto[:8]))}</details>'
-            r += sec(f"Bajas de {esc(self.eq(n))}", h)
-        for k, n in (("l", self.g["local"]), ("v", self.g["visita"])):
-            h = ""
-            for p in (j.get(k) or {}).get("props") or []:
-                filas = []
-                for s in p["stats"]:
-                    if not s.get("lineas"):
-                        continue
-                    c = min(s["lineas"], key=lambda x: abs(x["p_mas"] - .5))
-                    mas = c["p_mas"] >= .5
-                    pr = nf(s["media"], 0) if "yds" in s["k"] else nf(s["media"])
-                    filas.append([f'{esc(CORTO.get(s["k"], s.get("nombre") or s["k"]))}<small>{" · ".join("—" if v is None else f"{v:g}" for v in s.get("ult5") or [])}</small>', pr,
-                                  f'<b>{"Más" if mas else "Menos"} {nf(c["linea"])}</b><small>{pc(c["p_mas"] if mas else 1 - c["p_mas"])}, justa {R.am(c["justa_mas"] if mas else c["justa_menos"])}</small>'])
-                if filas:
-                    h += f'<details class="pl"><summary>{esc(p["jugador"])}</summary>{tabla(["Últimos 5", "Proy.", "Línea"], filas, "pj")}</details>'
-            r += sec(f"Líneas de {esc(self.eq(n))}", h)
-        return r
+        n = {"l": (self.g["local"], self.L), "v": (self.g["visita"], self.V)}
+        u = "l" if c["l"] else "v"
+        r += "".join(f'<input class="i" type="radio" name="q" id="q-{k}" autocomplete="off"{" checked" if k == u else ""}>' for k in "lv")
+        r += '<div class="eqs">' + "".join(f'<label for="q-{k}">{self.esc_(n[k][0])}<b>{esc(n[k][1])}</b></label>' for k in "lv") + "</div>"
+        return r + "".join(f'<div class="q_{k}" style="--c:var(--{k}0)">{c[k] or sec("", nota("Todavía no hay alineación."))}</div>' for k in "lv")
 
     # ------------------------------------------------------------ la página
     def html(self, V, hora, hecha=0):
@@ -839,13 +863,15 @@ CSS = """
 .f_ main{padding:0 5px}.f_ section{padding:0}.f_ .j{margin-top:0}
 .ar{display:flex;justify-content:space-between;align-items:center;padding-right:6px}.ar small{font-size:12px;font-weight:700;color:#d5d9e0}
 .vo{display:inline-block;color:#ff6b2c;font-weight:700;font-size:13px;text-decoration:none;padding:7px 14px 7px 5px}
-.tb{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0 0;border:0}
-.f_ .tb label{padding:9px 0;border:2px solid transparent;border-radius:11px;background:#1b1f27;color:#c9ced7;font-size:11.5px;font-weight:700;line-height:1.1;text-align:center}
-.tb.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.f_ .w p{display:block;line-height:1.15}.f_ .w small{display:block}
-.cp{border-radius:10px;margin:2px -4px 0;padding:7px 0 6px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;background:repeating-linear-gradient(180deg,#11402a 0 30px,#0e3824 30px 60px)}.cp.ba_{background:#46301e}.cp.ho{background:#17354a}.cp>div{display:flex;justify-content:space-evenly}
-.cp p{flex:1 1 0;min-width:0;max-width:66px;text-align:center;line-height:1.05}.cp p svg{display:block;margin:0 auto;width:25px;height:22px}.cp path{fill:var(--c);stroke:#ffffffcc;stroke-width:1.4}.cp text{font-weight:800;font-size:13px;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:2.5px}
-.cp b{display:block;font-size:9.8px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 1px;text-shadow:0 1px 2px #000}.cp i{display:block;font-size:9.5px;color:#ffc24d}
-.be{position:relative;height:186px;padding:0;background:#0c2b1c}.be .dm{position:absolute;inset:0;width:100%;height:100%}.be .dm path{stroke-width:.6}.be .dm path:first-child{fill:#14492f;stroke:none}.be .dm path:nth-child(2){fill:#5b3a22;stroke:none}.be .dm path:nth-child(3){fill:#14492f;stroke:#ffffff70}.be p{position:absolute;width:58px;transform:translate(-50%,-14px)}.be i{color:#cfd6df}
+.tb{position:static;display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0;border:0}
+.f_ .tb label{padding:9px 0;letter-spacing:-.1px;flex:1 1 calc(33.33% - 4px);border:2px solid transparent;border-radius:11px;background:#1b1f27;color:#c9ced7;font-size:11.5px;font-weight:700;line-height:1.1;text-align:center}
+.f_ .tb.n4 label{flex-basis:calc(50% - 3px)}.f_ .w p{display:block;line-height:1.15}.f_ .w small{display:block}
+.cp{border-radius:10px;margin:2px 0 4px;padding:8px 3px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;overflow:hidden;background:repeating-linear-gradient(180deg,#11402a 0 37px,#0e3824 37px 74px)}.cp.ba_{background:#46301e}.cp.ho{background:#17354a}.cp>div{display:flex;justify-content:space-evenly}
+.cp p{flex:0 1 36px;min-width:0}.cp p svg{display:block;width:100%;height:auto}.cp path{fill:var(--c);stroke:#ffffffcc;stroke-width:1.4}.cp text{font-weight:800;font-size:14.5px;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:2.6px}
+.be{position:relative;height:168px;padding:0;background:#0c2b1c}.be .dm{position:absolute;inset:0;width:100%;height:100%}.be .dm path{stroke-width:.6}.be .dm path:first-child{fill:#14492f;stroke:none}.be .dm path:nth-child(2){fill:#5b3a22;stroke:none}.be .dm path:nth-child(3){fill:#14492f;stroke:#ffffff70}.be p{position:absolute;width:34px;transform:translate(-50%,-50%)}
+.ju{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #262b34;font-size:14.5px;font-weight:700;line-height:1.12}.es+.ju,.cp+.ju,summary+.ju{border:0}.ju u{flex:none;width:28px;padding:4px 0;border-radius:7px;background:var(--c);text-align:center;text-decoration:none;font-size:14.5px;font-weight:800;text-shadow:0 0 2px #000,0 1px 2px rgba(0,0,0,.8);box-shadow:inset 0 0 0 1px #ffffff40}.ju span{flex:1;min-width:0;overflow-wrap:anywhere}.ju small{display:block;padding-top:1px;font-size:12px;font-weight:500;color:#b3b9c4}.ju i{font-style:normal}
+.eqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:7px}.eqs label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:5px 3px;border:2px solid transparent;border-radius:12px;background:#1b1f27;color:#c9ced7;font-size:12px;line-height:1.05;text-align:center}.eqs b{max-width:100%;overflow-wrap:anywhere}.eqs .me{width:24px;height:24px}
+#q-l:checked~.eqs [for=q-l],#q-v:checked~.eqs [for=q-v]{border-color:#ff6b2c;background:#33251d;color:#fff}#q-l:checked~.q_v,#q-v:checked~.q_l{display:none}
 .cf{display:inline!important;margin-right:4px}
 #dt .g1{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid #262b34;font-size:12.5px;line-height:1.15}#dt h2+.g1{border:0;padding-top:0}#dt .g1 small{flex:none;color:#a3a9b4;font-size:11px;min-width:24px}#dt .g1 span{flex:1;min-width:0;font-weight:700}#dt .g1 em{display:block;font-style:normal;font-weight:400;font-size:11px;color:#a3a9b4}#dt .g1 b{flex:none}
 #dt .g1.v{flex-direction:row-reverse;text-align:right}#dt i{flex:none;width:8px;height:12px;border-radius:1.5px;background:#f5c518}#dt i.r{background:#e5383b}#dt i.l{background:var(--l)}#dt i.v{background:var(--v)}
