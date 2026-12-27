@@ -152,9 +152,10 @@ class Caso(unittest.TestCase):
         p = lambda: [{"k": "resultados", "n": "Resultados", "t": ""}]  # noqa: E731
         a = V.sumar({}, p(), f(), A)
         self.assertEqual((a["ok"], a["puntos"][0]["e"]), (True, "mira"))         # la primera vez se repara y se vuelve a mirar
-        b = V.sumar(copy.deepcopy(a), p(), f(), A + timedelta(minutes=15))
+        self.assertTrue(V.sumar(copy.deepcopy(a), p(), f(), A + timedelta(minutes=5))["ok"])      # dos vueltas seguidas en 5 min: todavía no
+        b = V.sumar(copy.deepcopy(a), p(), f(), A + timedelta(minutes=25))
         self.assertEqual((b["ok"], b["puntos"][0]["e"], b["fallas"][0]["desde"]), (False, "mal", a["generado"]))
-        z = V.sumar(copy.deepcopy(b), p(), [], A + timedelta(minutes=30))
+        z = V.sumar(copy.deepcopy(b), p(), [], A + timedelta(minutes=40))
         self.assertEqual((z["ok"], len(z["hechas"]), len(z["vueltas"])), (True, 1, 3))
 
     def test_historial_que_encoge(self):

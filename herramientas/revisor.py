@@ -482,7 +482,8 @@ def revisar(m, revisiones=REVISIONES):
     return puntos, fallas
 
 
-PACIENCIA = {"sin_revisar": 3, "lvbp_perdido": 1}   # vueltas seguidas antes de contarla como falla de verdad (lo demás, 2)
+# (vueltas seguidas, minutos) antes de contarla como falla de verdad: un juego recién terminado tarda hasta 17 min en publicarse
+PACIENCIA, NORMAL = {"sin_revisar": (3, 30), "lvbp_perdido": (1, 0), "lvbp_abr": (2, 10)}, (2, 20)
 
 
 def sumar(antes, puntos, fallas, ahora):
@@ -493,7 +494,8 @@ def sumar(antes, puntos, fallas, ahora):
     for f in fallas:
         a = A.pop(f["id"], None) or {}
         f.update(desde=a.get("desde") or t, veces=(a.get("veces") or 0) + 1, lanzado=a.get("lanzado"))
-        f["firme"] = f["veces"] >= PACIENCIA.get(f["id"].split("|")[0], 2)
+        v, mi = PACIENCIA.get(f["id"].split("|")[0], NORMAL)
+        f["firme"] = f["veces"] >= v and (ahora - T(f["desde"])).total_seconds() >= (mi - 1) * 60
         out.append(f)
     hechas = [h for h in antes.get("hechas") or [] if T(h["hasta"]) > ahora - timedelta(days=7)]
     hechas += [{"k": a["k"], "txt": a["txt"], "desde": a["desde"], "hasta": t} for a in A.values() if a.get("firme")]
