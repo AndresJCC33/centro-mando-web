@@ -540,7 +540,7 @@ def _horas_lvbp():
 
 
 def _hora_lvbp(hr, n):
-    """La hora del juego n (0, 1) de esa pareja ese día. En un doble juego, el segundo sin hora fijada va 3 h 30 después del primero."""
+    """La hora del juego n (0, 1) de esa pareja ese día. En un doble juego, el segundo sin hora fijada va 2 h 30 después del primero."""
     if n >= len(hr):
         return None
     ini, pk = hr[n]
@@ -548,7 +548,7 @@ def _hora_lvbp(hr, n):
         return {"inicio": ini, "sin_hora": False, "mlb": pk}
     t0, t = datetime.fromisoformat(hr[0][0]), datetime.fromisoformat(ini)
     if t - t0 < timedelta(minutes=90):
-        ini = (t0 + timedelta(hours=3, minutes=30)).isoformat(timespec="minutes")
+        ini = (t0 + timedelta(hours=2, minutes=30)).isoformat(timespec="minutes")
     return {"inicio": ini, "sin_hora": False, "mlb": pk, "doble": 2}
 
 

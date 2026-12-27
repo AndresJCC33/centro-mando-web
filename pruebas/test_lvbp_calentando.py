@@ -44,7 +44,8 @@ class Calentando(unittest.TestCase):
 
     def test_segundo_del_doble(self):
         a, b = juego(1, "Scheduled", "Preview", hora="2026-12-27T20:00:00Z"), juego(2, "Scheduled", "Preview", 2, True, "2026-12-27T20:05:00Z")
-        self.assertEqual(L.hora_real(b, [a, b]), "2026-12-27T23:30:00Z"); self.assertEqual(L.hora_real(a, [a, b]), "2026-12-27T20:00:00Z")
+        q = lambda h, m: L.hora_real(b, [a, b], datetime(2026, 12, 27, h, m, tzinfo=timezone.utc))  # noqa: E731
+        self.assertEqual([q(18, 0), q(22, 0), q(22, 35)], ["2026-12-27T22:30:00Z", "2026-12-27T22:30:00Z", "2026-12-27T23:00:00Z"]); self.assertEqual(L.hora_real(a, [a, b]), "2026-12-27T20:00:00Z")
         b["status"]["startTimeTBD"] = False
         self.assertEqual(L.hora_real(b, [a, b]), "2026-12-27T20:05:00Z")
 

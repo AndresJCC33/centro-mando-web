@@ -67,13 +67,18 @@ def empezo(st):
     return st.get("abstractGameState") == "Live" and not (st.get("detailedState") or "").startswith(("Warmup", "Pre-Game", "Delayed Start"))
 
 
-def hora_real(g, juegos):
-    """El segundo de un doble juego sin hora fijada viene 5 minutos después del primero: se pone 3 h 30 después (como en la página)."""
+def hora_real(g, juegos, t0=None):
+    """El segundo de un doble juego sin hora fijada viene 5 minutos después del primero: se pone 2 h 30 después (27-dic: primero a las 4:00,
+    segundo a las 6:30 en la liga y en TriunfoBet). Si el primero se alarga, se corre: mientras no empiece, faltan al menos 20 minutos."""
     if (g.get("status") or {}).get("startTimeTBD") and (g.get("gameNumber") or 1) > 1:
         eq = lambda x: {t["team"]["name"] for t in x["teams"].values()}  # noqa: E731
         uno = next((x for x in juegos if x.get("gameNumber") == 1 and eq(x) == eq(g)), None)
         if uno:
-            t = datetime.fromisoformat(uno["gameDate"].replace("Z", "+00:00")) + timedelta(hours=3, minutes=30)
+            t = datetime.fromisoformat(uno["gameDate"].replace("Z", "+00:00")) + timedelta(hours=2, minutes=30)
+            t0 = t0 or datetime.now(timezone.utc)
+            if t - timedelta(minutes=20) < t0 < t + timedelta(hours=4) and g["status"].get("abstractGameState") != "Final" and not empezo(g["status"]):
+                m = t0 + timedelta(minutes=20)
+                t = m + timedelta(minutes=-m.minute % 10, seconds=-m.second, microseconds=-m.microsecond)
             return max(t.strftime("%Y-%m-%dT%H:%M:%SZ"), g["gameDate"])
     return g["gameDate"]
 

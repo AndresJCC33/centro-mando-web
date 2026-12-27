@@ -10,7 +10,7 @@ class HoraLvbp(unittest.TestCase):
     def test_doble_juego(self):
         hr = [("2026-12-27T16:00-04:00", "1"), ("2026-12-27T16:05-04:00", "2")]
         self.assertEqual(A._hora_lvbp(hr, 0), {"inicio": "2026-12-27T16:00-04:00", "sin_hora": False, "mlb": "1"})
-        self.assertEqual(A._hora_lvbp(hr, 1), {"inicio": "2026-12-27T19:30-04:00", "sin_hora": False, "mlb": "2", "doble": 2})
+        self.assertEqual(A._hora_lvbp(hr, 1), {"inicio": "2026-12-27T18:30-04:00", "sin_hora": False, "mlb": "2", "doble": 2})
         self.assertEqual(A._hora_lvbp([hr[0], ("2026-12-27T20:15-04:00", "2")], 1)["inicio"], "2026-12-27T20:15-04:00")
         self.assertIsNone(A._hora_lvbp([], 0))
         self.assertTrue(A._es_segundo("LVBP|A|B|2026-12-27|2"))
