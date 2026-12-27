@@ -40,7 +40,7 @@ def minimo(k, j):
     q = lambda x, *ks: {a: x[a] for a in ks if x.get(a) is not None}  # noqa: E731
     dep = k.split("/")[0]
     if dep == "mlb":
-        g = j["dates"][0]["games"][0]
+        g = M.juego_mlb(j)
         an = [{"result": q(p["result"], "event", "homeScore", "awayScore", "rbi"), "about": q(p["about"], "halfInning", "inning"), "matchup": {"batter": q(p["matchup"]["batter"], "fullName")}} for p in g.get("scoringPlays") or []]
         caja = {}
         for s in ("home", "away"):
@@ -76,7 +76,7 @@ def reloj(k, j, inv=False):
     """Para el reloj, ya en español y con el local de la página primero: an (goles o carreras), tar (tarjetas), est (estadísticas) y jug."""
     dep, w = k.split("/")[0], {"an": [], "tar": [], "est": [], "jug": []}
     if dep == "mlb":
-        g = j["dates"][0]["games"][0]
+        g = M.juego_mlb(j)
         for p in g["scoringPlays"]:
             r, a = p["result"], p["about"]
             m = [r["homeScore"], r["awayScore"]]

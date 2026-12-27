@@ -67,8 +67,21 @@ class Diamante(unittest.TestCase):
               "Pickoff Caught Stealing 2B", "Caught Stealing 3B", "Pickoff 2B", "Passed Ball", "Sac Fly Double Play"]
         self.assertEqual(node(f"{ev}\nconsole.log(JSON.stringify({json.dumps(xs)}.filter((x)=>!EV_LVBP[x])))"), [])
 
+    def test_juego_pospuesto_que_se_juega_otro_dia(self):
+        # 27-dic: Caribes–Bravos se pospuso por lluvia el 7-nov; la liga devuelve las dos fechas y la vieja primero
+        import marcadores as M
+        g = lambda e, d, h: {"status": {"abstractGameState": e, "detailedState": d}, "teams": {"home": {"score": h}, "away": {"score": 1}}}  # noqa: E731
+        vivo = {"dates": [{"games": [g("Final", "Postponed", None)]}, {"games": [g("Live", "In Progress", 3)]}]}
+        self.assertEqual(M.fase("mlb/1", vivo), "in")
+        self.assertTrue(M.termino("mlb/1", {"dates": [vivo["dates"][0], {"games": [g("Final", "Final", 5)]}]}))
+        self.assertFalse(M.termino("mlb/1", {"dates": vivo["dates"][:1]}))   # si solo está pospuesto, no terminó
+        s = open(os.path.join(AQUI, "..", "app.js"), encoding="utf-8").read()
+        f = re.search(r"  const juegoMLB = .*\n", s)[0]
+        r = re.search(r"^function juegoMLB\(j\).*\n", reloj.JS, re.M)[0].replace("juegoMLB", "otro", 1)
+        self.assertEqual(node(f"{f}{r}const j={json.dumps(vivo)};console.log(JSON.stringify([juegoMLB(j).status.detailedState,otro(j).status.detailedState]))"), ["In Progress"] * 2)
+
     def test_reloj(self):
-        f = re.search(r"^function mlb\(j\).*?^(?=// LVBP: el diamante)", reloj.JS, re.S | re.M)[0]
+        f = re.search(r"^function juegoMLB\(j\).*?^(?=// LVBP: el diamante)", reloj.JS, re.S | re.M)[0]
         j = {"dates": [{"games": [{"status": {"detailedState": "In Progress", "abstractGameState": "Live"}, "teams": {"home": {"score": 1}, "away": {"score": 0}}, "linescore": {**linea(), "teams": {"home": {"hits": 1, "errors": 0}, "away": {"hits": 0, "errors": 0}}}}]}]}
         o = node(f"{f}\nconsole.log(JSON.stringify(mlb({json.dumps(j)}).dj))")
         self.assertEqual((o["o"], o["c"], o["t"]["fullName"], o["p"]["fullName"], [bool(x) for x in o["b"]]), (1, "2-1", "Leobaldo Cabrera", "Enderson Franco", [True, False, True]))

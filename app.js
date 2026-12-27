@@ -5565,9 +5565,11 @@
     return pedirEspn(`${r.ruta}/summary?event=${r.ev}`, 15000).then((q) => deMarcador(r, q.header)).catch(() => x)
       .then((y) => { if (atras(a, y) && Date.now() - a.t < 15 * 60e3) throw new Error('respuesta vieja'); return y; });
   };
+  // un juego pospuesto vuelve con dos fechas y la vieja («Postponed») viene primero: vale la última que no se pospuso (27-dic, Caribes–Bravos)
+  const juegoMLB = (j) => { const xs = j.dates.flatMap((d) => d.games || []); return xs.filter((g) => !/postpon/i.test((g.status || {}).detailedState || '')).pop() || xs.pop(); };
   const deMarcador = (r, j) => {
     if (r.ruta === 'mlb') {
-      const g = j.dates[0].games[0], q = g.linescore || {}, e = /^(Warmup|Pre-Game|Delayed Start)/.test(g.status.detailedState || '') ? 'Preview' : g.status.abstractGameState, t = q.teams || {};
+      const g = juegoMLB(j), q = g.linescore || {}, e = /^(Warmup|Pre-Game|Delayed Start)/.test(g.status.detailedState || '') ? 'Preview' : g.status.abstractGameState, t = q.teams || {};
       const n = q.currentInning, me = q.inningState === 'Middle' || q.inningState === 'End', alta = q.isTopInning;
       const o = { estado: e === 'Final' ? 'post' : e === 'Live' ? 'in' : 'pre', susp: e === 'Final' && /postpon|suspend|cancel/i.test(g.status.detailedState || ''), l: +g.teams.home.score || 0, v: +g.teams.away.score || 0,
         corto: n ? `${me ? 'Fin' : alta ? '▲' : '▼'} ${n}` : 'En juego', largo: n ? `${me ? 'Entre innings' : alta ? 'Alta' : 'Baja'} del ${n}.º` : 'En juego',
@@ -5933,7 +5935,7 @@
     'Pickoff Caught Stealing 2B': 'out robando segunda', 'Pickoff Caught Stealing 3B': 'out robando tercera', 'Pickoff Caught Stealing Home': 'out robando el plato',
     Groundout: 'rodado', Forceout: 'rodado', 'Fielders Choice': 'jugada de selección', 'Fielders Choice Out': 'jugada de selección', 'Field Error': 'error', 'Grounded Into DP': 'doble play', 'Wild Pitch': 'lanzamiento desviado', 'Passed Ball': 'pasbol', Balk: 'balk' };
   const deDetalleLVBP = (r, j) => {
-    const g = j.dates[0].games[0], o = { an: [], jug: { l: [], v: [] }, dec: [] };
+    const g = juegoMLB(j), o = { an: [], jug: { l: [], v: [] }, dec: [] };
     for (const p of g.scoringPlays || []) {
       const q = p.result || {}, a = p.about || {}, alta = a.halfInning === 'top', m = [q.homeScore, q.awayScore];
       o.an.push({ cu: `${alta ? '↑' : '↓'}${a.inning}`, lado: alta === r.inv ? 'l' : 'v', t: ((p.matchup || {}).batter || {}).fullName || 'Carrera', sub: EV_LVBP[q.event] || '', m: q.homeScore == null ? null : r.inv ? m.reverse() : m });

@@ -18,6 +18,12 @@ ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 MLB = "https://statsapi.mlb.com/api/v1/schedule?hydrate=linescore&gamePk="
 
 
+def juego_mlb(j):
+    """Un juego pospuesto vuelve con dos fechas y la vieja («Postponed») viene primero: vale la última que no se pospuso (27-dic, Caribes–Bravos)."""
+    xs = [g for d in j["dates"] for g in d.get("games") or []]
+    return ([g for g in xs if "postpon" not in ((g.get("status") or {}).get("detailedState") or "").lower()] or xs)[-1]
+
+
 def bajar(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=10) as r:
         return json.loads(r.read())
@@ -30,7 +36,7 @@ def _de(x, *ks):
 def minimo(k, j):
     """Solo lo que leen app.js y el reloj, con la misma forma de la fuente. Lanza KeyError o IndexError si no viene completo."""
     if k.startswith("mlb/"):
-        g = j["dates"][0]["games"][0]
+        g = juego_mlb(j)
         q = g.get("linescore") or {}
         ls = _de(q, "currentInning", "inningState", "isTopInning", "outs")
         ls["innings"] = [{s: _de(i.get(s) or {}, "runs") for s in ("home", "away")} for i in q.get("innings") or []]
@@ -47,7 +53,7 @@ def minimo(k, j):
 
 def fase(k, j):
     if k.startswith("mlb/"):
-        s = j["dates"][0]["games"][0]["status"]
+        s = juego_mlb(j)["status"]
         if (s.get("detailedState") or "").startswith(("Warmup", "Pre-Game", "Delayed Start")):   # 27-dic: calentando, la liga ya dice «Live»
             return "pre"
         return {"Final": "post", "Live": "in"}.get(s.get("abstractGameState"), "pre")
@@ -59,7 +65,7 @@ def termino(k, j):
     if fase(k, j) != "post":
         return False
     if k.startswith("mlb/"):
-        return not re.search("postpon|suspend|cancel", j["dates"][0]["games"][0]["status"].get("detailedState") or "", re.I)
+        return not re.search("postpon|suspend|cancel", juego_mlb(j)["status"].get("detailedState") or "", re.I)
     return j["competitions"][0]["status"]["type"].get("completed", True)
 
 
@@ -89,7 +95,7 @@ def resultado(k, j):
     if not termino(k, j):
         return None
     if k.startswith("mlb/"):
-        t = j["dates"][0]["games"][0]["teams"]
+        t = juego_mlb(j)["teams"]
         r = (t["home"].get("score"), t["away"].get("score"), False)
     else:
         c = j["competitions"][0]
