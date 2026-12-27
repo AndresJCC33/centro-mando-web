@@ -45,7 +45,7 @@ def cuota_tb(local, visita, inicio_utc):
         d = json.load(open(TB, encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    t0 = datetime.fromisoformat(inicio_utc.replace("Z", "+00:00"))
+    t0, mejor = datetime.fromisoformat(inicio_utc.replace("Z", "+00:00")), None
     for e in d.get("eventos", []):
         if e.get("dep") not in (None, "Béisbol") or (not e.get("dep") and "LVBP" not in str(e.get("torneo"))):   # 25-dic: en postemporada el torneo cambia de nombre; mandan equipos y hora
             continue
@@ -53,11 +53,29 @@ def cuota_tb(local, visita, inicio_utc):
             te = datetime.fromisoformat(e["inicio"])
         except (KeyError, ValueError):
             continue
-        if abs((te - t0).total_seconds()) > 3 * 3600:
+        dif = abs((te - t0).total_seconds())
+        if dif > 3 * 3600:
             continue
-        if _n(e.get("local")) == _n(local) and _n(e.get("visita")) == _n(visita):
-            return {"t": d.get("generado"), "ml": e.get("ml"), "tot": e.get("tot")}
-    return None
+        if _n(e.get("local")) == _n(local) and _n(e.get("visita")) == _n(visita) and (mejor is None or dif < mejor[0]):   # doble juego: el de hora más cercana
+            mejor = (dif, {"t": d.get("generado"), "ml": e.get("ml"), "tot": e.get("tot")})
+    return mejor[1] if mejor else None
+
+
+def empezo(st):
+    """27-dic: la liga marca «Live» desde que calientan (Warmup, hasta hora y media antes): eso NO es haber empezado. Por creerlo se dejaron
+    de leer los abridores de 4 de 12 juegos (Tigres–Magallanes y Caribes–Bravos del 26-dic, y dos del 20)."""
+    return st.get("abstractGameState") == "Live" and not (st.get("detailedState") or "").startswith(("Warmup", "Pre-Game", "Delayed Start"))
+
+
+def hora_real(g, juegos):
+    """El segundo de un doble juego sin hora fijada viene 5 minutos después del primero: se pone 3 h 30 después (como en la página)."""
+    if (g.get("status") or {}).get("startTimeTBD") and (g.get("gameNumber") or 1) > 1:
+        eq = lambda x: {t["team"]["name"] for t in x["teams"].values()}  # noqa: E731
+        uno = next((x for x in juegos if x.get("gameNumber") == 1 and eq(x) == eq(g)), None)
+        if uno:
+            t = datetime.fromisoformat(uno["gameDate"].replace("Z", "+00:00")) + timedelta(hours=3, minutes=30)
+            return max(t.strftime("%Y-%m-%dT%H:%M:%SZ"), g["gameDate"])
+    return g["gameDate"]
 
 
 _HAB = {}
@@ -258,8 +276,11 @@ def main():
                 pk = str(g["gamePk"])
                 estado = g["status"]["detailedState"]
                 local, visita = g["teams"]["home"]["team"]["name"], g["teams"]["away"]["team"]["name"]
-                r = reg.get(pk) or {"fecha": str(fecha), "inicio": g["gameDate"], "local": local, "visita": visita}
-                r["inicio"] = g["gameDate"]
+                ini = hora_real(g, dt["games"])
+                r = reg.get(pk) or {"fecha": str(fecha), "local": local, "visita": visita}
+                if r.get("inicio") != ini:
+                    r["inicio"] = ini
+                    cambios += 1
                 if g["status"]["abstractGameState"] == "Final":
                     if "final" not in r:
                         t = g["teams"]
@@ -268,14 +289,14 @@ def main():
                         reg[pk] = r
                         cambios += 1
                     continue
-                if g["status"]["abstractGameState"] == "Live":
+                if empezo(g["status"]):
                     if "tb_cierre" not in r:   # la última cuota guardada antes de empezar
                         r.setdefault("tb_cierre", r.get("tb_ultima"))
                         reg[pk] = r
                         cambios += 1
                     continue
                 # por jugar: la cuota de TriunfoBet de ahora (para tener la última antes del juego)
-                tb = cuota_tb(local, visita, g["gameDate"])
+                tb = cuota_tb(local, visita, ini)
                 if tb and tb != r.get("tb_ultima"):
                     r["tb_ultima"] = tb
                     cambios += 1

@@ -48,8 +48,24 @@ def api(ruta, datos=None, repo=None, token=None):
         return json.loads(cuerpo) if cuerpo else {}
 
 
+def lvbp_cerca(reg, ahora):
+    """27-dic: ¿hay un juego de la LVBP que arranca en las próximas 3 horas (o ya le tocaba) y todavía no tiene abridores o alineación?
+    Salen de 30 min a 2 h 30 antes: en ese rato se mira cada 5 minutos, no cada 15."""
+    for r in reg.values():
+        d = datetime.fromisoformat(r["inicio"].replace("Z", "+00:00")) - ahora
+        if timedelta(hours=-1.5) < d < timedelta(hours=3) and "final" not in r and "tb_cierre" not in r and not (r.get("sp_local") and r.get("alineacion")):
+            return True
+    return False
+
+
 def revisar(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
+    apuro = {}
+    try:
+        if lvbp_cerca(_raw("lvbp_abridores.json"), ahora):
+            apuro["lvbp_abridores.yml"] = 4
+    except Exception as e:  # noqa: BLE001
+        print("lvbp cerca:", type(e).__name__, e, flush=True)
     for wf, (de_dia, de_noche) in FLUJOS.items():
         maximo = de_dia if ahora.hour in HORAS_MOTORES else FLUJOS_TRASNOCHE.get(wf, de_noche) if ahora.hour in TRASNOCHE else de_noche
         try:
@@ -57,7 +73,7 @@ def revisar(ahora=None):
             if activo:
                 continue
             minutos = (ahora - ultimo).total_seconds() / 60 if ultimo else 1e9
-            if minutos > maximo:
+            if minutos > min(maximo, apuro.get(wf, maximo)):
                 api(f"actions/workflows/{wf}/dispatches", {"ref": "main"})
                 print(f"{ahora:%H:%M} UTC · {wf}: {minutos:.0f} min sin correr → lanzado", flush=True)
         except Exception as e:  # noqa: BLE001

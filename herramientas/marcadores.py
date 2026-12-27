@@ -47,7 +47,10 @@ def minimo(k, j):
 
 def fase(k, j):
     if k.startswith("mlb/"):
-        return {"Final": "post", "Live": "in"}.get(j["dates"][0]["games"][0]["status"].get("abstractGameState"), "pre")
+        s = j["dates"][0]["games"][0]["status"]
+        if (s.get("detailedState") or "").startswith(("Warmup", "Pre-Game", "Delayed Start")):   # 27-dic: calentando, la liga ya dice «Live»
+            return "pre"
+        return {"Final": "post", "Live": "in"}.get(s.get("abstractGameState"), "pre")
     return j["competitions"][0]["status"]["type"]["state"]
 
 

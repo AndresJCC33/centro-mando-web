@@ -5351,7 +5351,7 @@
   });
   const deMarcador = (r, j) => {
     if (r.ruta === 'mlb') {
-      const g = j.dates[0].games[0], q = g.linescore || {}, e = g.status.abstractGameState, t = q.teams || {};
+      const g = j.dates[0].games[0], q = g.linescore || {}, e = /^(Warmup|Pre-Game|Delayed Start)/.test(g.status.detailedState || '') ? 'Preview' : g.status.abstractGameState, t = q.teams || {};
       const n = q.currentInning, me = q.inningState === 'Middle' || q.inningState === 'End', alta = q.isTopInning;
       const o = { estado: e === 'Final' ? 'post' : e === 'Live' ? 'in' : 'pre', susp: e === 'Final' && /postpon|suspend|cancel/i.test(g.status.detailedState || ''), l: +g.teams.home.score || 0, v: +g.teams.away.score || 0,
         corto: n ? `${me ? 'Fin' : alta ? '▲' : '▼'} ${n}` : 'En juego', largo: n ? `${me ? 'Entre innings' : alta ? 'Alta' : 'Baja'} del ${n}.º` : 'En juego',
