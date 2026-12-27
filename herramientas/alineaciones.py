@@ -270,7 +270,7 @@ def correr(ahora=None):
         for k in ks:
             if (k not in PL or ahora - ini(PL[k]["t"]) > timedelta(hours=20) or len(next(iter(PL[k]["d"].values()), [0] * 3)) < 3) and len(faltan) < 250:
                 r, t = k.split("|")
-                faltan[k] = (f"https://statsapi.mlb.com/api/v1/teams/{t}/roster?rosterType=active&season={ahora.year if ahora.month > 8 else ahora.year - 1}"
+                faltan[k] = (f"https://statsapi.mlb.com/api/v1/teams/{t}/roster?rosterType=fullSeason&season={ahora.year if ahora.month > 8 else ahora.year - 1}"
                              if r == "lvbp" else f"{ESPN}/{r}/teams/{t}/roster")
     dias_nba = sorted({ini(g["inicio"]).astimezone(ET).date() for g in J if g["deporte"] == "NBA"})
     dias_nhl = sorted({ini(g["inicio"]).astimezone(ET).date() for g in J if g["deporte"] == "NHL"})
