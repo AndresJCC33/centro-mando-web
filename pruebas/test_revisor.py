@@ -33,7 +33,8 @@ class Caso(unittest.TestCase):
         self.D = {
             "juegos_analisis": {"generado": c(13, 40), "juegos": [g(NBA, "NBA", c(20), [f("Mercado", .58), f("Motor NBA", .6)], tb=tb(1, 1.65, 2.25), pin_t={"ml": c(12, 46)}),
                                                                  g(LV, "LVBP", c(16), [f("Mercado (TriunfoBet)", .5), f("Motor LVBP", .54)], tb=tb(2, 1.8, 1.9))]},
-            "triunfobet": {"generado": c(13, 50), "eventos": [{"id": 1, "ml": [1.65, None, 2.25]}, {"id": 2, "ml": [1.8, None, 1.9]}]},
+            "triunfobet": {"generado": c(13, 50), "eventos": [{"id": 1, "ml": [1.65, None, 2.25], "inicio": c(20), "local": "Detroit", "visita": "Portland"},
+                                                                       {"id": 2, "ml": [1.8, None, 1.9], "inicio": c(12), "local": "Otro", "visita": "Juego"}]},
             "vivo_enlaces": {"juegos": {NBA: "basketball/nba/10", LV: "mlb/70", AY: "basketball/nba/9"}},
             "precios": {"completa": c(12, 46), "creditos_restantes": "6050"}, "vitrina": {"generado": "2026-12-27 12:48"},
             "reportes": {"generado": c(13, 50), "hora_nba": c(13, 30), "cambios": [], "entregas": []},
@@ -122,6 +123,8 @@ class Caso(unittest.TestCase):
         g[0]["tb"]["op"][0]["cuota"], g[0]["tb"]["op"][1]["cuota"] = 1.05, 12
         g[1]["tb"] = None
         g[1]["inicio"], g[0]["inicio"] = c(16), c(20)
+        self.assertEqual(sorted(self.corre("cuotas")), ["tb_rara", "tb_vieja"])   # si la casa no lo ofrece, no es falla
+        self.D["triunfobet"]["eventos"].append({"id": 3, "ml": [1.8, None, 1.9], "inicio": "2026-12-27T20:00+00:00", "local": "TIGRES de Aragua", "visita": "Navegantes Del Magallanes"})
         self.assertEqual(sorted(self.corre("cuotas")), ["sin_tb", "tb_rara", "tb_vieja"])
 
     def test_picks(self):

@@ -17,6 +17,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -323,14 +324,22 @@ def r_lvbp(m):
     return f"{len(js)} juegos hoy" + (f", {listos} con abridores publicados" if listos else ", sin abridores publicados todavía" if js else ""), mal
 
 
+def _ofrece(eventos, g):
+    """¿Está este juego en la lista de TriunfoBet? (27-dic: la casa retiró el segundo Caribes–Bravos; eso no es una falla nuestra)"""
+    pal = lambda s: {w for w in unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().split() if len(w) > 3}  # noqa: E731
+    return any(abs((T(e["inicio"]) - T(g["inicio"])).total_seconds()) < 90 * 60 and pal(e["local"]) & pal(g["local"]) and pal(e["visita"]) & pal(g["visita"]) for e in eventos)
+
+
 def r_cuotas(m):
     """¿Las cuotas de TriunfoBet son del juego correcto y de antes de empezar? Contra Pinnacle."""
-    mal, n = [], 0
+    mal, n, fuera = [], 0, 0
     EV = {str(e["id"]): e for e in m.d("triunfobet")["eventos"]}
     for g in _por_jugar(m, 8):
         tb = g.get("tb")
         if not tb:
-            if g["deporte"] in ("NBA", "NFL", "LVBP"):
+            if g["deporte"] in ("NBA", "NFL", "LVBP") and not _ofrece(EV.values(), g):
+                fuera += 1
+            elif g["deporte"] in ("NBA", "NFL", "LVBP"):
                 mal.append((f"sin_tb|{g['id']}", f"{g['deporte']}: {g['local']} – {g['visita']} sin cuota de TriunfoBet", "tb_rapido.yml"))
             continue
         ml = {o["lado"]: o["cuota"] for o in tb["op"] if o["m"] in ("ml", "1x2")}
@@ -349,7 +358,7 @@ def r_cuotas(m):
         t = (g.get("pin_t") or {}).get("ml")
         if t and (m.ahora - T(t)).total_seconds() > 4 * 3600:
             mal.append((f"pin|{g['id']}", f"{g['local']} – {g['visita']}: el precio de Pinnacle es de las {hh(T(t))}", None))
-    return f"{n} juegos con su cuota de ahora", mal
+    return f"{n} juegos con su cuota de ahora" + (f"; TriunfoBet no ofrece {fuera}" if fuera else ""), mal
 
 
 def r_picks(m):
