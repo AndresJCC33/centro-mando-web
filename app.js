@@ -5814,23 +5814,37 @@
     const fin = x.fin && !x.susp, [cl, cv] = coloresDe(g), eq = (k) => g[k === 'l' ? 'local' : 'visita'], per = fin ? 'Todo el juego' : o.per > (o.uni ? 2 : 4) ? 'Tiempo extra' : `${o.per}.${o.uni ? 'ª mitad' : o.per === 1 || o.per === 3 ? 'er cuarto' : 'º cuarto'}`;
     const d = el('div', 'dj-d'); d.innerHTML = dibujoCancha(o, { cl, cv, nl: nomCorto(g, g.local), logo: logoDe(g.local), fin }); d.firstElementChild.setAttribute('aria-label', `Cancha de ${o.gym || nomCorto(g, g.local)} con los tiros: ${per}`); c.append(d);
     { const q = d.querySelector('.quien'), u = o.tiros[o.tiros.length - 1]; if (q && u) jf(q, g, u.k, u.n, u.id); }
-    const xs = fin ? o.tiros : o.tiros.filter((t) => t.q === o.per), t = el('div', 'bk-t'), fila = (et, f) => { const [a, b] = ['l', 'v'].map(f); if (a == null || b == null) return; const p = (v) => (v instanceof Node ? v : el('b', '', String(v))); t.append(p(a), el('span', '', et), p(b)); };
-    const de = (k, tr) => { const ys = xs.filter((q) => q.k === k && (!tr || /triple/.test(q.t))); return `${ys.filter((q) => q.ok).length} de ${ys.length}`; };
-    const cab = (k) => { const w = conEscudo(eq(k), nomCorto(g, eq(k))); if (!fin && (o.F[k] || {}).b) w.append(el('i', 'viv-bal', '●')); return w; };
-    if (o.racha && !fin) c.append(el('p', 'bk-r', `Racha de ${o.racha[1]}–0 para ${nomCorto(g, eq(o.racha[0]))}`));
-    fila(per, cab); fila('Tiros', (k) => de(k)); fila('Triples', (k) => de(k, true));
-    if (!fin && o.F.l && o.F.v && o.F.l.f != null) {
-      fila('Faltas', (k) => { const w = el('span', 'dj-c f' + (o.F[k].bono ? ' o' : '')), n = o.F[k].f; for (let i = 0; i < (o.uni ? 0 : 5); i++) w.append(el('i', i < n ? 'si' : '')); if (o.uni) w.append(el('b', '', String(n))); w.setAttribute('role', 'img'); w.setAttribute('aria-label', `${n} faltas${o.F[k].bono ? ', el rival lanza libres' : ''}`); return w; });
-      fila('Tiempos', (k) => o.F[k].t);
+    if (fin) return c;
+    if (o.F.l && o.F.v && o.F.l.f != null) {
+      const t = el('div', 'bk-f'), lado = (k) => { const w = el('span', 'dj-c f' + (o.F[k].bono ? ' o' : '')), n = o.F[k].f, e = escudoEq(eq(k)); if (e) { e.className = 'mini-esc'; w.append(e); } const q = el('span'); if (o.uni) q.append(el('b', '', String(n))); else for (let i = 0; i < 5; i++) q.append(el('i', i < n ? 'si' : '')); w.append(q); w.setAttribute('role', 'img'); w.setAttribute('aria-label', `${nomCorto(g, eq(k))}: ${n} faltas${o.F[k].bono ? ', el rival lanza libres' : ''}`); return w; };
+      t.append(lado('l'), el('small', '', 'Faltas'), lado('v')); c.append(t);
     }
-    c.append(t);
-    if (!fin && o.cinco) {
-      const w = el('div', 'bk-c'); w.append(el('h5', 'ali-h', 'En cancha'));
-      for (const k of 'lv') { const ul = el('ul'); for (const j of o.cinco[k]) { const li = el('li'), a = jf(el('b', '', apeAli(j.n)), g, k, j.n, j.id); li.append(a, el('span', '', `${j.p} pts`), el('small', j.f >= 5 ? 'mal' : j.f >= 4 ? 'ojo' : '', `${j.f} F`)); ul.append(li); } w.append(ul); }
-      c.append(w);
-    }
-    if (!fin && o.jug.length) { const ul = el('ul', 'dj-u'); ul.setAttribute('aria-label', 'Últimas jugadas'); for (const q of o.jug) { const li = el('li'), e = escudoEq(eq(q.k)); li.append(el('small', '', q.c)); if (e) { e.className = 'mini-esc'; li.append(e); } li.append(el('b', '', q.n || nomCorto(g, eq(q.k))), el('span', '', q.t)); ul.append(li); } c.append(ul); }
+    if (o.racha) c.append(el('p', 'bk-r', `Racha de ${o.racha[1]}–0 para ${nomCorto(g, eq(o.racha[0]))}`));
+    const u = o.jug[0]; if (u) c.append(ultimaJ(g, u.k, u.n || nomCorto(g, eq(u.k)), u.t, u.c, u.n && u.id));
     return c;
+  };
+  // una sola línea: qué acaba de pasar
+  const ultimaJ = (g, k, n, t, cuando, id) => {
+    const p = el('p', 'dj-l'), e = escudoEq(k === 'l' ? g.local : g.visita), w = el('span'); if (e) { e.className = 'mini-esc'; p.append(e); }
+    w.append(id ? jf(el('b', '', n), g, k, n, id) : el('b', '', n), ` ${t}`); p.append(w); if (cuando) p.append(el('small', '', cuando)); return p;
+  };
+  const cincoCancha = (g, o) => {
+    if (!o || !o.cinco) return null;
+    const s = el('section', 'an-bloque'), w = el('div', 'bk-c'); s.append(el('h4', '', 'En cancha'), w);
+    for (const k of 'lv') {
+      const n = g[k === 'l' ? 'local' : 'visita'], ul = el('ul'), h = el('li', 'h'); h.append(conEscudo(n, nomCorto(g, n))); ul.append(h);
+      for (const j of o.cinco[k]) { const li = el('li'); li.append(jf(el('b', '', apeAli(j.n)), g, k, j.n, j.id)); if (j.f >= 4) li.append(el('small', j.f >= 5 ? 'mal' : 'ojo', `${j.f} faltas`)); li.append(el('span', '', String(j.p))); ul.append(li); }
+      w.append(ul);
+    }
+    return s;
+  };
+  const tirosCancha = (g, o) => {
+    if (!o) return null;
+    const s = el('section', 'an-bloque cc-sec'), xs = o.tiros.filter((t) => t.q === o.per), n = (k, f) => xs.filter((q) => q.k === k && f(q)).length, de = (k, f) => `${n(k, (q) => q.ok && f(q))} de ${n(k, f)}`, si = () => true, tr = (q) => /triple/.test(q.t);
+    s.append(el('h4', '', o.per > (o.uni ? 2 : 4) ? 'Tiros en el extra' : `Tiros ${o.uni ? `de la ${o.per}.ª mitad` : `del ${o.per}.${o.per === 1 || o.per === 3 ? 'er' : 'º'} cuarto`}`), cabCara(g));
+    for (const [et, f] of [['De campo', si], ['Triples', tr]]) s.append(caraACara(et, de('l', f), de('v', f)));
+    if (o.F.l && o.F.v && o.F.l.t != null) s.append(caraACara('Tiempos que quedan', String(o.F.l.t), String(o.F.v.t)));
+    return s;
   };
 
   // ---------------------------------------------------------------- LVBP en vivo: el diamante (27-dic, Andrés: «cuántos outs van, si hay hombre en
@@ -5851,7 +5865,7 @@
     const fila = [of.batter, of.onDeck, of.inHole].filter(Boolean).slice(cerrado ? 1 : 0), ev = (c && !cerrado && !me ? c.playEvents || [] : []).filter((e) => e.isPitch).pop();
     return { me, inn: q.currentInning + (q.inningState === 'End' ? 1 : 0), lado: alta === !!r.inv ? 'l' : 'v', viene: cerrado || me, bas: me ? [null, null, null] : [of.first, of.second, of.third].map(perJ), b: cerrado || me ? 0 : q.balls || 0, s: cerrado || me ? 0 : q.strikes || 0, o: me ? 0 : q.outs || 0,
       bat: bat(fila[0]), sig: fila.slice(1).map(perJ), lan: lan(de.pitcher), ult: (ev && LANZ_LVBP[(ev.details || {}).description]) || '',
-      jug: (((L || {}).plays || {}).allPlays || []).filter((p) => (p.about || {}).isComplete && EV_LVBP[(p.result || {}).event]).slice(-3).reverse().map((p) => ({ ...perJ((p.matchup || {}).batter), e: EV_LVBP[p.result.event], cu: `${p.about.halfInning === 'top' ? '↑' : '↓'}${p.about.inning}` })) };
+      jug: (((L || {}).plays || {}).allPlays || []).filter((p) => (p.about || {}).isComplete && EV_LVBP[(p.result || {}).event]).slice(-6).reverse().map((p) => ({ ...perJ((p.matchup || {}).batter), e: EV_LVBP[p.result.event], cu: `${p.about.halfInning === 'top' ? '↑' : '↓'}${p.about.inning}` })) };
   };
   const textoBases = (bas) => { const q = bas.map((x, i) => (x ? `${i + 1}.ª` : '')).filter(Boolean); return q.length === 3 ? 'Bases llenas' : q.length ? `Corredor${q.length > 1 ? 'es' : ''} en ${q.join(' y ')}` : 'Bases vacías'; };
   const ROMBO = (x, y, r, si) => `<path d="M${x} ${y - r} ${x + r} ${y} ${x} ${y + r} ${x - r} ${y}Z"${si ? ' class="si"' : ''}/>`;
@@ -5871,11 +5885,16 @@
     d.classList.toggle('me', J.me); c.append(d);
     if (PARQUES[pq]) c.append(el('p', 'dj-p', `${PARQUES[pq][0]}, ${PARQUES[pq][1]}`));
     const k = el('div', 'dj-k'); k.append(puntosJ('B', J.b, 3, 'b', 'bolas'), puntosJ('S', J.s, 2, 's', 'strikes'), puntosJ('Outs', J.o, 2, 'o', 'outs')); c.append(k);
-    const fila = (et, p, lado) => { if (!p) return; const f = el('div', 'dj-f'), w = el('span', 'dj-n'), e = escudoEq(eq(lado)); if (e) { e.className = 'mini-esc'; f.append(e); } w.append(jf(el('b', '', p.n), g, lado, p.n, p.id)); if (p.d) w.append(el('small', '', p.d)); f.append(w, el('span', 'dj-et', et)); c.append(f); };
-    fila(J.me ? `Abre el ${J.inn}.º` : J.viene ? 'Viene a batear' : 'Batea', J.bat, J.lado); fila('Lanza', J.lan, otro);
-    if (J.sig.length) { const p = el('p', 'dj-s', 'Siguen: '); J.sig.forEach((q, i) => { if (i) p.append(', '); p.append(jf(el('span', '', apeAli(q.n)), g, J.lado, q.n, q.id)); }); if (J.ult) p.append(el('span', 'u', `Último lanzamiento: ${J.ult}`)); c.append(p); }
-    if (J.jug && J.jug.length) { const ul = el('ul', 'dj-u'); ul.setAttribute('aria-label', 'Últimas jugadas'); for (const q of J.jug) { const li = el('li'); li.append(el('small', '', q.cu), el('b', '', q.n), el('span', '', q.e)); ul.append(li); } c.append(ul); }
+    const v = el('div', 'dj-v'), quien = (et, p, lado) => { const w = el('div'); if (!p) return w; const n = jf(el('b', '', apeAli(p.n)), g, lado, p.n, p.id), e = escudoEq(eq(lado)), q = el('span'); if (e) { e.className = 'mini-esc'; q.append(e); } q.append(n); w.append(el('small', '', et), q, el('small', 'd', p.d.split(' · ')[0])); return w; };
+    v.append(quien(J.me ? `Abre el ${J.inn}.º` : J.viene ? 'Viene a batear' : 'Batea', J.bat, J.lado), quien('Lanza', J.lan, otro)); c.append(v);
+    const u = (J.jug || [])[0]; if (u) c.append(ultimaJ(g, u.cu[0] === '↑' === !(refVivo(g.id) || {}).inv ? 'v' : 'l', u.n, u.e, u.cu, u.id));
     return c;
+  };
+  const jugadasLVBP = (g) => {
+    const J = ((JUGADA[g.id] || {}).d || {}).jug || []; if (!J.length) return null;
+    const s = el('section', 'an-bloque'), ul = el('ul', 'dj-u'); s.append(el('h4', '', 'Lo último'), ul);
+    for (const q of J) { const li = el('li'); li.append(el('small', '', q.cu), el('b', '', q.n), el('span', '', q.e)); ul.append(li); }
+    return s;
   };
   const tocJugada = () => {
     if (document.hidden) return;
@@ -5917,7 +5936,7 @@
     const g = j.dates[0].games[0], o = { an: [], jug: { l: [], v: [] }, dec: [] };
     for (const p of g.scoringPlays || []) {
       const q = p.result || {}, a = p.about || {}, alta = a.halfInning === 'top', m = [q.homeScore, q.awayScore];
-      o.an.push({ cu: `${alta ? '↑' : '↓'}${a.inning}`, lado: alta === r.inv ? 'l' : 'v', t: ((p.matchup || {}).batter || {}).fullName || 'Carrera', sub: EV_LVBP[q.event] || '', m: r.inv ? m.reverse() : m });
+      o.an.push({ cu: `${alta ? '↑' : '↓'}${a.inning}`, lado: alta === r.inv ? 'l' : 'v', t: ((p.matchup || {}).batter || {}).fullName || 'Carrera', sub: EV_LVBP[q.event] || '', m: q.homeScore == null ? null : r.inv ? m.reverse() : m });
     }
     for (const [k, n] of [['winner', 'Ganó'], ['loser', 'Perdió'], ['save', 'Salvó']]) if ((g.decisions || {})[k]) o.dec.push([n, g.decisions[k].fullName]);
     for (const [k, c] of Object.entries(j.caja || {})) {
@@ -6099,6 +6118,7 @@
     s.append(el('p', 'nota', tb ? `Línea: la de TriunfoBet a las ${hhmm(TJ.juegos[g.id].t)}, antes del juego` : 'Línea: la del motor antes del juego'));
     return s;
   };
+  let vivSeg = 'a';
   const pintarDetalle = (caja, g) => {
     const x = VIVO[g.id], d = (VDET[g.id] || {}).d || {}, r = refVivo(g.id);
     caja.replaceChildren();
@@ -6108,6 +6128,10 @@
     }
     { const t = caja.closest('.an-card'), b = t && t.querySelector('.an-tab[data-k="viv"]'), w = b && [...b.querySelectorAll('*'), b].reverse().find((q) => [...q.childNodes].some((n) => n.nodeType === 3 && /^\s*(En vivo|Final|Suspendido)\s*$/.test(n.nodeValue))); if (w) for (const n of w.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) n.nodeValue = x.fin ? x.corto : 'En vivo'; }
     const cerro = x.fin && !x.susp;
+    // 27-dic (Andrés: «es mucha información, vamos a hacerlo más amigable»): con dibujo en vivo, al abrir sale solo lo de ahora; lo demás, a un toque
+    const partes = x.fin ? null : r.ruta === 'mlb' ? (x.jd ? [['a', 'Ahora'], ['j', 'Jugadas'], ['n', 'Números']] : null) : r.dep === 'basketball' && d.can ? [['a', 'Ahora'], ['p', 'Jugadores'], ['n', 'Números']] : null;
+    const ver = partes && partes.some(([k]) => k === vivSeg) ? vivSeg : 'a', pon = (n, k) => { if (n && (!partes || ver === k)) caja.append(n); };
+    if (partes) { const q = el('div', 'pj-seg an-seg'); for (const [k, n] of partes) { const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-pressed', String(k === ver)); b.addEventListener('click', () => { vivSeg = k; repintarViv(g.id); }); q.append(b); } caja.append(q); }
     const s0 = el('section', 'an-bloque viv-b');
     const cab = el('div', 'viv-cab'); cab.append(el('i', 'viv-punto' + (x.fin ? ' no' : '')), el('b', '', x.fin ? x.corto : x.largo));
     const sit = x.down && !x.fin ? `${x.down[0]}.º y ${x.down[1]}${x.bal ? ` · balón de ${nomCorto(g, x.bal === 'l' ? g.local : g.visita)}` : ''}${x.roja ? ' · zona roja' : ''}` : x.sit || '';
@@ -6122,23 +6146,24 @@
         for (let q = 0; q < n; q++) { const v = (x.ls[q] || [])[i]; tr.append(el('td', '', v == null ? '–' : String(v))); }
         tr.append(el('td', 'tot', String(x[k]))); t.append(tr);
       });
-      s0.append(t);
+      if (partes) { const q = el('section', 'an-bloque'); q.append(el('h4', '', r.ruta === 'mlb' ? 'Por inning' : r.liga === 'mens-college-basketball' ? 'Por mitad' : 'Por cuarto'), t); pon(q, 'n'); } else s0.append(t);
     }
+    if (partes && d.wp != null) { const f = el('div', 'an-fila viv-g'); f.append(el('span', 'an-et', 'Gana'), barraApilada([[d.wp, C_LOC, pct0(d.wp)], [1 - d.wp, C_VIS, pct0(1 - d.wp)]], 26)); s0.append(f); }
     for (const h of picksDe(g.id)) s0.append(lineaPick(h, x));
     const rt = ritmoVivo(g, x, r); if (rt) s0.append(rt);
-    caja.append(s0);
+    pon(s0, 'a'); if (partes && r.dep === 'basketball') { pon(cincoCancha(g, d.can), 'p'); pon(tirosCancha(g, d.can), 'n'); } if (partes && r.ruta === 'mlb') pon(jugadasLVBP(g), 'j');
     if (d.wp != null && !x.fin) {
       const s = el('section', 'an-bloque'); s.append(el('h4', '', '¿Quién gana ahora?'));
       const fin = ((g.fuentes || []).find((f) => f.n === 'FINAL') || {}).p;
       const fila = (n, p) => { const f = el('div', 'an-fila'); f.append(el('span', 'an-et', n), barraApilada([[p, C_LOC, pct0(p)], [1 - p, C_VIS, pct0(1 - p)]], 26)); s.append(f); };
-      s.append(cabCara(g)); if (fin && fin.length === 1) fila('Antes', fin[0]); fila('Ahora', d.wp); if (d.curva) s.append(curvaVivo(g, d.curva)); s.append(el('p', 'nota', 'Ahora: modelo en vivo de ESPN')); caja.append(s);
+      s.append(cabCara(g)); if (fin && fin.length === 1) fila('Antes', fin[0]); fila('Ahora', d.wp); if (d.curva) s.append(curvaVivo(g, d.curva)); s.append(el('p', 'nota', 'Ahora: modelo en vivo de ESPN')); pon(s, 'n');
     }
     // fútbol, hockey y béisbol: primero quién anotó y las estadísticas; después, los jugadores contra su línea
     const est = (d.est || []).length ? d.est : x.est;
     const bEst = () => {
       if (!est || !est.length) return;
       const s = el('section', 'an-bloque cc-sec'); s.append(el('h4', '', 'Estadísticas del juego'), cabCara(g));
-      for (const [n, a, b] of est) s.append(caraACara(n, a, b)); caja.append(s);
+      for (const [n, a, b] of est) s.append(caraACara(n, a, b)); pon(s, 'n');
     };
     const lineaT = (a) => {   // el local a la izquierda y el visitante a la derecha
       const li = el('li', a.lado), w = el('span', 'viv-t'); w.append(a.id ? jf(el('span', '', a.t), g, a.lado, a.t.replace(/ \((penal|en contra)\)$/, ''), a.id) : a.t); if (a.sub) w.append(el('small', '', a.sub));
@@ -6147,19 +6172,19 @@
     };
     const bLinea = (tit, xs, plegado) => {
       if (!xs || !xs.length) return;
-      const s = el(plegado ? 'details' : 'section', 'an-bloque' + (plegado ? ' viv-mas' : '')), ul = el('ul', 'viv-an viv-lt'); s.append(plegado ? el('summary', '', `${tit} (${xs.length})`) : el('h4', '', tit)); xs.forEach((a) => ul.append(lineaT(a))); s.append(ul); caja.append(s);
+      const s = el(plegado ? 'details' : 'section', 'an-bloque' + (plegado ? ' viv-mas' : '')), ul = el('ul', 'viv-an viv-lt'); s.append(plegado ? el('summary', '', `${tit} (${xs.length})`) : el('h4', '', tit)); xs.forEach((a) => ul.append(lineaT(a))); s.append(ul); pon(s, 'j');
     };
     const antes = r.dep !== 'basketball' && r.dep !== 'football';
     if (antes) {
       bLinea(r.ruta === 'mlb' ? 'Carreras' : 'Goles', d.an);
-      if ((d.dec || []).length) { const s = el('section', 'an-bloque'), ul = el('ul', 'viv-ju'); s.append(el('h4', '', 'Lanzadores')); for (const [n, t] of d.dec) { const li = el('li'); li.append(el('b', '', t), el('span', '', n)); ul.append(li); } s.append(ul); caja.append(s); }
+      if ((d.dec || []).length) { const s = el('section', 'an-bloque'), ul = el('ul', 'viv-ju'); s.append(el('h4', '', 'Lanzadores')); for (const [n, t] of d.dec) { const li = el('li'); li.append(el('b', '', t), el('span', '', n)); ul.append(li); } s.append(ul); pon(s, 'j'); }
       bEst(); bLinea('Tarjetas', d.tar); bLinea('Cambios', d.cam, true);
       const D_ = VDET[g.id] || {};
-      if (!D_.d) caja.append(el('p', 'nota', D_.malD ? 'Goles y estadísticas: la fuente no responde. Se sigue intentando solo.' : 'Cargando goles y estadísticas…'));
+      if (!D_.d) pon(el('p', 'nota', D_.malD ? 'Goles y estadísticas: la fuente no responde. Se sigue intentando solo.' : 'Cargando goles y estadísticas…'), 'j');
       else if (cerro && r.dep === 'soccer' && x.l + x.v > (d.an || []).length) caja.append(el('p', 'nota', 'ESPN no publicó todos los goleadores de este juego.'));
     }
-    const lj = lineasVivo(g, d.lleva, cerro, d.nom, d.eqJ); if (lj) caja.append(lj);
-    const tj = r.dep === 'basketball' ? tablaJug(g, d.box, cerro, d.nom) : null; if (tj) caja.append(tj);
+    const lj = lineasVivo(g, d.lleva, cerro, d.nom, d.eqJ); pon(lj, 'p');
+    const tj = r.dep === 'basketball' ? tablaJug(g, d.box, cerro, d.nom) : null; pon(tj, 'p');
     if (!antes) { bLinea('Anotaciones', d.an); bEst(); }
     const J = d.jug || {};
     if (!tj && ((J.l || []).length || (J.v || []).length)) {
@@ -6170,8 +6195,9 @@
         for (const [n, t, q, id] of J[k]) { const li = el('li'); li.append(id ? jf(el('b', '', n), g, k, (d.nom || {})[id] || n, String(id)) : el('b', '', n), el('span', '', t)); if (q) li.title = q; ul.append(li); }
         s.append(ul);
       }
-      caja.append(s);
+      pon(s, partes && r.ruta === 'mlb' ? 'n' : 'p');
     }
+    if (partes && ver !== 'a' && caja.childElementCount === 1) caja.append(el('p', 'nota', ver === 'j' ? 'Todavía no hay jugadas.' : 'Cargando…'));
     caja.append(el('p', 'nota', cerro ? 'Terminó.' : x.susp ? 'No terminó. Si sigue, se actualiza solo.' : x.resp || Date.now() - x.t > 90e3 ? `Marcador de las ${x.resp || hhmm(new Date(x.t).toISOString())}. Se sigue intentando.` : `Se actualiza solo · ${new Date(x.t).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: 'America/Caracas' }).replace(AMPM, '\u00a0$1m')}`));
   };
   const cajaVivo = (g) => { const c = el('div', 'viv-panel'); c.dataset.viv = g.id; VG[g.id] = g; jgDe(g); if (!VDET[g.id]) VDET[g.id] = { t: 0, d: null }; if (!VIVO[g.id]) VDET[g.id].mal = 0; pintarDetalle(c, g); lineasDeHoy(g); setTimeout(detallesVivo, 60); return c; };
