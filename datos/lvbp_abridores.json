@@ -1690,7 +1690,7 @@
   "local": "Navegantes del Magallanes",
   "visita": "Tigres de Aragua",
   "tb_ultima": {
-   "t": "2026-12-27T16:23-04:00",
+   "t": "2026-12-27T16:29-04:00",
    "ml": [
     1.87,
     null,
@@ -1812,7 +1812,7 @@
   "local": "Aguilas del Zulia",
   "visita": "Leones del Caracas",
   "tb_ultima": {
-   "t": "2026-12-27T16:23-04:00",
+   "t": "2026-12-27T16:29-04:00",
    "ml": [
     1.714,
     null,
@@ -1910,7 +1910,107 @@
   "local": "Cardenales de Lara",
   "visita": "Tiburones de La Guaira",
   "tb_ultima": {
-   "t": "2026-12-27T16:23-04:00",
+   "t": "2026-12-27T16:29-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Ildemaro Vargas",
+     "Samuel Zavala",
+     "Javier Sanoja",
+     "Gabriel Moreno",
+     "Rangel Ravelo",
+     "Eduardo Garcia",
+     "Danry Vasquez",
+     "Carlos Rojas",
+     "Yonny Hernández"
+    ],
+    "pos": [
+     "2B",
+     "CF",
+     "LF",
+     "DH",
+     "1B",
+     "SS",
+     "RF",
+     "C",
+     "3B"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Jesús Bastidas",
+     "Luisangel Acuña",
+     "Yohendrick Piñango",
+     "Carlos Pérez",
+     "Rafael Ortega"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Brayan Rocchio",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Juniel Querecuto",
+     "Daniel Montano",
+     "Jose Cordova",
+     "Rafael Marchán",
+     "Alcides Escobar"
+    ],
+    "pos": [
+     "CF",
+     "SS",
+     "2B",
+     "RF",
+     "1B",
+     "LF",
+     "DH",
+     "C",
+     "3B"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Sebastián Rivero",
+     "Gabriel Arias",
+     "Jurickson Profar",
+     "Luis Lara"
+    ]
+   },
+   "visto": "2026-12-27T16:30",
+   "tb_al_ver": {
+    "t": "2026-12-27T16:29-04:00",
+    "ml": [
+     1.625,
+     null,
+     2.15
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Max Castillo",
+  "sp_visita": "Triston McKenzie",
+  "visto": "2026-12-27T16:30",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-27T16:29-04:00",
    "ml": [
     1.625,
     null,
@@ -1931,7 +2031,7 @@
   "local": "Caribes de Anzoategui",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
-   "t": "2026-12-27T16:23-04:00",
+   "t": "2026-12-27T16:29-04:00",
    "ml": [
     1.625,
     null,
