@@ -12,6 +12,9 @@ from datetime import datetime
 from html import escape
 
 import reloj as R
+import reloj_jugador as U
+
+TBJ = {}   # líneas por jugador de TriunfoBet (datos/tb_jugadores.json), las pone reloj.py
 
 CARPETA = os.path.join(R.RAIZ, "reloj", "j")
 FILA = {"Mercado (Pinnacle)": "Mercado", "Mercado (DraftKings)": "DraftKings", "Mercado (TriunfoBet)": "TriunfoBet", "Mercado (≈ por hándicap)": "Mercado (estimado)",
@@ -169,15 +172,17 @@ def dibujo(dep, F):
     return f'<div class="cp {"ba_" if dep in ("NBA", "NCAAB") else "ho" if dep == "NHL" else "fu"}">' + "".join(f'<div>{"".join(map(uno, f))}</div>' for f in F) + "</div>"
 
 
-def lista(dep, xs):
-    """Un jugador por renglón: número, nombre completo y debajo su puesto y su dato. Si el nombre es largo, baja de renglón: nada se corta."""
+def lista(dep, xs, ir=lambda *a: ""):
+    """Un jugador por renglón: número, nombre completo y debajo su puesto y su dato. Si el nombre es largo, baja de renglón: nada se corta.
+    Al tocarlo se abre su ficha (reloj_jugador.py) si la fuente lo tiene identificado."""
     h = ""
     for j in xs:
         m, n = j[2] if len(j) > 2 else "", dorsal(j)
         m = "" if re.match(r"\d/\d", m or "") else m or ""
         d = [x for x in ("" if j[0] == "SUB" else puesto(dep, j[0]), j[4] if len(j) > 4 else "") if x]
-        h += (f'<p class="ju">{f"<u>{n}</u>" if n else ""}<span>{esc(j[1])}<small>{esc(" · ".join(map(str, d)))}'
-              f'{f"""{" · " if d else ""}<i{' class="dud"' if m == "duda" else ""}>{"en duda" if m == "duda" else esc(m)}</i>""" if m else ""}</small></span></p>')
+        u = ir(j[1], j[0], n)
+        h += (f'<{f'a href="{u}"' if u else "p"} class="ju">{f"<u>{n}</u>" if n else ""}<span>{esc(j[1])}<small>{esc(" · ".join(map(str, d)))}'
+              f'{f"""{" · " if d else ""}<i{' class="dud"' if m == "duda" else ""}>{"en duda" if m == "duda" else esc(m)}</i>""" if m else ""}</small></span></{"a" if u else "p"}>')
     return h
 
 
@@ -766,6 +771,22 @@ class Ficha:
         return "".join((self.recomendado(), self.claro(), self.movimiento(), self.fuentes(), self.dinero(), self.otros()))
 
     # ------------------------------------------------------------ Jugadores
+    def ir_a(self, k):
+        """nombre → dirección de su ficha: el número viene en la alineación o en sus líneas."""
+        jg, x = self.f.get("jg") or {}, (self.f.get("ali") or {}).get(k) or {}
+        dep = self.g["deporte"]
+        ruta = "lvbp" if dep == "LVBP" else jg.get("ruta") or "/".join((re.search(r'data-e="([^"]+)/scoreboard/', R.vivo(self.g, self.EV) or "") or ["", ""])[1].split("/"))
+        ids = {U.nn(p["jugador"]): p["pid"] for p in (jg.get(k) or {}).get("props") or [] if p.get("pid")}
+        ids.update({U.nn(j[1]): j[6] for q in ("f", "c", "c2") for j in x.get(q) or [] if len(j) > 6 and j[6]})
+        tb = {U.nn(n): v for n, v in (TBJ.get(self.g["id"]) or {}).get(k) or []}
+        eq, col = (self.L, self.cl) if k == "l" else (self.V, self.cv)
+
+        def ir(n, pos="", num=""):
+            i = ids.get(U.nn(n))
+            p = "" if re.match(r"\d|SUB$|Abridor$", pos or "") else puesto(dep, pos)
+            return U.enlace(ruta=ruta, id=i, nombre=n, equipo=eq, puesto=p, dorsal=num, color=col, lineas=",".join(f"{q}:{v[0]}" for q, v in (tb.get(U.nn(n)) or {}).items())) if i else ""
+        return ir
+
     def alineacion_de(self, k):
         x, dep = (self.f.get("ali") or {}).get(k), self.g["deporte"]
         if not x:
@@ -779,9 +800,10 @@ class Ficha:
         if F:
             h += dibujo(dep, F)
             xs = (x["f"] if dep in ("NBA", "NCAAB") else [q for f in F for q in f]) + ([y for y in x["f"] if not re.match(r"(Portero|1\.ª línea|1\.er par)$", y[0])] if dep == "NHL" else [])
-        h += lista(dep, xs)
+        ir = self.ir_a(k)
+        h += lista(dep, xs, ir)
         if x.get("f2"):
-            h += f'<details class="pl"><summary>{esc(x["f2"][0])}</summary>{lista(dep, x["f2"][1])}</details>'
+            h += f'<details class="pl"><summary>{esc(x["f2"][0])}</summary>{lista(dep, x["f2"][1], ir)}</details>'
         if x.get("falta"):
             h += f'<p class="nt">No salen: {esc(", ".join(x["falta"]))}</p>'
         return sec("Alineación", h)
@@ -792,7 +814,9 @@ class Ficha:
         if not bs and not j.get("partidos"):
             return ""
         fu, me = [b for b in bs if b["sev"] != "baja"], [b for b in bs if b["sev"] == "baja"]
-        fila = lambda b: f'<p class="bj {b["sev"]}"><b>{esc(b["nombre"])}</b><small>{esc(b["pos"] or "")}</small><span>{esc(b["estado"])}</span>{"<small>" + esc(b["impacto"]) + "</small>" if b.get("impacto") else ""}</p>'
+        ir = self.ir_a(k)
+        nom = lambda b: f'<a class="bjn" href="{u}">{esc(b["nombre"])}</a>' if (u := ir(b["nombre"], b["pos"])) else esc(b["nombre"])  # noqa: E731
+        fila = lambda b: f'<p class="bj {b["sev"]}"><b>{nom(b)}</b><small>{esc(b["pos"] or "")}</small><span>{esc(b["estado"])}</span>{"<small>" + esc(b["impacto"]) + "</small>" if b.get("impacto") else ""}</p>'
         h = "".join(map(fila, fu[:6])) or nota("Sin bajas importantes.")
         resto = fu[6:] + me
         if resto:
@@ -800,7 +824,7 @@ class Ficha:
         return sec("Bajas", h)
 
     def lineas_de(self, k):
-        j, h = self.f.get("jg") or {}, ""
+        j, h, ir = self.f.get("jg") or {}, "", self.ir_a(k)
         for p in (j.get(k) or {}).get("props") or []:
             filas = []
             for s in p["stats"]:
@@ -812,7 +836,7 @@ class Ficha:
                 filas.append([f'{esc(CORTO.get(s["k"], s.get("nombre") or s["k"]))}<small>{" · ".join("—" if v is None else f"{v:g}" for v in s.get("ult5") or [])}</small>', pr,
                               f'<b>{"Más" if mas else "Menos"} {nf(c["linea"])}</b><small>{pc(c["p_mas"] if mas else 1 - c["p_mas"])}, justa {R.am(c["justa_mas"] if mas else c["justa_menos"])}</small>'])
             if filas:
-                h += f'<details class="pl"><summary>{esc(p["jugador"])}</summary>{tabla(["Últimos 5", "Proy.", "Línea"], filas, "pj")}</details>'
+                h += f'<details class="pl"><summary>{esc(p["jugador"])}</summary>{tabla(["Últimos 5", "Proy.", "Línea"], filas, "pj")}{f'<a class="bjn" href="{u}">Temporada y últimos juegos</a>' if (u := ir(p["jugador"], p["pos"])) else ""}</details>'
         return sec("Líneas", h)
 
     def jugadores(self):

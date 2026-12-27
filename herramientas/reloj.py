@@ -574,6 +574,8 @@ JS = """(function(){var D=document,BB=['https://site.api.espn.com/apis/site/v2/s
 function L(k){try{return sessionStorage.getItem(k)}catch(e){}}function S(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 function A(x,s){return[].slice.call((x||D).querySelectorAll(s))}function vx(n,si){if(n)n.classList.toggle('vx',si)}
 ['p','f','t','d'].forEach(function(k){var e=L(k)&&D.getElementById(L(k));if(e&&e.name==k)e.checked=true});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="u.html#"]'),q=D.querySelector('.i[name=q]:checked');if(a){S('y',location.pathname+' '+scrollY);S('q',location.pathname+' '+(q?q.id:''))}});
+(function(){var q=(L('q')||'').split(' '),e=q[0]==location.pathname&&q[1]&&D.getElementById(q[1]);if(e)e.checked=true;S('q','')})();
 if(location.hash){var hh=D.getElementById('t-'+location.hash.slice(1));if(hh)hh.checked=true}
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.vo');if(a&&D.referrer.indexOf(location.origin)==0&&history.length>1){e.preventDefault();history.back()}});
 D.addEventListener('change',function(e){if(e.target.className=='i'){S(e.target.name,e.target.id);var b=e.target.name=='t'&&D.querySelector('.tb');if(b)scrollTo(0,Math.min(scrollY,b.offsetTop-4));else scrollTo(0,0);cuenta();vivo()}});
@@ -764,12 +766,14 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
 def correr(ahora=None):
     import dias
     import reloj_juego as J
+    import reloj_jugador as U
     ahora = ahora or datetime.now(timezone.utc)
     d0 = ahora.astimezone(CCS).date()
     ay, hoy, man, fin = (str(d0 + timedelta(days=n)) for n in (-1, 0, 1, 7))
     D = {n: leer(n) for n in dias.FUENTES}
     PD, LG, COL, HI, EN = (leer(n) for n in ("pick_dale", "logos", "colores", "analisis_historial", "espn_enlaces"))
     HI = con_finales(HI)
+    J.TBJ = leer("tb_jugadores").get("juegos") or {}
     FO, FH, EV = leer("dias/" + ay), leer("dias/" + hoy), eventos(EN)
     H = {x["id"]: x for x in HI.get("juegos") or [] if x.get("res")}
     fs = []
@@ -787,12 +791,13 @@ def correr(ahora=None):
         vivo_enlaces.escribir([*(D["juegos_analisis"].get("juegos") or []), *(f["g"] for f in [*(FO.get("juegos") or {}).values(), *(FH.get("juegos") or {}).values()])], EN, ahora)
     except Exception as e:   # sin marcador en vivo la página sigue igual
         print("marcador en vivo:", type(e).__name__, e)
-    css = CSS + J.CSS
-    V = J.version(css, JS)
+    css = CSS + J.CSS + U.CSS
+    V = J.version(css, JS + U.js())
     FI = J.escribir(fs, V, _h(ahora), int(ahora.timestamp()))
     for n, t in (("v.css", css), ("v.js", JS + "\n")):
         with open(os.path.join(RAIZ, "reloj", n), "w", encoding="utf-8") as f:
             f.write(t)
+    U.escribir(V, SIMB)
     t = armar(PD, D["juegos_analisis"], D["dinero"], ahora, LG, COL, FO, HI, FH, EN, FI)
     for s in SALIDAS:
         os.makedirs(os.path.dirname(s), exist_ok=True)

@@ -9,6 +9,9 @@ import unittest
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "herramientas"))
 import alineaciones as A  # noqa: E402
+import reloj  # noqa: E402,F401
+import reloj_juego as J  # noqa: E402
+import reloj_jugador as U  # noqa: E402
 
 
 def js(expr):
@@ -78,6 +81,20 @@ class Ficha(unittest.TestCase):
         self.assertEqual(A.vestir([["F", "Ollie Watkins", ""]], dor, {}), [["F", "Ollie Watkins", "", "11", "", "", "77"]])
         self.assertEqual(A.vestir([["CF", "Otro", "", "", "", "3.º"]], dor, {}), [["CF", "Otro", "", "", "", "3.º"]])
         self.assertEqual(A.vestir([["F", "Ollie Watkins", ""]], {"olliewatkins": ["11", ""]}, {}), [["F", "Ollie Watkins", "", "11"]])   # planteles guardados antes
+
+    def test_reloj_mismo_codigo(self):
+        t = U.js()
+        self.assertIn("const fichaEspn", t)   # sale de app.js: si alguien lo mueve, esto avisa antes de publicar
+        self.assertIn("const fichaLVBP", t)
+        r = subprocess.run(["node", "--check", "-"], input=t, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-500:])
+
+    def test_reloj_enlace(self):
+        self.assertEqual(U.enlace(ruta="basketball/nba", id="", nombre="X"), "")
+        u = U.enlace(ruta="basketball/nba", id="77", nombre="Nikola Jokić", equipo="Nuggets", puesto="Pívot", dorsal="15", color="#0e2240", lineas="pts:27.5")
+        self.assertEqual(u, "../u.html#basketball/nba|77|Nikola%20Joki%C4%87|Nuggets|P%C3%ADvot|15|%230e2240|pts:27.5")
+        h = J.lista("NBA", [["C", "Nikola Jokić", "", "15"], ["PG", "Otro", ""]], lambda n, *a: u if "Jok" in n else "")
+        self.assertEqual((h.count("<a href="), h.count("</a>"), h.count("<p class")), (1, 1, 1))
 
 
 if __name__ == "__main__":
