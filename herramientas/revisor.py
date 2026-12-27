@@ -17,6 +17,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -39,8 +40,14 @@ NOMBRE = {"soccer/eng.1": "Premier League", "soccer/esp.1": "LaLiga", "soccer/it
 
 def bajar(url, cab=None, t=20):
     h = {"User-Agent": "Mozilla/5.0", **(cab or {})}
-    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=t) as r:
-        return json.loads(r.read())
+    for i in range(3):          # un tropiezo pasajero de la fuente (503, conexión cortada) no es una falla
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=t) as r:
+                return json.loads(r.read())
+        except OSError as e:
+            if i == 2 or getattr(e, "code", 500) in (400, 401, 403, 404):
+                raise
+            time.sleep(4 * (i + 1))
 
 
 def T(s):
