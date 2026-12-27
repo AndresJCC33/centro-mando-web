@@ -385,7 +385,7 @@ def r_procesos(m):
 
     def uno(x):
         repo, wf, nom = x
-        rs = m.gh(f"actions/workflows/{wf}/runs?per_page=8", repo).get("workflow_runs") or []
+        rs = m.gh(f"actions/workflows/{wf}/runs?per_page=8&branch=main", repo).get("workflow_runs") or []
         r = next((q for q in rs if q["status"] == "completed" and q["conclusion"] not in ("cancelled", "skipped")), None)
         if not r:
             return []
