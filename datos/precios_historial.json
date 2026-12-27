@@ -1,6 +1,30 @@
 {
 "picks": [
 {
+"id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
+"evento": "9c2249676e25040a6e28e430b8067ed3",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-30",
+"inicio": "2026-12-30T16:15-04:00",
+"partido": "Ipswich Town vs Chelsea",
+"seleccion": "Ipswich Town",
+"clave": "Ipswich Town",
+"cuota": 445,
+"cuota_dec": 5.45,
+"casa": "Nordic Bet",
+"p_justa": 0.1956,
+"ventaja": 0.0661,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-27T11:20-04:00",
+"p_cierre": 0.1956,
+"clv": 0.0661,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
 "evento": "1ab7c73655a4bd8084c599fdfed40988",
 "deporte_api": "soccer_spl",
@@ -73,7 +97,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T11:20-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -93,11 +117,12 @@
 "ventaja": 0.0708,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T09:53-04:00",
-"p_cierre": 0.1947,
-"clv": 0.0708,
+"p_cierre": 0.1944,
+"clv": 0.0692,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-27T11:20-04:00"
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
@@ -267,12 +292,12 @@
 "ventaja": 0.0305,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.3719,
-"clv": -0.007,
+"p_cierre": 0.3706,
+"clv": -0.0105,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T11:20-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Draw",
@@ -292,12 +317,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T16:29-04:00",
-"p_cierre": 0.2841,
-"clv": 0.0372,
+"p_cierre": 0.2852,
+"clv": 0.0413,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T11:20-04:00"
 },
 {
 "id": "66cb0f1b125af7ca4659af3183762b24|Crystal Palace",
@@ -317,12 +342,12 @@
 "ventaja": 0.0487,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T10:05-04:00",
-"p_cierre": 0.1039,
-"clv": -0.1171,
+"p_cierre": 0.1065,
+"clv": -0.095,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T11:20-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
