@@ -156,8 +156,10 @@ def tocan_motores(cc):
     """Qué flujo privado tiene que haber corrido ya, y desde qué hora (cc: hora de Caracas)."""
     a = lambda h, m=0: cc.replace(hour=h, minute=m, second=0, microsecond=0)  # noqa: E731
     out = [("correr_todo.yml", a(17))] if cc >= a(18) else [("correr_todo.yml", a(6))] if cc >= a(6, 50) else []
-    if cc >= a(19, 40) and cc.year >= 2027:      # hasta que se renueven los minutos (1-ene) no se gasta en esto
-        out.append(("hub.yml", a(19)))
+    if cc.year >= 2027:      # con los minutos renovados (1-ene): cada 3 h de 6:50 am a 10 pm, unos 1.750 de los 2.000 al mes
+        out = [("correr_todo.yml", max(a(6), cc - timedelta(hours=3)))] if a(6, 50) <= cc < a(22) else []
+        if cc >= a(19, 40):
+            out.append(("hub.yml", a(19)))
     return out
 
 

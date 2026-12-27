@@ -15,7 +15,10 @@ class Motores(unittest.TestCase):
         self.assertEqual(q(2026, 12, 27, 9), [("correr_todo.yml", 6)])
         self.assertEqual(q(2026, 12, 27, 17, 30), [("correr_todo.yml", 6)])
         self.assertEqual(q(2026, 12, 27, 21), [("correr_todo.yml", 17)])
-        self.assertEqual(q(2027, 1, 2, 21), [("correr_todo.yml", 17), ("hub.yml", 19)])
+        self.assertEqual(q(2027, 1, 2, 7), [("correr_todo.yml", 6)])
+        self.assertEqual(q(2027, 1, 2, 13), [("correr_todo.yml", 10)])
+        self.assertEqual(q(2027, 1, 2, 21), [("correr_todo.yml", 18), ("hub.yml", 19)])
+        self.assertEqual(q(2027, 1, 2, 23), [("hub.yml", 19)])
 
     def test_cancelada_no_cuenta(self):
         r = lambda c, k, s="completed": {"created_at": c, "conclusion": k, "status": s}  # noqa: E731
