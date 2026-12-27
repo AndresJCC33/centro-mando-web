@@ -1538,6 +1538,41 @@
     1.87
    ],
    "tot": null
-  }
+  },
+  "final": [
+   4,
+   6
+  ],
+  "estado_final": "Final"
+ },
+ "869875": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T20:00:00Z",
+  "local": "Caribes de Anzoategui",
+  "visita": "Bravos de Margarita"
+ },
+ "870018": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T20:05:00Z",
+  "local": "Caribes de Anzoategui",
+  "visita": "Bravos de Margarita"
+ },
+ "869876": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T21:30:00Z",
+  "local": "Navegantes del Magallanes",
+  "visita": "Tigres de Aragua"
+ },
+ "869878": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T21:30:00Z",
+  "local": "Aguilas del Zulia",
+  "visita": "Leones del Caracas"
+ },
+ "869880": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T21:30:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Tiburones de La Guaira"
  }
 }
