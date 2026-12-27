@@ -2866,7 +2866,14 @@
     ALI = { juegos: f.ali ? { [g.id]: f.ali } : {} };
     try { return fn(); } finally { [MK, DKS, DIN, JG, TAB, CL, DSC, EXX, PR, LA, ALI] = antes; }
   };
-  const finalDe = (id) => (AH && AH.juegos ? AH.juegos.find((x) => x.id === id && x.res) : null) || null;
+  // El resultado de un juego, UNO SOLO para toda la página (27-dic, Andrés: «¿cuántas veces te tengo que decir?»: en «Ayer» seguían como
+  // empezados juegos que en «Hoy» ya decían Final). Primero el historial; si no está o ese juego no se califica, el marcador oficial.
+  const finalDe = (id) => (AH && AH.juegos ? AH.juegos.find((x) => x.id === id && x.res) : null) || finalMarcador(id);
+  const finalMarcador = (id) => {
+    const r = refVivo(id); let x = VIVO[id];
+    if (r && !(x && x.fin)) { const m = MV && MV.juegos ? MV.juegos[`${r.ruta}/${r.ev}`] : null; if (m) try { x = deMarcador(r, m.j); } catch (e) { x = null; } }
+    return x && x.estado === 'post' && !x.susp ? { id, res: [x.l, x.v], prorroga: !!x.pro } : null;
+  };
   // ¿se dio? true / false / null (push, prórroga de fútbol o sin marcador)
   const seDio = (meta, rh) => {
     if (!meta || !rh) return null;
@@ -2944,7 +2951,7 @@
     d.open = LIGA_AB.has(k) ? LIGA_AB.get(k) : !plegar;
     if (d.open) d.llenar();
     cab.addEventListener('click', () => { LIGA_AB.set(k, !d.open); });
-    d.addEventListener('toggle', () => { if (d.open) d.llenar(); });
+    d.addEventListener('toggle', () => { if (d.open) { d.llenar(); pintarVivos(); } });
     return d;
   };
   const PLEGAR = 10;   // con más juegos que estos y más de una liga, las ligas salen cerradas
@@ -2974,6 +2981,7 @@
     }
     const FD = new Map(fs.map((f) => [f.g.id, f])), gs = porLiga(fs.map((f) => f.g));
     for (const [liga, xs] of gs) caja.append(grupoLiga(liga, xs, (g) => filaJuego(g, FD.get(g.id)), gs.length > 1 && fs.length > PLEGAR, dia));
+    pintarVivos();   // los que siguen en juego pasada la medianoche llevan su marcador
   };
   const pintarAnalisis = () => {
     const caja = $('#an-juegos');
@@ -5291,7 +5299,7 @@
     if (!g || !refVivo(g.id) || finalAH(g)) return false;
     const t = Date.now() - new Date(g.inicio), v = VIVO[g.id];
     if (g.sin_hora && !(v && v.estado !== 'pre')) return false;   // sin hora conocida, manda el marcador
-    return t > 0 && t < 6 * 3600e3 && !(v && v.fin && Date.now() - v.finT > 30 * 60e3);
+    return t > 0 && t < (v && v.estado === 'in' && Date.now() - v.t < 40 * 60e3 ? 9 : 6) * 3600e3 && !(v && v.fin && Date.now() - v.finT > 30 * 60e3);
   };
   const terminoG = (g) => !!g && !(g.sin_hora && !(VIVO[g.id] || {}).fin) && !!refVivo(g.id) && !enCurso(g) && (finalAH(g) || !!(VIVO[g.id] || {}).fin || Date.now() - new Date(g.inicio) > 6 * 3600e3);
   const juegosEnCurso = () => (JA && JA.juegos ? JA.juegos : []).filter(enCurso).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
@@ -5358,7 +5366,7 @@
       const [corto, largo] = relojVivo(s, r);
       const q = c.situation || {}, bal = q.possession ? (String(L.id) === String(q.possession) ? 'l' : String(V.id) === String(q.possession) ? 'v' : '') : '';
       return { estado: s.type.state, susp: s.type.state === 'post' && !s.type.completed, l: +L.score || 0, v: +V.score || 0, corto, largo, bal, down: q.down > 0 ? [q.down, q.distance] : null, roja: !!q.isRedZone, frac: fracJugada(s, r), gol: /goal/i.test(q.shortDownDistanceText || ''), wp: wpDe(q, r, s),
-        ls: Array.from({ length: n }, (_, i) => [L, V].map((x) => ((x.linescores || [])[i] || {}).value)), idL: String(L.id) };
+        ls: Array.from({ length: n }, (_, i) => [L, V].map((x) => ((x.linescores || [])[i] || {}).value)), idL: String(L.id), pro: /^soccer/.test(r.ruta) && /AET|PEN/.test((s.type || {}).name || '') };
   };
   let MV = null, mvT = 0, mvP = Promise.resolve();    // datos/marcadores.json
   const anotarVivo = (id, x, t) => {
@@ -5448,7 +5456,11 @@
   const deHistorial = (id) => { const f = finalDe(id); return f ? { l: f.res[0], v: f.res[1], estado: 'post', fin: true, corto: 'Final' } : null; };
   const ponVivo = (raiz) => {
     const x = VIVO[raiz.dataset.id || raiz.dataset.viv] || deHistorial(raiz.dataset.id || raiz.dataset.viv);
-    if (!x || x.estado === 'pre' || raiz.dataset.foto) return;
+    if (!x || x.estado === 'pre') return;
+    if (raiz.dataset.foto) {   // «Ayer»: si ya dice el final no hay nada que poner; si acaba de terminar, el día se vuelve a armar con su «se dio»
+      if (raiz.classList.contains('an-juego') && [...raiz.firstElementChild.querySelectorAll('.an-chip')].some((q) => /^Final/.test(q.textContent))) return;
+      if (x.fin && !x.susp && !document.querySelector('#an-juegos .an-juego[open]')) { clearTimeout(ponVivo.t); ponVivo.t = setTimeout(() => { if (fDia === 'ayer') seguro(pintarAnalisis); }, 300); return; }
+    }
     if (raiz.classList.contains('an-juego')) {
       const s = raiz.firstElementChild, eqs = s.querySelectorAll('.an-equipos > span');
       raiz.classList.toggle('envivo', !x.fin);
@@ -5861,7 +5873,7 @@ const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
   const arrancarVivo = () => {
     const enlaces = (n) => (VE ? Promise.resolve(VE) : leerJSON('datos/vivo_enlaces.json')).then((d) => {
       VE = d; tocVivo(true);
-      traerRespaldo().then(() => { if ((JA && JA.juegos ? JA.juegos : []).filter((g) => yaEmpezoG(g) && !finalAH(g) && usarRespaldo(g.id)).length) { tocVivo(true); pintarVivos(); } });   // lo último publicado sale de una vez y el de ahora lo reemplaza
+      traerRespaldo().then(() => { if ((JA && JA.juegos ? JA.juegos : []).filter((g) => yaEmpezoG(g) && !finalAH(g) && usarRespaldo(g.id)).length) { tocVivo(true); pintarVivos(); } if (fDia === 'ayer') seguro(pintarAnalisis); });   // lo último publicado sale de una vez y el de ahora lo reemplaza
     }).catch(() => { if (n < 5) setTimeout(enlaces, 4000, n + 1); });
     enlaces(0);
     leerJSON('datos/tb_jugadores.json').then((d) => { TJ = d; for (const id of Object.keys(VG)) repintarViv(id); }).catch(() => {});

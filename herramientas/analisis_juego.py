@@ -1909,6 +1909,16 @@ def _lvbp_final(local, visita, dia, n=0):
     return xs[n][1] if n < len(xs) else None
 
 
+def _sigue(i, ini, ahora):
+    """27-dic: Águilas–Leones pasó de las 4 h y a medianoche salió de «En vivo» con el juego andando."""
+    try:
+        import marcadores
+        return marcadores.sigue(i, ini.timestamp(), ahora.timestamp())
+    except Exception as e:  # noqa: BLE001
+        print("sigue en juego:", type(e).__name__, e)
+        return False
+
+
 def _es_segundo(i):
     """El segundo de un doble juego lleva «|2» después de la fecha en su id."""
     return str(i or "").split("|")[4:5] == ["2"]
@@ -2308,7 +2318,7 @@ def correr():
     for g in previo:
         # 21-dic (Andrés): pasada la medianoche también se conservan los de ayer que empezaron hace menos de 8 h (en juego)
         ini = datetime.fromisoformat(g["inicio"]) if len(g["inicio"]) > 10 else None
-        if g["id"] not in ids and ini and ini <= ahora and (g["inicio"][:10] in dias or ahora - ini <= DURA_JUEGO.get(g["id"].split("|")[0], timedelta(hours=3.5))):
+        if g["id"] not in ids and ini and ini <= ahora and (g["inicio"][:10] in dias or ahora - ini <= DURA_JUEGO.get(g["id"].split("|")[0], timedelta(hours=3.5)) or _sigue(g["id"], ini, ahora)):
             g["en_juego"] = True
             juegos.append(g)
             ids.add(g["id"])

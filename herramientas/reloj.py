@@ -444,6 +444,25 @@ def lecturas(f):
     return filas + [("Por el dinero", acorta(x["apuesta"], g), x) for x in (f.get("din") or {}).get("si") or []]
 
 
+def con_finales(HI):
+    """El historial y, para los juegos que aún no están (o no se califican, como la LVBP sin abridores), el marcador oficial. 27-dic: el
+    resultado sale de un solo sitio en todas las pantallas; en «Ayer» quedaban sin final juegos que ya lo tenían en «En vivo»."""
+    try:
+        import marcadores as M
+        marc, enl = leer("marcadores").get("juegos") or {}, leer("vivo_enlaces").get("juegos") or {}
+        ya, mas = {x["id"] for x in HI.get("juegos") or [] if x.get("res")}, []
+        for i, e in enl.items():
+            m = marc.get(e.lstrip("!"))
+            r = M.resultado(e.lstrip("!"), m["j"]) if m and i not in ya else None
+            if r:
+                mas.append({"id": i, "res": [r[1], r[0]] if e[0] == "!" else [r[0], r[1]], "prorroga": r[2]})
+        fuera = {x["id"] for x in mas}
+        return dict(HI, juegos=[x for x in HI.get("juegos") or [] if x["id"] not in fuera] + mas)
+    except Exception as ex:  # noqa: BLE001  sin marcadores, queda el historial
+        print("finales:", type(ex).__name__, ex)
+        return HI
+
+
 def ayer(FO, HI, PD, dia_, LG, COL, FI):
     """(html, juegos por deporte) de lo que decía el Centro y cómo quedó."""
     H = {x["id"]: x for x in HI.get("juegos") or [] if x.get("res")}
@@ -745,6 +764,7 @@ def correr(ahora=None):
     ay, hoy, man, fin = (str(d0 + timedelta(days=n)) for n in (-1, 0, 1, 7))
     D = {n: leer(n) for n in dias.FUENTES}
     PD, LG, COL, HI, EN = (leer(n) for n in ("pick_dale", "logos", "colores", "analisis_historial", "espn_enlaces"))
+    HI = con_finales(HI)
     FO, FH, EV = leer("dias/" + ay), leer("dias/" + hoy), eventos(EN)
     H = {x["id"]: x for x in HI.get("juegos") or [] if x.get("res")}
     fs = []

@@ -60,6 +60,32 @@ def termino(k, j):
     return j["competitions"][0]["status"]["type"].get("completed", True)
 
 
+def resultado(k, j):
+    """(local, visita, prórroga de fútbol) de un juego terminado de verdad, o None."""
+    if not termino(k, j):
+        return None
+    if k.startswith("mlb/"):
+        t = j["dates"][0]["games"][0]["teams"]
+        r = (t["home"].get("score"), t["away"].get("score"), False)
+    else:
+        c = j["competitions"][0]
+        q = {x["homeAway"]: int(float(x["score"])) for x in c["competitors"]}
+        r = (q["home"], q["away"], k.startswith("soccer/") and bool(re.search("AET|PEN", c["status"]["type"].get("name") or "")))
+    return None if None in r else r
+
+
+def sigue(i, desde, ahora):
+    """¿Este juego sigue en curso según el marcador guardado? (hasta 8 h: la LVBP y las prórrogas pasan de la hora prevista)"""
+    if ahora - desde > 8 * 3600:
+        return False
+    try:
+        k = json.load(open(os.path.join(R.DATOS, "vivo_enlaces.json"), encoding="utf-8"))["juegos"].get(i, "").lstrip("!")
+        m = json.load(open(ARCHIVO, encoding="utf-8"))["juegos"].get(k)
+        return bool(m) and not termino(k, m["j"])
+    except (OSError, ValueError, KeyError):
+        return False
+
+
 def actualizar(antes, inicios, ahora, abrir=bajar):
     """antes: lo publicado; inicios: {enlace: hora de inicio en segundos}. Un final no se vuelve a pedir; si falla, queda lo que había."""
     out = {k: v for k, v in antes.items() if k in inicios and ahora - inicios[k] < 50 * 3600}
