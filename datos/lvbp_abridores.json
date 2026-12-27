@@ -2071,7 +2071,7 @@
  },
  "870018": {
   "fecha": "2026-12-27",
-  "inicio": "2026-12-27T23:20:00Z",
+  "inicio": "2026-12-27T22:30:00Z",
   "local": "Caribes de Anzoategui",
   "visita": "Bravos de Margarita",
   "tb_ultima": {
@@ -2164,6 +2164,21 @@
   "sp_visita": "Alfonso Hernández",
   "visto": "2026-12-27T18:51",
   "estado": "Warmup",
-  "tb_al_ver": null
+  "tb_al_ver": null,
+  "tb_cierre": {
+   "t": "2026-12-27T18:21-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 9.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  }
  }
 }
