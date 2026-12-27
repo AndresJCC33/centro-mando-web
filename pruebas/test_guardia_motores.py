@@ -14,11 +14,25 @@ class Motores(unittest.TestCase):
         self.assertEqual(q(2026, 12, 27, 5), [])
         self.assertEqual(q(2026, 12, 27, 9), [("correr_todo.yml", 6)])
         self.assertEqual(q(2026, 12, 27, 17, 30), [("correr_todo.yml", 6)])
-        self.assertEqual(q(2026, 12, 27, 21), [("correr_todo.yml", 17)])
+        self.assertEqual(q(2026, 12, 27, 21), [("correr_todo.yml", 6)])
         self.assertEqual(q(2027, 1, 2, 7), [("correr_todo.yml", 6)])
-        self.assertEqual(q(2027, 1, 2, 13), [("correr_todo.yml", 10)])
-        self.assertEqual(q(2027, 1, 2, 21), [("correr_todo.yml", 18), ("hub.yml", 19)])
-        self.assertEqual(q(2027, 1, 2, 23), [("hub.yml", 19)])
+        self.assertEqual(q(2027, 1, 2, 13), [("correr_todo.yml", 12)])
+        self.assertEqual(q(2027, 1, 2, 19), [("correr_todo.yml", 17)])
+        self.assertEqual(q(2027, 1, 2, 23), [("correr_todo.yml", 20), ("hub.yml", 19)])
+
+    def test_baja_nba(self):
+        t = lambda s: datetime.fromisoformat(s)  # noqa: E731
+        c = {"t": "2026-12-26T17:15-04:00", "juego": "NBA|Utah Jazz|Indiana Pacers|2026-12-26T23:00Z", "nombre": "M", "de": "Duda", "a": "Fuera"}
+        ah = t("2026-12-26T21:20:00+00:00")       # 5:20 pm, el juego es a las 7
+        f = lambda c, u, a=ah: bool(G.baja_que_pide_motor([c], t(u), a))  # noqa: E731
+        self.assertTrue(f(c, "2026-12-26T16:00:00+00:00"))
+        self.assertFalse(f(c, "2026-12-26T21:16:00+00:00"))                       # ya corrió con eso
+        self.assertFalse(f(c, "2026-12-26T21:10:00+00:00"))                       # se junta con lo que venga
+        self.assertTrue(f(c, "2026-12-26T21:10:00+00:00", t("2026-12-26T21:31:00+00:00")))
+        self.assertFalse(f(c, "2026-12-26T16:00:00+00:00", t("2026-12-26T22:55:00+00:00")))   # ya casi empieza
+        self.assertFalse(f(dict(c, de="Probable", a="Disponible"), "2026-12-26T16:00:00+00:00"))
+        self.assertFalse(f(dict(c, juego=c["juego"].replace("NBA", "NHL", 1)), "2026-12-26T16:00:00+00:00"))
+        self.assertFalse(f(dict(c, juego=c["juego"].replace("26T23", "28T01")), "2026-12-26T16:00:00+00:00"))
 
     def test_cancelada_no_cuenta(self):
         r = lambda c, k, s="completed": {"created_at": c, "conclusion": k, "status": s}  # noqa: E731

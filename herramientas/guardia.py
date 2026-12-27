@@ -95,6 +95,7 @@ def _ultimo(wf, repo, token):
     return activo, max((datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs if r.get("conclusion") != "cancelled"), default=None)
 
 
+MINUTOS_TOPE_BAJAS = 1960
 MINUTOS_TOPE = 1925      # de 2.000: lo que queda por encima es para la LVBP, que sin su motor no da picks
 
 
@@ -132,7 +133,7 @@ def revisar_privado(ahora=None):
     try:
         activo, ult = _ultimo("cartelera_auto.yml", PRIV, TOKEN_PRIV)
         corte = None
-        if 17 * 60 + 30 <= hm:
+        if 17 * 60 + 30 <= hm and cc.year >= 2027:     # hasta el 1-ene los minutos que quedan son para abridores y bajas
             corte = cc.replace(hour=17, minute=0, second=0, microsecond=0)
         elif 6 * 60 + 25 <= hm:
             corte = cc.replace(hour=6, minute=0, second=0, microsecond=0)
@@ -152,12 +153,60 @@ def revisar_privado(ahora=None):
             print("privado", wf, type(e).__name__, e, flush=True)
 
 
+def _raw(ruta):
+    req = urllib.request.Request(f"https://raw.githubusercontent.com/{REPO}/main/datos/{ruta}?{int(time.time())}", headers={"User-Agent": "guardia"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def baja_que_pide_motor(cambios, ult, ahora):
+    """26-dic (Andrés: «alguna lesión o baja en NBA, se corra el motor»). El último cambio del reporte oficial, de un jugador clave de un
+    juego de hoy que no ha empezado, posterior a la última corrida; o None. Se juntan los de 20 min, salvo que falte menos de una hora.
+    El reporte tarda unos minutos en publicarse: por eso los 6 de margen."""
+    t = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))  # noqa: E731
+    hoy, xs = (ahora - timedelta(hours=4)).date(), []
+    for c in cambios:
+        p = c["juego"].split("|")
+        ini = t(p[3])
+        if p[0] != "NBA" or (ini - timedelta(hours=4)).date() != hoy or ini - ahora < timedelta(minutes=10) or (c.get("de"), c.get("a")) == ("Probable", "Disponible"):
+            continue
+        if ult and t(c["t"]) + timedelta(minutes=6) <= ult or ult and ahora - ult < timedelta(minutes=20) and ini - ahora > timedelta(minutes=60):
+            continue
+        xs.append(c)
+    return max(xs, key=lambda c: t(c["t"])) if xs else None
+
+
+def revisar_bajas(ahora=None):
+    """Lanza el motor NBA cuando cambia el reporte y, en cuanto termina cualquier corrida de motores, trae sus números a la página."""
+    if not TOKEN_PRIV:
+        return
+    ahora = ahora or datetime.now(timezone.utc)
+    try:
+        a1, u1 = _ultimo("nba_bajas.yml", PRIV, TOKEN_PRIV)
+        a2, u2 = _ultimo("correr_todo.yml", PRIV, TOKEN_PRIV)
+        ult = max([u for u in (u1, u2) if u], default=None)
+        if not (a1 or a2):
+            c = baja_que_pide_motor(_raw("reportes.json").get("cambios") or [], ult, ahora)
+            if c and minutos_privado(ahora) < MINUTOS_TOPE_BAJAS:
+                api("actions/workflows/nba_bajas.yml/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"}}, PRIV, TOKEN_PRIV)
+                print(f"{ahora:%H:%M} UTC · NBA: {c['nombre']} {c['de']} → {c['a']}: motor lanzado", flush=True)
+        fin = max((datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00")) for wf in ("nba_bajas.yml", "correr_todo.yml")
+                   for r in api(f"actions/workflows/{wf}/runs?per_page=3", repo=PRIV, token=TOKEN_PRIV).get("workflow_runs", [])
+                   if r["status"] == "completed" and r.get("conclusion") == "success"), default=None)
+        act, ua = _ultimo("actualizar.yml", REPO, TOKEN)
+        if fin and not act and ua and ua < fin:
+            api("actions/workflows/actualizar.yml/dispatches", {"ref": "main"})
+            print(f"{ahora:%H:%M} UTC · motores terminaron {fin:%H:%M}: se traen a la página", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("bajas NBA:", type(e).__name__, e, flush=True)
+
+
 def tocan_motores(cc):
     """Qué flujo privado tiene que haber corrido ya, y desde qué hora (cc: hora de Caracas)."""
     a = lambda h, m=0: cc.replace(hour=h, minute=m, second=0, microsecond=0)  # noqa: E731
-    out = [("correr_todo.yml", a(17))] if cc >= a(18) else [("correr_todo.yml", a(6))] if cc >= a(6, 50) else []
-    if cc.year >= 2027:      # con los minutos renovados (1-ene): cada 3 h de 6:50 am a 10 pm, unos 1.750 de los 2.000 al mes
-        out = [("correr_todo.yml", max(a(6), cc - timedelta(hours=3)))] if a(6, 50) <= cc < a(22) else []
+    out = [("correr_todo.yml", a(6))] if cc >= a(6, 50) else []
+    if cc.year >= 2027:      # con los minutos renovados (1-ene): cuatro corridas completas al día; lo demás, cuando pasa algo (abridores, bajas)
+        out = next(([("correr_todo.yml", c)] for d, c in ((a(21), a(20, 30)), (a(18), a(17)), (a(12, 30), a(12)), (a(6, 50), a(6))) if cc >= d), [])
         if cc >= a(19, 40):
             out.append(("hub.yml", a(19)))
     return out
@@ -166,6 +215,7 @@ def tocan_motores(cc):
 def main():
     if sys.argv[1:] == ["privado"]:   # prueba: solo mira el repo privado (no lanza nada si todo está al día)
         revisar_privado()
+        revisar_bajas()
         print("token del repo privado:", "sí" if TOKEN_PRIV else "NO ESTÁ", flush=True)
         return
     if sys.argv[1:] == ["una"]:
@@ -176,6 +226,7 @@ def main():
         revisar()
         revisar_precios()
         revisar_privado()
+        revisar_bajas()
         time.sleep(CADA_MIN * 60)
     try:
         api("actions/workflows/guardia.yml/dispatches", {"ref": "main"})   # relevo: la guardia sigue sin depender del cron
