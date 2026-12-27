@@ -5349,6 +5349,23 @@
     // a ratos ESPN sigue diciendo «suspendido» de un juego que ya se reanudó (26-dic): manda el resumen del juego
     return x.susp && r.ruta !== 'mlb' ? pedirEspn(`${r.ruta}/summary?event=${r.ev}`, 15000).then((q) => deMarcador(r, q.header)).catch(() => x) : x;
   });
+  // por dónde va el juego (periodo × 1000 + minutos del periodo): ESPN contesta a ratos con lo de hace 45 minutos (27-dic: Arezzo pasó del
+  // 50' y 1-1 al 38' y 0-0). Un marcador no retrocede: decide el resumen del juego y, si tampoco avanza, se queda el que había (hasta 15 min)
+  const avance = (s) => {
+    const t = s.type || {}, c = String(s.displayClock || ''), nom = t.name || '', n = (s.period || (nom === 'STATUS_SECOND_HALF' ? 2 : 1)) * 1000;
+    if (t.state !== 'in') return t.state === 'post' ? 1e6 : -1;
+    if (/HALFTIME|END/.test(nom)) return n + 200;
+    if (!c || c.includes("'")) return n + (c.match(/\d+/g) || []).slice(0, 2).reduce((a, b) => a + +b, 0);
+    const m = c.match(/(\d+):(\d+)/);
+    return n + 60 - (m ? +m[1] + m[2] / 60 : (parseFloat(c) || 0) / 60);
+  };
+  const atras = (a, x) => !!a && a.estado === 'in' && a.av != null && x.av < a.av - 3;
+  const sinAtras = (id, r, x) => {
+    const a = VIVO[id];
+    if (!atras(a, x)) return x;
+    return pedirEspn(`${r.ruta}/summary?event=${r.ev}`, 15000).then((q) => deMarcador(r, q.header)).catch(() => x)
+      .then((y) => { if (atras(a, y) && Date.now() - a.t < 15 * 60e3) throw new Error('respuesta vieja'); return y; });
+  };
   const deMarcador = (r, j) => {
     if (r.ruta === 'mlb') {
       const g = j.dates[0].games[0], q = g.linescore || {}, e = /^(Warmup|Pre-Game|Delayed Start)/.test(g.status.detailedState || '') ? 'Preview' : g.status.abstractGameState, t = q.teams || {};
@@ -5366,7 +5383,7 @@
       const [corto, largo] = relojVivo(s, r);
       const q = c.situation || {}, bal = q.possession ? (String(L.id) === String(q.possession) ? 'l' : String(V.id) === String(q.possession) ? 'v' : '') : '';
       return { estado: s.type.state, susp: s.type.state === 'post' && !s.type.completed, l: +L.score || 0, v: +V.score || 0, corto, largo, bal, down: q.down > 0 ? [q.down, q.distance] : null, roja: !!q.isRedZone, frac: fracJugada(s, r), gol: /goal/i.test(q.shortDownDistanceText || ''), wp: wpDe(q, r, s),
-        ls: Array.from({ length: n }, (_, i) => [L, V].map((x) => ((x.linescores || [])[i] || {}).value)), idL: String(L.id), pro: /^soccer/.test(r.ruta) && /AET|PEN/.test((s.type || {}).name || '') };
+        ls: Array.from({ length: n }, (_, i) => [L, V].map((x) => ((x.linescores || [])[i] || {}).value)), idL: String(L.id), av: avance(s), pro: /^soccer/.test(r.ruta) && /AET|PEN/.test((s.type || {}).name || '') };
   };
   let MV = null, mvT = 0, mvP = Promise.resolve();    // datos/marcadores.json
   const anotarVivo = (id, x, t) => {
@@ -5379,7 +5396,7 @@
     const r = refVivo(id), m = r && MV && MV.juegos ? MV.juegos[`${r.ruta}/${r.ev}`] : null, v = VIVO[id];
     if (!m || (v && v.t >= m.t * 1000)) return false;
     let x; try { x = deMarcador(r, m.j); } catch (e) { return false; }
-    if (x.estado === 'pre' || (x.estado === 'in' && Date.now() - m.t * 1000 > 40 * 60e3)) return false;
+    if (x.estado === 'pre' || atras(v, x) || (x.estado === 'in' && Date.now() - m.t * 1000 > 40 * 60e3)) return false;
     if (x.estado === 'in') { const h = hhmm(new Date(m.t * 1000).toISOString()); x.resp = h; }   // la hora se dice solo dentro del juego
     anotarVivo(id, x, m.t * 1000);
     return true;
@@ -5829,7 +5846,7 @@ const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
       const id = g.id, r = refVivo(id);
       if (VPIDE.has(id)) continue;   // la anterior sigue en camino; se corta sola a los 8 s
       VPIDE.add(id);
-      (r.ruta !== 'mlb' && porLiga[r.ruta] > 1 ? leerEnLista(r, g.inicio) : leerMarcador(r)).then((x) => { VMAL[id] = 0; anotarVivo(id, x); }).catch(() => {
+      (r.ruta !== 'mlb' && porLiga[r.ruta] > 1 ? leerEnLista(r, g.inicio) : leerMarcador(r)).then((x) => sinAtras(id, r, x)).then((x) => { VMAL[id] = 0; anotarVivo(id, x); }).catch(() => {
         VMAL[id] = (VMAL[id] || 0) + 1; if (VDET[id]) VDET[id].mal = VMAL[id];
         return traerRespaldo().then(() => usarRespaldo(id));
       }).then(() => { VPIDE.delete(id); pintarVivos(); });

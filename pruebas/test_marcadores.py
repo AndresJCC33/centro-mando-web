@@ -22,6 +22,19 @@ class Marcadores(unittest.TestCase):
         b, _, _ = M.actualizar(a, {K: 0}, 2 * H, lambda u: espn("post", 2))
         self.assertEqual(M.actualizar(b, {K: 0}, 3 * H, lambda u: self.fail("un final no se vuelve a pedir"))[0], b)
 
+    def test_no_retrocede(self):   # 27-dic: ESPN contestó con lo de hace 45 min
+        def e(p, c, l, nom="STATUS_IN_PROGRESS"):
+            x = espn("in", l, 1); x["competitions"][0]["status"].update(period=p, displayClock=c); x["competitions"][0]["status"]["type"]["name"] = nom
+            return x
+        a = {K: {"t": H, "j": M.minimo(K, e(2, "50'", 1))}}
+        va = lambda f, t=H + 900: M.actualizar(a, {K: 0}, t, f)[0][K]  # noqa: E731
+        self.assertEqual(va(lambda u: e(1, "38'", 0)), a[K])                                                         # las dos viejas: queda lo que había
+        self.assertEqual(M.avance(va(lambda u: {"header": e(2, "66'", 2)} if "summary" in u else e(1, "38'", 0))["j"]), 2066)
+        self.assertEqual(M.avance(va(lambda u: e(2, "49'", 1))["j"]), 2049)                                           # un minuto menos es una corrección
+        self.assertEqual(M.avance(va(lambda u: e(1, "38'", 0), H + 1500)["j"]), 1038)                                 # pasados 20 min se acepta
+        v = [M.avance(e(*x)) for x in ((1, "12:00", 0), (1, "3:31", 0), (1, "0:00", 0, "STATUS_END_PERIOD"), (2, "11:59", 0), (4, "7.5", 0))]
+        self.assertEqual(v, sorted(v))
+
     def test_un_suspendido_puede_seguir(self):
         s = espn("post")
         s["competitions"][0]["status"]["type"]["completed"] = False

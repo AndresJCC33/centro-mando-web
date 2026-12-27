@@ -63,6 +63,27 @@ def termino(k, j):
     return j["competitions"][0]["status"]["type"].get("completed", True)
 
 
+def avance(j):
+    """Por dónde va un juego de ESPN: periodo × 1000 + minutos jugados del periodo. Para saber si una respuesta es vieja."""
+    s = j["competitions"][0]["status"]
+    t, c = s["type"], str(s.get("displayClock") or "")
+    if t.get("state") != "in":
+        return 1e6 if t.get("state") == "post" else -1
+    nom = t.get("name") or ""
+    n = (s.get("period") or (2 if nom == "STATUS_SECOND_HALF" else 1)) * 1000
+    if re.search("HALFTIME|END", nom):
+        return n + 200
+    if "'" in c or not c:
+        return n + sum(int(x) for x in re.findall(r"\d+", c)[:2])
+    m = re.match(r"(\d+):(\d+)", c)
+    return n + 60 - (int(m[1]) + int(m[2]) / 60 if m else float(re.sub(r"[^\d.]", "", c) or 0) / 60)
+
+
+def atras(k, a, j):
+    """27-dic: ESPN contesta a ratos con lo de hace 45 min (Arezzo–Vicenza: del 50' y 1-1 al 38' y 0-0; 15 de 657 lecturas)."""
+    return not k.startswith("mlb/") and fase(k, a) == "in" and avance(j) < avance(a) - 3
+
+
 def resultado(k, j):
     """(local, visita, prórroga de fútbol) de un juego terminado de verdad, o None."""
     if not termino(k, j):
@@ -105,13 +126,22 @@ def actualizar(antes, inicios, ahora, abrir=bajar):
                 j = minimo(k, abrir("{}{}/summary?event={}".format(ESPN, *k.rsplit("/", 1)))["header"])
             except Exception as e:  # noqa: BLE001
                 print("sin confirmar", k, type(e).__name__)
+        a = antes.get(k)
+        if a and atras(k, a["j"], j):      # un marcador no retrocede: decide el resumen; si tampoco avanza, queda lo que había (hasta 20 min)
+            try:
+                j = minimo(k, abrir("{}{}/summary?event={}".format(ESPN, *k.rsplit("/", 1)))["header"])
+            except Exception as e:  # noqa: BLE001
+                print("viejo sin confirmar", k, type(e).__name__)
+            if atras(k, a["j"], j) and ahora - a["t"] < 20 * 60:
+                print("respuesta vieja de ESPN, se deja la anterior:", k)
+                return k, None
         return k, j
     mal = 0
     with ThreadPoolExecutor(8) as ex:
         for k, j in ex.map(uno, pedir):
             if isinstance(j, Exception):
                 mal += 1
-            elif fase(k, j) != "pre":
+            elif j and fase(k, j) != "pre":
                 out[k] = {"t": int(ahora), "j": j}
     return out, len(pedir), mal
 
