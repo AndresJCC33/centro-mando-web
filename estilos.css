@@ -1721,3 +1721,14 @@ body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1
 .mer-foto { display: contents; }
 .viv-j.resp .viv-h b { background: #2c3039; }   /* marcador atrasado: sin rojo hasta que vuelva a llegar en directo */
 .ia { margin: 0.7rem 0; } .ia .nota { margin: 0.3rem 0 0; font-size: 0.75rem; } .ia-b { min-height: 2.25rem; padding: 0.3rem 0.85rem 0.3rem 0.65rem; } .ia-b svg { stroke: #ff6b2c; } .ia-b:focus-visible { outline: 2px solid #ff6b2c; outline-offset: 2px; }
+
+/* 27-dic: punto de estado junto a «Actualizado» y su hoja */
+#salud { display: inline-flex; align-items: center; gap: 0.4rem; margin: -0.7rem -0.5rem; padding: 0.7rem 0.5rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#salud > i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #6b7280; } #salud[data-e="ok"] > i { background: #34d399; } #salud[data-e="mal"] > i { background: #fbbf24; }
+#salud:focus-visible { outline: 2px solid var(--naranja, #ff6b2c); outline-offset: -4px; border-radius: 0.6rem; }
+#salud-d { width: min(27rem, 100%); max-width: none; max-height: 86dvh; margin: auto auto 0; padding: 0; border: 1px solid #2a2f3a; border-bottom: 0; border-radius: 1.1rem 1.1rem 0 0; background: #12151b; color: #f4f5f7; overflow: auto; }
+#salud-d::backdrop { background: rgba(0, 0, 0, 0.65); } @media (min-width: 40rem) { #salud-d { margin: auto; border: 1px solid #2a2f3a; border-radius: 1.1rem; } }
+.sal { padding: 1.1rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom)); } .sal-cab { display: flex; justify-content: space-between; align-items: center; } .sal h2 { margin: 0; font-size: 1.35rem; }
+.sal-x { padding: 0.6rem 0 0.6rem 1rem; border: 0; background: none; color: #ff6b2c; font: inherit; font-weight: 700; cursor: pointer; } .sal .nota { margin: 0.1rem 0 0.6rem; }
+.sal-l { list-style: none; margin: 0; padding: 0; } .sal-l li { display: flex; gap: 0.75rem; padding: 0.6rem 0; border-top: 1px solid #232833; } .sal-l b, .sal-l small { display: block; } .sal-l small { margin-top: 0.1rem; color: #a3a9b4; font-size: 0.85rem; line-height: 1.35; }
+.sal-l i { flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: rgba(52, 211, 153, 0.16); color: #34d399; font: 800 0.8rem/1.35rem var(--f); text-align: center; } .sal-l li:not([data-e="ok"]) i { background: rgba(251, 191, 36, 0.18); color: #fbbf24; } .sal-l li:not([data-e="ok"]) small { color: #fcd98a; }

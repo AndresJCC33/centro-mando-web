@@ -1,0 +1,26 @@
+name: Revisor (¿lo publicado es verdad?)
+# 27-dic: compara lo publicado con la fuente oficial, repara y deja el estado en la rama «estado». Lo lanza la guardia cada ~12 min.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+permissions:
+  contents: write
+  actions: write
+  checks: read
+concurrency:
+  group: revisor
+  cancel-in-progress: false
+jobs:
+  revisor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python herramientas/revisor.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MOTORES_TOKEN: ${{ secrets.MOTORES_TOKEN }}

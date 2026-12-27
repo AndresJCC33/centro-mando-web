@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Centro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="estilos.css?v=20261227d">
+<link rel="stylesheet" href="estilos.css?v=20261227e">
 </head>
 <body data-dep="Todos" data-tab="picks">
 <script>document.body.dataset.tab = ({ analisis: 1, posiciones: 1, historial: 1, mas: 1 })[location.hash.slice(1)] ? location.hash.slice(1) : 'picks';</script>
@@ -23,7 +23,7 @@
   <div class="cancha-fondo" aria-hidden="true"></div>
   <div class="cancha-logos" id="cancha-logos" aria-hidden="true"></div>
   <div class="ancho cancha-contenido">
-    <p class="marca">Centro de Mando<span id="act"></span></p>
+    <p class="marca">Centro de Mando<button type="button" id="salud" aria-haspopup="dialog"><i aria-hidden="true"></i><span id="act"></span></button></p>
     <p class="sec-tit" id="sec-tit"></p>
     <h1 id="titular">Cargando la jornada…</h1>
     <div class="portada" id="portada"></div>
@@ -261,6 +261,6 @@
     <p>Modelos estadísticos, no recomendación de apuesta. Solo mayores de 18 años.</p>
   </div>
 </footer>
-<script src="app.js?v=20261227d"></script>
+<script src="app.js?v=20261227e"></script>
 </body>
 </html>

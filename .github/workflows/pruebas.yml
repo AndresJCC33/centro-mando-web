@@ -1,0 +1,29 @@
+name: Pruebas del código
+# 27-dic: cada falla que aparece deja su prueba en pruebas/. Con cada cambio de código corren todas y, si pasan, se comprueba la página en pantalla.
+on:
+  push:
+    branches: [main]
+    paths: ["herramientas/**", "pruebas/**", "app.js", "estilos.css", "index.html", ".github/workflows/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: pruebas
+  cancel-in-progress: true
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q curl_cffi numpy pandas scipy pyarrow pdfplumber
+      - run: python -W ignore -m unittest discover pruebas
+      - run: node --check app.js
+      - name: Abrir la página ya publicada
+        run: sleep 150; gh workflow run ojo.yml --ref main -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}

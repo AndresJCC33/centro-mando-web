@@ -4761,6 +4761,39 @@
     $('#bajada').textContent = `${jj} juego${jj === 1 ? '' : 's'} por jugar ${dia === h ? 'hoy' : 'mañana'}${dia === h && tot(cm) ? ` · mañana, ${tot(cm)} pick${tot(cm) === 1 ? '' : 's'} más` : ''}`;
   };
 
+  // ---------------------------------------------------------------- ¿Está todo al día? (27-dic, revisor.py)
+  // El revisor compara lo publicado con las ligas cada ~15 min y deja el estado en la rama «estado»; aquí es un punto junto a «Actualizado»
+  let SALUD = null;
+  const pintarSalud = () => {
+    const b = $('#salud'), s = SALUD, viejo = s && Date.now() - Date.parse(s.generado) > 60 * 60e3;
+    if (!b) return;
+    const e = !s ? '' : viejo || !s.ok ? 'mal' : 'ok', t = !s ? 'Sin datos del control' : viejo ? 'El control está parado' : s.ok ? 'Todo al día' : 'Corrigiendo una falla';
+    b.dataset.e = e; b.setAttribute('aria-label', `${$('#act').textContent}. ${t}`);
+    const d = $('#salud-d'); if (!d) return;
+    const caja = el('div', 'sal'), cab = el('div', 'sal-cab'), x = el('button', 'sal-x', 'Cerrar'); x.type = 'button'; x.addEventListener('click', () => d.close());
+    cab.append(el('h2', '', t), x); caja.append(cab);
+    if (s) {
+      caja.append(el('p', 'nota', `Comparado con las ligas a las ${h12(s.generado.slice(11, 16))}`));
+      const ul = el('ul', 'sal-l');
+      for (const p of s.puntos) {
+        const li = el('li'), q = s.fallas.filter((f) => f.k === p.k && (f.firme || p.e !== 'mal'));
+        li.dataset.e = p.e; const w = el('span', '');
+        w.append(el('b', '', p.n)); for (const z of q.length ? q.slice(0, 3).map((f) => f.txt) : [p.t]) w.append(el('small', '', z));
+        li.append(el('i', '', p.e === 'ok' ? '✓' : '!'), w); ul.append(li);
+      }
+      caja.append(ul);
+      const n = (s.hechas || []).length; if (n) caja.append(el('p', 'nota', `${n} falla${n === 1 ? '' : 's'} corregida${n === 1 ? '' : 's'} en 7 días`));
+    }
+    d.replaceChildren(caja);
+  };
+  const traerSalud = () => pedir(`https://raw.githubusercontent.com/AndresJCC33/centro-mando-web/estado/salud.json?t=${Math.floor(Date.now() / 120e3)}`).then((s) => { SALUD = s && s.puntos ? s : null; }).catch(() => {}).then(() => seguro(pintarSalud));
+  const arrancarSalud = () => {
+    const d = el('dialog', ''); d.id = 'salud-d'; document.body.append(d);
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    $('#salud').addEventListener('click', () => { pintarSalud(); d.showModal(); });
+    traerSalud(); setInterval(() => { if (!document.hidden) traerSalud(); }, 5 * 60e3);
+  };
+
   // ---------------------------------------------------------------- Precios (vigilante)
   let PR = null;
   let preTope = 20;
@@ -5901,6 +5934,7 @@ const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
     }).catch(() => {});
   };
   const arrancarVivo = () => {
+    seguro(arrancarSalud);
     const enlaces = (n) => (VE ? Promise.resolve(VE) : leerJSON('datos/vivo_enlaces.json')).then((d) => {
       VE = d; tocVivo(true);
       traerRespaldo().then(() => { if ((JA && JA.juegos ? JA.juegos : []).filter((g) => yaEmpezoG(g) && !finalAH(g) && usarRespaldo(g.id)).length) { tocVivo(true); pintarVivos(); } pedirSinFinal(); if (fDia === 'ayer') seguro(pintarAnalisis); });   // lo último publicado sale de una vez y el de ahora lo reemplaza

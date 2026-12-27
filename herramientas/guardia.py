@@ -30,6 +30,8 @@ FLUJOS = {
     "tb_rapido.yml": (12, 100000),
     "lvbp_abridores.yml": (12, 100000),   # 20-dic: su horario de GitHub corrió solo 3 veces el domingo; perdió 3 de 4 abridores   # 19-dic: TriunfoBet cada 10 min de día (de noche lo cubre su propio horario)
     "centrobet.yml": (20, 45),   # 26-dic: se activa al terminar otros flujos, pero GitHub no avisa si los lanzó la guardia; estuvo 4 h sin revisar
+    "revisor.yml": (12, 40),   # 27-dic: ¿lo publicado es verdad?
+    "ojo.yml": (120, 100000),   # 27-dic: la página abierta con un navegador
     "precios.yml": (175, 360),   # gasta créditos de The Odds API: ~6 corridas de día y a lo más 1-2 de noche
 }
 # 26-dic: de 11 pm a 1:59 am de Caracas todavía hay juegos (NBA y NHL del Pacífico): la foto de antes de empezar, las cuotas y el reloj siguen

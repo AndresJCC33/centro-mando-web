@@ -192,7 +192,7 @@ def traer_senal():
 
 def falta_senal(r, senal, t):
     """26-dic (Andrés: que no se pierdan picks): están los dos abridores, hay cuota, falta más de 10 min para el juego y el motor no ha
-    contestado. «pedir» = pedirlo otra vez (a los 20 min, dos veces como mucho); «avisar» = ya se pidió y sigue sin salir."""
+    contestado. «pedir» = pedirlo otra vez (a los 20 min, dos veces como mucho); «avisar» = ya se pidió y sigue sin salir (lo recoge el revisor)."""
     if not (r.get("sp_local") and r.get("sp_visita") and r.get("visto") and r.get("tb_ultima")) or r.get("sin_motor"):
         return None
     if datetime.fromisoformat(r["inicio"].replace("Z", "+00:00")) - t < timedelta(minutes=10):
@@ -206,7 +206,7 @@ def falta_senal(r, senal, t):
 
 
 def revisar_senal(reg):
-    """Vuelve a pedir la señal que no llegó y, si tampoco sale, avisa al teléfono una sola vez. Devuelve cuántos cambió."""
+    """Vuelve a pedir la señal que no llegó y, si tampoco sale, la deja marcada. Devuelve cuántos cambió."""
     try:
         S = json.load(open(SENAL, encoding="utf-8")).get("juegos") or {}
     except (OSError, ValueError):
@@ -219,10 +219,8 @@ def revisar_senal(reg):
             fechas.add(r["fecha"])
             n += 1
         elif q == "avisar":
-            sys.path.insert(0, AQUI)
-            import avisar
-            r["sin_motor"] = bool(avisar.enviar(f"LVBP: el motor no corrió · {r['local']} 🏠 vs {r['visita']}",
-                                                "Ya hay abridores, pero este juego se queda sin análisis del motor.", prioridad=3, tags=["warning"]))
+            r["sin_motor"] = True   # 27-dic (Andrés: «si algo falla tienes que arreglarlo eres tú»): no se le avisa; lo ve el revisor y lo corrige Claude
+            print("Señal perdida:", pk, r["visita"], "@", r["local"])
             n += 1
     for f_ in sorted(fechas):
         print("Señal que no llegó, se pide otra vez", f_, ":", pedir_senal(f_))

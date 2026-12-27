@@ -1,0 +1,22 @@
+name: Ojo (la página como la ve Andrés)
+# 27-dic: abre la página publicada y el reloj con un navegador y compara lo que sale en pantalla con la liga. Cada 2 h y después de cada cambio.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ojo
+  cancel-in-progress: false
+jobs:
+  ojo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q playwright && playwright install --with-deps --only-shell chromium
+      - run: python herramientas/ojo.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
