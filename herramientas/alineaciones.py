@@ -111,26 +111,26 @@ def formacion(j):
 
 # ---------------------------------------------------------------- dorsal de cada jugador (y en fútbol, goles y asistencias en su liga)
 def plantel(j):
-    """{nombre normalizado: [dorsal, dato]} de un plantel de ESPN (lista o por grupos) o de statsapi."""
+    """{nombre normalizado: [dorsal, dato, número de ficha]} de un plantel de ESPN (lista o por grupos) o de statsapi."""
     out = {}
     for a in (j or {}).get("roster") or []:   # statsapi (LVBP)
-        out[n_(a["person"]["fullName"])] = [str(a.get("jerseyNumber") or ""), ""]
+        out[n_(a["person"]["fullName"])] = [str(a.get("jerseyNumber") or ""), "", str(a["person"].get("id") or "")]
     for x in (j or {}).get("athletes") or []:
         for a in x.get("items") if "items" in x else [x]:
             st = {s["name"]: s.get("value") or 0 for c in ((a.get("statistics") or {}).get("splits") or {}).get("categories") or [] for s in c.get("stats") or []}
             g, s = int(st.get("totalGoals") or 0), int(st.get("goalAssists") or 0)
             d = " · ".join(t for t in (f"{g} G" if g else "", f"{s} A" if s else "") if t) or (f'{int(st["appearances"])} PJ' if st.get("appearances") else "")
-            out[n_(a.get("displayName"))] = [str(a.get("jersey") or ""), d]
+            out[n_(a.get("displayName"))] = [str(a.get("jersey") or ""), d, str(a.get("id") or "")]
     return out
 
 
 def vestir(xs, dor, dat):
-    """Suma dorsal y dato a cada [puesto, nombre, marca, …]."""
+    """[puesto, nombre, marca, dorsal, dato, turno al bate, ficha]: la ficha es con la que la página pide su temporada."""
     out = []
     for x in xs or []:
-        q = dor.get(n_(x[1])) or ["", ""]
+        q = [*(dor.get(n_(x[1])) or []), "", "", ""][:3]
         num = (x[3] if len(x) > 3 else "") or q[0]
-        y = [*x[:3], num, dat.get(n_(x[1])) or q[1], *x[5:6]]
+        y = [*x[:3], num, dat.get(n_(x[1])) or q[1], x[5] if len(x) > 5 else "", q[2]]
         while len(y) > 3 and not y[-1]:
             y.pop()
         out.append(y)
@@ -268,7 +268,7 @@ def correr(ahora=None):
         ks = ([f'lvbp|{x[t]}' for t in ("tl", "tv") if x.get(t)] if g["deporte"] == "LVBP"
               else [f'{ref[g["id"]][1]}|{t}' for t in tid[g["id"]]] if g["id"] in tid else [])
         for k in ks:
-            if (k not in PL or ahora - ini(PL[k]["t"]) > timedelta(hours=20)) and len(faltan) < 250:
+            if (k not in PL or ahora - ini(PL[k]["t"]) > timedelta(hours=20) or len(next(iter(PL[k]["d"].values()), [0] * 3)) < 3) and len(faltan) < 250:
                 r, t = k.split("|")
                 faltan[k] = (f"https://statsapi.mlb.com/api/v1/teams/{t}/roster?rosterType=active&season={ahora.year if ahora.month > 8 else ahora.year - 1}"
                              if r == "lvbp" else f"{ESPN}/{r}/teams/{t}/roster")

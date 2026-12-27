@@ -613,6 +613,11 @@
     const ab = (n) => { const w = n.split(' '); return w.length > 1 ? w[0][0] + ' ' + w.slice(1).join(' ') : n; }, ys = xs.filter(([n]) => ab(clavJ(n)) === ab(c));
     return ys.length === 1 ? ys[0][1] : null;
   };
+  const jf = (nodo, g, k, n, id, pos, num) => {   // un jugador que se puede tocar
+    if (!g || !k || !n) return nodo;
+    nodo.classList.add('jf'); nodo.tabIndex = 0; nodo.setAttribute('role', 'button'); nodo.ficha = { g, k, n, id, pos, num };
+    return nodo;
+  };
   const jugadoresDe = (local, visita) => {
     if (!JG || !JG.juegos) return null;
     return JG.juegos.find((x) => x.local === local && x.visita === visita) || null;
@@ -628,18 +633,20 @@
       F: 'Delantero', CF: 'Delantero', 'CF-L': 'Delantero', 'CF-R': 'Delantero', ST: 'Delantero' },
     NBA: { PG: 'Base', SG: 'Escolta', SF: 'Alero', PF: 'Ala-pívot', C: 'Pívot', G: 'Base/escolta', F: 'Alero/ala-pívot' },
     NFL: { QB: 'Mariscal', RB: 'Corredor', WR: 'Receptor', TE: 'Ala cerrada', K: 'Pateador', P: 'Despejador', OL: 'Línea ofensiva', DL: 'Línea defensiva',
-      LB: 'Apoyador', CB: 'Esquinero', S: 'Profundo', DE: 'Ala defensiva', DT: 'Tackle defensivo', FB: 'Fullback', T: 'Tackle', G: 'Guardia', C: 'Centro' },
-    NHL: { C: 'Centro', LW: 'Ala izq.', RW: 'Ala der.', W: 'Ala', D: 'Defensa', G: 'Portero', F: 'Delantero' },
+      LB: 'Apoyador', CB: 'Esquinero', S: 'Profundo', DE: 'Ala defensiva', DT: 'Tackle defensivo', FB: 'Fullback', T: 'Tackle', G: 'Guardia', C: 'Centro',
+      LT: 'Tackle izq.', RT: 'Tackle der.', LG: 'Guardia izq.', RG: 'Guardia der.', NT: 'Tackle defensivo', LDT: 'Tackle defensivo', RDT: 'Tackle defensivo', LDE: 'Ala defensiva', RDE: 'Ala defensiva',
+      WLB: 'Apoyador', MLB: 'Apoyador', SLB: 'Apoyador', LILB: 'Apoyador', RILB: 'Apoyador', LCB: 'Esquinero', RCB: 'Esquinero', NB: 'Esquinero', SS: 'Profundo', FS: 'Profundo', PK: 'Pateador' },
+    NHL: { C: 'Centro', LW: 'Ala izq.', RW: 'Ala der.', W: 'Ala', D: 'Defensa', LD: 'Defensa', RD: 'Defensa', G: 'Portero', F: 'Delantero' },
     LVBP: { C: 'Receptor', '1B': 'Primera base', '2B': 'Segunda base', '3B': 'Tercera base', SS: 'Campocorto', LF: 'Jardín izq.', CF: 'Jardín central',
       RF: 'Jardín der.', DH: 'Bateador designado', P: 'Lanzador', OF: 'Jardinero', IF: 'Infielder', Abridor: 'Abridor' },
   };
   POS.NCAAB = POS.NBA; POS.NCAAF = POS.NFL;
   const posTxt = (dep, p) => (p ? ((POS[dep] || {})[p] || p) : '');
-  const filaBaja = (b, dep) => {
+  const filaBaja = (b, dep, x, k) => {
     const li = el('li', 'bj-item bj-' + b.sev);
     const top = el('div', 'bj-top');
     const nom = el('div', 'bj-nom');
-    nom.append(el('b', '', b.nombre), el('span', 'bj-pos', posTxt(dep, b.pos)));
+    nom.append(jf(el('b', '', b.nombre), x, k, b.nombre, null, b.pos), el('span', 'bj-pos', posTxt(dep, b.pos)));
     top.append(nom, el('span', 'bj-sev', SEV[b.sev] || ''));
     li.append(top, el('p', 'bj-estado', b.estado));
     if (b.impacto) li.append(el('p', 'bj-det', `Por qué importa: ${b.impacto}.`));
@@ -653,18 +660,18 @@
     li.append(el('p', 'bj-fuente', `${FUENTE[b.fuente] || b.fuente}${b.fecha ? ' · ' + F.dia(b.fecha) : ''}`));
     return li;
   };
-  const listaBajas = (bajas, dep) => {
+  const listaBajas = (bajas, dep, x, k) => {
     const ul = el('ul', 'bj-lista');
     const fuertes = bajas.filter((b) => b.sev !== 'baja');
     const menores = bajas.filter((b) => b.sev === 'baja');
-    for (const b of fuertes.slice(0, 6)) ul.append(filaBaja(b, dep));
+    for (const b of fuertes.slice(0, 6)) ul.append(filaBaja(b, dep, x, k));
     const resto = [...fuertes.slice(6), ...menores];
     if (resto.length) {
       const li = el('li', 'bj-resto');
       const d = el('details');
       d.append(el('summary', '', `${resto.length} ${resto.length === 1 ? 'baja menor' : 'bajas menores'}`));
       const ul2 = el('ul', 'bj-lista');
-      for (const b of resto.slice(0, 10)) ul2.append(filaBaja(b, dep));
+      for (const b of resto.slice(0, 10)) ul2.append(filaBaja(b, dep, x, k));
       d.append(ul2);
       li.append(d);
       ul.append(li);
@@ -688,7 +695,7 @@
         g ? `${g} ${g === 1 ? 'grave' : 'graves'}` : m ? `${m} a tener en cuenta` : x[k].partidos ? 'Sin bajas importantes' : 'Sin datos'));
       c.append(cab);
       if (x[k].alineacion) c.append(el('p', 'bj-ali', '✓ Alineación oficial publicada'));
-      if (bs.length) c.append(listaBajas(bs, dep));
+      if (bs.length) c.append(listaBajas(bs, dep, x, k));
       if (x[k].noticias.length) {
         const d = el('details', 'bj-notis');
         d.append(el('summary', '', `Titulares recientes (${x[k].noticias.length}, en inglés)`));
@@ -799,7 +806,7 @@
       const det = el('tr', 'pj-row-det');
       det.hidden = true;
       const tdd = el('td'); tdd.colSpan = 5;
-      tdd.append(detalleLineas(st, k, f.nota));
+      tdd.append(detalleLineas(st, k, f.nota)); if (f.jf) { const b = jf(el('button', 'fj-otra', 'Su temporada y últimos juegos'), ...f.jf); b.type = 'button'; tdd.append(b); }
       det.append(tdd);
       const abrir = () => { det.hidden = !det.hidden; tr.setAttribute('aria-expanded', String(!det.hidden)); tr.classList.toggle('abierta', !det.hidden); };
       tr.addEventListener('click', abrir);
@@ -874,7 +881,7 @@
         if (q) cuerpo.append(el('p', 'pj-cal' + (q.flojo ? ' flojo' : ''), (q.flojo ? '⚠ ' : '✓ ') + q.txt));
         const filas = props.map((p) => {
           const st = p.stats.find((s2) => s2.k === stat);
-          return st ? { nombre: p.jugador, tb: ((id && tbDeJug(id, vista, p.jugador)) || {})[stat], sub: [posTxt(dep, p.pos), p.nota && /solo vale|confirma/.test(p.nota) ? p.nota.split(' · ').pop() : ''].filter(Boolean).join(' · '), st, nota: p.nota } : null;
+          return st ? { nombre: p.jugador, jf: [id ? { ...x, id } : x, vista, p.jugador, p.pid, p.pos], tb: ((id && tbDeJug(id, vista, p.jugador)) || {})[stat], sub: [posTxt(dep, p.pos), p.nota && /solo vale|confirma/.test(p.nota) ? p.nota.split(' · ').pop() : ''].filter(Boolean).join(' · '), st, nota: p.nota } : null;
         }).filter(Boolean).sort((a, b) => b.st.media - a.st.media);
         cuerpo.append(pizarra(filas, stat));
       }
@@ -1922,7 +1929,7 @@
     if (!r || (!r.alineacion && !r.sp_local)) return null;
     const s = el('section', 'an-bloque an-alin');
     s.append(el('h4', '', 'Alineación oficial'));
-    if (r.sp_local) s.append(el('p', 'nota', `Abridores: ${r.sp_visita} (${r.visita}) vs ${r.sp_local} (${r.local})`));
+    if (r.sp_local) { const p = el('p', 'nota', 'Abridores: '); p.append(jf(el('span', '', r.sp_visita), g, 'v', r.sp_visita, null, 'P'), ` (${r.visita}) vs `, jf(el('span', '', r.sp_local), g, 'l', r.sp_local, null, 'P'), ` (${r.local})`); s.append(p); }
     const al = r.alineacion || {};
     for (const [lado, eq] of [['visita', r.visita], ['local', r.local]]) {
       const v = al[lado];
@@ -1948,15 +1955,15 @@
   // (sin fotos: tienen derechos) y, debajo, un dato real: goles y asistencias, puntos o yardas por juego, promedio al bate.
   const CAMISETA = 'M11.4 1.8 4 4.9.9 12l5.5 2.7.9-1.7V27h17.4V13l.9 1.7L31.1 12 28 4.9l-7.4-3.1c-1.7 2.7-7.5 2.7-9.2 0Z';
   const TIRANTES = 'M9.8 1.2c.4 5.2-.9 8.7-3.6 10.8V27h19.6V12c-2.7-2.1-4-5.6-3.6-10.8h-3.3c-.5 3.7-5.3 3.7-5.8 0Z';
-  const jugAli = (x, col, forma) => {
-    const [, n, mk, num, dato, ord] = x, p = el('div', 'ali-j'), claro = lumDe(col) > 0.62;
+  const jugAli = (x, col, forma, g, k) => {
+    const [ps, n, mk, num, dato, ord, id] = x, p = jf(el('div', 'ali-j'), g, k, n, id, ps, num), claro = lumDe(col) > 0.62;
     p.innerHTML = `<svg viewBox="0 0 32 28" aria-hidden="true"><path d="${forma}" fill="${col}" stroke="${claro ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.8)'}" stroke-width="1.3" stroke-linejoin="round"/><text x="16" y="20" text-anchor="middle" fill="${claro ? '#14161b' : '#fff'}">${String(num || '').replace(/\D/g, '')}</text></svg>`;
     p.append(el('span', '', sinPartir(x.corto || apeAli(n))));
     const pie = [ord ? `${ord}.º` : '', dato].filter(Boolean).join(' · ');
     if (mk && !/^\d/.test(mk)) p.append(el('small', mk === 'duda' ? 'duda' : '', mk)); else if (pie) p.append(el('small', '', pie));
     return p;
   };
-  const filaAli = (xs, col, forma) => { const r = el('div', 'ali-fila'); for (const x of xs) r.append(jugAli(x, col, forma)); return r; };
+  const filaAli = (xs, col, forma, g, k) => { const r = el('div', 'ali-fila'); for (const x of xs) r.append(jugAli(x, col, forma, g, k)); return r; };
   const cabAli = (g, q, x, form) => {
     const c = el('div', 'ali-eq'); c.append(conEscudo(g[q], nomCorto(g, g[q]))); if (q === 'local') c.append(casita());
     if (x) c.append(estadoAli(x)); if (form) c.append(el('span', 'form', form));
@@ -1987,7 +1994,7 @@
     LADOS.forEach(([k, q], i) => {
       const x = o[k], m = el('div', 'ali-medio ' + k), fs = x ? filasAli(g, x) : [];
       const form = !x ? '' : x.form || (g.deporte === 'Fútbol' && fs.length > 2 ? fs.slice(1).map((f) => f.length).join('-') : '');
-      const filas = fs.map((f) => filaAli(k === 'l' ? [...f].reverse() : f, cs[i], forma));   // el de arriba ataca hacia abajo: se ve al revés
+      const filas = fs.map((f) => filaAli(k === 'l' ? [...f].reverse() : f, cs[i], forma, g, k));   // el de arriba ataca hacia abajo: se ve al revés
       const cab = cabAli(g, q, x, form);
       if (!x) filas.push(el('p', 'ali-sin', 'Sin alineación todavía'));
       if (k === 'l') m.append(cab, ...filas); else m.append(...filas.reverse(), cab);
@@ -2010,7 +2017,7 @@
     const cabA = el('div', 'ali-eq'); cabA.append(conEscudo(eq(k), `Ataque de ${nomCorto(g, eq(k))}`), estadoAli(o[k]));
     const D_ = [de('FS', 'SS'), tres4 ? de('RCB', 'RILB', 'LILB', 'LCB') : de('RCB', 'WLB', 'MLB', 'SLB', 'LCB'), tres4 ? de('WLB', 'RDE', 'NT', 'LDE', 'SLB') : de('RDE', 'RDT', 'LDT', 'LDE')];
     const A_ = [at('LT', 'LG', 'C', 'RG', 'RT'), at('WR1', 'WR3', 'TE', 'WR2'), at('QB'), at('RB')];
-    c.append(cabD, ...D_.filter((f) => f.length).map((f) => filaAli(f, cd, CAMISETA)), el('i', 'golpeo'), ...A_.filter((f) => f.length).map((f) => filaAli(f, ca, CAMISETA)), cabA);
+    c.append(cabD, ...D_.filter((f) => f.length).map((f) => filaAli(f, cd, CAMISETA, g, r)), el('i', 'golpeo'), ...A_.filter((f) => f.length).map((f) => filaAli(f, ca, CAMISETA, g, k)), cabA);
     return c;
   });
   const SITIO = { CF: [50, 11], LF: [17, 22], RF: [83, 22], SS: [33, 40], '2B': [67, 40], '3B': [15, 57], '1B': [85, 57], P: [50, 57], C: [50, 82], DH: [85, 84] };
@@ -2019,15 +2026,16 @@
     if (!x || !x.c) { c.append(cabAli(g, q, x), el('p', 'ali-sin', 'Sin alineación todavía')); return c; }
     const d = el('div', 'ali-diam');
     d.innerHTML = '<svg viewBox="0 0 100 96" aria-hidden="true"><path class="pasto" d="M50 90 2 40Q50-22 98 40Z"/><path class="tierra" d="M50 91 17 57Q50 14 83 57Z"/><path class="cuadro" d="M50 85 28 62 50 39 72 62Z"/><path class="raya" d="M2 40 50 90 98 40"/><circle class="tierra" cx="50" cy="62" r="4"/></svg>';
-    for (const j of sinRepetir(x.c)) { const s = SITIO[j[0]]; if (!s) continue; const p = jugAli(j, col, CAMISETA); p.style.left = s[0] + '%'; p.style.top = s[1] + '%'; if (j[0] === 'DH') p.classList.add('dh'); d.append(p); }
+    for (const j of sinRepetir(x.c)) { const s = SITIO[j[0]]; if (!s) continue; const p = jugAli(j, col, CAMISETA, g, k); p.style.left = s[0] + '%'; p.style.top = s[1] + '%'; if (j[0] === 'DH') p.classList.add('dh'); d.append(p); }
     c.append(cabAli(g, q, x), d);
     if (!x.c.some((j) => j[0] === 'P')) c.append(el('p', 'ali-sin', 'Abridor sin anunciar'));
     return c;
   });
-  const tablaAli = (a, b) => {   // un puesto por fila, con los de cada equipo a los lados
+  const nombresJ = (caja, t, g, k, id, pos, num) => { String(t).split(', ').forEach((n, i, xs) => { if (i) caja.append(', '); caja.append(jf(el('span', '', sinPartir(n)), g, k, n, xs.length > 1 ? null : id, xs.length > 1 ? '' : pos, num)); }); return caja; };
+  const tablaAli = (a, b, g) => {   // un puesto por fila, con los de cada equipo a los lados
     const t = el('div', 'ali-t'), puestos = [];
     for (const x of [a, b]) for (const [p] of x) if (!puestos.includes(p)) puestos.push(p);
-    const cel = (xs, k) => { const d = el('div', k); for (const [, n, mk] of xs) { const p = el('p', '', sinPartir(n)); if (mk) p.append(' ', el('small', mk === 'duda' ? 'duda' : '', mk)); d.append(p); } return d; };
+    const cel = (xs, k) => { const d = el('div', k); for (const [ps, n, mk, num, , , id] of xs) { const p = nombresJ(el('p'), n, g, k, id, ps, num); if (mk) p.append(' ', el('small', mk === 'duda' ? 'duda' : '', mk)); d.append(p); } return d; };
     for (const p of puestos) t.append(cel(a.filter((x) => x[0] === p), 'l'), el('span', '', p), cel(b.filter((x) => x[0] === p), 'v'));
     return t;
   };
@@ -2046,26 +2054,26 @@
       s.append(g.deporte === 'NFL' ? campoNFL(g, o) : g.deporte === 'LVBP' ? campoLVBP(g, o) : canchaAli(g, o));
       if (g.deporte === 'NHL') {   // en la pista va la primera línea; las demás, debajo
         const resto = (x) => ((x || {}).f || []).filter((j) => !/^(Portero|1\.ª línea|1\.er par)$/.test(j[0]));
-        s.append(el('h5', 'ali-h', 'Las otras líneas'), tablaAli(resto(o.l), resto(o.v)));
+        s.append(el('h5', 'ali-h', 'Las otras líneas'), tablaAli(resto(o.l), resto(o.v), g));
       }
       if (g.deporte === 'NFL') for (const [k, q] of LADOS) {   // el tercer esquinero, que entra en vez de un apoyador
         const van = new Set(o[k].c2.map((j) => j[1])), mas = ((o[k].f2 || [])[1] || []).filter((j) => !van.has(j[1])).map((j) => j[1]);
-        if (mas.length) { const p = el('p', 'ali-nickel'); p.append(conEscudo(g[q], ' '), el('span', '', `Quinto defensivo atrás: ${sinPartir(mas.join(', '))}`)); s.append(p); }
+        if (mas.length) { const p = el('p', 'ali-nickel'); p.append(conEscudo(g[q], ' '), nombresJ(el('span', '', 'Quinto defensivo atrás: '), mas.join(', '), g, k)); s.append(p); }
       }
     } else {
       const cab = el('div', 'ali-cab');
       for (const [k, q] of LADOS) { const d = el('div', k); d.append(conEscudo(g[q], nomCorto(g, g[q]))); if (o[k]) d.append(estadoAli(o[k])); cab.append(d); }
-      s.append(cab, tablaAli((o.l || {}).f || [], (o.v || {}).f || []));
+      s.append(cab, tablaAli((o.l || {}).f || [], (o.v || {}).f || [], g));
       const f2 = [(o.l || {}).f2, (o.v || {}).f2];
-      if (f2[0] || f2[1]) s.append(el('h5', 'ali-h', (f2[0] || f2[1])[0]), tablaAli((f2[0] || [])[1] || [], (f2[1] || [])[1] || []));
+      if (f2[0] || f2[1]) s.append(el('h5', 'ali-h', (f2[0] || f2[1])[0]), tablaAli((f2[0] || [])[1] || [], (f2[1] || [])[1] || [], g));
     }
     const fal = LADOS.filter(([k]) => o[k] && (o[k].falta || []).length);
     if (fal.length) {
       const d = el('div', 'ali-falta'); d.append(el('h5', 'ali-h', 'Habituales que no salen'));
-      for (const [k, q] of fal) { const p = el('p'); p.append(conEscudo(g[q], ' '), el('span', '', sinPartir(o[k].falta.join(', ')))); d.append(p); }
+      for (const [k, q] of fal) { const p = el('p'); p.append(conEscudo(g[q], ' '), nombresJ(el('span'), o[k].falta.join(', '), g, k)); d.append(p); }
       s.append(d);
     }
-    const nota = [];
+    const nota = ['Toca un jugador para ver su temporada y sus últimos juegos'];
     if (!dib && [o.l, o.v].some((x) => x && x.f.some((j) => /^\d\/\d$/.test(j[2] || '')))) nota.push('3/5: arrancó 3 de los últimos 5');
     const DATO = { 'Fútbol': 'G goles, A asistencias, PJ partidos en su liga', NBA: 'Puntos por juego, últimos 12', NCAAB: 'Puntos por juego, últimos 10', NFL: 'Yardas por juego, últimos 8', NCAAF: 'Yardas por juego, últimos 8', NHL: 'Goles y asistencias en sus últimos 12', LVBP: 'Promedio al bate; EFE, efectividad' };
     if (dib && [o.l, o.v].some((x) => x && [...(x.c || []), ...x.f].some((j) => j[4]))) nota.push(DATO[g.deporte]);
@@ -2105,9 +2113,9 @@
       for (const x of j.rosters || []) {
         const k = (x.homeAway === 'home') !== !!r.inv ? 'l' : 'v', t = (x.roster || []).filter((p) => p.starter).slice(0, 11);
         if (t.length < 11 || (n[k] && n[k].est === 'oficial')) continue;
-        const f = t.map((p) => [(p.position || {}).abbreviation || '', p.athlete.displayName, '', p.jersey || '']), van = new Set(f.map((p) => _nq(p[1])));
+        const f = t.map((p) => [(p.position || {}).abbreviation || '', p.athlete.displayName, '', p.jersey || '', '', '', String(p.athlete.id || '')]), van = new Set(f.map((p) => _nq(p[1])));
         const jx = jugadoresDe(g.local, g.visita), fijos = ((((jx || {})[k] || {}).tit || {}).fijos) || [];
-        const dt = new Map(((n[k] || {}).f || []).map((p) => [_nq(p[1]), p[4]])); for (const p of f) if (dt.get(_nq(p[1]))) p.push(dt.get(_nq(p[1])));
+        const dt = new Map(((n[k] || {}).f || []).map((p) => [_nq(p[1]), p[4]])); for (const p of f) p[4] = dt.get(_nq(p[1])) || '';
         n[k] = { est: 'oficial', fuente: 'ESPN', form: x.formation || '', f, falta: fijos.filter((q) => !van.has(_nq(q))).slice(0, 6) }; hay = true;
       }
       if (!hay) return;
@@ -4794,6 +4802,164 @@
     traerSalud(); setInterval(() => { if (!document.hidden) traerSalud(); }, 5 * 60e3);
   };
 
+  // ---------------------------------------------------------------- Ficha del jugador (27-dic, Andrés: «que le dé click y me traiga las
+  // estadísticas de la temporada y de los últimos juegos»). Se pide al tocar, directo a ESPN o a la liga: siempre es lo último publicado.
+  const FICHA_ESPN = 'https://site.web.api.espn.com/apis/common/v3/sports/', FJ = {}, PLANT = {};
+  const FA_NBA = [['avgPoints', 'Puntos'], ['avgRebounds', 'Rebotes'], ['avgAssists', 'Asist.'], ['avgMinutes', 'Minutos'], ['gamesPlayed', 'Juegos'], ['fieldGoalPct', 'Tiros %'], [['threePointPct', 'threePointFieldGoalPct'], 'Triples %'], ['freeThrowPct', 'Libres %'], ['avgSteals', 'Robos'], ['avgBlocks', 'Tapones'], ['avgTurnovers', 'Pérdidas'], ['avgFouls', 'Faltas']];
+  // [temporada: nombre en ESPN y rótulo; los cuatro primeros van grandes], [últimos juegos: nombre, rótulo, línea de TriunfoBet, cuál mitad de «7-14»]
+  const FICHAS = {
+    basketball: [FA_NBA, [['minutes', 'Min'], ['points', 'Pts', 'pts'], ['totalRebounds', 'Reb', 'reb'], ['assists', 'Ast', 'ast'], ['threePointFieldGoalsMade-threePointFieldGoalsAttempted', '3P', 'tpm', 0]]],
+    'hockey-G': [[['savePct', 'Atajadas %'], ['avgGoalsAgainst', 'Goles rec.'], ['wins', 'Ganados'], ['losses', 'Perdidos'], ['games', 'Juegos'], ['overtimeLosses', 'Perd. T. E.'], ['saves', 'Atajadas'], ['shutouts', 'En cero']], [['shotsAgainst', 'Tiros'], ['saves', 'Ataj.', 'sv'], ['goalsAgainst', 'Goles'], ['savePct', '%']]],
+    hockey: [[['goals', 'Goles'], ['assists', 'Asist.'], ['points', 'Puntos'], ['shotsTotal', 'Tiros'], ['games', 'Juegos'], ['plusMinus', '+/−'], ['timeOnIcePerGame', 'Minutos'], ['powerPlayGoals', 'Goles sup.']], [['goals', 'G'], ['assists', 'A'], ['points', 'Pts', 'hpts'], ['shotsTotal', 'Tiros', 'sog'], ['timeOnIcePerGame', 'Min']]],
+    'football-QB': [[['passingYards', 'Yardas'], ['passingTouchdowns', 'TD'], ['interceptions', 'Interc.'], ['completionPct', 'Compl. %'], ['QBRating', 'Rating'], ['sacks', 'Capturas'], ['rushingYards', 'Yds tierra'], ['rushingTouchdowns', 'TD tierra']], [['completions', 'Compl.'], ['passingYards', 'Yardas', 'pass_yds'], ['passingTouchdowns', 'TD', 'pass_td'], ['interceptions', 'Int.'], ['rushingYards', 'Tierra', 'rush_yds']]],
+    'football-RB': [[['rushingYards', 'Yds tierra'], ['rushingAttempts', 'Acarreos'], ['yardsPerRushAttempt', 'Yds/acarreo'], ['rushingTouchdowns', 'TD tierra'], ['receptions', 'Recep.'], ['receivingYards', 'Yds recep.'], ['receivingTouchdowns', 'TD recep.'], ['fumblesLost', 'Balones perd.']], [['rushingAttempts', 'Acar.'], ['rushingYards', 'Yardas', 'rush_yds'], ['rushingTouchdowns', 'TD'], ['receptions', 'Rec.', 'rec'], ['receivingYards', 'Yds rec.', 'rec_yds']]],
+    'football-WR': [[['receivingYards', 'Yardas'], ['receptions', 'Recep.'], ['receivingTouchdowns', 'TD'], ['receivingTargets', 'Pases a él'], ['yardsPerReception', 'Yds/recep.'], ['longReception', 'Más larga'], ['rushingYards', 'Yds tierra'], ['fumblesLost', 'Balones perd.']], [['receivingTargets', 'A él'], ['receptions', 'Rec.', 'rec'], ['receivingYards', 'Yardas', 'rec_yds'], ['receivingTouchdowns', 'TD']]],
+    'football-D': [[['totalTackles', 'Tacleos'], ['sacks', 'Capturas'], ['interceptions', 'Interc.'], ['passesDefended', 'Pases def.'], ['soloTackles', 'Solo'], ['fumblesForced', 'Balones forz.'], ['fumblesRecovered', 'Balones rec.']], [['totalTackles', 'Tacleos'], ['sacks', 'Capt.'], ['interceptions', 'Int.'], ['passesDefended', 'P. def.']]],
+    'football-K': [[['fieldGoalsMade-fieldGoalAttempts', 'Goles de campo'], ['fieldGoalPct', '%'], ['longFieldGoalMade', 'Más largo'], ['totalKickingPoints', 'Puntos']], [['fieldGoalsMade-fieldGoalAttempts', 'Goles c.'], ['longFieldGoalMade', 'Largo'], ['totalKickingPoints', 'Pts']]],
+    'soccer-G': [[['starts', 'De titular'], ['cleanSheet', 'En cero'], ['saves', 'Atajadas'], ['goalsConceded', 'Goles rec.']], [['appearances', 'Salió'], ['saves', 'Ataj.'], ['goalsConceded', 'Goles']]],
+    soccer: [[['totalGoals', 'Goles'], ['goalAssists', 'Asist.'], ['totalShots', 'Tiros'], ['starts', 'De titular'], ['shotsOnTarget', 'Al arco'], ['foulsCommitted', 'Faltas'], ['foulsSuffered', 'Faltas recib.'], ['yellowCards', 'Amarillas']], [['appearances', 'Salió'], ['totalGoals', 'G'], ['goalAssists', 'A'], ['totalShots', 'Tiros'], ['shotsOnTarget', 'Arco'], ['foulsCommitted', 'Faltas']]],
+    'lvbp-P': [[['era', 'Efectividad'], ['strikeOuts', 'Ponches'], ['inningsPitched', 'Innings'], ['whip', 'WHIP'], ['gamesPlayed', 'Juegos'], ['gamesStarted', 'De abridor'], ['_gp', 'Gan.–perd.'], ['baseOnBalls', 'Boletos']], [['inningsPitched', 'Inn.'], ['hits', 'H'], ['earnedRuns', 'CL'], ['baseOnBalls', 'BB'], ['strikeOuts', 'K']]],
+    'lvbp-B': [[['avg', 'Promedio'], ['homeRuns', 'Jonrones'], ['rbi', 'Impulsadas'], ['ops', 'OPS'], ['gamesPlayed', 'Juegos'], ['hits', 'Hits'], ['runs', 'Anotadas'], ['baseOnBalls', 'Boletos'], ['strikeOuts', 'Ponches'], ['doubles', 'Dobles'], ['obp', 'Se embasa'], ['stolenBases', 'Robadas']], [['_ha', 'H–VB'], ['homeRuns', 'HR'], ['rbi', 'CI'], ['runs', 'CA'], ['baseOnBalls', 'BB'], ['strikeOuts', 'K']]],
+  };
+  const valF = (ns, vs, k) => { const i = (Array.isArray(k) ? k : [k]).map((q) => (ns || []).indexOf(q)).find((q) => q >= 0), v = i == null ? null : (vs || [])[i]; return v == null || v === '' || v === '-' || v === '--' ? null : String(v).replace(/(\d),(?=\d{3})/g, '$1'); };
+  const tipoFicha = (dep, ns) => (dep === 'basketball' ? dep : dep === 'hockey' ? (ns.includes('saves') ? 'hockey-G' : dep) : dep === 'soccer' ? (ns.includes('saves') ? 'soccer-G' : dep)
+    : ns[0] === 'completions' ? 'football-QB' : ns[0] === 'rushingAttempts' ? 'football-RB' : ns[0] === 'receptions' ? 'football-WR' : ns[0] === 'totalTackles' ? 'football-D' : ns.some((n) => /fieldGoal/.test(n)) ? 'football-K' : null);
+  const anioF = (dep) => { const d = new Date(), y = d.getFullYear() - (d.getMonth() < 6 ? 1 : 0); return dep === 'football' ? String(y) : `${y}-${String(y + 1).slice(2)}`; };
+  // lo que devuelve ESPN → {anio, chicos: [[rótulo, valor]], otras: [[competición, texto]], cols, filas: [{rival, casa, f, res, v}]}
+  const fichaEspn = (ruta, o, l) => {
+    const dep = ruta.split('/')[0], st = (o || {}).statistics || {}, ns = st.names || [], F = dep === 'soccer';
+    // fútbol: el registro completo rellena con ceros los juegos en que no salió; el resumen trae solo los que jugó
+    const gl = F ? ((o || {}).gameLog || {}).statistics || [] : [], nl = F ? (gl[0] || {}).names || [] : (l || {}).names || [], ev = F ? ((o || {}).gameLog || {}).events || {} : (l || {}).events || {};
+    const tp = tipoFicha(dep, ns.length ? ns : nl), D = FICHAS[tp]; if (!D) return null;
+    const TS = ((l || {}).seasonTypes || []).filter((t) => !/preseason/i.test(t.displayName || '')), sp = st.splits || [], liga = ruta.split('/')[1];
+    const s = F ? sp.find((x) => x.leagueSlug === liga) : sp.find((x) => /^regular season$/i.test(x.displayName)) || (/^\d{4}/.test((sp[0] || {}).displayName || '') ? sp[0] : null);
+    const an = (t) => (String(t || '').match(/^\d{4}(-\d\d)?/) || [])[0];
+    const anio = an((s || {}).displayName) || an(st.displayName) || an((TS[0] || {}).displayName) || '';
+    const R = { anio, chicos: s ? D[0].map(([k, t]) => [t, valF(ns, s.stats, k)]).filter((x) => x[1] != null) : [], otras: [], cols: D[1], filas: [] };
+    if (F) {
+      const pe = tp === 'soccer-G' ? [['starts', 'de titular'], ['saves', 'atajadas'], ['goalsConceded', 'goles recibidos']] : [['starts', 'de titular'], ['totalGoals', 'G'], ['goalAssists', 'A'], ['totalShots', 'tiros']];
+      for (const x of sp) if (x !== s && x.stats.some((v) => +v > 0)) R.otras.push([String(x.displayName).replace(/^\d{4}(-\d\d)?\s+/, '').replace(/^(International|Club) Friendly$/, 'Amistosos').replace(/^FIFA World Cup$/, 'Mundial'), pe.map(([k, t]) => `${valF(ns, x.stats, k) || 0} ${t}`).join(' · ')]);
+    }
+    const xs = F ? gl.flatMap((t) => t.events || []) : TS.flatMap((t) => (t.categories || []).filter((c) => c.type === 'event').flatMap((c) => c.events || []));
+    for (const x of xs) {
+      const e = (Array.isArray(ev) ? ev.find((q) => String(q.id) === String(x.eventId)) : ev[x.eventId]); if (!e) continue;
+      const casa = e.team && e.team.id != null && e.homeTeamId != null ? String(e.team.id) === String(e.homeTeamId) : e.atVs !== '@', a = casa ? [e.homeTeamScore, e.awayTeamScore] : [e.awayTeamScore, e.homeTeamScore];
+      R.filas.push({ rival: (e.opponent || {}).abbreviation || (e.opponent || {}).displayName || '', largo: (e.opponent || {}).displayName || '', casa, t: Date.parse(e.gameDate),
+        res: `${{ W: 'G ', L: 'P ', D: 'E ', T: 'E ' }[e.gameResult] || ''}${a.every((q) => q != null && q !== '') ? a.join('-') : ''}`, liga: F && String(e.leagueShortName || e.leagueAbbreviation || ''),
+        v: D[1].map(([k, , , m]) => { const v = valF(nl, x.stats, k); return v === 'Started' ? 'Titular' : v === 'Sub' ? 'Suplente' : v != null && m != null ? v.split('-')[m] : v; }) });
+    }
+    R.filas = R.filas.filter((x) => x.t).sort((a, b) => b.t - a.t).filter((x, i, y) => !i || y[i - 1].t !== x.t || y[i - 1].rival !== x.rival).slice(0, 10);
+    R.nota = `Fuente: ESPN${F && R.filas.length ? '. Solo publica los últimos que jugó' : ''}`;
+    return R;
+  };
+  const CLUB = { 692: 'Águilas', 693: 'Cardenales', 694: 'Caribes', 695: 'Leones', 696: 'Navegantes', 697: 'Tigres', 698: 'Tiburones', 699: 'Bravos' };
+  const fichaLVBP = (j, pos) => {
+    const p = ((j || {}).people || [])[0]; if (!p) return null;
+    const G = { hitting: { s: [], l: [] }, pitching: { s: [], l: [] } };
+    // solo la LVBP: la fuente mezcla las demás ligas del Caribe
+    for (const x of p.stats || []) { const g = G[(x.group || {}).displayName]; if (g) g[x.type.displayName === 'season' ? 's' : 'l'].push(...(x.splits || []).filter((z) => (z.league || {}).id === 135)); }
+    const lanza = ((p.primaryPosition || {}).abbreviation === 'P' || /^(P|Abridor)$/.test(pos || '')) && G.pitching.l.length > 0 || !G.hitting.l.length, g = lanza ? G.pitching : G.hitting, D = FICHAS[lanza ? 'lvbp-P' : 'lvbp-B'];
+    const val = (s, k) => (k === '_gp' ? `${s.wins}–${s.losses}` : k === '_ha' ? `${s.hits}–${s.atBats}` : s[k] == null || /^-?[.-]+-+$/.test(s[k]) ? null : String(s[k]));
+    const fase = (t) => { const xs = g.s.filter((z) => z.gameType === t); return xs.find((z) => !z.team || z.numTeams) || xs[0]; };   // con varios equipos viene uno con la suma
+    const r = fase('R'), R = { anio: '', chicos: r ? D[0].map(([k, t]) => [t, val(r.stat, k)]).filter((x) => x[1] != null) : [], otras: [], cols: D[1], filas: [], nota: 'Fuente: MLB, datos oficiales de la LVBP', pos: (p.primaryPosition || {}).abbreviation, num: p.primaryNumber };
+    for (const [t, n] of [['L', 'Round Robin'], ['D', 'Comodín'], ['F', 'Comodín'], ['W', 'Final']]) { const z = fase(t); if (z) R.otras.push([n, lanza ? `${z.stat.inningsPitched} innings · ${z.stat.era} EFE · ${z.stat.strikeOuts} K` : `${z.stat.avg} · ${z.stat.homeRuns} HR · ${z.stat.rbi} CI en ${z.stat.gamesPlayed} JJ`]); }
+    R.filas = g.l.map((z) => ({ rival: CLUB[(z.opponent || {}).id] || String((z.opponent || {}).name || '').split(' ')[0], largo: (z.opponent || {}).name || '', casa: !!z.isHome, t: Date.parse(z.date + 'T12:00:00-04:00') + ((z.game || {}).gameNumber || 1),
+      res: `${z.isWin == null ? '' : z.isWin ? 'Ganó' : 'Perdió'}${lanza && z.stat.gamesStarted ? ' · abrió' : ''}`, v: D[1].map(([k]) => val(z.stat, k)) })).sort((a, b) => b.t - a.t).slice(0, 10);
+    return R;
+  };
+  // quién es: su número de ficha sale de la alineación, de sus líneas o, si no, del plantel del equipo
+  const nomF = (n) => clavJ(n).replace(/ /g, '');
+  const buscarNom = (xs, n) => {   // el mismo nombre; si no, el único con igual inicial y apellido
+    const y = xs.find(([a]) => nomF(a) === nomF(n)); if (y) return y;
+    const c = (a) => { const w = clavJ(a).split(' '); return w.length > 1 ? w[0][0] + ' ' + w.slice(1).join(' ') : a; }, z = xs.filter(([a]) => c(a) === c(n)), v = xs.filter(([a]) => nomF(apeAli(a)) === nomF(n)); return z.length === 1 ? z[0] : v.length === 1 ? v[0] : null;
+  };
+  const plantelF = (ruta, tid) => {
+    const k = `${ruta}|${tid}`, L = ruta === 'lvbp', y = anioLV();
+    if (!PLANT[k]) PLANT[k] = (L ? pedir(`https://statsapi.mlb.com/api/v1/teams/${tid}/roster?rosterType=fullSeason&season=${y}`, 12000).then((j) => (j.roster || []).map((a) => [a.person.fullName, a.person.id, (a.position || {}).abbreviation, a.jerseyNumber]))
+      : pedirEspn(`${ruta}/teams/${tid}/roster`, 12000).then((j) => (j.athletes || []).flatMap((x) => (x.items ? x.items : x.position && typeof x.position === 'string' ? [] : [x])).map((a) => [a.displayName, a.id, (a.position || {}).abbreviation, a.jersey]))).catch((e) => { delete PLANT[k]; throw e; });
+    return PLANT[k];
+  };
+  const anioLV = () => { const d = new Date(); return d.getFullYear() - (d.getMonth() < 8 ? 1 : 0); };
+  const equipoF = (g, k) => {   // [ruta, número del equipo]: de los datos del día o, si no están, del marcador de ESPN
+    const x = g.tl ? g : jugadoresDe(g.local, g.visita);
+    if (x && x.ruta && x['t' + k]) return Promise.resolve([x.ruta, x['t' + k]]);
+    const r = refVivo(g.id); if (!r || r.ruta === 'mlb') return Promise.reject(new Error('sin equipo'));
+    return pedirEspn(`${r.ruta}/scoreboard/${r.ev}`).then((j) => { const c = ((j.competitions || [])[0] || {}).competitors || [], q = c.find((z) => z.homeAway === ((k === 'l') !== !!r.inv ? 'home' : 'away')); return [r.ruta, q.team.id]; });
+  };
+  const rutaF = (g) => { const x = g.ruta ? g : jugadoresDe(g.local, g.visita), r = refVivo(g.id); return g.deporte === 'LVBP' ? 'lvbp' : (x && x.ruta) || (r && r.ruta) || ''; };
+  const quienEs = (F) => {
+    const ruta = rutaF(F.g), a = aliDe(F.g) || {}, jx = F.g.tl ? F.g : jugadoresDe(F.g.local, F.g.visita);
+    if (F.id && ruta) return Promise.resolve([ruta, F.id]);
+    const ya = [...['c', 'f', 'c2'].flatMap((q) => ((a[F.k] || {})[q] || [])).filter((j) => j[6]).map((j) => [j[1], j[6], j[0], j[3]]), ...((((jx || {})[F.k] || {}).props) || []).filter((p) => p.pid).map((p) => [p.jugador, p.pid, p.pos])], y = ruta && buscarNom(ya, F.n);
+    if (y) { F.n = y[0]; F.pos = F.pos || y[2]; F.num = F.num || y[3]; return Promise.resolve([ruta, y[1]]); }
+    return equipoF(F.g, F.k).then(([r, t]) => plantelF(r, t).then((xs) => { const z = buscarNom(xs, F.n); if (!z) throw new Error('sin ficha'); F.n = z[0]; F.pos = F.pos || z[2]; F.num = F.num || z[3]; return [r, z[1]]; }));
+  };
+  const traerFicha = (F) => quienEs(F).then(([ruta, id]) => {
+    const k = `${ruta}|${id}`; if (FJ[k] && Date.now() - FJ[k].t < 5 * 60e3) return FJ[k].d;
+    const dep = ruta.split('/')[0], u = `${FICHA_ESPN}${ruta}/athletes/${id}/`;
+    const p = dep === 'lvbp' ? pedir(`https://statsapi.mlb.com/api/v1/people/${id}?hydrate=stats(group=[hitting,pitching],type=[season,gameLog],season=${anioLV()},sportId=17,gameType=[R,F,D,L,W])`, 14000).then((j) => fichaLVBP(j, F.pos))
+      : Promise.all([pedir(u + 'overview', 14000).catch((e) => { if (e.message === '404') return null; throw e; }), dep === 'soccer' ? null : pedir(u + 'gamelog', 14000).catch(() => null)]).then(([o, l]) => fichaEspn(ruta, o, l));
+    return p.then((d) => { FJ[k] = { t: Date.now(), d }; return d; });
+  });
+  const cabFicha = (F, d) => {
+    const c = el('div', 'fj-cab'), t = el('div'), q = F.k === 'l' ? F.g.local : F.g.visita, pos = F.pos && !/^(\d|SUB$|Portero$|Abridor$)/.test(F.pos) ? F.pos : (d || {}).pos || F.pos, x = el('button', 'sal-x', 'Cerrar');
+    const num = F.num || (d || {}).num, sub = el('p', 'fj-sub'); sub.append(conEscudo(q, nomCorto(F.g, q))); for (const z of [pos && !/^\d/.test(pos) ? posTxt(F.g.deporte, pos.replace(/\d$/, '')) : '', num ? `n.º ${num}` : '']) if (z) sub.append(el('span', '', z));
+    t.append(el('h2', '', F.n), sub); x.type = 'button'; x.addEventListener('click', () => $('#ficha-d').close()); c.append(t, x); return c;
+  };
+  const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const diaF = (t) => { const [, m, d] = new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Caracas' }).split('-'); return `${+d} ${MES3[m - 1]}`; };
+  const tablaFicha = (F, d) => {
+    const li = d.cols.map(([, , k]) => (k && ((tbDeJug(F.g.id, F.k, F.n) || {})[k] || [])[0]) ?? null), hayL = li.some((x) => x != null), N = (v) => (/^-?\d+(\.\d+)?$/.test(v || '') ? +v : null);
+    const t = el('table', 'fj-t'), h = el('tr'), cab = el('thead'), b = el('tbody'); h.append(el('th', '', 'Rival'), ...d.cols.map((c) => el('th', '', c[1]))); cab.append(h);
+    if (hayL) { const r = el('tr', 'fj-li'), q = el('td'); q.append(logoTB(), document.createTextNode('Línea')); r.append(q, ...li.map((x) => el('td', '', x == null ? '' : x.toFixed(1)))); cab.append(r); }
+    for (const x of d.filas) {
+      const r = el('tr'), q = el('td'), w = el('b', '', x.rival); w.title = x.largo; q.append(w); if (x.casa) q.append(casita());
+      q.append(el('small', '', [diaF(x.t), x.res].filter(Boolean).join(' · ')));
+      r.append(q, ...x.v.map((v, i) => { const n = N(v); return el('td', li[i] != null && n != null ? (n > li[i] ? 'si' : 'no') : '', v == null ? '–' : v); })); b.append(r);
+    }
+    const n = d.filas.length;
+    if (n > 2) {
+      const pie = (nom, f) => { const ys = d.cols.map((_, i) => { const y = d.filas.map((x) => N(x.v[i])).filter((v) => v != null); return y.length ? f(y, i) : ''; }); if (ys.some(Boolean)) { const r = el('tr', 'fj-pie'); r.append(el('td', '', nom), ...ys.map((y) => el('td', '', y))); b.append(r); } };
+      const S = (i) => /^(\.|%$|Largo$)/.test(d.cols[i][1]);
+      pie('Promedio', (y, i) => (S(i) || d.cols[i][0] === 'inningsPitched' ? '' : (y.reduce((a, c) => a + c, 0) / y.length).toFixed(1)));
+      if (hayL) pie('Pasó la línea', (y, i) => (li[i] == null ? '' : `${y.filter((v) => v > li[i]).length} de ${y.length}`));
+    }
+    t.append(cab, b); return t;
+  };
+  const pintarFicha = (F, d, mal) => {
+    const D = $('#ficha-d'), caja = el('div', 'sal fj'); caja.append(cabFicha(F, d));
+    const jx = F.g.tl ? F.g : jugadoresDe(F.g.local, F.g.visita), bj = ((((jx || {})[F.k] || {}).bajas) || []).find((b) => nomF(b.nombre) === nomF(F.n));
+    if (bj) caja.append(el('p', 'fj-baja ' + bj.sev, bj.estado));
+    if (mal) {
+      const p = el('p', 'fj-vacio', mal === 'sin' ? 'La fuente no publica estadísticas de este jugador.' : 'La fuente no respondió.'); caja.append(p);
+      if (mal !== 'sin') { const b = el('button', 'fj-otra', 'Intentar de nuevo'); b.type = 'button'; b.addEventListener('click', () => abrirFicha(F)); caja.append(b); }
+    } else if (!d) { const e = el('div', 'fj-esp'); e.setAttribute('role', 'status'); e.setAttribute('aria-label', 'Buscando sus números'); for (let i = 0; i < 9; i++) e.append(el('i')); caja.append(e); } else {
+      const ruta = rutaF(F.g), hoy = anioF(ruta.split('/')[0]), vieja = d.anio && d.anio !== hoy && !/^soccer|^lvbp/.test(ruta);
+      if (d.chicos.length) {
+        const s = el('section'), g1 = el('dl', 'fj-g'), g2 = el('dl', 'fj-c');
+        s.append(el('h3', '', vieja ? `Temporada ${d.anio}: en esta no ha jugado` : d.anio ? `Temporada ${d.anio}` : 'Esta temporada'));
+        d.chicos.forEach(([n, v], i) => { const q = el('div'); q.append(el('dd', '', v), el('dt', '', n)); (i < 4 ? g1 : g2).append(q); });
+        s.append(g1); if (g2.childElementCount) s.append(g2); caja.append(s);
+      }
+      if (d.otras.length) { const ul = el('ul', 'fj-o'); for (const [n, v] of d.otras) { const li = el('li'); li.append(el('b', '', n), el('span', '', v)); ul.append(li); } caja.append(ul); }
+      if (d.filas.length) { const s = el('section'); s.append(el('h3', '', d.filas.length > 1 ? `Últimos ${d.filas.length} juegos` : 'Su último juego'), tablaFicha(F, d)); caja.append(s); }
+      if (!d.chicos.length && !d.filas.length) caja.append(el('p', 'fj-vacio', 'Todavía no ha jugado esta temporada.'));
+      caja.append(el('p', 'nota', d.nota));
+    }
+    D.replaceChildren(caja);
+  };
+  let fichaYa = 0;
+  const abrirFicha = (F) => {
+    const D = $('#ficha-d'), n = ++fichaYa, vigente = () => n === fichaYa && D.open; pintarFicha(F); if (!D.open) D.showModal(); D.scrollTop = 0;
+    traerFicha(F).then((d) => { if (vigente()) pintarFicha(F, d, d ? '' : 'sin'); }).catch((e) => { if (vigente()) pintarFicha(F, null, /sin (ficha|equipo)|404/.test(e.message) ? 'sin' : 'red'); });
+  };
+  const arrancarFicha = () => {
+    const D = el('dialog', 'hoja'); D.id = 'ficha-d'; document.body.append(D);
+    D.addEventListener('click', (e) => { if (e.target === D) D.close(); }); D.addEventListener('close', () => { fichaYa++; });
+    const va = (e) => { const n = e.target.closest && e.target.closest('.jf'); if (!n || !n.ficha) return; e.preventDefault(); e.stopPropagation(); abrirFicha({ ...n.ficha }); };
+    document.addEventListener('click', va, true); document.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') va(e); }, true);
+  };
+
   // ---------------------------------------------------------------- Precios (vigilante)
   let PR = null;
   let preTope = 20;
@@ -5587,21 +5753,22 @@
         const L = s.labels || s.names || [], v = (a, k) => (a.stats || [])[L.indexOf(k)], ats = (s.athletes || []).filter((a) => (a.stats || []).length);
         const nom = (a) => a.athlete.shortName || a.athlete.displayName;
         if (r.dep === 'basketball') for (const a of ats) { const z = (k) => parseFloat(v(a, k)) || 0; (o.box[ladoDe((t.team || {}).id)] || []).push({ id: String(a.athlete.id), n: nom(a), min: z('MIN'), pts: z('PTS'), reb: z('REB'), ast: z('AST'), tpm: z('3PT') }); }
-        if (r.dep === 'basketball') for (const a of [...ats].sort((a, b) => v(b, 'PTS') - v(a, 'PTS')).slice(0, 4)) xs.push([nom(a), `${v(a, 'PTS')} pts · ${v(a, 'REB')} reb · ${v(a, 'AST')} ast`]);
+        if (r.dep === 'basketball') for (const a of [...ats].sort((a, b) => v(b, 'PTS') - v(a, 'PTS')).slice(0, 4)) xs.push([nom(a), `${v(a, 'PTS')} pts · ${v(a, 'REB')} reb · ${v(a, 'AST')} ast`, '', a.athlete.id]);
         else if (r.dep === 'football' && JUG_FED[s.name]) {
           const [q, ks] = JUG_FED[s.name];
-          for (const a of [...ats].sort((a, b) => v(b, 'YDS') - v(a, 'YDS')).slice(0, s.name === 'passing' ? 1 : 2)) xs.push([nom(a), ks.map(([k, u]) => (v(a, k) == null ? '' : `${v(a, k)}${u ? ' ' + u : ''}`)).filter(Boolean).join(' · '), q]);
-        } else if (r.dep === 'hockey' && /forwards|defenses/.test(s.name)) for (const a of ats) if (+v(a, 'G') + +v(a, 'A') > 0) xs.push([nom(a), [[+v(a, 'G'), 'gol', 'goles'], [+v(a, 'A'), 'asistencia', 'asistencias']].filter((z) => z[0]).map((z) => `${z[0]} ${z[0] === 1 ? z[1] : z[2]}`).join(' · ')]);
+          for (const a of [...ats].sort((a, b) => v(b, 'YDS') - v(a, 'YDS')).slice(0, s.name === 'passing' ? 1 : 2)) xs.push([nom(a), ks.map(([k, u]) => (v(a, k) == null ? '' : `${v(a, k)}${u ? ' ' + u : ''}`)).filter(Boolean).join(' · '), q, a.athlete.id]);
+        } else if (r.dep === 'hockey' && /forwards|defenses/.test(s.name)) for (const a of ats) if (+v(a, 'G') + +v(a, 'A') > 0) xs.push([nom(a), [[+v(a, 'G'), 'gol', 'goles'], [+v(a, 'A'), 'asistencia', 'asistencias']].filter((z) => z[0]).map((z) => `${z[0]} ${z[0] === 1 ? z[1] : z[2]}`).join(' · '), '', a.athlete.id]);
       }
     }
     const per = (p) => (p ? (r.dep === 'hockey' ? `P${p}` : `C${p}`) : '');
     const quien = (p) => ((((p.participants || [])[0] || {}).athlete || {}).displayName) || '';
     const S = r.dep === 'football' ? j.scoringPlays : r.dep === 'hockey' ? (j.plays || []).filter((p) => p.scoringPlay) : [];
+    const pid = (p) => String((((p.participants || [])[0] || {}).athlete || {}).id || '');
     const pn = (p) => (p.participants || []).map((q) => (q.athlete || {}).displayName).filter(Boolean);
     for (const p of S || []) {
       const tt = (p.type || {}).text || '', c = (p.clock || {}).displayValue || '', F_ = r.dep === 'football', q = F_ && (p.text || '').match(/^(.+?)\s+(\d+) Yd(?: pass from ([^(]+))?/i);
       const que = F_ ? (ANOTA.find(([re]) => re.test(tt)) || [0, 'Anotación'])[1] : '';
-      o.an.push({ cu: `${per((p.period || {}).number)} ${c}`, lado: ladoDe((p.team || {}).id), t: F_ ? (q ? q[1] : que) : quien(p) || 'Gol',
+      o.an.push({ cu: `${per((p.period || {}).number)} ${c}`, lado: ladoDe((p.team || {}).id), t: F_ ? (q ? q[1] : que) : quien(p) || 'Gol', id: F_ ? '' : pid(p),
         sub: F_ ? (q ? `${que}, ${q[2]} yarda${q[2] === '1' ? '' : 's'}${q[3] ? `, de ${q[3].trim()}` : ''}` : '') : pn(p).length > 1 ? `Asist.: ${pn(p).slice(1, 3).join(', ')}` : '',
         m: p.homeScore != null ? (r.inv ? [p.awayScore, p.homeScore] : [p.homeScore, p.awayScore]) : null });
     }
@@ -5609,10 +5776,10 @@
       const m = [0, 0]; o.tar = []; o.cam = [];
       for (const p of j.keyEvents || []) {
         const tt = (p.type || {}).text || '', cu = (p.clock || {}).displayValue || '', lado = ladoDe((p.team || {}).id), n = pn(p);
-        if (/card/i.test(tt)) o.tar.push({ cu, lado, c: /red/i.test(tt) ? 'r' : 'a', t: n[0] || 'Tarjeta' });
-        else if (/substitution/i.test(tt)) { if (n[0]) o.cam.push({ cu, lado, c: 'c', t: n[0], sub: n[1] ? `por ${n[1]}` : '' }); } else if (p.scoringPlay && !p.shootout && lado) {
+        if (/card/i.test(tt)) o.tar.push({ cu, lado, c: /red/i.test(tt) ? 'r' : 'a', t: n[0] || 'Tarjeta', id: pid(p) });
+        else if (/substitution/i.test(tt)) { if (n[0]) o.cam.push({ cu, lado, c: 'c', t: n[0], id: pid(p), sub: n[1] ? `por ${n[1]}` : '' }); } else if (p.scoringPlay && !p.shootout && lado) {
           m[lado === 'l' ? 0 : 1]++; const pro = /own goal/i.test(tt);
-          o.an.push({ cu, lado, t: (n[0] || 'Gol') + (pro ? ' (en contra)' : /penalty/i.test(tt) ? ' (penal)' : ''), sub: !pro && n[1] ? `Asist.: ${n[1]}` : '', m: [...m] });
+          o.an.push({ cu, lado, t: (n[0] || 'Gol') + (pro ? ' (en contra)' : /penalty/i.test(tt) ? ' (penal)' : ''), id: pro ? '' : pid(p), sub: !pro && n[1] ? `Asist.: ${n[1]}` : '', m: [...m] });
         }
       }
       for (const e of o.est) if (e[0] === 'Posesión (%)') for (const i of [1, 2]) if (!Number.isNaN(parseFloat(e[i]))) e[i] = String(Math.round(parseFloat(e[i])));
@@ -5680,7 +5847,7 @@
       ['', 'Min', 'Pts', 'Reb', 'Ast', '3P'].forEach((x) => h.append(el('th', '', x)));
       h.firstChild.append(conEscudo(g[q], nomCorto(g, g[q])));
       for (const j of [...box[k]].sort((a, b) => b.pts - a.pts || b.min - a.min)) {
-        const tr = el('tr'), p = P.get(j.id), T_ = tb ? tbDeJug(g.id, k, (nom || {})[j.id] || j.n) : null; tr.append(el('td', '', j.n), el('td', 'm', String(j.min)));
+        const tr = el('tr'), p = P.get(j.id), T_ = tb ? tbDeJug(g.id, k, (nom || {})[j.id] || j.n) : null, q0 = el('td'); q0.append(jf(el('span', '', j.n), g, k, (nom || {})[j.id] || j.n, j.id)); tr.append(q0, el('td', 'm', String(j.min)));
         for (const e of ['pts', 'reb', 'ast', 'tpm']) {
           const td = el('td', e === 'pts' ? 'p' : '', String(j[e])), st = !tb && p && p.stats.find((x) => x.k === e && x.lineas.length), li = tb ? ((T_ || {})[e] || [])[0] : st ? lineaCerca(st) : null;
           if (li != null) { hay = true; if (j[e] > li) td.classList.add('si'); else if (fin) td.classList.add('no'); td.append(el('small', '', nf(1).format(li))); }
@@ -5714,18 +5881,18 @@
       for (const p of (jx[k] || {}).props || []) {
         const z = lleva[p.pid]; if (!z) continue;
         const st = p.stats.find((e) => z[e.k] != null && e.lineas.length); if (!st) continue;
-        xs.push({ n: p.jugador, e: st, li: lineaCerca(st), v: z[st.k], c: p.clave });
+        xs.push({ n: p.jugador, id: p.pid, e: st, li: lineaCerca(st), v: z[st.k], c: p.clave });
       }
       if (tb) for (const id of Object.keys(nom || {}).filter((i) => lleva[i] && eqJ[i] === k)) {
         const n = nom[id], st = tbDeJug(g.id, k, n); if (!st) continue;
-        const e = Object.keys(NOM_ST).find((q_) => st[q_] && lleva[id][q_] != null); if (e) xs.push({ n, e: { nombre: NOM_ST[e] }, li: st[e][0], v: lleva[id][e], c: false });
+        const e = Object.keys(NOM_ST).find((q_) => st[q_] && lleva[id][q_] != null); if (e) xs.push({ n, id, e: { nombre: NOM_ST[e] }, li: st[e][0], v: lleva[id][e], c: false });
       }
       xs.sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || b.v / b.li - a.v / a.li);
       if (!xs.length) continue;
       const ul = el('ul', 'viv-lj'); s.append(conEscudo(g[q], nomCorto(g, g[q])), ul);
       for (const j of xs.slice(0, fin ? 8 : 4)) {
         const l = el('li', j.v > j.li ? 'si' : ''), b = el('i'); b.style.setProperty('--p', `${Math.min(100, 100 * j.v / j.li).toFixed(0)}%`);
-        const t = el('span', 'n'); t.append(el('b', '', j.n), el('small', '', j.e.nombre.toLowerCase()));
+        const t = el('span', 'n'); t.append(jf(el('b', '', j.n), g, k, j.n, j.id), el('small', '', j.e.nombre.toLowerCase()));
         const v = el('span', 'v'); v.append(el('b', '', nf(0).format(j.v)), document.createTextNode(` / ${nf(1).format(j.li)}`)); if (fin) v.append(marcaOk(j.v === j.li ? null : j.v > j.li, true));
         l.append(t, v, b); ul.append(l);
       }
@@ -5775,7 +5942,7 @@
       for (const [n, a, b] of est) s.append(caraACara(n, a, b)); caja.append(s);
     };
     const lineaT = (a) => {   // el local a la izquierda y el visitante a la derecha
-      const li = el('li', a.lado), w = el('span', 'viv-t', a.t); if (a.sub) w.append(el('small', '', a.sub));
+      const li = el('li', a.lado), w = el('span', 'viv-t'); w.append(a.id ? jf(el('span', '', a.t), g, a.lado, a.t.replace(/ \((penal|en contra)\)$/, ''), a.id) : a.t); if (a.sub) w.append(el('small', '', a.sub));
       li.append(el('span', 'viv-cu', a.cu)); if (a.c) li.append(el('i', 'viv-k ' + a.c)); else { const e = escudoEq(a.lado === 'l' ? g.local : g.visita); if (e) { e.className = 'mini-esc'; li.append(e); } }
       li.append(w); if (a.m) li.append(el('b', '', `${a.m[0]} – ${a.m[1]}`)); return li;
     };
@@ -5801,7 +5968,7 @@
       for (const [k, nom] of [['l', g.local], ['v', g.visita]]) {
         if (!J[k].length) continue;
         s.append(conEscudo(nom, nomCorto(g, nom))); const ul = el('ul', 'viv-ju');
-        for (const [n, t, q] of J[k]) { const li = el('li'); li.append(el('b', '', n), el('span', '', t)); if (q) li.title = q; ul.append(li); }
+        for (const [n, t, q, id] of J[k]) { const li = el('li'); li.append(id ? jf(el('b', '', n), g, k, (d.nom || {})[id] || n, String(id)) : el('b', '', n), el('span', '', t)); if (q) li.title = q; ul.append(li); }
         s.append(ul);
       }
       caja.append(s);
@@ -5934,7 +6101,7 @@ const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
     }).catch(() => {});
   };
   const arrancarVivo = () => {
-    seguro(arrancarSalud);
+    seguro(arrancarSalud); seguro(arrancarFicha);
     const enlaces = (n) => (VE ? Promise.resolve(VE) : leerJSON('datos/vivo_enlaces.json')).then((d) => {
       VE = d; tocVivo(true);
       traerRespaldo().then(() => { if ((JA && JA.juegos ? JA.juegos : []).filter((g) => yaEmpezoG(g) && !finalAH(g) && usarRespaldo(g.id)).length) { tocVivo(true); pintarVivos(); } pedirSinFinal(); if (fDia === 'ayer') seguro(pintarAnalisis); });   // lo último publicado sale de una vez y el de ahora lo reemplaza

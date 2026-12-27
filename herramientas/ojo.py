@@ -3,6 +3,7 @@
 Varias fallas solo se veían en la pantalla: los datos estaban bien y la página decía «Ya empezó» de un juego terminado, o el reloj cortaba nombres.
   - Análisis «Ayer» y «Hoy»: cada juego terminado (según la liga) dice Final con su marcador; uno en curso tiene marcador; uno por jugar no.
   - Abre juegos de cada liga y recorre sus pestañas: sin errores, sin textos rotos (undefined, NaN) y sin nada que se salga.
+  - Toca un jugador de cada deporte: tiene que traer su temporada y sus últimos juegos.
   - Picks, Posiciones e Historial tienen contenido.
   - Reloj (42 mm): portada y una ficha de cada liga, todas las pestañas, sin desborde.
 Lo que falla se vuelve a mirar a los 80 segundos (la página pregunta sola cada minuto) y solo entonces cuenta. Deja ojo.json en la rama «ojo».
@@ -27,6 +28,12 @@ PESTANAS = """async([i,raro,ancho])=>{const w=t=>new Promise(r=>setTimeout(r,t))
  const d=[...document.querySelectorAll('.an-juego')].find(x=>x.dataset.id===i);if(!d)return[];d.querySelector('summary').click();await w(700);const out=[],re=new RegExp(raro);
  for(const b of d.querySelectorAll('.an-tab')){b.click();await w(120);const t=d.innerText,m=t.match(re);if(m)out.push(b.textContent.trim()+': «'+t.slice(Math.max(0,m.index-25),m.index+20).replace(/\\s+/g,' ')+'»');
  if(document.documentElement.scrollWidth>ancho+1)out.push(b.textContent.trim()+': se sale de la pantalla')}d.open=false;return out}"""
+# toca hasta tres jugadores de la alineación: con uno que traiga sus últimos juegos basta
+JUGADOR = """async([i,raro])=>{const w=t=>new Promise(r=>setTimeout(r,t)),D=document.querySelector('#ficha-d');for(const x of document.querySelectorAll('.an-juego[open]'))x.open=false;
+ const d=[...document.querySelectorAll('.an-juego')].find(x=>x.dataset.id===i);if(!d||!D)return'nada';d.querySelector('summary').click();await w(500);
+ const b=[...d.querySelectorAll('.an-tab')].find(x=>x.textContent.trim()==='Jugadores');if(!b)return'nada';b.click();await w(300);const xs=[...d.querySelectorAll('.ali .jf')];if(!xs.length)return'nada';let r='';
+ for(const q of[0,3,6]){if(!xs[q])continue;xs[q].click();for(let t=0;t<30&&!D.querySelector('.fj-t,.fj-vacio');t++)await w(500);const T=D.innerText,m=T.match(new RegExp(raro));r=m?'sale con un texto roto: '+m[0]:D.querySelector('.fj-t')?'':'no trae sus números';D.close();if(!r||m)break}
+ d.open=false;return r}"""
 RELOJ = """async(raro)=>{const w=t=>new Promise(r=>setTimeout(r,t)),out=[],re=new RegExp(raro);await document.fonts.ready;
  for(const t of document.querySelectorAll('input[name=t],input[name=p]')){t.checked=true;t.dispatchEvent(new Event('change',{bubbles:true}));for(const q of['q-l','q-v']){const e=document.getElementById(q);if(e)e.checked=true;await w(60);
  if(document.documentElement.scrollWidth>innerWidth+1)out.push(t.id+': se sale de la pantalla');const m=document.body.innerText.match(re);if(m)out.push(t.id+': '+m[0]);
@@ -93,6 +100,13 @@ def mirar(base):
         for i in abiertos:
             for t in g.evaluate(PESTANAS, [i, RARO, 393]):
                 pon(f"ficha|{i}|{t[:12]}", f"En pantalla, {m.juegos()[i]['local']} – {m.juegos()[i]['visita']}, {t}")
+        dep = {}
+        for i in abiertos:
+            dep.setdefault(m.juegos()[i].get("deporte"), []).append(i)
+        for x, xs in dep.items():
+            r = [q for q in (g.evaluate(JUGADOR, [i, RARO]) for i in xs[:3]) if q != "nada"]
+            if r and all(r):
+                pon(f"jugador|{x}", f"En pantalla, la ficha de los jugadores de {x} {r[0]}")
         for h, nom in (("picks", "Picks"), ("posiciones", "Posiciones"), ("historial", "Historial")):
             q = c.new_page()
             q.on("pageerror", lambda e: errores.append(str(e)[:120]))
