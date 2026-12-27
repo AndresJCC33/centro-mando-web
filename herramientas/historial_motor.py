@@ -188,6 +188,10 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
                 H.pop(g["id"], None)
                 continue
             H[g["id"]] = foto(g, t, mk)
+    for g in juegos:      # 26-dic: la foto que se guardó «sin hora» toma la hora real; si no, no se califica hasta la medianoche
+        s = H.get(g["id"])
+        if s and s.get("sin_hora") and not g.get("sin_hora") and g.get("deporte") == "LVBP":
+            s.update(inicio=g["inicio"], sin_hora=False)
     calificar_pendientes(H, ahora, R, res_extra)
     quitar_aplazados(H, ahora)
     lista = sorted(H.values(), key=lambda x: x["inicio"], reverse=True)

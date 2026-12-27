@@ -2442,7 +2442,8 @@ def correr():
             # solo el marcador del MISMO día: en la LVBP los mismos equipos juegan días seguidos (serie) y buscar el de
             # ayer le ponía al juego de hoy el resultado de ayer (7 de 18 mal calificados hasta el 5-dic)
             k = ("LVBP", s_["local"], s_["visita"], datetime.fromisoformat(s_["inicio"]).date().isoformat())
-            return RES.get(k) or _lvbp_final(*k[1:])
+            dos = _es_segundo(s_["id"])
+            return _lvbp_final(*k[1:], n=int(dos)) or (None if dos else RES.get(k))
         HM.escribir(HM.actualizar(juegos, ahora, Resultados(), lvbp_res), picks)
     except Exception as e:  # noqa: BLE001
         import traceback
