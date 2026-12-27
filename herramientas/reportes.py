@@ -157,9 +157,12 @@ def comparar(jug, doc, ahora, nba=None, hora_nba=None, espn=None):
                 continue   # no hay reporte nuevo de ese equipo
             antes = est.get(k)
             est[k] = {q: v[:3] for q, v in hoy.items()}
-            if antes is None:
-                continue
             claves = {_n(c): c for c in x[lado].get("claves") or []}
+            if antes is None:   # 27-dic: el equipo entrega por primera vez. No es un cambio, pero el motor corrió sin saberlo (26-dic: Cunningham, McCollum)
+                doc.setdefault("entregas", []).extend(
+                    {"t": hora_nba, "juego": f"{dep}|{x['local']}|{x['visita']}|{x['inicio']}", "eq": eq, "nombre": c, "de": "Sin reporte", "a": hoy[q][1]}
+                    for q, c in claves.items() if dep == "NBA" and hora_nba and q in hoy and hoy[q][1] not in SI_JUEGA)
+                continue
             for q, c in claves.items():
                 a, b = (antes.get(q) or [c, None])[1], (hoy.get(q) or [c, None])[1]
                 if b is None and dep != "NBA":
@@ -173,6 +176,7 @@ def comparar(jug, doc, ahora, nba=None, hora_nba=None, espn=None):
     doc["estados"] = {k: v for k, v in est.items() if k in vivos}
     lim = ahora - timedelta(hours=HORAS_CAMBIO)
     doc["cambios"] = [c for c in cambios if _t(c["t"]) >= lim]
+    doc["entregas"] = [c for c in doc.get("entregas") or [] if _t(c["t"]) >= lim]
     return doc
 
 

@@ -202,7 +202,8 @@ def revisar_bajas(ahora=None):
         a2, u2 = _ultimo("correr_todo.yml", PRIV, TOKEN_PRIV)
         ult = max([u for u in (u1, u2) if u], default=None)
         if not (a1 or a2):
-            c = baja_que_pide_motor(_raw("reportes.json").get("cambios") or [], ult, ahora)
+            rep = _raw("reportes.json")
+            c = baja_que_pide_motor((rep.get("cambios") or []) + (rep.get("entregas") or []), ult, ahora)
             if c and minutos_privado(ahora) < MINUTOS_TOPE_BAJAS:
                 api("actions/workflows/nba_bajas.yml/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"}}, PRIV, TOKEN_PRIV)
                 print(f"{ahora:%H:%M} UTC · NBA: {c['nombre']} {c['de']} → {c['a']}: motor lanzado", flush=True)
