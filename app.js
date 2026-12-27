@@ -5676,6 +5676,9 @@
   const deHistorial = (id) => { const f = finalDe(id); return f ? { l: f.res[0], v: f.res[1], estado: 'post', fin: true, corto: 'Final' } : null; };
   const ponVivo = (raiz) => {
     const x = VIVO[raiz.dataset.id || raiz.dataset.viv] || deHistorial(raiz.dataset.id || raiz.dataset.viv);
+    if (x && x.estado === 'pre' && raiz.classList.contains('an-juego')) {   // pasó su hora y la liga no lo ha arrancado (27-dic, segundo juego de Caribes–Bravos)
+      const q = [...raiz.firstElementChild.querySelectorAll('.an-chip')].find((c) => /^Ya empezó/.test(c.textContent)); if (q) q.textContent = 'Por empezar';
+    }
     if (!x || x.estado === 'pre') return;
     if (raiz.dataset.foto) {   // «Ayer»: si ya dice el final no hay nada que poner; si acaba de terminar, el día se vuelve a armar con su «se dio»
       if (raiz.classList.contains('an-juego') && [...raiz.firstElementChild.querySelectorAll('.an-chip')].some((q) => /^Final/.test(q.textContent))) return;
@@ -5693,7 +5696,7 @@
       });
       let ch = s.querySelector('.an-chip-viv');
       if (!ch) {
-        const v = [...s.querySelectorAll('.an-chip')].find((q) => /^Ya empezó/.test(q.textContent));
+        const v = [...s.querySelectorAll('.an-chip')].find((q) => /^(Ya empezó|Por empezar)/.test(q.textContent));
         if (!v && x.fin && [...s.querySelectorAll('.an-chip')].some((q) => /^Final/.test(q.textContent))) return;   // ya dice el final
         ch = el('span', 'an-chip an-chip-viv'); if (v) { ch.title = v.textContent; v.replaceWith(ch); } else s.append(ch);
       }
