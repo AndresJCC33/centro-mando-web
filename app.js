@@ -5571,7 +5571,8 @@
       const n = q.currentInning, me = q.inningState === 'Middle' || q.inningState === 'End', alta = q.isTopInning;
       const o = { estado: e === 'Final' ? 'post' : e === 'Live' ? 'in' : 'pre', susp: e === 'Final' && /postpon|suspend|cancel/i.test(g.status.detailedState || ''), l: +g.teams.home.score || 0, v: +g.teams.away.score || 0,
         corto: n ? `${me ? 'Fin' : alta ? '▲' : '▼'} ${n}` : 'En juego', largo: n ? `${me ? 'Entre innings' : alta ? 'Alta' : 'Baja'} del ${n}.º` : 'En juego',
-        ls: (q.innings || []).map((i) => [i.home.runs, i.away.runs]), sit: e === 'Live' && q.outs != null && !me ? `${q.outs} out${q.outs === 1 ? '' : 's'}` : '' };
+        ls: (q.innings || []).map((i) => [i.home.runs, i.away.runs]), sit: e === 'Live' && q.outs != null && !me ? `${q.outs} out${q.outs === 1 ? '' : 's'}` : '' };   // los outs, en letras, para las listas
+      if (e === 'Live' && !o.susp) { o.jd = deJugada(r, q); if (o.jd && !me) o.mini = { bas: o.jd.bas, o: o.jd.o }; }
       if (t.home) o.est = [['Hits', t.home.hits, t.away.hits], ['Errores', t.home.errors, t.away.errors], ['Dejados en base', t.home.leftOnBase, t.away.leftOnBase]];
       return o;
     }
@@ -5654,7 +5655,7 @@
     for (const g of xs) {
       const x = VIVO[g.id], b = el('button', 'viv-j' + (x.fin ? ' fin' : x.resp ? ' resp' : '')); b.type = 'button';
       const [cl, cv] = coloresDe(g); b.style.setProperty('--cl', cl); b.style.setProperty('--cv', cv);
-      const h = el('span', 'viv-h'); h.append(marcaLiga(g.liga), el('b', '', x.corto)); b.append(h);
+      const h = el('span', 'viv-h'); h.append(marcaLiga(g.liga)); if (x.mini && !x.fin && !x.resp) h.append(miniBases(x.mini)); h.append(el('b', '', x.corto)); b.append(h);
       for (const [k, nom] of [['l', g.local], ['v', g.visita]]) {
         const w = el('span', 'viv-eq' + (x.fin && x[k] < x[k === 'l' ? 'v' : 'l'] ? ' menos' : '')), e = escudoEq(nom); if (e) w.append(e);
         w.append(el('span', 'viv-n', nomCorto(g, nom)));
@@ -5694,12 +5695,76 @@
         ch = el('span', 'an-chip an-chip-viv'); if (v) { ch.title = v.textContent; v.replaceWith(ch); } else s.append(ch);
       }
       ch.textContent = x.corto; ch.classList.toggle('fin', !!x.fin || !!x.resp);
+      if (x.mini && !x.fin && !x.resp) ch.append(miniBases(x.mini));
     } else {
-      const h = raiz.querySelector('.cartel-c > b'); if (h) { h.textContent = x.corto; h.classList.toggle('viv-r', !x.fin && !x.resp); }
+      const h = raiz.querySelector('.cartel-c > b'); if (h) { h.textContent = x.corto; h.classList.toggle('viv-r', !x.fin && !x.resp); const v = raiz.querySelector('.cartel-c > .mb'); if (v) v.remove(); if (x.mini && !x.fin && !x.resp) h.after(miniBases(x.mini)); }
       const ps = raiz.querySelectorAll('.cartel-p > div');
       [x.l, x.v].forEach((n, i) => { if (!ps[i]) return; let b = ps[i].querySelector('b'); if (!b) { b = el('b', ''); ps[i].prepend(b); } b.textContent = n; });
     }
   };
+
+  // ---------------------------------------------------------------- LVBP en vivo: el diamante (27-dic, Andrés: «cuántos outs van, si hay hombre en
+  // bases, quién está bateando»). La liga publica lanzamiento por lanzamiento; con el juego abierto se le pregunta cada 10 s.
+  const CAMPOS_JUG = 'gameData,status,abstractGameState,detailedState,runs,errors,leftOnBase,innings,num,liveData,plays,allPlays,currentPlay,result,event,about,isComplete,halfInning,inning,matchup,batter,pitcher,id,fullName,count,balls,strikes,outs,playEvents,details,description,isPitch,linescore,currentInning,inningState,isTopInning,offense,first,second,third,onDeck,inHole,defense,boxscore,teams,home,away,players,person,stats,batting,pitching,hits,atBats,strikeOuts,numberOfPitches,seasonStats,avg,era';
+  const LANZ_LVBP = { Ball: 'bola', 'Ball In Dirt': 'bola al piso', Pitchout: 'bola abierta', 'Called Strike': 'strike cantado', 'Swinging Strike': 'strike, le hizo swing', 'Swinging Strike (Blocked)': 'strike, le hizo swing', 'Missed Bunt': 'strike, falló el toque',
+    Foul: 'foul', 'Foul Tip': 'foul tip', 'Foul Bunt': 'foul de toque', 'Hit By Pitch': 'golpeado' };
+  const JUGADA = {};
+  const perJ = (p) => (p && p.id ? { id: String(p.id), n: p.fullName } : null);
+  // de lo que publica la liga (con o sin el detalle de cada turno) → lo que se dibuja; entre innings, los que vienen a batear
+  const deJugada = (r, q, L) => {
+    const of = q.offense || {}, de = q.defense || {}, me = q.inningState === 'Middle' || q.inningState === 'End', alta = me ? q.inningState === 'End' : !!q.isTopInning;
+    if (!q.currentInning || !of.batter) return null;
+    const c = ((L || {}).plays || {}).currentPlay, cerrado = !me && !!c && !!(c.about || {}).isComplete, T = ((L || {}).boxscore || {}).teams || {};
+    const J = (p) => { const k = p && 'ID' + p.id, x = p && (((T.home || {}).players || {})[k] || ((T.away || {}).players || {})[k]); return x || {}; };
+    const bat = (p) => { const x = J(p), b = (x.stats || {}).batting || {}, a = ((x.seasonStats || {}).batting || {}).avg; return p && { ...perJ(p), d: [b.atBats != null ? (b.atBats ? `${b.hits} de ${b.atBats} hoy` : 'Primer turno') : '', a && !/-/.test(a) ? a : ''].filter(Boolean).join(' · ') }; };
+    const lan = (p) => { const x = J(p), b = (x.stats || {}).pitching || {}, a = ((x.seasonStats || {}).pitching || {}).era; return p && { ...perJ(p), d: [b.numberOfPitches != null ? `${b.numberOfPitches} lanz.` : '', b.strikeOuts ? `${b.strikeOuts} K` : '', a && !/-/.test(a) ? `${a} EFE` : ''].filter(Boolean).join(' · ') }; };
+    const fila = [of.batter, of.onDeck, of.inHole].filter(Boolean).slice(cerrado ? 1 : 0), ev = (c && !cerrado && !me ? c.playEvents || [] : []).filter((e) => e.isPitch).pop();
+    return { me, inn: q.currentInning + (q.inningState === 'End' ? 1 : 0), lado: alta === !!r.inv ? 'l' : 'v', viene: cerrado || me, bas: me ? [null, null, null] : [of.first, of.second, of.third].map(perJ), b: cerrado || me ? 0 : q.balls || 0, s: cerrado || me ? 0 : q.strikes || 0, o: me ? 0 : q.outs || 0,
+      bat: bat(fila[0]), sig: fila.slice(1).map(perJ), lan: lan(de.pitcher), ult: (ev && LANZ_LVBP[(ev.details || {}).description]) || '',
+      jug: (((L || {}).plays || {}).allPlays || []).filter((p) => (p.about || {}).isComplete && EV_LVBP[(p.result || {}).event]).slice(-3).reverse().map((p) => ({ ...perJ((p.matchup || {}).batter), e: EV_LVBP[p.result.event], cu: `${p.about.halfInning === 'top' ? '↑' : '↓'}${p.about.inning}` })) };
+  };
+  const textoBases = (bas) => { const q = bas.map((x, i) => (x ? `${i + 1}.ª` : '')).filter(Boolean); return q.length === 3 ? 'Bases llenas' : q.length ? `Corredor${q.length > 1 ? 'es' : ''} en ${q.join(' y ')}` : 'Bases vacías'; };
+  const ROMBO = (x, y, r, si) => `<path d="M${x} ${y - r} ${x + r} ${y} ${x} ${y + r} ${x - r} ${y}Z"${si ? ' class="si"' : ''}/>`;
+  const miniBases = (m) => {   // para las filas: las bases y los outs en chiquito
+    const i = el('span', 'mb'); i.setAttribute('role', 'img'); i.setAttribute('aria-label', `${textoBases(m.bas)}, ${m.o} out${m.o === 1 ? '' : 's'}`);
+    i.innerHTML = `<svg viewBox="0 0 34 26">${ROMBO(17, 7, 5.6, m.bas[1])}${ROMBO(9, 15, 5.6, m.bas[2])}${ROMBO(25, 15, 5.6, m.bas[0])}<circle cx="12.5" cy="23.3" r="2.2"${m.o > 0 ? ' class="si"' : ''}/><circle cx="21.5" cy="23.3" r="2.2"${m.o > 1 ? ' class="si"' : ''}/></svg>`;
+    return i;
+  };
+  const puntosJ = (t, n, max, c) => { const s = el('span', 'dj-c ' + c), w = el('span'); s.append(el('b', '', t)); for (let i = 0; i < max; i++) w.append(el('i', i < n ? 'si' : '')); w.setAttribute('role', 'img'); w.setAttribute('aria-label', String(n)); s.append(w); return s; };
+  const bloqueJugada = (g) => {
+    const x = VIVO[g.id], y = JUGADA[g.id], J = y && y.d && Date.now() - y.ok < 45e3 ? y.d : (x || {}).jd, c = el('div', 'dj'); c.dataset.j = g.id;
+    if (!x || x.fin || x.estado !== 'in' || !J) return c;
+    const otro = J.lado === 'l' ? 'v' : 'l', eq = (k) => g[k === 'l' ? 'local' : 'visita'];
+    const nom = (p, X, Y, a) => { if (!p) return ''; const n = apeAli(p.n); return `<text x="${X}" y="${Y}" text-anchor="${a}"${n.length > 11 ? ' textLength="88" lengthAdjust="spacingAndGlyphs"' : ''}>${n.replace(/[<&]/g, '')}</text>`; };
+    const d = el('div', 'dj-d'); d.setAttribute('aria-label', textoBases(J.bas));
+    d.innerHTML = `<svg viewBox="0 0 320 152"><path class="pasto" d="M160 150 20 62Q160-58 300 62Z"/><path class="tierra" d="M160 149 74 82Q160 0 246 82Z"/><path class="cuadro" d="M160 128 104 84 160 40 216 84Z"/><path class="raya" d="M20 62 160 150 300 62"/><circle class="loma" cx="160" cy="86" r="6"/>
+      ${ROMBO(216, 84, 13, J.bas[0])}${ROMBO(160, 38, 13, J.bas[1])}${ROMBO(104, 84, 13, J.bas[2])}<path class="home" d="M152 125h16v7l-8 8-8-8z"/>${nom(J.bas[0], 231, 107, 'start')}${nom(J.bas[1], 160, 17, 'middle')}${nom(J.bas[2], 89, 107, 'end')}</svg>`;
+    { let i = 0; for (const p of J.bas) if (p) jf(d.querySelectorAll('text')[i++], g, J.lado, p.n, p.id); }
+    d.classList.toggle('me', J.me);
+    c.append(d);
+    const k = el('div', 'dj-k'); k.append(puntosJ('Bolas', J.b, 3, 'b'), puntosJ('Strikes', J.s, 2, 's'), puntosJ('Outs', J.o, 2, 'o')); c.append(k);
+    const fila = (et, p, lado) => { if (!p) return; const f = el('div', 'dj-f'), w = el('span', 'dj-n'), e = escudoEq(eq(lado)); if (e) { e.className = 'mini-esc'; f.append(e); } w.append(jf(el('b', '', p.n), g, lado, p.n, p.id)); if (p.d) w.append(el('small', '', p.d)); f.append(w, el('span', 'dj-et', et)); c.append(f); };
+    fila(J.me ? `Abre el ${J.inn}.º` : J.viene ? 'Viene a batear' : 'Batea', J.bat, J.lado); fila('Lanza', J.lan, otro);
+    if (J.sig.length) { const p = el('p', 'dj-s', 'Siguen: '); J.sig.forEach((q, i) => { if (i) p.append(', '); p.append(jf(el('span', '', apeAli(q.n)), g, J.lado, q.n, q.id)); }); if (J.ult) p.append(el('span', 'u', `Último lanzamiento: ${J.ult}`)); c.append(p); }
+    if (J.jug && J.jug.length) { const ul = el('ul', 'dj-u'); ul.setAttribute('aria-label', 'Últimas jugadas'); for (const q of J.jug) { const li = el('li'); li.append(el('small', '', q.cu), el('b', '', q.n), el('span', '', q.e)); ul.append(li); } c.append(ul); }
+    return c;
+  };
+  const tocJugada = () => {
+    if (document.hidden) return;
+    for (const c of document.querySelectorAll('.viv-panel')) {
+      const id = c.dataset.viv, r = refVivo(id), x = VIVO[id], y = JUGADA[id] || (JUGADA[id] = { t: 0, ok: 0 });
+      if (!c.offsetParent || !r || r.ruta !== 'mlb' || !x || x.fin || x.estado !== 'in' || y.va || Date.now() - y.t < 9e3) continue;
+      y.t = Date.now(); y.va = true;
+      pedir(`https://statsapi.mlb.com/api/v1.1/game/${r.ev}/feed/live?fields=${CAMPOS_JUG}`, 9000).then((j) => {
+        // el marcador, los outs y el diamante salen de la misma lectura: así nunca se contradicen
+        const q = j.liveData.linescore || {}, d = deJugada(r, q, j.liveData), T = q.teams || {}; if (!d || !T.home) return;
+        const m = deMarcador(r, { dates: [{ games: [{ status: j.gameData.status || {}, teams: { home: { score: T.home.runs }, away: { score: T.away.runs } }, linescore: q }] }] });
+        if (m.estado === 'pre') return;
+        y.d = d; y.ok = Date.now(); anotarVivo(id, m); pintarVivos();
+      }).catch(() => {}).then(() => { y.va = false; });
+    }
+  };
+  setInterval(() => seguro(tocJugada), 5e3);
 
   // ---- pestaña «En vivo» de la tarjeta: puntos por periodo, probabilidad de ahora, anotaciones, estadísticas y líderes
   const EST_V = {
@@ -5715,6 +5780,9 @@
     [/interception/i, 'Touchdown de intercepción'], [/fumble/i, 'Touchdown de balón suelto'], [/kick.*touchdown|punt.*touchdown|return.*touchdown/i, 'Touchdown de regreso'], [/touchdown/i, 'Touchdown']];
   // LVBP: quién trajo cada carrera, los lanzadores que deciden y los que más batearon
   const EV_LVBP = { Single: 'sencillo', Double: 'doble', Triple: 'triple', 'Home Run': 'jonrón', Walk: 'base por bolas', 'Intent Walk': 'base intencional', 'Hit By Pitch': 'golpeado', 'Sac Fly': 'elevado de sacrificio', 'Sac Bunt': 'toque de sacrificio',
+    Strikeout: 'ponche', Flyout: 'elevado', Lineout: 'línea', 'Pop Out': 'elevado al cuadro', 'Double Play': 'doble play', 'Strikeout Double Play': 'ponche y doble play', 'Sac Fly Double Play': 'elevado de sacrificio y doble play', 'Triple Play': 'triple play', 'Bunt Groundout': 'toque, out', 'Bunt Pop Out': 'toque elevado, out',
+    'Catcher Interference': 'interferencia del receptor', 'Runner Out': 'out en las bases', 'Caught Stealing 2B': 'out robando segunda', 'Caught Stealing 3B': 'out robando tercera', 'Caught Stealing Home': 'out robando el plato', 'Pickoff 1B': 'sorprendido en primera', 'Pickoff 2B': 'sorprendido en segunda', 'Pickoff 3B': 'sorprendido en tercera',
+    'Pickoff Caught Stealing 2B': 'out robando segunda', 'Pickoff Caught Stealing 3B': 'out robando tercera', 'Pickoff Caught Stealing Home': 'out robando el plato',
     Groundout: 'rodado', Forceout: 'rodado', 'Fielders Choice': 'jugada de selección', 'Fielders Choice Out': 'jugada de selección', 'Field Error': 'error', 'Grounded Into DP': 'doble play', 'Wild Pitch': 'lanzamiento desviado', 'Passed Ball': 'pasbol', Balk: 'balk' };
   const deDetalleLVBP = (r, j) => {
     const g = j.dates[0].games[0], o = { an: [], jug: { l: [], v: [] }, dec: [] };
@@ -5913,8 +5981,8 @@
     const s0 = el('section', 'an-bloque viv-b');
     const cab = el('div', 'viv-cab'); cab.append(el('i', 'viv-punto' + (x.fin ? ' no' : '')), el('b', '', x.fin ? x.corto : x.largo));
     const sit = x.down && !x.fin ? `${x.down[0]}.º y ${x.down[1]}${x.bal ? ` · balón de ${nomCorto(g, x.bal === 'l' ? g.local : g.visita)}` : ''}${x.roja ? ' · zona roja' : ''}` : x.sit || '';
-    if (sit) cab.append(el('span', '', sit));
-    s0.append(cab);
+    if (sit && !x.jd) cab.append(el('span', '', sit));   // con el diamante a la vista, los outs van en sus puntos
+    s0.append(cab); if (r.ruta === 'mlb' && !x.fin) { s0.append(bloqueJugada(g)); setTimeout(() => seguro(tocJugada), 30); }
     if (x.ls && x.ls.length) {
       const t = el('table', 'viv-ls'), n = Math.max(x.ls.length, r.dep === 'hockey' ? 3 : r.liga === 'mens-college-basketball' ? 2 : r.ruta === 'mlb' ? 9 : 4), h = el('tr'), reg = r.dep === 'hockey' ? 3 : r.liga === 'mens-college-basketball' ? 2 : r.ruta === 'mlb' ? 99 : 4;
       h.append(el('th')); for (let i = 1; i <= n; i++) h.append(el('th', '', i > reg ? 'TE' : String(i))); h.append(el('th', 'tot', 'T')); t.append(h);
@@ -6044,6 +6112,7 @@ const llega = (d) => { D_.d = d; D_.malD = 0; repintarViv(id); };
     const porLiga = {}; for (const g of activos) { const r = refVivo(g.id); porLiga[r.ruta] = (porLiga[r.ruta] || 0) + 1; }
     for (const g of activos) {
       const id = g.id, r = refVivo(id);
+      if (JUGADA[id] && Date.now() - (JUGADA[id].ok || 0) < 12e3) continue;   // con el juego abierto ya se lee lanzamiento por lanzamiento
       if (VPIDE.has(id)) continue;   // la anterior sigue en camino; se corta sola a los 8 s
       VPIDE.add(id);
       (r.ruta !== 'mlb' && porLiga[r.ruta] > 1 ? leerEnLista(r, g.inicio) : leerMarcador(r)).then((x) => sinAtras(id, r, x)).then((x) => { VMAL[id] = 0; anotarVivo(id, x); }).catch(() => {
