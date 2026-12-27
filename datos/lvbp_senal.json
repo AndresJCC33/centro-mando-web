@@ -1005,7 +1005,7 @@
    "inicio": "2026-12-27T21:30:00Z",
    "sp_local": "Enderson Franco",
    "sp_visita": "Bo Takahashi",
-   "tb_t": "2026-12-27T16:26-04:00",
+   "tb_t": "2026-12-27T16:29-04:00",
    "tb_ml": [
     1.87,
     1.833
@@ -1085,7 +1085,7 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 29 · MiLB/MLB 199)"
     }
    ],
-   "generado": "2026-12-27T16:27-04:00"
+   "generado": "2026-12-27T16:32-04:00"
   },
   "869878": {
    "game_pk": "869878",
@@ -1094,7 +1094,7 @@
    "inicio": "2026-12-27T21:30:00Z",
    "sp_local": "Andry Lara",
    "sp_visita": "Albert Suárez",
-   "tb_t": "2026-12-27T16:26-04:00",
+   "tb_t": "2026-12-27T16:29-04:00",
    "tb_ml": [
     1.714,
     2.0
@@ -1140,7 +1140,96 @@
      "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 234 · MiLB/MLB 524)"
     }
    ],
-   "generado": "2026-12-27T16:27-04:00"
+   "generado": "2026-12-27T16:32-04:00"
+  },
+  "869880": {
+   "game_pk": "869880",
+   "local": "Cardenales de Lara",
+   "visita": "Tiburones de La Guaira",
+   "inicio": "2026-12-27T21:30:00Z",
+   "sp_local": "Max Castillo",
+   "sp_visita": "Triston McKenzie",
+   "tb_t": "2026-12-27T16:29-04:00",
+   "tb_ml": [
+    1.625,
+    2.15
+   ],
+   "tb_tot": [
+    12.5,
+    1.833,
+    1.87
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.625,
+     "p_final": 0.6002513007937318,
+     "p_mercado": 0.5695364238410596,
+     "p_mezcla": 0.5881815090527653,
+     "ev": -0.02459163621018584,
+     "ev_mezcla": -0.044205047789256324,
+     "filtro": "CONFIANZA SIN EV",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Max Castillo",
+     "abridor_visit": "Triston McKenzie",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 842 · MiLB/MLB 583)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 11 · MiLB/MLB 645)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.15,
+     "p_final": 0.3997486992062682,
+     "p_mercado": 0.4304635761589404,
+     "p_mezcla": 0.4118184909472347,
+     "ev": -0.1405402967065234,
+     "ev_mezcla": -0.11459024446344546,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Max Castillo",
+     "abridor_visit": "Triston McKenzie",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 842 · MiLB/MLB 583)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 11 · MiLB/MLB 645)"
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 12.5,
+     "cuota": 1.833,
+     "p_final": 0.40892347408177815,
+     "p_mercado": 0.5049959492303538,
+     "p_mezcla": 0.41804613688326125,
+     "ev": -0.2504432720081006,
+     "ev_mezcla": -0.2337214310929821,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.9031464860477498,
+     "abridor_local": "Max Castillo",
+     "abridor_visit": "Triston McKenzie",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 842 · MiLB/MLB 583)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 11 · MiLB/MLB 645)"
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 12.5,
+     "cuota": 1.87,
+     "p_final": 0.5910765259182219,
+     "p_mercado": 0.4950040507696462,
+     "p_mezcla": 0.5819538631167389,
+     "ev": 0.10531310346707501,
+     "ev_mezcla": 0.08825372402830178,
+     "filtro": "PICK CONFIABLE",
+     "k_mezcla": 0.9031464860477498,
+     "abridor_local": "Max Castillo",
+     "abridor_visit": "Triston McKenzie",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 842 · MiLB/MLB 583)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 11 · MiLB/MLB 645)"
+    }
+   ],
+   "generado": "2026-12-27T16:32-04:00"
   }
  }
 }
