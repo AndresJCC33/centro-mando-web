@@ -18,11 +18,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.1956,
-"clv": 0.0661,
+"p_cierre": 0.1843,
+"clv": 0.0044,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -42,12 +43,12 @@
 "ventaja": 0.1232,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.0624,
-"clv": 0.1232,
+"p_cierre": 0.0603,
+"clv": 0.0854,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -67,12 +68,12 @@
 "ventaja": 0.0474,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.5187,
-"clv": 0.0374,
+"p_cierre": 0.5152,
+"clv": 0.0304,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -92,12 +93,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.2442,
-"clv": 0.0403,
+"p_cierre": 0.2423,
+"clv": 0.0322,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T11:20-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -122,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T11:20-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
@@ -147,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "da614c397d7e606863247ea98b998b13|Cardiff City",
@@ -172,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "1464e5b2d666925ef7cf20fdc9540e0e|Bolton Wanderers",
@@ -197,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "d81204c5ccbb5c398f828485430bd212|Bristol City",
@@ -222,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "99af2e7079e930122d2be1d425da4bb7|Lincoln City",
@@ -247,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "329f6584171248cf65e86ad42b7934fb|Charlton Athletic",
@@ -272,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T09:53-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Brighton and Hove Albion",
@@ -297,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T11:20-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Draw",
@@ -322,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T11:20-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "66cb0f1b125af7ca4659af3183762b24|Crystal Palace",
@@ -342,12 +343,12 @@
 "ventaja": 0.0487,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-25T10:05-04:00",
-"p_cierre": 0.1065,
-"clv": -0.095,
+"p_cierre": 0.1053,
+"clv": -0.1052,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T11:20-04:00"
+"foto_cierre": "2026-12-27T12:46-04:00"
 },
 {
 "id": "ed51126bb981ccdc5f5eb1ce0a811f95|Draw",
@@ -369,9 +370,9 @@
 "detectado": "2026-12-25T04:05-04:00",
 "p_cierre": 0.3392,
 "clv": 0.0346,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-27T09:53-04:00"
 },
 {
@@ -394,9 +395,9 @@
 "detectado": "2026-12-25T04:05-04:00",
 "p_cierre": 0.3018,
 "clv": 0.0412,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-1",
+"unidades": 2.45,
 "foto_cierre": "2026-12-27T06:59-04:00"
 },
 {
