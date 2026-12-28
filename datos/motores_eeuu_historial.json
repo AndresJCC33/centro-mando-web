@@ -646,6 +646,21 @@
 "gano_local": null
 },
 {
+"id": "NHL|WSH|EDM|2026-12-28",
+"deporte": "NHL",
+"fecha": "2026-12-28",
+"partido": "Edmonton Oilers @ Washington Capitals",
+"k_local": "WSH",
+"k_visita": "EDM",
+"p_motor": 0.5609,
+"p_mercado": null,
+"p_final": 0.5883,
+"pts_local": 3.2,
+"pts_visita": 2.9,
+"marcador": null,
+"gano_local": null
+},
+{
 "id": "NFL|ATL|TB|2026-12-27",
 "deporte": "NFL",
 "fecha": "2026-12-27",
