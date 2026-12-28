@@ -1,6 +1,54 @@
 {
 "picks": [
 {
+"id": "f62dba1e231083f489c391271a1f171c|New England Patriots",
+"evento": "f62dba1e231083f489c391271a1f171c",
+"deporte_api": "americanfootball_nfl",
+"liga": "NFL",
+"deporte": "NFL",
+"fecha": "2027-01-03",
+"inicio": "2027-01-03T21:20-04:00",
+"partido": "New England Patriots vs Denver Broncos",
+"seleccion": "New England Patriots",
+"clave": "New England Patriots",
+"cuota": 165,
+"cuota_dec": 2.65,
+"casa": "Unibet (SE)",
+"p_justa": 0.3957,
+"ventaja": 0.0486,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-28T03:09-04:00",
+"p_cierre": 0.3957,
+"clv": 0.0486,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
+"evento": "e5dd9cc3fd5452d55c250949e946743d",
+"deporte_api": "americanfootball_nfl",
+"liga": "NFL",
+"deporte": "NFL",
+"fecha": "2027-01-03",
+"inicio": "2027-01-03T14:00-04:00",
+"partido": "Atlanta Falcons vs New Orleans Saints",
+"seleccion": "New Orleans Saints",
+"clave": "New Orleans Saints",
+"cuota": -139,
+"cuota_dec": 1.72,
+"casa": "Unibet (SE)",
+"p_justa": 0.608,
+"ventaja": 0.0457,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-28T03:09-04:00",
+"p_cierre": 0.608,
+"clv": 0.0457,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
 "evento": "9c2249676e25040a6e28e430b8067ed3",
 "deporte_api": "soccer_epl",
@@ -18,12 +66,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.1838,
-"clv": 0.0017,
+"p_cierre": 0.1841,
+"clv": 0.0033,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -48,7 +96,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -73,7 +121,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -93,12 +141,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.2342,
-"clv": -0.0023,
+"p_cierre": 0.2346,
+"clv": -0.0006,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -123,7 +171,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
@@ -143,12 +191,12 @@
 "ventaja": 0.0512,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T12:39-04:00",
-"p_cierre": 0.3886,
-"clv": 0.0104,
+"p_cierre": 0.3876,
+"clv": 0.0078,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "da614c397d7e606863247ea98b998b13|Cardiff City",
@@ -173,7 +221,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "1464e5b2d666925ef7cf20fdc9540e0e|Bolton Wanderers",
@@ -198,7 +246,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "d81204c5ccbb5c398f828485430bd212|Bristol City",
@@ -218,12 +266,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T12:39-04:00",
-"p_cierre": 0.2993,
-"clv": -0.0422,
+"p_cierre": 0.3014,
+"clv": -0.0355,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "99af2e7079e930122d2be1d425da4bb7|Lincoln City",
@@ -248,7 +296,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "329f6584171248cf65e86ad42b7934fb|Charlton Athletic",
@@ -268,12 +316,12 @@
 "ventaja": 0.0429,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T12:39-04:00",
-"p_cierre": 0.152,
-"clv": 0.026,
+"p_cierre": 0.1573,
+"clv": 0.0618,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Brighton and Hove Albion",
@@ -293,12 +341,12 @@
 "ventaja": 0.0305,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.3804,
-"clv": 0.0157,
+"p_cierre": 0.3917,
+"clv": 0.0458,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Draw",
@@ -318,12 +366,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T16:29-04:00",
-"p_cierre": 0.2885,
-"clv": 0.0533,
+"p_cierre": 0.2827,
+"clv": 0.0321,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T01:14-04:00"
+"foto_cierre": "2026-12-28T03:09-04:00"
 },
 {
 "id": "905903cb978f25e3d19378be9f4d166a|Los Angeles Clippers",
