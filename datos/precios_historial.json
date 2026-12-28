@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -68,12 +68,12 @@
 "ventaja": 0.0474,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.489,
-"clv": -0.022,
+"p_cierre": 0.4536,
+"clv": -0.0928,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -93,12 +93,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.2387,
-"clv": 0.0169,
+"p_cierre": 0.2342,
+"clv": -0.0023,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "da614c397d7e606863247ea98b998b13|Cardiff City",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "1464e5b2d666925ef7cf20fdc9540e0e|Bolton Wanderers",
@@ -198,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "d81204c5ccbb5c398f828485430bd212|Bristol City",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "99af2e7079e930122d2be1d425da4bb7|Lincoln City",
@@ -248,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "329f6584171248cf65e86ad42b7934fb|Charlton Athletic",
@@ -273,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Brighton and Hove Albion",
@@ -293,12 +293,12 @@
 "ventaja": 0.0305,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.3786,
-"clv": 0.0109,
+"p_cierre": 0.3804,
+"clv": 0.0157,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Draw",
@@ -318,12 +318,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T16:29-04:00",
-"p_cierre": 0.2822,
-"clv": 0.0303,
+"p_cierre": 0.2885,
+"clv": 0.0533,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-27T19:15-04:00"
+"foto_cierre": "2026-12-28T01:14-04:00"
 },
 {
 "id": "905903cb978f25e3d19378be9f4d166a|Los Angeles Clippers",
@@ -345,9 +345,9 @@
 "detectado": "2026-12-27T21:43-04:00",
 "p_cierre": 0.1948,
 "clv": 0.0521,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "117-119",
+"unidades": -1.0
 },
 {
 "id": "f6dae664b09deb354075b57032fdf18c|Atlanta Hawks",
@@ -369,9 +369,9 @@
 "detectado": "2026-12-27T19:02-04:00",
 "p_cierre": 0.3629,
 "clv": -0.0202,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "132-96",
+"unidades": -1.0,
 "foto_cierre": "2026-12-27T19:15-04:00"
 },
 {
