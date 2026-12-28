@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "dd26c58d8d16d61459d2f466db206ed5|Fulham",
@@ -197,7 +197,8 @@
 "clv": 0.0465,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
@@ -222,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "da614c397d7e606863247ea98b998b13|Cardiff City",
@@ -247,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "1464e5b2d666925ef7cf20fdc9540e0e|Bolton Wanderers",
@@ -272,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "d81204c5ccbb5c398f828485430bd212|Bristol City",
@@ -297,7 +298,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "99af2e7079e930122d2be1d425da4bb7|Lincoln City",
@@ -317,12 +318,12 @@
 "ventaja": 0.0375,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T12:39-04:00",
-"p_cierre": 0.2834,
-"clv": 0.0202,
+"p_cierre": 0.2804,
+"clv": 0.0094,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "329f6584171248cf65e86ad42b7934fb|Charlton Athletic",
@@ -347,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Brighton and Hove Albion",
@@ -372,7 +373,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Draw",
@@ -397,7 +398,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "ceaad85f17bd8cb38c3d891b53f18dc7|New Orleans Pelicans",
@@ -417,12 +418,12 @@
 "ventaja": 0.0343,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-28T14:01-04:00",
-"p_cierre": 0.3825,
-"clv": -0.0055,
+"p_cierre": 0.3789,
+"clv": -0.0149,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-28T16:57-04:00"
+"foto_cierre": "2026-12-28T17:09-04:00"
 },
 {
 "id": "905903cb978f25e3d19378be9f4d166a|Los Angeles Clippers",
