@@ -177,6 +177,9 @@ def r_calendario(m):
     mal, n = [], 0
     J = m.juegos()
     por = {m.enlace(i): g for i, g in J.items() if m.enlace(i)}
+    # 28-dic: un juego entra a la página con su precio. Si los precios completos son de hace rato, eso es lo que hay que pedir
+    comp = m.d("precios").get("completa")
+    arregla = "precios.yml" if not comp or m.ahora - T(comp) > timedelta(minutes=75) else "actualizar.yml"
     rutas = [(d, r) for d, r in LIGAS.items()] + [(v, k) for k, v in NOMBRE.items()]
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(lambda x: m.espn(x[1], 0), rutas))
@@ -188,7 +191,7 @@ def r_calendario(m):
             n += 1
             g, eq = por.get(f"{ruta}/{ev}"), e.get("shortName") or e.get("name")
             if not g:
-                mal.append((f"falta|{ev}", f"{nom}: falta {eq}, {hh(T(e['date']))}", "actualizar.yml"))
+                mal.append((f"falta|{ev}", f"{nom}: falta {eq}, {hh(T(e['date']))}", arregla))
             elif not g.get("sin_hora") and abs((T(g["inicio"]) - T(e["date"])).total_seconds()) > 15 * 60:
                 mal.append((f"hora|{ev}", f"{nom}: {eq} es a las {hh(T(e['date']))} y dice {hh(T(g['inicio']))}", "actualizar.yml"))
     for g0 in m.lvbp(0):

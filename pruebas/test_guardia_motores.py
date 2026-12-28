@@ -34,6 +34,17 @@ class Motores(unittest.TestCase):
         self.assertFalse(f(dict(c, juego=c["juego"].replace("NBA", "NHL", 1)), "2026-12-26T16:00:00+00:00"))
         self.assertFalse(f(dict(c, juego=c["juego"].replace("26T23", "28T01")), "2026-12-26T16:00:00+00:00"))
 
+    def test_precios_completos_de_noche(self):
+        t = lambda s: datetime.fromisoformat(s + ":00+00:00")  # noqa: E731
+        f = lambda a, u, c: G.modo_precios(t(a), t(u), t(c))  # noqa: E731
+        # 27-dic: completa a las 7:15 pm, cierre a las 9:43 pm y GitHub se saltó la de las 9:40
+        self.assertEqual(f("2026-12-28T02:20", "2026-12-28T01:43", "2026-12-27T23:15"), "")
+        self.assertIsNone(f("2026-12-28T02:05", "2026-12-28T01:43", "2026-12-27T23:15"))   # recién corrió
+        self.assertIsNone(f("2026-12-28T04:40", "2026-12-28T02:20", "2026-12-28T02:21"))   # ya está la de la noche
+        self.assertIsNone(f("2026-12-28T05:30", "2026-12-28T01:43", "2026-12-27T23:15"))   # de madrugada no
+        self.assertEqual(f("2026-12-27T18:00", "2026-12-27T16:20", "2026-12-27T16:00"), "cierre")
+        self.assertEqual(f("2026-12-27T19:00", "2026-12-27T17:20", "2026-12-27T16:00"), "")
+
     def test_cancelada_no_cuenta(self):
         r = lambda c, k, s="completed": {"created_at": c, "conclusion": k, "status": s}  # noqa: E731
         viejo, G.api = G.api, lambda *a, **k: {"workflow_runs": [r("2026-12-26T22:34:00Z", "cancelled"), r("2026-12-26T21:05:00Z", "success")]}

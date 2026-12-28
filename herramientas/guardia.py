@@ -83,6 +83,22 @@ def revisar(ahora=None):
 
 
 CIERRE_MIN, COMPLETA_MIN = 85, 175
+# 28-dic: la completa de las 9:40 pm es la que trae los juegos de mañana (la NBA abre sus líneas de noche). GitHub se la saltó el
+# 27-dic y la página pasó la madrugada sin los juegos de la NBA del 28.
+NOCHE_PRECIOS = (2, 3, 4)   # UTC: de 10 pm a 12:59 am de Caracas
+
+
+def modo_precios(ahora, ult, comp):
+    """Qué corrida de precios toca: "" completa, "cierre" o None (ninguna)."""
+    m = (ahora - comp).total_seconds() / 60 if comp else 1e9
+    if ahora.hour in NOCHE_PRECIOS:
+        corte = ahora.replace(hour=1, minute=0, second=0, microsecond=0)   # 9 pm de Caracas
+        hace = (ahora - ult).total_seconds() / 60 if ult else 1e9
+        if (comp is None or comp < corte) and hace >= 30:
+            return ""
+    if ahora.hour not in HORAS_MOTORES or (ult and (ahora - ult).total_seconds() / 60 < CIERRE_MIN):
+        return None
+    return "" if m >= COMPLETA_MIN - 20 else "cierre"
 
 
 def revisar_precios(ahora=None):
@@ -90,16 +106,17 @@ def revisar_precios(ahora=None):
     De día, si pasan 85 minutos sin corrida de precios, se lanza una: completa si la última completa tiene 3 horas o más;
     si no, de cierre (solo las ligas con partidos en la próxima hora y media, pocos créditos)."""
     ahora = ahora or datetime.now(timezone.utc)
-    if ahora.hour not in HORAS_MOTORES:
+    if ahora.hour not in HORAS_MOTORES and ahora.hour not in NOCHE_PRECIOS:
         return
     try:
         activo, ult = _ultimo("precios.yml", REPO, TOKEN)
-        if activo or (ult and (ahora - ult).total_seconds() / 60 < CIERRE_MIN):
+        if activo:
             return
         with urllib.request.urlopen(f"https://raw.githubusercontent.com/{REPO}/main/datos/precios.json", timeout=30) as r:
             comp = json.loads(r.read()).get("completa")
-        m = (ahora - datetime.fromisoformat(comp)).total_seconds() / 60 if comp else 1e9
-        modo = "" if m >= COMPLETA_MIN - 20 else "cierre"
+        modo = modo_precios(ahora, ult, datetime.fromisoformat(comp) if comp else None)
+        if modo is None:
+            return
         api("actions/workflows/precios.yml/dispatches", {"ref": "main", "inputs": {"modo": modo}})
         print(f"{ahora:%H:%M} UTC · precios.yml: {modo or 'completa'} lanzada", flush=True)
     except Exception as e:  # noqa: BLE001
