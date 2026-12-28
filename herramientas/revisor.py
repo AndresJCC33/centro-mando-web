@@ -92,7 +92,9 @@ class Mundo:
 
     def minutos(self):
         import guardia as G
-        return G.minutos_privado(self.ahora)
+        if "min" not in self._f:
+            self._f["min"] = G.minutos_privado(self.ahora)
+        return self._f["min"]
 
     def local(self):
         return self.ahora.astimezone(CCS)
@@ -172,14 +174,41 @@ def r_pagina(m):
     return f"La página sirve lo de las {hh(v)}", mal
 
 
+def _apodo(n):
+    return unicodedata.normalize("NFKD", n or "").encode("ascii", "ignore").decode().lower().split()[-1:]
+
+
+def _por_nombres(J, dep, e):
+    """El juego de ESPN entre los de la página cuando todavía no tiene su enlace (se escribe un rato después de entrar)."""
+    eq = {x["homeAway"]: _apodo((x.get("team") or {}).get("displayName")) for x in e["competitions"][0]["competitors"]}
+    if not all(eq.values()):
+        return None
+    return next((g for g in J.values() if g["deporte"] == dep and (_apodo(g["local"]), _apodo(g["visita"])) in ((eq["home"], eq["away"]), (eq["away"], eq["home"]))
+                 and abs((T(g["inicio"]) - T(e["date"])).total_seconds()) < 14 * 3600), None)
+
+
+def _hora_nhl(m, g):
+    """A qué hora es según la propia NHL, o None. 28-dic: ESPN tenía Jets–Sharks a las 9:00 pm; la liga, Pinnacle y TriunfoBet, a las 8."""
+    if "nhl" not in m._f:
+        try:
+            d = m.bajar(f"https://api-web.nhle.com/v1/schedule/{m.dia(-1)}")
+            m._f["nhl"] = [(_apodo(x["homeTeam"]["commonName"]["default"]), _apodo(x["awayTeam"]["commonName"]["default"]), T(x["startTimeUTC"]))
+                           for s in d.get("gameWeek") or [] for x in s.get("games") or []]
+        except (OSError, KeyError, TypeError, ValueError) as e:      # sin la liga queda lo que diga ESPN
+            print("calendario de la NHL:", type(e).__name__)
+            m._f["nhl"] = []
+    return next((t for l, v, t in m._f["nhl"] if [l, v] == [_apodo(g["local"]), _apodo(g["visita"])] and abs((t - T(g["inicio"])).total_seconds()) < 14 * 3600), None)
+
+
 def r_calendario(m):
     """¿Están todos los juegos de hoy, a su hora? Contra el calendario oficial."""
-    mal, n = [], 0
+    mal, n, sin_cuota = [], 0, 0
     J = m.juegos()
     por = {m.enlace(i): g for i, g in J.items() if m.enlace(i)}
     # 28-dic: un juego entra a la página con su precio. Si los precios completos son de hace rato, eso es lo que hay que pedir
     comp = m.d("precios").get("completa")
     arregla = "precios.yml" if not comp or m.ahora - T(comp) > timedelta(minutes=75) else "actualizar.yml"
+    leidos = {str(x.get("id")) for x in m.d("mercado").get("juegos") or []}
     rutas = [(d, r) for d, r in LIGAS.items()] + [(v, k) for k, v in NOMBRE.items()]
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(lambda x: m.espn(x[1], 0), rutas))
@@ -189,11 +218,21 @@ def r_calendario(m):
             if re.search("POSTPONED|CANCEL", s["type"].get("name") or ""):
                 continue
             n += 1
-            g, eq = por.get(f"{ruta}/{ev}"), e.get("shortName") or e.get("name")
+            g, eq, t = por.get(f"{ruta}/{ev}") or (_por_nombres(J, nom, e) if nom in LIGAS else None), e.get("shortName") or e.get("name"), T(e["date"])
             if not g:
-                mal.append((f"falta|{ev}", f"{nom}: falta {eq}, {hh(T(e['date']))}", arregla))
-            elif not g.get("sin_hora") and abs((T(g["inicio"]) - T(e["date"])).total_seconds()) > 15 * 60:
-                mal.append((f"hora|{ev}", f"{nom}: {eq} es a las {hh(T(e['date']))} y dice {hh(T(g['inicio']))}", "actualizar.yml"))
+                clave, wf = "falta", arregla
+                if nom in ("NBA", "NHL"):   # 28-dic: entran con la línea de DraftKings (por ESPN) aunque Pinnacle no los haya abierto: no se gastan créditos
+                    if t - m.ahora > timedelta(hours=3):
+                        if not e["competitions"][0].get("odds"):
+                            sin_cuota += 1      # ninguna casa lo ha abierto todavía: no hay nada que mostrar
+                            continue
+                        clave = "por_entrar"
+                    wf = "motores_eeuu.yml" if ev in leidos else "mercado.yml"
+                mal.append((f"{clave}|{ev}", f"{nom}: falta {eq}, {hh(t)}", wf))
+                continue
+            t = (_hora_nhl(m, g) if nom == "NHL" else None) or t      # en la NHL manda la liga, no ESPN
+            if not g.get("sin_hora") and abs((T(g["inicio"]) - t).total_seconds()) > 15 * 60:
+                mal.append((f"hora|{ev}", f"{nom}: {eq} es a las {hh(t)} y dice {hh(T(g['inicio']))}", "actualizar.yml"))
     for g0 in m.lvbp(0):
         if re.search("postpon|cancel", g0["status"].get("detailedState") or "", re.I):
             continue
@@ -203,7 +242,7 @@ def r_calendario(m):
             mal.append((f"falta|{g0['gamePk']}", f"LVBP: falta {eq}", "actualizar.yml"))
         elif not g0["status"].get("startTimeTBD") and abs((T(g["inicio"]) - T(g0["gameDate"])).total_seconds()) > 15 * 60:
             mal.append((f"hora|{g0['gamePk']}", f"LVBP: {eq} es a las {hh(T(g0['gameDate']))} y dice {hh(T(g['inicio']))}", "actualizar.yml"))
-    return f"{n} juegos de hoy", mal
+    return f"{n} juegos de hoy" + (f"; {sin_cuota} sin cuotas en ninguna casa todavía" if sin_cuota else ""), mal
 
 
 def _oficiales(m):
@@ -266,21 +305,29 @@ def _por_jugar(m, horas=None, dep=None):
             and (horas is None or T(g["inicio"]) < m.ahora + timedelta(hours=horas)) and T(g["inicio"]).astimezone(CCS).date().isoformat() == m.dia()]
 
 
+def _sin_minutos(m, tope):
+    """¿Se frenaron los motores privados a propósito? A fin de mes lo que queda de los minutos gratis de GitHub se guarda para la LVBP (guardia.py)."""
+    return m.minutos() >= tope
+
+
 def r_motores(m):
     """¿Corrió cada motor hoy, para todos los juegos, y con números que tengan sentido?"""
-    mal, xs = [], _por_jugar(m)
+    import guardia as G
+    mal, priv, xs = [], [], _por_jugar(m)       # priv: lo que hace la corrida de la mañana en el repositorio privado
     for g in xs:
         f = {x["n"]: x["p"] for x in g["fuentes"]}
         if m.local().hour >= 8 and g["deporte"] in MOTOR and MOTOR[g["deporte"]] not in f and "Temporada" not in f:
-            mal.append((f"motor|{g['id']}", f"{g['deporte']}: {g['local']} – {g['visita']} no tiene número del motor", "actualizar.yml"))
+            (priv if g["deporte"] == "NBA" else mal).append((f"motor|{g['id']}", f"{g['deporte']}: {g['local']} – {g['visita']} no tiene número del motor", "actualizar.yml"))
         for n, p in f.items():
             s = sum(p) if len(p) == 3 else 1
             if any(x is None or not 0 < x < 1 for x in p) or abs(s - 1) > .02:
                 mal.append((f"prob|{g['id']}", f"{g['local']} – {g['visita']}: las probabilidades de «{n}» no cuadran", "motores_eeuu.yml"))
     v = T(m.d("vitrina")["generado"].replace(" ", "T"))
     if m.local().hour >= 8 and any(g["deporte"] in ("NBA", "LVBP") for g in xs) and v.astimezone(CCS).date().isoformat() != m.dia():
-        mal.append(("vitrina", f"Los motores NBA y LVBP no corren desde el {v.day}/{v.month} a las {hh(v)}", "actualizar.yml"))
-    return f"{len(xs)} juegos por jugar con su motor; NBA y LVBP de las {hh(v)}", mal
+        priv.append(("vitrina", f"Los motores NBA y LVBP no corren desde el {v.day}/{v.month} a las {hh(v)}", "actualizar.yml"))
+    if priv and _sin_minutos(m, G.MINUTOS_TOPE_DIA):
+        priv = [("sin_minutos|motores", "NBA y LVBP: hoy no hubo corrida de la mañana: se acabaron los minutos gratis de GitHub del mes", None)]
+    return f"{len(xs)} juegos por jugar con su motor; NBA y LVBP de las {hh(v)}", mal + priv
 
 
 def r_bajas(m):
@@ -293,8 +340,10 @@ def r_bajas(m):
     v = T(m.d("vitrina")["generado"].replace(" ", "T"))
     todos = (rep.get("cambios") or []) + (rep.get("entregas") or [])
     c = G.baja_que_pide_motor(todos, v, m.ahora)
-    if c and (m.ahora - max(v, T(c["t"]))).total_seconds() > 50 * 60:
-        mal.append(("nba_motor", f"NBA: {c['nombre']} ({c['a'].lower()}) salió a las {hh(T(c['t']))} y el motor es de las {hh(v)}", "actualizar.yml"))
+    if c and m.local().hour >= 8 and (m.ahora - max(v, T(c["t"]))).total_seconds() > 50 * 60:   # 28-dic: de madrugada no se corre: la corrida de la mañana lo lee todo
+        poco = _sin_minutos(m, G.MINUTOS_TOPE_BAJAS)
+        mal.append(("sin_minutos|bajas" if poco else "nba_motor", f"NBA: {c['nombre']} ({c['a'].lower()}) salió a las {hh(T(c['t']))} y el motor es de las {hh(v)}"
+                    + (": los minutos de GitHub que quedan son para la LVBP" if poco else ""), None if poco else "actualizar.yml"))
     if m.local().hour >= 11 and (m.ahora - T(rep["hora_nba"])).total_seconds() > 75 * 60:
         mal.append(("nba_reporte", f"NBA: el último reporte de lesiones leído es de las {hh(T(rep['hora_nba']))}", "tb_rapido.yml"))
     return f"Reporte de las {hh(T(rep['hora_nba']))}; motor de las {hh(v)}", mal
@@ -458,9 +507,12 @@ def r_creditos(m):
     c, mal = int(m.d("precios").get("creditos_restantes") or 0), []
     if c < 400:
         mal.append(("creditos", f"Quedan {c} consultas de The Odds API", None))
+    import guardia as G
     q, v = m.minutos(), m.vence()
-    if q > 1960:
+    if q > 1995:
         mal.append(("minutos", f"Se usaron {q:.0f} de los 2.000 minutos de GitHub del mes: los motores privados se frenan", None))
+    elif q >= G.MINUTOS_TOPE_BAJAS:   # previsto: la NBA corre una vez al día y lo demás espera; no es una falla
+        mal.append(("sin_minutos|mes", f"Se usaron {q:.0f} de los 2.000 minutos de GitHub del mes: lo que queda es para la LVBP y una corrida de la NBA al día", None))
     if v and (v - m.ahora).days < 12:
         mal.append(("permiso", f"El {v.astimezone(CCS):%d/%m} vence el permiso de GitHub que lanza los motores", None))
     miles = lambda x: f"{x:,.0f}".replace(",", ".")  # noqa: E731
@@ -486,7 +538,9 @@ def revisar(m, revisiones=REVISIONES):
 
 
 # (vueltas seguidas, minutos) antes de contarla como falla de verdad: un juego recién terminado tarda hasta 17 min en publicarse
-PACIENCIA, NORMAL = {"sin_revisar": (3, 30), "lvbp_perdido": (1, 0), "lvbp_abr": (2, 10), "lvbp_senal": (1, 0), "motor_caido": (1, 0)}, (2, 20)
+# 28-dic: un juego recién abierto entra en dos pasos (leer ESPN, armar la tarjeta), uno por vuelta; quedarse sin minutos se dice, pero no hay nada que corregir
+PACIENCIA, NORMAL = {"sin_revisar": (3, 30), "lvbp_perdido": (1, 0), "lvbp_abr": (2, 10), "lvbp_senal": (1, 0), "motor_caido": (1, 0),
+                     "por_entrar": (4, 45), "sin_minutos": (10 ** 6, 0)}, (2, 20)
 
 
 def sumar(antes, puntos, fallas, ahora):

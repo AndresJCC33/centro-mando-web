@@ -112,6 +112,8 @@ def correr(ahora=None):
         empezo = g.get("en_juego") or i <= ahora
         if empezo and ya:
             continue   # la foto de antes del juego no se toca más
+        if ya and g.get("sin_pinnacle") and not ya["g"].get("sin_pinnacle"):
+            continue   # 28-dic: la que tiene el precio de Pinnacle vale más
         f = foto(g, D)
         if empezo:
             f["tarde"] = 1   # no hubo corrida en los 50 minutos de antes: se guarda lo que quedó en la tarjeta

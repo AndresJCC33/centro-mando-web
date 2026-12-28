@@ -679,7 +679,8 @@ def correr(ahora=None):
     # lo que dejó de cumplir antes de empezar: se retira (no cuenta en el récord), diciendo por qué
     HIST_ACTUAL.clear()
     HIST_ACTUAL.update(hist)
-    cartas = {g["id"]: g for g in _leer(os.path.join(DATOS, "juegos_analisis.json"), {}).get("juegos", [])}
+    # 28-dic: un juego que quedó solo con DraftKings (Pinnacle cerró un rato) cuenta como sin carta: el pick espera sus 90 min, igual que antes
+    cartas = {g["id"]: g for g in _leer(os.path.join(DATOS, "juegos_analisis.json"), {}).get("juegos", []) if not g.get("sin_pinnacle")}
     vivos_por_juego = {}
     for c in vivos:
         vivos_por_juego.setdefault(c.get("juego"), []).append(c)

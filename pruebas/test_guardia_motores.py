@@ -59,7 +59,7 @@ class Motores(unittest.TestCase):
         def falsa(largo):
             def api(ruta, datos=None, repo=None, token=None):
                 if datos is not None:
-                    lanzados.append(ruta.split("/")[2])
+                    lanzados.append((ruta.split("/")[2], datos["inputs"]["fecha"]))
                     return {}
                 x = {"created_at": "2026-12-27T01:00:00Z", "run_started_at": "2026-12-27T00:00:00Z", "conclusion": "success", "status": "completed",
                      "updated_at": (datetime(2026, 12, 27) + timedelta(minutes=largo)).isoformat() + "Z"}
@@ -67,13 +67,44 @@ class Motores(unittest.TestCase):
             return api
         try:
             G.TOKEN_PRIV = "x"
-            for largo, sale in ((1000, ["cartelera_auto.yml", "correr_todo.yml"]), (1900, [])):
+            # 28-dic: con 1.948 minutos la cartelera de la mañana no salía y la NBA quedaba sin motor. La primera del día sale (solo la de hoy)
+            for largo, sale in ((1000, [("cartelera_auto.yml", ""), ("correr_todo.yml", "")]), (1900, [("cartelera_auto.yml", "2026-12-27")]), (1940, [])):
                 lanzados.clear()
                 G.api = falsa(largo)
                 G.revisar_privado(datetime(2026, 12, 27, 13, tzinfo=timezone.utc))
                 self.assertEqual(lanzados, sale)
         finally:
             G.api, G.TOKEN_PRIV = viejo, tok
+
+    def test_bajas_despues_de_la_cartelera(self):
+        """28-dic: dos bajas de madrugada corrieron el motor en vano: la cartelera del día sale en la mañana."""
+        t = lambda s: datetime.fromisoformat(s + ":00+00:00")  # noqa: E731
+        corr = {"cartelera_auto.yml": "2026-12-27T10:28", "correr_todo.yml": "2026-12-27T18:34", "nba_bajas.yml": "2026-12-28T01:42", "actualizar.yml": "2026-12-28T23:00"}
+        lanzados, viejo = [], (G.api, G._raw, G.TOKEN_PRIV)
+
+        def api(ruta, datos=None, repo=None, token=None):
+            wf = ruta.split("/")[2] if "/workflows/" in ruta else ""
+            if datos is not None:
+                lanzados.append(wf)
+                return {}
+            return {"workflow_runs": [{"created_at": corr[wf] + ":00Z", "updated_at": corr[wf] + ":00Z", "status": est.get(wf, "completed"), "conclusion": "success"}] if wf else []}
+
+        def corre(a, **e):
+            est.clear()
+            est.update({k + ".yml": v for k, v in e.items()})
+            lanzados.clear()
+            G.revisar_bajas(t(a))
+            return lanzados
+        est = {}
+        G.api, G.TOKEN_PRIV = api, "x"
+        G._raw = lambda r: {"cambios": [{"t": "2026-12-27T23:50-04:00", "juego": "NBA|Toronto Raptors|New Orleans Pelicans|2026-12-29T00:30Z", "nombre": "Scottie Barnes", "de": "Sin reporte", "a": "Fuera"}]}
+        try:
+            self.assertEqual(corre("2026-12-28T04:01"), [])                      # 12:01 am: sin cartelera del 28
+            corr["cartelera_auto.yml"] = "2026-12-28T12:37"
+            self.assertEqual(corre("2026-12-28T12:38", cartelera_auto="in_progress"), [])   # se está armando: después corre todo
+            self.assertEqual(corre("2026-12-28T13:30"), ["nba_bajas.yml"])
+        finally:
+            G.api, G._raw, G.TOKEN_PRIV = viejo
 
 
 class Senal(unittest.TestCase):

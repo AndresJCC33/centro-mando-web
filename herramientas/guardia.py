@@ -132,6 +132,14 @@ def _ultimo(wf, repo, token):
 
 MINUTOS_TOPE_BAJAS = 1960
 MINUTOS_TOPE = 1925      # de 2.000: lo que queda por encima es para la LVBP, que sin su motor no da picks
+# 28-dic: las bajas de la noche llevaron la cuenta a 1.948 y en la mañana no salió la cartelera: la NBA del día quedaba sin motor. La primera
+# del día tiene su propio tope (unos 8 minutos; si no sale, el respaldo de GitHub la corre a media mañana y gasta más)
+MINUTOS_TOPE_DIA = 1985
+
+
+def seis_am(ahora):
+    """Las 6 am de Caracas de hoy, en UTC: desde ahí cuenta la cartelera del día."""
+    return (ahora - timedelta(hours=4)).replace(hour=6, minute=0, second=0, microsecond=0) + timedelta(hours=4)
 
 
 def minutos_privado(ahora):
@@ -156,15 +164,14 @@ def revisar_privado(ahora=None):
     ahora = ahora or datetime.now(timezone.utc)
     cc = ahora - timedelta(hours=4)
     hm = cc.hour * 60 + cc.minute
-    quedan = None
+    usados = None
 
-    def alcanza():       # se cuenta solo cuando toca lanzar algo
-        nonlocal quedan
-        if quedan is None:
-            u = minutos_privado(ahora)
-            quedan = u < MINUTOS_TOPE
-            print(f"{ahora:%H:%M} UTC · minutos del repo privado este mes: ~{u:.0f}", "" if quedan else "→ se guardan para la LVBP", flush=True)
-        return quedan
+    def alcanza(tope=MINUTOS_TOPE):       # se cuenta solo cuando toca lanzar algo
+        nonlocal usados
+        if usados is None:
+            usados = minutos_privado(ahora)
+            print(f"{ahora:%H:%M} UTC · minutos del repo privado este mes: ~{usados:.0f}", "" if usados < MINUTOS_TOPE else "→ se guardan para la LVBP", flush=True)
+        return usados < tope
     try:
         activo, ult = _ultimo("cartelera_auto.yml", PRIV, TOKEN_PRIV)
         corte = None
@@ -173,9 +180,12 @@ def revisar_privado(ahora=None):
         elif 6 * 60 + 25 <= hm:
             corte = cc.replace(hour=6, minute=0, second=0, microsecond=0)
         corte_utc = corte + timedelta(hours=4) if corte else None   # cc es la hora de Caracas guardada como UTC
-        if corte and not activo and (ult is None or ult < corte_utc) and alcanza():
-            api("actions/workflows/cartelera_auto.yml/dispatches", {"ref": "main", "inputs": {"fecha": "", "seco": "false"}}, PRIV, TOKEN_PRIV)
-            print(f"{ahora:%H:%M} UTC · privado cartelera_auto: no corrió desde {corte:%H:%M} → lanzada", flush=True)
+        primera = ult is None or ult < seis_am(ahora)
+        if corte and not activo and (ult is None or ult < corte_utc) and alcanza(MINUTOS_TOPE_DIA if primera else MINUTOS_TOPE):
+            # con los minutos contados se arma solo la de hoy: la de mañana hacía correr los motores otra vez
+            fecha = "" if alcanza() else f"{cc:%Y-%m-%d}"
+            api("actions/workflows/cartelera_auto.yml/dispatches", {"ref": "main", "inputs": {"fecha": fecha, "seco": "false"}}, PRIV, TOKEN_PRIV)
+            print(f"{ahora:%H:%M} UTC · privado cartelera_auto: no corrió desde {corte:%H:%M} → lanzada{', solo la de hoy' if fecha else ''}", flush=True)
     except Exception as e:  # noqa: BLE001
         print("privado cartelera_auto:", type(e).__name__, e, flush=True)
     for wf, corte in tocan_motores(cc):
@@ -211,6 +221,12 @@ def baja_que_pide_motor(cambios, ult, ahora):
     return max(xs, key=lambda c: t(c["t"])) if xs else None
 
 
+def con_cartelera(ahora, *corridas):
+    """28-dic: antes de la cartelera de la mañana el motor NBA corre en vano («sin cartelera: no se corrió», dos veces esa madrugada, 6 minutos).
+    La corrida de la mañana lee el reporte entero. corridas: cuándo salió la última cartelera y la última corrida completa."""
+    return any(u and u >= seis_am(ahora) for u in corridas)
+
+
 def revisar_bajas(ahora=None):
     """Lanza el motor NBA cuando cambia el reporte y, en cuanto termina cualquier corrida de motores, trae sus números a la página."""
     if not TOKEN_PRIV:
@@ -220,7 +236,8 @@ def revisar_bajas(ahora=None):
         a1, u1 = _ultimo("nba_bajas.yml", PRIV, TOKEN_PRIV)
         a2, u2 = _ultimo("correr_todo.yml", PRIV, TOKEN_PRIV)
         ult = max([u for u in (u1, u2) if u], default=None)
-        if not (a1 or a2):
+        a3, u3 = _ultimo("cartelera_auto.yml", PRIV, TOKEN_PRIV)
+        if not (a1 or a2 or a3) and con_cartelera(ahora, u3, u2):
             rep = _raw("reportes.json")
             c = baja_que_pide_motor((rep.get("cambios") or []) + (rep.get("entregas") or []), ult, ahora)
             if c and minutos_privado(ahora) < MINUTOS_TOPE_BAJAS:

@@ -187,6 +187,8 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
             if g.get("deporte") == "LVBP" and not g.get("abr"):   # 21-dic: con lanzador promedio no cuenta en el historial
                 H.pop(g["id"], None)
                 continue
+            if g.get("sin_pinnacle") and (H.get(g["id"]) or {}).get("pm"):
+                continue   # 28-dic: Pinnacle cerró el juego antes de empezar; vale más la última foto con su precio
             H[g["id"]] = foto(g, t, mk)
     for g in juegos:      # 26-dic: la foto que se guardó «sin hora» toma la hora real; si no, no se califica hasta la medianoche
         s = H.get(g["id"])

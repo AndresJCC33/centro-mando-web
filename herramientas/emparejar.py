@@ -65,6 +65,37 @@ def unir(local, visita, inicio, candidatos, horas=14, minimo=0.72):
     return mejor if puntos >= minimo - 0.01 else None
 
 
+def solo_draftkings(dep, partidos, ahora, datos=DATOS):
+    """28-dic (Capitals–Oilers): un juego entraba a la página solo con el precio de Pinnacle, y Pinnacle abre tarde los de un equipo que
+    jugó anoche (y la NBA, de madrugada). Mientras tanto entran desde ESPN con la línea de DraftKings, como las supercopas.
+    partidos: los que ya tienen precio. Devuelve los demás con la forma de precios.json; «_mercado» dice de quién es el precio. Son
+    informativos: sin Pinnacle no hay valor ni pick."""
+    try:
+        with open(os.path.join(datos, "mercado.json"), encoding="utf-8") as f:
+            MK = json.load(f)["juegos"]
+        with open(os.path.join(datos, "espn_enlaces.json"), encoding="utf-8") as f:
+            EN = json.load(f)
+    except (OSError, ValueError, KeyError):
+        return []
+    nom = {}      # número de equipo en ESPN → el nombre que usa la página (Montréal, St Louis)
+    for x in EN.values():
+        if x.get("deporte") == dep and x.get("n_local") and x.get("tl") and x.get("tv"):
+            nom.update({str(x["tl"]): x["n_local"], str(x["tv"]): x["n_visita"]})
+    ya, out = [(i, p["local"], p["visita"], p["inicio"]) for i, p in enumerate(partidos)], []
+    for g in MK:
+        q = g.get("p") or {}
+        if g.get("deporte") != dep or g.get("estado") != "pre" or None in (q.get("l"), q.get("v")) or _fecha(g["inicio"]) <= ahora:
+            continue
+        l, v = nom.get(str(g.get("tl")), g["local"]), nom.get(str(g.get("tv")), g["visita"])
+        if unir(l, v, g["inicio"], ya):
+            continue
+        out.append({"id": f"espn{g['id']}", "inicio": _fecha(g["inicio"]).astimezone(timezone(timedelta(hours=-4))).isoformat(timespec="minutes"),
+                    "local": l, "visita": v, "empezado": False, "_mercado": "DraftKings",
+                    "lados": [{"nombre": n, "clave": n, "p": q[k], "mejor": None, "casa": None} for n, k in ((l, "l"), (v, "v"))],
+                    "hcp": {"linea": g["hcp"]} if g.get("hcp") is not None else None, "tot": {"linea": g["tot"]} if g.get("tot") is not None else None})
+    return out
+
+
 class Marcador(tuple):
     """(local, visita) con una marca: prorroga=True si el partido de fútbol se fue a tiempo extra o penales.
     En ese caso el marcador incluye la prórroga: el 1X2 se califica como empate a los 90' y totales/hándicap quedan nulos."""

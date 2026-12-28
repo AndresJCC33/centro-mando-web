@@ -16,9 +16,10 @@ c = lambda h, m=0, d=27: f"2026-12-{d}T{h:02d}:{m:02d}-04:00"  # noqa: E731
 NBA, LV, AY = "NBA|DET|POR|2026-12-27", "LVBP|Tigres|Navegantes|2026-12-27", "NBA|CHI|DET|2026-12-26"
 
 
-def espn(ev, fecha, estado="pre", a=0, b=0, nom="STATUS_SCHEDULED"):
+def espn(ev, fecha, estado="pre", a=0, b=0, nom="STATUS_SCHEDULED", odds=(), eq=("", "")):
     s = {"type": {"state": estado, "name": nom, "completed": estado == "post"}}
-    return {"id": ev, "date": fecha, "shortName": "X @ Y", "status": s, "competitions": [{"status": s, "competitors": [{"homeAway": "home", "score": str(a)}, {"homeAway": "away", "score": str(b)}]}]}
+    return {"id": ev, "date": fecha, "shortName": "X @ Y", "status": s, "competitions": [{"status": s, "odds": list(odds), "competitors": [
+        {"homeAway": "home", "score": str(a), "team": {"displayName": eq[0]}}, {"homeAway": "away", "score": str(b), "team": {"displayName": eq[1]}}]}]}
 
 
 class Caso(unittest.TestCase):
@@ -47,7 +48,7 @@ class Caso(unittest.TestCase):
         self.E = {("basketball/nba", 26): [espn("9", "2026-12-27T00:00Z", "post", 106, 112, "STATUS_FINAL")], ("basketball/nba", 27): [espn("10", "2026-12-28T00:00Z")]}
         self.box = {"home": {}, "away": {}}
         self.st = {"abstractGameState": "Preview", "detailedState": "Scheduled"}
-        self.sitio = c(13, 50)
+        self.sitio, self.nhl = c(13, 50), {}
         self.antes, self.min, self.vence = {}, 1880, datetime(2027, 3, 1, tzinfo=timezone.utc)
         for n, k in V.HISTORIALES.items():
             self.D.setdefault(n, {}).setdefault(k, [])
@@ -61,6 +62,10 @@ class Caso(unittest.TestCase):
         if "espn" in u:
             r, q = u.split("/sports/")[1].split("/scoreboard?dates=")
             return {"events": [e for (rr, _), es in self.E.items() if rr == r for e in es if e["date"][:10].replace("-", "") in (q[:8], str(int(q[:8]) + 1))]}
+        if "nhle.com" in u:
+            if self.nhl is None:
+                raise OSError
+            return self.nhl
         if "schedule" in u:
             return {"dates": [{"games": [{"gamePk": 70, "gameDate": "2026-12-27T20:00:00Z", "status": self.st, "teams": {"home": {"team": {"name": "Tigres de Aragua"}}, "away": {"team": {"name": "Navegantes del Magallanes"}}}}]}]} if "2026-12-27" in u else {}
         if "feed/live" in u:
@@ -75,7 +80,8 @@ class Caso(unittest.TestCase):
         open(os.path.join(self.t.name, "reloj", "index.html"), "w").write(f'<html data-g="{int(A.timestamp()) - 600}">')
         m = V.Mundo(A, self.d, self.bajar, self.gh)
         m.antes, m.minutos, m.vence = self.antes, lambda: self.min, lambda: self.vence
-        return [f["id"].split("|")[0] for f in V.revisar(m, [r for r in V.REVISIONES if not solo or r[0] in solo])[1]]
+        self.puntos, self.fallas = V.revisar(m, [r for r in V.REVISIONES if not solo or r[0] in solo])
+        return [f["id"].split("|")[0] for f in self.fallas]
 
     def test_todo_bien(self):
         self.assertEqual(self.corre(), [])
@@ -109,14 +115,54 @@ class Caso(unittest.TestCase):
         self.assertEqual(self.corre("resultados"), ["marca"])
 
     def test_juego_que_falta_o_a_otra_hora(self):
-        self.E[("basketball/nba", 27)].append(espn("11", "2026-12-27T23:00Z"))
+        self.E[("basketball/nba", 27)].append(espn("11", "2026-12-27T20:30Z"))
         self.E[("basketball/nba", 27)][0]["date"] = "2026-12-28T01:00Z"
         self.assertEqual(sorted(self.corre("calendario")), ["falta", "hora"])
+
+    def test_juego_que_nadie_ha_abierto(self):                # 28-dic: Oilers–Capitals; el revisor pedía precios (con créditos) cada 75 min
+        self.D["precios"]["completa"] = c(11)
+        x = espn("11", "2026-12-27T23:00Z")
+        self.E[("basketball/nba", 27)].append(x)
+        self.assertEqual(self.corre("calendario"), [])        # ni DraftKings lo tiene y faltan 5 horas
+        self.assertIn("1 sin cuotas", self.puntos[0]["t"])
+        x["competitions"][0]["odds"] = [{"details": "X -3"}]  # ya tiene línea: tiene que entrar, sin gastar créditos
+        self.assertEqual((self.corre("calendario"), self.fallas[0]["wf"]), (["por_entrar"], "mercado.yml"))
+        self.D["mercado"]["juegos"] = [{"id": "11"}]
+        self.assertEqual((self.corre("calendario"), self.fallas[0]["wf"]), (["por_entrar"], "motores_eeuu.yml"))
+        x["competitions"][0]["competitors"][0]["team"]["displayName"], x["competitions"][0]["competitors"][1]["team"]["displayName"] = "Phoenix Suns", "Golden State Warriors"
+        self.D["juegos_analisis"]["juegos"].append({"id": "s", "deporte": "NBA", "local": "Phoenix Suns", "visita": "Golden State Warriors", "inicio": c(19, 10), "fuentes": []})
+        self.assertEqual(self.corre("calendario"), [])        # ya está en la página; su enlace se escribe un rato después
+
+    def test_espn_con_la_hora_mala(self):                     # 28-dic: Jets–Sharks a las 8; ESPN decía 9
+        self.E[("hockey/nhl", 27)] = [espn("17", "2026-12-28T01:00Z", eq=("Winnipeg Jets", "San Jose Sharks"))]
+        self.D["juegos_analisis"]["juegos"].append({"id": "j", "deporte": "NHL", "local": "Winnipeg Jets", "visita": "San Jose Sharks", "inicio": c(20, 10), "fuentes": []})
+        self.D["vivo_enlaces"]["juegos"]["j"] = "hockey/nhl/17"
+        liga = lambda h: {"gameWeek": [{"games": [{"startTimeUTC": h, "homeTeam": {"commonName": {"default": "Jets"}}, "awayTeam": {"commonName": {"default": "Sharks"}}}]}]}  # noqa: E731
+        self.nhl = liga("2026-12-28T00:00:00Z")
+        self.assertEqual(self.corre("calendario"), [])
+        self.nhl = liga("2026-12-28T01:00:00Z")               # la liga le da la razón a ESPN: la página está mal
+        self.assertEqual(self.corre("calendario"), ["hora"])
+        self.nhl = None                                       # la liga no contesta: queda lo que diga ESPN
+        self.assertEqual(self.corre("calendario"), ["hora"])
+        self.D["juegos_analisis"]["juegos"][-1]["inicio"] = c(21)   # la página copió la hora mala de ESPN: también se nota
+        self.nhl = liga("2026-12-28T00:00:00Z")
+        self.assertEqual(self.corre("calendario"), ["hora"])
 
     def test_motor_vacio_o_de_ayer(self):
         self.D["juegos_analisis"]["juegos"][0]["fuentes"].pop()
         self.D["vitrina"]["generado"] = "2026-12-26 21:00"
         self.assertEqual(sorted(self.corre("motores")), ["motor", "vitrina"])
+
+    def test_sin_minutos_se_dice_pero_no_es_falla(self):      # fin de mes: lo que queda es para la LVBP
+        self.D["juegos_analisis"]["juegos"][0]["fuentes"].pop()
+        self.D["reportes"]["entregas"] = [{"t": c(13), "juego": "NBA|Detroit Pistons|Portland Trail Blazers|2026-12-28T00:00Z", "nombre": "Cade Cunningham", "de": "Sin reporte", "a": "Fuera"}]
+        self.assertEqual(self.corre("motores", "bajas"), ["motor", "nba_motor"])
+        self.min = 1990
+        self.assertEqual(self.corre("motores", "bajas", "creditos"), ["sin_minutos"] * 3)
+        d = {}
+        for k in range(6):
+            d = V.sumar(d, copy.deepcopy(self.puntos), copy.deepcopy(self.fallas), A + timedelta(hours=k))
+        self.assertEqual((d["ok"], d["puntos"][0]["e"]), (True, "mira"))
 
     def test_cuota_en_vivo_vieja_o_ausente(self):             # 9-dic: la Champions entró con cuotas de 155
         g = self.D["juegos_analisis"]["juegos"]
@@ -171,7 +217,7 @@ class Caso(unittest.TestCase):
 
     def test_lo_que_se_vence(self):
         self.assertEqual(self.corre("creditos"), [])
-        self.D["precios"]["creditos_restantes"], self.min, self.vence = "120", 1970, datetime(2027, 1, 4, tzinfo=timezone.utc)
+        self.D["precios"]["creditos_restantes"], self.min, self.vence = "120", 1998, datetime(2027, 1, 4, tzinfo=timezone.utc)
         self.assertEqual(self.corre("creditos"), ["creditos", "minutos", "permiso"])
 
     def test_marcha_atras(self):

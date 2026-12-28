@@ -31,7 +31,7 @@ import motores_eeuu as ME  # noqa: E402  (descargas, TMP, nombres)
 import fuerza  # noqa: E402
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 from analisis import ALIAS, API_FD, COPAS, EXTRA_FD, LIGAS_FD, RELLENO, _buscar, filas_fd  # noqa: E402
-from emparejar import Resultados  # noqa: E402
+from emparejar import Resultados, solo_draftkings  # noqa: E402
 import historial_motor as HM  # noqa: E402
 import rachas  # noqa: E402
 from eeuu import nfl_motor, nfl_qb, nfl_series, nombres  # noqa: E402
@@ -63,6 +63,15 @@ SUPERCOPAS = {"soccer/ita.super_cup": "COPA:I1+I2", "soccer/esp.super_cup": "COP
 LIGAS_FUT.update({"super:" + k: v for k, v in SUPERCOPAS.items()})
 DE_ESPN = {"Internazionale": "Inter Milan"}   # nombre de ESPN → el que usa la página
 TXT_SIN_PINNACLE = "este torneo no trae precio de Pinnacle: informativo, sin pick"
+TXT_SIN_ABRIR = "Pinnacle todavía no abre este juego: informativo, sin pick"
+
+
+def informativo(g, casa, razon):
+    """Tarjeta con el precio de otra casa porque no hay el de Pinnacle: dice de quién es y no lleva valor ni pick."""
+    casa = casa.replace("Draft Kings", "DraftKings")   # ESPN lo escribe de las dos formas y la página solo conoce una
+    g.update(sin_pinnacle=True, valor=[], mejor=None, apostar=False, razon=razon)
+    g["fuentes"] = [dict(f, n=f"Mercado ({casa})") if f["n"].startswith("Mercado") else f for f in g["fuentes"]]
+    g["pocas"] = [t.replace("según Pinnacle", f"según {casa}") for t in g["pocas"]]
 
 
 def supercopas(dias, ahora):
@@ -452,8 +461,10 @@ def nba(hoy, ahora):
     # juegos con precio de Pinnacle que el motor NBA todavía no corrió (la cartelera sale en la mañana): solo mercado
     hechos = {(_norm(g["local"]), _norm(g["visita"]), g["inicio"][:10]) for g in sal} | \
              {(_norm(NBA_NOMBRES.get(r["local"], r["local"])), _norm(NBA_NOMBRES.get(r["visitante"], r["visitante"])), r["fecha"]) for r in rows if r["deporte"] == "NBA"}
+    # 28-dic: los que Pinnacle todavía no abre, con la línea de DraftKings (informativos)
+    sin_abrir = solo_draftkings("NBA", [x for f in fechas for x in PRE.get(("NBA", f), [])] + sal, ahora, DATOS)
     for f in sorted(fechas):
-        for x in PRE.get(("NBA", f), []):
+        for x in PRE.get(("NBA", f), []) + [q for q in sin_abrir if q["inicio"][:10] == f]:
             # la fecha del motor (hora del Este) y la de Caracas pueden diferir en un día (juegos del Oeste pasada la medianoche)
             f_cerca = {f, (date.fromisoformat(f) - timedelta(days=1)).isoformat(), (date.fromisoformat(f) + timedelta(days=1)).isoformat()}
             if x.get("empezado") or any((_norm(x["local"]), _norm(x["visita"]), ff) in hechos for ff in f_cerca):
@@ -475,6 +486,8 @@ def nba(hoy, ahora):
             sal.append(_tarjeta("NBA", "NBA", p, cl_, cv_, pk, [], pk, M, T, h.get("linea"), t.get("linea"), [],
                                 False, [], extra=["Todavía sin la opinión del motor NBA (corre después de la cartelera de la mañana). "
                                                   "No afecta los picks: los decide el precio contra Pinnacle."]))
+            if x.get("_mercado"):
+                informativo(sal[-1], x["_mercado"], TXT_SIN_ABRIR)
     return sal
 
 
@@ -886,6 +899,8 @@ def nhl(hoy):
                             extra=[_txt_porteros(j), f"Prórroga o penales: {j.get('p_prorroga', 0):.0%}.",
                                    f"Marcadores más probables: {j['marcadores']}." if j.get("marcadores") else "",
                                    "El motor NHL todavía pesa 0 en la probabilidad final: es opinión hasta probarse en vivo."]))
+        if j.get("mercado"):
+            informativo(sal[-1], j["mercado"], TXT_SIN_ABRIR)
         sal[-1]["res"] = ["NHL", str(j.get("id_local")), str(j.get("id_visita")), j["inicio"][:10]]
         sal[-1]["_rc"] = (j.get("rc_local"), j.get("rc_visita"))
         sal[-1]["forma"] = j.get("forma")
@@ -1626,8 +1641,7 @@ def futbol(partidos, hoy):
             FD_USADAS.update(cod[5:].split("+") if cod.startswith("COPA:") else [cod])
         sal[-1]["res"] = ["F", l, v, p["inicio"][:10]]
         if p.get("_mercado"):
-            sal[-1].update(sin_pinnacle=True, valor=[], mejor=None, apostar=False, razon=TXT_SIN_PINNACLE)
-            sal[-1]["fuentes"] = [dict(f, n=f"Mercado ({p['_mercado']})") if f["n"].startswith("Mercado") else f for f in sal[-1]["fuentes"]]
+            informativo(sal[-1], p["_mercado"], TXT_SIN_PINNACLE)
         mx_ = MX.get(p.get("id")) if p.get("id") else None
         if mx_ and mx_.get("mercados"):
             sal[-1]["mk_extra"] = dict(mx_["mercados"], t=mx_.get("t"))
@@ -1989,6 +2003,8 @@ def picks_historial(juegos, ahora):
         H = {}
     vivos = set()
     for g in juegos:
+        if g.get("sin_pinnacle"):   # 28-dic: sin su precio no nace ni se cae un pick; antes este juego no venía en la lista
+            continue
         empezo = datetime.fromisoformat(g["inicio"]) <= ahora and not g.get("sin_hora")
         if g.get("sin_hora"):  # NBA: la hora real no está; se congela al día siguiente
             empezo = datetime.fromisoformat(g["inicio"][:10] + "T23:59-04:00") <= ahora

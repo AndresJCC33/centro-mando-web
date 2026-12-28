@@ -225,8 +225,8 @@ def aplicar(j, x, ts):
 
 
 def _por_empezar(j, ahora):
-    ini = _t(j.get("inicio"))
-    return bool(ini and ini > ahora and not j.get("en_juego") and j.get("deporte") != "LVBP")
+    ini = _t(j.get("inicio"))      # sin_pinnacle: la tarjeta se rehace entera cuando Pinnacle abre el juego
+    return bool(ini and ini > ahora and not j.get("en_juego") and j.get("deporte") != "LVBP" and not j.get("sin_pinnacle"))
 
 
 def poner_al_dia(juegos, ahora, idx):

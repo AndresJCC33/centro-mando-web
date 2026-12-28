@@ -27,6 +27,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 TMP = os.environ.setdefault("EEUU_DATOS", "/tmp/eeuu_datos")
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
+from emparejar import solo_draftkings  # noqa: E402
 from eeuu import ncaab_datos, ncaab_motor, ncaaf_motor, nhl_motor, nhl2, nfl_motor, nfl_qb, nombres  # noqa: E402
 import rachas  # noqa: E402
 
@@ -187,6 +188,23 @@ def porteros_espn(hoy):
                     tipo = (pr.get("status") or {}).get("type")
                     out[(eq, e["date"])] = (pr["athlete"]["displayName"], "confirmado" if tipo == "confirmed" else "esperado")
     return out
+
+
+def con_hora_nhl(partidos, hoy):
+    """28-dic: ESPN tenía Jets–Sharks una hora más tarde que la liga. A los juegos que entran por ESPN la hora se la pone la propia NHL."""
+    ult = lambda n: _np(n).split()[-1:]  # noqa: E731
+    try:
+        d = json.loads(bajar(f"https://api-web.nhle.com/v1/schedule/{hoy - timedelta(days=1)}", timeout=30)) if partidos else {}
+        H = [(ult(x["homeTeam"]["commonName"]["default"]), ult(x["awayTeam"]["commonName"]["default"]), datetime.fromisoformat(x["startTimeUTC"].replace("Z", "+00:00")))
+             for s in d.get("gameWeek") or [] for x in s.get("games") or []]
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"calendario NHL: {type(e).__name__}")
+        return partidos
+    for p in partidos:
+        t = next((t for l, v, t in H if (l, v) == (ult(p["local"]), ult(p["visita"])) and abs((t - datetime.fromisoformat(p["inicio"])).total_seconds()) < 14 * 3600), None)
+        if t:
+            p["inicio"] = t.astimezone(CARACAS).isoformat(timespec="minutes")
+    return partidos
 
 
 def portero_de(gb, espn, equipo, inicio, fecha):
@@ -385,6 +403,8 @@ def correr():
     doc = {"generado": datetime.now(CARACAS).isoformat(timespec="minutes"), "mezcla": MEZCLA, "deportes": {}}
     for dep, fn in MOTORES.items():
         partidos = [p for l in pr.get("ligas", []) if l.get("deporte") == dep for p in l.get("partidos", [])]
+        if dep == "NHL":   # 28-dic: los que Pinnacle todavía no abre entran con la línea de DraftKings (informativos)
+            partidos += con_hora_nhl(solo_draftkings(dep, partidos, ahora, DATOS), hoy)
         try:
             sal, res = fn(partidos, hoy)
         except Exception as e:  # noqa: BLE001 — un deporte roto no tumba a los demás
@@ -427,13 +447,17 @@ def correr():
                      pts_local=round(s["pts_local"], 1), pts_visita=round(s["pts_visita"], 1), lados=lados,
                      **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in s.items()
                         if k not in ("p_local", "pts_local", "pts_visita")})
+            if p.get("_mercado"):
+                j["mercado"] = p["_mercado"]
             juegos.append(j)
             # historial: el pronóstico que vale es el último antes de empezar
             fecha_loc = p["inicio"][:10]
             hid = f"{dep}|{s['id_local']}|{s['id_visita']}|{fecha_loc}"
+            if p.get("_mercado") and (H.get(hid) or {}).get("p_mercado") is not None:
+                continue   # ya se guardó con el precio de Pinnacle: esa foto vale más
             if datetime.fromisoformat(p["inicio"]) > ahora:
                 H[hid] = dict(id=hid, deporte=dep, fecha=fecha_loc, partido=f"{p['visita']} @ {p['local']}",
-                              k_local=s["id_local"], k_visita=s["id_visita"], p_motor=j["p_motor"], p_mercado=j["p_mercado"],
+                              k_local=s["id_local"], k_visita=s["id_visita"], p_motor=j["p_motor"], p_mercado=None if p.get("_mercado") else j["p_mercado"],
                               p_final=j["p_final"], pts_local=j["pts_local"], pts_visita=j["pts_visita"],
                               marcador=H.get(hid, {}).get("marcador"), gano_local=H.get(hid, {}).get("gano_local"))
         # calificar con marcadores (la fecha de la fuente puede ir un día antes o después por la zona horaria)
