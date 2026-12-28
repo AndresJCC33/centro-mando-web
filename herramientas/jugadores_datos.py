@@ -270,6 +270,8 @@ def lvbp_proximos(ahora, horas=50):
                 continue
             if (g.get("status") or {}).get("codedGameState") in ("F", "D", "C"):
                 continue
+            if g.get("ifNecessary") == "Y" and ini.astimezone(timezone(timedelta(hours=-4))).date() > hoy:
+                continue   # 28-dic: el segundo del comodín solo si hace falta: sale el mismo día
             h, a = g["teams"]["home"]["team"], g["teams"]["away"]["team"]
 
             def abr(lado):

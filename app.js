@@ -1765,6 +1765,7 @@
     'Motor NCAAF': ['Motor', 'ataque y defensa de cada equipo por puntos, y simulación del juego'],
     'Motor NBA': ['Motor', 'el motor de simulación de la NBA, con su margen propio'],
     'Motor LVBP': ['Motor', 'el motor de simulación de la LVBP, con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
+    Temporada: ['Temporada', 'ventaja de casa y carreras de la temporada, mientras salen los abridores y corre el motor'],
     'Elo de CFBD': ['Elo CFBD', 'rating Elo de CollegeFootballData'],
     FINAL: ['FINAL', 'la que vale para el valor: la del mercado cuando hay; si no, la del motor'],
   };

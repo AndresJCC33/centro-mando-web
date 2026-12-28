@@ -271,7 +271,7 @@ def r_motores(m):
     mal, xs = [], _por_jugar(m)
     for g in xs:
         f = {x["n"]: x["p"] for x in g["fuentes"]}
-        if m.local().hour >= 8 and g["deporte"] in MOTOR and MOTOR[g["deporte"]] not in f:
+        if m.local().hour >= 8 and g["deporte"] in MOTOR and MOTOR[g["deporte"]] not in f and "Temporada" not in f:
             mal.append((f"motor|{g['id']}", f"{g['deporte']}: {g['local']} – {g['visita']} no tiene número del motor", "actualizar.yml"))
         for n, p in f.items():
             s = sum(p) if len(p) == 3 else 1

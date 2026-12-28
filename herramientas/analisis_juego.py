@@ -633,7 +633,7 @@ def _tarjeta_lvbp(L, V_, p, p_obj, tot, lt, datos, s, k):
     g = _tarjeta("LVBP", "LVBP", p, _corto(L), _corto(V_), None, [("Motor LVBP", motor)], p_obj, M, T, -1.5 if p_obj >= 0.5 else 1.5,
                  lt, [], True, datos,
                  extra=[f"Abridores: {s['v']} ({_corto(V_)}) vs {s['l']} ({_corto(L)})." if s else
-                        "Provisional: sin abridores publicados, el motor usa un lanzador promedio. Se actualiza solo cuando salgan.",
+                        "Provisional: sin abridores publicados. El motor corre solo cuando salgan.",
                         f"Carreras esperadas: {_corto(L)} {tot * sh:.1f} – {tot * (1 - sh):.1f} {_corto(V_)}"])
     g.update({k_: p[k_] for k_ in ("mlb", "doble") if p.get(k_)})
     if p.get("doble"):
@@ -641,11 +641,73 @@ def _tarjeta_lvbp(L, V_, p, p_obj, tot, lt, datos, s, k):
     g["abr"] = {"l": s["l"], "v": s["v"], "gen": s["gen"]} if s else None
     g["aviso"] = "Sin cuotas: The Odds API no cubre la LVBP. Compara tú: cuota justa del favorito " + \
                  f"{1 / max(p_obj, 1 - p_obj):.2f} (si tu casa paga más que eso con 3 % de margen, hay valor)." if s else \
-                 "Todavía no hay abridores: este número es provisional (lanzador promedio) y no se usa para buscar valor."
+                 "Todavía no hay abridores: este número es provisional y no se usa para buscar valor."
     return g
 
 
-def lvbp(hoy):
+# 28-dic (Andrés: «¿por qué no sale el comodín?»): los juegos de la LVBP entraban a la página solo si el motor los había corrido. Ahora un
+# juego sale en cuanto la liga lo publica, corra o no el motor; y lo que la liga anunció y todavía no puso en su calendario va aquí a mano
+# (deja de usarse solo cuando aparece el oficial).
+LVBP_ANUNCIADOS = [("Tiburones de La Guaira", "Navegantes del Magallanes", "2026-12-29T19:00-04:00")]
+
+
+def _temporada_lvbp(L, V_):
+    """(probabilidad del local, carreras esperadas) con los juegos de la temporada; casi todo es ventaja de casa: medido el 28-dic con
+    164 juegos, las carreras de cada equipo no mejoran el pronóstico y jugar en casa sí (58 % de triunfos del local)."""
+    try:
+        cj = json.load(open(os.path.join(DATOS, "cache", "lvbp_cajas.json"), encoding="utf-8")).values()
+    except (OSError, ValueError):
+        cj = []
+    F, C, N, tot = {}, {}, {}, 0
+    for x in cj:
+        e = x.get("eq") or {}
+        if len(e) != 2 or any(q.get("carreras") is None for q in e.values()):
+            continue
+        for t, r in ((a, b) for a in e for b in e if a != b):
+            F[t], C[t], N[t] = F.get(t, 0) + e[t]["carreras"], C.get(t, 0) + e[r]["carreras"], N.get(t, 0) + 1
+            tot += e[t]["carreras"]
+    K, casa = 60, 1.06
+    mu = tot / sum(N.values()) if N else 6.1
+    q = lambda c, t: (c.get(t, 0) + K * mu) / (N.get(t, 0) + K) / mu  # noqa: E731
+    a, b = mu * q(F, L) * q(C, V_) * casa, mu * q(F, V_) * q(C, L) / casa
+    return a ** 1.83 / (a ** 1.83 + b ** 1.83), a + b
+
+
+def _datos_lvbp(an, L, V_):
+    if L not in an or V_ not in an:
+        return []
+    a_, b_ = an[L], an[V_]
+    filas = [[n, f"{a_.get(c):.2f}" if a_.get(c) is not None else "—", f"{b_.get(c):.2f}" if b_.get(c) is not None else "—"]
+             for c, n in (("carreras", "carreras anotadas"), ("carreras_c", "carreras permitidas"), ("hits", "hits"),
+                          ("hr", "jonrones"), ("ponches", "ponches (bateando)"), ("boletos", "boletos (bateando)"),
+                          ("total_prom", "total por juego"))]
+    filas.append(["últimos 5", " ".join(x["r"] for x in a_.get("ultimos", [])), " ".join(x["r"] for x in b_.get("ultimos", []))])
+    return [{"t": "Promedios por juego de la temporada", "cab": ["", _corto(L), _corto(V_)], "filas": filas}]
+
+
+def _lvbp_sin_motor(sal, horas, fechas, an, senales, k, ahora):
+    """Los juegos del calendario oficial (o anunciados) que el motor todavía no corrió."""
+    hay = {(g["local"], g["visita"], g["inicio"][:10], g.get("doble")) for g in sal}
+    xs = [(L, V_, f, _hora_lvbp(hr, n)) for (L, V_, f), hr in horas.items() for n in range(len(hr))]
+    con = {(frozenset((L, V_)), f) for L, V_, f in horas}
+    xs += [(L, V_, ini[:10], {"inicio": ini, "sin_hora": False}) for L, V_, ini in LVBP_ANUNCIADOS if (frozenset((L, V_)), ini[:10]) not in con]
+    out = []
+    for L, V_, f, h in xs:
+        if f not in fechas or "Determined" in L + V_ or (L, V_, f, h.get("doble")) in hay or datetime.fromisoformat(h["inicio"]) <= ahora:
+            continue
+        p_obj, tot = _temporada_lvbp(L, V_)
+        g = _tarjeta_lvbp(L, V_, {"local": L, "visita": V_, **h}, p_obj, tot, None, _datos_lvbp(an, L, V_),
+                          _senal_de(senales, L, V_, h["inicio"], h.get("mlb")), k)
+        if not g["abr"]:
+            for x in g["fuentes"]:
+                if x["n"] == "Motor LVBP":
+                    x["n"] = "Temporada"
+            g["pocas"] = [t.replace("según el motor (sin precio de Pinnacle: no hay pick)", "en casa, según la temporada") for t in g["pocas"]]
+        out.append(g)
+    return out
+
+
+def lvbp(hoy, ahora=None):
     try:
         vit = json.load(open(os.path.join(DATOS, "vitrina.json"), encoding="utf-8"))
         t = vit["tablas"]["previa"]
@@ -667,20 +729,16 @@ def lvbp(hoy):
         L, V_ = r["local"], r["visitante"]
         hr = horas.get((L, V_, r["fecha"])) or []
         p_obj, tot = float(r["p_local"]), float(r["total_pred"])
-        datos = []
-        if L in an and V_ in an:
-            a_, b_ = an[L], an[V_]
-            filas = [[n, f"{a_.get(c):.2f}" if a_.get(c) is not None else "—", f"{b_.get(c):.2f}" if b_.get(c) is not None else "—"]
-                     for c, n in (("carreras", "carreras anotadas"), ("carreras_c", "carreras permitidas"), ("hits", "hits"),
-                                  ("hr", "jonrones"), ("ponches", "ponches (bateando)"), ("boletos", "boletos (bateando)"),
-                                  ("total_prom", "total por juego"))]
-            filas.append(["últimos 5", " ".join(x["r"] for x in a_.get("ultimos", [])), " ".join(x["r"] for x in b_.get("ultimos", []))])
-            datos.append({"t": "Promedios por juego de la temporada", "cab": ["", _corto(L), _corto(V_)], "filas": filas})
+        datos = _datos_lvbp(an, L, V_)
         # hora real de statsapi; si no la tiene, 7 pm sin hora exacta
         p = {"local": L, "visita": V_, **(_hora_lvbp(hr, van[q]) or {"inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True})}
         g = _tarjeta_lvbp(L, V_, p, p_obj, tot, float(r["linea_total"]) if r.get("linea_total") else None, datos,
                           _senal_de(senales, L, V_, p["inicio"], p.get("mlb")), k)
         sal.append(g)
+    try:
+        sal += _lvbp_sin_motor(sal, horas, fechas, an, senales, k, ahora or datetime.now(timezone.utc))
+    except Exception as e:  # noqa: BLE001
+        AVISOS.append(f"LVBP sin motor: {type(e).__name__} {e}")
     return sal
 
 
