@@ -1230,6 +1230,61 @@
     }
    ],
    "generado": "2026-12-27T16:32-04:00"
+  },
+  "876322": {
+   "game_pk": "876322",
+   "local": "Tiburones de La Guaira",
+   "visita": "Navegantes del Magallanes",
+   "inicio": "2026-12-29T23:00:00Z",
+   "sp_local": "Nabil Crismatt",
+   "sp_visita": "Jose Franco",
+   "tb_t": "2026-12-29T15:39-04:00",
+   "tb_ml": [
+    1.8,
+    1.909
+   ],
+   "tb_tot": [
+    null,
+    null,
+    null
+   ],
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.8,
+     "p_final": 0.5557075059745321,
+     "p_mercado": 0.5146939875977352,
+     "p_mezcla": 0.539543363274314,
+     "ev": 0.0002735107541578241,
+     "ev_mezcla": -0.02882194610623484,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Nabil Crismatt",
+     "abridor_visit": "Jose Franco",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 13 · MiLB/MLB 1098)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 125 · MiLB/MLB 578)"
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.909,
+     "p_final": 0.4442924940254679,
+     "p_mercado": 0.4853060124022647,
+     "p_mezcla": 0.460456636725686,
+     "ev": -0.15184562890538178,
+     "ev_mezcla": -0.12098828049066551,
+     "filtro": "DESCARTADO",
+     "k_mezcla": 0.6044368981301473,
+     "abridor_local": "Nabil Crismatt",
+     "abridor_visit": "Jose Franco",
+     "perfil_sp_local": "perfil propio (bateadores enfrentados efectivos: LVBP 13 · MiLB/MLB 1098)",
+     "perfil_sp_visit": "perfil propio (bateadores enfrentados efectivos: LVBP 125 · MiLB/MLB 578)"
+    }
+   ],
+   "generado": "2026-12-29T15:45-04:00"
   }
  }
 }
