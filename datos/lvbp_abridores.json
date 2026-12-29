@@ -2207,7 +2207,92 @@
   "visita": "Navegantes del Magallanes",
   "inicio": "2026-12-29T23:00:00Z",
   "tb_ultima": {
-   "t": "2026-12-29T15:23-04:00",
+   "t": "2026-12-29T15:39-04:00",
+   "ml": [
+    1.8,
+    null,
+    1.909
+   ],
+   "tot": null
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Maikel Garcia",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Brayan Rocchio",
+     "Juniel Querecuto",
+     "Alcides Escobar",
+     "Jadher Areinamo",
+     "Rafael Marchán"
+    ],
+    "pos": [
+     "CF",
+     "3B",
+     "RF",
+     "1B",
+     "SS",
+     "LF",
+     "DH",
+     "2B",
+     "C"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Daniel Montano",
+     "Sebastián Rivero",
+     "Jurickson Profar"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Carlos Rodríguez",
+     "Thairo Estrada",
+     "Eliezer Alfonzo",
+     "Renato Núñez",
+     "Rougned Odor",
+     "Luis Torrens",
+     "Gabriel Rincones Jr.",
+     "Jhostynxon Garcia",
+     "Orlando Arcia"
+    ],
+    "pos": [
+     "LF",
+     "2B",
+     "C",
+     "DH",
+     "3B",
+     "1B",
+     "RF",
+     "CF",
+     "SS"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Angel Reyes",
+     "Breyvic Valera",
+     "Tucupita Marcano"
+    ]
+   },
+   "visto": "2026-12-29T15:44",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:39-04:00",
+    "ml": [
+     1.8,
+     null,
+     1.909
+    ],
+    "tot": null
+   }
+  },
+  "sp_local": "Nabil Crismatt",
+  "sp_visita": "Jose Franco",
+  "visto": "2026-12-29T15:44",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:39-04:00",
    "ml": [
     1.8,
     null,
