@@ -248,6 +248,20 @@ class Caso(unittest.TestCase):
         V.reparar(m, d)
         self.assertEqual(lanz, ["mercado.yml"])
 
+    def test_repara_aunque_github_tenga_una_sin_arrancar(self):   # 28-dic: si es la guardia la que se queda en cola, nadie más la relanza
+        lanz, otra = [], {"status": "in_progress", "conclusion": None, "created_at": c(13, 59)}
+        def gh(ruta, repo=None, cuerpo=None):
+            if cuerpo:
+                lanz.append(ruta.split("/")[2])
+                return {}
+            return {"workflow_runs": [otra] if ruta.startswith("actions/runs?") else [{"status": "queued", "created_at": c(13, 40)}, {"status": "completed", "created_at": c(8)}]}
+        d = V.sumar({}, [{"k": "x", "n": "X", "t": ""}], [{"id": "guardia", "k": "x", "txt": "", "wf": "guardia.yml"}], A)
+        V.reparar(V.Mundo(A, self.d, self.bajar, gh), d)
+        self.assertEqual(lanz, ["guardia.yml"])
+        otra["created_at"] = c(13, 30)      # nada ha arrancado después: se espera
+        V.reparar(V.Mundo(A, self.d, self.bajar, gh), d)
+        self.assertEqual(lanz, ["guardia.yml"])
+
     def test_pantalla(self):
         self.corre("datos")
         m = V.Mundo(A, self.d, self.bajar, self.gh)

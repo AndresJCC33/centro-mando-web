@@ -71,7 +71,7 @@ def revisar(ahora=None):
     for wf, (de_dia, de_noche) in FLUJOS.items():
         maximo = de_dia if ahora.hour in HORAS_MOTORES else FLUJOS_TRASNOCHE.get(wf, de_noche) if ahora.hour in TRASNOCHE else de_noche
         try:
-            activo, ultimo = _ultimo(wf, REPO, TOKEN)
+            activo, ultimo = _ultimo(wf, REPO, TOKEN, ahora)
             if activo:
                 continue
             minutos = (ahora - ultimo).total_seconds() / 60 if ultimo else 1e9
@@ -123,8 +123,21 @@ def revisar_precios(ahora=None):
         print(f"precios: {type(e).__name__} {e}", flush=True)
 
 
-def _ultimo(wf, repo, token):
+COLA_MIN = 10
+
+
+def perdida(r, ahora, otras):
+    """28-dic: GitHub tuvo una corrida del revisor 22 min «en cola» sin arrancarla, y en ese estado no deja cancelarla. Contaba como en marcha,
+    nadie lanzaba otra y el revisor estuvo 38 min parado. Si alguna creada después ya arrancó, no es que haya cola: esa no cuenta y se lanza otra."""
+    t = lambda x: datetime.fromisoformat(x["created_at"].replace("Z", "+00:00"))  # noqa: E731
+    return r["status"] == "queued" and ahora - t(r) > timedelta(minutes=COLA_MIN) and any(
+        t(q) > t(r) and (q["status"] == "in_progress" or q.get("conclusion") == "success") for q in otras())
+
+
+def _ultimo(wf, repo, token, ahora=None):
     runs = api(f"actions/workflows/{wf}/runs?per_page=10", repo=repo, token=token).get("workflow_runs", [])
+    if repo == REPO:      # en el privado no se repite: la perdida puede arrancar después y sus minutos están contados
+        runs = [r for r in runs if not perdida(r, ahora or datetime.now(timezone.utc), lambda: api("actions/runs?per_page=50").get("workflow_runs", []))]
     activo = any(r["status"] in ("queued", "in_progress", "pending", "waiting", "requested") for r in runs)
     # 26-dic: una corrida cancelada no cuenta como hecha (los precios se quedaban hasta casi 3 h sin actualizar)
     return activo, max((datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs if r.get("conclusion") != "cancelled"), default=None)

@@ -565,9 +565,11 @@ def sumar(antes, puntos, fallas, ahora):
 
 def reparar(m, doc):
     """Lanza lo que arregla cada falla (cada flujo una vez por vuelta y no antes de 12 min)."""
+    import guardia as G
     for wf in sorted({f["wf"] for f in doc["fallas"] if f.get("wf")}):
         try:
-            rs = m.gh(f"actions/workflows/{wf}/runs?per_page=3").get("workflow_runs") or []
+            rs = [r for r in m.gh(f"actions/workflows/{wf}/runs?per_page=3").get("workflow_runs") or []
+                  if not G.perdida(r, m.ahora, lambda: m.gh("actions/runs?per_page=50").get("workflow_runs") or [])]
             if any(r["status"] != "completed" for r in rs) or (rs and (m.ahora - T(rs[0]["created_at"])).total_seconds() < 12 * 60):
                 continue
             m.gh(f"actions/workflows/{wf}/dispatches", REPO, {"ref": "main"})
