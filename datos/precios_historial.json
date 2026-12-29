@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T14:17-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -43,12 +43,12 @@
 "ventaja": 0.0457,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-28T03:09-04:00",
-"p_cierre": 0.5969,
-"clv": 0.0267,
+"p_cierre": 0.608,
+"clv": 0.0458,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T14:17-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T15:12-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -94,10 +94,11 @@
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T14:17-04:00",
 "p_cierre": 0.2204,
-"clv": 0.058,
+"clv": 0.0579,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
@@ -117,12 +118,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.196,
-"clv": 0.0682,
+"p_cierre": 0.1949,
+"clv": 0.0622,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T15:12-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -142,12 +143,12 @@
 "ventaja": 0.1232,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.0513,
-"clv": -0.0766,
+"p_cierre": 0.0529,
+"clv": -0.0478,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T14:17-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -167,12 +168,12 @@
 "ventaja": 0.0474,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.4452,
-"clv": -0.1096,
+"p_cierre": 0.4384,
+"clv": -0.1232,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T14:17-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -192,12 +193,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.2124,
-"clv": -0.0952,
+"p_cierre": 0.2137,
+"clv": -0.0896,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T15:12-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -217,12 +218,12 @@
 "ventaja": 0.0708,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T09:53-04:00",
-"p_cierre": 0.1741,
-"clv": -0.0424,
+"p_cierre": 0.1747,
+"clv": -0.0392,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T15:12-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
 },
 {
 "id": "dd26c58d8d16d61459d2f466db206ed5|Fulham",
@@ -242,12 +243,36 @@
 "ventaja": 0.0465,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-28T16:57-04:00",
-"p_cierre": 0.1424,
-"clv": 0.0683,
+"p_cierre": 0.1426,
+"clv": 0.0698,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T15:12-04:00"
+"foto_cierre": "2026-12-29T18:10-04:00"
+},
+{
+"id": "2e3854e1509bb52a433c352e3d493560|Coppin St Eagles",
+"evento": "2e3854e1509bb52a433c352e3d493560",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-29",
+"inicio": "2026-12-29T19:00-04:00",
+"partido": "UMBC Retrievers vs Coppin St Eagles",
+"seleccion": "Coppin St Eagles",
+"clave": "Coppin St Eagles",
+"cuota": 270,
+"cuota_dec": 3.7,
+"casa": "Unibet (NL)",
+"p_justa": 0.279,
+"ventaja": 0.0323,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-29T18:10-04:00",
+"p_cierre": 0.279,
+"clv": 0.0323,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
