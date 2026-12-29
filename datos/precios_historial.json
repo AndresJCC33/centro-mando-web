@@ -242,12 +242,12 @@
 "ventaja": 0.0512,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T12:39-04:00",
-"p_cierre": 0.3589,
-"clv": -0.0669,
+"p_cierre": 0.3575,
+"clv": -0.0705,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T11:59-04:00"
+"foto_cierre": "2026-12-29T13:27-04:00"
 },
 {
 "id": "da614c397d7e606863247ea98b998b13|Cardiff City",
@@ -267,12 +267,12 @@
 "ventaja": 0.0345,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.2803,
-"clv": 0.1492,
+"p_cierre": 0.2883,
+"clv": 0.182,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T11:59-04:00"
+"foto_cierre": "2026-12-29T13:27-04:00"
 },
 {
 "id": "1464e5b2d666925ef7cf20fdc9540e0e|Bolton Wanderers",
@@ -292,12 +292,12 @@
 "ventaja": 0.1201,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T11:02-04:00",
-"p_cierre": 0.1384,
-"clv": 0.3148,
+"p_cierre": 0.1417,
+"clv": 0.3461,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T11:59-04:00"
+"foto_cierre": "2026-12-29T13:27-04:00"
 },
 {
 "id": "d81204c5ccbb5c398f828485430bd212|Bristol City",
@@ -317,12 +317,12 @@
 "ventaja": 0.0468,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T12:39-04:00",
-"p_cierre": 0.3093,
-"clv": -0.0102,
+"p_cierre": 0.3084,
+"clv": -0.0131,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T11:59-04:00"
+"foto_cierre": "2026-12-29T13:27-04:00"
 },
 {
 "id": "99af2e7079e930122d2be1d425da4bb7|Lincoln City",
@@ -342,12 +342,12 @@
 "ventaja": 0.0375,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-26T12:39-04:00",
-"p_cierre": 0.3093,
-"clv": 0.1135,
+"p_cierre": 0.3132,
+"clv": 0.1275,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T11:59-04:00"
+"foto_cierre": "2026-12-29T13:27-04:00"
 },
 {
 "id": "329f6584171248cf65e86ad42b7934fb|Charlton Athletic",
@@ -367,12 +367,12 @@
 "ventaja": 0.0429,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T12:39-04:00",
-"p_cierre": 0.158,
-"clv": 0.0665,
+"p_cierre": 0.1541,
+"clv": 0.0402,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T11:59-04:00"
+"foto_cierre": "2026-12-29T13:27-04:00"
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Brighton and Hove Albion",
