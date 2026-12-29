@@ -128,7 +128,17 @@ def filas_ali(dep, x):
             return 4 if F and re.match(r"CF-[LR]$", p) else 5
         la = lambda p: -2 if re.match(r"(LB|LWB|LM|LF|LW)$", p) else 2 if re.match(r"(RB|RWB|RM|RF|RW)$", p) else -1 if p.endswith("-L") or p == "LCF" else 1 if p.endswith("-R") or p == "RCF" else 0
         fs = [sorted((j for j in xs if li(j[0]) == i), key=lambda j: la(j[0])) for i in range(6)]
-        return [f for f in fs if f] if len(xs) >= 10 else None
+        if len(xs) < 10:
+            return None
+        n = [int(c) for c in re.findall(r"\d", x.get("form") or "")]
+        if len(xs) == 11 and sum(n) == 10:   # 29-dic: las filas son las de la formación
+            o, ys = xs if x.get("ord") else [j for f in fs for j in f], []
+            for k in [1] + n:
+                ys, o = ys + [o[:k]], o[k:]
+            if not x.get("ord"):   # sin el lugar exacto: por líneas y, dentro de cada una, por lado
+                ys = [sorted(f, key=lambda j: la(j[0])) for f in ys]
+            return ys
+        return [f for f in fs if f]
     if dep == "NHL":
         return [f for f in (por("G"), por("LD", "RD"), por("LW", "C", "RW")) if f] if x.get("c") else None
     if dep in ("NBA", "NCAAB"):

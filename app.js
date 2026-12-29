@@ -1980,7 +1980,12 @@
     if (g.deporte === 'Fútbol') {
       const conF = xs.some((j) => j[0] === 'F'), fs = [[], [], [], [], [], []];
       for (const j of xs) fs[filaCancha(j[0], conF)].push(j);
-      return fs.filter((f) => f.length).map((f) => f.sort((a, b) => ladoCancha(a[0]) - ladoCancha(b[0])));
+      const lado = (f) => f.sort((a, b) => ladoCancha(a[0]) - ladoCancha(b[0])), n = (String(x.form || '').match(/\d/g) || []).map(Number);
+      if (xs.length === 11 && n.reduce((a, b) => a + b, 0) === 10) {   // 29-dic: las filas son las de la formación
+        const o = x.ord ? [...xs] : fs.map(lado).flat(), ys = [1, ...n].map((k) => o.splice(0, k));
+        return x.ord ? ys : ys.map(lado);
+      }
+      return fs.filter((f) => f.length).map(lado);
     }
     if (g.deporte === 'NHL') return [por('G'), por('LD', 'RD'), por('LW', 'C', 'RW')].filter((f) => f.length);
     if (g.deporte === 'NCAAF') return [xs.filter((j) => j[0] === 'RB'), xs.filter((j) => j[0] === 'QB'), xs.filter((j) => !/^(RB|QB)$/.test(j[0]))].filter((f) => f.length);
@@ -2104,20 +2109,50 @@
     return el('p', f.length ? 'pk-bajas' : 'pk-mercado pos', f.length ? `Alineación oficial: ${f.join(' · ')}` : of.length === 2 ? 'Alineación oficial: salen los habituales' : 'Alineación oficial de ' + nomCorto(g, g[of[0][1]]));
   };
   // fútbol: el once sale ~1 h antes; el teléfono lo pide directo a ESPN para no esperar la próxima corrida
+  // el lugar de cada uno en su formación (igual que ORDEN_FUT de alineaciones.py): del portero hacia adelante y de izquierda a derecha
+  const ORDEN_FUT = {
+    '4-2-3-1': '1 3 6 5 2 4 8 11 10 7 9',
+    '3-4-2-1': '1 4 5 6 3 8 7 2 11 10 9',
+    '4-4-2': '1 3 6 5 2 11 8 4 7 9 10',
+    '4-3-3': '1 3 6 5 2 8 4 7 11 9 10',
+    '3-5-2': '1 4 5 6 3 8 11 7 2 9 10',
+    '3-4-3': '1 4 5 6 3 8 7 2 11 9 10',
+    '4-1-4-1': '1 3 6 5 2 4 11 10 8 7 9',
+    '5-3-2': '1 3 4 5 6 2 11 8 7 9 10',
+    '3-1-4-2': '1 6 4 5 8 3 11 7 2 10 9',
+    '5-4-1': '1 3 4 5 6 2 11 10 8 7 9',
+    '3-4-1-2': '1 4 5 6 3 8 7 2 9 11 10',
+    '4-1-3-2': '1 3 6 5 2 4 11 8 7 10 9',
+    '4-4-1-1': '1 3 6 5 2 11 8 4 7 10 9',
+    '3-5-1-1': '1 4 5 6 3 8 11 7 2 10 9',
+    '4-3-2-1': '1 3 6 5 2 7 4 8 11 10 9',
+    '4-5-1': '1 3 6 5 2 11 8 10 4 7 9',
+    '4-3-1-2': '1 3 6 5 2 11 4 7 8 10 9',
+    '3-2-4-1': '1 4 5 6 3 2 11 8 7 10 9',
+    '4-1-2-1-2': '1 3 6 5 2 4 11 7 8 9 10',
+    '4-2-2-2': '1 3 6 5 2 8 4 11 7 9 10',
+  };
+  const enOrden = (form, xs) => {   // xs: [[lugar, jugador]]
+    const o = (ORDEN_FUT[form] || '').split(' '), q = new Map(xs.map(([a, b]) => [String(a), b]));
+    return xs.length === 11 && q.size === 11 && o.every((k) => q.has(k)) ? o.map((k) => q.get(k)) : null;
+  };
+  // antes del juego ESPN solo dice defensa, medio o delantero; al empezar pone el puesto exacto y a veces corrige a alguno
+  const onceFijo = (x) => !!(x && x.est === 'oficial' && x.ord && x.f.filter((j) => /^[DM]$/.test(j[0])).length < 3);
   const onceFutbol = (g) => {
     if (g.deporte !== 'Fútbol' || !ALI || !VE) return;
     const r = refVivo(g.id), o = aliDe(g), falta = Date.parse(g.inicio) - Date.now();
-    if (!r || falta > 80 * 60e3 || falta < -3 * 3600e3 || (o && o.l && o.v && o.l.est === 'oficial' && o.v.est === 'oficial') || Date.now() - (onceFutbol.t[g.id] || 0) < 60e3) return;
+    if (!r || falta > 80 * 60e3 || falta < -3 * 3600e3 || (o && onceFijo(o.l) && onceFijo(o.v)) || Date.now() - (onceFutbol.t[g.id] || 0) < 60e3) return;
     onceFutbol.t[g.id] = Date.now();
     pedirEspn(`${r.ruta}/summary?event=${r.ev}`, 15000).then((j) => {
       const n = { ...(aliDe(g) || {}) }; let hay = false;
       for (const x of j.rosters || []) {
         const k = (x.homeAway === 'home') !== !!r.inv ? 'l' : 'v', t = (x.roster || []).filter((p) => p.starter).slice(0, 11);
-        if (t.length < 11 || (n[k] && n[k].est === 'oficial')) continue;
+        if (t.length < 11 || onceFijo(n[k])) continue;
         const f = t.map((p) => [(p.position || {}).abbreviation || '', p.athlete.displayName, '', p.jersey || '', '', '', String(p.athlete.id || '')]), van = new Set(f.map((p) => _nq(p[1])));
         const jx = jugadoresDe(g.local, g.visita), fijos = ((((jx || {})[k] || {}).tit || {}).fijos) || [];
         const dt = new Map(((n[k] || {}).f || []).map((p) => [_nq(p[1]), p[4]])); for (const p of f) p[4] = dt.get(_nq(p[1])) || '';
-        n[k] = { est: 'oficial', fuente: 'ESPN', form: x.formation || '', f, falta: fijos.filter((q) => !van.has(_nq(q))).slice(0, 6) }; hay = true;
+        const w = enOrden(x.formation || '', t.map((p, i) => [p.formationPlace, f[i]]));
+        n[k] = { est: 'oficial', fuente: 'ESPN', form: x.formation || '', f: w || f, ord: w ? 1 : 0, t: (n[k] || {}).est === 'oficial' ? n[k].t : undefined, falta: fijos.filter((q) => !van.has(_nq(q))).slice(0, 6) }; hay = true;
       }
       if (!hay) return;
       ALI.juegos[g.id] = n;

@@ -220,14 +220,49 @@ def nba_dia(d):
 
 
 # ---------------------------------------------------------------- fútbol: once publicado en ESPN
+# 29-dic (Andrés: «salieron 4-2-3-1 y la página muestra otra cosa»): antes del juego ESPN solo dice defensa, medio o delantero, y las filas
+# salían 4-5-1. Lo que sí trae siempre es el lugar de cada uno en la formación (formationPlace, 1 a 11). Aquí, el orden de esos lugares
+# desde el portero y de izquierda a derecha (medido en 420 partidos de 29 torneos). app.js tiene la misma tabla (ORDEN_FUT).
+ORDEN_FUT = {
+    "4-2-3-1": "1 3 6 5 2 4 8 11 10 7 9",
+    "3-4-2-1": "1 4 5 6 3 8 7 2 11 10 9",
+    "4-4-2": "1 3 6 5 2 11 8 4 7 9 10",
+    "4-3-3": "1 3 6 5 2 8 4 7 11 9 10",
+    "3-5-2": "1 4 5 6 3 8 11 7 2 9 10",
+    "3-4-3": "1 4 5 6 3 8 7 2 11 9 10",
+    "4-1-4-1": "1 3 6 5 2 4 11 10 8 7 9",
+    "5-3-2": "1 3 4 5 6 2 11 8 7 9 10",
+    "3-1-4-2": "1 6 4 5 8 3 11 7 2 10 9",
+    "5-4-1": "1 3 4 5 6 2 11 10 8 7 9",
+    "3-4-1-2": "1 4 5 6 3 8 7 2 9 11 10",
+    "4-1-3-2": "1 3 6 5 2 4 11 8 7 10 9",
+    "4-4-1-1": "1 3 6 5 2 11 8 4 7 10 9",
+    "3-5-1-1": "1 4 5 6 3 8 11 7 2 10 9",
+    "4-3-2-1": "1 3 6 5 2 7 4 8 11 10 9",
+    "4-5-1": "1 3 6 5 2 11 8 10 4 7 9",
+    "4-3-1-2": "1 3 6 5 2 11 4 7 8 10 9",
+    "3-2-4-1": "1 4 5 6 3 2 11 8 7 10 9",
+    "4-1-2-1-2": "1 3 6 5 2 4 11 7 8 9 10",
+    "4-2-2-2": "1 3 6 5 2 8 4 11 7 9 10",
+}
+
+
+def en_orden(form, xs):
+    """xs = [(lugar, jugador)]: los once en el orden de su formación, o None si no se puede."""
+    q = {str(a): b for a, b in xs}
+    o = ORDEN_FUT.get(form, "").split()
+    return [q[k] for k in o] if o and len(xs) == 11 and set(o) == set(q) else None
+
+
 def futbol_once(j):
     out = {}
     for r in (j or {}).get("rosters") or []:
         t = [p for p in r.get("roster") or [] if p.get("starter")]
         if len(t) >= 11:
             pos = lambda p: (p.get("position") or {}).get("abbreviation") if isinstance(p.get("position"), dict) else p.get("position") or ""
-            out[str((r.get("team") or {}).get("id"))] = {"est": "oficial", "fuente": "ESPN", "form": r.get("formation") or "",
-                                                         "f": [[pos(p) or "", (p.get("athlete") or {}).get("displayName") or "", "", str(p.get("jersey") or "")] for p in t[:11]]}
+            f = [[pos(p) or "", (p.get("athlete") or {}).get("displayName") or "", "", str(p.get("jersey") or "")] for p in t[:11]]
+            o = en_orden(r.get("formation") or "", [(p.get("formationPlace"), x) for p, x in zip(t, f)])
+            out[str((r.get("team") or {}).get("id"))] = {"est": "oficial", "fuente": "ESPN", "form": r.get("formation") or "", "f": o or f, "ord": 1 if o else 0}
     return out
 
 
