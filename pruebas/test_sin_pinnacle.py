@@ -86,6 +86,32 @@ class Entran(Base):
         self.assertEqual((G["PHX"].get("sin_pinnacle"), G["PHX"]["fuentes"][0]["n"]), (None, "Mercado"))
 
 
+class SinGanador(Base):
+    """29-dic: en una paliza anunciada Pinnacle no publica ganador y se estima de su hándicap. Con Vanderbilt -48.5 sobre Alcorn St el redondeo daba 1.0:
+    un 100 % seguro, que no existe, y el revisor lo marcó. Pasa desde unos 43 puntos (el 21-dic, Florida–Florida A&M con -47.5)."""
+    def tarjeta(self, linea, p_local=.5069):
+        l, v, ini = "Vanderbilt Commodores", "Alcorn St Braves", iso(self.ini)
+        self.pon("motores_eeuu", {"deportes": {"NCAAB": {"juegos": [{"local": l, "visita": v, "inicio": ini, "id_local": 238, "id_visita": 2016, "p_motor": .9, "p_mercado": None, "p_final": .9,
+                                                                     "pts_local": 101.4, "pts_visita": 61.0, "lados": []}]}}})
+        pre = {("NCAAB", ini[:10]): [{"local": l, "visita": v, "inicio": ini, "lados": [], "hcp": {"linea": linea, "p_local": p_local}}]}
+        with mock.patch.object(A, "DATOS", self.d), mock.patch.object(A, "PRE", pre), mock.patch.object(A.fuerza, "aplicar", lambda dep, p, mot, M, T, ids=None: (mot, M, T, None)):
+            g, = A.ncaab(self.ahora.astimezone(CCS).date())
+        self.assertEqual([f["n"] for f in g["fuentes"]], ["Mercado (≈ por hándicap)", "Motor NCAAB", "FINAL"])
+        return g
+
+    def test_ningun_juego_es_seguro(self):
+        for linea in (-48.5, -43, 43, 48.5, 70):
+            p, = self.tarjeta(linea)["fuentes"][0]["p"]
+            self.assertTrue(0 < p < 1, f"{linea:+g}: {p}")
+            self.assertEqual(p > .5, linea < 0)
+        g = self.tarjeta(-48.5)
+        self.assertEqual((g["fuentes"][1]["p"], g["fuentes"][2]["p"], g["apostar"]), ([.9], [.9], False))      # solo se muestra: no toca FINAL ni da pick
+
+    def test_los_demas_quedan_igual(self):
+        for linea, p in ((-39.5, .9998), (-20, .9668), (-15.5, .9231), (20, .0359)):
+            self.assertAlmostEqual(self.tarjeta(linea)["fuentes"][0]["p"][0], p, 4)
+
+
 class Picks(Base):
     """Que Pinnacle cierre un juego un rato no cambia nada en los picks: es como cuando el juego no venía."""
     def setUp(self):

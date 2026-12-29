@@ -153,6 +153,12 @@ class Caso(unittest.TestCase):
         self.D["vitrina"]["generado"] = "2026-12-26 21:00"
         self.assertEqual(sorted(self.corre("motores")), ["motor", "vitrina"])
 
+    def test_probabilidad_imposible(self):                   # 29-dic: Vanderbilt–Alcorn St, «Mercado ≈» en 1.0
+        f = self.D["juegos_analisis"]["juegos"][0]["fuentes"]
+        for p, mal in (([1.0], ["prob"]), ([0.0], ["prob"]), ([None], ["prob"]), ([57.0], ["prob"]), ([.9999], []), ([.5, .3, .1], ["prob"]), ([.5, .3, .2], [])):
+            f[0]["p"] = p
+            self.assertEqual(self.corre("motores"), mal, p)
+
     def test_sin_minutos_se_dice_pero_no_es_falla(self):      # fin de mes: lo que queda es para la LVBP
         self.D["juegos_analisis"]["juegos"][0]["fuentes"].pop()
         self.D["reportes"]["entregas"] = [{"t": c(13), "juego": "NBA|Detroit Pistons|Portland Trail Blazers|2026-12-28T00:00Z", "nombre": "Cade Cunningham", "de": "Sin reporte", "a": "Fuera"}]

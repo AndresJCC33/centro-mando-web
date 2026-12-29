@@ -1826,7 +1826,8 @@ def _tarjeta(dep, liga, p, l, v, pk, motores, pfin, MARG, TOT, hcp, lt, V, acuer
             if xh.get("linea") is not None and xh.get("p_local") is not None and 0.01 < xh["p_local"] < 0.99:
                 sd = SD_MARGEN[dep]
                 mu = -float(xh["linea"]) + sd * float(norm.ppf(xh["p_local"]))
-                fuentes.insert(0, {"n": "Mercado (≈ por hándicap)", "p": [round(float(norm.cdf(mu / sd)), 4)]})
+                # 29-dic: con hándicap de 43 o más el redondeo daba 1.0 (Vanderbilt -48.5): ningún juego es 100 % seguro. Los mismos topes de lo()
+                fuentes.insert(0, {"n": "Mercado (≈ por hándicap)", "p": [round(min(max(float(norm.cdf(mu / sd)), 1e-4), 1 - 1e-4), 4)]})
         except Exception as e:  # noqa: BLE001
             AVISOS.append(f"mercado por hándicap {dep} {p.get('local')}: {type(e).__name__}")
     ml, tm = float(np.mean(MARG)), float(np.mean(TOT))
