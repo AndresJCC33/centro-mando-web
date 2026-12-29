@@ -6,7 +6,7 @@ Varias fallas solo se veían en la pantalla: los datos estaban bien y la página
   - Toca un jugador de cada deporte: tiene que traer su temporada y sus últimos juegos.
   - Picks, Posiciones e Historial tienen contenido.
   - Reloj (42 mm): portada y una ficha de cada liga, todas las pestañas, sin desborde.
-Lo que falla se vuelve a mirar a los 80 segundos (la página pregunta sola cada minuto) y solo entonces cuenta. Deja ojo.json en la rama «ojo».
+Lo que falla se vuelve a mirar a los 80 segundos (la página pregunta sola cada minuto) y cuenta solo si sigue igual. Deja ojo.json en la rama «ojo».
 Marcha atrás: si la página sale rota (da error o sale vacía) y su código cambió desde la última vez que se vio bien, vuelve sola a esa versión y lo
 deja anotado para que Claude lo corrija. Así un cambio malo dura minutos, no hasta que alguien lo note.
 python herramientas/ojo.py [--seco] [--base http://localhost:8129/]
@@ -63,6 +63,12 @@ def comparar(m, vistos, of):
     return mal
 
 
+def siguen(primera, segunda):
+    """Lo que está mal en las dos miradas. 28-dic: Ole Miss terminó entre una y otra, y contaba como falla sin darle su minuto a la página."""
+    ya = {k for k, _ in primera}
+    return [(k, t) for k, t in segunda if k in ya]
+
+
 def mirar(base):
     from playwright.sync_api import sync_playwright
     fallas, m, errores = {}, V.Mundo(), []
@@ -91,7 +97,7 @@ def mirar(base):
             if mal:   # segunda mirada, con la fuente leída otra vez
                 g.wait_for_timeout(80000)
                 m = V.Mundo()
-                for k, t in comparar(m, dia(d), V._oficiales(m)):
+                for k, t in siguen(mal, comparar(m, dia(d), V._oficiales(m))):
                     pon(k, t)
         vis, por = dia("Hoy"), {}
         for i, _, _ in vis:

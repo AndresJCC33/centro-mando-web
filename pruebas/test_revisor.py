@@ -258,6 +258,23 @@ class Caso(unittest.TestCase):
         self.assertEqual(k("CHI DET Final", ["100", "112"]), ["marca"])
         self.assertEqual(k("DET POR Final", ["1", "2"], NBA), ["antes"])
 
+    def test_universitario_que_no_es_destacado(self):         # 28-dic: Old Dominion–Charleston Southern; sin su grupo, ESPN da solo los destacados
+        i, ruta, todo = "NCAAB|Old Dominion|Charleston Southern|2026-12-27", "basketball/mens-college-basketball", self.bajar
+        self.E[(ruta, 27)] = [espn("30", "2026-12-27T17:00Z", "post", 84, 83, "STATUS_FINAL")]
+        self.bajar = lambda u, *a: {"events": []} if ruta in u and "groups=50" not in u else todo(u, *a)
+        self.D["juegos_analisis"]["juegos"].append({"id": i, "deporte": "NCAAB", "local": "Old Dominion", "visita": "Charleston Southern", "inicio": c(13), "fuentes": []})
+        self.D["vivo_enlaces"]["juegos"][i] = ruta + "/30"
+        self.assertEqual(self.corre("resultados"), ["final"])   # la página no lo sabe: antes ni se miraba
+        self.D["analisis_historial"]["juegos"].append({"id": i, "res": [84, 83]})
+        self.assertEqual(self.corre("resultados"), [])
+        m = V.Mundo(A, self.d, self.bajar, self.gh)
+        self.assertEqual(O.comparar(m, [(i, "1:00 pm Old Dominion 84 Charleston Southern 83 Final", ["84", "83"])], V._oficiales(m)), [])
+
+    def test_termino_entre_las_dos_miradas(self):             # 28-dic: Ole Miss–Jackson St terminó a las 9:59 pm, en medio de la revisión
+        a, b = ("final|a", "a no dice Final"), ("final|b", "b no dice Final")
+        self.assertEqual(O.siguen([a], [a, b]), [a])
+        self.assertEqual(O.siguen([a], [b]), [])
+
 
 if __name__ == "__main__":
     unittest.main()

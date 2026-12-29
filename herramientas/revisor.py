@@ -34,6 +34,7 @@ ESTADO = f"https://raw.githubusercontent.com/{REPO}/estado/salud.json"
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 MLB = "https://statsapi.mlb.com/api/"
 LIGAS = {"NBA": "basketball/nba", "NHL": "hockey/nhl", "NFL": "football/nfl"}
+GRUPOS = {"football/college-football": "&groups=80", "basketball/mens-college-basketball": "&groups=50"}   # sin esto ESPN da solo los destacados (28-dic: 5 de 36)
 NOMBRE = {"soccer/eng.1": "Premier League", "soccer/esp.1": "LaLiga", "soccer/ita.1": "Serie A", "soccer/ger.1": "Bundesliga", "soccer/fra.1": "Ligue 1",
           "soccer/uefa.champions": "Champions League", "soccer/uefa.europa": "Europa League"}
 
@@ -124,8 +125,7 @@ class Mundo:
         if k not in self._f:
             xs = {}
             for m in (n, n + 1) if n < 1 else (n,):
-                q = "&groups=80" if "college-football" in ruta else ""
-                for e in self.bajar(f"{ESPN}{ruta}/scoreboard?dates={self.dia(m).replace('-', '')}&limit=300{q}").get("events") or []:
+                for e in self.bajar(f"{ESPN}{ruta}/scoreboard?dates={self.dia(m).replace('-', '')}&limit=300{GRUPOS.get(ruta, '')}").get("events") or []:
                     if T(e["date"]).astimezone(CCS).date().isoformat() == self.dia(n):
                         xs[str(e["id"])] = e
             self._f[k] = xs
