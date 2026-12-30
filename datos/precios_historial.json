@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -68,12 +68,12 @@
 "ventaja": 0.0461,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T11:59-04:00",
-"p_cierre": 0.1937,
-"clv": 0.0462,
+"p_cierre": 0.1938,
+"clv": 0.0467,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
@@ -118,12 +118,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.1913,
-"clv": 0.0426,
+"p_cierre": 0.1841,
+"clv": 0.0033,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -143,12 +143,12 @@
 "ventaja": 0.1232,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.0493,
-"clv": -0.1126,
+"p_cierre": 0.0426,
+"clv": -0.2332,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -168,12 +168,12 @@
 "ventaja": 0.0474,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.4384,
-"clv": -0.1232,
+"p_cierre": 0.459,
+"clv": -0.082,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -193,12 +193,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.211,
-"clv": -0.1011,
+"p_cierre": 0.2107,
+"clv": -0.1024,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -218,12 +218,12 @@
 "ventaja": 0.0708,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T09:53-04:00",
-"p_cierre": 0.1753,
-"clv": -0.0358,
+"p_cierre": 0.1719,
+"clv": -0.0545,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "dd26c58d8d16d61459d2f466db206ed5|Fulham",
@@ -243,12 +243,12 @@
 "ventaja": 0.0465,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-28T16:57-04:00",
-"p_cierre": 0.1409,
-"clv": 0.057,
+"p_cierre": 0.1439,
+"clv": 0.0795,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "7173e037440dfe4d2677523af25d7a9c|Nottingham Forest",
@@ -268,12 +268,12 @@
 "ventaja": 0.0359,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-29T20:57-04:00",
-"p_cierre": 0.2754,
-"clv": 0.033,
+"p_cierre": 0.2669,
+"clv": 0.0011,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T22:10-04:00"
+"foto_cierre": "2026-12-30T04:14-04:00"
 },
 {
 "id": "d71e6cdb6fb61191229763c7fbf314cb|Los Angeles Lakers",
@@ -295,9 +295,9 @@
 "detectado": "2026-12-29T22:10-04:00",
 "p_cierre": 0.4652,
 "clv": 0.0699,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "131-113",
+"unidades": 1.3
 },
 {
 "id": "3f552bb911233527cf368212bb4ad74a|Rider Broncs",
