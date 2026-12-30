@@ -896,7 +896,7 @@ class Ficha:
 CSS = """
 .f_ main{padding:0 5px}.f_ section{padding:0}.f_ .j{margin-top:0}
 .ar{display:flex;justify-content:space-between;align-items:center;padding-right:6px}.ar small{font-size:12px;font-weight:700;color:#d5d9e0}
-.vo{display:inline-block;color:#ff6b2c;font-weight:700;font-size:13px;text-decoration:none;padding:7px 14px 7px 5px}
+.vo{display:inline-block;color:#ff6b2c;font-weight:700;font-size:13px;text-decoration:none;padding:7px 14px 7px 5px}.f_ .ar:has(+.vv) .vo{padding:4px 14px 4px 5px}
 .tb{position:static;display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0;border:0}
 .f_ .tb label{padding:9px 0;letter-spacing:-.1px;flex:1 1 calc(33.33% - 4px);border:2px solid transparent;border-radius:11px;background:#1b1f27;color:#c9ced7;font-size:11.5px;font-weight:700;line-height:1.1;text-align:center}
 .f_ .tb.n4 label{flex-basis:calc(50% - 3px)}.f_ .w p{display:block;line-height:1.15}.f_ .w small{display:block}

@@ -86,6 +86,14 @@ class Diamante(unittest.TestCase):
         o = node(f"{f}\nconsole.log(JSON.stringify(mlb({json.dumps(j)}).dj))")
         self.assertEqual((o["o"], o["c"], o["t"]["fullName"], o["p"]["fullName"], [bool(x) for x in o["b"]]), (1, "2-1", "Leobaldo Cabrera", "Enderson Franco", [True, False, True]))
 
+    def test_reloj_dice_que_equipo_batea(self):
+        # 29-dic (Andrés: «no se logra ver qué equipo está lanzando o bateando»)
+        f = re.search(r"^function batea\(g,q\).*\n", reloj.JS, re.M)[0]
+        g = {"teams": {"home": {"team": {"id": 1}}, "away": {"team": {"id": 2}}}}
+        q = lambda e, t=None: {"inningState": e, "isTopInning": e in ("Top", "Middle"), "offense": {"team": {"id": t}} if t else {}}  # noqa: E731
+        xs = [q("Top"), q("Middle"), q("Bottom"), q("End"), q("Top", 2), q("Bottom", 1), q("Middle", 1), q("End", 2)]
+        self.assertEqual(node(f"{f}\nconsole.log(JSON.stringify({json.dumps(xs)}.map((q)=>batea({json.dumps(g)},q))))"), ["a", "h", "h", "a", "a", "h", "h", "a"])
+
 
 if __name__ == "__main__":
     unittest.main()
