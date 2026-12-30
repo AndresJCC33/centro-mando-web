@@ -73,7 +73,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:44-04:00"
+"foto_cierre": "2026-12-30T16:12-04:00"
+},
+{
+"id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
+"evento": "463e4b62d1ce56e5db8c960ad4543782",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2027-01-02",
+"inicio": "2027-01-02T08:30-04:00",
+"partido": "Brighton and Hove Albion vs Manchester United",
+"seleccion": "Manchester United",
+"clave": "Manchester United",
+"cuota": 375,
+"cuota_dec": 4.751,
+"casa": "Unibet (SE)",
+"p_justa": 0.2238,
+"ventaja": 0.0632,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-30T16:12-04:00",
+"p_cierre": 0.2238,
+"clv": 0.0632,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -101,6 +125,30 @@
 "foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
+"id": "24bb824262934fb60ea4fce713f4be38|Stetson Hatters",
+"evento": "24bb824262934fb60ea4fce713f4be38",
+"deporte_api": "basketball_ncaab",
+"liga": "NCAAB",
+"deporte": "NCAAB",
+"fecha": "2026-12-30",
+"inicio": "2026-12-30T21:00-04:00",
+"partido": "Arkansas-Little Rock Trojans vs Stetson Hatters",
+"seleccion": "Stetson Hatters",
+"clave": "Stetson Hatters",
+"cuota": 350,
+"cuota_dec": 4.501,
+"casa": "Unibet (SE)",
+"p_justa": 0.2327,
+"ventaja": 0.0473,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-30T16:12-04:00",
+"p_cierre": 0.2327,
+"clv": 0.0473,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "836f799712f830b9b358c7b5be9b69ef|Wofford Terriers",
 "evento": "836f799712f830b9b358c7b5be9b69ef",
 "deporte_api": "basketball_ncaab",
@@ -118,12 +166,12 @@
 "ventaja": 0.0564,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T10:19-04:00",
-"p_cierre": 0.1581,
-"clv": 0.1069,
+"p_cierre": 0.173,
+"clv": 0.2112,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:44-04:00"
+"foto_cierre": "2026-12-30T16:12-04:00"
 },
 {
 "id": "deccfbce2c7a184ec3803890ef7b91da|VMI Keydets",
@@ -148,7 +196,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:44-04:00"
+"foto_cierre": "2026-12-30T16:12-04:00"
 },
 {
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
@@ -168,12 +216,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.1874,
-"clv": 0.0213,
+"p_cierre": 0.1768,
+"clv": -0.0364,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:44-04:00"
+"foto_cierre": "2026-12-30T16:12-04:00"
 },
 {
 "id": "3a22512dccf13c475e6592e80fc898e3|Draw",
@@ -193,12 +241,12 @@
 "ventaja": 0.0368,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T13:16-04:00",
-"p_cierre": 0.2569,
-"clv": 0.043,
+"p_cierre": 0.2527,
+"clv": 0.026,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:44-04:00"
+"foto_cierre": "2026-12-30T16:12-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
