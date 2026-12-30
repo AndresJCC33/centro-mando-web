@@ -60,7 +60,7 @@
 "p": 0.6924,
 "ev": 0.0792
 },
-"estado": "vivo",
+"estado": "retirado",
 "ev": 0.0792,
 "meta": {
 "m": "ml",
@@ -77,7 +77,9 @@
 "marcador": null,
 "guardado": "2026-12-30T00:11+00:00",
 "actualizado": "2026-12-30T00:53+00:00",
-"avisado": null
+"avisado": null,
+"retirado_t": "2026-12-29T20:59-04:00",
+"motivo": "la mejor cuota bajó de 1.56 a 1.47: el valor quedó en +0.6% (hace falta 3 %)"
 },
 {
 "id": "F|Everton|Manchester City|2026-12-29|Manchester City",
