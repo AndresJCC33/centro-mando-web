@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "836f799712f830b9b358c7b5be9b69ef|Wofford Terriers",
@@ -118,12 +118,12 @@
 "ventaja": 0.0564,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T10:19-04:00",
-"p_cierre": 0.1642,
-"clv": 0.1496,
+"p_cierre": 0.1581,
+"clv": 0.1069,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "deccfbce2c7a184ec3803890ef7b91da|VMI Keydets",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
@@ -168,12 +168,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.1866,
-"clv": 0.017,
+"p_cierre": 0.1874,
+"clv": 0.0213,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "3a22512dccf13c475e6592e80fc898e3|Draw",
@@ -193,12 +193,12 @@
 "ventaja": 0.0368,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T13:16-04:00",
-"p_cierre": 0.2551,
-"clv": 0.0357,
+"p_cierre": 0.2569,
+"clv": 0.043,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -248,7 +248,31 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
+},
+{
+"id": "790a640b1f3643b34515321d27c49149|St Johnstone",
+"evento": "790a640b1f3643b34515321d27c49149",
+"deporte_api": "soccer_spl",
+"liga": "Escocia · Premiership",
+"deporte": "Fútbol",
+"fecha": "2026-12-30",
+"inicio": "2026-12-30T15:45-04:00",
+"partido": "St Johnstone vs Hearts",
+"seleccion": "St Johnstone",
+"clave": "St Johnstone",
+"cuota": 410,
+"cuota_dec": 5.1,
+"casa": "Unibet (SE)",
+"p_justa": 0.207,
+"ventaja": 0.0557,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-30T14:44-04:00",
+"p_cierre": 0.207,
+"clv": 0.0557,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -268,12 +292,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.2008,
-"clv": -0.1446,
+"p_cierre": 0.2132,
+"clv": -0.0918,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -293,12 +317,12 @@
 "ventaja": 0.0708,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T09:53-04:00",
-"p_cierre": 0.152,
-"clv": -0.164,
+"p_cierre": 0.1429,
+"clv": -0.214,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "dd26c58d8d16d61459d2f466db206ed5|Fulham",
@@ -318,12 +342,12 @@
 "ventaja": 0.0465,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-28T16:57-04:00",
-"p_cierre": 0.1295,
-"clv": -0.0285,
+"p_cierre": 0.1444,
+"clv": 0.0833,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "7173e037440dfe4d2677523af25d7a9c|Nottingham Forest",
@@ -343,12 +367,12 @@
 "ventaja": 0.0359,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-29T20:57-04:00",
-"p_cierre": 0.2457,
-"clv": -0.0784,
+"p_cierre": 0.2309,
+"clv": -0.1339,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T14:01-04:00"
+"foto_cierre": "2026-12-30T14:44-04:00"
 },
 {
 "id": "d71e6cdb6fb61191229763c7fbf314cb|Los Angeles Lakers",
