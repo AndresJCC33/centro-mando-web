@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T21:39-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
@@ -118,12 +118,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.1921,
-"clv": 0.0469,
+"p_cierre": 0.1913,
+"clv": 0.0426,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -198,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -218,12 +218,12 @@
 "ventaja": 0.0708,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T09:53-04:00",
-"p_cierre": 0.1747,
-"clv": -0.0392,
+"p_cierre": 0.1753,
+"clv": -0.0358,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "dd26c58d8d16d61459d2f466db206ed5|Fulham",
@@ -243,12 +243,12 @@
 "ventaja": 0.0465,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-28T16:57-04:00",
-"p_cierre": 0.1415,
-"clv": 0.0615,
+"p_cierre": 0.1409,
+"clv": 0.057,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T20:57-04:00"
+"foto_cierre": "2026-12-29T22:10-04:00"
 },
 {
 "id": "7173e037440dfe4d2677523af25d7a9c|Nottingham Forest",
@@ -268,8 +268,33 @@
 "ventaja": 0.0359,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-29T20:57-04:00",
-"p_cierre": 0.2762,
-"clv": 0.0359,
+"p_cierre": 0.2754,
+"clv": 0.033,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null,
+"foto_cierre": "2026-12-29T22:10-04:00"
+},
+{
+"id": "d71e6cdb6fb61191229763c7fbf314cb|Los Angeles Lakers",
+"evento": "d71e6cdb6fb61191229763c7fbf314cb",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2026-12-29",
+"inicio": "2026-12-29T23:40-04:00",
+"partido": "Los Angeles Lakers vs Houston Rockets",
+"seleccion": "Los Angeles Lakers",
+"clave": "Los Angeles Lakers",
+"cuota": 130,
+"cuota_dec": 2.3,
+"casa": "William Hill",
+"p_justa": 0.4652,
+"ventaja": 0.0699,
+"tipo": "PICK CONFIABLE",
+"detectado": "2026-12-29T22:10-04:00",
+"p_cierre": 0.4652,
+"clv": 0.0699,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null
@@ -294,9 +319,9 @@
 "detectado": "2026-12-29T19:39-04:00",
 "p_cierre": 0.2738,
 "clv": 0.0679,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "61-70",
+"unidades": -1.0
 },
 {
 "id": "2e3854e1509bb52a433c352e3d493560|Coppin St Eagles",
@@ -318,9 +343,9 @@
 "detectado": "2026-12-29T18:10-04:00",
 "p_cierre": 0.279,
 "clv": 0.0323,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "GANADO",
+"marcador": "63-75",
+"unidades": 2.7
 },
 {
 "id": "3cbc4bf7f4501bec1088b15aa1fd19e7|West Ham United",
