@@ -147,7 +147,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T17:41-04:00"
+"foto_cierre": "2026-12-30T19:08-04:00"
 },
 {
 "id": "9391e1cfef8d16e9f36568a37301f825|Golden State Warriors",
@@ -167,11 +167,12 @@
 "ventaja": 0.0684,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T17:41-04:00",
-"p_cierre": 0.3957,
-"clv": 0.0684,
+"p_cierre": 0.381,
+"clv": 0.0287,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-30T19:08-04:00"
 },
 {
 "id": "24bb824262934fb60ea4fce713f4be38|Stetson Hatters",
@@ -191,12 +192,12 @@
 "ventaja": 0.0473,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T16:12-04:00",
-"p_cierre": 0.2395,
-"clv": 0.078,
+"p_cierre": 0.2507,
+"clv": 0.1284,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T17:41-04:00"
+"foto_cierre": "2026-12-30T19:08-04:00"
 },
 {
 "id": "ae9b64d0b616bb0978ab3a2382e9d788|Cleveland St Vikings",
@@ -217,10 +218,11 @@
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T17:41-04:00",
 "p_cierre": 0.1338,
-"clv": 0.0706,
+"clv": 0.0705,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-30T19:08-04:00"
 },
 {
 "id": "836f799712f830b9b358c7b5be9b69ef|Wofford Terriers",
