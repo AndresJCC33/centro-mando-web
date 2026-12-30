@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -43,12 +43,12 @@
 "ventaja": 0.0457,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-28T03:09-04:00",
-"p_cierre": 0.6043,
-"clv": 0.0394,
+"p_cierre": 0.5916,
+"clv": 0.0176,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "836f799712f830b9b358c7b5be9b69ef|Wofford Terriers",
@@ -118,12 +118,12 @@
 "ventaja": 0.0564,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T10:19-04:00",
-"p_cierre": 0.1572,
-"clv": 0.1006,
+"p_cierre": 0.1642,
+"clv": 0.1496,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "deccfbce2c7a184ec3803890ef7b91da|VMI Keydets",
@@ -144,10 +144,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T13:16-04:00",
 "p_cierre": 0.2962,
-"clv": 0.0513,
+"clv": 0.0512,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
@@ -167,12 +168,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.1889,
-"clv": 0.0295,
+"p_cierre": 0.1866,
+"clv": 0.017,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "3a22512dccf13c475e6592e80fc898e3|Draw",
@@ -192,11 +193,12 @@
 "ventaja": 0.0368,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T13:16-04:00",
-"p_cierre": 0.2554,
-"clv": 0.0368,
+"p_cierre": 0.2551,
+"clv": 0.0357,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -216,12 +218,12 @@
 "ventaja": 0.1232,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.0393,
-"clv": -0.2926,
+"p_cierre": 0.0367,
+"clv": -0.3394,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -246,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -271,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -291,12 +293,12 @@
 "ventaja": 0.0708,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T09:53-04:00",
-"p_cierre": 0.1518,
-"clv": -0.1651,
+"p_cierre": 0.152,
+"clv": -0.164,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "dd26c58d8d16d61459d2f466db206ed5|Fulham",
@@ -316,12 +318,12 @@
 "ventaja": 0.0465,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-28T16:57-04:00",
-"p_cierre": 0.1298,
-"clv": -0.0262,
+"p_cierre": 0.1295,
+"clv": -0.0285,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "7173e037440dfe4d2677523af25d7a9c|Nottingham Forest",
@@ -341,12 +343,12 @@
 "ventaja": 0.0359,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-29T20:57-04:00",
-"p_cierre": 0.2505,
-"clv": -0.0604,
+"p_cierre": 0.2457,
+"clv": -0.0784,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T13:16-04:00"
+"foto_cierre": "2026-12-30T14:01-04:00"
 },
 {
 "id": "d71e6cdb6fb61191229763c7fbf314cb|Los Angeles Lakers",
