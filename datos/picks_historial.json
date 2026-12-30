@@ -41,6 +41,45 @@
 "motivo": "el precio de Pinnacle se movió: el valor quedó en -1.0% (hace falta 3 %)"
 },
 {
+"id": "NBA|MEM|SAS|2026-12-29|San Antonio Spurs gana",
+"juego": "NBA|MEM|SAS|2026-12-29",
+"deporte": "NBA",
+"liga": "NBA",
+"inicio": "2026-12-29T21:00-04:00",
+"sin_hora": false,
+"partido": "San Antonio Spurs @ Memphis Grizzlies",
+"local": "Memphis Grizzlies",
+"visita": "San Antonio Spurs",
+"apuesta": "San Antonio Spurs gana",
+"casa": "MyBookie.ag",
+"cuota": 1.56,
+"p": 0.6924,
+"ultimo": {
+"casa": "MyBookie.ag",
+"cuota": 1.56,
+"p": 0.6924,
+"ev": 0.0792
+},
+"estado": "vivo",
+"ev": 0.0792,
+"meta": {
+"m": "ml",
+"lado": "v"
+},
+"res": [
+"NBA",
+"MEM",
+"SAS",
+"2026-12-29"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2026-12-30T00:11+00:00",
+"actualizado": "2026-12-30T00:11+00:00",
+"avisado": null
+},
+{
 "id": "F|Everton|Manchester City|2026-12-29|Manchester City",
 "juego": "F|Everton|Manchester City|2026-12-29",
 "deporte": "Fútbol",
