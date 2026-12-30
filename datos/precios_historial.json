@@ -18,12 +18,12 @@
 "ventaja": 0.0486,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-28T03:09-04:00",
-"p_cierre": 0.4047,
-"clv": 0.0725,
+"p_cierre": 0.4112,
+"clv": 0.0897,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "9c2249676e25040a6e28e430b8067ed3|Ipswich Town",
@@ -118,12 +118,12 @@
 "ventaja": 0.0661,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-27T11:20-04:00",
-"p_cierre": 0.1949,
-"clv": 0.0622,
+"p_cierre": 0.1921,
+"clv": 0.0469,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "1ab7c73655a4bd8084c599fdfed40988|Dundee FC",
@@ -143,12 +143,12 @@
 "ventaja": 0.1232,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.0529,
-"clv": -0.0478,
+"p_cierre": 0.0493,
+"clv": -0.1126,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "e7ff75466d68b3ed4cf5991364aaf453|Kilmarnock",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "59173e89b34c91bdb63264dfe7bc8d44|Coventry City",
@@ -193,12 +193,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-26T15:52-04:00",
-"p_cierre": 0.2137,
-"clv": -0.0896,
+"p_cierre": 0.211,
+"clv": -0.1011,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "f75d58e41afc77de7f5e1fbf892a579d|Sunderland",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
 },
 {
 "id": "dd26c58d8d16d61459d2f466db206ed5|Fulham",
@@ -243,12 +243,36 @@
 "ventaja": 0.0465,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-28T16:57-04:00",
-"p_cierre": 0.1426,
-"clv": 0.0698,
+"p_cierre": 0.1415,
+"clv": 0.0615,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-29T18:10-04:00"
+"foto_cierre": "2026-12-29T20:57-04:00"
+},
+{
+"id": "7173e037440dfe4d2677523af25d7a9c|Nottingham Forest",
+"evento": "7173e037440dfe4d2677523af25d7a9c",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2026-12-30",
+"inicio": "2026-12-30T15:30-04:00",
+"partido": "Newcastle United vs Nottingham Forest",
+"seleccion": "Nottingham Forest",
+"clave": "Nottingham Forest",
+"cuota": 275,
+"cuota_dec": 3.751,
+"casa": "Unibet (SE)",
+"p_justa": 0.2762,
+"ventaja": 0.0359,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-29T20:57-04:00",
+"p_cierre": 0.2762,
+"clv": 0.0359,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "3f552bb911233527cf368212bb4ad74a|Rider Broncs",
@@ -318,9 +342,9 @@
 "detectado": "2026-12-26T12:39-04:00",
 "p_cierre": 0.3561,
 "clv": -0.0741,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "0-3",
+"unidades": 1.6,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -343,9 +367,9 @@
 "detectado": "2026-12-26T15:52-04:00",
 "p_cierre": 0.2948,
 "clv": 0.2087,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "3-4",
+"unidades": 3.1,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -368,9 +392,9 @@
 "detectado": "2026-12-26T11:02-04:00",
 "p_cierre": 0.1066,
 "clv": 0.0127,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "3-2",
+"unidades": -1.0,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -393,9 +417,9 @@
 "detectado": "2026-12-26T12:39-04:00",
 "p_cierre": 0.2946,
 "clv": -0.0573,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-3",
+"unidades": -1.0,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -418,9 +442,9 @@
 "detectado": "2026-12-26T12:39-04:00",
 "p_cierre": 0.3314,
 "clv": 0.193,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -443,9 +467,9 @@
 "detectado": "2026-12-26T12:39-04:00",
 "p_cierre": 0.1542,
 "clv": 0.0409,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-0",
+"unidades": -1.0,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -468,9 +492,9 @@
 "detectado": "2026-12-29T15:12-04:00",
 "p_cierre": 0.2372,
 "clv": 0.0435,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "4-1",
+"unidades": -1.0
 },
 {
 "id": "7b8e9fbe2e01f6d226912da50200056b|Brighton and Hove Albion",
@@ -492,9 +516,9 @@
 "detectado": "2026-12-26T15:52-04:00",
 "p_cierre": 0.4458,
 "clv": 0.1903,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -517,9 +541,9 @@
 "detectado": "2026-12-26T16:29-04:00",
 "p_cierre": 0.282,
 "clv": 0.0296,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "1-1",
+"unidades": 2.651,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -542,9 +566,9 @@
 "detectado": "2026-12-29T14:17-04:00",
 "p_cierre": 0.2722,
 "clv": -0.1072,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "1-1",
+"unidades": -1.0,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
@@ -567,9 +591,9 @@
 "detectado": "2026-12-29T14:17-04:00",
 "p_cierre": 0.2638,
 "clv": -0.0108,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "0-5",
+"unidades": -1.0,
 "foto_cierre": "2026-12-29T15:12-04:00"
 },
 {
