@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "6776264263d5e568f589adf3611aea7b|Newcastle United",
@@ -68,12 +68,12 @@
 "ventaja": 0.0477,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T13:23-04:00",
-"p_cierre": 0.2229,
-"clv": 0.0476,
+"p_cierre": 0.2231,
+"clv": 0.0486,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "abc1f8407d11fdad443f46c5e26ae3ed|Aston Villa",
@@ -93,12 +93,12 @@
 "ventaja": 0.0423,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T17:41-04:00",
-"p_cierre": 0.3286,
-"clv": 0.0417,
+"p_cierre": 0.3251,
+"clv": 0.0306,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -118,12 +118,36 @@
 "ventaja": 0.0461,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T11:59-04:00",
-"p_cierre": 0.1828,
-"clv": -0.0127,
+"p_cierre": 0.179,
+"clv": -0.0332,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
+},
+{
+"id": "b8a1f873d3951ef7d81eac51e422e5e3|Ipswich Town",
+"evento": "b8a1f873d3951ef7d81eac51e422e5e3",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2027-01-02",
+"inicio": "2027-01-02T11:00-04:00",
+"partido": "Arsenal vs Ipswich Town",
+"seleccion": "Ipswich Town",
+"clave": "Ipswich Town",
+"cuota": 1900,
+"cuota_dec": 20.002,
+"casa": "Unibet (NL)",
+"p_justa": 0.0554,
+"ventaja": 0.1081,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-31T18:01-04:00",
+"p_cierre": 0.0554,
+"clv": 0.1081,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
@@ -148,7 +172,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -173,7 +197,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T16:33-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "9efcfab98311d6391e2fb8971c859cfe|Newport County",
@@ -198,7 +222,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "f94ca803c14a81b25a10017e849d67d4|Preston North End",
@@ -223,7 +247,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "cfbedaf22712625bbe43e209b94264ac|Oldham Athletic",
@@ -243,12 +267,12 @@
 "ventaja": 0.0378,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-31T13:23-04:00",
-"p_cierre": 0.3327,
-"clv": 0.231,
+"p_cierre": 0.3278,
+"clv": 0.2129,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T14:11-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "676fea61db81a60da331758e3f6c434b|New Orleans Pelicans",
@@ -268,12 +292,12 @@
 "ventaja": 0.0728,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T15:03-04:00",
-"p_cierre": 0.1651,
-"clv": -0.0094,
+"p_cierre": 0.1642,
+"clv": -0.0148,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T16:33-04:00"
+"foto_cierre": "2026-12-31T18:01-04:00"
 },
 {
 "id": "6fb5560b2b032d7240a494cbc5000df2|USC Trojans",
