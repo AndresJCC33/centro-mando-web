@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T22:03-04:00"
+"foto_cierre": "2026-12-31T04:36-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T22:03-04:00"
+"foto_cierre": "2026-12-31T04:36-04:00"
 },
 {
 "id": "abc1f8407d11fdad443f46c5e26ae3ed|Aston Villa",
@@ -68,12 +68,12 @@
 "ventaja": 0.0423,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T17:41-04:00",
-"p_cierre": 0.3289,
-"clv": 0.0426,
+"p_cierre": 0.33,
+"clv": 0.0461,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T22:03-04:00"
+"foto_cierre": "2026-12-31T04:36-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T22:03-04:00"
+"foto_cierre": "2026-12-31T04:36-04:00"
 },
 {
 "id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
@@ -118,12 +118,12 @@
 "ventaja": 0.0632,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T16:12-04:00",
-"p_cierre": 0.2378,
-"clv": 0.1298,
+"p_cierre": 0.2373,
+"clv": 0.1274,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T22:03-04:00"
+"foto_cierre": "2026-12-31T04:36-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -143,12 +143,60 @@
 "ventaja": 0.058,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T14:17-04:00",
-"p_cierre": 0.2141,
-"clv": 0.0277,
+"p_cierre": 0.2139,
+"clv": 0.0267,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-30T22:03-04:00"
+"foto_cierre": "2026-12-31T04:36-04:00"
+},
+{
+"id": "9efcfab98311d6391e2fb8971c859cfe|Newport County",
+"evento": "9efcfab98311d6391e2fb8971c859cfe",
+"deporte_api": "soccer_england_league2",
+"liga": "Inglaterra · League Two",
+"deporte": "Fútbol",
+"fecha": "2027-01-01",
+"inicio": "2027-01-01T11:00-04:00",
+"partido": "Newport County vs Barnet",
+"seleccion": "Newport County",
+"clave": "Newport County",
+"cuota": 215,
+"cuota_dec": 3.15,
+"casa": "Unibet (SE)",
+"p_justa": 0.3279,
+"ventaja": 0.0328,
+"tipo": "VALOR PROBADO",
+"detectado": "2026-12-31T04:36-04:00",
+"p_cierre": 0.3279,
+"clv": 0.0328,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
+"id": "f94ca803c14a81b25a10017e849d67d4|Preston North End",
+"evento": "f94ca803c14a81b25a10017e849d67d4",
+"deporte_api": "soccer_efl_champ",
+"liga": "Inglaterra · Championship",
+"deporte": "Fútbol",
+"fecha": "2027-01-01",
+"inicio": "2027-01-01T11:00-04:00",
+"partido": "Middlesbrough vs Preston North End",
+"seleccion": "Preston North End",
+"clave": "Preston North End",
+"cuota": 1057,
+"cuota_dec": 11.567,
+"casa": "Nordic Bet",
+"p_justa": 0.0953,
+"ventaja": 0.1023,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2026-12-31T04:36-04:00",
+"p_cierre": 0.0953,
+"clv": 0.1023,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "9391e1cfef8d16e9f36568a37301f825|Golden State Warriors",
@@ -170,9 +218,9 @@
 "detectado": "2026-12-30T17:41-04:00",
 "p_cierre": 0.3679,
 "clv": -0.0067,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "GANADO",
+"marcador": "106-105",
+"unidades": 1.7,
 "foto_cierre": "2026-12-30T22:03-04:00"
 },
 {
@@ -195,9 +243,9 @@
 "detectado": "2026-12-30T16:12-04:00",
 "p_cierre": 0.2628,
 "clv": 0.1829,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "90-88",
+"unidades": -1.0,
 "foto_cierre": "2026-12-30T20:39-04:00"
 },
 {
