@@ -18,12 +18,12 @@
 "ventaja": 0.0486,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-28T03:09-04:00",
-"p_cierre": 0.4289,
-"clv": 0.1366,
+"p_cierre": 0.4326,
+"clv": 0.1464,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T13:23-04:00"
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T13:23-04:00"
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "6776264263d5e568f589adf3611aea7b|Newcastle United",
@@ -69,10 +69,11 @@
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T13:23-04:00",
 "p_cierre": 0.2229,
-"clv": 0.0477,
+"clv": 0.0476,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "abc1f8407d11fdad443f46c5e26ae3ed|Aston Villa",
@@ -97,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T13:23-04:00"
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -122,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T13:23-04:00"
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
@@ -147,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T13:23-04:00"
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -172,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T13:23-04:00"
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "9efcfab98311d6391e2fb8971c859cfe|Newport County",
@@ -197,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T13:23-04:00"
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "f94ca803c14a81b25a10017e849d67d4|Preston North End",
@@ -222,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T13:23-04:00"
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "cfbedaf22712625bbe43e209b94264ac|Oldham Athletic",
@@ -242,11 +243,12 @@
 "ventaja": 0.0378,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-31T13:23-04:00",
-"p_cierre": 0.2805,
-"clv": 0.0378,
+"p_cierre": 0.3327,
+"clv": 0.231,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2026-12-31T14:11-04:00"
 },
 {
 "id": "9391e1cfef8d16e9f36568a37301f825|Golden State Warriors",
