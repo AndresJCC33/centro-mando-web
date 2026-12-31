@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T07:30-04:00"
+"foto_cierre": "2026-12-31T10:26-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -43,12 +43,12 @@
 "ventaja": 0.0457,
 "tipo": "PICK CONFIABLE",
 "detectado": "2026-12-28T03:09-04:00",
-"p_cierre": 0.5637,
-"clv": -0.0304,
+"p_cierre": 0.5452,
+"clv": -0.0623,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T07:30-04:00"
+"foto_cierre": "2026-12-31T10:26-04:00"
 },
 {
 "id": "abc1f8407d11fdad443f46c5e26ae3ed|Aston Villa",
@@ -68,12 +68,12 @@
 "ventaja": 0.0423,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T17:41-04:00",
-"p_cierre": 0.3306,
-"clv": 0.048,
+"p_cierre": 0.3293,
+"clv": 0.0439,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T07:30-04:00"
+"foto_cierre": "2026-12-31T10:26-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -93,12 +93,12 @@
 "ventaja": 0.0461,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T11:59-04:00",
-"p_cierre": 0.1845,
-"clv": -0.0035,
+"p_cierre": 0.1828,
+"clv": -0.0127,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T07:30-04:00"
+"foto_cierre": "2026-12-31T10:26-04:00"
 },
 {
 "id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
@@ -118,12 +118,12 @@
 "ventaja": 0.0632,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T16:12-04:00",
-"p_cierre": 0.2373,
-"clv": 0.1274,
+"p_cierre": 0.2345,
+"clv": 0.1141,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T07:30-04:00"
+"foto_cierre": "2026-12-31T10:26-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -143,12 +143,12 @@
 "ventaja": 0.058,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T14:17-04:00",
-"p_cierre": 0.2139,
-"clv": 0.0267,
+"p_cierre": 0.2187,
+"clv": 0.0498,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T07:30-04:00"
+"foto_cierre": "2026-12-31T10:26-04:00"
 },
 {
 "id": "9efcfab98311d6391e2fb8971c859cfe|Newport County",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T07:30-04:00"
+"foto_cierre": "2026-12-31T10:26-04:00"
 },
 {
 "id": "f94ca803c14a81b25a10017e849d67d4|Preston North End",
@@ -193,12 +193,12 @@
 "ventaja": 0.1023,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T04:36-04:00",
-"p_cierre": 0.0953,
-"clv": 0.1023,
+"p_cierre": 0.0952,
+"clv": 0.1012,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T07:30-04:00"
+"foto_cierre": "2026-12-31T10:26-04:00"
 },
 {
 "id": "9391e1cfef8d16e9f36568a37301f825|Golden State Warriors",
