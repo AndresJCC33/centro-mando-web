@@ -58,20 +58,32 @@ class Ciclo(unittest.TestCase):
     """pick_dale.correr con archivos de mentira."""
     def setUp(self):
         self.d = tempfile.mkdtemp(); self.v = (D.DATOS, D.SALIDA, D.PROPS); D.DATOS, D.SALIDA, D.PROPS = self.d, os.path.join(self.d, "pick_dale.json"), self.d
-        self.g = {"id": "NFL|CHI|GB|2026-12-25", "deporte": "NFL", "liga": "NFL", "inicio": iso(T0 + timedelta(hours=20)), "local": "Chicago Bears", "visita": "Green Bay Packers", "total": {"linea": 48.5},
+        self.g = {"id": "NFL|CHI|GB|2026-12-24", "deporte": "NFL", "liga": "NFL", "inicio": iso(T0 + timedelta(hours=5.5)), "local": "Chicago Bears", "visita": "Green Bay Packers", "total": {"linea": 48.5},
                   "valor": [{"apuesta": "Under 48.5", "casa": "Bet", "cuota": 1.9, "p": .5, "ev": -.05, "mercado_ok": True, "meta": {"m": "tot", "lado": "u", "linea": 48.5}}], "pin_t": {"tot": iso(T0)}}
     def tearDown(self): D.DATOS, D.SALIDA, D.PROPS = self.v
     def pon(self, n, x): json.dump(x, open(os.path.join(self.d, n), "w"))
     def dia(self, t, viento, juegos=None, tc=None):
         self.pon("juegos_analisis.json", {"juegos": [self.g] if juegos is None else juegos, "generado": iso(t)})
         self.pon("clima.json", {"generado": iso(tc or t), "juegos": {f"NFL|Chicago Bears|Green Bay Packers|{self.g['inicio'][:10]}": {"viento": viento, "rafagas": 30, "techado": False}}})
-        D.correr(t); return json.load(open(D.SALIDA))["hist"]["NFL|CHI|GB|2026-12-25|viento"]
+        D.correr(t); return json.load(open(D.SALIDA))["hist"]["NFL|CHI|GB|2026-12-24|viento"]
     def test_viento(self):
         m = lambda n: T0 + timedelta(minutes=n)
         self.assertEqual(self.dia(m(0), 25)["estado"], "vivo"); self.assertEqual(self.dia(m(15), 10)["estado"], "vivo", "un solo pronóstico no lo tumba")
         self.assertEqual(self.dia(m(30), 10, tc=m(15))["estado"], "vivo", "el mismo pronóstico no cuenta dos veces")
         h = self.dia(m(80), 10); self.assertEqual(h["estado"], "retirado"); self.assertIn("dos lecturas", h["motivo"])
         h = self.dia(m(140), 25); self.assertEqual(h["estado"], "vivo"); self.assertNotIn("motivo", h); self.assertEqual(h["primero"]["t"], iso(m(0)))
+    def test_viento_lejos_no_es_pick(self):
+        """1-ene-2027: a más de 6 horas solo se vigila; los ya avisados siguen, «por confirmar», y avisan al confirmarse."""
+        k = "NFL|CHI|GB|2026-12-24|viento"; m = lambda h: T0 - timedelta(hours=h); doc = lambda: json.load(open(D.SALIDA))
+        with self.assertRaises(KeyError): self.dia(m(30), 25)
+        self.assertEqual([(v["juego"], v["mph"]) for v in doc()["vientos"]], [("NFL|CHI|GB|2026-12-24", 16)])
+        h = self.dia(m(0), 25); self.assertEqual(h["estado"], "vivo"); self.assertNotIn("por_confirmar", h); self.assertEqual(doc()["vientos"], [])
+        import avisar
+        d = doc(); d["hist"][k]["avisado"] = iso(m(30)); self.pon("pick_dale.json", d)
+        with unittest.mock.patch.object(avisar, "viento_confirmado") as v:
+            h = self.dia(m(20), 25); self.assertEqual(h["estado"], "vivo"); self.assertEqual(h["por_confirmar"], iso(T0 - timedelta(hours=.5))); v.assert_not_called()
+            h = self.dia(m(0), 25); self.assertNotIn("por_confirmar", h); v.assert_called_once()
+            self.dia(T0 + timedelta(minutes=15), 25); v.assert_called_once()
     def test_fuente_vacia(self):
         m = lambda n: T0 + timedelta(minutes=n); self.dia(m(0), 25)
         self.assertEqual(self.dia(m(15), 25, [])["estado"], "vivo"); self.assertNotIn("sin_carta", self.dia(m(30), 25)); self.assertEqual(self.dia(m(45), 25, [])["estado"], "vivo")

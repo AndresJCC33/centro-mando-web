@@ -207,6 +207,12 @@ def aviso_pick(h, prueba=False):
     return enviar(titulo, texto, prioridad=5 if h.get("cat") == "oro" else 4, url_tb=h.get("url_tb"))
 
 
+def viento_confirmado(h):
+    """Un pick de viento avisado con días de anticipación que llega a las 6 horas con el viento todavía en el rango."""
+    hora = _hora(h)
+    return enviar(f"🟢 Viento confirmado · {liga_txt(h)}", "\n".join([equipos_txt(h) + (f" · {hora}" if hora else ""), f"🎯 {apuesta_txt(h)}", tb_txt(h), f"💡 {razon_txt(h)}"]), prioridad=4, url_tb=h.get("url_tb"))
+
+
 def texto_caida(h, razon):
     titulo = f"🔴 Se cayó · {NOMBRE.get(h.get('cat'), 'pick')} · {liga_txt(h)}"
     texto = "\n".join([
@@ -229,6 +235,9 @@ def aviso_caida(h, razon):
         cc = timezone(timedelta(hours=-4))
         t = datetime.fromisoformat(str(h.get("avisado")))
         if (datetime.now(cc) - t).total_seconds() / 60 > CAIDA_MIN:
+            if h.get("tipo") == "viento":   # 1-ene-2027: el viento puede irse días después; eso sí hay que decirlo
+                titulo, texto = texto_caida(h, razon)
+                return enviar(titulo, texto.replace("Si ya la tomaste, mantenla.", "Sin el viento no hay ventaja: si no la has tomado, no la tomes."), prioridad=3)
             return True
     except (TypeError, ValueError):
         pass

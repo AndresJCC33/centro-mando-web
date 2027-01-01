@@ -47,6 +47,10 @@ BATA_CUOTA_MAX, BATA_EV_MAX = 10.0, 0.15   # 29-nov: cuotas de más de 10 o valo
 # el valor que muestra está inflado unos 6 puntos de probabilidad. El mínimo sube de 8 a 14 %.
 EV_JUG = 0.14
 VIENTO = (16.1, 32.2)            # km/h = 10 a 19.9 mph
+# 1-ene-2027 (Andrés: «¿cuándo voy a saber si el viento se mantiene?»). Medido con nuestros pronósticos de la NFL y universitario desde el
+# 29-nov: a 36-50 h del juego el viento siguió en el rango 15 de 21 veces; a 3-6 h, 19 de 20. Antes de VIENTO_H no es pick: se vigila.
+VIENTO_H = 6
+VIENTO_LEJOS, VIENTO_CERCA = (15, 21), (19, 20)
 P_VIENTO = 0.559                 # acierto histórico de la baja con ese viento
 GRUPO = {"NBA": "NBA", "NCAAB": "NCAAB", "NHL": "NHL", "NFL": "AMER", "NCAAF": "AMER", "Fútbol": "Fútbol", **{d: d for d in beisbol.DEPS}}
 CORTO = {"pts": "puntos", "reb": "rebotes", "ast": "asistencias", "tpm": "triples", "pra": "puntos + rebotes + asistencias",
@@ -110,6 +114,8 @@ def _nn(t):
 
 SENAL_LVBP = []
 MER_PIN = {"ml": "ml", "1x2": "ml", "dnb": "ml", "dc": "ml", "hcp": "hcp", "tot": "tot"}
+VIENTOS = []             # juegos con viento en el rango a más de VIENTO_H horas: todavía no son pick
+AVISADOS = set()         # picks de viento que ya se avisaron antes de esta regla
 VIVOS_ANTES = set()      # ids de los picks que ya estaban vivos (esos siguen con la regla de siempre)
 SIN_CARTA_MIN = 90       # minutos sin aparecer en ninguna fuente para dar por perdido un juego (25-dic: una descarga vacía tumbó 3 picks)
 
@@ -289,12 +295,19 @@ def candidatos(ahora):
             if "nflverse" in casa:
                 casa = "línea de mercado"
             extra = ["El motor de puntos no lo ve por sí solo: esta ventaja sale del clima, no del motor."] if u and u.get("p", 1) < 0.5 else []
-            out.append(dict(base, id=f"{g['id']}|viento", cat="dale", tipo="viento", apuesta=f"Baja {lt:g}", casa=casa,
+            lejos = faltan > VIENTO_H
+            conf = (_ini(g["inicio"]) - timedelta(hours=VIENTO_H)).astimezone(CARACAS).isoformat(timespec="minutes")
+            if lejos:
+                VIENTOS.append(dict(base, apuesta=f"Baja {lt:g}", meta={"m": "tot", "lado": "u", "linea": lt}, mph=round(cl["viento"] / 1.609), confirma=conf))
+                if f"{g['id']}|viento" not in AVISADOS:
+                    continue
+            out.append(dict(base, id=f"{g['id']}|viento", **({"por_confirmar": conf} if lejos else {}), cat="dale", tipo="viento", apuesta=f"Baja {lt:g}", casa=casa,
                             cuota=c, p=P_VIENTO, ev=round(P_VIENTO * c - 1, 4), meta={"m": "tot", "lado": "u", "linea": lt},
                             por_que=[f"Viento pronosticado de {cl['viento'] / 1.609:.0f} mph (ráfagas de {cl['rafagas'] / 1.609:.0f}) en {cl.get('estadio') or 'el estadio'}.",
                                      "Con viento de 10 a 19 mph la baja acertó 55,9 % desde 2010 (953 juegos, +8,9 % con la cuota real de cierre).",
                                      "Con el viento pronosticado antes del juego: 60 % en 316 juegos desde 2021 y 54 % desde 2024.",
-                                     "Depende del pronóstico: si el viento baja, la ventaja se va."] + extra))
+                                     (f"Por confirmar: si el viento baja, no hay ventaja. Con tanta anticipación se mantuvo {VIENTO_LEJOS[0]} de {VIENTO_LEJOS[1]} veces." if lejos else
+                                      f"Viento confirmado a menos de {VIENTO_H} horas del juego: así de cerca se mantuvo {VIENTO_CERCA[0]} de {VIENTO_CERCA[1]} veces.")] + extra))
     # un solo pick por precio por juego y tipo (el de más valor): ganador y hándicap del mismo equipo van juntos
     mejor = {}
     for c in out:
@@ -570,6 +583,13 @@ def correr(ahora=None):
                      motivo=f"Pinnacle le daba {(h.get('ultimo') or h)['p']:.0%} y desde el 6-dic el dorado pide 46 % o más")
     VIVOS_ANTES.clear()
     VIVOS_ANTES.update(k[:-4] if k.endswith("|oro") else k for k, h in hist.items() if h.get("estado") == "vivo")
+    VIENTOS.clear()
+    AVISADOS.clear()
+    for k in [k for k, h in hist.items() if h.get("tipo") == "viento" and h.get("estado") == "vivo" and _ini(h["inicio"]) - ahora > timedelta(hours=VIENTO_H)]:
+        if hist[k].get("avisado"):
+            AVISADOS.add(k)
+        else:
+            hist.pop(k)      # todavía no es pick (y nunca se avisó): vuelve cuando falten 6 horas, con la cuota de ese momento
     vivos = candidatos(ahora) + candidatos_jugador(ahora)
     # 19-dic (auditoría): el modelo de jugadores está bien calibrado en general, pero en los props que elige (donde más
     # difiere de DraftKings) acierta bastante menos de lo que dice. Cada prop lleva su récord real para no engañar.
@@ -632,6 +652,15 @@ def correr(ahora=None):
                 hist[c["id"]]["tb_primero"] = dict(c["tb"], t=t)   # TriunfoBet al aparecer (para comparar con su cierre)
         # aviso al teléfono (ntfy) la primera vez que sale un Pick dorado o un Pick CTF
         hh = hist[c["id"]]
+        if c["tipo"] == "viento":
+            if c.get("por_confirmar"):
+                hh["por_confirmar"] = c["por_confirmar"]
+            elif hh.pop("por_confirmar", None):   # se avisó con días de anticipación y el viento sigue ahí
+                try:
+                    import avisar
+                    avisar.viento_confirmado(hh)
+                except Exception as e:  # noqa: BLE001
+                    print("aviso viento:", type(e).__name__, e)
         if hh.get("estado") == "vivo" and (hh.get("dk") or {}).get("v") != 2:   # sin dato o con la regla vieja
             dk = _dk_lado(c)
             if dk:
@@ -788,7 +817,7 @@ def correr(ahora=None):
     out = {"generado": t, "reglas": {"ev_min": EV_MIN, "cuota_min": C_MIN, "cuota_max": C_MAX, "ev_jugador": EV_JUG, "ev_max_ctf": EV_MAX_CTF,
                                     "ev_oro": EV_ORO, "p_oro": P_ORO, "oro_horas": ORO_HORAS, "stats_jugador": list(STATS_JUG), "desde_v2": "2026-12-05",
                                     "en_prueba": sorted(EN_PRUEBA), "prueba_desde": PRUEBA_DESDE},
-           "ahora": ahora_l, "espera": espera, "hist": hist, "senales": senales}
+           "ahora": ahora_l, "espera": espera, "vientos": sorted(VIENTOS, key=lambda v: v["inicio"]), "hist": hist, "senales": senales}
     with open(SALIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
     try:   # 1-ene-2027 (Andrés): parley recomendado del Radar; no es pick ni va al historial

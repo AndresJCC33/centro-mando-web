@@ -3057,7 +3057,7 @@
     if (!JA || !JA.juegos) { CUENTAS.analisis = []; caja.append(el('p', 'vacio', 'Todavía no hay análisis cargados.')); return; }
     // 16-dic: hoy y mañana; la NFL y la NCAAF (una jornada por semana) muestran la semana cuando se eligen solas
     const semanal = famDe(dep) === 'Americano';
-    const delDep = JA.juegos.filter((g) => enDep(g.deporte) && (semanal || diaDe(g) <= mananaDia()));
+    const delDep = JA.juegos.filter((g) => enDep(g.deporte) && (semanal || diaDe(g) <= mananaDia() || g.id === fueraDia));
     anotar('analisis', delDep);
     const fA = FOTOS[ayerDia()], deAyerF = (fA && fA.juegos ? Object.values(fA.juegos).map((f) => f.g) : (AH && AH.juegos) || [])
       .filter((g) => diaDe(g) === ayerDia() && enDep(g.deporte));
@@ -3134,10 +3134,13 @@
       }
     }
   };
+  let fueraDia = '';   // un juego de más allá de mañana que se abrió desde un pick: Análisis lo incluye aunque no sea de su lista
   const abrirJuego = (id) => {
     const g = (JA && JA.juegos ? JA.juegos : []).find((x) => x.id === id);
     if (!g) return;
-    if (!pasaF(g) || !enDep(g.deporte)) {   // el filtro lo esconde: se ajusta para que se vea
+    const lejos_ = diaDe(g) > mananaDia() && famDe(dep) !== 'Americano' && fueraDia !== id;   // 1-ene (Andrés): «Ver el análisis» de un juego del domingo no abría nada
+    if (lejos_) fueraDia = id;
+    if (lejos_ || !pasaF(g) || !enDep(g.deporte)) {   // el filtro lo esconde: se ajusta para que se vea
       const d = diaDe(g);
       fDia = d === hoy() ? 'hoy' : d === mananaDia() ? 'manana' : 'todos';
       fDiaTocado = true;
@@ -4437,11 +4440,10 @@
   };
   // lo que se espera que acierte: para que un mal día no confunda
   const esperado = (p) => {
-    const n = Math.max(1, Math.min(9, Math.round(p * 10)));
-    return `Gana unas ${n} de cada 10 veces${p < 0.5 ? ': perder varias seguidas es normal' : ''}.`;
+    return `Gana unas ${Math.round(p * 100)} de cada 100 veces${p < 0.5 ? ': perder varias seguidas es normal' : ''}.`;
   };
   // avisos en contra (mercado moviéndose al otro lado, depende del clima, etc.): van en rojo y siempre a la vista
-  const esAlerta = (t) => /^ojo|en contra|al otro lado|si el viento baja|pierde la mayoría|no lo ve/i.test(t);
+  const esAlerta = (t) => /^ojo|en contra|al otro lado|si el viento baja|por confirmar|pierde la mayoría|no lo ve/i.test(t);
   const cifrasPick = (cuota, casa, p, ev, minEv = 0.03) => {
     const cifras = el('dl', 'pk-cifras');
     const par = (k, v, cl = '') => { const w = el('div', cl); w.append(el('dt', '', k), el('dd', '', v)); cifras.append(w); };
@@ -4491,6 +4493,7 @@
       visita: x.visita, m: m.m, lado: m.lado, linea: m.linea, cuota: x.cuota, casa: x.casa, p: x.p, urlTb: url };
     for (const [k, v] of Object.entries(d)) if (v != null && v !== '') c.dataset[k] = v;
   };
+  const cuandoV = (t) => `${new Date(t).toLocaleDateString('es-VE', { weekday: 'long', timeZone: 'America/Caracas' })} a las ${horaAli(t)}`;
   const tarjetaPD = (x) => {
     const c = el('article', 'pk pk-' + x.cat);
     if (x.tipo !== 'jugador') marcarPick(c, x, x.cat, x.juego, x.url_tb);
@@ -4501,7 +4504,9 @@
     pt.append(partidoConEscudos(x.visita, x.local), document.createTextNode(' '), el('span', 'pk-tipo', tipoEtq(x)));
     c.append(pt);
     c.append(el('div', 'pk-sel', selDK(x.apuesta)));
+    if (x.por_confirmar) c.append(el('p', 'pk-conf', `Todavía no la juegues: el viento se confirma el ${cuandoV(x.por_confirmar)}. Te aviso si sigue o si se cae.`));
     c.append(cifrasPick(x.cuota, x.casa, x.p, x.ev, x.cat === 'oro' ? 0.06 : 0.03));
+    if (x.por_confirmar) c.querySelectorAll('.pk-cifras .pos dt').forEach((q) => { q.textContent = 'Valor si hay viento'; });
     if (x.tipo !== 'jugador') {
       const o = x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta);
       c.append(x.casa === 'TriunfoBet' ? lineaTBpropia(x.deporte) : lineaTB(o));
@@ -5275,6 +5280,10 @@
       const { j, k } = x, d = el('span', 'rd-c uno'), o = k === 'e' ? null : tbDe(g, { m: 'ml', lado: k }); d.append(el('b', '', pct0(x.b)), el('small', '', `abrió en ${pct0(x.a)}`));
       const l = j.hcp != null && j.hcp0 != null && j.hcp !== j.hcp0 && !g.tres ? `Hándicap de ${nomCorto(g, g.local)}: ${hcpTxt(j.hcp0)}\u00a0→\u00a0${hcpTxt(j.hcp)}` : '', tt = j.tot != null && j.tot0 != null && j.tot !== j.tot0 ? `Total: ${j.tot0}\u00a0→\u00a0${j.tot}` : '';
       return fila(g, conSello(g, k === 'e' ? 'Empate' : nomCorto(g, g[k === 'l' ? 'local' : 'visita']), k), [[l, tt].filter(Boolean).join('. '), o && !o.viejo ? `TriunfoBet paga ${amTB(o.cuota)} (${o.cuota.toFixed(2)})` : ''], d);
+    });
+    sec('viento', 'Esperando el viento', 'Con viento de 10 a 19 mph la baja de la NFL acierta 56 %. Se confirma 6 horas antes del juego; si sigue, sale como pick.', ((PD && PD.vientos) || []).map((v) => ({ v, g: JA.juegos.find((q) => q.id === v.juego) })).filter((y) => y.g && enDep(y.g.deporte) && !yaEmpezoG(y.g) && pasaF(y.g)).map((y) => ({ g: y.g, x: y.v })), (g, x) => {
+      const o = tbDe(g, x.meta), d = o && o.cuota ? cuota(o) : null; if (d && o.misma_linea === false) d.append(el('em', 'rd-gris', `en ${o.linea}`));
+      return fila(g, conSello(g, `Menos de ${x.meta.linea}`, 'u'), [`Viento de ${x.mph} mph. Se confirma el ${cuandoV(x.confirma)}`], d);
     });
     sec('falta', 'Quién falta', 'Titulares fuera de la alineación oficial y bajas importantes.', ver('falta').sort((a, b) => b.x.some((y) => y.of) - a.x.some((y) => y.of) || t0(a.g) - t0(b.g)), (g, x) => {
       const b = el('button', 'rd-f'), iz = el('span', 'rd-i'); b.type = 'button'; const d = el('span', 'rd-j'); d.append(`${nomCorto(g, g.local)} `, casita(), ` – ${nomCorto(g, g.visita)}, ${horaCorta(g).replace(/ (?=[ap]m$)/, '\u00a0')}`); iz.append(d);
