@@ -589,12 +589,12 @@
 "ventaja": 0.058,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T14:17-04:00",
-"p_cierre": 0.2206,
-"clv": 0.0589,
+"p_cierre": 0.2019,
+"clv": -0.0309,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T10:37-04:00"
+"foto_cierre": "2027-01-01T12:05-04:00"
 },
 {
 "id": "9efcfab98311d6391e2fb8971c859cfe|Newport County",
