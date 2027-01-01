@@ -21,7 +21,7 @@ class Deportes(unittest.TestCase):
 
     def test_reloj_agrupa_y_suma(self):
         t = R.chips(KS, {"LVBP": 2, "LMP": 4, "Fútbol": 3}, {})
-        uno = dict(re.findall(r'for="f-(\w+)"[^>]*>.*?<small>(\d*)</small>', t))
+        uno = dict(re.findall(r'for="f-(\w+)"(?:(?!</label>).)*<small>(\d*)</small>', t))
         self.assertEqual((uno["gbei"], uno["lvbp"], uno["futbol"]), ("6", "2", "3"))
         self.assertNotIn("f-gbas", t)                                    # solo NBA: no hace falta agrupar
         self.assertRegex(t, r'for="f-lidom" class="sb s-gbei ce"')
