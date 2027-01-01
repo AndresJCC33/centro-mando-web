@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "f62dba1e231083f489c391271a1f171c|New England Patriots",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "6c6e37e9f543534624f7d133c221021f|Deportivo La Coruña",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "a4b6f876d00cf267fe28f4bca33b3f4e|Parma",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "6776264263d5e568f589adf3611aea7b|Newcastle United",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "16d4202a7f755779fa815ff5d73699b1|Le Mans FC",
@@ -169,10 +169,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T04:17-04:00",
 "p_cierre": 0.2516,
-"clv": 0.0465,
+"clv": 0.0464,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "c56867f3f674ea9250a42bfb53903091|Monza",
@@ -197,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "7d56b8bc009bdf006441f03ecab8da12|Draw",
@@ -218,10 +219,11 @@
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T04:17-04:00",
 "p_cierre": 0.2906,
-"clv": 0.0317,
+"clv": 0.0316,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "abc1f8407d11fdad443f46c5e26ae3ed|Aston Villa",
@@ -246,7 +248,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "548e3a827dcbe0ca258fc8b87c6cf651|Frosinone",
@@ -271,7 +273,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "c44277ff0597923c6275930c59af3302|Marseille",
@@ -295,7 +297,8 @@
 "clv": 0.0335,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "43bc230437ade11938c5728369187b26|Sabadell FC",
@@ -320,7 +323,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -345,7 +348,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "b8a1f873d3951ef7d81eac51e422e5e3|Ipswich Town",
@@ -370,7 +373,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "0ea1d0cd4cc12174f3633f2004ce3747|Real Sociedad B",
@@ -390,12 +393,12 @@
 "ventaja": 0.0435,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T22:12-04:00",
-"p_cierre": 0.1998,
-"clv": -0.001,
+"p_cierre": 0.1854,
+"clv": -0.073,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
@@ -420,7 +423,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "13207f9928ae7f8b9c7649a7cd22d9db|Everton",
@@ -440,11 +443,12 @@
 "ventaja": 0.0442,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2027-01-01T04:17-04:00",
-"p_cierre": 0.2088,
-"clv": 0.0442,
+"p_cierre": 0.2067,
+"clv": 0.0337,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -469,7 +473,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "9efcfab98311d6391e2fb8971c859cfe|Newport County",
@@ -494,7 +498,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "f94ca803c14a81b25a10017e849d67d4|Preston North End",
@@ -514,12 +518,12 @@
 "ventaja": 0.1023,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T04:36-04:00",
-"p_cierre": 0.1045,
-"clv": 0.2088,
+"p_cierre": 0.1046,
+"clv": 0.2099,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "cfbedaf22712625bbe43e209b94264ac|Oldham Athletic",
@@ -539,12 +543,12 @@
 "ventaja": 0.0378,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-31T13:23-04:00",
-"p_cierre": 0.3172,
-"clv": 0.1736,
+"p_cierre": 0.3264,
+"clv": 0.2077,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-01T04:17-04:00"
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "56d0998ac0b00bb894d74b92f102a05f|Neom",
@@ -564,11 +568,12 @@
 "ventaja": 0.0352,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T04:17-04:00",
-"p_cierre": 0.3185,
-"clv": 0.0352,
+"p_cierre": 0.3173,
+"clv": 0.0312,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:54-04:00"
 },
 {
 "id": "68ef9e294ed7c94b4fcaddc125f9327c|Cal Baptist Lancers",
