@@ -1784,3 +1784,17 @@ body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1
 @media (prefers-reduced-motion: reduce) { .ali-fondo { animation: none; } }
 /* 1-ene: íconos de deporte de la casa, de un solo color; el elegido, en naranja */
 .deportes .dep-ic-svg svg { width: 1.3rem; height: 1.3rem; color: var(--tiza); } .deportes button[aria-pressed="true"] .dep-ic-svg svg { color: #e8500f; }
+/* 1-ene: «196-221-5» ya no cabía en un cuarto de pantalla: en el teléfono, dos por fila con el número a la derecha */
+@media (max-width: 560px) { .pk-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pk-kpi { display: flex; flex-flow: row-reverse wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; padding: 0.6rem 0.7rem; } .pk-kpi b { font-size: 1.35rem; } }
+
+/* ---------- Radar (1-ene) ---------- */
+#radar { padding-top: 0.4rem; } #radar .rd-sec { margin: 0 0 2rem; padding: 0; border: 0; } .rd-sec h2 { display: flex; align-items: baseline; gap: 0.6rem; margin: 0; } .rd-n { font: 600 0.95rem/1 var(--f); color: var(--tiza-2); } .rd-nota { margin: 0.25rem 0 0.7rem; font-size: 0.85rem; line-height: 1.4; color: var(--tiza-2); max-width: 38rem; }
+.rd-l { border: 1px solid var(--linea); border-radius: 14px; background: var(--panel); overflow: hidden; } .rd-sec > .f-btn { margin-top: 0.6rem; }
+.rd-f { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; width: 100%; padding: 0.8rem 0.9rem; border: 0; background: none; color: var(--tiza); font: inherit; text-align: left; cursor: pointer; } .rd-f + .rd-f { border-top: 1px solid var(--linea); } .rd-f:active { background: rgba(255, 255, 255, 0.05); } .rd-f:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+.rd-i { display: grid; gap: 0.25rem; min-width: 0; } .rd-t { font: 650 1rem/1.25 var(--f); overflow-wrap: anywhere; } .rd-j, .rd-s { font-size: 0.82rem; line-height: 1.35; color: var(--tiza-2); } .rd-b { display: flex; align-items: flex-start; gap: 0.35rem; font-size: 0.9rem; line-height: 1.4; } .rd-b .con-esc { flex: none; font-weight: 650; }
+.rd-c { flex: none; display: grid; grid-template-columns: auto auto; justify-content: end; align-items: baseline; gap: 0.1rem 0.4rem; text-align: right; } .rd-c b { font: condensed 800 1.45rem/1 var(--f); font-variant-numeric: tabular-nums; } .rd-c small { font-size: 0.8rem; color: var(--tiza-2); } .rd-c.uno { grid-template-columns: auto; } .rd-c em { grid-column: 1 / -1; font: 600 0.82rem/1.3 var(--f); color: var(--valor); }
+.rd-m { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; } .rd-m i { display: block; height: 100%; background: var(--valor); opacity: 0.75; } .rd-f.listo .rd-c em { color: var(--acento); }
+.guia-sim { margin-top: 1.6rem; font-size: 0.9rem; } .guia-sim a { color: var(--tiza-2); }
+/* 1-ene: los nombres largos pasan a otra línea en vez de cortarse */
+.an-forma-t td.r:has(> .px-r) { white-space: normal; } .px-r .px-n, .pos-t .q { white-space: normal; overflow-wrap: break-word; line-height: 1.25; } .px-r .px-n { overflow: visible; } .pos-t td { vertical-align: middle; }
+@media (max-width: 385px) { .pos-t .q, .px-r .px-n { letter-spacing: -0.02em; font-size: 0.95em; } .pos-t .mini-esc, .an-forma-t .mini-esc { margin-right: 0.25rem; } .an-prox td.f span { width: 1.6rem; } .an-prox .an-forma-t td.f { width: 4.9rem; } }

@@ -3,10 +3,11 @@
   const $ = (s) => document.querySelector(s);
   const NF = [], nf = (d) => NF[d] || (NF[d] = new Intl.NumberFormat('es-VE', { minimumFractionDigits: d, maximumFractionDigits: d }));
   const FMT_DM = new Intl.DateTimeFormat('es-VE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const conSigno = (v, t) => (/[1-9]/.test(t) ? (v > 0 ? '+' : '−') : '') + t;   // lo que redondea a cero va sin signo
   const F = {
-    u: (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf(2).format(Math.abs(v))),
+    u: (v) => (v == null ? '—' : conSigno(v, nf(2).format(Math.abs(v)))),
     pct: (v, d = 0) => (v == null ? '—' : nf(d).format(v * 100) + ' %'),
-    pcts: (v, d = 1) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf(d).format(Math.abs(v) * 100) + ' %'),
+    pcts: (v, d = 1) => (v == null ? '—' : conSigno(v, nf(d).format(Math.abs(v) * 100)) + ' %'),
     am: (v) => (v == null || v === '' ? '—' : (v > 0 ? '+' : '−') + Math.abs(Math.round(v))),
     ll: (v) => (v == null ? '—' : nf(3).format(v)),
     dia: (f) => {
@@ -1166,7 +1167,7 @@
       const tb = el('tbody');
       for (const x of xs) {
         const tr = el('tr');
-        const ri = el('td', 'r'); ri.append(el('span', 'an-vs', x.casa ? 'casa' : 'fuera')); const er = escudoEq(x.rival); if (er) { er.className = 'mini-esc'; ri.append(er); } ri.append(document.createTextNode(apodo(g, x.rival)));
+        const ri = el('td', 'r'), rw = el('div', 'px-r'); ri.append(rw); rw.append(el('span', 'an-vs', x.casa ? 'casa' : 'fuera')); const er = escudoEq(x.rival); if (er) { er.className = 'mini-esc'; rw.append(er); } rw.append(el('span', 'px-n', nomCorto(g, x.rival)));
         tr.append(el('td', 'f', fecha(x.f)), ri, el('td', 'n', x.m),
           el('td', 'rr'));
         tr.lastChild.append(el('span', 'an-gpe ' + x.r, RT[x.r] || x.r));
@@ -4745,7 +4746,7 @@
     kp.replaceChildren();
     if (liq.length) {
       for (const [k, v, c] of [['Récord', `${g_}-${p_}${e_ ? `-${e_}` : ''}`, ''], ['Unidades', F.u(u), signo(u)], ['Rendimiento', F.pcts(u / liq.length), signo(u)],
-        [cl.length ? `Al cierre (${cl.length})` : 'Al cierre', cl.length ? F.pcts(cl.reduce((s, x) => s + x.clv, 0) / cl.length) : '—', cl.length ? signo(cl.reduce((s, x) => s + x.clv, 0)) : '']]) {
+        [cl.length ? `Al cierre (${cl.length})` : 'Al cierre', cl.length ? F.pcts(cl.reduce((s, x) => s + x.clv, 0) / cl.length) : '—', cl.length ? signo(Math.round(cl.reduce((s, x) => s + x.clv, 0) / cl.length * 1000)) : '']]) {
         const t = el('div', 'pk-kpi');
         t.append(el('b', c, v), el('span', '', k));
         kp.append(t);
@@ -5170,11 +5171,86 @@
   };
 
   // ---------------------------------------------------------------- Filtro de día y liga (barra fija bajo las pestañas)
+  // ---------------------------------------------------------------- Radar (1-ene, Andrés: «quitemos el simulador y pongamos una pestaña que agregue valor»)
+  // Lo que antes pedía abrir juego por juego: qué está cerca de ser pick en TriunfoBet y desde qué cuota, qué señala el dinero, qué línea se movió y quién falta.
+  const rdVer = {};   // las secciones que ya se abrieron completas
+  const amDesde = (d) => (d >= 2 ? `+${Math.ceil((d - 1) * 100 - 1e-6)}` : `-${Math.floor(100 / (d - 1) + 1e-6)}`);   // redondeada en contra: a esa cuota ya hay 3 %
+  // solo la misma línea que Pinnacle («=»): con otra línea el valor sale inflado. Una por juego, como los picks
+  const rdCerca = (g, ya) => {
+    if (!g.tb || g.deporte === 'NCAAB' || ya.has(g.id)) return null;   // NCAAB está en prueba: no sale como pick
+    const bg = g.bajas_graves || {};
+    return g.tb.op.filter((o) => o.cmp === '=' && !o.viejo && o.ev != null && o.ev >= -0.03 && o.ev <= 0.15 && o.cuota >= 1.7 && o.cuota <= 4
+      && !(g.deporte === 'NHL' && o.m === 'tot') && !(bg[o.lado] || []).length).sort((a, b) => b.ev - a.ev)[0] || null;
+  };
+  const rdMov = (g) => {
+    const j = g.doble ? null : mercadoDe(g.local, g.visita), k = j && j.hacia;
+    if (!k || j.estado !== 'pre' || !j.p0 || j.p0[k] == null || !(j.dp >= 0.015) || !(Math.abs(j.d3h || 0) >= 0.01)) return null;
+    return { j, k, a: j.p0[k], b: j.p[k], f: Math.abs(j.d3h) };
+  };
+  const rdFaltan = (g) => {
+    const o = aliDe(g) || {}, out = [];
+    for (const [k, q] of LADOS) {
+      const x = o[k], of = x && x.est === 'oficial' && g.deporte !== 'NHL', graves = ((g.bajas_graves || {})[k] || []).filter((t) => !/no jugó/.test(t)).map((t) => t.replace(/ \([^)]*\): .*$/, ''));
+      const xs = of ? x.falta || [] : graves;
+      if (xs.length) out.push({ k, q, of, xs });
+    }
+    return out.length ? out : null;
+  };
+  const pintarRadar = () => {
+    const c = $('#rd-cuerpo'); if (!c || !JA) return;
+    const js = JA.juegos.filter((g) => enDep(g.deporte) && !yaEmpezoG(g)), t0 = (g) => +new Date(g.inicio);
+    const pv = picksVivos(), ya = new Set([...pv.oro, ...pv.dale].map((x) => x.juego).concat(pv.verdes.map((g) => g.id)));
+    const H = new Map(), pon = (k, g, x) => { if (x) { if (!H.has(k)) H.set(k, []); H.get(k).push({ g, x }); } };
+    for (const g of js) {
+      pon('cerca', g, rdCerca(g, ya)); pon('mov', g, rdMov(g)); pon('falta', g, rdFaltan(g));
+      for (const x of ((DIN && DIN.rec && DIN.rec[g.id]) || {}).si || []) pon('din', g, x);
+    }
+    const con = new Set([...H.values()].flat().map((y) => y.g)); anotar('radar', [...con]);
+    const ver = (k) => (H.get(k) || []).filter((y) => pasaF(y.g));
+    c.replaceChildren();
+    const fila = (g, tit, sub, der, cl = '') => {
+      const b = el('button', 'rd-f ' + cl), iz = el('span', 'rd-i'); b.type = 'button';
+      const t = el('b', 'rd-t'); t.append(tit); iz.append(t);
+      const d = el('span', 'rd-j'); d.append(`${nomCorto(g, g.local)} `, casita(), ` – ${nomCorto(g, g.visita)}, ${horaCorta(g).replace(/ (?=[ap]m$)/, '\u00a0')}`); iz.append(d);
+      for (const s of sub) if (s) iz.append(typeof s === 'string' ? el('span', 'rd-s', s) : s);
+      b.append(iz); if (der) b.append(der);
+      b.addEventListener('click', () => abrirJuego(g.id)); return b;
+    };
+    const cuota = (o, abajo) => { const d = el('span', 'rd-c'); d.append(el('b', '', amTB(o.cuota)), el('small', '', o.cuota.toFixed(2))); if (abajo) d.append(abajo); return d; };
+    const sec = (k, tit, nota, ys, arma, tope = 6) => {
+      if (!ys.length) return;
+      const s = el('section', 'rd-sec'), h = el('h2', '', tit); h.append(el('span', 'rd-n', String(ys.length))); s.append(h); if (nota) s.append(el('p', 'rd-nota', nota));
+      const l = el('div', 'rd-l'); for (const y of rdVer[k] ? ys : ys.slice(0, tope)) l.append(arma(y.g, y.x)); s.append(l);
+      if (!rdVer[k] && ys.length > tope) { const b = el('button', 'f-btn', `Ver ${ys.length - tope} más`); b.type = 'button'; b.addEventListener('click', () => { rdVer[k] = 1; pintarRadar(); }); s.append(b); }
+      c.append(s);
+    };
+    sec('cerca', 'Cerca de ser pick', 'En TriunfoBet. Todavía no se juegan: falta que la cuota suba. Si llega, te aviso.', ver('cerca').sort((a, b) => b.x.ev - a.x.ev), (g, o) => {
+      const listo = o.ev >= 0.03, d = el('span', 'rd-m'), i = el('i'); i.style.width = `${Math.max(6, Math.min(100, (o.ev + 0.03) / 0.06 * 100))}%`; d.append(i);
+      return fila(g, conSello(g, selDK(o.apuesta), o.lado), [], cuota(o, el('em', '', listo ? 'por confirmar' : `pick desde ${amDesde(o.cuota * 1.03 / (1 + o.ev))}`)), listo ? 'listo' : '').appendChild(d).parentNode;
+    });
+    const R = DIN && DIN.resumen && DIN.resumen.vivo && recBD(DIN.resumen.vivo.todo);
+    sec('din', 'Por el dinero', `Más dinero que boletos, y la línea lo siguió. En prueba${R ? `, récord ${R}` : ''}.`, ver('din').sort((a, b) => t0(a.g) - t0(b.g)), (g, x) => {
+      const o = tbDe(g, { m: x.m, lado: x.lado, linea: x.linea });
+      return fila(g, conSello(g, x.apuesta, x.lado), [`${x.din} % del dinero, ${x.bol} % de los boletos. Línea: ${x.de}\u00a0→\u00a0${x.a}`], o && o.misma_linea && !o.viejo ? cuota(o) : null);
+    });
+    sec('mov', 'Se está moviendo', 'Cuota de DraftKings desde que abrió, con cambios en las últimas 3 horas.', ver('mov').sort((a, b) => b.x.f - a.x.f), (g, x) => {
+      const { j, k } = x, d = el('span', 'rd-c uno'), o = k === 'e' ? null : tbDe(g, { m: 'ml', lado: k }); d.append(el('b', '', pct0(x.b)), el('small', '', `abrió en ${pct0(x.a)}`));
+      const l = j.hcp != null && j.hcp0 != null && j.hcp !== j.hcp0 && !g.tres ? `Hándicap de ${nomCorto(g, g.local)}: ${hcpTxt(j.hcp0)}\u00a0→\u00a0${hcpTxt(j.hcp)}` : '', tt = j.tot != null && j.tot0 != null && j.tot !== j.tot0 ? `Total: ${j.tot0}\u00a0→\u00a0${j.tot}` : '';
+      return fila(g, conSello(g, k === 'e' ? 'Empate' : nomCorto(g, g[k === 'l' ? 'local' : 'visita']), k), [[l, tt].filter(Boolean).join('. '), o && !o.viejo ? `TriunfoBet paga ${amTB(o.cuota)} (${o.cuota.toFixed(2)})` : ''], d);
+    });
+    sec('falta', 'Quién falta', 'Titulares fuera de la alineación oficial y bajas importantes.', ver('falta').sort((a, b) => b.x.some((y) => y.of) - a.x.some((y) => y.of) || t0(a.g) - t0(b.g)), (g, x) => {
+      const b = el('button', 'rd-f'), iz = el('span', 'rd-i'); b.type = 'button'; const d = el('span', 'rd-j'); d.append(`${nomCorto(g, g.local)} `, casita(), ` – ${nomCorto(g, g.visita)}, ${horaCorta(g).replace(/ (?=[ap]m$)/, '\u00a0')}`); iz.append(d);
+      for (const y of x) { const p = el('span', 'rd-b'); p.append(conEscudo(g[y.q], nomCorto(g, g[y.q])), document.createTextNode(` ${y.of ? 'sale sin' : 'sin'} ${y.xs.slice(0, 3).join(', ')}${y.xs.length > 3 ? ` y ${y.xs.length - 3} más` : ''}`)); iz.append(p); }
+      b.append(iz); b.addEventListener('click', () => abrirJuego(g.id)); return b;
+    });
+    if (!c.childElementCount) vacioFiltro(c, `Nada que destacar${dep === 'Todos' ? '' : ` de ${nomDep()}`}${conFiltro()}.`, [...con]);
+  };
+
   // Un solo filtro para Picks, Análisis, Mercado, Bajas y Precios: se elige una vez y vale en todas.
   let fDia = 'hoy';          // ayer y vivo (solo en Análisis) | hoy | manana | todos
   let fDiaTocado = false;    // mientras no se toque, el día sigue a la cabecera: hoy, o mañana si hoy ya no queda pick
   let fLiga = '';            // '' = todas
-  const FILTRABLES = new Set(['picks', 'analisis', 'mercado', 'bajas', 'precios']);
+  const FILTRABLES = new Set(['picks', 'analisis', 'radar', 'mercado', 'bajas', 'precios']);
   const CUENTAS = {};        // pestaña -> [{ dia, liga }] de lo que tiene (con el deporte de arriba, antes del filtro)
   const mananaDia = () => new Date(Date.parse(hoy() + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
   const ayerDia = () => new Date(Date.parse(hoy() + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
@@ -5334,7 +5410,7 @@
   const repintarFiltrables = () => {
     seguro(pintarFranja);
     preTope = 20;
-    for (const f of [pintarAnalisis, pintarPicks, pintarPrecios, pintarCarteleraPrecio, pintarFondoLiga]) seguro(f);
+    for (const f of [pintarAnalisis, pintarPicks, pintarRadar, pintarPrecios, pintarCarteleraPrecio, pintarFondoLiga]) seguro(f);
     pintarFiltros();
     if (window.scrollY > topeContenido()) window.scrollTo({ top: topeContenido() });
   };
@@ -5343,9 +5419,9 @@
   $('#pk-mas').addEventListener('click', () => { pkDias += 5; seguro(pintarPicks); });
 
   // ---------------------------------------------------------------- Pestañas
-  // 24-dic (Andrés): arriba quedan Picks, Análisis, Posiciones, Historial y Simulador. Mercado y Bajas ya están dentro de cada juego;
+  // 24-dic (Andrés): arriba quedan Picks, Análisis, Posiciones e Historial; 1-ene: Radar en vez del Simulador. Mercado y Bajas ya están dentro de cada juego;
   // la Guía se abre desde el pie.
-  const PESTANAS = ['picks', 'analisis', 'posiciones', 'historial', 'mas'];
+  const PESTANAS = ['picks', 'analisis', 'radar', 'posiciones', 'historial', 'mas'];
   const tabVisible = () => true;   // 13-dic: «Precios» (reglas viejas del vigilante) salió de la barra
   let tabActual = 'picks';
   const ajustarTabs = () => {
@@ -5356,9 +5432,10 @@
     if (['mercado', 'bajas'].includes(tab)) tab = 'analisis';   // enlaces viejos
     if (!PESTANAS.includes(tab) || !tabVisible(tab)) tab = 'picks';
     tabActual = tab;
-    document.body.dataset.tab = tab; $('#sec-tit').textContent = { analisis: 'Análisis', posiciones: 'Posiciones', historial: 'Historial', mas: 'Guía' }[tab] || '';
+    document.body.dataset.tab = tab; $('#sec-tit').textContent = { analisis: 'Análisis', radar: 'Radar', posiciones: 'Posiciones', historial: 'Historial', mas: 'Guía' }[tab] || '';
     seguro(pintarBarraDep);
     if (tab === 'posiciones') seguro(pintarTablas);
+    if (tab === 'radar') seguro(pintarRadar);
     if (JA) seguro(pintarFranja);
     if (['ayer', 'vivo'].includes(fDia) && tab !== 'analisis' && FILTRABLES.has(tab)) { fDia = 'hoy'; repintarFiltrables(); }   // «Ayer» y «En vivo» solo existen en Análisis
     document.querySelectorAll('main > section[data-tab]').forEach((s) => s.classList.toggle('fuera', s.dataset.tab !== tab));
@@ -5525,12 +5602,12 @@
     if (!fDiaTocado) seguro(() => { fDia = diaAuto(); });
     const dia = seguro(pintarCabecera);
     seguro(pintarHoy, dia);
-    for (const f of [pintarFutbol, pintarPrecios, pintarVigilanteHoy, pintarResultados, pintarHistorial, pintarAnalisis, pintarPicks,
+    for (const f of [pintarFutbol, pintarPrecios, pintarVigilanteHoy, pintarResultados, pintarHistorial, pintarAnalisis, pintarPicks, pintarRadar,
       pintarMotorHist, pintarLigas, pintarRendimiento, pintarMotor, pintarExplorar]) seguro(f);
     // una liga elegida que no existe en el deporte nuevo se suelta
     if (fLiga && !Object.values(CUENTAS).some((xs) => xs.some((x) => x.liga === fLiga))) {
       fLiga = '';
-      for (const f of [pintarAnalisis, pintarPicks, pintarPrecios]) seguro(f);
+      for (const f of [pintarAnalisis, pintarPicks, pintarRadar, pintarPrecios]) seguro(f);
     }
     seguro(pintarCarteleraPrecio);
     seguro(pintarPortada);
@@ -5701,7 +5778,7 @@
     if (a !== n) return a;
     if (['NBA', 'NFL', 'NHL'].includes(g.deporte)) return (n.match(NOM2) || [])[1] || n.split(' ').pop();
     if (esBei(g.deporte)) return /La Guaira/.test(n) ? 'La Guaira' : n.split(' ')[0];
-    if (['NCAAF', 'NCAAB'].includes(g.deporte)) return n.split(' ').slice(0, -1).join(' ').replace(/ (Green|Tar|Fighting|Thundering|Golden|Black|Blue|Red|Nittany|Crimson|Yellow|Horned|Scarlet|Sun|Demon|Mean|Big|Rainbow|Screaming)$/, (m) => (/Bowling/.test(n) ? m : '')) || n;
+    if (['NCAAF', 'NCAAB'].includes(g.deporte)) return n.split(' ').slice(0, -1).join(' ').replace(/ (Green|Tar|Fighting|Thundering|Golden|Black|Blue|Red|Nittany|Crimson|Yellow|Horned|Scarlet|Sun|Demon|Mean|Big|Rainbow|Screaming|Purple|Runnin'|Ragin'|Running|Flying)$/, (m) => (/Bowling/.test(n) ? m : '')) || n;
     return n;
   };
   const lineaPick = (h, x) => {
@@ -5718,7 +5795,7 @@
     const c = $('#vivo');
     if (!c) return;
     const xs = juegosEnCurso().filter((g) => enDep(g.deporte) && pasaLiga(g.liga) && VIVO[g.id] && VIVO[g.id].estado !== 'pre');
-    c.hidden = !xs.length || (fDia === 'vivo' && tabActual === 'analisis');   // en «En vivo» ya está la lista
+    c.hidden = !xs.length || tabActual === 'radar' || (fDia === 'vivo' && tabActual === 'analisis');   // en «En vivo» ya está la lista; Radar es lo que falta por jugarse
     const cx = (c.querySelector('.viv-fila') || {}).scrollLeft || 0;
     c.replaceChildren();
     if (!xs.length) return;
