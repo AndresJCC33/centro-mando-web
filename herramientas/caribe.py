@@ -1,4 +1,6 @@
-"""Motor de béisbol del Caribe: LIDOM (República Dominicana) y LMP (México, Liga del Pacífico). 1-ene-2027, pedido de Andrés.
+"""Motor de béisbol del Caribe: LVBP (Venezuela), LIDOM (República Dominicana) y LMP (México, Liga del Pacífico). 1-ene-2027, pedido de Andrés.
+La LVBP pasó aquí el mismo día («si acierta más, pásalo»): en los mismos 1.291 juegos acertó 57,0 % contra 54,6 % de su motor anterior (repo
+privado, estudios/lvbp/senal.py), con log-loss 0,6817 contra 0,6866; en altas y bajas quedaron parejos.
 
 Cómo funciona (todo con datos oficiales de statsapi.mlb.com, gratis):
 - Cada bateador y cada lanzador tiene su nivel en cinco cosas (ponches, boletos, jonrones, extrabases y sencillos) frente al promedio de su
@@ -10,7 +12,7 @@ Cómo funciona (todo con datos oficiales de statsapi.mlb.com, gratis):
 Los números fijos están en datos/caribe_base.json.gz (lo arma estudios/caribe/armar.py del repositorio privado, una vez al año); aquí solo se suman los juegos nuevos.
 
 Sin librerías: corre en cualquier flujo. Archivos: datos/cache/caribe.json (cajas de los juegos nuevos), datos/caribe.json (previa de cada
-juego) y datos/caribe_senal.json (con los dos abridores: los mismos campos que lvbp_senal.json)."""
+juego) y datos/caribe_senal.json (con los dos abridores: cada mercado con su cuota y su valor)."""
 import gzip
 import json
 import math
@@ -25,7 +27,7 @@ DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE, CAJAS = os.path.join(DATOS, "caribe_base.json.gz"), os.path.join(DATOS, "cache", "caribe.json")
 PREVIA, SENAL = os.path.join(DATOS, "caribe.json"), os.path.join(DATOS, "caribe_senal.json")
 CCS = timezone(timedelta(hours=-4))
-LIGAS = {131: "LIDOM", 132: "LMP"}
+LIGAS = {135: "LVBP", 131: "LIDOM", 132: "LMP"}
 DIA0 = date(2013, 1, 1)
 PAS = [.1215, .1185, .1155, .1135, .111, .108, .1055, .1025, .0995]
 PAS = [x / sum(PAS) for x in PAS]
@@ -289,18 +291,26 @@ def nuevas_cajas(corte, hoy, bajar=get):
     J, n = d["juegos"], 0
     ini = max(corte, (hoy - timedelta(days=12)).isoformat()) if J else corte
     for lg in LIGAS if ini <= hoy.isoformat() else ():
-        for x in bajar(f"{API}/schedule?sportId=17&leagueId={lg}&gameType=R,F,D,L,W&startDate={ini}&endDate={hoy}").get("dates", []):
-            for g in x["games"]:
-                h, a = g["teams"]["home"], g["teams"]["away"]
-                if str(g["gamePk"]) in J or not g["status"]["detailedState"].startswith(("Final", "Completed", "Game Over")) or h.get("score") is None:
-                    continue
+        try:
+            dias = bajar(f"{API}/schedule?sportId=17&leagueId={lg}&gameType=R,F,D,L,W&startDate={ini}&endDate={hoy}").get("dates", [])
+        except Exception as e:  # noqa: BLE001  una liga que no conteste no deja a las otras sin motor
+            print("cajas", LIGAS[lg], type(e).__name__, e)
+            continue
+        for x, g in ((x, g) for x in dias for g in x["games"]):
+            h, a = g["teams"]["home"], g["teams"]["away"]
+            if str(g["gamePk"]) in J or not g["status"]["detailedState"].startswith(("Final", "Completed", "Game Over")) or h.get("score") is None:
+                continue
+            try:
                 B, P = leer_caja(bajar(f"{API}/game/{g['gamePk']}/boxscore?{CAMPOS}"))
-                if not B or not P:
-                    continue
-                f = g.get("officialDate") or x["date"]
-                J[str(g["gamePk"])] = {"lg": lg, "temp": temporada(f), "dia": dia(f), "hora": g["gameDate"], "l": h["team"]["id"], "v": a["team"]["id"],
-                                       "est": g["venue"].get("id"), "cl": h["score"], "cv": a["score"], "inn": g.get("scheduledInnings") or 9, "b": B, "p": P}
-                n += 1
+            except Exception as e:  # noqa: BLE001  entra en la próxima vuelta
+                print("caja", g["gamePk"], type(e).__name__, e)
+                continue
+            if not B or not P:
+                continue
+            f = g.get("officialDate") or x["date"]
+            J[str(g["gamePk"])] = {"lg": lg, "temp": temporada(f), "dia": dia(f), "hora": g["gameDate"], "l": h["team"]["id"], "v": a["team"]["id"],
+                                   "est": g["venue"].get("id"), "cl": h["score"], "cv": a["score"], "inn": g.get("scheduledInnings") or 9, "b": B, "p": P}
+            n += 1
     return d, n
 
 
@@ -365,13 +375,14 @@ def mezcla(p, q, w):
 
 
 # cuánto pesa el motor frente al precio de TriunfoBet sin margen. Medido el 31-dic-2026 en 464 juegos de la temporada contra el cierre de
-# bet365, 1xBet y Kalshi, con el motor entrenado solo hasta 2025: ganador 0,92 ± 0,29; total de la LMP 0,93 ± 0,37; se usa menos por prudencia
+# bet365, 1xBet y Kalshi, con el motor entrenado solo hasta 2025: ganador 0,92 ± 0,29; total de la LMP 0,93 ± 0,37; se usa menos por prudencia.
+# LVBP (1-ene): ganador 1,35 ± 0,41 en 188 juegos; total 1,46 ± 0,56 en 159
 PESO = {"ml": .6, "tot": .6}
-CON_TOTAL = ("LMP",)     # en LIDOM el total no le gana a la línea (0,27 ± 0,47): no da picks de total
+CON_TOTAL = ("LVBP", "LMP")     # en LIDOM el total no le gana a la línea (0,27 ± 0,47): no da picks de total
 
 
 def mercados(liga, o, tb, k):
-    """Las filas de la señal (mismos campos que el motor de la LVBP) y las carreras de cada uno ya cuadradas."""
+    """Las filas de la señal y las carreras de cada uno ya cuadradas."""
     out, pf = [], o["p"]
     fila = lambda m, lado, linea, c, p, q, pm: {"mercado": m, "lado": lado, "linea": linea, "cuota": c, "p_final": round(p, 4), "p_mercado": None if q is None else round(q, 4),  # noqa: E731
                                                 "p_mezcla": round(pm, 4), "ev": None if not c else round(p * c - 1, 4), "ev_mezcla": None if not c else round(pm * c - 1, 4)}
@@ -404,53 +415,67 @@ def correr(reg, hoy=None, bajar=get, ahora=None):
     gen = ahora.astimezone(CCS).strftime("%Y-%m-%dT%H:%M-04:00")
     E, d, n = estado(hoy, bajar)
     k = E.b["k"]
-    prev, sen = {}, _leer(SENAL, {"juegos": {}})
+    prev, sen, antes = {}, _leer(SENAL, {"juegos": {}}), _leer(PREVIA, {}).get("juegos") or {}
     cambio = False
+
+    def uno(lg, liga, f, g):
+        """La previa de un juego y, con los dos abridores, su señal. Devuelve True si la señal cambió."""
+        h, a = (dict(g["teams"][q]["team"], name=beisbol.nombre(g["teams"][q]["team"]["name"])) for q in ("home", "away"))
+        pk = str(g["gamePk"])
+        if g["status"].get("abstractGameState") == "Final" or "Determined" in h["name"] + a["name"]:
+            return False
+        r, t = reg.get(pk) or {}, dia(g.get("officialDate") or f)
+        al = r.get("alineacion") or {}
+        nl, nv = ((al.get(q) or {}).get("ids") or [] for q in ("local", "visita"))
+        ofi = len(nl) == 9 and len(nv) == 9
+        sp = r.get("sp_id") or [None, None]
+        nl, nv = (nl if ofi else E.ultima.get(h["id"]) or []), (nv if ofi else E.ultima.get(a["id"]) or [])
+        for c, ids in (("b", [*nl, *nv]), ("p", [i for i in sp if i])):
+            for i in ids:
+                if str(i) not in E.j[c]:
+                    busca_nuevo(E, c, i, t, d["nuevos"], bajar)
+        nl, nv = (q if len(q) == 9 else [0] * 9 for q in (nl, nv))
+        o = E.juego(lg, h["id"], a["id"], (g.get("venue") or {}).get("id"), nl, nv, *sp, t, min(max(g.get("scheduledInnings") or 9, 5), 9))
+        x = {"liga": liga, "local": h["name"], "visita": a["name"], "inicio": r.get("inicio") or g["gameDate"], "fecha": g.get("officialDate") or f, "n": g.get("gameNumber") or 1,
+             "p": round(o["p"], 4), "ml": round(o["ml"], 2), "mv": round(o["mv"], 2), "ofi": ofi, "abr": all(sp),
+             "bat": [round(z, 3) for z in o["bat"]], "env": round(o["env"], 2), "pf": round(o["pf"], 3), "largo": [round(z, 3) for z in o["largo"]]}
+        prev[pk] = x
+        if not all(sp):
+            return False
+        for c, i in enumerate(sp):
+            oe = E.nivel("p", i, 1, t)
+            x["sp" + "lv"[c]] = [round(oe[0], 2), round(oe[1], 2), *E.turnos("p", i, t)]
+        ms, _ = mercados(liga, o, r.get("tb_ultima"), k)
+        nuevo = {"game_pk": pk, "liga": liga, "local": h["name"], "visita": a["name"], "inicio": x["inicio"], "sp_local": r["sp_local"], "sp_visita": r["sp_visita"],
+                 "tb_t": (r.get("tb_ultima") or {}).get("t"), "tot": round(o["ml"] + o["mv"], 2), "ofi": ofi, "mercados": ms}
+        if nuevo == {q: v for q, v in (sen["juegos"].get(pk) or {}).items() if q != "generado"}:
+            return False
+        sen["juegos"][pk] = dict(nuevo, generado=gen)
+        return True
+
     for lg, liga in LIGAS.items():
-        for x in bajar(f"{API}/schedule?sportId=17&leagueId={lg}&startDate={hoy}&endDate={hoy + timedelta(days=2)}").get("dates", []):
-            for g in x["games"]:
-                h, a = (dict(g["teams"][q]["team"], name=beisbol.nombre(g["teams"][q]["team"]["name"])) for q in ("home", "away"))
-                pk, st = str(g["gamePk"]), g["status"]
-                if st.get("abstractGameState") == "Final" or "Determined" in h["name"] + a["name"]:
-                    continue
-                r, t = reg.get(pk) or {}, dia(g.get("officialDate") or x["date"])
-                al = r.get("alineacion") or {}
-                nl, nv = ((al.get(q) or {}).get("ids") or [] for q in ("local", "visita"))
-                ofi = len(nl) == 9 and len(nv) == 9
-                sp = r.get("sp_id") or [None, None]
-                nl, nv = (nl if ofi else E.ultima.get(h["id"]) or []), (nv if ofi else E.ultima.get(a["id"]) or [])
-                for c, ids in (("b", [*nl, *nv]), ("p", [i for i in sp if i])):
-                    for i in ids:
-                        if str(i) not in E.j[c]:
-                            busca_nuevo(E, c, i, t, d["nuevos"], bajar)
-                nl, nv = (q if len(q) == 9 else [0] * 9 for q in (nl, nv))
-                o = E.juego(lg, h["id"], a["id"], (g.get("venue") or {}).get("id"), nl, nv, *sp, t, min(max(g.get("scheduledInnings") or 9, 5), 9))
-                prev[pk] = {"liga": liga, "local": h["name"], "visita": a["name"], "inicio": r.get("inicio") or g["gameDate"], "fecha": g.get("officialDate") or x["date"], "n": g.get("gameNumber") or 1,
-                            "p": round(o["p"], 4), "ml": round(o["ml"], 2), "mv": round(o["mv"], 2), "ofi": ofi, "abr": all(sp),
-                            "bat": [round(z, 3) for z in o["bat"]], "env": round(o["env"], 2), "pf": round(o["pf"], 3), "largo": [round(z, 3) for z in o["largo"]]}
-                if not all(sp):
-                    continue
-                for c, i in enumerate(sp):
-                    oe = E.nivel("p", i, 1, t)
-                    prev[pk]["sp" + "lv"[c]] = [round(oe[0], 2), round(oe[1], 2), *E.turnos("p", i, t)]
-                ms, pf = mercados(liga, o, r.get("tb_ultima"), k)
-                nuevo = {"game_pk": pk, "liga": liga, "local": h["name"], "visita": a["name"], "inicio": prev[pk]["inicio"], "sp_local": r["sp_local"], "sp_visita": r["sp_visita"],
-                         "tb_t": (r.get("tb_ultima") or {}).get("t"), "tot": round(o["ml"] + o["mv"], 2), "ofi": ofi, "mercados": ms}
-                viejo = {q: v for q, v in (sen["juegos"].get(pk) or {}).items() if q != "generado"}
-                if nuevo != viejo:
-                    sen["juegos"][pk] = dict(nuevo, generado=gen)
-                    cambio = True
+        try:
+            dias = bajar(f"{API}/schedule?sportId=17&leagueId={lg}&startDate={hoy}&endDate={hoy + timedelta(days=2)}").get("dates", [])
+        except Exception as e:  # noqa: BLE001  se queda la previa que había de esa liga
+            print("calendario", liga, type(e).__name__, e)
+            prev.update({q: v for q, v in antes.items() if v.get("liga") == liga and v.get("fecha", "") >= hoy.isoformat()})
+            continue
+        for x, g in ((x, g) for x in dias for g in x["games"]):
+            try:
+                cambio = uno(lg, liga, x["date"], g) or cambio
+            except Exception as e:  # noqa: BLE001  un juego con datos raros no deja a los demás sin análisis (27-dic)
+                print("JUEGO SIN ANÁLISIS:", liga, g.get("gamePk"), type(e).__name__, e)
     corte = (hoy - timedelta(days=60)).isoformat()
     sen["juegos"] = {q: v for q, v in sen["juegos"].items() if v["inicio"][:10] >= corte}
     if n or not os.path.exists(CAJAS):
         _guardar(CAJAS, d)
     previa = {"generado": gen, "k": k, "juegos": prev}
-    if (_leer(PREVIA, {}).get("juegos") or {}) != prev:
+    if antes != prev or not os.path.exists(PREVIA):
         _guardar(PREVIA, previa)
         cambio = True
     if cambio:
         _guardar(SENAL, sen, indent=1)
-    print(f"motor LIDOM y LMP: {n} juegos nuevos, {len(prev)} por jugar, {sum(x['abr'] for x in prev.values())} con abridores")
+    print(f"motor de béisbol: {n} juegos nuevos, {len(prev)} por jugar, {sum(x['abr'] for x in prev.values())} con abridores")
     return cambio or n > 0
 
 

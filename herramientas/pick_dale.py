@@ -190,7 +190,7 @@ def _clave(me):
 
 
 def candidatos(ahora):
-    SENAL_LVBP[:] = [x for n in ("lvbp_senal.json", "caribe_senal.json") for x in (_leer(os.path.join(DATOS, n), {"juegos": {}}).get("juegos") or {}).values()]
+    SENAL_LVBP[:] = (_leer(os.path.join(DATOS, "caribe_senal.json"), {"juegos": {}}).get("juegos") or {}).values()
     JA = _leer(os.path.join(DATOS, "juegos_analisis.json"), {"juegos": []})
     CL = _leer(os.path.join(DATOS, "clima.json"), {"juegos": {}}).get("juegos", {})
     MK = {(j.get("n_local") or j["local"], j.get("n_visita") or j["visita"]): j for j in _leer(os.path.join(DATOS, "mercado.json"), {"juegos": []})["juegos"]}
@@ -255,7 +255,7 @@ def candidatos(ahora):
                     pq.append(f"TriunfoBet, comprobado: con el precio de {rv['quien']} el valor es {rv['ev_testigo']:+.1%}, en dos lecturas seguidas.")
         # 21-dic (Andrés): la LVBP solo sale con abridores publicados (abajo); se quitó la versión con lanzador promedio.
         # ---- LVBP con abridores (19-dic, en prueba): cuando salen los dos abridores, el motor corre con ellos y las cuotas
-        # de TriunfoBet (repo privado → datos/lvbp_senal.json). Mismas reglas del CTF; informativo y sin aviso hasta medirlo.
+        # de TriunfoBet (caribe.py → datos/caribe_senal.json). Mismas reglas del CTF; informativo y sin aviso hasta medirlo.
         if beisbol.es(g["deporte"]):
             for sj in SENAL_LVBP:
                 if g.get("mlb") and sj.get("game_pk") and str(sj["game_pk"]) != str(g["mlb"]):   # doble juego

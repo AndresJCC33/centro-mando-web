@@ -5,7 +5,6 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramientas"))
 import guardia as G  # noqa: E402
-import lvbp_abridores as L  # noqa: E402
 
 
 class Motores(unittest.TestCase):
@@ -53,7 +52,7 @@ class Motores(unittest.TestCase):
         finally:
             G.api = viejo
 
-    def test_minutos_reservados_para_la_lvbp(self):
+    def test_minutos_reservados_para_la_manana(self):
         lanzados, viejo, tok = [], G.api, G.TOKEN_PRIV
 
         def falsa(largo):
@@ -105,18 +104,6 @@ class Motores(unittest.TestCase):
             self.assertEqual(corre("2026-12-28T13:30"), ["nba_bajas.yml"])
         finally:
             G.api, G._raw, G.TOKEN_PRIV = viejo
-
-
-class Senal(unittest.TestCase):
-    def test_se_vuelve_a_pedir_y_luego_avisa(self):
-        t = datetime.fromisoformat("2026-12-27T15:00-04:00")
-        r = {"sp_local": "A", "sp_visita": "B", "visto": "2026-12-27T14:30", "inicio": "2026-12-27T21:30:00Z", "tb_ultima": {"ml": [1, 2]}}
-        self.assertEqual(L.falta_senal(r, None, t), "pedir")
-        self.assertIsNone(L.falta_senal(r, {"generado": "2026-12-27T14:32-04:00"}, t))
-        self.assertIsNone(L.falta_senal(dict(r, visto="2026-12-27T14:50"), None, t))
-        self.assertIsNone(L.falta_senal(dict(r, repedido=["2026-12-27T14:50"]), None, t))
-        self.assertEqual(L.falta_senal(dict(r, repedido=["2026-12-27T14:10", "2026-12-27T14:35"]), None, t), "avisar")
-        self.assertIsNone(L.falta_senal(dict(r, inicio="2026-12-27T19:05:00Z"), None, t))
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ from datetime import datetime, timezone, timedelta
 from unittest import mock
 RAIZ = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+import caribe as K
 import lvbp_abridores as L
 import marcadores as M
 import guardia as G
@@ -19,7 +20,7 @@ def juego(pk, det, abs_="Live", n=1, tbd=False, hora=None, al=True):
 
 
 class Calentando(unittest.TestCase):
-    def corre(self, js):
+    def corre(self, js, reg=None):
         def get(u):
             if "schedule" in u:
                 return {"dates": [{"games": js}]} if str(datetime.now(L.CCS).date()) in u else {"dates": []}
@@ -27,20 +28,24 @@ class Calentando(unittest.TestCase):
                 return {"liveData": {"boxscore": {"teams": {"home": {"pitchers": [11]}, "away": {"pitchers": [12]}}}},
                         "gameData": {"players": {"ID11": {"fullName": "A"}, "ID12": {"fullName": "B"}}, "status": {"detailedState": "Warmup"}}}
             raise OSError
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(L, "get", get), mock.patch.object(L, "ARCHIVO", d + "/a.json"), mock.patch.object(L, "SENAL", d + "/s.json"), \
-                mock.patch.object(L, "TB", d + "/t.json"), mock.patch.object(L, "pedir_senal") as p, mock.patch.object(L, "avisar_descanso"), mock.patch.object(L, "traer_senal"):
-            p.return_value = True
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(L, "get", get), mock.patch.object(L, "ARCHIVO", d + "/a.json"), \
+                mock.patch.object(L, "TB", d + "/t.json"), mock.patch.object(K, "correr") as p, mock.patch.object(L, "avisar_descanso"):
+            json.dump(reg or {}, open(d + "/a.json", "w"))
             L.main()
-            return json.load(open(d + "/a.json")), p.call_count
+            return json.load(open(d + "/a.json")), p.call_args[0][0]
 
-    def test_calentando_se_lee_y_se_pide_el_motor(self):
+    def test_calentando_se_lee_y_corre_el_motor(self):
         r, n = self.corre([juego(1, "Warmup")])
-        self.assertEqual((r["1"]["sp_local"], r["1"]["sp_visita"], n), ("A", "B", 1))
+        self.assertEqual((r["1"]["sp_local"], r["1"]["sp_visita"], n["1"]["sp_id"]), ("A", "B", [11, 12]))   # en la misma vuelta
         self.assertEqual(len(r["1"]["alineacion"]["local"]["bateadores"]), 9)
+
+    def test_registro_viejo_sin_numero(self):
+        r, n = self.corre([juego(1, "Warmup")], {"1": {"fecha": str(datetime.now(L.CCS).date()), "local": "Tigres", "visita": "Magallanes", "sp_local": "A", "sp_visita": "B", "visto": "x"}})
+        self.assertEqual((r["1"]["sp_id"], r["1"]["visto"]), ([11, 12], "x"))
 
     def test_ya_empezado_no(self):
         r, n = self.corre([juego(1, "In Progress")])
-        self.assertNotIn("sp_local", r["1"]); self.assertEqual(n, 0)
+        self.assertNotIn("sp_local", r["1"]); self.assertNotIn("sp_id", n["1"])
 
     def test_segundo_del_doble(self):
         a, b = juego(1, "Scheduled", "Preview", hora="2026-12-27T20:00:00Z"), juego(2, "Scheduled", "Preview", 2, True, "2026-12-27T20:05:00Z")

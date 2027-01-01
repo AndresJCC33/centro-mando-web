@@ -39,7 +39,7 @@ class Caso(unittest.TestCase):
             "vivo_enlaces": {"juegos": {NBA: "basketball/nba/10", LV: "mlb/70", AY: "basketball/nba/9"}},
             "precios": {"completa": c(12, 46), "creditos_restantes": "6050"}, "vitrina": {"generado": "2026-12-27 12:48"},
             "reportes": {"generado": c(13, 50), "hora_nba": c(13, 30), "cambios": [], "entregas": []},
-            "lvbp_abridores": {"70": {"inicio": "2026-12-27T20:00:00Z", "tb_ultima": 1}}, "lvbp_senal": {"juegos": {}}, "caribe_senal": {"juegos": {}},
+            "lvbp_abridores": {"70": {"inicio": "2026-12-27T20:00:00Z", "tb_ultima": 1}}, "caribe_senal": {"juegos": {}},
             "pick_dale": {"generado": c(13, 50), "hist": {}}, "analisis_historial": {"juegos": [{"id": AY, "res": [106, 112]}]}, "marcadores": {"juegos": {}},
             "dias/2026-12-26": {"juegos": {AY: {"g": g(AY, "NBA", c(20, d=26), [])}}}, "dias/2026-12-27": {"juegos": {}},
         }
@@ -93,7 +93,7 @@ class Caso(unittest.TestCase):
         r = self.D["lvbp_abridores"]["70"]
         r.update(sp_local="Connor Curlis", sp_visita="Ricardo Sánchez", visto="2026-12-27T13:20")
         self.assertEqual(self.corre("lvbp"), ["lvbp_senal"])   # leídos, pero el motor no corrió con ellos
-        self.D["lvbp_senal"]["juegos"]["70"] = {"generado": c(13, 24)}
+        self.D["caribe_senal"]["juegos"]["70"] = {"generado": c(13, 24)}
         self.assertEqual(self.corre("lvbp"), ["lvbp_pag"])     # corrió, pero la página no lo muestra
         self.D["juegos_analisis"]["juegos"][1]["abr"] = {"l": 1}
         self.assertEqual(self.corre("lvbp"), [])
@@ -159,7 +159,7 @@ class Caso(unittest.TestCase):
             f[0]["p"] = p
             self.assertEqual(self.corre("motores"), mal, p)
 
-    def test_sin_minutos_se_dice_pero_no_es_falla(self):      # fin de mes: lo que queda es para la LVBP
+    def test_sin_minutos_se_dice_pero_no_es_falla(self):      # fin de mes: lo que queda es para la mañana
         self.D["juegos_analisis"]["juegos"][0]["fuentes"].pop()
         self.D["reportes"]["entregas"] = [{"t": c(13), "juego": "NBA|Detroit Pistons|Portland Trail Blazers|2026-12-28T00:00Z", "nombre": "Cade Cunningham", "de": "Sin reporte", "a": "Fuera"}]
         self.assertEqual(self.corre("motores", "bajas"), ["motor", "nba_motor"])
@@ -201,9 +201,9 @@ class Caso(unittest.TestCase):
 
     def test_motor_caido_es_urgente(self):                    # 27-dic: el doble juego tumbó el motor LVBP a 40 minutos de empezar
         g = self.gh
-        self.gh = lambda ruta, repo=None, cuerpo=None: {"workflow_runs": [{"id": 1, "status": "completed", "conclusion": "failure", "created_at": c(13, 50)}]} if "lvbp_senal" in ruta else g(ruta, repo)
+        self.gh = lambda ruta, repo=None, cuerpo=None: {"workflow_runs": [{"id": 1, "status": "completed", "conclusion": "failure", "created_at": c(13, 50)}]} if "nba_bajas" in ruta else g(ruta, repo)
         self.assertIn("motor_caido", self.corre("procesos"))
-        d = V.sumar({}, [{"k": "procesos", "n": "", "t": ""}], [{"id": "motor_caido|lvbp_senal.yml", "k": "procesos", "txt": "", "wf": None}], A)
+        d = V.sumar({}, [{"k": "procesos", "n": "", "t": ""}], [{"id": "motor_caido|nba_bajas.yml", "k": "procesos", "txt": "", "wf": None}], A)
         self.assertFalse(d["ok"])      # firme a la primera
 
     def test_memoria(self):

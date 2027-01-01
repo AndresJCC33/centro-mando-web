@@ -1765,7 +1765,7 @@
     'Motor NHL': ['Motor', 'goles de Poisson de cada equipo, con prórroga y shootout'],
     'Motor NCAAF': ['Motor', 'ataque y defensa de cada equipo por puntos, y simulación del juego'],
     'Motor NBA': ['Motor', 'el motor de simulación de la NBA, con su margen propio'],
-    'Motor LVBP': ['Motor', 'el motor de simulación de la LVBP, con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
+    'Motor LVBP': ['Motor', 'nivel de cada bateador y lanzador (invierno y verano), con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
     'Motor LIDOM': ['Motor', 'nivel de cada bateador y lanzador (invierno y verano), con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
     'Motor LMP': ['Motor', 'nivel de cada bateador y lanzador (invierno y verano), con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
     Temporada: ['Temporada', 'ventaja de casa y carreras de la temporada, mientras salen los abridores y corre el motor'],
@@ -5417,10 +5417,10 @@
       ['Simulación', 'Juega el partido miles de veces y saca la probabilidad de ganar, de cubrir el hándicap y del total de puntos.'],
       ['Opinión', 'Su probabilidad se muestra en cada análisis; el pick lo decide el valor contra Pinnacle (3 a 15 %).']] },
     LVBP: { t: 'Cómo trabaja el motor de la LVBP', p: [
-      ['Turno por turno', 'Baja del calendario oficial cada juego de la temporada y arma el perfil de cada bateador y lanzador: ponches, boletos, sencillos, dobles, jonrones y outs.'],
-      ['Abridores', 'Toma los abridores anunciados. Sin abridor anunciado usa uno promedio y no da pick.'],
-      ['Simulación', 'Juega el partido turno al bate por turno al bate miles de veces y saca la probabilidad de ganar, del total de carreras y del run line.'],
-      ['Pick en prueba', 'Pinnacle no publica la LVBP: con los dos abridores confirmados, el motor se compara con TriunfoBet y avisa desde 5 % de valor.']] },
+      ['Cada jugador', 'Mide a cada bateador y lanzador en ponches, boletos, jonrones, extrabases y sencillos: lo que hizo en invierno y en verano (Grandes Ligas, ligas menores y Liga Mexicana), cada nivel con su traducción.'],
+      ['El juego', 'Junta los nueve de la alineación, los ponches y boletos del abridor y los del bullpen de las últimas semanas, y los convierte en la probabilidad de ganar y en carreras, con el efecto de cada estadio.'],
+      ['Probado', 'Es el método de esta liga desde el 1-ene-2027: en los mismos 1.291 juegos acertó 57,0 % y el anterior 54,6 %. En 188 juegos de esta temporada quedó más cerca de lo que pasó que el cierre de bet365, 1xBet y Kalshi.'],
+      ['Pick en prueba', 'Pinnacle no publica la LVBP: con los dos abridores confirmados, el motor se junta con el precio de TriunfoBet y avisa desde 5 % de valor.']] },
     LIDOM: { t: 'Cómo trabaja el motor de la LIDOM', p: [
       ['Cada jugador', 'Mide a cada bateador y lanzador en ponches, boletos, jonrones, extrabases y sencillos: lo que hizo en invierno y en verano (Grandes Ligas, ligas menores y Liga Mexicana), cada nivel con su traducción.'],
       ['El juego', 'Junta los nueve de la alineación, los ponches y boletos del abridor y los del bullpen de las últimas semanas, y los convierte en la probabilidad de ganar y en carreras.'],

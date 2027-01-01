@@ -144,7 +144,7 @@ def _ultimo(wf, repo, token, ahora=None):
 
 
 MINUTOS_TOPE_BAJAS = 1960
-MINUTOS_TOPE = 1925      # de 2.000: lo que queda por encima es para la LVBP, que sin su motor no da picks
+MINUTOS_TOPE = 1925      # de 2.000: lo que queda por encima es para la corrida de la mañana, que sin ella la NBA se queda sin motor (la LVBP ya no gasta: 1-ene)
 # 28-dic: las bajas de la noche llevaron la cuenta a 1.948 y en la mañana no salió la cartelera: la NBA del día quedaba sin motor. La primera
 # del día tiene su propio tope (unos 8 minutos; si no sale, el respaldo de GitHub la corre a media mañana y gasta más)
 MINUTOS_TOPE_DIA = 1985
@@ -183,7 +183,7 @@ def revisar_privado(ahora=None):
         nonlocal usados
         if usados is None:
             usados = minutos_privado(ahora)
-            print(f"{ahora:%H:%M} UTC · minutos del repo privado este mes: ~{usados:.0f}", "" if usados < MINUTOS_TOPE else "→ se guardan para la LVBP", flush=True)
+            print(f"{ahora:%H:%M} UTC · minutos del repo privado este mes: ~{usados:.0f}", "" if usados < MINUTOS_TOPE else "→ se guardan para la corrida de la mañana", flush=True)
         return usados < tope
     try:
         activo, ult = _ultimo("cartelera_auto.yml", PRIV, TOKEN_PRIV)

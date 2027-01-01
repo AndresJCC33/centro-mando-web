@@ -1,12 +1,8 @@
-name: Béisbol de invierno · abridores, cuota de TriunfoBet y motor de LIDOM y LMP
+name: Béisbol de invierno · abridores, cuota de TriunfoBet y motor (LVBP, LIDOM y LMP)
 # 19-dic (Andrés): ¿TriunfoBet mueve la cuota cuando se conoce el abridor? Cada 10 min de 11 am a 11:59 pm de Caracas
-# anota cuándo aparece cada abridor en statsapi y la cuota de TriunfoBet de ese momento. Solo registro: no da picks.
+# anota cuándo aparece cada abridor en statsapi y la cuota de TriunfoBet de ese momento, y corre el motor con ellos (herramientas/caribe.py).
 on:
   workflow_dispatch:
-    inputs:
-      pedir:
-        description: "Prueba: fecha AAAA-MM-DD para pedir la señal del motor (vacío = registro normal)"
-        default: ""
   schedule:
     - cron: "*/10 15-23,0-3 * * *"
 permissions:
@@ -23,18 +19,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python herramientas/lvbp_abridores.py ${{ inputs.pedir && format('--pedir {0}', inputs.pedir) || '' }}
+      - run: python herramientas/lvbp_abridores.py
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          MOTORES_TOKEN: ${{ secrets.MOTORES_TOKEN }}
-          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
-          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
-          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
       - name: Publicar si cambió
         run: |
           git config user.name "centro-mando-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in lvbp_abridores lvbp_senal caribe caribe_senal cache/caribe; do [ -f datos/$f.json ] && git add datos/$f.json; done
+          for f in lvbp_abridores caribe caribe_senal cache/caribe; do [ -f datos/$f.json ] && git add datos/$f.json; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -q -m "Abridores de béisbol $(TZ=America/Caracas date '+%d-%b %H:%M')"
           for i in 1 2 3 4 5; do

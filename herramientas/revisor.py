@@ -313,7 +313,7 @@ def _por_jugar(m, horas=None, dep=None):
 
 
 def _sin_minutos(m, tope):
-    """¿Se frenaron los motores privados a propósito? A fin de mes lo que queda de los minutos gratis de GitHub se guarda para la LVBP (guardia.py)."""
+    """¿Se frenaron los motores privados a propósito? A fin de mes lo que queda de los minutos gratis de GitHub se guarda para la corrida de la mañana de la NBA (guardia.py)."""
     return m.minutos() >= tope
 
 
@@ -330,11 +330,11 @@ def r_motores(m):
             if any(x is None or not 0 < x < 1 for x in p) or abs(s - 1) > .02:
                 mal.append((f"prob|{g['id']}", f"{g['local']} – {g['visita']}: las probabilidades de «{n}» no cuadran", "motores_eeuu.yml"))
     v = T(m.d("vitrina")["generado"].replace(" ", "T"))
-    if m.local().hour >= 8 and any(g["deporte"] in ("NBA", "LVBP") for g in xs) and v.astimezone(CCS).date().isoformat() != m.dia():
-        priv.append(("vitrina", f"Los motores NBA y LVBP no corren desde el {v.day}/{v.month} a las {hh(v)}", "actualizar.yml"))
+    if m.local().hour >= 8 and any(g["deporte"] == "NBA" for g in xs) and v.astimezone(CCS).date().isoformat() != m.dia():
+        priv.append(("vitrina", f"El motor NBA no corre desde el {v.day}/{v.month} a las {hh(v)}", "actualizar.yml"))
     if priv and _sin_minutos(m, G.MINUTOS_TOPE_DIA):
-        priv = [("sin_minutos|motores", "NBA y LVBP: hoy no hubo corrida de la mañana: se acabaron los minutos gratis de GitHub del mes", None)]
-    return f"{len(xs)} juegos por jugar con su motor; NBA y LVBP de las {hh(v)}", mal + priv
+        priv = [("sin_minutos|motores", "NBA: hoy no hubo corrida de la mañana: se acabaron los minutos gratis de GitHub del mes", None)]
+    return f"{len(xs)} juegos por jugar con su motor; NBA de las {hh(v)}", mal + priv
 
 
 def r_bajas(m):
@@ -350,7 +350,7 @@ def r_bajas(m):
     if c and m.local().hour >= 8 and (m.ahora - max(v, T(c["t"]))).total_seconds() > 50 * 60:   # 28-dic: de madrugada no se corre: la corrida de la mañana lo lee todo
         poco = _sin_minutos(m, G.MINUTOS_TOPE_BAJAS)
         mal.append(("sin_minutos|bajas" if poco else "nba_motor", f"NBA: {c['nombre']} ({c['a'].lower()}) salió a las {hh(T(c['t']))} y el motor es de las {hh(v)}"
-                    + (": los minutos de GitHub que quedan son para la LVBP" if poco else ""), None if poco else "actualizar.yml"))
+                    + (": los minutos de GitHub que quedan son para la corrida de la mañana" if poco else ""), None if poco else "actualizar.yml"))
     if m.local().hour >= 11 and (m.ahora - T(rep["hora_nba"])).total_seconds() > 75 * 60:
         mal.append(("nba_reporte", f"NBA: el último reporte de lesiones leído es de las {hh(T(rep['hora_nba']))}", "tb_rapido.yml"))
     return f"Reporte de las {hh(T(rep['hora_nba']))}; motor de las {hh(v)}", mal
@@ -359,7 +359,7 @@ def r_bajas(m):
 def r_lvbp(m):
     """Béisbol de invierno (LVBP, LIDOM y LMP): ¿se leyeron los abridores que la liga ya publicó, y el motor corrió con ellos? Contra el juego oficial, sin usar lvbp_abridores.py."""
     mal, listos, js = [], 0, m.lvbp(0)
-    reg, S = m.d("lvbp_abridores"), {**m.d("lvbp_senal")["juegos"], **(m.d("caribe_senal").get("juegos") or {})}
+    reg, S = m.d("lvbp_abridores"), m.d("caribe_senal").get("juegos") or {}
     por = {m.enlace(i): g for i, g in m.juegos().items()}
     for g in js:
         pk, st = str(g["gamePk"]), g["status"].get("detailedState") or ""
@@ -383,7 +383,7 @@ def r_lvbp(m):
             continue
         visto = max(x for x in (r.get("visto"), r.get("cambio_sp"), (r.get("alineacion") or {}).get("cambio")) if x)
         gen = (S.get(pk) or {}).get("generado")
-        if (not gen or T(gen) < T(visto)) and (m.ahora - T(visto)).total_seconds() > 10 * 60:   # el motor tarda 2 min; 27-dic: se cayó tres veces a 40 min del juego
+        if (not gen or T(gen) < T(visto)) and (m.ahora - T(visto)).total_seconds() > 10 * 60:   # corre en la misma vuelta que lee a los abridores
             mal.append((f"lvbp_senal|{pk}", f"{g['dep']}: {eq} tiene abridores desde las {hh(T(visto))} y el motor no ha corrido con ellos", "lvbp_abridores.yml"))
         elif gen and (m.ahora - T(gen)).total_seconds() > 25 * 60 and not (por.get(f"mlb/{pk}") or {}).get("abr"):
             mal.append((f"lvbp_pag|{pk}", f"{g['dep']}: el motor corrió con los abridores de {eq} y la página no lo muestra", "motores_eeuu.yml"))
@@ -441,8 +441,8 @@ def r_picks(m):
 
 
 FLUJOS = {"actualizar.yml": "Datos de la página", "motores_eeuu.yml": "Motores y análisis", "tb_rapido.yml": "TriunfoBet", "precios.yml": "Precios de Pinnacle", "mercado.yml": "Mercado",
-          "jugadores.yml": "Jugadores y bajas", "lvbp_abridores.yml": "Abridores LVBP", "pickdale_prueba.yml": "Pick Dale", "ojo.yml": "La comprobación en pantalla", "pruebas.yml": "Las pruebas del código"}
-FLUJOS_PRIV = {"correr_todo.yml": "Los motores", "nba_bajas.yml": "El motor NBA", "lvbp_senal.yml": "El motor LVBP", "cartelera_auto.yml": "La cartelera"}
+          "jugadores.yml": "Jugadores y bajas", "lvbp_abridores.yml": "Abridores y motor de béisbol", "pickdale_prueba.yml": "Pick Dale", "ojo.yml": "La comprobación en pantalla", "pruebas.yml": "Las pruebas del código"}
+FLUJOS_PRIV = {"correr_todo.yml": "Los motores", "nba_bajas.yml": "El motor NBA", "cartelera_auto.yml": "La cartelera"}
 
 
 def r_procesos(m):
@@ -519,7 +519,7 @@ def r_creditos(m):
     if q > 1995:
         mal.append(("minutos", f"Se usaron {q:.0f} de los 2.000 minutos de GitHub del mes: los motores privados se frenan", None))
     elif q >= G.MINUTOS_TOPE_BAJAS:   # previsto: la NBA corre una vez al día y lo demás espera; no es una falla
-        mal.append(("sin_minutos|mes", f"Se usaron {q:.0f} de los 2.000 minutos de GitHub del mes: lo que queda es para la LVBP y una corrida de la NBA al día", None))
+        mal.append(("sin_minutos|mes", f"Se usaron {q:.0f} de los 2.000 minutos de GitHub del mes: lo que queda es para una corrida de la NBA al día", None))
     if v and (v - m.ahora).days < 12:
         mal.append(("permiso", f"El {v.astimezone(CCS):%d/%m} vence el permiso de GitHub que lanza los motores", None))
     miles = lambda x: f"{x:,.0f}".replace(",", ".")  # noqa: E731

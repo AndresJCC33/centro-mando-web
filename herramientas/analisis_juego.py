@@ -505,16 +505,8 @@ def _cod_nba(nombre):
 
 # ---------------------------------------------------------------- LVBP
 def _lvbp_k(liga="LVBP"):
-    """Dispersión de las carreras por equipo (binomial negativa) medida en los juegos de la temporada."""
-    if liga in beisbol.CARIBE:
-        return 3.3      # medido en 9.500 juegos (caribe.py)
-    try:
-        c = json.load(open(os.path.join(DATOS, "cache", "lvbp_cajas.json"), encoding="utf-8"))
-        r = np.array([x["carreras"] for v in c.values() for x in v["eq"].values() if x.get("carreras") is not None], float)
-        m, v = r.mean(), r.var()
-        return float(m ** 2 / (v - m)) if v > m and len(r) >= 60 else 6.0
-    except (OSError, ValueError, KeyError):
-        return 6.0
+    """Dispersión de las carreras por equipo (binomial negativa): medida en 9.500 juegos de las tres ligas (caribe.py)."""
+    return 3.3
 
 
 def _negbin(mu, k, n, rng):
@@ -569,16 +561,13 @@ def _hora_lvbp(hr, n):
 
 
 # 21-dic (Andrés): «nada con picheo promedio, sino con lanzadores publicados y alineación oficial». El motor ya corre con ellos
-# en el repo privado (lvbp_senal.json); aquí se usan ESOS números. Sin abridores la tarjeta queda marcada como provisional.
+# (caribe.py); aquí se usan ESOS números. Sin abridores la tarjeta queda marcada como provisional.
 def _senales_lvbp():
-    """Las corridas con abridores: la LVBP (repo privado) y LIDOM y LMP (caribe.py), con los mismos campos."""
-    out = []
-    for n in ("lvbp_senal.json", "caribe_senal.json"):
-        try:
-            out += (json.load(open(os.path.join(DATOS, n), encoding="utf-8")).get("juegos") or {}).values()
-        except (OSError, ValueError):
-            pass
-    return out
+    """Las corridas con abridores de las tres ligas (caribe.py)."""
+    try:
+        return list((json.load(open(os.path.join(DATOS, "caribe_senal.json"), encoding="utf-8")).get("juegos") or {}).values())
+    except (OSError, ValueError):
+        return []
 
 
 def _senal_de(senales, L, V_, inicio, pk=None):
@@ -731,46 +720,11 @@ def _lvbp_sin_motor(sal, horas, fechas, an, senales, k, ahora, liga="LVBP"):
     return out
 
 
-def lvbp(hoy, ahora=None):
-    try:
-        vit = json.load(open(os.path.join(DATOS, "vitrina.json"), encoding="utf-8"))
-        t = vit["tablas"]["previa"]
-        rows = [dict(zip(t["cols"], r)) for r in t["data"]]
-        an = json.load(open(os.path.join(DATOS, "analisis.json"), encoding="utf-8")).get("lvbp") or {}
-    except (OSError, KeyError, ValueError):
-        return []
-    fechas = {(hoy + timedelta(days=k)).isoformat() for k in (0, 1)}
-    k = _lvbp_k()
-    horas = _horas_lvbp()
-    senales = _senales_lvbp()
-    sal, van = [], {}
-    for r in rows:
-        if r["deporte"] == "LVBP":
-            q = (r["local"], r["visitante"], r["fecha"])
-            van[q] = van.get(q, -1) + 1    # el doble juego trae dos filas iguales: la primera es el primero
-        if r["deporte"] != "LVBP" or r["fecha"] not in fechas or r.get("marcador") or r.get("p_local") is None or not r.get("total_pred"):
-            continue
-        L, V_ = r["local"], r["visitante"]
-        hr = horas.get((L, V_, r["fecha"])) or []
-        p_obj, tot = float(r["p_local"]), float(r["total_pred"])
-        datos = _datos_lvbp(an, L, V_)
-        # hora real de statsapi; si no la tiene, 7 pm sin hora exacta
-        p = {"local": L, "visita": V_, **(_hora_lvbp(hr, van[q]) or {"inicio": r["fecha"] + "T19:00-04:00", "sin_hora": True})}
-        g = _tarjeta_lvbp(L, V_, p, p_obj, tot, float(r["linea_total"]) if r.get("linea_total") else None, datos,
-                          _senal_de(senales, L, V_, p["inicio"], p.get("mlb")), k)
-        sal.append(g)
-    try:
-        sal += _lvbp_sin_motor(sal, horas, fechas, an, senales, k, ahora or datetime.now(timezone.utc))
-    except Exception as e:  # noqa: BLE001
-        AVISOS.append(f"LVBP sin motor: {type(e).__name__} {e}")
-    return sal
-
-
 CCS_ = timezone(timedelta(hours=-4))
 
 
 def caribe(liga, hoy, ahora=None):
-    """LIDOM y LMP (1-ene): la previa de caribe.py; lo que todavía no corrió entra igual con su localía."""
+    """LVBP, LIDOM y LMP: la previa de caribe.py; lo que todavía no corrió entra igual con su localía."""
     an, previa = {}, {}
     try:
         an = json.load(open(os.path.join(DATOS, "analisis.json"), encoding="utf-8")).get(liga.lower()) or {}
@@ -2401,7 +2355,7 @@ def correr():
     sel["Fútbol"] += supercopas(dias, ahora)
     juegos, fallo = [], set()
     for nombre, fn in (("NFL", lambda: nfl(sel["NFL"], hoy, ahora)), ("NBA", lambda: nba(hoy, ahora)),
-                       ("Fútbol", lambda: futbol(sel["Fútbol"], hoy)), ("LVBP", lambda: lvbp(hoy)), ("LIDOM", lambda: caribe("LIDOM", hoy, ahora)), ("LMP", lambda: caribe("LMP", hoy, ahora)), ("NCAAB", lambda: ncaab(hoy)),
+                       ("Fútbol", lambda: futbol(sel["Fútbol"], hoy)), *((d, lambda d=d: caribe(d, hoy, ahora)) for d in beisbol.DEPS), ("NCAAB", lambda: ncaab(hoy)),
                        ("NCAAF", lambda: ncaaf(hoy)), ("NHL", lambda: nhl(hoy))):
         try:
             juegos += fn()

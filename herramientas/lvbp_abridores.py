@@ -1,4 +1,4 @@
-"""Béisbol de invierno (LVBP y, desde el 1-ene, LIDOM y LMP): anota a qué hora aparece cada abridor y qué cuota tenía TriunfoBet en ese momento (solo registro, sin picks).
+"""Béisbol de invierno (LVBP y, desde el 1-ene, LIDOM y LMP): anota a qué hora aparece cada abridor y qué cuota tenía TriunfoBet en ese momento y corre el motor con ellos (caribe.py).
 
 19-dic (Andrés): «las casas tal vez muevan las cuotas cuando saben el lanzador y nos podemos adelantar». Para medirlo:
 - statsapi (la misma fuente de lvbp.com) no publica el abridor probable de la LVBP; aparece en el box cuando sale la
@@ -141,99 +141,6 @@ def abridores(pk):
     return out, f["gameData"]["status"]["detailedState"]
 
 
-SENAL = os.path.join(DATOS, "lvbp_senal.json")
-PRIV = "AndresJCC33/centro-mando-motores"
-
-
-def pedir_senal(fecha):
-    """Dispara en el repo privado el motor LVBP con los abridores (necesita el secreto MOTORES_TOKEN)."""
-    tok = (os.environ.get("MOTORES_TOKEN") or "").strip()
-    if not tok:
-        print("Falta el secreto MOTORES_TOKEN: no se puede pedir la señal del motor")
-        return False
-    req = urllib.request.Request(f"https://api.github.com/repos/{PRIV}/actions/workflows/lvbp_senal.yml/dispatches",
-                                 data=json.dumps({"ref": "main", "inputs": {"fecha": fecha, "seco": "false"}}).encode(),
-                                 headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return 200 <= r.status < 300
-    except Exception as e:  # noqa: BLE001
-        print("pedir señal:", e)
-        return False
-
-
-def traer_senal():
-    """Lee CENTRO_MANDO/config/lvbp_senal.json de Drive y lo suma a datos/lvbp_senal.json (por juego). True si cambió."""
-    import urllib.parse
-    cid, sec, rt = (os.environ.get(k) for k in ("GDRIVE_CLIENT_ID", "GDRIVE_CLIENT_SECRET", "GDRIVE_REFRESH_TOKEN"))
-    if not (cid and sec and rt):
-        return False
-    try:
-        tok = json.loads(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=urllib.parse.urlencode(
-            {"client_id": cid, "client_secret": sec, "refresh_token": rt, "grant_type": "refresh_token"}).encode()), timeout=20).read())["access_token"]
-        h = {"Authorization": f"Bearer {tok}"}
-        q = urllib.parse.urlencode({"q": "name = 'lvbp_senal.json' and trashed = false", "fields": "files(id)", "orderBy": "modifiedTime desc"})
-        fs = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/drive/v3/files?{q}", headers=h), timeout=20).read())["files"]
-        if not fs:
-            return False
-        nuevo = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/drive/v3/files/{fs[0]['id']}?alt=media", headers=h), timeout=20).read())
-    except Exception as e:  # noqa: BLE001
-        print("traer señal:", e)
-        return False
-    try:
-        actual = json.load(open(SENAL, encoding="utf-8"))
-    except (OSError, ValueError):
-        actual = {"juegos": {}}
-    antes = json.dumps(actual, sort_keys=True)
-    for j in nuevo.get("juegos", []):
-        actual["juegos"][str(j["game_pk"])] = dict(j, generado=nuevo.get("generado"))
-    corte = (datetime.now(CCS) - timedelta(days=60)).isoformat()
-    actual["juegos"] = {k: v for k, v in actual["juegos"].items() if v.get("inicio", "") >= corte[:10]}
-    if json.dumps(actual, sort_keys=True) == antes:
-        return False
-    with open(SENAL, "w", encoding="utf-8") as f:
-        json.dump(actual, f, ensure_ascii=False, indent=1)
-    print("Señal del motor LVBP actualizada:", len(nuevo.get("juegos", [])), "juegos")
-    return True
-
-
-def falta_senal(r, senal, t):
-    """26-dic (Andrés: que no se pierdan picks): están los dos abridores, hay cuota, falta más de 10 min para el juego y el motor no ha
-    contestado. «pedir» = pedirlo otra vez (a los 20 min, dos veces como mucho); «avisar» = ya se pidió y sigue sin salir (lo recoge el revisor)."""
-    if r.get("liga") in beisbol.CARIBE or not (r.get("sp_local") and r.get("sp_visita") and r.get("visto") and r.get("tb_ultima")) or r.get("sin_motor"):
-        return None
-    if datetime.fromisoformat(r["inicio"].replace("Z", "+00:00")) - t < timedelta(minutes=10):
-        return None
-    if ((senal or {}).get("generado") or "")[:16] >= r["visto"][:16]:
-        return None
-    ult = datetime.fromisoformat((r.get("repedido") or [r["visto"]])[-1]).replace(tzinfo=CCS)
-    if t - ult < timedelta(minutes=20):
-        return None
-    return "pedir" if len(r.get("repedido") or []) < 2 else "avisar"
-
-
-def revisar_senal(reg):
-    """Vuelve a pedir la señal que no llegó y, si tampoco sale, la deja marcada. Devuelve cuántos cambió."""
-    try:
-        S = json.load(open(SENAL, encoding="utf-8")).get("juegos") or {}
-    except (OSError, ValueError):
-        S = {}
-    n, fechas, t = 0, set(), datetime.now(CCS)
-    for pk, r in reg.items():
-        q = falta_senal(r, S.get(pk), t)
-        if q == "pedir":
-            r.setdefault("repedido", []).append(ahora())
-            fechas.add(r["fecha"])
-            n += 1
-        elif q == "avisar":
-            r["sin_motor"] = True   # 27-dic (Andrés: «si algo falla tienes que arreglarlo eres tú»): no se le avisa; lo ve el revisor y lo corrige Claude
-            print("Señal perdida:", pk, r["visita"], "@", r["local"])
-            n += 1
-    for f_ in sorted(fechas):
-        print("Señal que no llegó, se pide otra vez", f_, ":", pedir_senal(f_))
-    return n
-
-
 DESCANSO = 3   # con 3 o menos de sus 9 titulares habituales se avisa (a fin de temporada rotan importados y refuerzos)
 
 
@@ -257,7 +164,7 @@ def avisar_descanso(r, al):
     if tb.get("ml"):
         ml = tb["ml"]
         lineas.append(f"TriunfoBet ahora: {r['local']} {ml[0]} · {r['visita']} {ml[-1]}")
-    lineas.append("Puede ser descanso o refuerzos recién llegados. El motor casi no cambia por la alineación: revisa si la cuota ya lo tomó en cuenta.")
+    lineas.append("Puede ser descanso o refuerzos recién llegados. El motor corre otra vez con esta alineación: revisa si la cuota ya la tomó en cuenta.")
     ok = avisar.enviar(f"{r.get('liga') or 'LVBP'}: alineación de descanso · {r['local']} 🏠 vs {r['visita']}", "\n".join(lineas), prioridad=3,
                        tags=["warning"])
     r["alineacion"]["avisado"] = bool(ok)
@@ -271,9 +178,8 @@ def main():
         reg = {}
     hoy = datetime.now(CCS).date()
     cambios = 0
-    pedir = set()
     for liga, fecha in ((d, f) for d in beisbol.DEPS for f in (hoy - timedelta(days=1), hoy)):
-        lid, pido = beisbol.LIGAS[liga]["id"], pedir if liga == "LVBP" else set()     # LIDOM y LMP no se piden: su motor corre aquí mismo
+        lid = beisbol.LIGAS[liga]["id"]
         try:
             cal = get(f"{API}/v1/schedule?sportId=17&leagueId={lid}&date={fecha}&hydrate=lineups")
         except Exception as e:  # noqa: BLE001
@@ -320,13 +226,10 @@ def main():
                     if al["local"] and al["visita"]:
                         r["alineacion"].update(al, cambio=ahora())
                         print(f"{visita} @ {local}: cambió la alineación")
-                        pido.add(str(fecha))
                         cambios += 1
                 if "alineacion" not in r:
                     al = {"local": resumen_lineup(g, "home", liga), "visita": resumen_lineup(g, "away", liga)}
                     if al["local"] and al["visita"]:
-                        if r.get("sp_local") and r.get("sp_visita"):   # el motor ya había corrido sin la alineación oficial
-                            pido.add(str(fecha))
                         r["alineacion"] = dict(al, visto=ahora(), tb_al_ver=tb)
                         cambios += 1
                         avisar_descanso(r, al)
@@ -341,30 +244,20 @@ def main():
                     if ya and sp["home"] and sp["away"] and (sp["home"], sp["away"]) != (r["sp_local"], r["sp_visita"]):
                         print(f"{visita} @ {local}: cambió el abridor ({r['sp_visita']} vs {r['sp_local']} -> {sp['away']} vs {sp['home']})")
                         r.update(sp_local=sp["home"], sp_visita=sp["away"], sp_id=[sp["home_id"], sp["away_id"]], cambio_sp=ahora())
-                        pido.add(str(fecha))
+                        cambios += 1
+                    elif ya and sp["home"] and sp["away"] and not r.get("sp_id"):   # registro de antes del 1-ene: nombres sin número
+                        r["sp_id"] = [sp["home_id"], sp["away_id"]]
                         cambios += 1
                     elif not ya and sp["home"] and sp["away"]:
                         r.update(sp_local=sp["home"], sp_visita=sp["away"], sp_id=[sp["home_id"], sp["away_id"]], visto=ahora(), estado=est, tb_al_ver=tb)
-                        pido.add(str(fecha))
                         print(f"{visita} @ {local}: {sp['away']} vs {sp['home']} (visto {r['visto']}, {est})")
                         cambios += 1
                 reg[pk] = r
-    # 19-dic (Andrés): con los dos abridores, el motor LVBP corre con ellos (repo privado) y deja su señal en prueba
-    if pedir and cambios:
-        with open(ARCHIVO, "w", encoding="utf-8") as f:   # primero se guarda el abridor (el motor lo lee de aquí)
-            json.dump(reg, f, ensure_ascii=False, indent=1)
-    for f_ in sorted(pedir):
-        print("Pedir señal del motor LVBP", f_, ":", pedir_senal(f_))
-    traer_senal()
-    try:   # 1-ene: el motor de LIDOM y LMP (caribe.py) corre en cada vuelta: unos segundos, sin librerías ni repo privado
+    try:   # 1-ene: el motor de las tres ligas (caribe.py) corre en cada vuelta: unos segundos, sin librerías ni repo privado
         import caribe
         caribe.correr(reg, hoy)
     except Exception as e:  # noqa: BLE001
-        print("motor LIDOM y LMP:", type(e).__name__, e)
-    try:
-        cambios += revisar_senal(reg)
-    except Exception as e:  # noqa: BLE001
-        print("revisar señal:", type(e).__name__, e)
+        print("motor de béisbol:", type(e).__name__, e)
     # se guardan los últimos 120 días
     corte = str(hoy - timedelta(days=800))
     reg = {k: v for k, v in reg.items() if v.get("fecha", "") >= corte}
@@ -376,8 +269,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--pedir"]:   # prueba del token: pide la señal del motor para esa fecha
-        ok = pedir_senal(sys.argv[2])
-        print("Señal pedida al repo privado:", ok)
-        sys.exit(0 if ok else 1)
     sys.exit(main())

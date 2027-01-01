@@ -1,4 +1,4 @@
-"""LIDOM y LMP (1-ene-2027): el motor de caribe.py, los nombres que se repiten entre ligas, las series y su lugar en la página."""
+"""LVBP, LIDOM y LMP (1-ene-2027): el motor de caribe.py, los nombres que se repiten entre ligas, las series y su lugar en la página."""
 import gzip
 import json
 import os
@@ -69,7 +69,7 @@ class Motor(unittest.TestCase):
     def test_senal(self):
         tb = {"ml": [2.3, None, 1.6], "tot": [{"linea": 9.5, "o": 1.87, "u": 1.87}]}
         o = {"p": .55, "ml": 5., "mv": 4.5}
-        for liga in B.CARIBE:
+        for liga in K.LIGAS.values():
             ms, pf = K.mercados(liga, o, tb, 3.3)
             f = {(m["mercado"], m["lado"]): m for m in ms}
             self.assertTrue(f["moneyline", "local"]["p_mercado"] < pf < .55)
@@ -96,13 +96,42 @@ class Motor(unittest.TestCase):
             self.assertFalse(K.correr(r, date(2027, 1, 2), api))      # nada nuevo: no se vuelve a publicar
 
 
+    def test_las_tres_ligas_y_ninguna_arrastra_a_otra(self):
+        self.assertEqual({v: k for k, v in K.LIGAS.items()}, {d: x["id"] for d, x in B.LIGAS.items()})
+        eq = lambda i, n: {"team": {"id": i, "name": n}}  # noqa: E731
+        g = lambda pk, a, b, **x: {"gamePk": pk, "gameDate": "2027-01-02T23:00:00Z", "officialDate": "2027-01-02", "status": {"abstractGameState": "Preview"}, "venue": {"id": 1}, "teams": {"home": a, "away": b}, **x}  # noqa: E731
+        J = {135: [g(1, eq(695, "Leones del Caracas"), eq(696, "Tiburones de La Guaira")), g(2, eq(692, "Cardenales de Lara"), eq(699, "Tigres de Aragua"))],
+             131: [g(3, eq(669, "Estrellas Orientales"), eq(672, "Leones del Escogido"))]}
+        mala, rotas = [], []
+
+        def api(u):
+            if "schedule" not in u:
+                return {"stats": []}
+            lg = int(re.search(r"leagueId=(\d+)", u)[1])
+            if lg in mala:
+                raise OSError("no contesta")
+            return {"dates": [{"date": "2027-01-02", "games": [dict(x, venue=None, scheduledInnings="x") if x["gamePk"] in rotas else x for x in J.get(lg, [])]}] if "startDate=2027-01-02&endDate=2027-01-04" in u else []}
+        r = {"1": {"sp_id": [5, 6], "sp_local": "A", "sp_visita": "B", "tb_ultima": {"t": "x", "ml": [1.8, None, 1.9], "tot": [{"linea": 10.5, "o": 1.87, "u": 1.83}]}}}
+        with tempfile.TemporaryDirectory() as d, mock.patch.multiple(K, CAJAS=os.path.join(d, "c", "x.json"), PREVIA=os.path.join(d, "p.json"), SENAL=os.path.join(d, "s.json")):
+            leer = lambda: set(json.load(open(K.PREVIA))["juegos"])  # noqa: E731
+            K.correr(r, date(2027, 1, 2), api)
+            s = json.load(open(K.SENAL))["juegos"]["1"]
+            self.assertEqual((leer(), s["liga"], len(s["mercados"]), all(m["ev_mezcla"] is not None for m in s["mercados"])), ({"1", "2", "3"}, "LVBP", 4, True))
+            rotas.append(2)                                        # un juego con datos raros: los demás siguen
+            K.correr(r, date(2027, 1, 2), api)
+            self.assertEqual(leer(), {"1", "3"})
+            rotas.clear(); K.correr(r, date(2027, 1, 2), api); mala.append(131)      # noqa: E702  una liga que no contesta conserva su previa
+            K.correr(r, date(2027, 1, 2), api)
+            self.assertEqual(leer(), {"1", "2", "3"})
+
+
 class Nombres(unittest.TestCase):
     def test_el_apodo_no_basta(self):
         xs = list(B.SEDE)
         self.assertEqual([(a, b) for a in xs for b in xs if a < b and B.mismo(a, b)], [])
         self.assertTrue(B.mismo("Águilas Cibaeñas", "Aguilas Cibaenas") and B.nombre("Caneros de los Mochis") == "Cañeros de Los Mochis" and B.nombre("Aguilas del Zulia") == "Aguilas del Zulia")
         self.assertEqual({B.liga_de(n) for n in xs}, set(B.DEPS))
-        self.assertEqual({n for n in xs if B.liga_de(n) in B.CARIBE}, set(B.ESCUDOS))
+        self.assertEqual({n for n in xs if B.liga_de(n) != "LVBP"}, set(B.ESCUDOS))
         self.assertEqual(set(B.ESCUDOS), set(B.COLORES))
 
     def test_triunfobet_no_cruza_ligas(self):

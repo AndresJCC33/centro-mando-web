@@ -10,7 +10,6 @@ LIGAS = {"LVBP": {"id": 135, "pais": "Venezuela", "nombre": "Liga Venezolana de 
          "LMP": {"id": 132, "pais": "México", "nombre": "Liga Mexicana del Pacífico", "kalshi": "KXLMPGAME", "tz": "America/Hermosillo"}}
 DEPS = tuple(LIGAS)
 DE_ID = {v["id"]: k for k, v in LIGAS.items()}
-CARIBE = ("LIDOM", "LMP")      # las que corre caribe.py
 # statsapi id del equipo → ciudad sede (todos los estadios son abiertos)
 SEDE = {"Tigres de Aragua": ("Maracay", "Venezuela"), "Tiburones de La Guaira": ("La Guaira", "Venezuela"), "Leones del Caracas": ("Caracas", "Venezuela"),
         "Navegantes del Magallanes": ("Valencia", "Venezuela"), "Cardenales de Lara": ("Barquisimeto", "Venezuela"), "Aguilas del Zulia": ("Maracaibo", "Venezuela"),
