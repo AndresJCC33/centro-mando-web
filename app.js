@@ -2732,7 +2732,7 @@
       const u = k && LG && LG.ligas ? LG.ligas[k] : null;
       if (!u || !ic || b.querySelector('.dep-logo')) return;
       const i = escudoImg(u, 'dep-logo');
-      i.hidden = true;
+      i.hidden = true; i.loading = 'eager';   // escondida y «perezosa», algunos navegadores no la cargan nunca
       i.addEventListener('load', () => { i.hidden = false; ic.hidden = true; });
       i.addEventListener('error', () => i.remove());
       ic.before(i);
