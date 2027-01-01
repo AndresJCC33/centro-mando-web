@@ -47,17 +47,18 @@
     R.nota = `Fuente: ESPN${F && R.filas.length ? '. Solo publica los últimos que jugó' : ''}`;
     return R;
   };
-  const CLUB = { 692: 'Águilas', 693: 'Cardenales', 694: 'Caribes', 695: 'Leones', 696: 'Navegantes', 697: 'Tigres', 698: 'Tiburones', 699: 'Bravos' };
-  const fichaLVBP = (j, pos) => {
+  const CLUB = { 692: 'Águilas', 693: 'Cardenales', 694: 'Caribes', 695: 'Leones', 696: 'Navegantes', 697: 'Tigres', 698: 'Tiburones', 699: 'Bravos', 667: 'Águilas', 673: 'Águilas', 675: 'Cañeros' };   // las demás: la primera palabra, que en su liga no se repite
+  const LIGA_BEI = { lvbp: 135, lidom: 131, lmp: 132 };
+  const fichaLVBP = (j, pos, ruta) => {
     const p = ((j || {}).people || [])[0]; if (!p) return null;
     const G = { hitting: { s: [], l: [] }, pitching: { s: [], l: [] } };
-    // solo la LVBP: la fuente mezcla las demás ligas del Caribe
-    for (const x of p.stats || []) { const g = G[(x.group || {}).displayName]; if (g) g[x.type.displayName === 'season' ? 's' : 'l'].push(...(x.splits || []).filter((z) => (z.league || {}).id === 135)); }
+    // solo su liga: la fuente mezcla todas las del Caribe
+    for (const x of p.stats || []) { const g = G[(x.group || {}).displayName]; if (g) g[x.type.displayName === 'season' ? 's' : 'l'].push(...(x.splits || []).filter((z) => (z.league || {}).id === LIGA_BEI[ruta])); }
     const lanza = ((p.primaryPosition || {}).abbreviation === 'P' || /^(P|Abridor)$/.test(pos || '')) && G.pitching.l.length > 0 || !G.hitting.l.length, g = lanza ? G.pitching : G.hitting, D = FICHAS[lanza ? 'lvbp-P' : 'lvbp-B'];
     const val = (s, k) => (k === '_gp' ? `${s.wins}–${s.losses}` : k === '_ha' ? `${s.hits}–${s.atBats}` : s[k] == null || /^-?[.-]+-+$/.test(s[k]) ? null : String(s[k]));
     const fase = (t) => { const xs = g.s.filter((z) => z.gameType === t); return xs.find((z) => !z.team || z.numTeams) || xs[0]; };   // con varios equipos viene uno con la suma
-    const r = fase('R'), R = { anio: '', chicos: r ? D[0].map(([k, t]) => [t, val(r.stat, k)]).filter((x) => x[1] != null) : [], otras: [], cols: D[1], filas: [], nota: 'Fuente: MLB, datos oficiales de la LVBP', pos: (p.primaryPosition || {}).abbreviation, num: p.primaryNumber };
-    for (const [t, n] of [['L', 'Round Robin'], ['D', 'Comodín'], ['F', 'Comodín'], ['W', 'Final']]) { const z = fase(t); if (z) R.otras.push([n, lanza ? `${z.stat.inningsPitched} innings · ${z.stat.era} EFE · ${z.stat.strikeOuts} K` : `${z.stat.avg} · ${z.stat.homeRuns} HR · ${z.stat.rbi} CI en ${z.stat.gamesPlayed} JJ`]); }
+    const r = fase('R'), R = { anio: '', chicos: r ? D[0].map(([k, t]) => [t, val(r.stat, k)]).filter((x) => x[1] != null) : [], otras: [], cols: D[1], filas: [], nota: `Fuente: MLB, datos oficiales de la ${ruta.toUpperCase()}`, pos: (p.primaryPosition || {}).abbreviation, num: p.primaryNumber };
+    for (const [t, n] of ruta === 'lmp' ? [['W', 'Final'], ['L', 'Semifinal'], ['D', 'Primera ronda'], ['F', 'Primera ronda']] : [['L', 'Round Robin'], ['D', 'Comodín'], ['F', 'Comodín'], ['W', 'Final']]) { const z = fase(t); if (z) R.otras.push([n, lanza ? `${z.stat.inningsPitched} innings · ${z.stat.era} EFE · ${z.stat.strikeOuts} K` : `${z.stat.avg} · ${z.stat.homeRuns} HR · ${z.stat.rbi} CI en ${z.stat.gamesPlayed} JJ`]); }
     R.filas = g.l.map((z) => ({ rival: CLUB[(z.opponent || {}).id] || String((z.opponent || {}).name || '').split(' ')[0], largo: (z.opponent || {}).name || '', casa: !!z.isHome, t: Date.parse(z.date + 'T12:00:00-04:00') + ((z.game || {}).gameNumber || 1),
       res: `${z.isWin == null ? '' : z.isWin ? 'Ganó' : 'Perdió'}${lanza && z.stat.gamesStarted ? ' · abrió' : ''}`, v: D[1].map(([k]) => val(z.stat, k)) })).sort((a, b) => b.t - a.t).slice(0, 10);
     return R;
@@ -92,7 +93,7 @@
   };
   const trae = () => {
     caja.textContent = ''; caja.append(el('p', 'nt', 'Buscando sus números…')); const u = `${FICHA_ESPN}${ruta}/athletes/${id}/`;
-    (dep === 'lvbp' ? pide(`https://statsapi.mlb.com/api/v1/people/${id}?hydrate=stats(group=[hitting,pitching],type=[season,gameLog],season=${y8},sportId=17,gameType=[R,F,D,L,W])`).then((j) => fichaLVBP(j, pos))
+    (dep in LIGA_BEI ? pide(`https://statsapi.mlb.com/api/v1/people/${id}?hydrate=stats(group=[hitting,pitching],type=[season,gameLog],season=${y8},sportId=17,gameType=[R,F,D,L,W])`).then((j) => fichaLVBP(j, pos, dep))
       : Promise.all([pide(u + 'overview').catch((e) => { if (e.message === '404') return null; throw e; }), dep === 'soccer' ? null : pide(u + 'gamelog').catch(() => null)]).then(([o, l]) => fichaEspn(ruta, o, l)))
       .then(pinta).catch(() => { caja.textContent = ''; const b = el('button', 'ub', 'Intentar de nuevo'); b.onclick = trae; caja.append(el('p', 'nt', 'La fuente no respondió.'), b); });
   };
