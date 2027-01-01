@@ -668,7 +668,11 @@ def _tarjeta_lvbp(L, V_, p, p_obj, tot, lt, datos, s, k, liga="LVBP"):
 # 28-dic (Andrés: «¿por qué no sale el comodín?»): los juegos de la LVBP entraban a la página solo si el motor los había corrido. Ahora un
 # juego sale en cuanto la liga lo publica, corra o no el motor; y lo que la liga anunció y todavía no puso en su calendario va aquí a mano
 # (deja de usarse solo cuando aparece el oficial).
-LVBP_ANUNCIADOS = [("Tiburones de La Guaira", "Navegantes del Magallanes", "2026-12-29T19:00-04:00")]
+_LE, _TI, _TG, _CA, _AG = "Leones del Caracas", "Tiburones de La Guaira", "Tigres de Aragua", "Cardenales de Lara", "Aguilas del Zulia"
+# 1-ene: primera semana del Round Robin (calendario de la liga del 31-dic, en El Nacional y El Informador); en statsapi todavía no estaba
+LVBP_ANUNCIADOS = [(l, v, f"2027-01-{d}:00-04:00" if ":" not in d else f"2027-01-{d}-04:00") for l, v, d in (
+    (_LE, _TI, "02T19"), (_CA, _TG, "02T19"), (_LE, _AG, "03T17"), (_TG, _TI, "03T19:30"), (_TG, _AG, "04T19"), (_CA, _TI, "04T19"), (_LE, _AG, "05T19"),
+    (_TG, _CA, "05T19"), (_LE, _CA, "06T19"), (_TI, _AG, "06T19"), (_TI, _TG, "07T18"), (_LE, _CA, "07T19"))]
 
 
 def _temporada_lvbp(L, V_, liga="LVBP"):
