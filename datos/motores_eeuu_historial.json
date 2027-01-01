@@ -367,11 +367,11 @@
 "partido": "Toronto Maple Leafs @ San Jose Sharks",
 "k_local": "SJS",
 "k_visita": "TOR",
-"p_motor": 0.483,
+"p_motor": 0.4753,
 "p_mercado": null,
 "p_final": 0.4326,
 "pts_local": 3.1,
-"pts_visita": 3.1,
+"pts_visita": 3.2,
 "marcador": null,
 "gano_local": null
 },
