@@ -103,6 +103,9 @@ class Estudio(unittest.TestCase):
         pin = lambda a, b: lambda k: [{"id": "e", "commence_time": ini, "home_team": "Skellefteå AIK", "away_team": "Örebro HK", "bookmakers": [{"markets": [{"key": "h2h", "outcomes": [{"name": "Skellefteå AIK", "price": a}, {"name": "Örebro HK", "price": b}]}]}]}] if k.endswith("hockey_league") else []
         with unittest.mock.patch.object(S, "SALIDA", os.path.join(d, "x.json")):
             E = S.correr(T0, pin(1.38, 3.1), tb); self.assertEqual([f["apuesta"] for f in E["filas"].values()], ["Skellefteå AIK"])
+            tres = lambda k: [dict(e, bookmakers=[{"markets": [{"key": "h2h", "outcomes": [{"name": "Skellefteå AIK", "price": 1.6}, {"name": "Draw", "price": 4.6}, {"name": "Örebro HK", "price": 4.9}]}]}]) for e in pin(1, 1)(k)]
+            with unittest.mock.patch.object(S, "SALIDA", os.path.join(d, "y.json")):
+                self.assertEqual([f["apuesta"] for f in S.correr(T0, tres, [dict(tb[0], ml3=[1.5, 5.3, 4.5])])["filas"].values()], ["Draw"])
             self.assertIsNone(S.correr(T0 + timedelta(hours=2), pin(1.38, 3.1), tb), "tres veces al día")
             f = list(S.correr(T0 + timedelta(hours=8), pin(1.33, 3.4), tb)["filas"].values())[0]; self.assertGreater(f["ultimo"]["ev_toma"], f["ev"]); self.assertEqual(f["cuota"], 1.5)
 

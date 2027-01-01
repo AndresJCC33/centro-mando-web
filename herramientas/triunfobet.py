@@ -80,6 +80,9 @@ def _mercados(ev, mk, od, dep):
             continue
         # EE. UU. y béisbol: solo el juego completo con prórroga (en hockey, «1x2» y «Total» son del tiempo regular)
         incl = "incl" in nom or dep == "Béisbol"
+        if dep == "Hockey" and tid == 1 and {1, 2, 3} <= set(por):
+            r["ml3"] = [por[1], por[2], por[3]]   # a 60 minutos, con empate (estudio_ligas.py)
+            continue
         if nom.startswith("ganador") and incl and {1, 3} <= set(por):
             r["ml"] = [por[1], None, por[3]]
         elif ("ndicap" in nom or "run line" in nom) and incl and {1714, 1715} <= set(por):

@@ -24,7 +24,7 @@ def evento(e, eventos, dep):
     """(evento de TriunfoBet, al revés) de un partido de The Odds API, por hora y los dos nombres."""
     ini, mejor = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")), (0, None, False)
     for x in eventos:
-        if x["dep"] != dep or not x.get("ml") or abs((datetime.fromisoformat(x["inicio"]) - ini).total_seconds()) > 3 * 3600:
+        if x["dep"] != dep or abs((datetime.fromisoformat(x["inicio"]) - ini).total_seconds()) > 3 * 3600:
             continue
         for inv, (a, b) in ((False, (x["local"], x["visita"])), (True, (x["visita"], x["local"]))):
             s = min(TB._simil(a, e["home_team"]), TB._simil(b, e["away_team"]))
@@ -47,19 +47,21 @@ def correr(ahora=None, pedir=None, eventos=None):
     if pedir is None:
         llave = P.clave_odds()
     for k, (liga, dep) in LIGAS.items():
-        try:   # solo ganador a dos vías (con prórroga), que es como lo da TriunfoBet
+        try:   # el hockey europeo viene a 60 minutos, con empate; el baloncesto, a dos vías
             xs = pedir(k) if pedir else P.api(f"/sports/{k}/odds", llave, bookmakers="pinnacle", markets="h2h", oddsFormat="decimal")[0]
         except Exception as z:  # noqa: BLE001
             print("estudio:", k, type(z).__name__)
             continue
         for e in xs:
             o = {y["name"]: y["price"] for b in e.get("bookmakers") or [] for m in b["markets"] if m["key"] == "h2h" for y in m["outcomes"]}
-            if set(o) != {e["home_team"], e["away_team"]} or datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= ahora:
+            tres = "Draw" in o
+            if set(o) - {"Draw"} != {e["home_team"], e["away_team"]} or datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= ahora:
                 continue
             pj = P.sin_margen({n: 1 / c for n, c in o.items()})
             x, inv = evento(e, eventos, dep)
-            for n, lado in ((e["home_team"], 0), (e["away_team"], 2)):
-                fid, c = f"{e['id']}|{n}", (x["ml"][2 - lado if inv else lado] if x else None)
+            q = (x or {}).get("ml3" if tres else "ml")
+            for n, lado in ((e["home_team"], 0), *([("Draw", 1)] if tres else []), (e["away_team"], 2)):
+                fid, c = f"{e['id']}|{n}", (q[2 - lado if inv else lado] if q else None)
                 f = E["filas"].get(fid)
                 if f:
                     f["ultimo"] = {"t": t, "p": round(pj[n], 4), "cuota": c, "ev_toma": round(pj[n] * f["cuota"] - 1, 4)}   # lo que vale al cierre la cuota que se habría tomado
