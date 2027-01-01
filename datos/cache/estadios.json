@@ -2464,5 +2464,23 @@ null
 -5.845,
 "Oviedo",
 "España"
+],
+"Wellington|New Zealand": [
+-41.287,
+174.776,
+"Wellington",
+"Nueva Zelanda"
+],
+"Sydney|Australia": [
+-33.868,
+151.207,
+"Sídney",
+"Australia"
+],
+"Melbourne|Australia": [
+-37.814,
+144.963,
+"Melbourne",
+"Australia"
 ]
 }
