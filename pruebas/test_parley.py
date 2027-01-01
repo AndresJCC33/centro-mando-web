@@ -45,6 +45,15 @@ class Parley(unittest.TestCase):
         js = [dict(BUENOS[0], bajas_graves={"l": ["X (G): fuera"], "v": []}), *BUENOS[1:]]   # baja importante: se cambia
         self.assertEqual([x["juego"] for x in uno(P.calcular(js, o, T0))["probable"]["juegos"]], ["NBA|B", "NBA|C"])
 
+    def test_baja_de_ultima_hora(self):
+        """1-ene (Andrés): «si Tatum no juega con Boston, ¿igual se actualiza?». También a minutos del juego."""
+        o = P.calcular(BUENOS, {}, T0); t = T0 + timedelta(hours=4, minutes=50)
+        js = [dict(g, tb=dict(g["tb"], act=t.isoformat())) for g in BUENOS]
+        js[0]["bajas_graves"] = {"l": ["Jayson Tatum (clave): fuera"], "v": []}
+        k = uno(P.calcular(js, o, t))["probable"]
+        self.assertEqual([x["juego"] for x in k["juegos"]], ["NBA|B", "NBA|C"]); self.assertEqual(k["cambio"], "Local A: Jayson Tatum no está")
+        self.assertEqual(uno(P.calcular(js, {"dias": {"2027-01-01": {"Todos": [k]}}}, t))["probable"]["cambio"], k["cambio"])
+
     def test_sin_triunfobet_se_queda(self):
         o = P.calcular(BUENOS, {}, T0)
         self.assertEqual(uno(P.calcular([], o, T0 + timedelta(hours=1))), uno(o))

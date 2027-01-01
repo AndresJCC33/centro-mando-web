@@ -5207,7 +5207,7 @@
     };
     const ms = emp ? k.juegos.map(marca) : [], est = !emp ? '' : ms.includes('P') ? 'Perdido' : ms.every((m) => m === 'G' || m === 'N') ? 'Ganado' : 'En juego';
     const iz = el('span', 'par-t', TIPO_PAR[k.tipo]), de = el('span', 'rd-c'); if (est) iz.append(el('small', est === 'Ganado' ? 'pos' : est === 'Perdido' ? 'neg' : '', est));
-    de.append(el('b', '', amTB(k.cuota)), el('small', '', k.cuota.toFixed(2))); cab.append(iz, de); t.append(cab);
+    de.append(el('b', '', amTB(k.cuota)), el('small', '', k.cuota.toFixed(2))); cab.append(iz, de); t.append(cab); if (k.cambio) t.append(el('p', 'par-cam', `Cambió. ${k.cambio}.`));
     k.juegos.forEach((x, i) => {
       const b = el('button', 'rd-f'), z = el('span', 'rd-i'), a = el('b', 'rd-t'), j = el('span', 'rd-j'), m = ms[i], v = VIVO[x.juego]; b.type = 'button';
       a.append(conSello(x, selDK(x.apuesta), x.meta.lado)); j.append(`${nomCorto(x, x.local)} `, casita(), ` – ${nomCorto(x, x.visita)}, ${v && v.estado !== 'pre' && m ? `${v.l}-${v.v}${v.fin ? '' : ` ${v.corto}`}` : x.marcador || horaAli(x.inicio)}`);

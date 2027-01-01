@@ -147,6 +147,16 @@ def _ticket(tipo, xs, t, desde=None):
             "juegos": [{k: v for k, v in x.items() if k[0] != "_"} for x in sorted(xs, key=lambda x: (x["inicio"], x["juego"]))]}
 
 
+def _baja(tk, frenos):
+    """Por qué salió el ticket anterior, si fue por una baja: «Boston Celtics: no juega Jayson Tatum»."""
+    for x in tk["juegos"]:
+        for k, eq in (("l", "local"), ("v", "visita")):
+            b = (frenos.get(x["juego"]) or {}).get(k) if k in x["meta"]["lado"] and x["meta"]["lado"] != "lv" else None
+            if b:
+                return f"{x[eq]}: {b[0].split(' (')[0]} no está"
+    return None
+
+
 def _vigente(tk, por_id, ahora):
     """El ticket que ya se mostró, con las cuotas de ahora; None si algún juego dejó de cumplir."""
     xs = []
@@ -167,6 +177,7 @@ def calcular(juegos, previo, ahora, res=None):
     hoy = ahora.astimezone(CARACAS).date()
     ops = [o for g in juegos for o in opciones(g, ahora)]
     hay_cuotas = bool(ops)
+    frenos = {g["id"]: g.get("bajas_graves") or {} for g in juegos}
     empezados = [k for k in (previo.get("empezados") or []) if k["dia"] >= str(hoy - timedelta(days=1))]
     ya = {(k["dia"], k["tipo"], k["desde"]) for k in empezados}
     dias = {}
@@ -193,14 +204,15 @@ def calcular(juegos, previo, ahora, res=None):
                     lista.append(v)
                     usados |= {x["juego"] for x in v["juegos"]}
                     continue
-                sigue = _vigente(v, por_id, ahora) if v else None
+                baja = _baja(v, frenos) if v else None      # manda sobre todo, aunque falten minutos para el juego
+                sigue = _vigente(v, por_id, ahora) if v and not baja else None
                 mejor = armar(nuevos, tipo, usados)
                 if sigue and mejor and mejor[0] > sigue[0] + MEJOR_POR and min(_ini(x["inicio"]) for x in v["juegos"]) - ahora > timedelta(minutes=MARGEN_CAMBIO):
                     sigue = None
                 if sigue:
-                    lista.append(_ticket(tipo, sigue[1], t, v["desde"]))
+                    lista.append({**_ticket(tipo, sigue[1], t, v["desde"]), **({"cambio": v["cambio"]} if v.get("cambio") else {})})
                 elif mejor:
-                    lista.append(_ticket(tipo, mejor[1], t))
+                    lista.append({**_ticket(tipo, mejor[1], t), **({"cambio": baja} if baja else {})})
                 if sigue or mejor:
                     usados |= {x["juego"] for x in lista[-1]["juegos"]}
             if lista:
