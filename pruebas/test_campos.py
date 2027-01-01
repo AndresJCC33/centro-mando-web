@@ -61,9 +61,10 @@ class Campos(unittest.TestCase):
         self.assertEqual(js(f"{json.dumps(list(casos))}.map((t)=>jugadaBas({{type:{{text:t}},shootingPlay:/Shot/.test(t)&&!/Block/.test(t)}}))"), list(casos.values()))
 
     def test_dibujos(self):
-        # los ocho parques de la liga, con sus medidas, y uno desconocido sin inventar nombre
+        # los ocho parques de la LVBP, los quince de LIDOM y LMP, y uno desconocido sin inventar nombre ni medidas
         ps = js("Object.keys(PARQUES).concat('Otro').map((pq)=>dibujoEstadio({bas:['Piña','','De Los Santos'],c:'#24549c',pq,logo:'x.png'}))")
-        self.assertEqual(len(ps), 9)
+        self.assertEqual(len(ps), 24)
+        self.assertNotIn(">400<", ps[-1]); self.assertIn(">411<", ps[8])
         for p in ps:
             self.assertNotRegex(p, r"NaN|undefined|null")
             self.assertEqual((p.count('class="quien"'), p.count("<svg"), p.count("</svg>")), (2, 1, 1))

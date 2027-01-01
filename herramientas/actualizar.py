@@ -2,7 +2,7 @@
   datos/vitrina.json     copia de CENTRO_MANDO/datos/vitrina.json en Drive (lo escribe el hub)
   datos/futbol_dia.json  análisis del día del motor de fútbol (UCL_ENGINE/salidas/ucl_AAAA-MM-DD.csv)
   datos/posiciones.json  tablas de posiciones con últimos 5, racha y promedios, calculadas de fuentes públicas:
-                         NBA (cdn.nba.com), LVBP (statsapi.mlb.com) y ligas de fútbol (football-data.co.uk)
+                         NBA (cdn.nba.com), LVBP, LIDOM y LMP (statsapi.mlb.com) y ligas de fútbol (football-data.co.uk)
 Cada fuente es independiente: si una falla, se conserva lo que ya había de esa liga y se avisa.
 """
 import re
@@ -14,6 +14,9 @@ import sys
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beisbol  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
@@ -169,10 +172,10 @@ def nba():
              "unidad": "puntos", "equipos": tabla(juegos)}]
 
 
-def lvbp():
+def beisbol_invierno(liga):
     hoy = datetime.now(CARACAS).date()
     ini = hoy.replace(month=10, day=1) if hoy.month >= 9 else hoy.replace(year=hoy.year - 1, month=10, day=1)
-    url = ("https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=R,F,D,L,W"   # 25-dic: también comodín, Round Robin y final
+    url = (f"https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId={beisbol.LIGAS[liga]['id']}&gameType=R,F,D,L,W"   # 25-dic: también comodín, Round Robin y final
            f"&startDate={ini}&endDate={hoy}")
     js = json.loads(bajar(url))
     juegos = []
@@ -183,10 +186,10 @@ def lvbp():
             h, a = g["teams"]["home"], g["teams"]["away"]
             if h.get("score") is None or a.get("score") is None:
                 continue
-            juegos.append((g["gameDate"], h["team"]["name"], a["team"]["name"], int(h["score"]), int(a["score"])))
+            juegos.append((g["gameDate"], beisbol.nombre(h["team"]["name"]), beisbol.nombre(a["team"]["name"]), int(h["score"]), int(a["score"])))
     if not juegos:
-        raise RuntimeError("calendario LVBP sin juegos terminados")
-    return [{"liga": "LVBP", "deporte": "LVBP", "temporada": f"{ini.year}-{str(ini.year + 1)[2:]}", "empates": False,
+        raise RuntimeError(f"calendario {liga} sin juegos terminados")
+    return [{"liga": liga, "deporte": liga, "temporada": f"{ini.year}-{str(ini.year + 1)[2:]}", "empates": False,
              "unidad": "carreras", "equipos": tabla(juegos)}]
 
 
@@ -228,7 +231,7 @@ def main():
     ruta = os.path.join(DATOS, "posiciones.json")
     previo = {l["liga"]: l for l in json.load(open(ruta, encoding="utf-8")).get("ligas", [])} if os.path.exists(ruta) else {}
     nuevas = {}
-    for nombre, fn in (("NBA", nba), ("LVBP", lvbp), ("Fútbol", futbol)):
+    for nombre, fn in (("NBA", nba), *((d, lambda d=d: beisbol_invierno(d)) for d in beisbol.DEPS), ("Fútbol", futbol)):
         try:
             for l in fn():
                 ant = previo.get(l["liga"])
@@ -238,7 +241,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             AVISOS.append(f"{nombre}: {type(e).__name__}: {e}")
     ligas = {**previo, **nuevas}
-    orden = ["NBA", "LVBP", *FUTBOL]
+    orden = ["NBA", *beisbol.DEPS, *FUTBOL]
     doc = {"ligas": [ligas[k] for k in orden if k in ligas]}
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))

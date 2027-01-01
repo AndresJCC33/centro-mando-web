@@ -67,7 +67,7 @@ def enviar(titulo, texto, prioridad=3, tags=None, url_tb=None):
         return False
 
 
-NOMBRE = {"oro": "Pick dorado", "dale": "Pick CTF", "verde": "Pick", "lvbp": "LVBP con abridores"}
+NOMBRE = {"oro": "Pick dorado", "dale": "Pick CTF", "verde": "Pick", "lvbp": "Pick con abridores"}
 
 
 def _hora(h):

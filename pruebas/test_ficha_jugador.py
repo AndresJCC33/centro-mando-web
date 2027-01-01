@@ -66,7 +66,7 @@ class Ficha(unittest.TestCase):
             {"type": {"displayName": "gameLog"}, "group": {"displayName": "pitching"}, "splits": [
                 z(135, date="2026-12-01", isWin=True, isHome=True, opponent={"id": 695, "name": "Leones del Caracas"}, stat={**L, "gamesStarted": 1}),
                 z(132, date="2026-12-20", opponent={"id": 1, "name": "Tomateros"}, stat=L), z(135, date="2026-12-10", isWin=False, opponent={"id": 692, "name": "Aguilas del Zulia"}, stat=L)]}]}]}
-        d = js(f"fichaLVBP({json.dumps(p)},'')")
+        d = js(f"fichaLVBP({json.dumps(p)},'','lvbp')")
         v = dict(map(tuple, d["chicos"]))
         self.assertEqual((v["Efectividad"], v["Gan.–perd."]), ("3.10", "1–2"))   # con dos equipos, la suma
         self.assertEqual([(x["rival"], x["res"]) for x in d["filas"]], [("Águilas", "Perdió"), ("Leones", "Ganó · abrió")])   # sin la liga mexicana

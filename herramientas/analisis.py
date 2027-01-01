@@ -21,6 +21,7 @@ import unicodedata
 from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
+import beisbol  # noqa: E402
 import rachas  # noqa: E402
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 
@@ -403,11 +404,13 @@ def nba(avisos):
 LV_BAT = [("carreras", "runs"), ("hits", "hits"), ("hr", "homeRuns"), ("ponches", "strikeOuts"), ("boletos", "baseOnBalls")]
 
 
-def lvbp(avisos):
-    cache = _cache("lvbp_cajas.json")
+def lvbp(avisos, liga="LVBP"):
+    """La LVBP y, desde el 1-ene, LIDOM y LMP (cada una con sus cajas)."""
+    archivo = f"{liga.lower()}_cajas.json"
+    cache = _cache(archivo)
     hoy = datetime.now(CARACAS).date()
     ini = hoy.replace(month=10, day=1) if hoy.month >= 9 else hoy.replace(year=hoy.year - 1, month=10, day=1)
-    js = json.loads(bajar("https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=R,F,D,L,W"
+    js = json.loads(bajar(f"https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId={beisbol.LIGAS[liga]['id']}&gameType=R,F,D,L,W"
                           f"&startDate={ini}&endDate={hoy}"))
     terminados = [(str(g["gamePk"]), d["date"]) for d in js.get("dates", []) for g in d.get("games", [])
                   if g.get("status", {}).get("codedGameState") == "F"]
@@ -415,16 +418,17 @@ def lvbp(avisos):
         try:
             b = json.loads(bajar(f"https://statsapi.mlb.com/api/v1/game/{pk}/boxscore"))
         except Exception as e:  # noqa: BLE001
-            avisos.append(f"caja LVBP {pk}: {type(e).__name__}: {e}")
+            avisos.append(f"caja {liga} {pk}: {type(e).__name__}: {e}")
             continue
         caja = {"f": f, "eq": {}}
         for lado in ("home", "away"):
             t = b["teams"][lado]
             bat = t.get("teamStats", {}).get("batting", {})
-            caja["eq"][t["team"]["name"]] = {"local": lado == "home", **{k: bat.get(c) for k, c in LV_BAT}}
+            caja["eq"][beisbol.nombre(t["team"]["name"])] = {"local": lado == "home", **{k: bat.get(c) for k, c in LV_BAT}}
         if len(caja["eq"]) == 2:
             cache[pk] = caja
-    _guardar_cache("lvbp_cajas.json", cache)
+    _guardar_cache(archivo, cache)
+    cache = {k: c for k, c in cache.items() if c["f"] >= ini.isoformat()}   # solo esta temporada
     eqs = {}
     for pk, c in sorted(cache.items(), key=lambda kv: kv[1]["f"]):
         (a, da), (b, db) = c["eq"].items()
@@ -464,7 +468,7 @@ def correr():
     except Exception as e:  # noqa: BLE001
         avisos.append(f"fútbol: {type(e).__name__}: {e}")
         doc["futbol"] = previo.get("futbol")
-    for nom, fn in (("nba", nba), ("lvbp", lvbp)):
+    for nom, fn in (("nba", nba), *((d.lower(), lambda a, d=d: lvbp(a, d)) for d in beisbol.DEPS)):
         try:
             doc[nom] = fn(avisos)
         except Exception as e:  # noqa: BLE001
@@ -473,7 +477,7 @@ def correr():
     doc["avisos"] = avisos
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
-    print("análisis:", {k: len(v.get("equipos", v)) if isinstance(v, dict) else None for k, v in doc.items() if k in ("futbol", "nba", "lvbp")})
+    print("análisis:", {k: len(v.get("equipos", v)) if isinstance(v, dict) else None for k, v in doc.items() if k in ("futbol", "nba", "lvbp", "lidom", "lmp")})
     for a in avisos:
         print("AVISO análisis:", a)
 

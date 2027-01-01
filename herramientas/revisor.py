@@ -26,6 +26,7 @@ from datetime import datetime, timedelta, timezone
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+import beisbol  # noqa: E402
 DATOS = os.path.join(AQUI, "..", "datos")
 CCS = timezone(timedelta(hours=-4))
 REPO, PRIV = "AndresJCC33/centro-mando-web", "AndresJCC33/centro-mando-motores"
@@ -133,8 +134,14 @@ class Mundo:
 
     def lvbp(self, n):
         if ("lvbp", n) not in self._f:
-            d = self.bajar(f"{MLB}v1/schedule?sportId=17&leagueId=135&date={self.dia(n)}&hydrate=lineups,linescore")
-            self._f["lvbp", n] = [g for x in d.get("dates") or [] for g in x["games"]]
+            xs = []      # 1-ene: las tres ligas de invierno, cada juego con la suya; día de Caracas (en México los de la noche)
+            for dep, l in beisbol.LIGAS.items():
+                for m in (n, n - 1) if dep == "LMP" else (n,):
+                    d = self.bajar(f"{MLB}v1/schedule?sportId=17&leagueId={l['id']}&date={self.dia(m)}&hydrate=lineups,linescore")
+                    xs += [dict(g, dep=dep) for x in d.get("dates") or [] for g in x["games"]
+                           if "Determined" not in g["teams"]["home"]["team"]["name"] + g["teams"]["away"]["team"]["name"]
+                           and (dep != "LMP" or T(g["gameDate"]).astimezone(CCS).date().isoformat() == self.dia(n))]
+            self._f["lvbp", n] = xs
         return self._f["lvbp", n]
 
 
@@ -239,9 +246,9 @@ def r_calendario(m):
         n += 1
         g, eq = por.get(f"mlb/{g0['gamePk']}"), f"{g0['teams']['home']['team']['name']} – {g0['teams']['away']['team']['name']}"
         if not g:
-            mal.append((f"falta|{g0['gamePk']}", f"LVBP: falta {eq}", "actualizar.yml"))
+            mal.append((f"falta|{g0['gamePk']}", f"{g0['dep']}: falta {eq}", "actualizar.yml"))
         elif not g0["status"].get("startTimeTBD") and abs((T(g["inicio"]) - T(g0["gameDate"])).total_seconds()) > 15 * 60:
-            mal.append((f"hora|{g0['gamePk']}", f"LVBP: {eq} es a las {hh(T(g0['gameDate']))} y dice {hh(T(g['inicio']))}", "actualizar.yml"))
+            mal.append((f"hora|{g0['gamePk']}", f"{g0['dep']}: {eq} es a las {hh(T(g0['gameDate']))} y dice {hh(T(g['inicio']))}", "actualizar.yml"))
     return f"{n} juegos de hoy" + (f"; {sin_cuota} sin cuotas en ninguna casa todavía" if sin_cuota else ""), mal
 
 
@@ -297,7 +304,7 @@ def r_resultados(m):
     return f"{n} juegos terminados entre ayer y hoy", mal
 
 
-MOTOR = {"NBA": "Motor NBA", "LVBP": "Motor LVBP", "NHL": "Motor NHL", "NFL": "Motor 1 (ratings)", "NCAAF": "Motor NCAAF", "Fútbol": "Motor (Poisson)"}
+MOTOR = {"NBA": "Motor NBA", **{d: f"Motor {d}" for d in beisbol.DEPS}, "NHL": "Motor NHL", "NFL": "Motor 1 (ratings)", "NCAAF": "Motor NCAAF", "Fútbol": "Motor (Poisson)"}
 
 
 def _por_jugar(m, horas=None, dep=None):
@@ -350,9 +357,9 @@ def r_bajas(m):
 
 
 def r_lvbp(m):
-    """LVBP: ¿se leyeron los abridores que la liga ya publicó, y el motor corrió con ellos? Contra el juego oficial, sin usar lvbp_abridores.py."""
+    """Béisbol de invierno (LVBP, LIDOM y LMP): ¿se leyeron los abridores que la liga ya publicó, y el motor corrió con ellos? Contra el juego oficial, sin usar lvbp_abridores.py."""
     mal, listos, js = [], 0, m.lvbp(0)
-    reg, S = m.d("lvbp_abridores"), m.d("lvbp_senal")["juegos"]
+    reg, S = m.d("lvbp_abridores"), {**m.d("lvbp_senal")["juegos"], **(m.d("caribe_senal").get("juegos") or {})}
     por = {m.enlace(i): g for i, g in m.juegos().items()}
     for g in js:
         pk, st = str(g["gamePk"]), g["status"].get("detailedState") or ""
@@ -363,7 +370,7 @@ def r_lvbp(m):
         jugando = g["status"]["abstractGameState"] != "Preview" and not re.match("Warmup|Pre-Game|Delayed Start", st)
         if jugando:
             if not r.get("sp_local"):
-                mal.append((f"lvbp_perdido|{pk}", f"LVBP: {eq} empezó sin que el motor viera a los abridores", None))
+                mal.append((f"lvbp_perdido|{pk}", f"{g['dep']}: {eq} empezó sin que el motor viera a los abridores", None))
             continue
         f = m.bajar(f"{MLB}v1.1/game/{pk}/feed/live")
         bx, jug = f["liveData"]["boxscore"]["teams"], f["gameData"].get("players") or {}
@@ -372,14 +379,14 @@ def r_lvbp(m):
             continue
         listos += 1
         if [r.get("sp_local"), r.get("sp_visita")] != sp:
-            mal.append((f"lvbp_abr|{pk}", f"LVBP: {eq} ya tiene abridores ({sp[0]} y {sp[1]}) y no los leímos", "lvbp_abridores.yml"))
+            mal.append((f"lvbp_abr|{pk}", f"{g['dep']}: {eq} ya tiene abridores ({sp[0]} y {sp[1]}) y no los leímos", "lvbp_abridores.yml"))
             continue
         visto = max(x for x in (r.get("visto"), r.get("cambio_sp"), (r.get("alineacion") or {}).get("cambio")) if x)
         gen = (S.get(pk) or {}).get("generado")
         if (not gen or T(gen) < T(visto)) and (m.ahora - T(visto)).total_seconds() > 10 * 60:   # el motor tarda 2 min; 27-dic: se cayó tres veces a 40 min del juego
-            mal.append((f"lvbp_senal|{pk}", f"LVBP: {eq} tiene abridores desde las {hh(T(visto))} y el motor no ha corrido con ellos", "lvbp_abridores.yml"))
+            mal.append((f"lvbp_senal|{pk}", f"{g['dep']}: {eq} tiene abridores desde las {hh(T(visto))} y el motor no ha corrido con ellos", "lvbp_abridores.yml"))
         elif gen and (m.ahora - T(gen)).total_seconds() > 25 * 60 and not (por.get(f"mlb/{pk}") or {}).get("abr"):
-            mal.append((f"lvbp_pag|{pk}", f"LVBP: el motor corrió con los abridores de {eq} y la página no lo muestra", "motores_eeuu.yml"))
+            mal.append((f"lvbp_pag|{pk}", f"{g['dep']}: el motor corrió con los abridores de {eq} y la página no lo muestra", "motores_eeuu.yml"))
     return f"{len(js)} juegos hoy" + (f", {listos} con abridores publicados" if listos else ", sin abridores publicados todavía" if js else ""), mal
 
 
@@ -396,9 +403,9 @@ def r_cuotas(m):
     for g in _por_jugar(m, 8):
         tb = g.get("tb")
         if not tb:
-            if g["deporte"] in ("NBA", "NFL", "LVBP") and not _ofrece(EV.values(), g):
+            if g["deporte"] in ("NBA", "NFL", *beisbol.DEPS) and not _ofrece(EV.values(), g):
                 fuera += 1
-            elif g["deporte"] in ("NBA", "NFL", "LVBP"):
+            elif g["deporte"] in ("NBA", "NFL", *beisbol.DEPS):
                 mal.append((f"sin_tb|{g['id']}", f"{g['deporte']}: {g['local']} – {g['visita']} sin cuota de TriunfoBet", "tb_rapido.yml"))
             continue
         ml = {o["lado"]: o["cuota"] for o in tb["op"] if o["m"] in ("ml", "1x2")}
@@ -519,7 +526,7 @@ def r_creditos(m):
     return f"Quedan {miles(c)} consultas de cuotas; motores: {miles(q)} de 2.000 minutos" + (f"; el permiso vence el {v.astimezone(CCS):%d/%m/%Y}" if v else ""), mal
 
 
-REVISIONES = [("motores", "Motores", r_motores), ("lvbp", "Abridores LVBP", r_lvbp), ("bajas", "Bajas NBA", r_bajas), ("cuotas", "Cuotas", r_cuotas), ("picks", "Picks", r_picks),
+REVISIONES = [("motores", "Motores", r_motores), ("lvbp", "Abridores de béisbol", r_lvbp), ("bajas", "Bajas NBA", r_bajas), ("cuotas", "Cuotas", r_cuotas), ("picks", "Picks", r_picks),
               ("resultados", "Resultados", r_resultados), ("calendario", "Calendario", r_calendario), ("datos", "Datos al día", r_datos), ("pagina", "Página y reloj", r_pagina),
               ("procesos", "Procesos", r_procesos), ("ojo", "Vista en pantalla", r_ojo), ("historial", "Historial", r_historial), ("vigia", "Avisos", r_vigia), ("creditos", "Créditos y permisos", r_creditos)]
 

@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from emparejar import unir, DATOS, ESPERA_RES, Resultados  # noqa: E402
+from beisbol import DEPS as BEIS  # noqa: E402
 
 HIST = os.path.join(DATOS, "analisis_historial.json")
 PICKS = os.path.join(DATOS, "picks_historial.json")
@@ -184,7 +185,7 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
         mk = {}
     for g in juegos:
         if not _empezo(g, ahora):
-            if g.get("deporte") == "LVBP" and not g.get("abr"):   # 21-dic: con lanzador promedio no cuenta en el historial
+            if g.get("deporte") in BEIS and not g.get("abr"):   # 21-dic: con lanzador promedio no cuenta en el historial
                 H.pop(g["id"], None)
                 continue
             if g.get("sin_pinnacle") and (H.get(g["id"]) or {}).get("pm"):
@@ -192,7 +193,7 @@ def actualizar(juegos, ahora, R=None, res_extra=None, ruta=HIST):
             H[g["id"]] = foto(g, t, mk)
     for g in juegos:      # 26-dic: la foto que se guardó «sin hora» toma la hora real; si no, no se califica hasta la medianoche
         s = H.get(g["id"])
-        if s and s.get("sin_hora") and not g.get("sin_hora") and g.get("deporte") == "LVBP":
+        if s and s.get("sin_hora") and not g.get("sin_hora") and g.get("deporte") in BEIS:
             s.update(inicio=g["inicio"], sin_hora=False)
     calificar_pendientes(H, ahora, R, res_extra)
     quitar_aplazados(H, ahora)
@@ -220,13 +221,13 @@ def calificar_pendientes(H, ahora, R=None, res_extra=None):
                 s.pop(q, None)
             continue
         # LVBP: hasta el 5-dic se calificaba con el marcador de ayer si el de hoy no estaba; se corrige con el del mismo día
-        if s.get("res") and s["deporte"] == "LVBP" and res_extra:
+        if s.get("res") and s["deporte"] in BEIS and res_extra:
             r = res_extra(s)
             if r is not None and list(r) != list(s["res"]):
                 calificar(s, *r)
             continue
         # 15-dic: un calificado que no coincide con el marcador de ESPN enlazado antes del juego se corrige (Islanders 10-3)
-        if s.get("res") and s["deporte"] not in ("LVBP", "Fútbol"):
+        if s.get("res") and s["deporte"] not in ("Fútbol", *BEIS):
             rx = R.buscar_exacto(s["deporte"], s["local"], s["visita"], s["inicio"])
             if rx is not None and list(rx) != list(s["res"]):
                 calificar(s, *rx, prorroga=getattr(rx, "prorroga", False))
@@ -237,7 +238,7 @@ def calificar_pendientes(H, ahora, R=None, res_extra=None):
         r = None
         if res_extra:
             r = res_extra(s)
-        if r is None and s["deporte"] != "LVBP":
+        if r is None and s["deporte"] not in BEIS:
             r = R.buscar(s["deporte"], s["local"], s["visita"], s["inicio"])
         if revisar:
             if r is not None and getattr(r, "prorroga", False):
@@ -367,7 +368,7 @@ def sin_duplicados(lista):
         por.setdefault((s["deporte"], s["local"], s["visita"]), []).append(s)
     fuera = set()
     for k, xs in por.items():
-        if k[0] == "LVBP" or len(xs) < 2:
+        if k[0] in BEIS or len(xs) < 2:
             continue
         xs = sorted(xs, key=lambda s: s["inicio"])
         for a, b in zip(xs, xs[1:]):
@@ -468,7 +469,7 @@ if __name__ == "__main__":
         def extra(s):
             if s["deporte"] == "Fútbol":
                 return fd_marcador(s)
-            if s["deporte"] != "LVBP":
+            if s["deporte"] not in BEIS:
                 return None
             # solo el mismo día (series de días seguidos entre los mismos equipos: el de ayer no es este juego)
             # 26-dic: primero el marcador oficial de la liga (cada ~12 min); la vitrina solo cambia cuando corren los motores

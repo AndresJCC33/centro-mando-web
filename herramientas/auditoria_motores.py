@@ -14,6 +14,7 @@ import os
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime
+from beisbol import DEPS as BEIS  # noqa: E402
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 K3 = {"l": 0, "e": 1, "v": 2}
@@ -70,7 +71,7 @@ def informe(desde=None):
     xs = juegos(desde)
     print(f"Juegos calificados{' desde ' + desde if desde else ''}: {len(xs)}  ({dict(Counter(x['deporte'] for x in xs))})\n")
     print("== Ganador: motor contra Pinnacle (log-loss; más bajo es mejor)")
-    for dep in ("NBA", "NCAAB", "NHL", "NFL", "NCAAF", "LVBP"):
+    for dep in ("NBA", "NCAAB", "NHL", "NFL", "NCAAF", *BEIS):
         L = dos_lados(xs, dep)
         if not L:
             continue

@@ -25,6 +25,7 @@ from scipy.stats import nbinom, norm, poisson
 sys.path.insert(0, os.path.dirname(__file__))
 import jugadores_datos as JD  # noqa: E402
 from emparejar import DATOS  # noqa: E402
+from beisbol import DEPS as BEIS  # noqa: E402
 
 SALIDA = os.path.join(DATOS, "jugadores.json")
 CARACAS = timezone(timedelta(hours=-4))
@@ -45,8 +46,8 @@ ST = {
 }
 BASKET = {"NBA", "NCAAB"}
 AMER = {"NFL", "NCAAF"}
-DECAE = {"NBA": 0.93, "NCAAB": 0.93, "NFL": 0.85, "NCAAF": 0.85, "NHL": 0.93, "Fútbol": 0.93, "LVBP": 0.95}
-VENTANA = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10, "LVBP": 24}
+DECAE = {"NBA": 0.93, "NCAAB": 0.93, "NFL": 0.85, "NCAAF": 0.85, "NHL": 0.93, "Fútbol": 0.93, **{d: 0.95 for d in BEIS}}
+VENTANA = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10, **{d: 24 for d in BEIS}}
 MIN_APARICIONES = 3
 POR_MINUTO = {"NBA": False, "NCAAB": False, "NHL": False}   # ritmo × minutos (en la validación no mejoró al promedio)
 
@@ -309,10 +310,10 @@ def validar(L, M, stats_por_rol, n_max=4000):
                     x = _valor(L.dep, st, k)
                     if x is None:
                         continue
-                    mu = proyectar(L, M, hh, k, riv, antes=f, solo_titular=(L.dep in ("Fútbol", "LVBP")))
+                    mu = proyectar(L, M, hh, k, riv, antes=f, solo_titular=(L.dep in ("Fútbol", *BEIS)))
                     if mu is None:
                         continue
-                    if L.dep in ("Fútbol", "LVBP") and not tit:
+                    if L.dep in ("Fútbol", *BEIS) and not tit:
                         continue
                     pares[k].append((mu, x))
                     vals = [_valor(L.dep, s2, k) for _, s2, _ in hh["apar"]]
@@ -390,7 +391,7 @@ def stats_por_rol(dep, pos, hh):
         return ["sv"] if (hh.get("pos") == "G" or pos == "G") else ["sog", "hpts"]
     if dep == "Fútbol":
         return [] if (hh.get("pos") == "G" or pos == "G") else ["tiros", "arco", "faltas"]
-    if dep == "LVBP":
+    if dep in BEIS:
         return ["k_p", "outs"] if (hh.get("pos") == "P" or pos == "P") else ["hits", "tb", "hrr", "runs", "rbi"]
     return []
 
@@ -570,7 +571,7 @@ def _valor_seguro(st, k):
 
 
 # cuántos partidos seguidos puede faltar un titular y seguir contando como clave (más allá ya es otra plantilla)
-CAP_AUSENCIA = {"NBA": 8, "NCAAB": 6, "NHL": 8, "Fútbol": 6, "LVBP": 10}
+CAP_AUSENCIA = {"NBA": 8, "NCAAB": 6, "NHL": 8, "Fútbol": 6, **{d: 10 for d in BEIS}}
 
 
 def _hasta(x, n, dep):
@@ -620,7 +621,7 @@ def claves(L, h, js):
         sk.sort(key=lambda t: -(_prom(t[1], "pts") * 2 + _prom(t[1], "toi") / 10))
         for pid, x in sk[:4]:
             out[pid] = (x.get("pos") or "", f"{_prom(x, 'pts'):.2f} puntos · {_prom(x, 'toi'):.0f} min por juego")
-    elif dep == "LVBP":
+    elif dep in BEIS:
         cand = []
         for pid, x in h.items():
             if x.get("pos") == "P":
@@ -725,7 +726,7 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False, plan
                     sev = "media"   # los porteros rotan
                 if L.dep == "Fútbol" and not dos:
                     sev = "media"   # puede ser rotación
-                if L.dep == "LVBP":
+                if L.dep in BEIS:
                     # un bateador mueve poco el resultado (nunca frena un pick) y un día libre es normal
                     if not dos:
                         continue
@@ -743,7 +744,7 @@ def bajas_equipo(L, h, js, reporte=None, alineacion=None, reporte_ok=False, plan
                                       else f"No jugó {cuando}",
                             "detalle": ((motivo[0].upper() + motivo[1:].lower() if motivo.isupper() else motivo[0].upper() + motivo[1:]) if motivo else "") or
                                        ("Sin reporte oficial: revisa si es lesión, sanción o rotación." if L.dep in ("Fútbol", "NCAAF", "NCAAB") else
-                                        "Sin reporte oficial: puede ser lesión, descanso o que ya no esté con el equipo." if L.dep == "LVBP" else
+                                        "Sin reporte oficial: puede ser lesión, descanso o que ya no esté con el equipo." if L.dep in BEIS else
                                         ("No figura en el reporte de lesiones: puede ser descanso, traspaso o algo aún no reportado."
                                          if reporte_ok else "Sin el reporte de lesiones a mano: revisa si es lesión, descanso o traspaso."))})
                 vistos.add(pid)
@@ -796,7 +797,7 @@ def props_equipo(L, M, h, js, riv, Q, bajas, cl, abridor=None, mariscal=None):
             g = max(gs, key=lambda x: (max(i for i, _, _ in x["apar"]), len(x["apar"])))
             if len(g["apar"]) >= MIN_APARICIONES:
                 elegidos.append((g, ["sv"]))
-    elif dep == "LVBP":
+    elif dep in BEIS:
         cand = [x for x in h.values() if ok(x) and x.get("pos") != "P" and any(i >= n - 2 for i, _, _ in x["apar"])
                 and sum(1 for _, _, t in x["apar"] if t) >= max(MIN_APARICIONES, 0.6 * n)]
         elegidos = [(x, ["hits", "tb", "hrr", "runs", "rbi"]) for x in sorted(cand, key=lambda x: -_prom(x, "hits"))[:5]]
@@ -821,18 +822,18 @@ def props_equipo(L, M, h, js, riv, Q, bajas, cl, abridor=None, mariscal=None):
                 "clave": any(_n(h[p]["nombre"]) == _n(x["nombre"]) for p in cl), "stats": []}
         if dep == "NHL" and ks == ["sv"]:
             fila["nota"] = "portero del último partido: confirma que sea titular"
-        if dep == "LVBP" and "k_p" in ks:
+        if dep in BEIS and "k_p" in ks:
             tit = sum(1 for _, _, t in x["apar"] if t)
             fila["pos"] = "Abridor"
             fila["nota"] = f"abridor anunciado · {tit} aperturas en los últimos {n} juegos del equipo"
-        elif dep in ("Fútbol", "LVBP"):
+        elif dep in ("Fútbol", *BEIS):
             tit = sum(1 for _, _, t in x["apar"] if t)
             fila["nota"] = f"titular en {tit} de {n}" + ("" if tit >= 0.7 * n else " · solo vale si es titular")
         for k in ks:
             if k not in Q:
                 continue
             lin, E = Q[k]
-            m0 = proyectar(L, M, x, k, riv, solo_titular=(dep in ("Fútbol", "LVBP")))
+            m0 = proyectar(L, M, x, k, riv, solo_titular=(dep in ("Fútbol", *BEIS)))
             if m0 is None:
                 continue
             mu = max(lin[0] + lin[1] * m0, 0.01)
@@ -848,7 +849,7 @@ def props_equipo(L, M, h, js, riv, Q, bajas, cl, abridor=None, mariscal=None):
 
 
 # ---------------------------------------------------------------- armar datos/jugadores.json
-GRUPO = {"NBA": "NBA", "NCAAB": "NCAAB", "NHL": "NHL", "NFL": "AMER", "NCAAF": "AMER", "Fútbol": "Fútbol", "LVBP": "LVBP"}
+GRUPO = {"NBA": "NBA", "NCAAB": "NCAAB", "NHL": "NHL", "NFL": "AMER", "NCAAF": "AMER", "Fútbol": "Fútbol", **{d: d for d in BEIS}}
 
 
 def _alineaciones(js, ahora, errores):
@@ -922,7 +923,7 @@ def _mariscal(j, lado):
         return None
 
 
-CUANTOS = {"NBA": 5, "NCAAB": 5, "Fútbol": 11, "LVBP": 9}
+CUANTOS = {"NBA": 5, "NCAAB": 5, "Fútbol": 11, **{d: 9 for d in BEIS}}
 NO_JUEGA = re.compile(r"^(Fuera|Duda \(dif|Suspendido|Lista|Lesionado)")
 
 
@@ -944,7 +945,7 @@ def _afin(dep, puesto, jugo):
     """Qué tan bien cubre un puesto quien jugó en otro (1 = el mismo; 0 = no puede)."""
     if puesto == jugo:
         return 1.0
-    if dep == "LVBP":
+    if dep in BEIS:
         exterior = {"LF", "CF", "RF"}
         return 0.7 if {puesto, jugo} <= exterior or puesto == "DH" else 0.0 if puesto == "C" else 0.3
     a, b = _linea(puesto), _linea(jugo)
@@ -959,7 +960,7 @@ def ultimo_once(L, tid, jsx, fuera):
     m = CUANTOS[L.dep]
     onces = []   # del más nuevo al más viejo
     for _, eid, _ in reversed(jsx):
-        o = [p for p in L.caja(eid, tid)["pl"] if p[3] and not (L.dep == "LVBP" and p[2] in ("P", "Abridor"))]
+        o = [p for p in L.caja(eid, tid)["pl"] if p[3] and not (L.dep in BEIS and p[2] in ("P", "Abridor"))]
         if len(o) == m:
             onces.append(o)
     if not onces:
@@ -988,7 +989,7 @@ def ultimo_once(L, tid, jsx, fuera):
 
 def dato_jugador(L, tid):
     """{nombre: dato corto} para la cancha: puntos por juego (básquet), yardas (NFL y NCAAF), G y A (NHL), promedio o efectividad (LVBP)."""
-    h, _ = historia(L, tid, n=99 if L.dep == "LVBP" else None)
+    h, _ = historia(L, tid, n=99 if L.dep in BEIS else None)
     out = {}
     for x in h.values():
         ap = [st for _, st, _ in x["apar"]]
@@ -1004,7 +1005,7 @@ def dato_jugador(L, tid):
         elif L.dep == "NHL":
             sa = s("sa")
             t = f"{s('sv') / sa:.3f}".lstrip("0") if sa else f"{s('g'):.0f} G · {s('a'):.0f} A" if any("g" in st for st in ap) else None
-        elif L.dep == "LVBP":
+        elif L.dep in BEIS:
             ab, outs = s("ab"), s("outs")
             t = f"{s('hits') / ab:.3f}".lstrip("0") if ab >= 5 else f"{s('er') * 27 / outs:.2f} EFE" if outs >= 9 else None
         if t:
@@ -1039,11 +1040,11 @@ def titulares(L, h, jsx, bajas, tid=None):
     ar = []
     for x in h.values():
         v = [i for i, _, t in x["apar"] if t and i >= desde]
-        if v and not (L.dep == "LVBP" and x["pos"] in ("P", "Abridor")):
+        if v and not (L.dep in BEIS and x["pos"] in ("P", "Abridor")):
             ar.append((len(v), max(v), x))
     ar.sort(key=lambda t: (-t[0], -t[1]))
     fijos = [x["nombre"] for v, _, x in ar if v >= 0.6 * n]
-    if L.dep in ("Fútbol", "LVBP") and tid is not None:
+    if L.dep in ("Fútbol", *BEIS) and tid is not None:
         u = ultimo_once(L, tid, jsx, fuera)
         if u and len(u) >= m - 1:
             veces = {x["pid"]: v for v, _, x in ar}
@@ -1188,7 +1189,7 @@ def armar(cache, js, ahora, errores=None):
                 if esc:
                     eq.append({"k": k, "nombre": ST[k][0], "media": round(mu, 1), "local": round(el, 1), "visita": round(ev, 1),
                                "lineas": esc})
-        if L.dep == "LVBP":
+        if L.dep in BEIS:
             for lado in ("l", "v"):
                 lados[lado]["abridor"] = (j.get("abr_" + lado) or [None, None])[1]
         salida.append({"id": j["id"], "deporte": j["deporte"], "liga": j["liga"], "inicio": j["inicio"],

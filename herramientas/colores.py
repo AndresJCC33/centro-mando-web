@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beisbol  # noqa: E402
 from mercado import DATOS, RUTAS  # noqa: E402
 
 SALIDA = os.path.join(DATOS, "colores.json")
@@ -146,10 +147,11 @@ def main():
     except (OSError, ValueError, KeyError):
         hoy = set()
     nuevos = {n for n in hoy if n not in eq and n not in viejo.get("_sin_escudo", [])}   # 26-dic: uno que aparece a media tarde no espera a mañana
-    if viejo.get("_dia") == dia and not nuevos and all(n in viejo for n in eq if n not in viejo.get("_sin", [])):
+    if viejo.get("_dia") == dia and not nuevos and all(viejo.get(n) == c for n, c in beisbol.COLORES.items()) and all(n in viejo for n in eq if n not in viejo.get("_sin", [])):
         print("colores: al día")
         return
     (E, T), out, faltan = de_espn(), {"_dia": dia}, []
+    viejo.update(beisbol.COLORES)      # LIDOM y LMP: los del escudo oficial
     if completar_escudos(eq, T):
         with open(r_logos, "w", encoding="utf-8") as f:
             json.dump(logos, f, ensure_ascii=False, separators=(",", ":"))

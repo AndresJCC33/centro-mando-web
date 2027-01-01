@@ -1,4 +1,4 @@
-"""LVBP: anota a qué hora aparece cada abridor y qué cuota tenía TriunfoBet en ese momento (solo registro, sin picks).
+"""Béisbol de invierno (LVBP y, desde el 1-ene, LIDOM y LMP): anota a qué hora aparece cada abridor y qué cuota tenía TriunfoBet en ese momento (solo registro, sin picks).
 
 19-dic (Andrés): «las casas tal vez muevan las cuotas cuando saben el lanzador y nos podemos adelantar». Para medirlo:
 - statsapi (la misma fuente de lvbp.com) no publica el abridor probable de la LVBP; aparece en el box cuando sale la
@@ -22,7 +22,8 @@ ARCHIVO = os.path.join(DATOS, "lvbp_abridores.json")
 TB = os.path.join(DATOS, "triunfobet.json")
 API = "https://statsapi.mlb.com/api"
 CCS = timezone(timedelta(hours=-4))
-LIGA_LVBP = 135
+sys.path.insert(0, AQUI)
+import beisbol  # noqa: E402
 
 
 def get(url):
@@ -47,7 +48,7 @@ def cuota_tb(local, visita, inicio_utc):
         return None
     t0, mejor = datetime.fromisoformat(inicio_utc.replace("Z", "+00:00")), None
     for e in d.get("eventos", []):
-        if e.get("dep") not in (None, "Béisbol") or (not e.get("dep") and "LVBP" not in str(e.get("torneo"))):   # 25-dic: en postemporada el torneo cambia de nombre; mandan equipos y hora
+        if e.get("dep") != "Béisbol":   # 25-dic: en postemporada el torneo cambia de nombre; mandan equipos y hora
             continue
         try:
             te = datetime.fromisoformat(e["inicio"])
@@ -56,7 +57,7 @@ def cuota_tb(local, visita, inicio_utc):
         dif = abs((te - t0).total_seconds())
         if dif > 3 * 3600:
             continue
-        if _n(e.get("local")) == _n(local) and _n(e.get("visita")) == _n(visita) and (mejor is None or dif < mejor[0]):   # doble juego: el de hora más cercana
+        if beisbol.mismo(e.get("local"), local) and beisbol.mismo(e.get("visita"), visita) and (mejor is None or dif < mejor[0]):   # doble juego: el de hora más cercana
             mejor = (dif, {"t": d.get("generado"), "ml": e.get("ml"), "tot": e.get("tot")})
     return mejor[1] if mejor else None
 
@@ -86,11 +87,11 @@ def hora_real(g, juegos, t0=None):
 _HAB = {}
 
 
-def habituales(team_id, temporada):
+def habituales(team_id, temporada, liga="LVBP"):
     """Los 9 bateadores con más apariciones en la temporada (los «titulares habituales») y sus apariciones."""
     k = (team_id, temporada)
     if k not in _HAB:
-        d = get(f"{API}/v1/stats?stats=season&group=hitting&sportId=17&leagueId={LIGA_LVBP}&season={temporada}"
+        d = get(f"{API}/v1/stats?stats=season&group=hitting&sportId=17&leagueId={beisbol.LIGAS[liga]['id']}&season={temporada}"
                 f"&teamId={team_id}&playerPool=ALL&limit=80")
         # solo los que siguen en el equipo (los cambiados a otro equipo no cuentan como «faltan»)
         try:
@@ -110,7 +111,7 @@ def habituales(team_id, temporada):
     return _HAB[k]
 
 
-def resumen_lineup(g, lado):
+def resumen_lineup(g, lado, liga="LVBP"):
     """Alineación oficial de un lado: nombres, cuántos titulares habituales juegan y cuáles faltan."""
     jug = (g.get("lineups") or {}).get("homePlayers" if lado == "home" else "awayPlayers") or []
     if len(jug) < 9:
@@ -118,12 +119,12 @@ def resumen_lineup(g, lado):
     team = g["teams"][lado]["team"]["id"]
     pos = [(p.get("primaryPosition") or {}).get("abbreviation") or "" for p in jug]   # aquí MLB pone el puesto de ESTE juego (el DH sale como DH)
     try:
-        h = habituales(team, g.get("season"))
+        h = habituales(team, g.get("season"), liga)
     except Exception as e:  # noqa: BLE001
         print("habituales:", e)
-        return {"bateadores": [p["fullName"] for p in jug], "pos": pos}
+        return {"bateadores": [p["fullName"] for p in jug], "pos": pos, "ids": [p["id"] for p in jug]}
     ids = [p["id"] for p in jug]
-    return {"bateadores": [p["fullName"] for p in jug], "pos": pos,
+    return {"bateadores": [p["fullName"] for p in jug], "pos": pos, "ids": ids,
             "habituales": sum(i in h["top"] for i in ids),
             "faltan": [h["nombre"][i] for i in h["top"] if i not in ids]}
 
@@ -135,6 +136,7 @@ def abridores(pk):
     out = {}
     for lado in ("home", "away"):
         ids = bs[lado].get("pitchers") or []
+        out[lado + "_id"] = ids[0] if ids else None
         out[lado] = jug.get(f"ID{ids[0]}", {}).get("fullName") if ids else None
     return out, f["gameData"]["status"]["detailedState"]
 
@@ -198,7 +200,7 @@ def traer_senal():
 def falta_senal(r, senal, t):
     """26-dic (Andrés: que no se pierdan picks): están los dos abridores, hay cuota, falta más de 10 min para el juego y el motor no ha
     contestado. «pedir» = pedirlo otra vez (a los 20 min, dos veces como mucho); «avisar» = ya se pidió y sigue sin salir (lo recoge el revisor)."""
-    if not (r.get("sp_local") and r.get("sp_visita") and r.get("visto") and r.get("tb_ultima")) or r.get("sin_motor"):
+    if r.get("liga") in beisbol.CARIBE or not (r.get("sp_local") and r.get("sp_visita") and r.get("visto") and r.get("tb_ultima")) or r.get("sin_motor"):
         return None
     if datetime.fromisoformat(r["inicio"].replace("Z", "+00:00")) - t < timedelta(minutes=10):
         return None
@@ -236,6 +238,8 @@ DESCANSO = 3   # con 3 o menos de sus 9 titulares habituales se avisa (a fin de 
 
 
 def avisar_descanso(r, al):
+    if r.get("liga") == "LIDOM":   # allí rotan tanto que 1 de cada 5 alineaciones saldría como «de descanso» (en LVBP y LMP, 1 de 30)
+        return
     flojos = [(r["local" if k == "local" else "visita"], v) for k, v in al.items()
               if v and v.get("habituales") is not None and v["habituales"] <= DESCANSO]
     if not flojos:
@@ -254,7 +258,7 @@ def avisar_descanso(r, al):
         ml = tb["ml"]
         lineas.append(f"TriunfoBet ahora: {r['local']} {ml[0]} · {r['visita']} {ml[-1]}")
     lineas.append("Puede ser descanso o refuerzos recién llegados. El motor casi no cambia por la alineación: revisa si la cuota ya lo tomó en cuenta.")
-    ok = avisar.enviar(f"LVBP: alineación de descanso · {r['local']} 🏠 vs {r['visita']}", "\n".join(lineas), prioridad=3,
+    ok = avisar.enviar(f"{r.get('liga') or 'LVBP'}: alineación de descanso · {r['local']} 🏠 vs {r['visita']}", "\n".join(lineas), prioridad=3,
                        tags=["warning"])
     r["alineacion"]["avisado"] = bool(ok)
     print("Aviso de descanso:", ok, lineas)
@@ -268,9 +272,10 @@ def main():
     hoy = datetime.now(CCS).date()
     cambios = 0
     pedir = set()
-    for fecha in (hoy - timedelta(days=1), hoy):
+    for liga, fecha in ((d, f) for d in beisbol.DEPS for f in (hoy - timedelta(days=1), hoy)):
+        lid, pido = beisbol.LIGAS[liga]["id"], pedir if liga == "LVBP" else set()     # LIDOM y LMP no se piden: su motor corre aquí mismo
         try:
-            cal = get(f"{API}/v1/schedule?sportId=17&leagueId={LIGA_LVBP}&date={fecha}&hydrate=lineups")
+            cal = get(f"{API}/v1/schedule?sportId=17&leagueId={lid}&date={fecha}&hydrate=lineups")
         except Exception as e:  # noqa: BLE001
             print("calendario:", e)
             continue
@@ -278,9 +283,11 @@ def main():
             for g in dt["games"]:
                 pk = str(g["gamePk"])
                 estado = g["status"]["detailedState"]
-                local, visita = g["teams"]["home"]["team"]["name"], g["teams"]["away"]["team"]["name"]
+                local, visita = (beisbol.nombre(g["teams"][q]["team"]["name"]) for q in ("home", "away"))
                 ini = hora_real(g, dt["games"])
-                r = reg.get(pk) or {"fecha": str(fecha), "local": local, "visita": visita}
+                r = reg.get(pk) or {"fecha": str(fecha), **({"liga": liga} if liga != "LVBP" else {}), "local": local, "visita": visita}
+                if "Determined" in local + visita:
+                    continue
                 if r.get("inicio") != ini:
                     r["inicio"] = ini
                     cambios += 1
@@ -309,17 +316,17 @@ def main():
                 cambio_al = vieja and all(len(x) >= 9 for x in oficial) and oficial != [
                     (vieja.get(k_) or {}).get("bateadores") for k_ in ("local", "visita")]
                 if cambio_al and r.get("sp_local") and r.get("sp_visita"):   # 21-dic: cambió la alineación: el motor corre otra vez
-                    al = {"local": resumen_lineup(g, "home"), "visita": resumen_lineup(g, "away")}
+                    al = {"local": resumen_lineup(g, "home", liga), "visita": resumen_lineup(g, "away", liga)}
                     if al["local"] and al["visita"]:
                         r["alineacion"].update(al, cambio=ahora())
                         print(f"{visita} @ {local}: cambió la alineación")
-                        pedir.add(str(fecha))
+                        pido.add(str(fecha))
                         cambios += 1
                 if "alineacion" not in r:
-                    al = {"local": resumen_lineup(g, "home"), "visita": resumen_lineup(g, "away")}
+                    al = {"local": resumen_lineup(g, "home", liga), "visita": resumen_lineup(g, "away", liga)}
                     if al["local"] and al["visita"]:
                         if r.get("sp_local") and r.get("sp_visita"):   # el motor ya había corrido sin la alineación oficial
-                            pedir.add(str(fecha))
+                            pido.add(str(fecha))
                         r["alineacion"] = dict(al, visto=ahora(), tb_al_ver=tb)
                         cambios += 1
                         avisar_descanso(r, al)
@@ -333,12 +340,12 @@ def main():
                     ya = r.get("sp_local") and r.get("sp_visita")
                     if ya and sp["home"] and sp["away"] and (sp["home"], sp["away"]) != (r["sp_local"], r["sp_visita"]):
                         print(f"{visita} @ {local}: cambió el abridor ({r['sp_visita']} vs {r['sp_local']} -> {sp['away']} vs {sp['home']})")
-                        r.update(sp_local=sp["home"], sp_visita=sp["away"], cambio_sp=ahora())
-                        pedir.add(str(fecha))
+                        r.update(sp_local=sp["home"], sp_visita=sp["away"], sp_id=[sp["home_id"], sp["away_id"]], cambio_sp=ahora())
+                        pido.add(str(fecha))
                         cambios += 1
                     elif not ya and sp["home"] and sp["away"]:
-                        r.update(sp_local=sp["home"], sp_visita=sp["away"], visto=ahora(), estado=est, tb_al_ver=tb)
-                        pedir.add(str(fecha))
+                        r.update(sp_local=sp["home"], sp_visita=sp["away"], sp_id=[sp["home_id"], sp["away_id"]], visto=ahora(), estado=est, tb_al_ver=tb)
+                        pido.add(str(fecha))
                         print(f"{visita} @ {local}: {sp['away']} vs {sp['home']} (visto {r['visto']}, {est})")
                         cambios += 1
                 reg[pk] = r
@@ -349,6 +356,11 @@ def main():
     for f_ in sorted(pedir):
         print("Pedir señal del motor LVBP", f_, ":", pedir_senal(f_))
     traer_senal()
+    try:   # 1-ene: el motor de LIDOM y LMP (caribe.py) corre en cada vuelta: unos segundos, sin librerías ni repo privado
+        import caribe
+        caribe.correr(reg, hoy)
+    except Exception as e:  # noqa: BLE001
+        print("motor LIDOM y LMP:", type(e).__name__, e)
     try:
         cambios += revisar_senal(reg)
     except Exception as e:  # noqa: BLE001

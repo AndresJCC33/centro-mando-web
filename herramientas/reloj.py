@@ -19,13 +19,14 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beisbol  # noqa: E402
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 SALIDAS = [os.path.join(RAIZ, d, "index.html") for d in ("reloj", "r")]
 CCS = timezone(timedelta(hours=-4))
 ABIERTAS = 10     # en «Todas», con más juegos que estos en un día, cada liga sale como un botón que la filtra
 DOS = ("Trail Blazers", "Blue Jackets", "Maple Leafs", "Golden Knights", "Red Wings")
-ORDEN = ["NFL", "NBA", "LVBP", "Fútbol", "NCAAF", "NHL", "NCAAB"]
+ORDEN = ["NFL", "NBA", *beisbol.DEPS, "Fútbol", "NCAAF", "NHL", "NCAAB"]
 DOBLES = {"Green Wave", "Tar Heels", "Fighting Illini", "Thundering Herd", "Golden Gophers", "Black Knights", "Blue Devils", "Fighting Irish",
           "Nittany Lions", "Crimson Tide", "Red Raiders", "Yellow Jackets", "Horned Frogs", "Scarlet Knights", "Sun Devils", "Demon Deacons",
           "Golden Bears", "Golden Eagles", "Golden Flashes", "Golden Hurricane", "Golden Panthers", "Golden Griffins", "Golden Lions",
@@ -33,7 +34,7 @@ DOBLES = {"Green Wave", "Tar Heels", "Fighting Illini", "Thundering Herd", "Gold
           "Big Green", "Big Red", "Mean Green", "Ragin' Cajuns", "Ragin Cajuns", "Rainbow Warriors", "Fighting Hawks", "Fighting Camels",
           "Screaming Eagles", "Runnin' Bulldogs", "Delta Devils", "Mountain Hawks", "Black Bears", "River Hawks", "Great Danes",
           "Purple Eagles", "Purple Aces", "Wolf Pack"}     # apodos de dos palabras: «Tulane Green Wave» → «Tulane»
-ICONO = {"NFL": "nfl", "NBA": "nba", "NHL": "nhl", "NCAAF": "ncaaf", "NCAAB": "ncaab", "LVBP": "lvbp"}
+ICONO = {"NFL": "nfl", "NBA": "nba", "NHL": "nhl", "NCAAF": "ncaaf", "NCAAB": "ncaab", **{d: d.lower() for d in beisbol.DEPS}}
 SEMANA = ("NFL", "NCAAF")     # una jornada por semana: al filtrarlas salen también los días que siguen, como en la página
 CAT = {"oro": "Dorado", "dale": "CTF"}
 
@@ -77,7 +78,7 @@ def corto(g, lado):
     n = g["local"] if lado == "l" else g["visita"]
     if g["deporte"] in ("NBA", "NFL", "NHL"):
         return next((d for d in DOS if n.endswith(d)), n.split()[-1])
-    if g["deporte"] == "LVBP":   # «Leones del Caracas» → «Leones»
+    if beisbol.es(g["deporte"]):   # «Leones del Caracas» → «Leones»
         return "La Guaira" if "La Guaira" in n else n.split()[0]
     if g["deporte"] in ("NCAAB", "NCAAF"):
         w = n.split()
@@ -223,7 +224,7 @@ LVBP = {}
 
 def lvbp(g):
     """El juego de la LVBP en statsapi.mlb.com (ESPN no la lleva), o None."""
-    if g["deporte"] != "LVBP" or g.get("sin_hora"):
+    if not beisbol.es(g["deporte"]) or g.get("sin_hora"):
         return None
     if not LVBP:
         LVBP.update({k: x for k, x in leer("lvbp_abridores").items() if isinstance(x, dict) and x.get("inicio")} or {"": None})

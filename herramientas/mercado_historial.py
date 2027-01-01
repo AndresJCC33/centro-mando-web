@@ -22,11 +22,12 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mercado import FUERTE_HCP, FUERTE_P  # noqa: E402
+from beisbol import DEPS as BEIS  # noqa: E402
 
 DATOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos")
 SALIDA = os.path.join(DATOS, "mercado_historial.json")
 CCS = timezone(timedelta(hours=-4))
-FUERTE_TOT = {"NBA": 3, "NCAAB": 3, "NFL": 2, "NCAAF": 2.5, "NHL": 0.5, "Fútbol": 0.5, "LVBP": 1}   # igual que en la página
+FUERTE_TOT = {"NBA": 3, "NCAAB": 3, "NFL": 2, "NCAAF": 2.5, "NHL": 0.5, "Fútbol": 0.5, **{d: 1 for d in BEIS}}   # igual que en la página
 MINIMO_P = 0.015   # menos que eso es «mercado quieto»
 
 
@@ -127,7 +128,7 @@ def calificar(H, R, LV, ahora):
     for k, r in H.items():
         if "r" in r or ini(r["i"]) > ahora:
             continue
-        if r["d"] == "LVBP":
+        if r["d"] in BEIS:
             f = lv.get((r["l"], r["v"], ini(r["i"]).astimezone(CCS).date().isoformat()))
             res = {"gl": f[1], "gv": f[0]} if f and None not in f else None   # el registro guarda visita, local
         else:

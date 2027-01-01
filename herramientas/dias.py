@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
+from beisbol import DEPS as BEIS  # noqa: E402
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATOS = os.path.join(RAIZ, "datos")
@@ -77,7 +78,7 @@ def foto(g, D):
         if (p := next((x for x in l.get("partidos") or [] if (x.get("local"), x.get("visita")) == (g["local"], g["visita"])), None)):
             f["pr"] = p
             break
-    if g["deporte"] == "LVBP":
+    if g["deporte"] in BEIS:
         f["la"] = _hallar([x for x in D["lvbp_abridores"].values() if isinstance(x, dict) and x.get("inicio")], g)
     return {k: v for k, v in f.items() if v}
 

@@ -11,6 +11,7 @@ import unicodedata
 from datetime import datetime
 from html import escape
 
+import beisbol
 import reloj as R
 import reloj_jugador as U
 
@@ -19,7 +20,7 @@ TBJ = {}   # líneas por jugador de TriunfoBet (datos/tb_jugadores.json), las po
 CARPETA = os.path.join(R.RAIZ, "reloj", "j")
 FILA = {"Mercado (Pinnacle)": "Mercado", "Mercado (DraftKings)": "DraftKings", "Mercado (TriunfoBet)": "TriunfoBet", "Mercado (≈ por hándicap)": "Mercado (estimado)",
         "Motor 1 (ratings)": "Motor 1 · ratings", "Motor 2 (series)": "Motor 2 · series", "Motor (Poisson)": "Motor", "Motor NCAAB": "Motor", "Motor NHL": "Motor",
-        "Motor NCAAF": "Motor", "Motor NBA": "Motor", "Motor LVBP": "Motor", "Elo de CFBD": "Elo CFBD"}
+        "Motor NCAAF": "Motor", "Motor NBA": "Motor", **{f"Motor {d}": "Motor" for d in beisbol.DEPS}, "Elo de CFBD": "Elo CFBD"}
 MK_TB = {"ml": "Ganador", "dnb": "Sin empate", "dc": "Doble oportunidad", "hcp": "Hándicap", "tot": "Total", "ambos": "Ambos marcan"}
 OTROS = [("dc", "Doble oportunidad"), ("btts", "Ambos anotan"), ("corners", "Córners"), ("tarjetas", "Tarjetas"), ("tt", "Total por equipo"),
          ("h1tot", "Total 1.ª mitad"), ("h1hcp", "Hándicap 1.ª mitad"), ("p1tot", "Total 1.er periodo"), ("p1ml", "Ganador 1.er periodo")]
@@ -147,15 +148,15 @@ def filas_ali(dep, x):
         o = por("PF", "C", "SF", "SG", "PG")
         o = o if len(o) == 5 else sorted(xs, key=lambda j: "CFG".find(j[0][:1]))
         return [o[:2], o[2:4], o[4:]]
-    if dep == "LVBP" and x.get("c"):
+    if beisbol.es(dep) and x.get("c"):
         return [x["c"]]
     return None
 
 
 PUESTO = {"NBA": {"PG": "Base", "SG": "Escolta", "SF": "Alero", "PF": "Ala-pívot", "C": "Pívot"},
           "NHL": {"G": "Portero", "LD": "Defensa", "RD": "Defensa", "LW": "Ala izquierda", "C": "Centro", "RW": "Ala derecha"},
-          "LVBP": {"P": "Lanzador", "C": "Receptor", "1B": "Primera base", "2B": "Segunda base", "3B": "Tercera base", "SS": "Campocorto", "LF": "Jardín izquierdo",
-                   "CF": "Jardín central", "RF": "Jardín derecho", "DH": "Designado"}}
+          **dict.fromkeys(beisbol.DEPS, {"P": "Lanzador", "C": "Receptor", "1B": "Primera base", "2B": "Segunda base", "3B": "Tercera base", "SS": "Campocorto", "LF": "Jardín izquierdo",
+                   "CF": "Jardín central", "RF": "Jardín derecho", "DH": "Designado"})}
 PUESTO["NCAAB"] = PUESTO["NBA"]
 
 
@@ -176,7 +177,7 @@ def dibujo(dep, F):
     def uno(j, pos=""):
         cam = "M9.8 1.2c.4 5.2-.9 8.7-3.6 10.8V27h19.6V12c-2.7-2.1-4-5.6-3.6-10.8h-3.3c-.5 3.7-5.3 3.7-5.8 0Z" if dep in ("NBA", "NCAAB") else "M11.4 1.8 4 4.9.9 12l5.5 2.7.9-1.7V27h17.4V13l.9 1.7L31.1 12 28 4.9l-7.4-3.1c-1.7 2.7-7.5 2.7-9.2 0Z"
         return f'<p{pos}><svg viewBox="0 0 32 28"><path d="{cam}"/><text x="16" y="20.8">{dorsal(j)}</text></svg></p>'
-    if dep == "LVBP":
+    if beisbol.es(dep):
         return ('<div class="cp be"><svg class="dm" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#14492f" d="M50 92 2 42Q50-20 98 42Z"/><path fill="#5b3a22" d="M50 93 17 59Q50 16 83 59Z"/><path fill="#14492f" stroke="#ffffff70" stroke-width=".6" d="M50 87 28 64 50 41 72 64Z"/></svg>'
                 + "".join(uno(j, f' style="left:{SITIO[j[0]][0]}%;top:{SITIO[j[0]][1]}%"') for f in F for j in f if j[0] in SITIO) + "</div>")
     return f'<div class="cp {"ba_" if dep in ("NBA", "NCAAB") else "ho" if dep == "NHL" else "fu"}">' + "".join(f'<div>{"".join(map(uno, f))}</div>' for f in F) + "</div>"
@@ -289,7 +290,7 @@ class Ficha:
                 filas.append((FILA.get(x["n"], x["n"]), x["p"]))
         for k, n, mn in (("kalshi", "Kalshi", KS_MIN), ("poly", "Polymarket", PM_MIN)):
             x = g.get(k) or {}
-            if x.get("p") and ((x.get("vol") or 0) >= mn or g.get("deporte") == "LVBP"):
+            if x.get("p") and ((x.get("vol") or 0) >= mn or beisbol.es(g.get("deporte"))):
                 filas.append((n, x["p"]))
         if (g.get("espn") or {}).get("p"):
             filas.append(("ESPN", g["espn"]["p"]))
@@ -434,7 +435,7 @@ class Ficha:
             h += sec(f'Hándicap {esc(self.L)} {sg(g["hcp"]["linea"])}', pila([(t["p"], c.get(t["c"], "#5b616c"), pc(t["p"])) for t in T], "al"),
                      '<ul class="ly">' + "".join(f'<li style="--c:{c.get(t["c"], "#5b616c")}">{nom(t["n"])}<b>{pc(t["p"])}</b></li>' for t in T) + "</ul>")
         t = g.get("total") or {}
-        un = {"NHL": "goles", "Fútbol": "goles", "LVBP": "carreras"}.get(g["deporte"], "puntos")
+        un = {"NHL": "goles", "Fútbol": "goles", **dict.fromkeys(beisbol.DEPS, "carreras")}.get(g["deporte"], "puntos")
         if t.get("hist"):
             h += sec(f'Total según el motor', self.histograma(t["hist"], t.get("linea")),
                      f'<p class="ou"><b>Menos {pc(t["under"])}</b><b>Más {pc(t["over"])}</b></p>' if t.get("linea") and t.get("over") is not None else "", nota(f'Línea {t["linea"]} {un}') if t.get("linea") else "")
@@ -785,7 +786,7 @@ class Ficha:
         """nombre → dirección de su ficha: el número viene en la alineación o en sus líneas."""
         jg, x = self.f.get("jg") or {}, (self.f.get("ali") or {}).get(k) or {}
         dep = self.g["deporte"]
-        ruta = "lvbp" if dep == "LVBP" else jg.get("ruta") or "/".join((re.search(r'data-e="([^"]+)/scoreboard/', R.vivo(self.g, self.EV) or "") or ["", ""])[1].split("/"))
+        ruta = dep.lower() if beisbol.es(dep) else jg.get("ruta") or "/".join((re.search(r'data-e="([^"]+)/scoreboard/', R.vivo(self.g, self.EV) or "") or ["", ""])[1].split("/"))
         ids = {U.nn(p["jugador"]): p["pid"] for p in (jg.get(k) or {}).get("props") or [] if p.get("pid")}
         ids.update({U.nn(j[1]): j[6] for q in ("f", "c", "c2") for j in x.get(q) or [] if len(j) > 6 and j[6]})
         tb = {U.nn(n): v for n, v in (TBJ.get(self.g["id"]) or {}).get(k) or []}
@@ -864,7 +865,7 @@ class Ficha:
     # ------------------------------------------------------------ la página
     def html(self, V, hora, hecha=0):
         g = self.g
-        un = {"NHL": "Goles", "Fútbol": "Goles", "LVBP": "Carreras"}.get(g["deporte"], "Puntos")
+        un = {"NHL": "Goles", "Fútbol": "Goles", **dict.fromkeys(beisbol.DEPS, "Carreras")}.get(g["deporte"], "Puntos")
         ps = [(k, n, c) for k, n, c in (("res", "Resumen", self.resumen()), ("mer", "Mercado", self.mercado()), ("gol", un, self.puntos()), ("for", "Forma", self.forma()),
                                        ("est", "Datos", self.datos()), ("jug", "Jugadores", self.jugadores())) if c]
         nav = f'<nav class="tb{" n4" if len(ps) in (2, 4) else ""}">' + "".join(f'<label for="t-{k}">{n}</label>' for k, n, _ in ps) + "</nav>"

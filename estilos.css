@@ -16,6 +16,8 @@
 }
 body[data-dep="NBA"] { --acento: #f08a3c; --cancha-a: #d9a25f; --cancha-b: #c98f4b; }
 body[data-dep="LVBP"] { --acento: #e2733f; --cancha-a: #b5532a; --cancha-b: #2e7d4f; }
+body[data-dep="LIDOM"] { --acento: #e5484d; --cancha-a: #b5532a; --cancha-b: #2e7d4f; }
+body[data-dep="LMP"] { --acento: #2fb673; --cancha-a: #b5532a; --cancha-b: #2e7d4f; }
 body[data-dep="Fútbol"] { --acento: #3ccf86; --cancha-a: #2e8b57; --cancha-b: #257548; }
 
 * { box-sizing: border-box; }
@@ -38,6 +40,8 @@ body[data-dep="NFL"] .cancha-fondo { background: url("fondos/nfl.svg?v=1") 50% 5
 body[data-dep="NCAAF"] .cancha-fondo { background: url("fondos/nfl.svg?v=1") 50% 50% / cover no-repeat, var(--cancha-b); --marca: "NCAAF"; }
 body[data-dep="MLB"] .cancha-fondo { background: url("fondos/mlb.svg?v=2") 72% 100% / cover no-repeat, #0f1d33; --marca: "MLB"; }
 body[data-dep="LVBP"] .cancha-fondo { background: url("fondos/lvbp.svg?v=2") 72% 100% / cover no-repeat, #2a1a14; --marca: "LVBP"; }
+body[data-dep="LIDOM"] .cancha-fondo { background: url("fondos/lvbp.svg?v=2") 72% 100% / cover no-repeat, #2a1a14; --marca: "LIDOM"; }
+body[data-dep="LMP"] .cancha-fondo { background: url("fondos/lvbp.svg?v=2") 72% 100% / cover no-repeat, #2a1a14; --marca: "LMP"; }
 .cancha-fondo::before { content: var(--marca, ""); position: absolute; right: -0.04em; bottom: -0.18em; z-index: 1; font: condensed 800 clamp(6rem, 24vw, 17rem)/1 var(--f); letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.22); pointer-events: none; }
 body:not([data-dep="Todos"]):not([data-dep="Fútbol"]) .cancha-fondo::after { background: linear-gradient(90deg, rgba(10, 18, 36, 0.86) 0%, rgba(10, 18, 36, 0.62) 55%, rgba(10, 18, 36, 0.42) 100%); }
 @media (max-width: 640px) {

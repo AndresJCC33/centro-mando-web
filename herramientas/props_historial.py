@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 
 import jugadores_datos as JD
 import jugadores_modelo as JM
+from beisbol import DEPS as BEIS  # noqa: E402
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 CARPETA = os.path.join(DATOS, "props")
@@ -82,7 +83,7 @@ def fotos(doc_j, ahora):
 
 def _caja(g):
     """Boxscore del juego terminado: {tid: {...}} o None si no ha terminado; 'anulado' si se suspendió."""
-    if g["ruta"] == "lvbp":
+    if g["ruta"].upper() in BEIS:
         s = JD._j(f"{JD.STATSAPI}/schedule?gamePk={g['id']}")
         est = next((x["status"].get("codedGameState") for d in s.get("dates", []) for x in d.get("games", [])), None)
         if est in ("D", "C"):

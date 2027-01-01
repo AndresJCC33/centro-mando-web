@@ -21,7 +21,11 @@ Cada pick se guarda con el primer precio en que apareció y el último antes del
 import glob
 import json
 import os
+import sys
 from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beisbol  # noqa: E402
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 PROPS = os.path.join(os.path.dirname(DATOS), "datos_pickdale")
@@ -44,7 +48,7 @@ BATA_CUOTA_MAX, BATA_EV_MAX = 10.0, 0.15   # 29-nov: cuotas de más de 10 o valo
 EV_JUG = 0.14
 VIENTO = (16.1, 32.2)            # km/h = 10 a 19.9 mph
 P_VIENTO = 0.559                 # acierto histórico de la baja con ese viento
-GRUPO = {"NBA": "NBA", "NCAAB": "NCAAB", "NHL": "NHL", "NFL": "AMER", "NCAAF": "AMER", "Fútbol": "Fútbol", "LVBP": "LVBP"}
+GRUPO = {"NBA": "NBA", "NCAAB": "NCAAB", "NHL": "NHL", "NFL": "AMER", "NCAAF": "AMER", "Fútbol": "Fútbol", **{d: d for d in beisbol.DEPS}}
 CORTO = {"pts": "puntos", "reb": "rebotes", "ast": "asistencias", "tpm": "triples", "pra": "puntos + rebotes + asistencias",
          "sog": "tiros a puerta", "hpts": "puntos", "sv": "atajadas", "pass_yds": "yardas de pase", "rush_yds": "yardas por tierra",
          "rec_yds": "yardas por recepción", "rec": "recepciones", "pass_td": "TD de pase"}
@@ -158,7 +162,7 @@ def _p_ahora(g, meta):
 def _clv(h, c):
     """Lo que valía de verdad la cuota tomada contra el cierre de Pinnacle, o None si no hubo precio cerca del juego."""
     x = h.get("cierre") or {}
-    if h.get("tipo") in ("viento", "jugador", "abridor") or h.get("deporte") == "LVBP" or not x.get("p") or not x.get("t"):
+    if h.get("tipo") in ("viento", "jugador", "abridor") or beisbol.es(h.get("deporte")) or not x.get("p") or not x.get("t"):
         return None
     # 25-dic (auditoría): tiene que ser un precio POSTERIOR al pick; con el mismo precio con que salió se comparaba consigo mismo
     foto = h["ultimo"] if h.get("cat") == "oro" else h["primero"]
@@ -186,7 +190,7 @@ def _clave(me):
 
 
 def candidatos(ahora):
-    SENAL_LVBP[:] = list((_leer(os.path.join(DATOS, "lvbp_senal.json"), {"juegos": {}}).get("juegos") or {}).values())
+    SENAL_LVBP[:] = [x for n in ("lvbp_senal.json", "caribe_senal.json") for x in (_leer(os.path.join(DATOS, n), {"juegos": {}}).get("juegos") or {}).values()]
     JA = _leer(os.path.join(DATOS, "juegos_analisis.json"), {"juegos": []})
     CL = _leer(os.path.join(DATOS, "clima.json"), {"juegos": {}}).get("juegos", {})
     MK = {(j.get("n_local") or j["local"], j.get("n_visita") or j["visita"]): j for j in _leer(os.path.join(DATOS, "mercado.json"), {"juegos": []})["juegos"]}
@@ -252,7 +256,7 @@ def candidatos(ahora):
         # 21-dic (Andrés): la LVBP solo sale con abridores publicados (abajo); se quitó la versión con lanzador promedio.
         # ---- LVBP con abridores (19-dic, en prueba): cuando salen los dos abridores, el motor corre con ellos y las cuotas
         # de TriunfoBet (repo privado → datos/lvbp_senal.json). Mismas reglas del CTF; informativo y sin aviso hasta medirlo.
-        if g["deporte"] == "LVBP":
+        if beisbol.es(g["deporte"]):
             for sj in SENAL_LVBP:
                 if g.get("mlb") and sj.get("game_pk") and str(sj["game_pk"]) != str(g["mlb"]):   # doble juego
                     continue
@@ -271,8 +275,8 @@ def candidatos(ahora):
                     out.append(dict(base, id=f"{g['id']}|{ap}|abridor", cat="prueba", tipo="abridor", apuesta=ap, casa="TriunfoBet",
                                     cuota=c, p=round(pm, 4), ev=round(ev, 4), meta=meta, v=2,
                                     por_que=[f"Abridores: {sj.get('sp_visita')} ({g['visita']}) vs {sj.get('sp_local')} ({g['local']}).",
-                                             f"TriunfoBet paga {c:.2f}; el motor LVBP con esos abridores le da {pm:.0%} (justa {1 / pm:.2f}): {ev:+.1%} de valor.",
-                                             *_kalshi_lvbp(g, meta), "LVBP con abridores: en prueba, se mide."]))
+                                             f"TriunfoBet paga {c:.2f}; el motor {g['deporte']} con esos abridores le da {pm:.0%} (justa {1 / pm:.2f}): {ev:+.1%} de valor.",
+                                             *_kalshi_lvbp(g, meta), f"{g['deporte']} con abridores: en prueba, se mide."]))
         # ---- viento (NFL)
         cl = CL.get(f"{g['deporte']}|{g['local']}|{g['visita']}|{g['inicio'][:10]}")
         lt = (g.get("total") or {}).get("linea")
@@ -315,7 +319,7 @@ def candidatos(ahora):
             if o:
                 c["tb"] = {k: o.get(k) for k in ("apuesta", "cuota", "ev", "cmp", "linea", "misma_linea")}
                 rv = ((gm.get(c["juego"]) or {}).get("tb_conf") or {}).get(_clave(c.get("meta") or {})) or {}
-                c["tb"]["conf"] = bool(c["tipo"] == "viento" or c["deporte"] == "LVBP" or rv.get("ok"))
+                c["tb"]["conf"] = bool(c["tipo"] == "viento" or beisbol.es(c["deporte"]) or rv.get("ok"))
                 if c["tipo"] == "viento":   # la ventaja del viento es la de la baja con viento, no la de Pinnacle
                     c["tb"]["ev"] = round(P_VIENTO * o["cuota"] - 1, 4) if o["misma_linea"] else None
                     c["tb"]["cmp"] = "=" if o["misma_linea"] else None
@@ -413,7 +417,7 @@ def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
         if not o:
             return f"TriunfoBet ya no ofrece «{h['apuesta']}»"
         if o.get("ev") is not None and o["ev"] < EV_MIN:
-            ref = "el motor" if g.get("deporte") == "LVBP" else "Pinnacle"   # 21-dic: fuera de la LVBP el precio justo es el de Pinnacle
+            ref = "el motor" if beisbol.es(g.get("deporte")) else "Pinnacle"   # 21-dic: fuera de la LVBP el precio justo es el de Pinnacle
             return f"TriunfoBet paga {o['cuota']:.2f} y el valor contra {ref} quedó en {o['ev']:+.1%} (pide 3 %)"
         return "la cuota de TriunfoBet salió del rango de 1.70 a 4.00 o el valor pasó de 15 %"
     o = next((o for o in g.get("valor") or [] if o.get("apuesta") == h["apuesta"]), None)
@@ -654,7 +658,7 @@ def correr(ahora=None):
                     if avisar.aviso_pick(dict(hh, cat="lvbp"), prueba=True):
                         hh["avisado"] = t
                 except Exception as e:  # noqa: BLE001
-                    print("aviso LVBP:", type(e).__name__, e)
+                    print("aviso béisbol:", type(e).__name__, e)
     # 20-dic (Andrés: «o es uno o es el otro»): la misma apuesta como CTF y como Dorado lleva UN solo aviso.
     # Primero va el Dorado; si su pareja ya se avisó, no se repite (queda marcado con la hora del primer aviso).
     def _pareja(h):
@@ -718,7 +722,7 @@ def correr(ahora=None):
     # 21-dic: precio de Pinnacle de esa misma apuesta hasta que empieza el juego, siga vivo el pick o no (cierre real)
     for h in hist.values():
         g = cartas.get(h.get("juego"))
-        if not g or g.get("en_juego") or h.get("tipo") in ("jugador", "abridor") or h.get("deporte") == "LVBP" or _empezo(h, ahora):
+        if not g or g.get("en_juego") or h.get("tipo") in ("jugador", "abridor") or beisbol.es(h.get("deporte")) or _empezo(h, ahora):
             continue
         try:
             p_ = _p_ahora(g, h.get("meta") or {})

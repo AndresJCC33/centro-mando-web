@@ -5,7 +5,7 @@ from datetime import timedelta
 from . import nombres, simulador, tiempo
 
 IGUAL = {"GANADO": "GANADA", "PERDIDO": "PERDIDA", "PUSH": "DEVUELTA", "NULO": "ANULADA"}
-MIN_JUEGO = {"Fútbol": 105, "NBA": 120, "NCAAB": 105, "NHL": 130, "NFL": 160, "NCAAF": 165, "LVBP": 120, "MLB": 120}   # antes no puede haber terminado
+MIN_JUEGO = {"Fútbol": 105, "NBA": 120, "NCAAB": 105, "NHL": 130, "NFL": 160, "NCAAF": 165, "LVBP": 120, "LIDOM": 120, "LMP": 100, "MLB": 120}   # antes no puede haber terminado
 
 
 class Marcadores:
@@ -37,11 +37,11 @@ class Marcadores:
         x = self.por_id.get(p["juego"])
         if x:
             return (*x["res"][:2], bool(x.get("prorroga")), "historial")
-        if p["deporte"] == "LVBP":
+        if p["deporte"] in ("LVBP", "LIDOM", "LMP"):
             x, inv = self._por_nombres(p, self.lvbp, 14 if p["sin_hora"] else 3)
             if x:
                 v, l = x["final"]
-                return (v, l, False, "LVBP") if inv else (l, v, False, "LVBP")
+                return (v, l, False, p["deporte"]) if inv else (l, v, False, p["deporte"])
         x, inv = self._por_nombres(p, [e for e in self.espn if e.get("deporte") == p["deporte"]], 14 if p["sin_hora"] else 3)
         if x:
             pro = p["deporte"] == "Fútbol" and any(k in str(x.get("detalle", "")).upper() for k in ("AET", "PEN"))

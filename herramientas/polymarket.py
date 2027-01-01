@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from emparejar import unir  # noqa: E402
+from beisbol import DEPS as BEIS  # noqa: E402
 
 BASE = "https://gamma-api.polymarket.com"
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
@@ -191,7 +192,7 @@ def anotar(juegos):
             empezo = datetime.fromisoformat(j["inicio"]) <= ahora
         except (KeyError, ValueError):
             empezo = True
-        if j.get("en_juego") or empezo or j.get("sin_hora") or j.get("deporte") == "LVBP":
+        if j.get("en_juego") or empezo or j.get("sin_hora") or j.get("deporte") in BEIS:
             continue
         r = unir(j["local"], j["visita"], j["inicio"], cands, horas=4, minimo=0.75)
         if not r:
@@ -224,7 +225,7 @@ if __name__ == "__main__":
         k = j["poly"]
         ks = (j.get("kalshi") or {}).get("p")
         print(f"  {j['deporte']:7} {j['local'][:22]:22} vs {j['visita'][:22]:22} | {k['l']} / {k['v']} | p {k['p']} | kalshi {ks} | vol ${k['vol']:,} 24h ${k['vol24']:,}")
-    sin = [f"{j['deporte']} {j.get('liga')}: {j['local']} vs {j['visita']}" for j in J if not j.get("poly") and j["deporte"] != "LVBP"]
+    sin = [f"{j['deporte']} {j.get('liga')}: {j['local']} vs {j['visita']}" for j in J if not j.get("poly") and j["deporte"] not in BEIS]
     print("sin Polymarket:", len(sin))
     for s in sin[:30]:
         print("   ", s)

@@ -1,4 +1,4 @@
-name: LVBP · hora del abridor y cuota de TriunfoBet (registro)
+name: Béisbol de invierno · abridores, cuota de TriunfoBet y motor de LIDOM y LMP
 # 19-dic (Andrés): ¿TriunfoBet mueve la cuota cuando se conoce el abridor? Cada 10 min de 11 am a 11:59 pm de Caracas
 # anota cuándo aparece cada abridor en statsapi y la cuota de TriunfoBet de ese momento. Solo registro: no da picks.
 on:
@@ -34,9 +34,9 @@ jobs:
         run: |
           git config user.name "centro-mando-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add datos/lvbp_abridores.json datos/lvbp_senal.json 2>/dev/null || git add datos/lvbp_abridores.json 2>/dev/null || exit 0
+          for f in lvbp_abridores lvbp_senal caribe caribe_senal cache/caribe; do [ -f datos/$f.json ] && git add datos/$f.json; done
           if git diff --cached --quiet; then exit 0; fi
-          git commit -q -m "LVBP abridores $(TZ=America/Caracas date '+%d-%b %H:%M')"
+          git commit -q -m "Abridores de béisbol $(TZ=America/Caracas date '+%d-%b %H:%M')"
           for i in 1 2 3 4 5; do
             git pull -q --rebase && git push -q && exit 0
             sleep $((i * 4))

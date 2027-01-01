@@ -37,11 +37,13 @@
   const FMT_DIA = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit' });
   const hoy = () => FMT_DIA.format(new Date());
   const menos = (f, n) => new Date(Date.parse(f + 'T12:00:00Z') - n * 86400000).toISOString().slice(0, 10);
-  const corto = (r, eq) => (r.deporte === 'LVBP' ? String(eq || '').split(' ')[0] : String(eq || ''));
+  // béisbol de invierno (sale de statsapi.mlb.com, no de ESPN): 1-ene-2027 entran LIDOM y LMP junto a la LVBP
+  const BEIS = ['LVBP', 'LIDOM', 'LMP'], esBei = (d) => BEIS.includes(d);
+  const corto = (r, eq) => (esBei(r.deporte) ? String(eq || '').split(' ')[0] : String(eq || ''));
   const final = (r) => {
     if (!r.marcador) return '—';
     const p = String(r.marcador).split('-');
-    if (p.length !== 2 || !(r.deporte === 'NBA' || r.deporte === 'LVBP') || !r.visitante) return String(r.marcador);
+    if (p.length !== 2 || !(r.deporte === 'NBA' || esBei(r.deporte)) || !r.visitante) return String(r.marcador);
     return `${corto(r, r.visitante)} ${p[0]} – ${p[1]} ${corto(r, r.local)}`;
   };
 
@@ -473,9 +475,8 @@
     return plegable('Análisis: puntos, rebotes, asistencias, triples y jugadores', ...hijos);
   };
   const LV_ST = [['carreras', 'Carreras'], ['hits', 'Hits'], ['hr', 'Jonrones'], ['ponches', 'Ponches (bateando)'], ['boletos', 'Boletos (bateando)']];
-  const analisisLVBP = (local, visita) => {
-    const L = AN && AN.lvbp && AN.lvbp[local];
-    const V = AN && AN.lvbp && AN.lvbp[visita];
+  const analisisLVBP = (local, visita, dep) => {
+    const T = (AN && AN[dep.toLowerCase()]) || {}, L = T[local], V = T[visita];
     if (!L || !V) return null;
     const filas = LV_ST.map(([k, t]) => {
       const pl = proy(L[k], V[k + '_c']);
@@ -485,9 +486,9 @@
     return plegable('Análisis: carreras, hits, jonrones, ponches y boletos',
       tablaAn(['Proyección', corto({ deporte: 'LVBP' }, local), corto({ deporte: 'LVBP' }, visita), 'Juego'], filas),
       el('p', 'detalle', `Total de carreras promedio en sus juegos: ${corto({ deporte: 'LVBP' }, local)} ${n1(L.total_prom)}, ${corto({ deporte: 'LVBP' }, visita)} ${n1(V.total_prom)}. Últimos 5: ${forma(L.ultimos)}; ${forma(V.ultimos)}.`),
-      el('p', 'nota', 'Temporada en curso, cajas oficiales de la LVBP. La proyección es el promedio entre lo que hace cada equipo y lo que permite su rival.'));
+      el('p', 'nota', 'Temporada en curso, cajas oficiales de la liga. La proyección es el promedio entre lo que hace cada equipo y lo que permite su rival.'));
   };
-  const analisisDe = (deporte, local, visita) => (deporte === 'Fútbol' ? analisisFutbol(local, visita) : deporte === 'NBA' ? analisisNBA(local, visita) : deporte === 'LVBP' ? analisisLVBP(local, visita) : null);
+  const analisisDe = (deporte, local, visita) => (deporte === 'Fútbol' ? analisisFutbol(local, visita) : deporte === 'NBA' ? analisisNBA(local, visita) : esBei(deporte) ? analisisLVBP(local, visita, deporte) : null);
 
 
   // ---------------------------------------------------------------- Historial
@@ -640,7 +641,7 @@
     LVBP: { C: 'Receptor', '1B': 'Primera base', '2B': 'Segunda base', '3B': 'Tercera base', SS: 'Campocorto', LF: 'Jardín izq.', CF: 'Jardín central',
       RF: 'Jardín der.', DH: 'Bateador designado', P: 'Lanzador', OF: 'Jardinero', IF: 'Infielder', Abridor: 'Abridor' },
   };
-  POS.NCAAB = POS.NBA; POS.NCAAF = POS.NFL;
+  POS.NCAAB = POS.NBA; POS.NCAAF = POS.NFL; POS.LIDOM = POS.LMP = POS.LVBP;
   const posTxt = (dep, p) => (p ? ((POS[dep] || {})[p] || p) : '');
   const filaBaja = (b, dep, x, k) => {
     const li = el('li', 'bj-item bj-' + b.sev);
@@ -720,7 +721,7 @@
   };
 
   // ---------------------------------------------------------------- Apuestas por jugador (presentación)
-  const GRUPO_J = { NBA: 'NBA', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'AMER', NCAAF: 'AMER', 'Fútbol': 'Fútbol', LVBP: 'LVBP' };
+  const GRUPO_J = { NBA: 'NBA', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'AMER', NCAAF: 'AMER', 'Fútbol': 'Fútbol', LVBP: 'LVBP', LIDOM: 'LIDOM', LMP: 'LMP' };
   const calidadDe = (dep, k) => {
     const q = JG && JG.calidad && (JG.calidad[GRUPO_J[dep]] || {})[k];
     if (!q || !q.cal) return null;
@@ -844,7 +845,7 @@
         seg.append(b);
       }
       cuerpo.append(seg);
-      if (dep === 'LVBP') {
+      if (esBei(dep)) {
         const ab = vista === 'l' ? x.l.abridor : vista === 'v' ? x.v.abridor : null;
         if (vista !== 'eq') cuerpo.append(el('p', 'pj-aviso', ab ? `Abridor anunciado: ${ab}.` : 'Abridor sin anunciar: los ponches salen cuando se conozca.'));
       }
@@ -976,7 +977,7 @@
       const c = mercadoConPick(g, j);
       if (c) notas.push(c === 'a favor' ? `El mercado va a favor del pick (${g.mejor.apuesta}): buena señal.` : `Ojo: el mercado va en contra del pick (${g.mejor.apuesta}).`);
     }
-    if (j.apertura_propia) notas.push('TriunfoBet publica la LVBP el mismo día: la «apertura» es nuestra primera foto (cada 30 min), sin su margen.');
+    if (j.apertura_propia) notas.push('TriunfoBet publica esta liga el mismo día: la «apertura» es nuestra primera foto (cada 30 min), sin su margen.');
     for (const n of notas) b.append(el('p', 'mk-nota', n));
     b.append(el('p', 'an-ley', `Líneas de ${(j.casa || 'DraftKings').replace('Draft Kings', 'DraftKings')}`));
     return b;
@@ -1023,7 +1024,7 @@
     }
     return s;
   };
-  const unidadTotal = (g) => ({ NHL: 'goles', 'Fútbol': 'goles', LVBP: 'carreras', MLB: 'carreras' }[g.deporte] || 'puntos');
+  const unidadTotal = (g) => ({ NHL: 'goles', 'Fútbol': 'goles', LVBP: 'carreras', LIDOM: 'carreras', LMP: 'carreras', MLB: 'carreras' }[g.deporte] || 'puntos');
   const tablaDatos = (d, g) => {
     // dos columnas, una por equipo: cara a cara
     const es = (h, i) => h === (i ? g.visita : g.local) || h === (g.cod || [])[i];
@@ -1065,7 +1066,7 @@
   // clima a la hora del juego (datos/clima.json): solo deportes al aire libre
   const bloqueClima = (g) => {
     const c = CL && CL.juegos ? CL.juegos[`${g.deporte}|${g.local}|${g.visita}|${g.inicio.slice(0, 10)}`] : null;
-    const alAire = ['NFL', 'NCAAF', 'Fútbol', 'LVBP'].includes(g.deporte);
+    const alAire = ['NFL', 'NCAAF', 'Fútbol', ...BEIS].includes(g.deporte);
     if (!c && !alAire) return null;
     const sec = el('section', 'an-bloque cl-sec');
     sec.append(el('h4', '', 'Clima a la hora del juego'));
@@ -1755,7 +1756,7 @@
     Mercado: ['Mercado', 'las cuotas sin margen (las de Pinnacle cuando las publica)'],
     'Mercado (Pinnacle)': ['Mercado', 'las cuotas de Pinnacle sin margen'],
     'Mercado (DraftKings)': ['DraftKings', 'las cuotas de DraftKings sin margen (en las supercopas no hay precio de Pinnacle)'],
-    'Mercado (TriunfoBet)': ['TriunfoBet', 'las cuotas de TriunfoBet sin margen (la LVBP no tiene Pinnacle)'],
+    'Mercado (TriunfoBet)': ['TriunfoBet', 'las cuotas de TriunfoBet sin margen (el béisbol de invierno no tiene Pinnacle)'],
     'Mercado (≈ por hándicap)': ['Mercado ≈', 'estimado desde el hándicap de Pinnacle, que no publica ganador en una paliza anunciada'],
     'Motor 1 (ratings)': ['Ratings', 'motor 1: fuerza de cada equipo por EPA por jugada, puntos y mariscal'],
     'Motor 2 (series)': ['Series', 'motor 2: simula el juego serie por serie, 100.000 veces'],
@@ -1765,6 +1766,8 @@
     'Motor NCAAF': ['Motor', 'ataque y defensa de cada equipo por puntos, y simulación del juego'],
     'Motor NBA': ['Motor', 'el motor de simulación de la NBA, con su margen propio'],
     'Motor LVBP': ['Motor', 'el motor de simulación de la LVBP, con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
+    'Motor LIDOM': ['Motor', 'nivel de cada bateador y lanzador (invierno y verano), con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
+    'Motor LMP': ['Motor', 'nivel de cada bateador y lanzador (invierno y verano), con los abridores publicados y la alineación oficial (mientras no salgan, es provisional)'],
     Temporada: ['Temporada', 'ventaja de casa y carreras de la temporada, mientras salen los abridores y corre el motor'],
     'Elo de CFBD': ['Elo CFBD', 'rating Elo de CollegeFootballData'],
     FINAL: ['FINAL', 'la que vale para el valor: la del mercado cuando hay; si no, la del motor'],
@@ -1866,7 +1869,7 @@
     if (!k && !pm) return null;
     const sec = el('section', 'an-bloque an-ks');
     sec.append(el('h4', '', k && pm ? 'Kalshi y Polymarket' : k ? 'Dinero en Kalshi' : 'Dinero en Polymarket'));
-    const pin = (g.fuentes || []).find((f) => f.n.startsWith('Mercado') && (g.deporte === 'LVBP' || f.n !== 'Mercado (TriunfoBet)') && f.n !== 'Mercado (≈ por hándicap)');
+    const pin = (g.fuentes || []).find((f) => f.n.startsWith('Mercado') && (esBei(g.deporte) || f.n !== 'Mercado (TriunfoBet)') && f.n !== 'Mercado (≈ por hándicap)');
     const pp = pin ? (pin.p.length === 3 ? pin.p : [pin.p[0], 1 - pin.p[0]]) : null;
     const n3 = (k || pm).p.length === 3;
     const nombres = n3 ? [g.local, 'Empate', g.visita] : [g.local, g.visita];
@@ -1875,7 +1878,7 @@
     const cols = [['', '']];
     if (k) cols.push(['Kalshi', 'n']);
     if (pm) cols.push(['Polymarket', 'n']);
-    cols.push([g.deporte === 'LVBP' ? 'TriunfoBet' : g.sin_pinnacle ? 'DraftKings' : 'Pinnacle', 'n']);
+    cols.push([esBei(g.deporte) ? 'TriunfoBet' : g.sin_pinnacle ? 'DraftKings' : 'Pinnacle', 'n']);
     for (const [h, cl] of cols) th.append(el('th', cl, h));
     t.append(th);
     const celda = (p, i) => {
@@ -1915,7 +1918,7 @@
   // 19-dic: cuando la casa que más paga es TriunfoBet, la cuota de la tarjeta ya es la de allá
   const lineaTBpropia = (dep) => {
     const p = el('p', 'pk-tb pos');
-    p.append(logoTB(), el('b', '', 'TriunfoBet: '), document.createTextNode(dep === 'LVBP' ? 'esta cuota es la de TriunfoBet (valor contra el motor).' : 'esta cuota es la de TriunfoBet, la casa que más paga.'));
+    p.append(logoTB(), el('b', '', 'TriunfoBet: '), document.createTextNode(esBei(dep) ? 'esta cuota es la de TriunfoBet (valor contra el motor).' : 'esta cuota es la de TriunfoBet, la casa que más paga.'));
     return p;
   };
   const NOM_MK_TB = { ml: 'Ganador', dnb: 'Sin empate', dc: 'Doble oportunidad', hcp: 'Hándicap', tot: 'Total', ambos: 'Ambos marcan' };
@@ -1923,7 +1926,7 @@
   // LVBP: alineación oficial y abridores (19-dic, pedido de Andrés: ver cuando un equipo sale sin sus titulares)
   const _nq = (t) => sinAcento(String(t || '')).toLowerCase().replace(/\s+/g, ' ').trim();
   const bloqueAlineacion = (g) => {
-    if (!LA || !/LVBP/.test(g.id || '')) return null;
+    if (!LA || !esBei(g.deporte || (g.id || '').split('|')[0])) return null;
     const t0 = Date.parse(g.inicio);
     const r = g.mlb ? LA[g.mlb] : Object.values(LA).find((x) => _nq(x.local) === _nq(g.local) && _nq(x.visita) === _nq(g.visita)
       && Math.abs(Date.parse(x.inicio) - t0) < 8 * 3600e3);
@@ -1960,7 +1963,7 @@
     const [ps, n, mk, num, dato, ord, id] = x, p = jf(el('div', 'ali-j'), g, k, n, id, ps, num), claro = lumDe(col) > 0.62;
     p.innerHTML = `<svg viewBox="0 0 32 28" aria-hidden="true"><path d="${forma}" fill="${col}" stroke="${claro ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.8)'}" stroke-width="1.3" stroke-linejoin="round"/><text x="16" y="20" text-anchor="middle" fill="${claro ? '#14161b' : '#fff'}">${String(num || '').replace(/\D/g, '')}</text></svg>`;
     p.append(el('span', '', sinPartir(x.corto || apeAli(n))));
-    const pie = [ord ? `${ord}.º` : '', dato].filter(Boolean).join(' · ');
+    const pie = [ord || '', dato].filter(Boolean).join(' · ');
     if (mk && !/^\d/.test(mk)) p.append(el('small', mk === 'duda' ? 'duda' : '', mk)); else if (pie) p.append(el('small', '', pie));
     return p;
   };
@@ -2055,9 +2058,9 @@
     if (!o || (!o.l && !o.v)) return null;
     const s = el('section', 'an-bloque ali'); s.dataset.ali = g.id;
     for (const t of o.ojo || []) s.append(el('p', 'ali-ojo', t));
-    const los = [o.l, o.v].filter(Boolean), dib = g.deporte === 'NFL' ? o.l && o.v && los.every((x) => x.c && x.c2) : g.deporte === 'LVBP' ? los.every((x) => x.c) : g.deporte === 'NHL' ? los.every((x) => x.c) : !!LINEAS_CAMPO[g.deporte];
+    const los = [o.l, o.v].filter(Boolean), dib = g.deporte === 'NFL' ? o.l && o.v && los.every((x) => x.c && x.c2) : esBei(g.deporte) ? los.every((x) => x.c) : g.deporte === 'NHL' ? los.every((x) => x.c) : !!LINEAS_CAMPO[g.deporte];
     if (dib) {
-      s.append(g.deporte === 'NFL' ? campoNFL(g, o) : g.deporte === 'LVBP' ? campoLVBP(g, o) : canchaAli(g, o));
+      s.append(g.deporte === 'NFL' ? campoNFL(g, o) : esBei(g.deporte) ? campoLVBP(g, o) : canchaAli(g, o));
       if (g.deporte === 'NHL') {   // en la pista va la primera línea; las demás, debajo
         const resto = (x) => ((x || {}).f || []).filter((j) => !/^(Portero|1\.ª línea|1\.er par)$/.test(j[0]));
         s.append(el('h5', 'ali-h', 'Las otras líneas'), tablaAli(resto(o.l), resto(o.v), g));
@@ -2082,9 +2085,10 @@
     const nota = ['Toca un jugador para ver su temporada y sus últimos juegos'];
     if (!dib && [o.l, o.v].some((x) => x && x.f.some((j) => /^\d\/\d$/.test(j[2] || '')))) nota.push('3/5: arrancó 3 de los últimos 5');
     const DATO = { 'Fútbol': 'G goles, A asistencias, PJ partidos en su liga', NBA: 'Puntos por juego, últimos 12', NCAAB: 'Puntos por juego, últimos 10', NFL: 'Yardas por juego, últimos 8', NCAAF: 'Yardas por juego, últimos 8', NHL: 'Goles y asistencias en sus últimos 12', LVBP: 'Promedio al bate; EFE, efectividad' };
+    DATO.LIDOM = DATO.LMP = DATO.LVBP;
     if (dib && [o.l, o.v].some((x) => x && [...(x.c || []), ...x.f].some((j) => j[4]))) nota.push(DATO[g.deporte]);
-    if (g.deporte === 'LVBP' && [o.l, o.v].some((x) => x && (x.c || []).some((j) => j[5]))) nota.push('1.º a 9.º: turno al bate');
-    if ([o.l, o.v].some((x) => x && x.est === 'probable' && x.ult)) nota.push(g.deporte === 'LVBP' ? 'Probable: los de su último juego' : 'Probable: su último once, sin las bajas');
+    if (esBei(g.deporte) && [o.l, o.v].some((x) => x && (x.c || []).some((j) => j[5]))) nota.push('1.º a 9.º: turno al bate');
+    if ([o.l, o.v].some((x) => x && x.est === 'probable' && x.ult)) nota.push(esBei(g.deporte) ? 'Probable: los de su último juego' : 'Probable: su último once, sin las bajas');
     const fu = [...new Set([o.l, o.v].filter((x) => x && x.fuente).map((x) => x.fuente))]; if (fu.length) nota.push('Fuente: ' + fu.join(' y '));
     if (nota.length) s.append(el('p', 'nota', nota.join(' · ')));
     return s;
@@ -2094,7 +2098,7 @@
     const o = aliDe(g); if (!o) return null;
     const s = el('section', 'an-bloque ali-res');
     for (const t of o.ojo || []) s.append(el('p', 'ali-ojo', t));
-    if (g.deporte !== 'LVBP') for (const [k, q] of LADOS) {
+    if (!esBei(g.deporte)) for (const [k, q] of LADOS) {
       const x = o[k];
       if (x && x.est === 'oficial' && (x.falta || []).length) { const p = el('p', 'ali-no'); p.append(conEscudo(g[q], 'No arrancan: '), document.createTextNode(x.falta.join(', '))); s.append(p); }
     }
@@ -2250,7 +2254,7 @@
     L.push(pregunta, '', `Juego: ${g.local} (local) contra ${g.visita} (visitante). ${g.liga}, ${String(g.inicio).slice(0, 10)}${g.sin_hora ? '' : `, ${hora(g.inicio)} hora de Caracas`}.`);
     if (x) L.push(`Marcador ${x.fin ? 'final' : 'ahora'}: ${g.local} ${x.l}, ${g.visita} ${x.v}${x.fin ? '' : ` (${x.largo || x.corto})`}.`);
     L.push('Los datos de abajo son de mi página. Antes de responder, busca en la web las noticias, bajas y alineaciones más recientes. Responde en español, corto. No inventes datos: si algo no lo sabes, dilo.' + (x && x.fin ? '' : ' Si lo mejor es no apostar, dilo también.'));
-    const ab = g.deporte === 'LVBP' && LA ? g.mlb ? (LA[g.mlb] || {}).sp_local && LA[g.mlb] : Object.values(LA).find((q) => q && q.sp_local && _nq(q.local) === _nq(g.local) && _nq(q.visita) === _nq(g.visita) && Math.abs(Date.parse(q.inicio) - Date.parse(g.inicio)) < 8 * 3600e3) : null;
+    const ab = esBei(g.deporte) && LA ? g.mlb ? (LA[g.mlb] || {}).sp_local && LA[g.mlb] : Object.values(LA).find((q) => q && q.sp_local && _nq(q.local) === _nq(g.local) && _nq(q.visita) === _nq(g.visita) && Math.abs(Date.parse(q.inicio) - Date.parse(g.inicio)) < 8 * 3600e3) : null;
     if (ab) pon('Abridores', [`${ab.sp_local} (${g.local})`, `${ab.sp_visita} (${g.visita})`]);
     pon('Probabilidad de ganar', [...(g.fuentes || []).map((f) => `${f.n === 'FINAL' ? 'Final de la página' : f.n}: ${pr(f.p)}`),
       ...[['Kalshi', g.kalshi], ['Polymarket', g.poly]].map(([n, k]) => (k && k.p && k.p.every((v) => v != null) ? `${n}: ${pr(k.p)}` : ''))]);
@@ -2340,9 +2344,9 @@
     }
     if (m && g.tb && g.apostar && !pas.length) a.append(lineaTB(tbDe(g, m.meta)));   // si no es pick, está en la lista de TriunfoBet, más abajo
     if (g.sin_pinnacle) a.append(el('p', 'an-veredicto no', 'Informativo: sin precio de Pinnacle'));
-    if (!m && g.aviso) a.append(el('p', 'an-veredicto no', g.deporte === 'LVBP' && g.abr
+    if (!m && g.aviso) a.append(el('p', 'an-veredicto no', esBei(g.deporte) && g.abr
       ? `Abridores: ${g.abr.v} (${g.visita}) vs ${g.abr.l} (${g.local}) · informativo`
-      : g.deporte === 'LVBP' && 'abr' in g
+      : esBei(g.deporte) && 'abr' in g
       ? g.aviso : g.tb && g.tb.ref === 'motor'
       ? 'Informativo: valor según el motor'
       : g.aviso));
@@ -2378,7 +2382,7 @@
       fila.append(barraApilada(partes, f.n === 'FINAL' ? 30 : 24));
       if (f.n === 'FINAL') filaFinal.push(fila); else q.append(fila);
     }
-    if (g.kalshi && g.kalshi.p && (g.kalshi.vol >= KS_MIN || g.deporte === 'LVBP')) {   // 19-dic: Kalshi (dinero real): referencia aparte, no entra en FINAL
+    if (g.kalshi && g.kalshi.p && (g.kalshi.vol >= KS_MIN || esBei(g.deporte))) {   // 19-dic: Kalshi (dinero real): referencia aparte, no entra en FINAL
       const k = g.kalshi.p;
       const fila = el('div', 'an-fila an-ks-fila');
       fila.append(el('span', 'an-et', 'Kalshi'));
@@ -2638,7 +2642,7 @@
   const BANDERA = { 'Inglaterra': '🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'España': '🇪🇸', 'Alemania': '🇩🇪', 'Italia': '🇮🇹', 'Francia': '🇫🇷', 'Países Bajos': '🇳🇱',
     'Grecia': '🇬🇷', 'Bélgica': '🇧🇪', 'Austria': '🇦🇹', 'Dinamarca': '🇩🇰', 'Argentina': '🇦🇷', 'Brasil': '🇧🇷', 'México': '🇲🇽', 'Japón': '🇯🇵',
     'Turquía': '🇹🇷', 'Portugal': '🇵🇹', 'Escocia': '🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'Suiza': '🇨🇭', 'Polonia': '🇵🇱', 'Arabia Saudita': '🇸🇦',
-    'Champions League': '🇪🇺', 'Europa League': '🇪🇺', 'Conference League': '🇪🇺', NFL: '🇺🇸', NBA: '🇺🇸', NCAAB: '🇺🇸', NCAAF: '🇺🇸', NHL: '🇺🇸', LVBP: '🇻🇪' };
+    'Champions League': '🇪🇺', 'Europa League': '🇪🇺', 'Conference League': '🇪🇺', NFL: '🇺🇸', NBA: '🇺🇸', NCAAB: '🇺🇸', NCAAF: '🇺🇸', NHL: '🇺🇸', LVBP: '🇻🇪', LIDOM: '🇩🇴', LMP: '🇲🇽' };
   const bandera = (liga) => BANDERA[liga.split(' · ')[0]] || BANDERA[liga] || '';
   // escudos de ESPN (datos/logos.json, lo arma mercado.py); si no hay o no carga, queda la bandera
   let LG = null;
@@ -2718,9 +2722,9 @@
     return i;
   };
   // cabecera: los escudos reales de la liga elegida (o de las ligas del deporte) sobre la cancha
-  const LIGA_DEP = { NBA: ['NBA'], NFL: ['NFL'], NHL: ['NHL'], NCAAB: ['NCAAB'], NCAAF: ['NCAAF'], LVBP: ['LVBP'], MLB: ['MLB'] };
+  const LIGA_DEP = { NBA: ['NBA'], NFL: ['NFL'], NHL: ['NHL'], NCAAB: ['NCAAB'], NCAAF: ['NCAAF'], LVBP: ['LVBP'], LIDOM: ['LIDOM'], LMP: ['LMP'], MLB: ['MLB'] };
   // botones de deporte: el escudo de la liga (sobre círculo blanco) en vez del emoji, cuando carga
-  const LOGO_DEP = { NBA: 'NBA', LVBP: 'LVBP', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'NFL', NCAAF: 'NCAAF', MLB: 'MLB' };
+  const LOGO_DEP = { NBA: 'NBA', LVBP: 'LVBP', LIDOM: 'LIDOM', LMP: 'LMP', NCAAB: 'NCAAB', NHL: 'NHL', NFL: 'NFL', NCAAF: 'NCAAF', MLB: 'MLB' };
   const logosDeportes = () => {
     document.querySelectorAll('.deportes button').forEach((b) => {
       const k = LOGO_DEP[b.dataset.dep];
@@ -2863,7 +2867,7 @@
       const tbOk = jugableTB(enPD.casa, enPD.tb || tbDe(g, enPD.meta), enPD.en_tb);
       s.append(el('span', 'an-chip ' + (cayo ? 'an-cayo' : tbOk ? 'si an-' + enPD.cat : 'an-otras'),
         cayo ? `Se cayó · era ${nomPD}` : tbOk ? `${nomPD} · ${F.pcts(enPD.ev)}` : `Otras casas · ${F.pcts(enPD.ev)}`));
-    } else if (g.deporte === 'LVBP' && 'abr' in g) {
+    } else if (esBei(g.deporte) && 'abr' in g) {
       s.append(el('span', 'an-chip', g.abr ? 'Con abridores' : 'Provisional: sin abridores'));
     } else if (g.mejor || !g.tb) {
       const tbOk = g.apostar && jugableTB(g.mejor.casa, tbDe(g, g.mejor.meta));
@@ -2966,7 +2970,7 @@
     return s;
   };
   // 26-dic (Andrés): «más amigable»: el día se ve completo de un vistazo, una fila por liga, y se abre la que interesa
-  const ORDEN_DEP = ['NFL', 'NBA', 'LVBP', 'Fútbol', 'NCAAF', 'NHL', 'NCAAB', 'MLB'];
+  const ORDEN_DEP = ['NFL', 'NBA', ...BEIS, 'Fútbol', 'NCAAF', 'NHL', 'NCAAB', 'MLB'];
   const LIGAS_GRANDES = ['Champions League', 'Inglaterra · Premier League', 'España · LaLiga', 'Italia · Serie A', 'Alemania · Bundesliga', 'Francia · Ligue 1', 'Europa League', 'Conference League',
     'España · Copa del Rey', 'Inglaterra · FA Cup', 'Inglaterra · EFL Cup', 'Italia · Coppa Italia', 'Italia · Supercoppa', 'Alemania · DFB-Pokal', 'Francia · Coupe de France', 'Portugal · Primeira Liga',
     'Países Bajos · Eredivisie', 'Inglaterra · Championship', 'España · LaLiga 2', 'Italia · Serie B', 'Alemania · 2. Bundesliga', 'Francia · Ligue 2'];
@@ -3211,7 +3215,7 @@
   };
 
   // ---------------------------------------------------------------- Historial del motor (desde el 26-nov)
-  const DEP_ORDEN = ['NBA', 'NFL', 'NCAAF', 'NCAAB', 'NHL', 'Fútbol', 'LVBP'];
+  const DEP_ORDEN = ['NBA', 'NFL', 'NCAAF', 'NCAAB', 'NHL', 'Fútbol', ...BEIS];
   let mhTope = 40;
   // ---------------------------------------------------------------- Historial del motor: lista de todos los juegos
   let mhFiltro = 'todos';   // todos | pick | sin
@@ -3438,7 +3442,7 @@
         const nomL = (k3) => ({ l: x.local, v: x.visita, e: 'empate' })[k3];
         const ok = (b) => (b ? '✓' : '✗');
         const ls = [];
-        if (qa.mer != null) ls.push(`${ok(qa.mer)} ${x.deporte === 'LVBP' ? 'TriunfoBet' : 'Pinnacle'}: ${nomL(favDe(x, x.pm))}`);
+        if (qa.mer != null) ls.push(`${ok(qa.mer)} ${esBei(x.deporte) ? 'TriunfoBet' : 'Pinnacle'}: ${nomL(favDe(x, x.pm))}`);
         if (qa.mot != null) ls.push(`${ok(qa.mot)} Motor: ${nomL(favDe(x, mp))}`);
         if (qa.tot != null) ls.push(`${ok(qa.tot)} Total según el motor: ${qa.totDijo}`);
         if (qa.hcp != null) ls.push(`${ok(qa.hcp)} Hándicap según el motor: ${qa.hcpDijo}`);
@@ -3753,8 +3757,10 @@
     const PR_ = pd.filter((h) => catDe(h) === 'prop');
     if (PR_.length) filas.push({ ...fila('Props (informativo)', PR_), clave: 'prop', xs: PR_ });
     // 20-dic: la LVBP con abridores tiene récord propio (se avisa desde 5 %); el resto de «en prueba», aparte
-    const LA_ = pd.filter((h) => h.tipo === 'abridor');
-    filas.push({ ...fila('LVBP con abridores (en prueba)', LA_), clave: 'lvbp', xs: LA_ });
+    for (const d of BEIS) {
+      const LA_ = pd.filter((h) => h.tipo === 'abridor' && h.deporte === d);
+      if (d === 'LVBP' ? dep === 'Todos' || dep === d : LA_.length || dep === d) filas.push({ ...fila(`${d} con abridores (en prueba)`, LA_), clave: d.toLowerCase(), xs: LA_ });
+    }
     const EP_ = pd.filter((h) => h.cat === 'prueba' && h.tipo !== 'abridor');
     if (EP_.length) filas.push({ ...fila('En prueba (informativo)', EP_), clave: 'prueba', xs: EP_ });
     // los que se cayeron antes del juego: no cuentan, pero se muestra qué habría pasado (solo el neto)
@@ -3950,7 +3956,7 @@
     const cols = [['Líneas', (o) => nf(0).format(o.n)], ['Acertó', (o) => pc(o.ok, o.n), colorAc], ['Decía', (o) => pc(o.sp, o.n)],
       ['Con 60 %+', (o) => (o.n6 ? `${pc(o.ok6, o.n6)} (${o.n6})` : '—')]];
     // ---- 1 · alta o baja del partido (lo principal)
-    const UNI = { NBA: 'puntos', NCAAB: 'puntos', NFL: 'puntos', NCAAF: 'puntos', 'Fútbol': 'goles', LVBP: 'carreras', NHL: 'goles' };
+    const UNI = { NBA: 'puntos', NCAAB: 'puntos', NFL: 'puntos', NCAAF: 'puntos', 'Fútbol': 'goles', LVBP: 'carreras', LIDOM: 'carreras', LMP: 'carreras', NHL: 'goles' };
     const totJ = T2.filter((x) => !x.prorroga).map((x) => {
       const t = totDe(x); const real = x.res[0] + x.res[1];
       const conLinea = t.linea != null && t.p != null && real !== t.linea;
@@ -4318,7 +4324,7 @@
   };
 
   // ---------------------------------------------------------------- Pestaña Mercado
-  const UMBRAL_TOT = { NBA: 3, NCAAB: 3, NFL: 2, NCAAF: 2.5, NHL: 0.5, 'Fútbol': 0.5, LVBP: 1 };
+  const UMBRAL_TOT = { NBA: 3, NCAAB: 3, NFL: 2, NCAAF: 2.5, NHL: 0.5, 'Fútbol': 0.5, LVBP: 1, LIDOM: 1, LMP: 1 };
   const juegoMK = (j) => (JA && JA.juegos || []).find((x) => x.local === (j.n_local || j.local) && x.visita === (j.n_visita || j.visita)) || null;
   const pickDe = (g) => {
     if (!g) return null;
@@ -4631,7 +4637,7 @@
       const ci = $('#pk-info');
       ci.replaceChildren();
       const grupos = [['Otras casas', '', otras, 'otras'], ['Batacazo', '', bata, 'bata'], ['Props', '', prop, 'prop'],
-        ['En prueba', 'NCAAB y LVBP', prueba, 'prueba']].map(([t, sub, xs, k]) => [t, sub, xs.filter((x) => pasaF(x)), k]).filter(([, , xs]) => xs.length);
+        ['En prueba', 'NCAAB y béisbol de invierno', prueba, 'prueba']].map(([t, sub, xs, k]) => [t, sub, xs.filter((x) => pasaF(x)), k]).filter(([, , xs]) => xs.length);
       if (grupos.length) {
         ci.append(el('h2', 'pk-tit pk-info-tit', 'Informativos'));
         ci.append(el('p', 'pk-sub pk-info-sub', 'No se apuestan'));
@@ -4888,17 +4894,18 @@
     R.nota = `Fuente: ESPN${F && R.filas.length ? '. Solo publica los últimos que jugó' : ''}`;
     return R;
   };
-  const CLUB = { 692: 'Águilas', 693: 'Cardenales', 694: 'Caribes', 695: 'Leones', 696: 'Navegantes', 697: 'Tigres', 698: 'Tiburones', 699: 'Bravos' };
-  const fichaLVBP = (j, pos) => {
+  const CLUB = { 692: 'Águilas', 693: 'Cardenales', 694: 'Caribes', 695: 'Leones', 696: 'Navegantes', 697: 'Tigres', 698: 'Tiburones', 699: 'Bravos', 667: 'Águilas', 673: 'Águilas', 675: 'Cañeros' };   // las demás: la primera palabra, que en su liga no se repite
+  const LIGA_BEI = { lvbp: 135, lidom: 131, lmp: 132 };
+  const fichaLVBP = (j, pos, ruta) => {
     const p = ((j || {}).people || [])[0]; if (!p) return null;
     const G = { hitting: { s: [], l: [] }, pitching: { s: [], l: [] } };
-    // solo la LVBP: la fuente mezcla las demás ligas del Caribe
-    for (const x of p.stats || []) { const g = G[(x.group || {}).displayName]; if (g) g[x.type.displayName === 'season' ? 's' : 'l'].push(...(x.splits || []).filter((z) => (z.league || {}).id === 135)); }
+    // solo su liga: la fuente mezcla todas las del Caribe
+    for (const x of p.stats || []) { const g = G[(x.group || {}).displayName]; if (g) g[x.type.displayName === 'season' ? 's' : 'l'].push(...(x.splits || []).filter((z) => (z.league || {}).id === LIGA_BEI[ruta])); }
     const lanza = ((p.primaryPosition || {}).abbreviation === 'P' || /^(P|Abridor)$/.test(pos || '')) && G.pitching.l.length > 0 || !G.hitting.l.length, g = lanza ? G.pitching : G.hitting, D = FICHAS[lanza ? 'lvbp-P' : 'lvbp-B'];
     const val = (s, k) => (k === '_gp' ? `${s.wins}–${s.losses}` : k === '_ha' ? `${s.hits}–${s.atBats}` : s[k] == null || /^-?[.-]+-+$/.test(s[k]) ? null : String(s[k]));
     const fase = (t) => { const xs = g.s.filter((z) => z.gameType === t); return xs.find((z) => !z.team || z.numTeams) || xs[0]; };   // con varios equipos viene uno con la suma
-    const r = fase('R'), R = { anio: '', chicos: r ? D[0].map(([k, t]) => [t, val(r.stat, k)]).filter((x) => x[1] != null) : [], otras: [], cols: D[1], filas: [], nota: 'Fuente: MLB, datos oficiales de la LVBP', pos: (p.primaryPosition || {}).abbreviation, num: p.primaryNumber };
-    for (const [t, n] of [['L', 'Round Robin'], ['D', 'Comodín'], ['F', 'Comodín'], ['W', 'Final']]) { const z = fase(t); if (z) R.otras.push([n, lanza ? `${z.stat.inningsPitched} innings · ${z.stat.era} EFE · ${z.stat.strikeOuts} K` : `${z.stat.avg} · ${z.stat.homeRuns} HR · ${z.stat.rbi} CI en ${z.stat.gamesPlayed} JJ`]); }
+    const r = fase('R'), R = { anio: '', chicos: r ? D[0].map(([k, t]) => [t, val(r.stat, k)]).filter((x) => x[1] != null) : [], otras: [], cols: D[1], filas: [], nota: `Fuente: MLB, datos oficiales de la ${ruta.toUpperCase()}`, pos: (p.primaryPosition || {}).abbreviation, num: p.primaryNumber };
+    for (const [t, n] of ruta === 'lmp' ? [['W', 'Final'], ['L', 'Semifinal'], ['D', 'Primera ronda'], ['F', 'Primera ronda']] : [['L', 'Round Robin'], ['D', 'Comodín'], ['F', 'Comodín'], ['W', 'Final']]) { const z = fase(t); if (z) R.otras.push([n, lanza ? `${z.stat.inningsPitched} innings · ${z.stat.era} EFE · ${z.stat.strikeOuts} K` : `${z.stat.avg} · ${z.stat.homeRuns} HR · ${z.stat.rbi} CI en ${z.stat.gamesPlayed} JJ`]); }
     R.filas = g.l.map((z) => ({ rival: CLUB[(z.opponent || {}).id] || String((z.opponent || {}).name || '').split(' ')[0], largo: (z.opponent || {}).name || '', casa: !!z.isHome, t: Date.parse(z.date + 'T12:00:00-04:00') + ((z.game || {}).gameNumber || 1),
       res: `${z.isWin == null ? '' : z.isWin ? 'Ganó' : 'Perdió'}${lanza && z.stat.gamesStarted ? ' · abrió' : ''}`, v: D[1].map(([k]) => val(z.stat, k)) })).sort((a, b) => b.t - a.t).slice(0, 10);
     return R;
@@ -4910,7 +4917,7 @@
     const c = (a) => { const w = clavJ(a).split(' '); return w.length > 1 ? w[0][0] + ' ' + w.slice(1).join(' ') : a; }, z = xs.filter(([a]) => c(a) === c(n)), v = xs.filter(([a]) => nomF(apeAli(a)) === nomF(n)); return z.length === 1 ? z[0] : v.length === 1 ? v[0] : null;
   };
   const plantelF = (ruta, tid) => {
-    const k = `${ruta}|${tid}`, L = ruta === 'lvbp', y = anioLV();
+    const k = `${ruta}|${tid}`, L = ruta in LIGA_BEI, y = anioLV();
     if (!PLANT[k]) PLANT[k] = (L ? pedir(`https://statsapi.mlb.com/api/v1/teams/${tid}/roster?rosterType=fullSeason&season=${y}`, 12000).then((j) => (j.roster || []).map((a) => [a.person.fullName, a.person.id, (a.position || {}).abbreviation, a.jerseyNumber]))
       : pedirEspn(`${ruta}/teams/${tid}/roster`, 12000).then((j) => (j.athletes || []).flatMap((x) => (x.items ? x.items : x.position && typeof x.position === 'string' ? [] : [x])).map((a) => [a.displayName, a.id, (a.position || {}).abbreviation, a.jersey]))).catch((e) => { delete PLANT[k]; throw e; });
     return PLANT[k];
@@ -4922,7 +4929,7 @@
     const r = refVivo(g.id); if (!r || r.ruta === 'mlb') return Promise.reject(new Error('sin equipo'));
     return pedirEspn(`${r.ruta}/scoreboard/${r.ev}`).then((j) => { const c = ((j.competitions || [])[0] || {}).competitors || [], q = c.find((z) => z.homeAway === ((k === 'l') !== !!r.inv ? 'home' : 'away')); return [r.ruta, q.team.id]; });
   };
-  const rutaF = (g) => { const x = g.ruta ? g : jugadoresDe(g.local, g.visita), r = refVivo(g.id); return g.deporte === 'LVBP' ? 'lvbp' : (x && x.ruta) || (r && r.ruta) || ''; };
+  const rutaF = (g) => { const x = g.ruta ? g : jugadoresDe(g.local, g.visita), r = refVivo(g.id); return esBei(g.deporte) ? g.deporte.toLowerCase() : (x && x.ruta) || (r && r.ruta) || ''; };
   const quienEs = (F) => {
     const ruta = rutaF(F.g), a = aliDe(F.g) || {}, jx = F.g.tl ? F.g : jugadoresDe(F.g.local, F.g.visita);
     if (F.id && ruta) return Promise.resolve([ruta, F.id]);
@@ -4933,7 +4940,7 @@
   const traerFicha = (F) => quienEs(F).then(([ruta, id]) => {
     const k = `${ruta}|${id}`; if (FJ[k] && Date.now() - FJ[k].t < 5 * 60e3) return FJ[k].d;
     const dep = ruta.split('/')[0], u = `${FICHA_ESPN}${ruta}/athletes/${id}/`;
-    const p = dep === 'lvbp' ? pedir(`https://statsapi.mlb.com/api/v1/people/${id}?hydrate=stats(group=[hitting,pitching],type=[season,gameLog],season=${anioLV()},sportId=17,gameType=[R,F,D,L,W])`, 14000).then((j) => fichaLVBP(j, F.pos))
+    const p = dep in LIGA_BEI ? pedir(`https://statsapi.mlb.com/api/v1/people/${id}?hydrate=stats(group=[hitting,pitching],type=[season,gameLog],season=${anioLV()},sportId=17,gameType=[R,F,D,L,W])`, 14000).then((j) => fichaLVBP(j, F.pos, dep))
       : Promise.all([pedir(u + 'overview', 14000).catch((e) => { if (e.message === '404') return null; throw e; }), dep === 'soccer' ? null : pedir(u + 'gamelog', 14000).catch(() => null)]).then(([o, l]) => fichaEspn(ruta, o, l));
     return p.then((d) => { FJ[k] = { t: Date.now(), d }; return d; });
   });
@@ -4970,7 +4977,7 @@
       const p = el('p', 'fj-vacio', mal === 'sin' ? 'La fuente no publica estadísticas de este jugador.' : 'La fuente no respondió.'); caja.append(p);
       if (mal !== 'sin') { const b = el('button', 'fj-otra', 'Intentar de nuevo'); b.type = 'button'; b.addEventListener('click', () => abrirFicha(F)); caja.append(b); }
     } else if (!d) { const e = el('div', 'fj-esp'); e.setAttribute('role', 'status'); e.setAttribute('aria-label', 'Buscando sus números'); for (let i = 0; i < 9; i++) e.append(el('i')); caja.append(e); } else {
-      const ruta = rutaF(F.g), hoy = anioF(ruta.split('/')[0]), vieja = d.anio && d.anio !== hoy && !/^soccer|^lvbp/.test(ruta);
+      const ruta = rutaF(F.g), hoy = anioF(ruta.split('/')[0]), vieja = d.anio && d.anio !== hoy && !/^(soccer|lvbp|lidom|lmp)/.test(ruta);
       if (d.chicos.length) {
         const s = el('section'), g1 = el('dl', 'fj-g'), g2 = el('dl', 'fj-c');
         s.append(el('h3', '', vieja ? `Temporada ${d.anio}: en esta no ha jugado` : d.anio ? `Temporada ${d.anio}` : 'Esta temporada'));
@@ -5161,7 +5168,7 @@
   const pasaF = (x, liga = x.liga) => pasaDia(x) && pasaLiga(liga);
   const anotar = (tab, xs, ligaDe = (x) => x.liga) => { CUENTAS[tab] = xs.map((x) => ({ dia: diaDe(x), liga: ligaDe(x) })); };
   const EEUU = new Set(['NBA', 'NCAAB', 'NFL', 'NCAAF', 'NHL', 'MLB']);
-  const paisDe = (l) => (l.includes(' · ') ? l.split(' · ')[0] : EEUU.has(l) ? 'Estados Unidos' : l === 'LVBP' ? 'Venezuela'
+  const paisDe = (l) => (l.includes(' · ') ? l.split(' · ')[0] : EEUU.has(l) ? 'Estados Unidos' : l === 'LVBP' ? 'Venezuela' : l === 'LIDOM' ? 'República Dominicana' : l === 'LMP' ? 'México'
     : /Champions|Europa League|Conference/.test(l) ? 'Europa (UEFA)' : l);
   const ligaCorta = (l) => (l.includes(' · ') ? l.split(' · ').slice(1).join(' · ') : l);
   const conFiltro = () => `${fDia === 'todos' ? '' : fDia === 'hoy' ? ' para hoy' : fDia === 'ayer' ? ' de ayer' : fDia === 'vivo' ? ' en vivo' : ' para mañana'}${fLiga ? ` en ${fLiga}` : ''}`;
@@ -5414,6 +5421,16 @@
       ['Abridores', 'Toma los abridores anunciados. Sin abridor anunciado usa uno promedio y no da pick.'],
       ['Simulación', 'Juega el partido turno al bate por turno al bate miles de veces y saca la probabilidad de ganar, del total de carreras y del run line.'],
       ['Pick en prueba', 'Pinnacle no publica la LVBP: con los dos abridores confirmados, el motor se compara con TriunfoBet y avisa desde 5 % de valor.']] },
+    LIDOM: { t: 'Cómo trabaja el motor de la LIDOM', p: [
+      ['Cada jugador', 'Mide a cada bateador y lanzador en ponches, boletos, jonrones, extrabases y sencillos: lo que hizo en invierno y en verano (Grandes Ligas, ligas menores y Liga Mexicana), cada nivel con su traducción.'],
+      ['El juego', 'Junta los nueve de la alineación, los ponches y boletos del abridor y los del bullpen de las últimas semanas, y los convierte en la probabilidad de ganar y en carreras.'],
+      ['Probado', 'En 145 juegos de esta temporada con cuotas de bet365, 1xBet y Kalshi, sus porcentajes quedaron más cerca de lo que pasó que los del cierre. El total de carreras no le gana a la línea: se muestra, pero no da picks.'],
+      ['Pick en prueba', 'Pinnacle no publica esta liga: con los dos abridores confirmados, el motor se junta con el precio de TriunfoBet y avisa desde 5 % de valor.']] },
+    LMP: { t: 'Cómo trabaja el motor de la Liga Mexicana del Pacífico', p: [
+      ['Cada jugador', 'Mide a cada bateador y lanzador en ponches, boletos, jonrones, extrabases y sencillos: lo que hizo en invierno y en verano (Grandes Ligas, ligas menores y Liga Mexicana), cada nivel con su traducción.'],
+      ['El juego', 'Junta los nueve de la alineación, los ponches y boletos del abridor y los del bullpen de las últimas semanas, y los convierte en la probabilidad de ganar y en carreras, con el efecto de cada estadio.'],
+      ['Probado', 'En 319 juegos de esta temporada con cuotas de bet365, 1xBet y Kalshi, sus porcentajes quedaron más cerca de lo que pasó que los del cierre, y en los totales también.'],
+      ['Pick en prueba', 'Pinnacle no publica esta liga: con los dos abridores confirmados, el motor se junta con el precio de TriunfoBet y avisa desde 5 % de valor.']] },
     'Fútbol': { t: 'Cómo trabaja el motor de fútbol', p: [
       ['Historia', 'Baja los resultados de las ligas europeas (football-data) y de la Champions, y mide la fuerza de ataque y de defensa de cada equipo.'],
       ['Goles esperados', 'Calcula cuántos goles debería marcar cada equipo en ese partido, según su fuerza y si juega en casa.'],
@@ -5665,7 +5682,7 @@
     const a = apodo(g, n);
     if (a !== n) return a;
     if (['NBA', 'NFL', 'NHL'].includes(g.deporte)) return (n.match(NOM2) || [])[1] || n.split(' ').pop();
-    if (g.deporte === 'LVBP') return /La Guaira/.test(n) ? 'La Guaira' : n.split(' ')[0];
+    if (esBei(g.deporte)) return /La Guaira/.test(n) ? 'La Guaira' : n.split(' ')[0];
     if (['NCAAF', 'NCAAB'].includes(g.deporte)) return n.split(' ').slice(0, -1).join(' ').replace(/ (Green|Tar|Fighting|Thundering|Golden|Black|Blue|Red|Nittany|Crimson|Yellow|Horned|Scarlet|Sun|Demon|Mean|Big|Rainbow|Screaming)$/, (m) => (/Bowling/.test(n) ? m : '')) || n;
     return n;
   };
@@ -5753,8 +5770,17 @@
     'Estadio Nueva Esparta': ['Estadio Nueva Esparta', 'Porlamar', 330, 406, 330, 'isla'], 'Estadio Universitario': ['Estadio Universitario', 'Caracas', 347, 385, 347, 'avila'],
     'Monumental Simon Bolivar': ['Monumental Simón Bolívar', 'Caracas', 341, 405, 330, 'avila'], 'Estadio Alfonso Carrasquel': ['Estadio Alfonso «Chico» Carrasquel', 'Puerto La Cruz', 325, 400, 325, 'mar'],
     'Estadio Luis Aparicio': ['Estadio Luis Aparicio El Grande', 'Maracaibo', 325, 365, 325, 'puente'], 'Estadio Antonio Herrera Gutierrez': ['Estadio Antonio Herrera Gutiérrez', 'Barquisimeto', 328, 407, 336, 'ocaso'],
+    // LIDOM y LMP (1-ene): las medidas que publica MLB y, donde faltan, Wikipedia o Baseball-Reference; null: nadie las publica, no se escriben
+    'Estadio Quisqueya Juan Marichal': ['Estadio Quisqueya Juan Marichal', 'Santo Domingo', 335, 411, 335, 'caribe'], 'Estadio Cibao': ['Estadio Cibao', 'Santiago', 335, 385, 335, 'monumento'],
+    'Estadio Tetelo Vargas': ['Estadio Tetelo Vargas', 'San Pedro de Macorís', 330, 385, 330, 'caribe'], 'Estadio Francisco Micheli': ['Estadio Francisco Micheli', 'La Romana', 330, 390, 330, 'caribe'],
+    'Estadio Julian Javier': ['Estadio Julián Javier', 'San Francisco de Macorís', 330, 385, 330, 'cerros'], 'Estadio Nido de los Aguilas': ['El Nido de los Águilas', 'Mexicali', 330, 400, 330, 'desierto'],
+    'Estadio Panamericano de los Charros': ['Estadio Panamericano', 'Zapopan', 330, 415, 325, 'agave'], 'Coloso del Pacifico': ['Coloso del Pacífico', 'Tepic', 325, 400, 325, 'agave'],
+    'Chevron Park': ['Chevron Park', 'Los Mochis', null, null, null, 'siembra'], 'Estadio Manuel Ciclon Echeverria': ['Estadio Manuel «Ciclón» Echeverría', 'Navojoa', 328, 400, 328, 'desierto'],
+    'Estadio Fernando Valenzuela': ['Estadio Fernando Valenzuela', 'Hermosillo', 325, 400, 325, 'desierto'], 'Estadio Juan Ley Fong': ['Estadio Juan Ley Fong', 'Culiacán', 322, 410, 322, 'siembra'],
+    'Estadio Teodoro Mariscal': ['Estadio Teodoro Mariscal', 'Mazatlán', 325, 400, 325, 'faro'], 'Estadio de los Yaquis': ['Estadio de los Yaquis', 'Ciudad Obregón', 325, 400, 325, 'desierto'],
+    'Kuroda Park': ['Kuroda Park', 'Guasave', null, null, null, 'siembra'],
   };
-  const CIELOS = { avila: ['#0a1630', '#27466b'], cerros: ['#0b1430', '#33406e'], pittier: ['#08182a', '#2a5360'], isla: ['#0c1a3a', '#c2698a'], mar: ['#071a33', '#2c6f8f'], puente: ['#0d1230', '#5b4a86'], ocaso: ['#3a1747', '#f08a3c'] };
+  const CIELOS = { avila: ['#0a1630', '#27466b'], cerros: ['#0b1430', '#33406e'], pittier: ['#08182a', '#2a5360'], isla: ['#0c1a3a', '#c2698a'], mar: ['#071a33', '#2c6f8f'], puente: ['#0d1230', '#5b4a86'], ocaso: ['#3a1747', '#f08a3c'], caribe: ['#062338', '#2f93a3'], monumento: ['#101a44', '#7a5a9a'], desierto: ['#2c1440', '#ee7b46'], faro: ['#0a1f44', '#d98a6a'], agave: ['#1b1546', '#a8588a'], siembra: ['#0e2038', '#c99a52'] };
   const PAISAJES = {
     avila: '<path fill="#1f4a50" d="M0 66V44Q34 26 70 31T138 17Q176 7 214 19T288 25T360 41V66Z"/><path fill="#163639" d="M0 66V54Q50 40 96 47T190 37T284 43T360 53V66Z"/><path fill="#ffe9a8" d="M175 7h3v5h-3z"/><path fill="#0c1622" d="M2 66v-8h11v8zM16 66v-14h7v14zM26 66v-9h7v9zM39 66v-9h7v9zM47 66v-14h7v14zM60 66v-15h7v15zM73 66v-11h9v11zM88 66v-15h7v15zM98 66v-11h14v11zM113 66v-15h7v15zM126 66v-10h14v10zM143 66v-11h9v11zM158 66v-14h7v14zM168 66v-7h14v7zM188 66v-6h7v6zM201 66v-6h11v6zM215 66v-9h7v9zM225 66v-7h14v7zM242 66v-12h9v12zM254 66v-9h14v9zM269 66v-6h9v6zM279 66v-12h9v12zM289 66v-13h7v13zM297 66v-16h14v16zM312 66v-8h14v8zM327 66v-15h7v15zM340 66v-7h7v7zM353 66v-11h11v11z"/><path fill="#ffd98a" d="M9 63h1.5v1.5h-1.5zM4 63h1.5v1.5h-1.5zM18 63h1.5v1.5h-1.5zM17 57h1.5v1.5h-1.5zM27 59h1.5v1.5h-1.5zM30 63h1.5v1.5h-1.5zM40 59h1.5v1.5h-1.5zM43 63h1.5v1.5h-1.5zM49 59h1.5v1.5h-1.5zM51 61h1.5v1.5h-1.5zM63 55h1.5v1.5h-1.5zM62 62h1.5v1.5h-1.5zM74 59h1.5v1.5h-1.5zM79 63h1.5v1.5h-1.5zM90 56h1.5v1.5h-1.5zM92 58h1.5v1.5h-1.5zM103 62h1.5v1.5h-1.5zM101 58h1.5v1.5h-1.5zM116 55h1.5v1.5h-1.5zM117 58h1.5v1.5h-1.5zM136 63h1.5v1.5h-1.5zM128 59h1.5v1.5h-1.5zM145 60h1.5v1.5h-1.5zM147 63h1.5v1.5h-1.5zM161 58h1.5v1.5h-1.5zM161 54h1.5v1.5h-1.5zM170 62h1.5v1.5h-1.5zM176 61h1.5v1.5h-1.5zM191 62h1.5v1.5h-1.5zM191 62h1.5v1.5h-1.5zM209 62h1.5v1.5h-1.5zM204 63h1.5v1.5h-1.5zM218 62h1.5v1.5h-1.5zM217 60h1.5v1.5h-1.5zM228 62h1.5v1.5h-1.5zM232 61h1.5v1.5h-1.5zM247 59h1.5v1.5h-1.5zM248 57h1.5v1.5h-1.5zM257 63h1.5v1.5h-1.5zM257 62h1.5v1.5h-1.5zM273 63h1.5v1.5h-1.5zM272 62h1.5v1.5h-1.5zM284 58h1.5v1.5h-1.5zM284 58h1.5v1.5h-1.5zM293 57h1.5v1.5h-1.5zM293 57h1.5v1.5h-1.5zM304 63h1.5v1.5h-1.5zM301 62h1.5v1.5h-1.5zM314 61h1.5v1.5h-1.5zM322 63h1.5v1.5h-1.5zM329 55h1.5v1.5h-1.5zM328 58h1.5v1.5h-1.5zM342 61h1.5v1.5h-1.5zM344 63h1.5v1.5h-1.5zM359 60h1.5v1.5h-1.5zM355 63h1.5v1.5h-1.5z"/>',
     cerros: '<path fill="#2a3d6b" d="M0 66V50Q44 30 92 43T180 34T268 42T360 32V66Z"/><path fill="#1a294d" d="M0 66V57Q60 47 130 55T250 50T360 56V66Z"/>',
@@ -5763,6 +5789,12 @@
     mar: '<circle cx="286" cy="22" r="9" fill="#fff3cf"/><path fill="#134463" d="M0 50H360V68H0Z"/><path fill="#0f3148" d="M18 51Q46 30 78 41T132 51ZM176 51Q204 38 230 44T272 51Z"/><path fill="#fff3cf" opacity=".5" d="M274 53h24v1.500h-24zM279 57h14v1.500h-14zM270 61h30v1.500h-30z"/>',
     puente: '<path fill="none" stroke="#e9e2ff" stroke-width="1.3" opacity=".75" d="M322 3 314 16 320 17 309 33"/><path fill="#33406f" d="M0 55H360V68H0Z"/><path stroke="#c9cfe6" stroke-width="2" d="M0 50H360"/><path stroke="#c9cfe6" stroke-width="2.4" fill="none" d="M56 60 62 30 68 60M118 60 124 30 130 60M180 60 186 30 192 60M242 60 248 30 254 60M304 60 310 30 316 60"/><path stroke="#c9cfe6" stroke-width=".8" fill="none" d="M62 31 40 50M62 31 84 50M124 31 102 50M124 31 146 50M186 31 164 50M186 31 208 50M248 31 226 50M248 31 270 50M310 31 288 50M310 31 332 50"/>',
     ocaso: '<circle cx="98" cy="46" r="17" fill="#ffd27a"/><path fill="#5a2347" d="M0 66V52Q60 42 120 49T250 44T360 50V66Z"/><path fill="#2c1230" d="M262 66 264.5 12 267 9 269.5 12 272 66Z"/><path fill="#3c1838" d="M0 66V60Q90 53 180 59T360 57V66Z"/>',
+    caribe: '<circle cx="84" cy="20" r="8" fill="#fff3cf"/><path fill="#0e4a5e" d="M0 51H360V68H0Z"/><path fill="#fff3cf" opacity=".45" d="M73 54h22v1.500h-22zM77 58h14v1.500h-14zM68 62h32v1.500h-32z"/><path fill="#0a3344" d="M150 52q40-9 84-2t66 2Z"/><path stroke="#071a1f" stroke-width="2.3" fill="none" d="M22 67Q25 48 18 35"/><path fill="#071a1f" d="M18 35q-15-8-20 3 11-6 20-3-3-14-15-13 10 4 15 13 5-13 17-10-11 2-17 10 14-4 18 8-7-9-18-8Z"/><path stroke="#071a1f" stroke-width="2.3" fill="none" d="M300 67Q303 48 296 35"/><path fill="#071a1f" d="M296 35q-15-8-20 3 11-6 20-3-3-14-15-13 10 4 15 13 5-13 17-10-11 2-17 10 14-4 18 8-7-9-18-8Z"/><path stroke="#071a1f" stroke-width="2.3" fill="none" d="M336 67Q333 48 340 35"/><path fill="#071a1f" d="M340 35q-15-8-20 3 11-6 20-3-3-14-15-13 10 4 15 13 5-13 17-10-11 2-17 10 14-4 18 8-7-9-18-8Z"/>',
+    monumento: '<path fill="#2c3a72" d="M0 66V46L52 30 96 42 150 22 214 40 268 26 322 42 360 34V66Z"/><path fill="#18224a" d="M0 66V56Q70 40 138 48T262 46T360 56V66Z"/><path fill="#f1ead8" d="M268 50h34v-4h-34zM272 46h26v-5h-26zM279 41h12V12h-12zM282 12h6V6h-6z"/><path fill="#c9bd9f" d="M287 12h4v29h-4z"/><path fill="#f1ead8" d="M284 6l1-5 1 5z"/>',
+    desierto: '<circle cx="252" cy="44" r="15" fill="#ffd08a"/><path fill="#6b2f4a" d="M0 66V46H34L40 30H92L100 46H150V66ZM206 66V50H236L242 36H300L308 50H360V66Z"/><path fill="#3a1a35" d="M0 66V58Q80 50 170 57T360 55V66Z"/><path fill="none" stroke="#1c0f22" stroke-width="5" stroke-linecap="round" d="M66 67V30"/><path fill="none" stroke="#1c0f22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M57 42v9h9M75 38v9h-9"/><path fill="none" stroke="#1c0f22" stroke-width="5" stroke-linecap="round" d="M176 67V40"/><path fill="none" stroke="#1c0f22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M167 49v9h9M185 45v9h-9"/><path fill="none" stroke="#1c0f22" stroke-width="5" stroke-linecap="round" d="M322 67V26"/><path fill="none" stroke="#1c0f22" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M313 39v9h9M331 35v9h-9"/>',
+    faro: '<path fill="#12385c" d="M0 50H360V68H0Z"/><path fill="#0d2340" d="M206 52Q222 26 256 18 288 24 306 52Z"/><path fill="#fff" d="M252 18V8h8v10z"/><path fill="#ffd23f" d="M253 4h6v4h-6z"/><path fill="#ffe9a8" opacity=".35" d="M253 6 150 0V16ZM259 6 360 0V16Z"/><path fill="#0d2340" d="M34 52q16-15 36-13t32 13ZM112 52q10-8 22-7t18 7Z"/><path fill="#ffd9a0" opacity=".5" d="M20 56h40v1.500h-40zM120 60h50v1.500h-50zM320 57h30v1.500h-30z"/>',
+    agave: '<path fill="#4a3472" d="M0 66V52L74 46 124 22 138 21 192 46 360 52V66Z"/><path fill="#d8cdea" d="M118 25 124 22 138 21 146 25 138 28 132 25 126 29Z"/><path fill="#2a2052" d="M0 66V58Q90 48 190 55T360 53V66Z"/><path fill="#16202f" d="M28 67l-15-13 11 8-9-17 9 14-1-20 5 19 5-19-1 20 9-14-9 17 11-8Z"/><path fill="#16202f" d="M82 67l-15-13 11 8-9-17 9 14-1-20 5 19 5-19-1 20 9-14-9 17 11-8Z"/><path fill="#16202f" d="M214 67l-15-13 11 8-9-17 9 14-1-20 5 19 5-19-1 20 9-14-9 17 11-8Z"/><path fill="#16202f" d="M262 67l-15-13 11 8-9-17 9 14-1-20 5 19 5-19-1 20 9-14-9 17 11-8Z"/><path fill="#16202f" d="M330 67l-15-13 11 8-9-17 9 14-1-20 5 19 5-19-1 20 9-14-9 17 11-8Z"/>',
+    siembra: '<circle cx="92" cy="45" r="13" fill="#ffe0a0"/><path fill="#274a3c" d="M0 66V52Q60 44 130 50T262 44T360 51V66Z"/><path fill="#16382b" d="M0 56H360V68H0Z"/><path stroke="#3f7a4e" stroke-width="1.5" d="M180 55 20 68M180 55 70 68M180 55 120 68M180 55 165 68M180 55 200 68M180 55 245 68M180 55 295 68M180 55 345 68"/><path fill="#0e2a20" d="M286 56V38h10v18zM299 56V32h10v24zM312 56V38h10v18zM284 38q7-7 14 0zM297 32q7-7 14 0zM310 38q7-7 14 0z"/>',
   };
   // de pies en el terreno (el plato es 0,0) a la pantalla, vistos desde atrás del plato
   const enP = (x, y) => { const k = 1 / (y + 200); return [180 + 300 * x * k, 15 + 38000 * k]; };
@@ -5774,14 +5806,14 @@
   let nCampo = 0;
   // bas: el apellido de quien está en 1.ª, 2.ª y 3.ª (o vacío); c: color del local; pq: nombre del parque; logo: escudo del local
   const dibujoEstadio = ({ bas, c, pq, logo, chico }) => {
-    const [, , L, C, R, es] = PARQUES[pq] || ['', '', 330, 400, 330, 'cerros'], id = 'ce' + ++nCampo, cerca = [], G = Math.PI / 180;
+    const q = PARQUES[pq] || ['', '', null, null, null, 'cerros'], es = q[5], [L, C, R] = q[2] ? q.slice(2, 5) : [330, 400, 330], id = 'ce' + ++nCampo, cerca = [], G = Math.PI / 180;
     for (let a = -45; a <= 45; a += 5) { const l = a < 0 ? L : R, r = l + (C - l) * Math.cos(2 * a * G); cerca.push([r * Math.sin(a * G), r * Math.cos(a * G)]); }
     const pie = cerca.map(([x, y]) => enP(x, y)), top = pie.map(([x, y]) => [x, y - 15]), seg = cerca.map(([x, y]) => enP(x * 0.955, y * 0.955)), casa = enP(0, -6);
     const arena = [enP(0, -14)]; for (let a = -180; a <= 180; a += 6) { const x = 95 * Math.sin(a * G), y = 60.5 + 95 * Math.cos(a * G); if (y > Math.abs(x) - 7) arena.push(enP(x, y)); }
     const cuadro = [[0, 12], [52, 63.6], [0, 115], [-52, 63.6]].map(([x, y]) => enP(x, y)), B = [[63.6, 63.6], [0, 127.3], [-63.6, 63.6]].map(([x, y]) => enP(x, y)), P0 = enP(0, 0), M = enP(0, 60.5);
     const franjas = [160, 220, 280, 340].map((y) => camino([enP(-400, y), enP(-400, y + 30), enP(400, y + 30), enP(400, y)])).join('');
     const luz = (x, y) => `<path stroke="#8e98a8" stroke-width="1.6" d="M${x} ${y + 9}V72"/><rect x="${x - 9}" y="${y}" width="18" height="9" rx="1.5" fill="#fffbe6"/><ellipse cx="${x}" cy="${y + 5}" rx="26" ry="17" fill="url(#${id}l)"/>`;
-    const [cs, ce, cd] = [top[1], top[9], top[17]], num = (t, p, dx) => `<text x="${(p[0] + dx).toFixed(1)}" y="${(p[1] + 11.4).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">${t}</text>`;
+    const [cs, ce, cd] = [top[1], top[9], top[17]], num = (t, p, dx) => `<text x="${(p[0] + dx).toFixed(1)}" y="${(p[1] + 11.4).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" stroke="#05070a" stroke-opacity=".55" stroke-width="2.4" paint-order="stroke">${t}</text>`;
     const Z = chico ? 1.4 : 1, base = (p, si) => { const [x, y] = p; return `${si ? `<ellipse cx="${x}" cy="${y}" rx="21" ry="12.5" fill="#ffb020" opacity=".32"/>` : ''}<path d="M${x} ${y - 7.5 * Z}l${12 * Z} ${7.5 * Z}-${12 * Z} ${7.5 * Z}-${12 * Z}-${7.5 * Z}Z" fill="${si ? '#ffb020' : '#0a0d12'}" fill-opacity="${si ? 1 : 0.55}" stroke="#fff" stroke-width="${si ? 2.2 : 1.7}"/>`; };
     return `<svg class="est" viewBox="${chico ? '24 0 312 222' : '0 0 360 226'}" role="img"><defs><linearGradient id="${id}s" x2="0" y2="1"><stop stop-color="${CIELOS[es][0]}"/><stop offset="1" stop-color="${CIELOS[es][1]}"/></linearGradient><radialGradient id="${id}l"><stop stop-color="#fff8d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff8d6" stop-opacity="0"/></radialGradient>
       <pattern id="${id}g" width="9" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="${c}"/><circle cx="6.5" cy="5.2" r="1.3" fill="#cfd5df" opacity=".55"/></pattern><clipPath id="${id}t"><path d="${camino([[0, 226], [0, 150], ...pie, [360, 150], [360, 226]])}"/></clipPath></defs>
@@ -5790,7 +5822,7 @@
       <path fill="#175235" d="M0 226V150L${pie[0].map((v) => v.toFixed(1)).join(' ')} ${pie.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L')} 360 150V226Z"/>
       <g clip-path="url(#${id}t)"><path fill="#7a4b2a" d="${camino([...pie, ...seg.slice().reverse()])}"/><path fill="#1d6240" d="${franjas}"/></g>
       ${logo ? `<image href="${String(logo).replace(/"/g, '')}" x="162" y="${(ce[1] + 17).toFixed(1)}" width="36" height="22" preserveAspectRatio="none" opacity=".92" onerror="this.remove()"/>` : ''}
-      <path fill="${c}" stroke="#ffd23f" stroke-width="1.4" d="${camino([...top, ...pie.slice().reverse()])}"/>${chico ? '' : num(L, cs, 5) + num(C, ce, 0) + num(R, cd, -5)}
+      <path fill="${c}" stroke="#ffd23f" stroke-width="1.4" d="${camino([...top, ...pie.slice().reverse()])}"/>${chico || !q[2] ? '' : num(L, cs, 5) + num(C, ce, 0) + num(R, cd, -5)}
       <path fill="#8a5531" d="${camino(arena)}"/><path fill="#1f6943" d="${camino(cuadro)}"/><ellipse cx="180" cy="${casa[1].toFixed(1)}" rx="25" ry="10.5" fill="#8a5531"/>
       <path fill="none" stroke="#fff" stroke-width="1.6" opacity=".85" d="M${pie[0].map((v) => v.toFixed(1)).join(' ')} ${P0.map((v) => v.toFixed(1)).join(' ')} ${pie[18].map((v) => v.toFixed(1)).join(' ')}"/><ellipse cx="${M[0]}" cy="${M[1].toFixed(1)}" rx="13" ry="5.5" fill="#9b6238"/><path stroke="#fff" stroke-width="2" d="M176.500 ${M[1].toFixed(1)}h7"/>
       ${B.map((p, i) => base(p, bas[i])).join('')}<path fill="#fff" d="M173 ${(P0[1] - 3).toFixed(1)}h14v5l-7 5-7-5Z"/>${chico ? '' : [['start', 15, 3], ['middle', 0, -18], ['end', -15, 3]].map(([an, dx, dy], i) => (bas[i] ? etiq(bas[i], B[i][0] + dx, B[i][1] + dy, an) : '')).join('')}</svg>`;
@@ -5848,7 +5880,9 @@
   };
   // </campos en vivo>
   // NBA y universitario en vivo: la cancha del local con los tiros del cuarto, las faltas, quiénes están jugando y las últimas jugadas
-  const PARQUE_DE = { Navegantes: 'Estadio Jose Bernardo Perez', Tigres: 'Estadio Jose Perez Colmenares', Bravos: 'Estadio Nueva Esparta', Tiburones: 'Estadio Universitario', Leones: 'Monumental Simon Bolivar', Caribes: 'Estadio Alfonso Carrasquel', Aguilas: 'Estadio Luis Aparicio', Cardenales: 'Estadio Antonio Herrera Gutierrez' };
+  const PARQUE_DE = { Magallanes: 'Estadio Jose Bernardo Perez', Aragua: 'Estadio Jose Perez Colmenares', Margarita: 'Estadio Nueva Esparta', Guaira: 'Estadio Universitario', Caracas: 'Monumental Simon Bolivar', Anzoategui: 'Estadio Alfonso Carrasquel', Zulia: 'Estadio Luis Aparicio', Lara: 'Estadio Antonio Herrera Gutierrez',
+    Licey: 'Estadio Quisqueya Juan Marichal', Escogido: 'Estadio Quisqueya Juan Marichal', Cibaenas: 'Estadio Cibao', Orientales: 'Estadio Tetelo Vargas', Este: 'Estadio Francisco Micheli', Cibao: 'Estadio Julian Javier',
+    Mexicali: 'Estadio Nido de los Aguilas', Jalisco: 'Estadio Panamericano de los Charros', Nayarit: 'Coloso del Pacifico', Mochis: 'Chevron Park', Navojoa: 'Estadio Manuel Ciclon Echeverria', Hermosillo: 'Estadio Fernando Valenzuela', Culiacan: 'Estadio Juan Ley Fong', Mazatlan: 'Estadio Teodoro Mariscal', Obregon: 'Estadio de los Yaquis', Guasave: 'Kuroda Park' };   // por la última palabra: Tigres, Leones y Águilas hay en varias ligas
   const logoDe = (n) => (escudoEq(n) || {}).src || '';
   const bloqueCancha = (g, x, o) => {
     const c = el('div', 'dj bk'); if (!o) return c;
@@ -5920,7 +5954,7 @@
     const x = VIVO[g.id], y = JUGADA[g.id], J = y && y.d && Date.now() - y.ok < 45e3 ? y.d : (x || {}).jd, c = el('div', 'dj'); c.dataset.j = g.id;
     if (!x || x.fin || x.estado !== 'in' || !J) return c;
     const otro = J.lado === 'l' ? 'v' : 'l', eq = (k) => g[k === 'l' ? 'local' : 'visita'];
-    const pq = PARQUES[x.pq] ? x.pq : PARQUE_DE[g.local.split(' ')[0]], d = el('div', 'dj-d');
+    const pq = PARQUES[x.pq] ? x.pq : PARQUE_DE[g.local.normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(' ').pop()], d = el('div', 'dj-d');
     d.innerHTML = dibujoEstadio({ bas: J.bas.map((p) => (p ? apeAli(p.n) : '')), c: coloresDe(g)[0], pq, logo: logoDe(g.local) }); d.firstElementChild.setAttribute('aria-label', textoBases(J.bas));
     { let i = 0; for (const p of J.bas) if (p) jf(d.querySelectorAll('.quien')[i++], g, J.lado, p.n, p.id); }
     d.classList.toggle('me', J.me); c.append(d);

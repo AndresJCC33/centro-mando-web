@@ -36,10 +36,11 @@ def juegos_proximos(ahora):
 def recolectar(ahora, cache=None):
     cache = cache or JD.Cache()
     js, previos = juegos_proximos(ahora), []
-    try:
-        js += JD.lvbp_proximos(ahora, HORAS)   # la LVBP no está en ESPN: sale de statsapi
-    except Exception as e:  # noqa: BLE001
-        previos.append(f"juegos LVBP: {type(e).__name__}")
+    for liga in JD.BEIS:   # el béisbol de invierno no está en ESPN: sale de statsapi
+        try:
+            js += JD.lvbp_proximos(ahora, HORAS, liga)
+        except Exception as e:  # noqa: BLE001
+            previos.append(f"juegos {liga}: {type(e).__name__}")
     equipos = {(j["ruta"], j["tl"]) for j in js} | {(j["ruta"], j["tv"]) for j in js}
     deporte_de = {j["ruta"]: j["deporte"] for j in js}
     n_cal, n_box, err = JD.actualizar_cache(cache, equipos, deporte_de, ahora)

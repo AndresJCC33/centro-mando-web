@@ -30,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 
 import precios as P
 import reportes as RP
+from beisbol import DEPS as BEIS  # noqa: E402
 
 DATOS = P.DATOS
 RUTA = os.path.join(DATOS, "pin_fresco.json")
@@ -226,7 +227,7 @@ def aplicar(j, x, ts):
 
 def _por_empezar(j, ahora):
     ini = _t(j.get("inicio"))      # sin_pinnacle: la tarjeta se rehace entera cuando Pinnacle abre el juego
-    return bool(ini and ini > ahora and not j.get("en_juego") and j.get("deporte") != "LVBP" and not j.get("sin_pinnacle"))
+    return bool(ini and ini > ahora and not j.get("en_juego") and j.get("deporte") not in BEIS and not j.get("sin_pinnacle"))
 
 
 def poner_al_dia(juegos, ahora, idx):
@@ -569,7 +570,7 @@ def marcar(juegos, ahora):
     for j in juegos:
         rev = j.get("tb_conf") or {}
         for o in j.get("valor") or []:
-            if o.get("tb") and j.get("deporte") != "LVBP":
+            if o.get("tb") and j.get("deporte") not in BEIS:
                 r = rev.get(clave(o.get("meta") or {}))
                 o["conf"] = (j["id"], o["apuesta"]) in vivos or (r["ok"] if r else confirmado(j, MER.get((o.get("meta") or {}).get("m")), ahora))
                 if not o["conf"] and o.get("otra") and ((o["otra"].get("ev") or 0) >= EV_MIN or (o.get("ev") or 0) >= EV_MIN):

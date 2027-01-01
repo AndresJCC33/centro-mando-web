@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from curl_cffi import requests  # noqa: E402
+import beisbol  # noqa: E402
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 SALIDA = os.path.join(DATOS, "clima.json")
@@ -24,11 +25,6 @@ ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 GRUPOS = {"football/college-football": "&groups=80"}
 CARACAS = timezone(timedelta(hours=-4))
 AL_AIRE = ("NFL", "NCAAF", "Fútbol")
-# LVBP: ciudad sede de cada equipo (estadios sin techo)
-SEDE_LVBP = {"Tigres de Aragua": ("Maracay", "Venezuela"), "Tiburones de La Guaira": ("La Guaira", "Venezuela"),
-             "Leones del Caracas": ("Caracas", "Venezuela"), "Navegantes del Magallanes": ("Valencia", "Venezuela"),
-             "Cardenales de Lara": ("Barquisimeto", "Venezuela"), "Aguilas del Zulia": ("Maracaibo", "Venezuela"),
-             "Caribes de Anzoategui": ("Puerto La Cruz", "Venezuela"), "Bravos de Margarita": ("Porlamar", "Venezuela")}
 # 25-dic (auditoría): ESPN marca SoFi como abierto y tiene techo fijo. Los demás son respaldo por si ESPN falla
 TECHADOS = ("SoFi", "Allegiant", "Caesars Superdome", "Ford Field", "U.S. Bank Stadium")
 CODIGO = {0: "despejado", 1: "casi despejado", 2: "parcialmente nublado", 3: "nublado", 45: "niebla", 48: "niebla",
@@ -106,13 +102,13 @@ def notas(dep, w):
         n.append({"NFL": "Viento fuerte: complica pases largos y patadas; suele pesar en el total.",
                   "NCAAF": "Viento fuerte: complica pases largos y patadas; suele pesar en el total.",
                   "Fútbol": "Viento fuerte: juego más impreciso, sobre todo por arriba.",
-                  "LVBP": "Viento fuerte: puede ayudar o frenar los batazos según hacia dónde sople."}[dep])
+                  **{d: "Viento fuerte: puede ayudar o frenar los batazos según hacia dónde sople." for d in beisbol.DEPS}}[dep])
     if w["lluvia_p"] >= 60 or w["lluvia_mm"] >= 3:
-        n.append("Lluvia probable: cancha pesada y balón resbaloso." if dep != "LVBP" else "Lluvia probable: riesgo de demora o juego suspendido.")
+        n.append("Lluvia probable: cancha pesada y balón resbaloso." if not beisbol.es(dep) else "Lluvia probable: riesgo de demora o juego suspendido.")
     if w["temp"] is not None and w["temp"] <= 0:
         n.append("Frío bajo cero.")
     elif w["temp"] is not None and w["temp"] >= 32:
-        n.append("Mucho calor: desgaste físico." if dep != "LVBP" else "Mucho calor: la pelota viaja más.")
+        n.append("Mucho calor: desgaste físico." if not beisbol.es(dep) else "Mucho calor: la pelota viaja más.")
     return n
 
 
@@ -169,14 +165,14 @@ def correr(ahora=None):
             continue
         if w:
             sal[clave] = {"estadio": nombre, "ciudad": ciudad, "techado": False, **w, "notas": notas(x["deporte"], w)}
-    # LVBP: tarjetas del análisis y ciudad sede
+    # béisbol de invierno: tarjetas del análisis y ciudad sede
     for g in _leer(os.path.join(DATOS, "juegos_analisis.json"), {}).get("juegos", []):
-        if g.get("deporte") != "LVBP" or g.get("sin_hora") or g["local"] not in SEDE_LVBP:
+        if not beisbol.es(g.get("deporte")) or g.get("sin_hora") or g["local"] not in beisbol.SEDE:
             continue
         ini = datetime.fromisoformat(g["inicio"])
         if not (ahora - timedelta(hours=3) <= ini <= ahora + timedelta(hours=50)):
             continue
-        ciudad, pais = SEDE_LVBP[g["local"]]
+        ciudad, pais = beisbol.SEDE[g["local"]]
         try:
             c = geocodificar(ciudad, pais, est)
             w = a_la_hora(pronostico(c[0], c[1], pron), g["inicio"]) if c else None
@@ -184,8 +180,8 @@ def correr(ahora=None):
             err.append(f"{ciudad}: {type(e).__name__}")
             continue
         if w:
-            sal[f"LVBP|{g['local']}|{g['visita']}|{g['inicio'][:10]}"] = {"estadio": "", "ciudad": ciudad, "techado": False, **w,
-                                                                         "notas": notas("LVBP", w)}
+            sal[f"{g['deporte']}|{g['local']}|{g['visita']}|{g['inicio'][:10]}"] = {"estadio": "", "ciudad": ciudad, "techado": False, **w,
+                                                                         "notas": notas(g["deporte"], w)}
     os.makedirs(os.path.dirname(ESTADIOS), exist_ok=True)
     json.dump(est, open(ESTADIOS, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     doc = {"generado": ahora.astimezone(CARACAS).isoformat(timespec="minutes"), "fuente": "Open-Meteo y ESPN", "juegos": sal, "avisos": err[:10]}

@@ -39,7 +39,7 @@ class Caso(unittest.TestCase):
             "vivo_enlaces": {"juegos": {NBA: "basketball/nba/10", LV: "mlb/70", AY: "basketball/nba/9"}},
             "precios": {"completa": c(12, 46), "creditos_restantes": "6050"}, "vitrina": {"generado": "2026-12-27 12:48"},
             "reportes": {"generado": c(13, 50), "hora_nba": c(13, 30), "cambios": [], "entregas": []},
-            "lvbp_abridores": {"70": {"inicio": "2026-12-27T20:00:00Z", "tb_ultima": 1}}, "lvbp_senal": {"juegos": {}},
+            "lvbp_abridores": {"70": {"inicio": "2026-12-27T20:00:00Z", "tb_ultima": 1}}, "lvbp_senal": {"juegos": {}}, "caribe_senal": {"juegos": {}},
             "pick_dale": {"generado": c(13, 50), "hist": {}}, "analisis_historial": {"juegos": [{"id": AY, "res": [106, 112]}]}, "marcadores": {"juegos": {}},
             "dias/2026-12-26": {"juegos": {AY: {"g": g(AY, "NBA", c(20, d=26), [])}}}, "dias/2026-12-27": {"juegos": {}},
         }
@@ -67,7 +67,7 @@ class Caso(unittest.TestCase):
                 raise OSError
             return self.nhl
         if "schedule" in u:
-            return {"dates": [{"games": [{"gamePk": 70, "gameDate": "2026-12-27T20:00:00Z", "status": self.st, "teams": {"home": {"team": {"name": "Tigres de Aragua"}}, "away": {"team": {"name": "Navegantes del Magallanes"}}}}]}]} if "2026-12-27" in u else {}
+            return {"dates": [{"games": [{"gamePk": 70, "gameDate": "2026-12-27T20:00:00Z", "status": self.st, "teams": {"home": {"team": {"name": "Tigres de Aragua"}}, "away": {"team": {"name": "Navegantes del Magallanes"}}}}]}]} if "2026-12-27" in u and "leagueId=135" in u else {}
         if "feed/live" in u:
             return {"liveData": {"boxscore": {"teams": self.box}}, "gameData": {"players": {"ID1": {"fullName": "Connor Curlis"}, "ID2": {"fullName": "Ricardo Sánchez"}}}}
         if "ojo.json" in u:

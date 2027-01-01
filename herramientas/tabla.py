@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beisbol  # noqa: E402
 import emparejar  # noqa: E402
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
@@ -419,11 +420,12 @@ def armar(juegos, bajar=get, rutas=None, lin=None, T=None):
 
 
 SIEMPRE = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa"]
-MLB = "https://statsapi.mlb.com/api/v1/standings?leagueId=135&hydrate=team&season={}"
-MLB_RR = "https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=L&startDate={}-12-20&endDate={}-02-10"
+MLB = "https://statsapi.mlb.com/api/v1/standings?leagueId={}&hydrate=team&season={}"
+MLB_RR = "https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId={}&gameType=L&startDate={}-12-20&endDate={}-02-10"
 
 
 def _corto_lvbp(n):
+    n = beisbol.nombre(n)
     return "La Guaira" if "La Guaira" in n else n.split()[-1] if "Magallanes" in n else n.split()[0]
 
 
@@ -456,16 +458,17 @@ def round_robin(d, escudo):
     return {"nombre": "Round Robin", "cab": ["G-P", "JD", "Dif", "U10", "Racha"], "filas": fs, "zonas": [["A la final", "b"]]}
 
 
-MLB_CAL = "https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId=135&gameType=R,F,D,L,W&startDate={}&endDate={}"
+MLB_CAL = "https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId={}&gameType=R,F,D,L,W&startDate={}&endDate={}"
 
 
-def fichas_lvbp(juegos, ts, d, cal):
+def fichas_lvbp(juegos, ts, d, cal, liga="LVBP"):
     """Lo mismo que «armar» para los juegos de la LVBP (26-dic, Andrés: «en LVBP no consigo la tabla»): cómo llega cada equipo, su tabla
     y sus próximos juegos. ts: las tablas de lvbp(); d: la respuesta de posiciones; cal: el calendario, o None si no llegó."""
     out = {"juegos": {}, "equipos": {}, "tablas": {}}
     eq = {_corto_lvbp(t["team"]["name"]): t for r in d.get("records") or [] for t in r.get("teamRecords") or []}
-    claves = [("lvbp|" + (t["nombre"] or "Ronda regular"), t) for t in ts]
-    fila_de = lambda n: next(((k, t, i, f) for k, t in claves for i, f in enumerate(t["filas"]) if f[0] == n), None)  # noqa: E731
+    claves = [(liga.lower() + "|" + (t["nombre"] or "Ronda regular"), t) for t in ts]
+    claves.sort(key=lambda x: x[1]["cab"][0] != "G-P")     # las fichas usan el récord; las series, si no hay otra
+    fila_de = lambda n: next(((k, t, i, f) for k, t in claves if t["cab"][0] == "G-P" for i, f in enumerate(t["filas"]) if f[0] == n), None)  # noqa: E731
     prox = {}
     for x in (cal or {}).get("dates") or []:
         for g in x.get("games") or []:
@@ -477,14 +480,14 @@ def fichas_lvbp(juegos, ts, d, cal):
             for yo, el in (("home", "away"), ("away", "home")):
                 prox.setdefault(n[yo], []).append((t, yo == "home", n[el], bool(s.get("startTimeTBD")), g.get("officialDate")))
     for g in juegos:
-        if g["deporte"] != "LVBP":
+        if g["deporte"] != liga:
             continue
         t0 = datetime.fromisoformat(g["inicio"])
         for lado, nombre in (("l", g["local"]), ("v", g["visita"])):
             c = _corto_lvbp(nombre)
             h, t = fila_de(c), eq.get(c)
             if not h or not t:
-                print("LVBP sin tabla:", nombre)
+                print(liga, "sin tabla:", nombre)
                 continue
             k, T, i, f = h
             v = dict(zip(T["cab"], f[3:]))
@@ -517,10 +520,45 @@ def fichas_lvbp(juegos, ts, d, cal):
     return out
 
 
-def lvbp(bajar=get, hoy=None, crudo=None):
-    """La tabla de la ronda regular de la LVBP (statsapi.mlb.com, la misma fuente de los abridores)."""
+# cuántos pasan de la ronda regular. LVBP 2026-27: 4 directos al Round Robin; 5.º y 6.º juegan el comodín. LIDOM: 4. LMP: 8 a los playoffs,
+# pero por puntos de las dos vueltas (no por récord): van los que aparecen en la primera ronda
+ZONAS_BEI = {"LVBP": (((4, "b"), (6, "r")), [["Round Robin", "b"], ["Comodín", "r"]]), "LIDOM": (((4, "b"),), [["Round Robin", "b"]]),
+             "LMP": ((), [["Playoffs", "b"]])}
+LMP_PASAN = {2026: ("hermosillo", "culiacan", "mochis", "guasave", "mexicali", "obregon", "jalisco", "mazatlan")}
+MLB_SERIES = "https://statsapi.mlb.com/api/v1/schedule?sportId=17&leagueId={}&gameType={}&startDate={}-12-20&endDate={}-02-15"
+SERIES = {"LVBP": {"W": "Final"}, "LIDOM": {"W": "Final"}, "LMP": {"W": "Final", "L": "Semifinal", "D": "Primera ronda", "F": "Primera ronda"}}   # de la última a la primera
+
+
+def series(d, escudo, nombres):
+    """Las series de postemporada (una fila por equipo, los rivales juntos) a partir del calendario. Una tabla por ronda."""
+    R = {}
+    for x in d.get("dates") or []:
+        for g in x.get("games") or []:
+            h, a = g["teams"]["home"], g["teams"]["away"]
+            n = (h["team"]["name"], a["team"]["name"])
+            if g.get("gameType") not in nombres or "Determined" in n[0] + n[1]:
+                continue
+            s = R.setdefault(nombres[g["gameType"]], {}).setdefault(frozenset(n), {"o": n, "g": {n[0]: 0, n[1]: 0}, "d": 0, "t": g.get("gameDate") or ""})   # o: abre en casa el primero
+            if (g.get("status") or {}).get("codedGameState") == "F" and None not in (h.get("score"), a.get("score")) and h["score"] != a["score"]:
+                s["g"][n[0] if h["score"] > a["score"] else n[1]] += 1
+                s["d"] += (h["score"] - a["score"]) * (1 if n[0] == s["o"][0] else -1)
+    out = []
+    for nom in dict.fromkeys(nombres.values()):
+        fs = []
+        for s in sorted((R.get(nom) or {}).values(), key=lambda s: (s["t"], s["o"])):
+            a, b = s["o"] if s["g"][s["o"][0]] >= s["g"][s["o"][1]] else s["o"][::-1]
+            q = s["d"] if a == s["o"][0] else -s["d"]
+            for yo, el, df in ((a, b, q), (b, a, -q)):
+                fs.append([_corto_lvbp(yo), escudo(yo), "b" if s["g"][yo] >= 4 else None, f'{s["g"][yo]}-{s["g"][el]}', _corto_lvbp(el), f"{df:+d}" if df else "0"])
+        if fs:
+            out.append({"nombre": nom, "cab": ["Serie", "Rival", "Dif"], "filas": fs, "zonas": [["Ganó la serie", "b"]] if any(f[2] for f in fs) else []})
+    return out
+
+
+def lvbp(bajar=get, hoy=None, crudo=None, liga="LVBP"):
+    """La tabla de la ronda regular de la LVBP, LIDOM o LMP (statsapi.mlb.com, la misma fuente de los abridores)."""
     hoy = hoy or datetime.now(CCS)
-    d = bajar(MLB.format(hoy.year if hoy.month >= 8 else hoy.year - 1))
+    d = bajar(MLB.format(beisbol.LIGAS[liga]["id"], hoy.year if hoy.month >= 8 else hoy.year - 1))
     if crudo is not None:
         crudo.update(d)
     try:
@@ -541,31 +579,38 @@ def lvbp(bajar=get, hoy=None, crudo=None):
             jd = ((g0 - g) + (p - p0)) / 2
             u = next((f'{s["wins"]}-{s["losses"]}' for s in (t.get("records") or {}).get("splitRecords") or [] if s["type"] == "lastTen"), "–")
             c = (t.get("streak") or {}).get("streakCode") or ""
-            z = "b" if i < 4 else "r" if i < 6 else None   # 2026-27: 4 directos al Round Robin; 5.º y 6.º juegan el comodín
+            z = next((z for hasta, z in ZONAS_BEI[liga][0] if i < hasta), None)
+            if liga == "LMP" and any(c in beisbol.llano(n) for c in LMP_PASAN.get(hoy.year if hoy.month >= 8 else hoy.year - 1, ())):
+                z = "b"
             fs.append([_corto_lvbp(n), por.get(llano(n)), z, f"{g}-{p}", "–" if jd <= 0 else f"{jd:g}", f'{t.get("runDifferential", 0):+d}', u, c.replace("W", "G").replace("L", "P") or "–"])
-        ts.append({"nombre": "", "cab": ["G-P", "JD", "Dif", "U10", "Racha"], "filas": fs, "zonas": [["Round Robin", "b"], ["Comodín", "r"]]})
+        ts.append({"nombre": "", "cab": ["G-P", "JD", "Dif", "U10", "Racha"], "filas": fs, "zonas": ZONAS_BEI[liga][1] if any(f[2] for f in fs) else []})
     if hoy.month in (12, 1, 2):   # 25-dic: en enero manda el Round Robin; va arriba y la ronda regular queda debajo
         a = hoy.year if hoy.month == 12 else hoy.year - 1
         try:
-            rr = round_robin(bajar(MLB_RR.format(a, a + 1)), lambda n: por.get(llano(n)))
+            rr = None if liga == "LMP" else round_robin(bajar(MLB_RR.format(beisbol.LIGAS[liga]["id"], a, a + 1)), lambda n: por.get(llano(n)))
         except Exception as ex:  # noqa: BLE001
-            print("Round Robin LVBP", type(ex).__name__, ex)
+            print("Round Robin", liga, type(ex).__name__, ex)
             rr = None
-        if rr:
+        try:
+            sr = series(bajar(MLB_SERIES.format(beisbol.LIGAS[liga]["id"], ",".join(SERIES[liga]), a, a + 1)), lambda n: por.get(llano(n)), SERIES[liga])
+        except Exception as ex:  # noqa: BLE001
+            print("series", liga, type(ex).__name__, ex)
+            sr = []
+        if (rr or sr) and ts:
             ts[0]["nombre"] = "Ronda regular"
-            ts.insert(0, rr)
+            ts[:0] = [*sr, *([rr] if rr else [])]
     return ts
 
 
 def completas(T, rutas, usadas=(), bajar=get, crudo=None):
     """[{dep, liga, tablas}] de todas las ligas. T trae las que ya se bajaron: no se piden dos veces."""
     out = []
-    for dep in ("NBA", "NFL", "LVBP", "Fútbol", "NHL", "NCAAF", "NCAAB"):
-        if dep == "LVBP":
+    for dep in ("NBA", "NFL", *beisbol.DEPS, "Fútbol", "NHL", "NCAAF", "NCAAB"):
+        if beisbol.es(dep):
             try:
-                ts = lvbp(bajar, crudo=crudo)
+                ts = lvbp(bajar, crudo=None if crudo is None else crudo.setdefault(dep, {}), liga=dep)
             except Exception as e:  # noqa: BLE001
-                print("tabla LVBP", type(e).__name__, e)
+                print("tabla", dep, type(e).__name__, e)
                 ts = []
             if ts:
                 out.append({"dep": dep, "liga": dep, "tablas": ts})
@@ -589,15 +634,17 @@ def main():
         import mercado
         crudo = {}
         L = completas(T, mercado.RUTAS, list(T.t), crudo=crudo)
-        lv = next((x["tablas"] for x in L if x["dep"] == "LVBP"), None)
-        if lv and any(g["deporte"] == "LVBP" for g in J):
+        for dep in beisbol.DEPS:
+            lv = next((x["tablas"] for x in L if x["dep"] == dep), None)
+            if not lv or not any(g["deporte"] == dep for g in J):
+                continue
             h = datetime.now(CCS).date()
             try:
-                cal = get(MLB_CAL.format(h, h + timedelta(days=30)))
+                cal = get(MLB_CAL.format(beisbol.LIGAS[dep]["id"], h, h + timedelta(days=30)))
             except Exception as e:  # noqa: BLE001
-                print("calendario LVBP", type(e).__name__, e)
+                print("calendario", dep, type(e).__name__, e)
                 cal = None
-            for k, x in fichas_lvbp(J, lv, crudo, cal).items():
+            for k, x in fichas_lvbp(J, lv, crudo.get(dep) or {}, cal, dep).items():
                 out[k].update(x)
         ya = {}
         sal = os.path.join(DATOS, "tablas.json")
@@ -608,7 +655,7 @@ def main():
             x["t"] = ahora
         # una liga que hoy no respondió se queda con su última tabla y su hora
         L += [x for n, x in ya.items() if n not in {y["liga"] for y in L} and datetime.fromisoformat(x["t"]) > datetime.now(CCS) - timedelta(days=3)]
-        orden = ["NBA", "NFL", "LVBP", "Fútbol", "NHL", "NCAAF", "NCAAB"]
+        orden = ["NBA", "NFL", *beisbol.DEPS, "Fútbol", "NHL", "NCAAF", "NCAAB"]
         L.sort(key=lambda x: orden.index(x["dep"]))
         with open(sal, "w", encoding="utf-8") as f:
             json.dump({"generado": ahora, "ligas": L}, f, ensure_ascii=False, separators=(",", ":"))

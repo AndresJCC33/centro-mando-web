@@ -55,7 +55,7 @@ JS = """(()=>{const D=document,$=(q)=>D.querySelector(q),el=(t,c,x)=>{const e=D.
   };
   const trae = () => {
     caja.textContent = ''; caja.append(el('p', 'nt', 'Buscando sus números…')); const u = `${FICHA_ESPN}${ruta}/athletes/${id}/`;
-    (dep === 'lvbp' ? pide(`https://statsapi.mlb.com/api/v1/people/${id}?hydrate=stats(group=[hitting,pitching],type=[season,gameLog],season=${y8},sportId=17,gameType=[R,F,D,L,W])`).then((j) => fichaLVBP(j, pos))
+    (dep in LIGA_BEI ? pide(`https://statsapi.mlb.com/api/v1/people/${id}?hydrate=stats(group=[hitting,pitching],type=[season,gameLog],season=${y8},sportId=17,gameType=[R,F,D,L,W])`).then((j) => fichaLVBP(j, pos, dep))
       : Promise.all([pide(u + 'overview').catch((e) => { if (e.message === '404') return null; throw e; }), dep === 'soccer' ? null : pide(u + 'gamelog').catch(() => null)]).then(([o, l]) => fichaEspn(ruta, o, l)))
       .then(pinta).catch(() => { caja.textContent = ''; const b = el('button', 'ub', 'Intentar de nuevo'); b.onclick = trae; caja.append(el('p', 'nt', 'La fuente no respondió.'), b); });
   };

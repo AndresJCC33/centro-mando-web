@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+from beisbol import DEPS as BEIS  # noqa: E402
 DATOS = os.path.join(AQUI, "..", "datos")
 SALIDA = os.path.join(DATOS, "alineaciones.json")
 CACHE = os.path.join(DATOS, "cache", "formaciones.json")
@@ -300,13 +301,13 @@ def correr(ahora=None):
     PL, faltan = leer(PLANTEL), {}
     for g in sorted(J, key=lambda g: ini(g["inicio"])):
         x = JG.get((g["local"], g["visita"], dia(g))) or {}
-        ks = ([f'lvbp|{x[t]}' for t in ("tl", "tv") if x.get(t)] if g["deporte"] == "LVBP"
+        ks = ([f'{g["deporte"].lower()}|{x[t]}' for t in ("tl", "tv") if x.get(t)] if g["deporte"] in BEIS
               else [f'{ref[g["id"]][1]}|{t}' for t in tid[g["id"]]] if g["id"] in tid else [])
         for k in ks:
             if (k not in PL or ahora - ini(PL[k]["t"]) > timedelta(hours=20) or len(next(iter(PL[k]["d"].values()), [0] * 3)) < 3) and len(faltan) < 250:
                 r, t = k.split("|")
                 faltan[k] = (f"https://statsapi.mlb.com/api/v1/teams/{t}/roster?rosterType=fullSeason&season={ahora.year if ahora.month > 8 else ahora.year - 1}"
-                             if r == "lvbp" else f"{ESPN}/{r}/teams/{t}/roster")
+                             if r.upper() in BEIS else f"{ESPN}/{r}/teams/{t}/roster")
     dias_nba = sorted({ini(g["inicio"]).astimezone(ET).date() for g in J if g["deporte"] == "NBA"})
     dias_nhl = sorted({ini(g["inicio"]).astimezone(ET).date() for g in J if g["deporte"] == "NHL"})
     with ThreadPoolExecutor(12) as ex:
@@ -356,7 +357,7 @@ def correr(ahora=None):
                 s = D and lado_nhl(D, r, po.get((ref[g["id"]][0].split("/")[-1], tid[g["id"]][i])))
             elif dep == "Fútbol" and g["id"] in on:
                 s = on[g["id"]].get(tid[g["id"]][i])
-            elif dep == "LVBP":
+            elif dep in BEIS:
                 b = LA.get(str(g["mlb"]), {}) if g.get("mlb") else next((b for b in LA.values() if isinstance(b, dict) and b.get("inicio") and n_(b["local"]) == n_(g["local"]) and n_(b["visita"]) == n_(g["visita"])
                           and abs((ini(b["inicio"]) - ini(g["inicio"])).total_seconds()) < 8 * 3600), {})
                 k = "local" if lado == "l" else "visita"
@@ -367,7 +368,7 @@ def correr(ahora=None):
                     s = {"est": "oficial", "fuente": "MLB", "f": ([["Abridor", sp, ""]] if sp else []) + [[str(q + 1), y, ""] for q, y in enumerate(al["bateadores"])], "falta": al.get("faltan") or []}
             if not s and t.get("xs"):
                 s = {"est": "probable", "n": t["n"], "fuente": "", "ult": t.get("ult"), "f": [[p, n, "" if z >= t["n"] else f'{z}/{t["n"]}'] for n, p, z in t["xs"]]}
-                if dep == "LVBP" and len({p for _, p, _ in t["xs"]}) == 9:
+                if dep in BEIS and len({p for _, p, _ in t["xs"]}) == 9:
                     a = (x.get(lado) or {}).get("abridor")
                     dibujo = [[p, n, ""] for n, p, _ in t["xs"]] + ([["P", a, ""]] if a else [])
             if not s:
@@ -378,7 +379,7 @@ def correr(ahora=None):
             s["falta"] = s["falta"][:6]
             if dibujo:
                 s["c"] = dibujo
-            kp = f'lvbp|{x.get("t" + lado)}' if dep == "LVBP" else f'{ref[g["id"]][1]}|{tid[g["id"]][i]}' if g["id"] in tid else ""
+            kp = f'{dep.lower()}|{x.get("t" + lado)}' if dep in BEIS else f'{ref[g["id"]][1]}|{tid[g["id"]][i]}' if g["id"] in tid else ""
             dor, dat = (PL.get(kp) or {}).get("d") or {}, {n_(k): v for k, v in ((x.get(lado) or {}).get("dat") or {}).items()}
             for k in ("f", "c", "c2"):
                 if s.get(k) and not (k == "f" and dep in ("NHL",)):

@@ -20,6 +20,7 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
+import beisbol  # noqa: E402
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 from emparejar import al_reves  # noqa: E402
 
@@ -306,13 +307,13 @@ def lvbp_triunfobet(ahora, hoy, fotos, previos, avisos):
         analisis = json.load(open(os.path.join(DATOS, "juegos_analisis.json"), encoding="utf-8"))["juegos"]
     except (OSError, ValueError, KeyError):
         return []
-    lv = [g for g in analisis if g["deporte"] == "LVBP"]
+    lv = [g for g in analisis if beisbol.es(g["deporte"])]   # 1-ene: también LIDOM y LMP
     if not lv:
         return []
     try:
         evs = TB.bajar(guardar=False, deportes=(76,)).get("eventos") or []
     except Exception as e:  # noqa: BLE001
-        avisos.append(f"TriunfoBet LVBP: {type(e).__name__}")
+        avisos.append(f"TriunfoBet béisbol: {type(e).__name__}")
         evs = []
     out = []
     for g in lv:
@@ -337,7 +338,7 @@ def lvbp_triunfobet(ahora, hoy, fotos, previos, avisos):
         fs["f"].append([ahora.isoformat(timespec="minutes"), pl, None, tot, po, cl, cv])
         fs["f"] = fs["f"][-60:]
         f0 = fs["f"][0]
-        j = {"id": clave, "deporte": "LVBP", "liga": "LVBP", "inicio": g["inicio"], "estado": "pre",
+        j = {"id": clave, "deporte": g["deporte"], "liga": g["deporte"], "inicio": g["inicio"], "estado": "pre",
              "local": g["local"], "visita": g["visita"], "n_local": g["local"], "n_visita": g["visita"],
              "casa": "TriunfoBet", "apertura_propia": f0[0],
              "p0": {"l": f0[1], "v": round(1 - f0[1], 4)}, "p": {"l": pl, "v": round(1 - pl, 4)},
@@ -372,6 +373,9 @@ def _sin_tilde(t):
 
 def escudos_sportsdb(logos, avisos, nuestros):
     """Escudo de la liga y de sus equipos (buscados uno por uno por el nombre que usa la página)."""
+    logos["equipos"].update(beisbol.ESCUDOS)      # LIDOM y LMP: los oficiales
+    logos["ligas"].update(beisbol.ESCUDO_LIGA)
+    logos.setdefault("ligas_osc", {}).update(beisbol.ESCUDO_LIGA_OSC)
     for liga, lid in SPORTSDB.items():
         for clave in ("123", "3"):
             try:
@@ -549,7 +553,7 @@ def correr():
     try:
         juegos += lvbp_triunfobet(ahora, hoy, fotos, previos, avisos)
     except Exception as e:  # noqa: BLE001
-        avisos.append(f"LVBP TriunfoBet: {type(e).__name__}: {e}")
+        avisos.append(f"béisbol TriunfoBet: {type(e).__name__}: {e}")
     # fotos de juegos viejos fuera
     fotos = {k: v for k, v in fotos.items()
              if datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) > ahora - timedelta(days=2)}

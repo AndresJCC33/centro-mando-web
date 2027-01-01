@@ -16,6 +16,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
+import beisbol  # noqa: E402
 from emparejar import norm, parecido  # noqa: E402
 
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
@@ -29,7 +30,7 @@ DEPORTES = {66: ("Fútbol", 54), 67: ("Baloncesto", 54), 70: ("Hockey", 54), 75:
 # deporte de la página → deporte de TriunfoBet y torneos (palabras del nombre) donde buscar el juego
 BUSCAR = {"NBA": ("Baloncesto", ("NBA",)), "NCAAB": ("Baloncesto", ("NCAAB",)), "NHL": ("Hockey", ("NHL",)),
           "NFL": ("Fútbol americano", ("NFL",)), "NCAAF": ("Fútbol americano", ("NCAA",)),
-          "LVBP": ("Béisbol", ("LVBP", "Venezuela", "Profesional")), "Fútbol": ("Fútbol", ())}
+          **{d: ("Béisbol", ()) for d in beisbol.DEPS}, "Fútbol": ("Fútbol", ())}   # béisbol: el torneo cambia de nombre en enero; mandan los equipos
 
 
 def _j(url):
@@ -214,6 +215,11 @@ def buscar(j, eventos):
         return None, False
     mejor, puntos, inv_m = None, 0.0, False
     uni = j.get("deporte") in ("NCAAB", "NCAAF")
+    if beisbol.es(j.get("deporte")):   # 1-ene: Tigres, Leones y Águilas hay en varias ligas; doble juego: el de hora más cercana
+        xs = [(abs((datetime.fromisoformat(e["inicio"]) - ini).total_seconds()), i, inv) for i, e in enumerate(eventos) if e["dep"] == dep_tb
+              for inv, (a, b) in ((False, (e["local"], e["visita"])), (True, (e["visita"], e["local"]))) if beisbol.mismo(a, j["local"]) and beisbol.mismo(b, j["visita"])]
+        xs = [x for x in xs if x[0] <= 3 * 3600]
+        return (eventos[min(xs)[1]], min(xs)[2]) if xs else (None, False)
     for e in eventos:
         if e["dep"] != dep_tb or (torneos and not any(t.lower() in (e["torneo"] + " " + e["pais"]).lower() for t in torneos)):
             continue
@@ -243,7 +249,7 @@ def _p_justas(j, pre=None):
     P = {}
     if j.get("sin_pinnacle"):   # 22-dic: supercopas; sin el precio de Pinnacle no se calcula valor (ni sale pick)
         return P
-    if j.get("deporte") == "LVBP" and not j.get("abr"):   # 21-dic: sin abridores publicados no se calcula valor
+    if beisbol.es(j.get("deporte")) and not j.get("abr"):   # 21-dic: sin abridores publicados no se calcula valor
         return P
     if pre:
         t, h = pre.get("tot") or {}, pre.get("hcp") or {}
@@ -264,7 +270,7 @@ def _p_justas(j, pre=None):
     if p_si is not None:
         P[("ambos", "si", None)], P[("ambos", "no", None)] = p_si, 1 - p_si
         P["_ambos_pin"] = True
-    if j.get("deporte") == "LVBP":
+    if beisbol.es(j.get("deporte")):
         hist = (j.get("total") or {}).get("hist") or []
         tot_p = sum(p for _, p in hist)
         if tot_p > 0:
@@ -280,7 +286,7 @@ def _p_justas(j, pre=None):
         m = {"1x2": "ml"}.get(me.get("m"), me.get("m"))
         if m in ("hcp", "tot") and x.get("p") is not None:
             P[(m, me.get("lado"), me.get("linea"))] = x["p"]
-        elif m == "ml" and x.get("p") is not None and j.get("deporte") != "LVBP":
+        elif m == "ml" and x.get("p") is not None and not beisbol.es(j.get("deporte")):
             P[("ml", me.get("lado"), None)] = x["p"]
     return P
 
@@ -406,8 +412,8 @@ def anotar(juegos, doc=None, precio_de=None, guardar=False):
                 pre = None
         usados.add(e["id"])
         j["tb"] = {"evento": f"{e['local']} vs. {e['visita']}", "torneo": e.get("torneo", ""), "act": doc.get("generado"), "url": enlace(e),
-                   "ref": "motor" if j.get("deporte") == "LVBP" else None if j.get("sin_pinnacle") else "Pinnacle", "op": opciones(j, e, inv, pre)}
-        if j.get("deporte") == "LVBP" and e.get("ml"):
+                   "ref": "motor" if beisbol.es(j.get("deporte")) else None if j.get("sin_pinnacle") else "Pinnacle", "op": opciones(j, e, inv, pre)}
+        if beisbol.es(j.get("deporte")) and e.get("ml"):
             # sin Pinnacle, el mercado de la LVBP es TriunfoBet sin su margen: va en «¿Quién gana?» y en el historial
             # del motor (motor contra mercado), sin tocar la probabilidad FINAL (sigue siendo la del motor)
             a, _, b = e["ml"]
@@ -545,7 +551,7 @@ if __name__ == "__main__":
         for j in aj:
             if not j.get("tb") and not j.get("en_juego"):
                 print("  SIN unir:", j["deporte"], "|", j["liga"], "|", j["local"], "vs", j["visita"], j["inicio"])
-        for d in ("NBA", "NCAAB", "NHL", "NFL", "LVBP", "Fútbol"):
+        for d in ("NBA", "NCAAB", "NHL", "NFL", *beisbol.DEPS, "Fútbol"):
             x = next((j for j in aj if j.get("tb") and j["deporte"] == d), None)
             if x:
                 print("  EJ", d, x["local"], "vs", x["visita"], "→", x["tb"]["evento"])

@@ -16,12 +16,13 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from actualizar import bajar  # noqa: E402
+from beisbol import DEPS as BEIS, LIGAS, nombre  # noqa: E402
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.environ.get("JUGADORES_CACHE") or os.path.join(RAIZ, "cache_jugadores")
 LESIONES = {"NBA": "basketball/nba", "NFL": "football/nfl", "NHL": "hockey/nhl"}
-ULTIMOS = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10, "LVBP": 60}
+ULTIMOS = {"NBA": 12, "NCAAB": 10, "NFL": 8, "NCAAF": 8, "NHL": 12, "Fútbol": 10, **{d: 60 for d in BEIS}}
 STATSAPI = "https://statsapi.mlb.com/api/v1"
 HILOS = 8
 
@@ -239,11 +240,11 @@ def leer_resumen(s, deporte):
 _LV_TEMP = {}
 
 
-def lvbp_temporada(hoy):
+def lvbp_temporada(hoy, liga="LVBP"):
     """Todos los juegos terminados de la temporada: {team_id: [[pk, fecha, rival, local]]}."""
-    if "t" not in _LV_TEMP:
+    if liga not in _LV_TEMP:
         ini = hoy.replace(month=10, day=1) if hoy.month >= 9 else hoy.replace(year=hoy.year - 1, month=10, day=1)
-        d = _j(f"{STATSAPI}/schedule?sportId=17&leagueId=135&gameType=R,F,D,L,W&startDate={ini}&endDate={hoy}")
+        d = _j(f"{STATSAPI}/schedule?sportId=17&leagueId={LIGAS[liga]['id']}&gameType=R,F,D,L,W&startDate={ini}&endDate={hoy}")
         out = {}
         for x in d.get("dates", []):
             for g in x.get("games", []):
@@ -254,13 +255,13 @@ def lvbp_temporada(hoy):
                     out.setdefault(str(yo["id"]), []).append([str(g["gamePk"]), g.get("gameDate") or x["date"], str(otro["id"]), loc])
         for v in out.values():
             v.sort(key=lambda e: e[1])
-        _LV_TEMP["t"] = out
-    return _LV_TEMP["t"]
+        _LV_TEMP[liga] = out
+    return _LV_TEMP[liga]
 
 
-def lvbp_proximos(ahora, horas=50):
+def lvbp_proximos(ahora, horas=50, liga="LVBP"):
     hoy = ahora.astimezone(timezone(timedelta(hours=-4))).date()
-    d = _j(f"{STATSAPI}/schedule?sportId=17&leagueId=135&startDate={hoy}&endDate={hoy + timedelta(days=2)}"
+    d = _j(f"{STATSAPI}/schedule?sportId=17&leagueId={LIGAS[liga]['id']}&startDate={hoy}&endDate={hoy + timedelta(days=2)}"
            "&hydrate=probablePitcher")
     out = []
     for x in d.get("dates", []):
@@ -272,12 +273,14 @@ def lvbp_proximos(ahora, horas=50):
                 continue
             if g.get("ifNecessary") == "Y" and ini.astimezone(timezone(timedelta(hours=-4))).date() > hoy:
                 continue   # 28-dic: el segundo del comodín solo si hace falta: sale el mismo día
-            h, a = g["teams"]["home"]["team"], g["teams"]["away"]["team"]
+            h, a = (dict(g["teams"][q]["team"], name=nombre(g["teams"][q]["team"]["name"])) for q in ("home", "away"))
+            if "Determined" in h["name"] + a["name"]:
+                continue   # series por definir
 
             def abr(lado):
                 pp = g["teams"][lado].get("probablePitcher") or {}
                 return [str(pp["id"]), pp.get("fullName")] if pp.get("id") else None
-            out.append({"id": str(g["gamePk"]), "deporte": "LVBP", "liga": "LVBP", "inicio": g["gameDate"], "ruta": "lvbp",
+            out.append({"id": str(g["gamePk"]), "deporte": liga, "liga": liga, "inicio": g["gameDate"], "ruta": liga.lower(),
                         "local": h["name"], "visita": a["name"], "n_local": h["name"], "n_visita": a["name"],
                         "tl": str(h["id"]), "tv": str(a["id"]), "abr_l": abr("home"), "abr_v": abr("away")})
     return out
@@ -345,8 +348,8 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
     def un_cal(rt):
         r, t = rt
         try:
-            if r == "lvbp":
-                return rt, lvbp_temporada(ahora.astimezone(timezone(timedelta(hours=-4))).date()).get(str(t), [])
+            if r.upper() in BEIS:
+                return rt, lvbp_temporada(ahora.astimezone(timezone(timedelta(hours=-4))).date(), r.upper()).get(str(t), [])
             return rt, calendario(r, t)
         except Exception as e:  # noqa: BLE001
             return rt, e
@@ -370,7 +373,7 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
     def un_box(re_):
         r, eid = re_
         try:
-            if r == "lvbp":
+            if r.upper() in BEIS:
                 return re_, _leer_lvbp(_j(f"{STATSAPI}/game/{eid}/boxscore"))
             s = _j(f"{ESPN}/{r}/summary?event={eid}")
             return re_, leer_resumen(s, deporte_de[r])

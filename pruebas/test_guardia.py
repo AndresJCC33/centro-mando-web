@@ -28,7 +28,7 @@ class Guardia(unittest.TestCase):
         self.assertEqual(self.lanzados(15, 30), {"tb_rapido.yml", "lvbp_abridores.yml", "centrobet.yml", "revisor.yml"})
 
     def test_de_11pm_a_2am_siguen_las_cuotas(self):
-        self.assertEqual(self.lanzados(4, 30), {"tb_rapido.yml"})
+        self.assertEqual(self.lanzados(4, 30), {"tb_rapido.yml", "lvbp_abridores.yml"})   # en México se juega hasta esa hora
 
     def test_de_madrugada(self):
         self.assertEqual(self.lanzados(8, 30), set())

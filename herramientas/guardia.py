@@ -35,7 +35,7 @@ FLUJOS = {
     "precios.yml": (175, 360),   # gasta créditos de The Odds API: ~6 corridas de día y a lo más 1-2 de noche
 }
 # 26-dic: de 11 pm a 1:59 am de Caracas todavía hay juegos (NBA y NHL del Pacífico): la foto de antes de empezar, las cuotas y el reloj siguen
-TRASNOCHE, FLUJOS_TRASNOCHE = {3, 4, 5}, {"tb_rapido.yml": 12}
+TRASNOCHE, FLUJOS_TRASNOCHE = {3, 4, 5}, {"tb_rapido.yml": 12, "lvbp_abridores.yml": 15}   # 1-ene: en México se juega hasta la 1 o 2 am de aquí
 DURACION_MIN = 340
 CADA_MIN = 5
 

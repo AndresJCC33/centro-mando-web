@@ -16,12 +16,13 @@ import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beisbol  # noqa: E402
 from emparejar import parecido  # noqa: E402
 
 BASE = "https://api.elections.kalshi.com/trade-api/v2"
 DATOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos")
 EEUU = {"NBA": ["KXNBAGAME"], "NFL": ["KXNFLGAME"], "NHL": ["KXNHLGAME"], "NCAAB": ["KXNCAAMBGAME"], "NCAAF": ["KXNCAAFGAME"],
-        "LVBP": ["KXLVBPGAME"]}   # 25-dic: la LVBP no tiene Pinnacle; Kalshi es su único precio con dinero real
+        **{d: [x["kalshi"]] for d, x in beisbol.LIGAS.items()}}   # 25-dic: la LVBP no tiene Pinnacle; Kalshi es su único precio con dinero real
 # liga del análisis → series de Kalshi (lista de series de juegos sondeada el 19-dic)
 FUTBOL = {
     "Inglaterra · Premier League": ["KXEPLGAME"], "Inglaterra · Championship": ["KXEFLCHAMPIONSHIPGAME"],
@@ -114,7 +115,10 @@ def emparejar(j, eventos):
     except (KeyError, ValueError):
         return None
     mejor, puntos = None, 0.0
+    bei = EEUU[j["deporte"]] if beisbol.es(j.get("deporte")) else None   # Tigres, Leones y Águilas hay en varias ligas: solo su serie
     for e in eventos:
+        if bei and e.get("serie") not in bei:
+            continue
         try:
             occ = datetime.fromisoformat(str(e["occ"]).replace("Z", "+00:00"))
         except (TypeError, ValueError):
@@ -125,7 +129,7 @@ def emparejar(j, eventos):
         if len(eq) != 2:
             continue
         for a, b in ((eq[0], eq[1]), (eq[1], eq[0])):
-            sl, sv = parecido(_nombre(a["n"]), j["local"]), parecido(_nombre(b["n"]), j["visita"])
+            sl, sv = (float(beisbol.mismo(a["n"], j["local"], True)), float(beisbol.mismo(b["n"], j["visita"], True))) if bei else (parecido(_nombre(a["n"]), j["local"]), parecido(_nombre(b["n"]), j["visita"]))
             s = min(sl, sv)
             if s < 0.75 and max(sl, sv) >= 0.9 and s >= 0.6:
                 s = 0.75
