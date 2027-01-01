@@ -1715,7 +1715,7 @@
         if (f.mejor) tdM.append(el('small', 'an-casa', String(f.casa || '').replace(/\.ag$/, '')));
         const sel = String(f.sel).replace(/ \((1\.er periodo|1\.ª mitad)\)$/, ''), tdS = el('td', '');
         const deEq = sel.startsWith(g.local) ? 'l' : sel.startsWith(g.visita) ? 'v' : null; tdS.append(deEq ? conSello(g, sel, deEq) : sel);
-        { const c = deTB(f); if (c) { const e = f.p * c - 1; tdS.append(el('small', 'an-tbx' + (fresco && e >= 0.03 ? ' pos' : ''), `TriunfoBet ${am(c)}${fresco ? ` · ${F.pcts(e)}` : ''}`)); } }
+        { const c = deTB(f); if (c) { const e = f.p * c - 1; tdS.append(el('small', 'an-tbx' + (fresco && e >= 0.03 ? ' pos' : ''), `TriunfoBet ${am(c)}${fresco ? ` (${F.pcts(e).replace(/\s%/, '\u00a0%')})` : ''}`)); } }
         tr.append(tdS, el('td', 'n', pct0(f.p)), el('td', 'n', am(f.justa)), tdM,
           el('td', 'n ' + (ya || f.ev == null ? '' : f.ev >= 0.03 ? 'pos' : f.ev < 0 ? 'neg' : ''), f.ev == null ? '—' : F.pcts(f.ev)));
         tb.append(tr);
