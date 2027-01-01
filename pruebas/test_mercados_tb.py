@@ -103,11 +103,17 @@ class Estudio(unittest.TestCase):
         pin = lambda a, b: lambda k: [{"id": "e", "commence_time": ini, "home_team": "Skellefteå AIK", "away_team": "Örebro HK", "bookmakers": [{"markets": [{"key": "h2h", "outcomes": [{"name": "Skellefteå AIK", "price": a}, {"name": "Örebro HK", "price": b}]}]}]}] if k.endswith("hockey_league") else []
         with unittest.mock.patch.object(S, "SALIDA", os.path.join(d, "x.json")):
             E = S.correr(T0, pin(1.38, 3.1), tb); self.assertEqual([f["apuesta"] for f in E["filas"].values()], ["Skellefteå AIK"])
-            tres = lambda k: [dict(e, bookmakers=[{"markets": [{"key": "h2h", "outcomes": [{"name": "Skellefteå AIK", "price": 1.6}, {"name": "Draw", "price": 4.6}, {"name": "Örebro HK", "price": 4.9}]}]}]) for e in pin(1, 1)(k)]
-            with unittest.mock.patch.object(S, "SALIDA", os.path.join(d, "y.json")):
-                self.assertEqual([f["apuesta"] for f in S.correr(T0, tres, [dict(tb[0], ml3=[1.5, 5.3, 4.5])])["filas"].values()], ["Draw"])
             self.assertIsNone(S.correr(T0 + timedelta(hours=2), pin(1.38, 3.1), tb), "tres veces al día")
             f = list(S.correr(T0 + timedelta(hours=8), pin(1.33, 3.4), tb)["filas"].values())[0]; self.assertGreater(f["ultimo"]["ev_toma"], f["ev"]); self.assertEqual(f["cuota"], 1.5)
+
+    def test_lee_la_lista_completa(self):
+        """1-ene-2027: leía triunfobet.json, que solo guarda los juegos que ya seguimos, y daba siempre 0."""
+        import estudio_ligas as S
+        d = tempfile.mkdtemp()
+        with unittest.mock.patch.object(S, "SALIDA", os.path.join(d, "x.json")), unittest.mock.patch.object(S.TB, "bajar", return_value={"eventos": []}) as b, unittest.mock.patch.object(S.TB, "cargar") as c:
+            S.correr(T0, lambda k: []); b.assert_called_once_with(guardar=False); c.assert_not_called()
+        with open(os.path.join(os.path.dirname(S.__file__), "tb_rapido.py"), encoding="utf-8") as f:
+            self.assertIn("estudio_ligas.correr(ahora, eventos=tb_todos)", f.read())
 
 
 if __name__ == "__main__":

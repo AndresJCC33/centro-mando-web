@@ -23,6 +23,7 @@ def correr():
     doc = json.load(open(JA, encoding="utf-8"))
     juegos = doc.get("juegos") or []
     tb = TB.bajar(guardar=False)
+    tb_todos = list(tb["eventos"])   # «anotar» deja solo los juegos que ya seguimos
     if not tb.get("eventos"):
         print("TriunfoBet no respondió: no se cambia nada")
         return False
@@ -69,7 +70,7 @@ def correr():
         print("otros mercados:", type(e).__name__, e)
     try:   # ligas que no seguimos: solo se mide, tres veces al día
         import estudio_ligas
-        estudio_ligas.correr(ahora)
+        estudio_ligas.correr(ahora, eventos=tb_todos)
     except Exception as e:  # noqa: BLE001
         print("estudio de ligas:", type(e).__name__, e)
     import pick_dale   # Pick CTF y Dorado: nuevos, avisos y caídas
