@@ -77,7 +77,7 @@ def opciones(g, ahora):
         dif = max(-DIF_MOTOR, min(DIF_MOTOR, mot - p))
         out.append({"juego": g["id"], "deporte": g["deporte"], "liga": g["liga"], "inicio": g["inicio"], "local": g["local"], "visita": g["visita"],
                     "meta": {"m": o["m"], "lado": o["lado"]}, "apuesta": o["apuesta"], "cuota": o["cuota"], "p": round(p, 4), "mot": round(mot, 4),
-                    "ev": o["ev"], "_s": o["ev"] + 0.25 * dif})
+                    "ev": o["ev"], "_s": o["ev"] + 0.25 * dif, "_act": tb["act"]})
     return out
 
 
@@ -113,8 +113,9 @@ def armar(ops, tipo, evitar=()):
 
 def _ticket(tipo, xs, t, desde=None):
     c, p = _total(xs)
-    return {"tipo": tipo, "desde": desde or t, "act": t, "cuota": round(c, 3), "p": round(p, 4), "ev": round(c * p - 1, 4),
-            "juegos": [{k: v for k, v in x.items() if k != "_s"} for x in sorted(xs, key=lambda x: (x["inicio"], x["juego"]))]}
+    return {"tipo": tipo, "desde": desde or t, "act": min(x["_act"] for x in xs),   # la hora de las cuotas, no la de la corrida
+            "cuota": round(c, 3), "p": round(p, 4), "ev": round(c * p - 1, 4),
+            "juegos": [{k: v for k, v in x.items() if k[0] != "_"} for x in sorted(xs, key=lambda x: (x["inicio"], x["juego"]))]}
 
 
 def _vigente(tk, por_id, ahora):
@@ -123,7 +124,7 @@ def _vigente(tk, por_id, ahora):
     for x in tk["juegos"]:
         y = next((o for o in por_id.get(x["juego"], []) if o["meta"] == x["meta"]), None)
         if y is None and timedelta(0) < _ini(x["inicio"]) - ahora <= timedelta(minutes=20):
-            y = dict(x, _s=-1)   # a punto de empezar TriunfoBet a veces quita la cuota: se queda con la última
+            y = dict(x, _s=-1, _act=tk["act"])   # a punto de empezar TriunfoBet a veces quita la cuota: se queda con la última
         elif y is None or not _sirve(y, tk["tipo"], 0.02):
             return None
         xs.append(y)

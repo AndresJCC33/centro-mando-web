@@ -21,8 +21,9 @@ uno = lambda o, g="Todos", d="2027-01-01": {k["tipo"]: k for k in (o["dias"].get
 
 class Parley(unittest.TestCase):
     def test_arma_con_lo_que_cumple(self):
-        k = uno(P.calcular(BUENOS, {}, T0))["probable"]
+        k = uno(P.calcular([dict(g, tb=dict(g["tb"], act=(T0 - timedelta(minutes=10)).isoformat())) for g in BUENOS], {}, T0))["probable"]
         self.assertEqual([x["juego"] for x in k["juegos"]], ["NBA|A", "NBA|B"])
+        self.assertEqual(k["act"], "2027-01-01T11:50:00-04:00")                       # la hora de las cuotas
         self.assertAlmostEqual(k["cuota"], 1.28 * 1.22, 2); self.assertAlmostEqual(k["p"], .76 * .80, 3)
 
     def test_lo_que_no_entra(self):
