@@ -63,6 +63,23 @@ class Parley(unittest.TestCase):
         g = {"tres": True, "fuentes": [{"n": "Motor (Poisson)", "p": [.5, .3, .2]}]}
         self.assertAlmostEqual(P._p_motor(g, "dnb", "l"), .5 / .7); self.assertAlmostEqual(P._p_motor(g, "dc", "le"), .8)
 
+    def test_altas_y_handicap(self):
+        """1-ene (Andrés): «no solo tiene que ser moneyline, pueden ser altas u otra cosa»."""
+        tr = [{"c": "l", "p": .30}, {"c": "vc", "p": .25}, {"c": "push", "p": .05}, {"c": "v", "p": .40}]
+        g = {"hcp": {"linea": 4.5, "tramos": tr}, "total": {"linea": 220.5, "over": .55, "under": .45}}
+        self.assertAlmostEqual(P._p_motor(g, "hcp", "l", 4.5), .55 / .95); self.assertAlmostEqual(P._p_motor(g, "hcp", "v", 4.5), .40 / .95)
+        self.assertIsNone(P._p_motor(g, "hcp", "l", 7.5)); self.assertIsNone(P._p_motor(g, "hcp", "l", None))      # con otra línea no vale
+        self.assertAlmostEqual(P._p_motor(g, "tot", "u", 221.5), .45); self.assertIsNone(P._p_motor(g, "tot", "u", 224.5))
+        f = {"tres": True, "extras": {"o25": .56, "ambos": .52}}
+        self.assertAlmostEqual(P._p_motor(f, "tot", "o", 2.5), .56); self.assertAlmostEqual(P._p_motor(f, "ambos", "no"), .48)
+        alta = juego("T", 1.9, .5, .5, total={"linea": 220.5, "over": .55, "under": .45})
+        alta["tb"]["op"] = [{"m": "tot", "lado": "o", "linea": 220.5, "apuesta": "Over 220.5", "cuota": 1.94, "ev": -.03, "cmp": "="}]
+        k = uno(P.calcular([*BUENOS, alta], {}, T0))["mixto"]
+        self.assertIn({"m": "tot", "lado": "o", "linea": 220.5}, [x["meta"] for x in k["juegos"]])
+        self.assertNotIn("mixto", uno(P.calcular(BUENOS, {}, T0)))                                              # sin una de esas, no hay mixto
+        alta["total"] = {"linea": 220.5, "over": .40, "under": .60}
+        self.assertNotIn("mixto", uno(P.calcular([*BUENOS, alta], {}, T0)))                                     # el motor va en contra
+
     def test_no_toca_el_historial(self):
         d = tempfile.mkdtemp(); json.dump({"juegos": BUENOS}, open(os.path.join(d, "juegos_analisis.json"), "w")); P.correr(T0, d)
         self.assertEqual(sorted(os.listdir(d)), ["juegos_analisis.json", "parley.json"])

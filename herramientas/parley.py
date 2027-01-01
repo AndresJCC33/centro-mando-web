@@ -3,12 +3,15 @@
 NO es un pick: no avisa, no va al historial ni al rendimiento. Solo se guardan los tickets de hoy (y los de ayer que sigan en juego).
 
 Cómo se elige cada juego
-- Apuesta a ganar (o sin empate / doble oportunidad en fútbol) con la misma línea en Pinnacle: de ahí sale la probabilidad.
+- Ganador, sin empate, doble oportunidad, hándicap, altas y bajas o ambos marcan, con la misma línea en Pinnacle: de ahí sale la probabilidad.
 - El motor tiene que estar de acuerdo: no darle más de 6 puntos menos que el mercado.
 - TriunfoBet no puede pagar más de 4,5 % por debajo del precio justo (en un parley el margen de cada juego se multiplica).
 - Sin bajas importantes de ese lado (la misma regla de los picks). Una sola apuesta por juego. NCAAB no entra (está en prueba).
 Medido en 2.576 juegos propios (26-nov a 1-ene): los favoritos de 65 a 92 % ganaron lo que decía el mercado (76 %), y cuando el motor
 estaba de acuerdo un poco más, sin que se pueda asegurar. O sea: la probabilidad del ticket es buena, pero no hay ventaja probada.
+
+En altas, bajas y hándicap el motor NO suma puntos: en esos mismos juegos acertó cerca de la mitad aunque decía 60 % (NBA altas y bajas 48 % de 182,
+NCAAB 51 % de 903). Solo se usa para no ir en contra de él; entre ellas se elige la que TriunfoBet paga mejor.
 
 El ticket no cambia en cada corrida: se cambia solo si un juego deja de cumplir o si aparece otro bastante mejor con tiempo de sobra.
 """
@@ -26,7 +29,10 @@ GRUPOS = {"Básquet": ("NBA",), "NBA": ("NBA",), "Béisbol": ("LVBP", "LIDOM", "
 FUERA = {"NCAAB"}
 EV_JUEGO, DIF_MOTOR, EV_TICKET = -0.045, 0.06, -0.08
 # tipo: (probabilidad de cada juego, cuota total, probabilidad mínima del ticket, cuántos juegos)
-TIPOS = {"probable": ((0.70, 0.89), (1.35, 1.95), 0.55, (2, 3)), "paga": ((0.50, 0.80), (2.50, 6.00), 0.18, (3,))}
+TIPOS = {"probable": ((0.70, 0.89), (1.35, 1.95), 0.55, (2, 3)), "paga": ((0.50, 0.80), (2.50, 6.00), 0.18, (3,)),
+         "mixto": ((0.47, 0.80), (2.00, 4.50), 0.22, (2, 3))}
+OTRAS = ("tot", "hcp", "ambos")   # el mixto lleva al menos una de estas
+LINEA_CERCA = 1.0                # cuánto puede diferir la línea del motor de la de TriunfoBet
 MEJOR_POR = 0.02         # otro ticket tiene que ser así de mejor para reemplazar al que ya se mostró
 MARGEN_CAMBIO = 45       # minutos: con menos tiempo ya no se cambia por uno mejor
 CUOTA_VIEJA = 40         # minutos sin leer TriunfoBet
@@ -38,8 +44,29 @@ def _ini(s):
     return d if d.tzinfo else d.replace(tzinfo=CARACAS)
 
 
-def _p_motor(g, m, lado):
+def _p_otras(g, m, lado, linea):
+    ex = g.get("extras") or {}
+    if m == "ambos":
+        p = ex.get("ambos")
+        return None if p is None else p if lado == "si" else 1 - p
+    if m == "tot":
+        t = g.get("total") or {}
+        p = ex.get(f"o{int(linea * 10)}") if g.get("tres") and linea else None
+        if p is None and t.get("linea") is not None and t.get("over") is not None and abs(t["linea"] - linea) <= (0 if g.get("tres") else LINEA_CERCA):
+            p = t["over"] / ((t["over"] + t["under"]) or 1)
+        return None if p is None else p if lado == "o" else 1 - p
+    h = g.get("hcp") or {}
+    if not h.get("tramos") or h.get("linea") is None or linea is None or abs(h["linea"] - linea) > LINEA_CERCA or h["linea"] * linea < 0:
+        return None
+    s = lambda c: sum(x["p"] for x in h["tramos"] if x["c"] in c)  # noqa: E731
+    l, v = s(("l", "vc")), s(("v", "lc"))     # la línea es la del local: cubre si gana por más o pierde por menos
+    return (l if lado == "l" else v) / (l + v) if l + v else None
+
+
+def _p_motor(g, m, lado, linea=None):
     """Lo que le dan los motores (promedio si hay varios) a esa misma apuesta."""
+    if m in OTRAS:
+        return _p_otras(g, m, lado, linea)
     P = [f["p"] for f in g.get("fuentes") or [] if str(f.get("n")).startswith("Motor") and f.get("p") and f["p"][0] is not None]
     if not P:
         return None
@@ -64,25 +91,27 @@ def opciones(g, ahora):
         return []
     out = []
     for o in tb["op"]:
-        if o.get("m") not in ("ml", "dnb", "dc") or o.get("lado") == "e" or o.get("cmp") != "=" or o.get("viejo") or o.get("ev") is None:
+        if o.get("m") not in ("ml", "dnb", "dc", *OTRAS) or (g["deporte"] == "NHL" and o["m"] == "tot") or o.get("lado") == "e" or o.get("cmp") != "=" or o.get("viejo") or o.get("ev") is None:
             continue
         if any((g.get("bajas_graves") or {}).get(k) for k in "lv" if k in o["lado"] and o["lado"] != "lv"):
             continue
         p = (1 + o["ev"]) / o["cuota"]
-        mot = _p_motor(g, o["m"], o["lado"])
-        if mot is None and beisbol.es(g["deporte"]):
+        mot = _p_motor(g, o["m"], o["lado"], o.get("linea"))
+        if mot is None and beisbol.es(g["deporte"]) and o["m"] not in ("hcp", "ambos"):
             mot = p      # en la LVBP, LIDOM y LMP el precio justo ya es el del motor
         if mot is None or not 0 < p < 1:
             continue
-        dif = max(-DIF_MOTOR, min(DIF_MOTOR, mot - p))
+        dif = 0 if o["m"] in OTRAS else max(-DIF_MOTOR, min(DIF_MOTOR, mot - p))
         out.append({"juego": g["id"], "deporte": g["deporte"], "liga": g["liga"], "inicio": g["inicio"], "local": g["local"], "visita": g["visita"],
-                    "meta": {"m": o["m"], "lado": o["lado"]}, "apuesta": o["apuesta"], "cuota": o["cuota"], "p": round(p, 4), "mot": round(mot, 4),
+                    "meta": {"m": o["m"], "lado": o["lado"], **({"linea": o["linea"]} if o["m"] in ("tot", "hcp") else {})}, "apuesta": o["apuesta"], "cuota": o["cuota"], "p": round(p, 4), "mot": round(mot, 4),
                     "ev": o["ev"], "_s": o["ev"] + 0.25 * dif, "_act": tb["act"]})
     return out
 
 
 def _sirve(x, tipo, holgura=0.0):
     lo, hi = TIPOS[tipo][0]
+    if x["meta"]["m"] not in OTRAS:
+        lo = max(lo, 0.50)
     return lo - holgura * 2 <= x["p"] <= hi + holgura * 2 and x["ev"] >= EV_JUEGO - holgura and x["mot"] >= x["p"] - DIF_MOTOR - holgura and x["mot"] >= 0.5
 
 
@@ -100,7 +129,7 @@ def armar(ops, tipo, evitar=()):
     mejor = None
     for n in tam:
         for k in itertools.combinations(xs, n):
-            if len({x["juego"] for x in k}) < n:
+            if len({x["juego"] for x in k}) < n or (tipo == "mixto" and not any(x["meta"]["m"] in OTRAS for x in k)):
                 continue
             c, p = _total(k)
             if not c0 <= c <= c1 or p < pmin or c * p - 1 < EV_TICKET:

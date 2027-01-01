@@ -5198,7 +5198,7 @@
     return out.length ? out : null;
   };
   // 1-ene (Andrés): parley recomendado con las cuotas de TriunfoBet (parley.py). No es pick: no avisa ni cuenta en el historial
-  const TIPO_PAR = { probable: 'El más probable', paga: 'El que más paga' };
+  const TIPO_PAR = { probable: 'El más probable', paga: 'El que más paga', mixto: 'Con altas, bajas o hándicap' };
   const ticketParley = (k, emp) => {
     const t = el('article', 'par-tk'), cab = el('div', 'par-cab'), marca = (x) => {   // en un ticket que ya empezó, cómo va cada juego
       if (x.r) return x.r;
@@ -5210,7 +5210,7 @@
     de.append(el('b', '', amTB(k.cuota)), el('small', '', k.cuota.toFixed(2))); cab.append(iz, de); t.append(cab);
     k.juegos.forEach((x, i) => {
       const b = el('button', 'rd-f'), z = el('span', 'rd-i'), a = el('b', 'rd-t'), j = el('span', 'rd-j'), m = ms[i], v = VIVO[x.juego]; b.type = 'button';
-      a.append(conSello(x, x.apuesta, x.meta.lado)); j.append(`${nomCorto(x, x.local)} `, casita(), ` – ${nomCorto(x, x.visita)}, ${v && v.estado !== 'pre' && m ? `${v.l}-${v.v}${v.fin ? '' : ` ${v.corto}`}` : x.marcador || horaAli(x.inicio)}`);
+      a.append(conSello(x, selDK(x.apuesta), x.meta.lado)); j.append(`${nomCorto(x, x.local)} `, casita(), ` – ${nomCorto(x, x.visita)}, ${v && v.estado !== 'pre' && m ? `${v.l}-${v.v}${v.fin ? '' : ` ${v.corto}`}` : x.marcador || horaAli(x.inicio)}`);
       z.append(a, j, el('span', 'rd-s', `Mercado ${pct0(x.p)}, motor ${pct0(x.mot)}`));
       const d = el('span', 'rd-c'); d.append(el('b', '', amTB(x.cuota)), el('small', '', x.cuota.toFixed(2)));
       if (m) d.append(el('em', { G: 'pos', P: 'neg', N: 'nul', va: 'pos', no: 'neg' }[m], { G: 'ganó', P: 'perdió', N: 'se anula', va: 'va bien', no: 'va abajo' }[m]));
