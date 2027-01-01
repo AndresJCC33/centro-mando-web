@@ -5203,7 +5203,11 @@
     const t = el('article', 'par-tk'), cab = el('div', 'par-cab'), marca = (x) => {   // en un ticket que ya empezó, cómo va cada juego
       if (x.r) return x.r;
       const v = VIVO[x.juego]; if (!v || v.estado === 'pre') return '';
-      const va = vaApuesta(x.meta, v); return va == null ? '' : v.fin ? (va > 0 ? 'G' : va < 0 ? 'P' : 'N') : va > 0 ? 'va' : 'no';
+      const va = vaApuesta(x.meta, v), q = x.meta; if (va == null) return '';
+      if (v.fin) return va > 0 ? 'G' : va < 0 ? 'P' : 'N';
+      if (q.m === 'tot') return (v.l + v.v > q.linea) ? (q.lado === 'o' ? 'G' : 'P') : 'van';   // las altas y bajas solo se deciden antes si ya se pasó la línea
+      if (q.m === 'ambos') return v.l > 0 && v.v > 0 ? (q.lado === 'si' ? 'G' : 'P') : q.lado === 'si' ? 'gol' : 'va';
+      return va > 0 ? 'va' : va < 0 ? 'no' : 'em';
     };
     const ms = emp ? k.juegos.map(marca) : [], est = !emp ? '' : ms.includes('P') ? 'Perdido' : ms.every((m) => m === 'G' || m === 'N') ? 'Ganado' : 'En juego';
     const iz = el('span', 'par-t', TIPO_PAR[k.tipo]), de = el('span', 'rd-c'); if (est) iz.append(el('small', est === 'Ganado' ? 'pos' : est === 'Perdido' ? 'neg' : '', est));
@@ -5213,7 +5217,7 @@
       a.append(conSello(x, selDK(x.apuesta), x.meta.lado)); j.append(`${nomCorto(x, x.local)} `, casita(), ` – ${nomCorto(x, x.visita)}, ${v && v.estado !== 'pre' && m ? `${v.l}-${v.v}${v.fin ? '' : ` ${v.corto}`}` : x.marcador || horaAli(x.inicio)}`);
       z.append(a, j, el('span', 'rd-s', `Mercado ${pct0(x.p)}, motor ${pct0(x.mot)}`));
       const d = el('span', 'rd-c'); d.append(el('b', '', amTB(x.cuota)), el('small', '', x.cuota.toFixed(2)));
-      if (m) d.append(el('em', { G: 'pos', P: 'neg', N: 'nul', va: 'pos', no: 'neg' }[m], { G: 'ganó', P: 'perdió', N: 'se anula', va: 'va bien', no: 'va abajo' }[m]));
+      if (m) d.append(el('em', { G: 'pos', P: 'neg', va: 'pos', no: 'neg' }[m] || '', { G: 'ganó', P: 'perdió', N: 'se anula', va: 'va bien', no: 'va abajo', em: 'empatado', van: `van ${v ? v.l + v.v : ''}`, gol: !v || (!v.l && !v.v) ? 'faltan los dos' : `falta ${nomCorto(x, v.l ? x.visita : x.local)}` }[m]));
       b.append(z, d); b.addEventListener('click', () => abrirJuego(x.juego)); t.append(b);
     });
     const pie = el('dl', 'par-pie'); for (const [n, v] of [['Probabilidad', pct0(k.p)], ['Con 10 cobras', nf(2).format(10 * k.cuota)], ['Cuota justa', (1 / k.p).toFixed(2)]]) { const c = el('div'); c.append(el('dt', '', n), el('dd', '', v)); pie.append(c); }
@@ -5797,6 +5801,7 @@
     const d = x.l - x.v;
     if (!m || x.susp) return null;
     if (m.m === 'ml' || m.m === '1x2') return m.lado === 'l' ? d : m.lado === 'v' ? -d : d === 0 ? 1 : -1;
+    if (m.m === 'ambos') return (x.l > 0 && x.v > 0) === (m.lado === 'si') ? 1 : -1;
     if (m.m === 'dnb') return m.lado === 'l' ? d : -d;
     if (m.m === 'dc') return { le: d >= 0, ev: d <= 0, lv: d !== 0 }[m.lado] ? 1 : -1;
     if (m.m === 'hcp' && m.linea != null) return (d + m.linea) * (m.lado === 'l' ? 1 : -1);
@@ -5818,9 +5823,9 @@
     return n;
   };
   const lineaPick = (h, x) => {
-    const va = vaApuesta(h.meta, x), tot = h.meta && h.meta.m === 'tot';
-    const t = va == null || x.estado === 'pre' ? '' : x.fin ? (va > 0 ? 'ganó' : va < 0 ? 'perdió' : 'nulo') : tot ? `van ${x.l + x.v}` : va > 0 ? 'va ganando' : va < 0 ? 'va perdiendo' : 'empatado';
-    const p = el('span', 'viv-pick' + (tot && !x.fin ? '' : va > 0 ? ' pos' : va < 0 ? ' neg' : ''));
+    const va = vaApuesta(h.meta, x), tot = h.meta && h.meta.m === 'tot', amb = h.meta && h.meta.m === 'ambos';
+    const t = va == null || x.estado === 'pre' ? '' : x.fin ? (va > 0 ? 'ganó' : va < 0 ? 'perdió' : 'nulo') : tot ? `van ${x.l + x.v}` : amb ? `${x.l}-${x.v}` : va > 0 ? 'va ganando' : va < 0 ? 'va perdiendo' : 'empatado';
+    const p = el('span', 'viv-pick' + ((tot || amb) && !x.fin ? '' : va > 0 ? ' pos' : va < 0 ? ' neg' : ''));
     let ap = h.apuesta;
     for (const n of [h.local, h.visita]) if (ap.startsWith(n)) ap = nomCorto(h, n) + ap.slice(n.length);
     p.append(el('b', '', ap.replace(/^Over /, 'Más de ').replace(/^Under |^Baja (?=\d)/, 'Menos de ').replace(/^Alta (?=\d)/, 'Más de ')), document.createTextNode(t ? ` · ${t}` : ''));

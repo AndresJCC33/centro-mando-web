@@ -1805,3 +1805,4 @@ body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1
 .par-pie { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.6rem; margin: 0; padding: 0.85rem 0.9rem; border-top: 2px dashed #343a46; } .par-pie::before, .par-pie::after { content: ""; position: absolute; top: -0.56rem; width: 1rem; height: 1rem; border-radius: 50%; background: #000; } .par-pie::before { left: -0.5rem; } .par-pie::after { right: -0.5rem; }
 .par-pie dt { font-size: 0.78rem; color: var(--tiza-2); } .par-pie dd { margin: 0.1rem 0 0; font: condensed 800 1.25rem/1.1 var(--f); font-variant-numeric: tabular-nums; }
 .par-cam { margin: 0; padding: 0.55rem 0.9rem; font-size: 0.85rem; line-height: 1.35; color: #f5b942; border-bottom: 1px solid var(--linea); }
+.par-t small { white-space: nowrap; display: inline-block; }

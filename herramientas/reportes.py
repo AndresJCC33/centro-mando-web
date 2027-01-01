@@ -212,12 +212,42 @@ def correr(ahora, guardar=True):
 
 
 # ---------------------------------------------------------------- uso en la página
-def aplicar(juegos, ahora, doc=None, hora_jug=None):
+def _manda_el_reporte(juegos, doc, jug):
+    """1-ene-2027: el estado del último reporte manda sobre jugadores.json, sin mirar cuál se escribió después. Ese día el reporte de las
+    3:15 sacó a Tatum y a las 3:16 entró una lista que aún lo tenía en duda: se borró el freno y Boston volvió a un parley."""
+    idx, est = {(x["deporte"], x["local"], x["visita"]): x for x in jug or []}, doc.get("estados") or {}
+    for g in juegos:
+        x = idx.get((g.get("deporte"), g.get("local"), g.get("visita")))
+        if not x or abs((_t(x["inicio"]) - _t(g["inicio"])).total_seconds()) > 12 * 3600:
+            continue
+        for lado, eq in (("l", x["local"]), ("v", x["visita"])):
+            hoy = est.get(f"{x['deporte']}|{_dia_et(x['inicio'])}|{_apodo(eq)}") or {}
+            for c in (x.get(lado) or {}).get("claves") or []:
+                e = (hoy.get(_n(c)) or [0, None])[1]
+                if e not in NO_JUEGA and e not in SI_JUEGA:
+                    continue
+                bg = g.setdefault("bajas_graves", {})
+                xs = [b for b in bg.get(lado) or [] if not b.startswith(c + " ")]
+                if e in NO_JUEGA:
+                    if any(b.startswith(c + " ") and b.endswith(": " + e.lower()) for b in bg.get(lado) or []):
+                        continue   # ya estaba
+                    xs.insert(0, f"{c} (clave): {e.lower()}")
+                bg[lado] = xs[:3]
+                for o in g.get("valor") or []:
+                    if (o.get("meta") or {}).get("lado") == lado:
+                        if xs:
+                            o["freno_baja"] = xs[0].split(" (")[0]
+                        else:
+                            o.pop("freno_baja", None)
+
+
+def aplicar(juegos, ahora, doc=None, hora_jug=None, jug=None):
     """novedades en cada tarjeta y freno por baja al momento. hora_jug = cuándo se armó jugadores.json (sus bajas ya incluyen
     todo lo anterior): solo se corrigen los frenos con los cambios de después. Devuelve cuántas tarjetas tienen novedad."""
     doc = doc if doc is not None else leer(SALIDA, {})
     if hora_jug is None:
-        hora_jug = leer(os.path.join(DATOS, "jugadores.json"), {}).get("generado")
+        dj = leer(os.path.join(DATOS, "jugadores.json"), {})
+        hora_jug, jug = dj.get("generado"), dj.get("juegos") if jug is None else jug
     por = {}
     for c in doc.get("cambios") or []:
         dep, l, v, ini = c["juego"].split("|")[:4]
@@ -252,6 +282,7 @@ def aplicar(juegos, ahora, doc=None, hora_jug=None):
                         o["freno_baja"] = xs[0].split(" (")[0]
                     else:
                         o.pop("freno_baja", None)
+    _manda_el_reporte(juegos, doc, jug)
     return n
 
 
