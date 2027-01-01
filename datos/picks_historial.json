@@ -1,6 +1,46 @@
 {
 "picks": [
 {
+"id": "NHL|San Jose|Philadelphia|2027-01-01|Philadelphia Flyers +1.5",
+"juego": "NHL|San Jose|Philadelphia|2027-01-01",
+"deporte": "NHL",
+"liga": "NHL",
+"inicio": "2027-01-01T17:10-04:00",
+"sin_hora": false,
+"partido": "Philadelphia Flyers @ San Jose Sharks",
+"local": "San Jose Sharks",
+"visita": "Philadelphia Flyers",
+"apuesta": "Philadelphia Flyers +1.5",
+"casa": "Betsson",
+"cuota": 1.44,
+"p": 0.7196,
+"ultimo": {
+"casa": "Betsson",
+"cuota": 1.44,
+"p": 0.7196,
+"ev": 0.0362
+},
+"estado": "vivo",
+"ev": 0.0362,
+"meta": {
+"m": "hcp",
+"lado": "v",
+"linea": -1.5
+},
+"res": [
+"NHL",
+"SJS",
+"PHI",
+"2027-01-01"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2027-01-01T01:51+00:00",
+"actualizado": "2027-01-01T01:51+00:00",
+"avisado": null
+},
+{
 "id": "NBA|SAC|PHI|2026-12-29|Philadelphia 76ers gana",
 "juego": "NBA|SAC|PHI|2026-12-29",
 "deporte": "NBA",
