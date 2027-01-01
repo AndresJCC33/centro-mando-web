@@ -1,6 +1,45 @@
 {
 "picks": [
 {
+"id": "F|Real Sociedad|CA Osasuna|2027-01-02|Real Sociedad",
+"juego": "F|Real Sociedad|CA Osasuna|2027-01-02",
+"deporte": "Fútbol",
+"liga": "España · LaLiga",
+"inicio": "2027-01-02T13:30-04:00",
+"sin_hora": false,
+"partido": "CA Osasuna @ Real Sociedad",
+"local": "Real Sociedad",
+"visita": "CA Osasuna",
+"apuesta": "Real Sociedad",
+"casa": "1xBet",
+"cuota": 1.69,
+"p": 0.6145,
+"ultimo": {
+"casa": "1xBet",
+"cuota": 1.69,
+"p": 0.6145,
+"ev": 0.0383
+},
+"estado": "vivo",
+"ev": 0.0383,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Sociedad",
+"Osasuna",
+"2027-01-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2027-01-01T08:19+00:00",
+"actualizado": "2027-01-01T08:19+00:00",
+"avisado": null
+},
+{
 "id": "NHL|San Jose|Philadelphia|2027-01-01|Philadelphia Flyers +1.5",
 "juego": "NHL|San Jose|Philadelphia|2027-01-01",
 "deporte": "NHL",
