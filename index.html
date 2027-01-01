@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Centro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="estilos.css?v=20270101c">
+<link rel="stylesheet" href="estilos.css?v=20270101d">
 </head>
 <body data-dep="Todos" data-tab="picks">
 <script>document.body.dataset.tab = ({ analisis: 1, posiciones: 1, historial: 1, mas: 1 })[location.hash.slice(1)] ? location.hash.slice(1) : 'picks';</script>
@@ -29,18 +29,14 @@
     <div class="portada" id="portada"></div>
     <p class="bajada" id="bajada"></p>
     <div class="deportes" role="group" aria-label="Deporte">
-      <button type="button" data-dep="Todos" aria-pressed="true"><span class="dep-ic" aria-hidden="true">🏆</span>Todos</button>
-      <button type="button" data-dep="NBA" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏀</span>NBA</button>
-      <button type="button" data-dep="LVBP" aria-pressed="false"><span class="dep-ic" aria-hidden="true">⚾</span>LVBP</button>
-      <button type="button" data-dep="LIDOM" aria-pressed="false"><span class="dep-ic" aria-hidden="true">⚾</span>LIDOM</button>
-      <button type="button" data-dep="LMP" aria-pressed="false"><span class="dep-ic" aria-hidden="true">⚾</span>LMP</button>
+      <button type="button" data-dep="Todos" aria-pressed="true"><span class="dep-ic dep-ic-svg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 3h9.600v5.400a4.800 4.800 0 0 1-9.600 0Z" fill="#f4b93a"/><path d="M7.200 4.800H3.900v1.600a3.700 3.700 0 0 0 4 3.700M16.800 4.800h3.300v1.600a3.700 3.700 0 0 1-4 3.700" fill="none" stroke="#f4b93a" stroke-width="1.700"/><path d="M10.900 13h2.200v3.600h-2.200Z" fill="#d99a1f"/><rect x="7.600" y="16.600" width="8.800" height="3.900" rx="1" fill="#f4b93a"/></svg></span>Todos</button>
+      <button type="button" data-dep="Básquet" aria-pressed="false"><span class="dep-ic dep-ic-svg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#ee7b30"/><path d="M12 1v22M1 12h22M4.200 4.200c4.400 4.200 4.400 11.400 0 15.600M19.800 4.200c-4.400 4.200-4.400 11.400 0 15.600" fill="none" stroke="#3a1a0a" stroke-width="1.300"/></svg></span>Básquet</button>
+      <button type="button" data-dep="Béisbol" aria-pressed="false"><span class="dep-ic dep-ic-svg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M5.300 3.300c4.300 4.600 4.300 12.800 0 17.400M18.700 3.300c-4.300 4.600-4.300 12.800 0 17.400" fill="none" stroke="#d8322f" stroke-width="1.200"/><path d="M5.300 3.300c4.300 4.600 4.300 12.800 0 17.400M18.700 3.300c-4.300 4.600-4.300 12.800 0 17.400" fill="none" stroke="#d8322f" stroke-width="3.600" stroke-dasharray=".9 1.900"/></svg></span>Béisbol</button>
       <button type="button" data-dep="Fútbol" aria-pressed="false"><span class="dep-ic dep-ic-svg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="balon-c"><circle cx="12" cy="12" r="11"/></clipPath></defs><circle cx="12" cy="12" r="11" fill="#fff"/><g fill="#16181d" stroke="#16181d" stroke-linejoin="round"><polygon points="12.00,8.00 15.80,10.76 14.35,15.24 9.65,15.24 8.20,10.76" stroke-width="0.6"/><path d="M12.00 8.00L12.00 4.00 M14.85 1.93L8.36 6.98 M9.15 1.93L15.64 6.98 M15.80 10.76L19.61 9.53 M22.46 11.60L15.64 6.98 M20.70 6.17L17.90 13.92 M14.35 15.24L16.70 18.47 M15.61 21.83L17.90 13.92 M20.23 18.47L12.00 18.20 M9.65 15.24L7.30 18.47 M3.77 18.47L12.00 18.20 M8.39 21.83L6.10 13.92 M8.20 10.76L4.39 9.53 M3.30 6.17L6.10 13.92 M1.54 11.60L8.36 6.98" stroke-width="0.8" stroke-linecap="round" fill="none"/><g clip-path="url(#balon-c)" stroke="none"><polygon points="12.00,4.00 9.15,1.93 10.24,-1.43 13.76,-1.43 14.85,1.93"/><polygon points="19.61,9.53 20.70,6.17 24.22,6.17 25.31,9.53 22.46,11.60"/><polygon points="16.70,18.47 20.23,18.47 21.32,21.83 18.47,23.90 15.61,21.83"/><polygon points="7.30,18.47 8.39,21.83 5.53,23.90 2.68,21.83 3.77,18.47"/><polygon points="4.39,9.53 1.54,11.60 -1.31,9.53 -0.22,6.17 3.30,6.17"/></g></g><circle cx="12" cy="12" r="10.65" fill="none" stroke="#16181d" stroke-width="0.7"/></svg></span>Fútbol</button>
-      <button type="button" data-dep="NCAAB" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏀</span>NCAAB</button>
-      <button type="button" data-dep="NHL" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏒</span>NHL</button>
-      <button type="button" data-dep="NFL" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏈</span>NFL</button>
-      <button type="button" data-dep="NCAAF" aria-pressed="false"><span class="dep-ic" aria-hidden="true">🏈</span>NCAAF</button>
-      <button type="button" data-dep="MLB" aria-pressed="false"><span class="dep-ic" aria-hidden="true">⚾</span>MLB</button>
+      <button type="button" data-dep="Americano" aria-pressed="false"><span class="dep-ic dep-ic-svg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(-38 12 12)"><path d="M.6 12C4 5.600 8 4.600 12 4.600S20 5.600 23.400 12C20 18.400 16 19.400 12 19.400S4 18.400.6 12Z" fill="#9a5227"/><path d="M4.700 7.300c1.100 3 1.100 6.400 0 9.400M19.300 7.300c-1.100 3-1.100 6.400 0 9.400M8.200 12h7.600M9.800 10.300v3.400M12 10.300v3.400M14.200 10.300v3.400" fill="none" stroke="#fff" stroke-width="1.300"/></g></svg></span>Americano</button>
+      <button type="button" data-dep="NHL" aria-pressed="false"><span class="dep-ic dep-ic-svg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M15.600 4.600 11.700 15.900H6.600" fill="none" stroke="#16181d" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.700" y="15.600" width="5.400" height="2.700" rx="1.100" fill="#16181d"/></svg></span>Hockey</button>
     </div>
+    <div class="dep-ligas" id="dep-ligas" role="group" hidden></div>
   </div>
 </header>
 
@@ -263,6 +259,6 @@
     <p>Modelos estadísticos, no recomendación de apuesta. Solo mayores de 18 años.</p>
   </div>
 </footer>
-<script src="app.js?v=20270101c"></script>
+<script src="app.js?v=20270101d"></script>
 </body>
 </html>

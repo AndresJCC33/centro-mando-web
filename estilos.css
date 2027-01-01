@@ -1634,7 +1634,7 @@ span.cab-agua { font-size: 4rem; width: auto !important; height: auto !important
 .marca { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; } #act { font: 500 0.8rem/1 var(--f); letter-spacing: 0; color: var(--tiza-2); }
 .sec-tit { display: none; margin: 0; font: condensed 800 1.9rem/1.05 var(--f); letter-spacing: -0.01em; color: var(--tiza); }
 body:not([data-tab="picks"]) .sec-tit { display: block; } body:not([data-tab="picks"]) .cancha :is(.cancha-fondo, .cancha-logos, h1, .portada, .bajada, .destacado) { display: none; }
-body:not([data-tab="picks"]) .cancha-contenido { padding: 1rem 0 0.75rem; gap: 0.5rem; } body:is([data-tab="posiciones"], [data-tab="mas"]) .deportes { display: none; }
+body:not([data-tab="picks"]) .cancha-contenido { padding: 1rem 0 0.75rem; gap: 0.5rem; } body[data-tab="mas"] :is(.deportes, .dep-ligas) { display: none; }
 .cancha { border-bottom: 0; } .portada:empty { display: none; }
 main > section { padding-top: 1rem; } #motor-hist > h2, #como > h2 { display: none; } #an-nota:empty { display: none; } .an-cabeza:has(> #an-nota:empty) { display: none; }
 
@@ -1767,3 +1767,10 @@ body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1
 .bk-r { margin: 0.6rem 0 0; color: #ffb020; font-weight: 700; font-size: 0.92rem; text-align: center; }
 .bk-c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1.4rem; } .bk-c ul { list-style: none; margin: 0; padding: 0; } .bk-c li { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.42rem 0; border-top: 1px solid #1f242e; font-size: 0.95rem; } .bk-c li.h { border: 0; padding-top: 0; } .bk-c li > b.jf { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; } .bk-c li > span { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; } .bk-c small { font-size: 0.76rem; font-weight: 700; white-space: nowrap; } .bk-c small.ojo { color: #ffb020; } .bk-c small.mal { color: #ff7a7a; }
 .viv-g { margin-top: 0.7rem; } .viv-panel > .an-seg { margin: 0 !important; }
+
+/* 1-ene: deportes arriba y, debajo del elegido, sus ligas */
+.dep-ligas { order: 9; display: flex; gap: 1.15rem; max-width: 100%; margin-top: 0.1rem; overflow-x: auto; scrollbar-width: none; } .dep-ligas::-webkit-scrollbar { display: none; } .dep-ligas[hidden] { display: none; }
+.dep-ligas button { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0 0.1rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--tiza-2); font: 600 0.875rem/1 var(--f); white-space: nowrap; cursor: pointer; }
+.dep-ligas button[aria-pressed="true"] { color: var(--tiza); border-bottom-color: var(--acento); } .dep-ligas button:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+.dep-varias .cancha-fondo::before { content: ""; } #f-liga[hidden] { display: none; }
+@media (max-width: 759px) { .cancha-contenido .dep-ligas { width: calc(100% + 2rem); max-width: none; margin-inline: -1rem; padding-inline: 1rem; } .con-ligas .dest-esc { bottom: 8.5rem; } .deportes button { padding-inline: 0.62rem 0.7rem; gap: 0.35rem; } }

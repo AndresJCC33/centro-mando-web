@@ -35,6 +35,10 @@ DOBLES = {"Green Wave", "Tar Heels", "Fighting Illini", "Thundering Herd", "Gold
           "Screaming Eagles", "Runnin' Bulldogs", "Delta Devils", "Mountain Hawks", "Black Bears", "River Hawks", "Great Danes",
           "Purple Eagles", "Purple Aces", "Wolf Pack"}     # apodos de dos palabras: «Tulane Green Wave» → «Tulane»
 ICONO = {"NFL": "nfl", "NBA": "nba", "NHL": "nhl", "NCAAF": "ncaaf", "NCAAB": "ncaab", **{d: d.lower() for d in beisbol.DEPS}}
+# 1-ene (Andrés): arriba por deporte, como en la página; los que tienen varias ligas las abren debajo
+FAMILIA = {"Básquet": ("gbas", ("NBA", "NCAAB")), "Béisbol": ("gbei", tuple(beisbol.DEPS)), "Americano": ("game", ("NFL", "NCAAF"))}
+FAM_DE = {k: f for f, (_, ks) in FAMILIA.items() for k in ks}
+ORDEN_DEP = ["Básquet", "Béisbol", "Fútbol", "Americano", "NHL"]
 SEMANA = ("NFL", "NCAAF")     # una jornada por semana: al filtrarlas salen también los días que siguen, como en la página
 CAT = {"oro": "Dorado", "dale": "CTF"}
 
@@ -258,6 +262,8 @@ def eventos(EN):
 # 26-dic (Andrés: «no se ve quién es local o visitante»): el local va primero y lleva una casita, como en la página
 CASA = '<svg class="cs"><use href="#cs"/></svg>'
 SIMB = '<svg width="0" height="0" style="position:absolute"><symbol id="cs" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8"/></symbol></svg>'
+# los mismos dibujos de los botones de la página (index.html)
+SIMB_DEP = '<svg width="0" height="0" style="position:absolute"><symbol id="gbas" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="11" fill="#ee7b30"/><path d="M12 1v22M1 12h22M4.200 4.200c4.400 4.200 4.400 11.400 0 15.600M19.800 4.200c-4.400 4.200-4.400 11.400 0 15.600" fill="none" stroke="#3a1a0a" stroke-width="1.300"/></symbol><symbol id="gbei" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M5.300 3.300c4.300 4.600 4.300 12.800 0 17.400M18.700 3.300c-4.300 4.600-4.300 12.800 0 17.400" fill="none" stroke="#d8322f" stroke-width="1.200"/><path d="M5.300 3.300c4.300 4.600 4.300 12.800 0 17.400M18.700 3.300c-4.300 4.600-4.300 12.800 0 17.400" fill="none" stroke="#d8322f" stroke-width="3.600" stroke-dasharray=".9 1.900"/></symbol><symbol id="game" viewBox="-1 -1 26 26"><g transform="rotate(-38 12 12)"><path d="M.6 12C4 5.600 8 4.600 12 4.600S20 5.600 23.400 12C20 18.400 16 19.400 12 19.400S4 18.400.6 12Z" fill="#9a5227"/><path d="M4.700 7.300c1.100 3 1.100 6.400 0 9.400M19.300 7.300c-1.100 3-1.100 6.400 0 9.400M8.200 12h7.600M9.800 10.300v3.400M12 10.300v3.400M14.200 10.300v3.400" fill="none" stroke="#fff" stroke-width="1.300"/></g></symbol></svg>'
 
 
 def duelo(g):
@@ -368,23 +374,38 @@ def peso(k, liga):
     return GRANDES.index(liga) if k == "Fútbol" and liga in GRANDES else len(GRANDES)
 
 
-def bloque(k, liga, tarjetas, LG, muchos, solo=False):
+def bloque(k, liga, tarjetas, LG, muchos, solo=False, abre=False):
     """Una liga. En «Todas» lleva su nombre (o, si el día viene cargado, es un botón que la filtra); al filtrar sobra, salvo en fútbol."""
-    varias = k == "Fútbol"
+    varias, fam = k == "Fútbol", CL(FAM_DE[k]) if k in FAM_DE else ""     # el nombre de la liga también sale con su deporte elegido
     n = escape(liga.split(" · ")[-1] if varias else liga)
     pais = f'<i>{escape(liga.split(" · ")[0])}</i>' if " · " in liga and liga not in GRANDES else ""   # «Pro League» sola no dice de dónde es
     if muchos and varias:   # 26-dic (Andrés): en fútbol cada liga se abre tocándola, en «Todas» y al filtrar; sin bajar por las demás
         return f'<details class="bl lg" data-l="{CL(k)}"><summary class="ir">{icono(k, LG, liga)}<span>{n}{pais}</span><small>{len(tarjetas)}</small></summary>{"".join(tarjetas)}</details>'
     if muchos:
-        cab = f'<label class="ir" for="f-{CL(k)}" data-l="">{icono(k, LG, liga)}<span>{n}</span><small>{len(tarjetas)}</small></label>'
+        cab = f'<label class="ir" for="f-{CL(k)}" data-l="{fam}">{icono(k, LG, liga)}<span>{n}</span><small>{len(tarjetas)}</small></label>'
     else:
-        cab = "" if solo else f'<h3{"" if varias else " data-l=" + chr(34) * 2}>{icono(k, LG, liga)}{n}</h3>'
-    return f'<div class="bl{" gr" if muchos else ""}" data-l="{CL(k)}">{cab}{"".join(tarjetas)}</div>'
+        cab = "" if solo else f'<h3{"" if varias else f" data-l={chr(34)}{fam}{chr(34)}"}>{icono(k, LG, liga)}{n}</h3>'
+    return f'<div class="bl{" gr" if muchos else ""}{" gx" if muchos and abre else ""}" data-l="{CL(k)}">{cab}{"".join(tarjetas)}</div>'
 
 
 def CL(k):
     """Clave corta de un deporte para los estilos: «Fútbol» → «futbol»."""
-    return re.sub(r"[^a-z0-9]", "", k.lower().replace("ú", "u").replace("ó", "o"))
+    return FAMILIA[k][0] if k in FAMILIA else re.sub(r"[^a-z0-9]", "", k.lower().replace("ú", "u").replace("ó", "o"))
+
+
+def fams(ks):
+    """Los deportes con más de una liga en esta página: {deporte: sus ligas}."""
+    f = {n: [k for k in ks if k in x[1]] for n, x in FAMILIA.items()}
+    return {n: x for n, x in f.items() if len(x) > 1}
+
+
+def con_fam(n, ks):
+    """El conteo por liga, con la suma de cada deporte."""
+    return {**n, **{f: sum(n.get(k) or 0 for k in x) for f, x in fams(ks).items()}}
+
+
+def minus(k):
+    return {"Básquet": "básquet", "Béisbol": "béisbol", "Americano": "fútbol americano", "Fútbol": "fútbol"}.get(k, k)
 
 
 BALON = ('<svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="#fff"/><path fill="#15181e" d="M17 11l5.7 4.1-2.2 6.7h-7L11.300 15.100z'
@@ -401,13 +422,21 @@ def icono(k, LG, liga=None):
 
 
 def chips(ks, n, LG, hay=(), tenue=False):
-    """El filtro: un botón por liga con cuántos hay en esta pestaña."""
+    """El filtro: un botón por deporte con cuántos hay en esta pestaña y, debajo del elegido, sus ligas."""
     if len(ks) < 2:
         return ""
+    F, n = fams(ks), con_fam(n, ks)
     si = {k for k in ks if n.get(k) or k in hay}
-    ks = [*(k for k in ks if k in si), *(k for k in ks if k not in si)]     # las que no tienen nada aquí solo salen si están elegidas
-    return ('<div class="fi"><label for="f-todas">Todas</label>'
-            + "".join(f'<label for="f-{CL(k)}"{" class=" + chr(34) + "ce" + chr(34) if k not in si else " class=" + chr(34) + "c0" + chr(34) if tenue and not n.get(k) else ""} aria-label="{escape(k)}">{icono(k, LG)}<b>{escape(k)}</b><small>{n.get(k) or ""}</small></label>' for k in ks) + "</div>")
+    si |= {f for f, x in F.items() if si & set(x)}
+
+    def boton(k, sub=""):
+        cl = " ".join(filter(None, (sub, "ce" if k not in si else "c0" if tenue and not n.get(k) else "")))     # lo que no tiene nada aquí solo sale si está elegido
+        cl = f' class="{cl}"' if cl else ""
+        ic = f'<svg class="ic" aria-hidden="true"><use href="#{CL(k)}"/></svg>' if k in F else icono(k, LG)
+        return f'<label for="f-{CL(k)}"{cl} aria-label="{escape(k)}">{ic}<b>{escape("Hockey" if k == "NHL" else k)}</b><small>{n.get(k) or ""}</small></label>'
+    top = sorted({next((f for f, x in F.items() if k in x), k) for k in ks}, key=lambda k: (k not in si, ORDEN_DEP.index(FAM_DE.get(k, k)) if FAM_DE.get(k, k) in ORDEN_DEP else 9))
+    ligas = [boton(k, "sb s-" + CL(f)) for f, x in F.items() for k in sorted(x, key=lambda k: (k not in si, orden(k)))]
+    return '<div class="fi"><label for="f-todas">Todos</label>' + "".join([*map(boton, top), *ligas]) + "</div>"
 
 
 def por_liga(js, LG, haz, muchos=None):
@@ -416,7 +445,8 @@ def por_liga(js, LG, haz, muchos=None):
     for g in js:
         ligas.setdefault((orden(g["deporte"]), peso(g["deporte"], g["liga"]), g["liga"], g["deporte"]), []).append(haz(g))
     muchos = len(js) > ABIERTAS if muchos is None else muchos
-    return "".join(bloque(k[3], k[2], t, LG, muchos) for k, t in sorted(ligas.items()))
+    pocos = {f for f in FAMILIA if sum(FAM_DE.get(g["deporte"]) == f for g in js) <= ABIERTAS + 2}     # al elegir el deporte, sus juegos salen abiertos
+    return "".join(bloque(k[3], k[2], t, LG, muchos, abre=FAM_DE.get(k[3]) in pocos) for k, t in sorted(ligas.items()))
 
 
 def orden(k):
@@ -492,7 +522,13 @@ def ayer(FO, HI, PD, dia_, LG, COL, FI):
         n[g["deporte"]] = n.get(g["deporte"], 0) + 1
     juegos = por_liga(js, LG, una)
     h = [terminados(PD, dia_, LG, FI)]
-    for k in ["todas", *sorted(n, key=orden)]:
+    for f, x in fams(n).items():     # el del deporte: la suma de sus ligas
+        for k in x:
+            for m, y in (cuenta.get(k) or {}).items():
+                z = cuenta.setdefault(f, {}).setdefault(m, [0, 0])
+                z[0] += y[0]
+                z[1] += y[1]
+    for k in ["todas", *sorted(n, key=orden), *fams(n)]:
         c = cuenta.get(k)
         if c:
             h.append(f'<div class="v{"" if k == "todas" else " so"}" data-l="{"" if k == "todas" else CL(k)}">'
@@ -531,7 +567,7 @@ section{display:none;padding:0 5px}
 #p1:checked~.s1,#p2:checked~.s2,#p3:checked~.s3,#p4:checked~.s4{display:block}
 .fi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
 .fi label{position:relative;height:40px;border-radius:11px;background:#1b1f27;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:11.5px;border:2px solid transparent}.fi b{font-size:10.5px;line-height:1.1;font-weight:700}
-.fi small{position:absolute;right:3px;top:1px;font-size:10.5px;font-weight:700;color:#d5d9e0}.fi .ce{display:none}
+.fi small{position:absolute;right:3px;top:1px;font-size:10.5px;font-weight:700;color:#d5d9e0}.fi .ce,.fi .sb{display:none}.fi [for=f-game] b{font-size:9.5px}
 .ic{width:24px;height:24px;flex:none}.cl{background:#fff;border-radius:50%;padding:3px}.fi .ic{width:22px;height:22px;margin-right:12px}.fi svg.ic{margin-right:8px}
 h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;margin:9px 5px 0}h3 .ic{width:20px;height:20px;padding:0}
 .n{color:#a3a9b4;font-size:12px;padding:12px 6px 2px}
@@ -660,11 +696,11 @@ if(t>G+60&&!(n[0]==t&&TV-n[1]<3e5)){S('n',t+' '+TV);S('y',p+' '+scrollY);var u=p
 function copia(s){var e=D.querySelector('.cv');if(edad()<s){if(e)e.remove();return}if(e)return;var d=new Date(G*1e3),h=new Date();e=D.createElement('p');e.className='cv';
 e.textContent='Datos de '+(d.toDateString()==h.toDateString()?'las ':d.toDateString()==new Date(h-864e5).toDateString()?'ayer, ':d.getDate()+'/'+(d.getMonth()+1)+', ')+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+(d.getHours()<12?' am':' pm');
 e.onclick=function(){location.replace(location.pathname+'?'+Date.now()+location.hash)};var m=D.querySelector('main');m.insertBefore(e,m.firstChild)}
-function cuenta(){if(!Z)return;var F=D.querySelector('.i[name=f]:checked').id.slice(2),n=0,m=0,G={},ter=[],a=Date.now()/1e3,vj=edad()>2400;
-A(Z,'.bl').forEach(function(b){if(vj)A(b,'.lv:not(.vx)').forEach(function(x){if(!x.si)vx(x,true)});var q=A(b,'.lv:not(.vx)'),k=q.filter(function(x){return x.si}).length,c=b.dataset.l;vx(b,!q.length);n+=k;if(k)G[c]=(G[c]||0)+k;if(F=='todas'||F==c)m+=q.length});
+function cuenta(){if(!Z)return;var F=D.querySelector('.i[name=f]:checked').id.slice(2),n=0,m=0,G={},P={},ter=[],a=Date.now()/1e3,vj=edad()>2400;
+A(Z,'.bl').forEach(function(b){if(vj)A(b,'.lv:not(.vx)').forEach(function(x){if(!x.si)vx(x,true)});var q=A(b,'.lv:not(.vx)'),k=q.filter(function(x){return x.si}).length,c=b.dataset.l;vx(b,!q.length);n+=k;if(k){P[c]=1;c.split(' ').forEach(function(x){G[x]=(G[x]||0)+k})}if(F=='todas'||(' '+c+' ').indexOf(' '+F+' ')>=0)m+=q.length});
 A(Z,'.vf>div').forEach(function(d){ter.push(d.dataset.l)});var h=Z.querySelector('.vf h2');vx(h,!ter.length);h.dataset.l=ter.join(' ');
 A(Z,'.fi label').forEach(function(x){var c=x.htmlFor.slice(2),s=x.querySelector('small');if(s){s.textContent=G[c]||'';x.classList.toggle('ce',!G[c])}});
-vx(Z.querySelector('.fi'),F=='todas'&&Object.keys(G).length<2);vx(Z.querySelector('.vm'),m>0);vx(Z.querySelector('.vh'),!m);A(Z,'.px').forEach(function(x){vx(x,x.dataset.t<a)});D.querySelector('.vn').textContent=n||''}
+vx(Z.querySelector('.fi'),F=='todas'&&Object.keys(P).length<2);vx(Z.querySelector('.vm'),m>0);vx(Z.querySelector('.vh'),!m);A(Z,'.px').forEach(function(x){vx(x,x.dataset.t<a)});D.querySelector('.vn').textContent=n||''}
 function vivo(){if(D.hidden)return;var a=Date.now()/1e3,E={};A(D,'[data-e]').forEach(function(n){var t=a-n.dataset.t;if(!n.fin&&t>0&&t<21600&&(n.offsetParent||Z&&Z.contains(n)&&(!n.ya||D.getElementById('p4').checked)))(E[n.dataset.e]=E[n.dataset.e]||[]).push(n)});
 var K=Object.keys(E),H=innerHeight,W={};K.forEach(function(e){W[e]=(U[e]||0)-(E[e].some(function(n){var r=n.offsetParent&&n.getBoundingClientRect();return r&&r.bottom>-H&&r.top<2*H})?1e13:0)});
 var C={};K.forEach(function(e){var r=e.split('/scoreboard/')[0];C[r]=(C[r]||0)+1});K.sort(function(x,y){return W[x]-W[y]}).slice(0,tic?24:90).forEach(function(e){U[e]=Date.now();var b=e.slice(0,4)=='mlb/';(b?pide(M+e.slice(4)):lee(e,+E[e][0].dataset.t,C)).then(function(j){var o=b?mlb(j):espn(j,e);if(vieja(e,o))throw 0;VT[e]=Date.now()/1e3;E[e].forEach(function(n){n.ya=1;pinta(n,o);if(o.st!='pre'&&/^basketball/.test(e))cancha(n,e)});cuenta();
@@ -744,10 +780,12 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
     nj, nv, n1, n2, n3 = cont([*prox, *fin, *sem]), cont(envivo), cont([*D1, *fin]), cont(D2), cont(sem)
     hy, ny = ayer(FO or {}, HI, PD, ay, LG, COL, FI)
     ks = sorted({*np, *nj, *ny, *nv}, key=lambda k: (orden(k), k))
+    kf, cf = [*ks, *fams(ks)], lambda n: con_fam(n, ks)
+    m1, m2, m3 = cf(n1), cf(n2), cf(n3)
 
     if not np:
         a.append('<p class="n" data-l="">Sin picks en TriunfoBet ahora.</p>')
-    a += [f'<p class="n so" data-l="{CL(k)}">Sin picks de {escape(k)} en TriunfoBet ahora.</p>' for k in ks if not np.get(k)]
+    a += [f'<p class="n so" data-l="{CL(k)}">Sin picks de {escape(minus(k))} en TriunfoBet ahora.</p>' for k in kf if not cf(np).get(k)]
     t = terminados(PD, hoy, LG, FI)
     if din:
         a.append(titulo("Por el dinero", [g for g, _ in din]))
@@ -762,15 +800,15 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
     otro = lambda n, d, t: f' <label for="d{d}">Ver {t} ({n})</label>' if n else ""
     b1 = b1 or f'<p class="n" data-l="">No quedan juegos hoy.{otro(len(D2), 2, "mañana")}</p>'
     b2 = b2 or f'<p class="n" data-l="">Todavía no hay cuotas para mañana.{otro(len(D1), 1, "hoy")}</p>'
-    b1 += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos de {escape(k)} hoy.{otro(n2.get(k), 2, "mañana") or otro(n3.get(k), 3, "la semana")}</p>' for k in ks if not n1.get(k))
-    b2 += "".join(f'<p class="n so" data-l="{CL(k)}">Todavía no hay cuotas de {escape(k)} para mañana.{otro(n1.get(k), 1, "hoy") or otro(n3.get(k), 3, "la semana")}</p>' for k in ks if not n2.get(k))
+    b1 += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos de {escape(minus(k))} hoy.{otro(m2.get(k), 2, "mañana") or otro(m3.get(k), 3, "la semana")}</p>' for k in kf if not m1.get(k))
+    b2 += "".join(f'<p class="n so" data-l="{CL(k)}">Todavía no hay cuotas de {escape(minus(k))} para mañana.{otro(m1.get(k), 1, "hoy") or otro(m3.get(k), 3, "la semana")}</p>' for k in kf if not m2.get(k))
     cs_ = " ".join(CL(k) for k in SEMANA if n3.get(k))
     s2 = (f'<div class="dt"><label for="d1">Hoy<small>{len(D1) or ""}</small></label><label for="d2">Mañana<small>{len(D2) or ""}</small></label>'
           + (f'<label for="d3" class="so" data-l="{cs_}">Semana</label>' if cs_ else "") + "</div>"
           + f'<div class="dc d1_">{chips(ks, n1, LG, set(nj), True)}{b1}</div><div class="dc d2_">{chips(ks, n2, LG, set(nj), True)}{b2}</div>'
           + (f'<div class="dc d3_">{chips(ks, n3, LG)}{b3}<p class="n" data-l="">Elige NFL o NCAAF para ver su semana.</p></div>' if cs_ else ""))
     if ny:
-        hy += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos guardados de {escape(k)} de ayer.</p>' for k in ks if not ny.get(k))
+        hy += "".join(f'<p class="n so" data-l="{CL(k)}">No hay juegos guardados de {escape(minus(k))} de ayer.</p>' for k in kf if not cf(ny).get(k))
 
     # ---- En vivo: los que van y, escondidos, los que están por empezar; si no hay nada, los próximos
     faltan = {g["id"] for g in pronto}
@@ -786,25 +824,35 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
 
     # ---- la página
     est = []
-    for k in ks:
+    for k in kf:
         c = CL(k)
-        est.append(f'#f-{c}:checked~main [for=f-{c}]{{border-color:#ff6b2c;background:#33251d}}#f-{c}:checked~main .ce[for=f-{c}]{{display:flex}}#f-{c}:checked~main [data-l]:not([data-l~={c}]){{display:none}}'
-                   f'#f-{c}:checked~main .so[data-l~={c}]{{display:block}}#f-{c}:checked~main h3.so[data-l~={c}],#f-{c}:checked~main .v[data-l~={c}]{{display:flex}}#f-{c}:checked~main .gr[data-l~={c}]>.j{{display:block}}')
+        s = f"#f-{c}:checked~main "
+        est.append(f'{s}[for=f-{c}]{{border-color:#ff6b2c;background:#33251d}}{s}.ce[for=f-{c}]{{display:flex}}{s}[data-l]:not([data-l~={c}]){{display:none}}'
+                   f'{s}.so[data-l~={c}]{{display:block}}{s}h3.so[data-l~={c}],{s}.px[data-l~={c}],{s}.v[data-l~={c}]{{display:flex}}{s}.{"gx" if k in FAMILIA else "gr"}[data-l~={c}]>.j{{display:block}}')
+    for f, x in fams(ks).items():
+        g_ = CL(f)
+        # elegido el deporte (o una de sus ligas) quedan él y sus ligas; «Todos» devuelve los demás
+        for c in map(CL, [f, *x]):
+            s = f"#f-{c}:checked~main .fi "
+            est.append(f"{s}label:not([for=f-todas]):not([for=f-{g_}]):not(.s-{g_}){{display:none}}{s}.s-{g_}:not(.ce),{s}[for=f-{g_}],{s}.s-{g_}[for=f-{c}]{{display:flex}}{s}[for=f-{g_}]{{border-color:#ff6b2c}}")
     est.append("#f-todas:checked~main [for=f-todas]{border-color:#ff6b2c;background:#33251d}")
     pest = 1 if np else 2
     h = [f'<!DOCTYPE html><html lang="es" data-g="{int(ahora.timestamp())}"><head>'
          '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
          '<meta name="disabled-adaptations" content="watch"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>Centro</title>'
-         '<link rel="apple-touch-icon" href="../iconos/icono-180.png">', f"<style>{CSS}\n{''.join(est)}</style></head><body>{SIMB}",
+         '<link rel="apple-touch-icon" href="../iconos/icono-180.png">', f"<style>{CSS}\n{''.join(est)}</style></head><body>{SIMB}{SIMB_DEP}",
          '<input class="i" type="radio" name="f" id="f-todas" autocomplete="off" checked>',
-         *(f'<input class="i" type="radio" name="f" id="f-{CL(k)}" autocomplete="off">' for k in ks),
+         *(f'<input class="i" type="radio" name="f" id="f-{CL(k)}" autocomplete="off">' for k in kf),
          "<main>"]
     h += [f'<input class="i" type="radio" name="p" id="p{i}" autocomplete="off"{" checked" if i == pest else ""}>' for i in (1, 4, 2, 3)]
     h += [f'<input class="i" type="radio" name="d" id="d{i}" autocomplete="off"{" checked" if i == (1 if D1 or not D2 else 2) else ""}>' for i in (1, 2, 3)[:3 if cs_ else 2]]
     h.append(f'<nav class="n4_"><label for="p1">Picks{" " + str(sum(np.values())) if np else ""}</label><label for="p4">En vivo<b class="vn"></b></label><label for="p2">Juegos</label><label for="p3">Ayer</label></nav>')
     h.append(f'<section class="s1">{chips(ks, np, LG, {g["deporte"] for g, _ in din})}{"".join(a)}</section><section class="s4">{s4}</section><section class="s2">{s2}</section>'
              f'<section class="s3">{chips(ks, ny, LG)}{hy}</section>')
-    return "".join(h) + f"<footer>Centro de Mando<small class=lc>{CASA} local</small><small>Actualizado {_h(ahora)}</small></footer></main><script>{JS}</script></body></html>\n"
+    # cada cosa de una liga lleva también la marca de su deporte (menos los avisos de «no hay», que son de una sola)
+    marca = {CL(k): CL(f) for f, x in fams(ks).items() for k in x}
+    con = lambda m: m[0] if m[1] else f'data-l="{" ".join(dict.fromkeys([*m[2].split(), *(marca[c] for c in m[2].split() if c in marca)]))}"'  # noqa: E731
+    return re.sub(r'(<p class="n so" |<div class="v so" )?data-l="([a-z0-9 ]+)"', con, "".join(h)) + f"<footer>Centro de Mando<small class=lc>{CASA} local</small><small>Actualizado {_h(ahora)}</small></footer></main><script>{JS}</script></body></html>\n"
 
 
 def correr(ahora=None):

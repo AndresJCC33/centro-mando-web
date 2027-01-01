@@ -170,9 +170,8 @@ class Pagina(unittest.TestCase):
     def test_todo_lo_de_la_lvbp_vale_para_las_tres(self):
         a = open(os.path.join(RAIZ, "app.js"), encoding="utf-8").read()
         self.assertEqual(re.findall(r"(?:deporte|\bdep) [!=]== 'LVBP'", a), [])
-        h = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
         for d in B.DEPS:
-            self.assertIn(f'data-dep="{d}"', h)
+            self.assertRegex(a, rf"'Béisbol': \[[^\]]*'{d}'")     # su deporte arriba
             self.assertTrue(os.path.exists(os.path.join(RAIZ, "iconos", "ligas", d.lower() + ".png")), d)
         for n in B.SEDE:
             self.assertRegex(a, rf"[ {{]{B.llano(n.split()[-1]).title()}: '", n)     # su estadio
