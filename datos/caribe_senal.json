@@ -1,0 +1,594 @@
+{
+ "juegos": {
+  "876322": {
+   "game_pk": "876322",
+   "liga": "LVBP",
+   "local": "Tiburones de La Guaira",
+   "visita": "Navegantes del Magallanes",
+   "inicio": "2026-12-29T23:00:00Z",
+   "sp_local": "Nabil Crismatt",
+   "sp_visita": "Jose Franco",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 12.73,
+   "ofi": false,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.861,
+     "p_final": 0.496,
+     "p_mercado": 0.4973,
+     "p_mezcla": 0.4965,
+     "ev": -0.0769,
+     "ev_mezcla": -0.076
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.843,
+     "p_final": 0.504,
+     "p_mercado": 0.5027,
+     "p_mezcla": 0.5035,
+     "ev": -0.0712,
+     "ev_mezcla": -0.0721
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 10.5,
+     "cuota": 1.87,
+     "p_final": 0.6137,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.5668,
+     "ev": 0.1476,
+     "ev_mezcla": 0.0599
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 10.5,
+     "cuota": 1.833,
+     "p_final": 0.3863,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.4332,
+     "ev": -0.2919,
+     "ev_mezcla": -0.2059
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "876318": {
+   "game_pk": "876318",
+   "liga": "LIDOM",
+   "local": "Leones del Escogido",
+   "visita": "Águilas Cibaeñas",
+   "inicio": "2026-12-29T23:15:00Z",
+   "sp_local": "Sauryn Lao",
+   "sp_visita": "Devin Smeltzer",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 10.45,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.55,
+     "p_final": 0.5427,
+     "p_mercado": 0.6096,
+     "p_mezcla": 0.5698,
+     "ev": -0.1589,
+     "ev_mezcla": -0.1168
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.3,
+     "p_final": 0.4573,
+     "p_mercado": 0.3904,
+     "p_mezcla": 0.4302,
+     "ev": 0.0518,
+     "ev_mezcla": -0.0105
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 8.5,
+     "cuota": 1.87,
+     "p_final": 0.6232,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.4944,
+     "ev": 0.1654,
+     "ev_mezcla": null
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 8.5,
+     "cuota": 1.833,
+     "p_final": 0.3768,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.5056,
+     "ev": -0.3094,
+     "ev_mezcla": null
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "876317": {
+   "game_pk": "876317",
+   "liga": "LIDOM",
+   "local": "Estrellas Orientales",
+   "visita": "Tigres del Licey",
+   "inicio": "2026-12-29T23:30:00Z",
+   "sp_local": "Nestor Cortes",
+   "sp_visita": "Humberto Mejía",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 10.04,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 2.165,
+     "p_final": 0.613,
+     "p_mercado": 0.4187,
+     "p_mezcla": 0.5361,
+     "ev": 0.3272,
+     "ev_mezcla": 0.1607
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.618,
+     "p_final": 0.387,
+     "p_mercado": 0.5813,
+     "p_mezcla": 0.4639,
+     "ev": -0.3739,
+     "ev_mezcla": -0.2494
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 8.5,
+     "cuota": 1.87,
+     "p_final": 0.5929,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.4944,
+     "ev": 0.1088,
+     "ev_mezcla": null
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 8.5,
+     "cuota": 1.833,
+     "p_final": 0.4071,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.5056,
+     "ev": -0.2539,
+     "ev_mezcla": null
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "850386": {
+   "game_pk": "850386",
+   "liga": "LMP",
+   "local": "Jaguares de Nayarit",
+   "visita": "Naranjeros de Hermosillo",
+   "inicio": "2026-12-30T00:00:00Z",
+   "sp_local": "Alemao Hernandez",
+   "sp_visita": "Eduardo Vera",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 8.15,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.689,
+     "p_final": 0.4638,
+     "p_mercado": 0.5542,
+     "p_mezcla": 0.5,
+     "ev": -0.2166,
+     "ev_mezcla": -0.1555
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.049,
+     "p_final": 0.5362,
+     "p_mercado": 0.4458,
+     "p_mezcla": 0.5,
+     "ev": 0.0987,
+     "ev_mezcla": 0.0245
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 8.5,
+     "cuota": 1.87,
+     "p_final": 0.4399,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.4616,
+     "ev": -0.1774,
+     "ev_mezcla": -0.1368
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 8.5,
+     "cuota": 1.833,
+     "p_final": 0.5601,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.5384,
+     "ev": 0.0267,
+     "ev_mezcla": -0.0131
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "850236": {
+   "game_pk": "850236",
+   "liga": "LMP",
+   "local": "Naranjeros de Hermosillo",
+   "visita": "Jaguares de Nayarit",
+   "inicio": "2026-12-30T00:05:00Z",
+   "sp_local": "Saul Vazquez",
+   "sp_visita": "Marco Fregozo",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 7.46,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.705,
+     "p_final": 0.5967,
+     "p_mercado": 0.5485,
+     "p_mezcla": 0.5776,
+     "ev": 0.0173,
+     "ev_mezcla": -0.0152
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.027,
+     "p_final": 0.4033,
+     "p_mercado": 0.4515,
+     "p_mezcla": 0.4224,
+     "ev": -0.1824,
+     "ev_mezcla": -0.1437
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 10.5,
+     "cuota": 1.87,
+     "p_final": 0.2204,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.3172,
+     "ev": -0.5878,
+     "ev_mezcla": -0.4069
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 10.5,
+     "cuota": 1.833,
+     "p_final": 0.7796,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.6828,
+     "ev": 0.4289,
+     "ev_mezcla": 0.2516
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "850392": {
+   "game_pk": "850392",
+   "liga": "LMP",
+   "local": "Venados de Mazatlán",
+   "visita": "Yaquis de Obregón",
+   "inicio": "2026-12-30T01:00:00Z",
+   "sp_local": "Raul Carrillo",
+   "sp_visita": "Cristian Alvarado",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 7.04,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 2.203,
+     "p_final": 0.4222,
+     "p_mercado": 0.4103,
+     "p_mezcla": 0.4174,
+     "ev": -0.07,
+     "ev_mezcla": -0.0805
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.597,
+     "p_final": 0.5778,
+     "p_mercado": 0.5897,
+     "p_mezcla": 0.5826,
+     "ev": -0.0772,
+     "ev_mezcla": -0.0696
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 8.5,
+     "cuota": 1.87,
+     "p_final": 0.3349,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.3963,
+     "ev": -0.3738,
+     "ev_mezcla": -0.2588
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 8.5,
+     "cuota": 1.833,
+     "p_final": 0.6651,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.6037,
+     "ev": 0.2192,
+     "ev_mezcla": 0.1065
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "850248": {
+   "game_pk": "850248",
+   "liga": "LMP",
+   "local": "Yaquis de Obregón",
+   "visita": "Venados de Mazatlán",
+   "inicio": "2026-12-30T01:05:00Z",
+   "sp_local": "Juan Macias",
+   "sp_visita": "Leonel Becerra",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 7.04,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.695,
+     "p_final": 0.546,
+     "p_mercado": 0.5521,
+     "p_mezcla": 0.5485,
+     "ev": -0.0745,
+     "ev_mezcla": -0.0704
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.041,
+     "p_final": 0.454,
+     "p_mercado": 0.4479,
+     "p_mezcla": 0.4515,
+     "ev": -0.0735,
+     "ev_mezcla": -0.0784
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 9.5,
+     "cuota": 1.87,
+     "p_final": 0.2438,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.3344,
+     "ev": -0.5442,
+     "ev_mezcla": -0.3747
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 9.5,
+     "cuota": 1.833,
+     "p_final": 0.7562,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.6656,
+     "ev": 0.3862,
+     "ev_mezcla": 0.22
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "850245": {
+   "game_pk": "850245",
+   "liga": "LMP",
+   "local": "Charros de Jalisco",
+   "visita": "Águilas de Mexicali",
+   "inicio": "2026-12-30T01:30:00Z",
+   "sp_local": "Manny Banuelos",
+   "sp_visita": "Fernando Lozano",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 14.62,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.726,
+     "p_final": 0.6356,
+     "p_mercado": 0.541,
+     "p_mezcla": 0.5985,
+     "ev": 0.097,
+     "ev_mezcla": 0.0331
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.997,
+     "p_final": 0.3644,
+     "p_mercado": 0.459,
+     "p_mezcla": 0.4015,
+     "ev": -0.2723,
+     "ev_mezcla": -0.1983
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 10.5,
+     "cuota": 1.87,
+     "p_final": 0.7077,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.6275,
+     "ev": 0.3234,
+     "ev_mezcla": 0.1734
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 10.5,
+     "cuota": 1.833,
+     "p_final": 0.2923,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.3725,
+     "ev": -0.4642,
+     "ev_mezcla": -0.3172
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "850247": {
+   "game_pk": "850247",
+   "liga": "LMP",
+   "local": "Tomateros de Culiacán",
+   "visita": "Mayos de Navojoa",
+   "inicio": "2026-12-30T02:05:00Z",
+   "sp_local": "Manny Barreda",
+   "sp_visita": "Collin Wiles",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 9.78,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 2.026,
+     "p_final": 0.561,
+     "p_mercado": 0.4516,
+     "p_mezcla": 0.5173,
+     "ev": 0.1365,
+     "ev_mezcla": 0.0481
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.705,
+     "p_final": 0.439,
+     "p_mercado": 0.5484,
+     "p_mezcla": 0.4827,
+     "ev": -0.2515,
+     "ev_mezcla": -0.1771
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 10.5,
+     "cuota": 1.87,
+     "p_final": 0.4085,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.4425,
+     "ev": -0.236,
+     "ev_mezcla": -0.1725
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 10.5,
+     "cuota": 1.833,
+     "p_final": 0.5915,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.5575,
+     "ev": 0.0842,
+     "ev_mezcla": 0.0219
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  },
+  "850242": {
+   "game_pk": "850242",
+   "liga": "LMP",
+   "local": "Algodoneros de Guasave",
+   "visita": "Cañeros de Los Mochis",
+   "inicio": "2026-12-30T02:30:00Z",
+   "sp_local": "Brooks Hall",
+   "sp_visita": "Brander Guevara",
+   "tb_t": "2026-12-29T15:00-04:00",
+   "tot": 10.43,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.74,
+     "p_final": 0.6022,
+     "p_mercado": 0.5363,
+     "p_mezcla": 0.5762,
+     "ev": 0.0479,
+     "ev_mezcla": 0.0025
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 1.98,
+     "p_final": 0.3978,
+     "p_mercado": 0.4637,
+     "p_mezcla": 0.4238,
+     "ev": -0.2124,
+     "ev_mezcla": -0.1608
+    },
+    {
+     "mercado": "total",
+     "lado": "over",
+     "linea": 10.5,
+     "cuota": 1.87,
+     "p_final": 0.4581,
+     "p_mercado": 0.4944,
+     "p_mezcla": 0.4726,
+     "ev": -0.1433,
+     "ev_mezcla": -0.1162
+    },
+    {
+     "mercado": "total",
+     "lado": "under",
+     "linea": 10.5,
+     "cuota": 1.833,
+     "p_final": 0.5419,
+     "p_mercado": 0.5056,
+     "p_mezcla": 0.5274,
+     "ev": -0.0068,
+     "ev_mezcla": -0.0333
+    }
+   ],
+   "generado": "2026-12-29T15:00-04:00"
+  }
+ }
+}

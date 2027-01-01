@@ -1,0 +1,3803 @@
+{
+ "869895": {
+  "fecha": "2026-12-18",
+  "inicio": "2026-12-18T23:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Leones del Caracas",
+  "final": [
+   13,
+   10
+  ],
+  "estado_final": "Final"
+ },
+ "869900": {
+  "fecha": "2026-12-18",
+  "inicio": "2026-12-18T23:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Bravos de Margarita",
+  "final": [
+   3,
+   9
+  ],
+  "estado_final": "Final"
+ },
+ "869901": {
+  "fecha": "2026-12-18",
+  "inicio": "2026-12-18T23:00:00Z",
+  "local": "Aguilas del Zulia",
+  "visita": "Navegantes del Magallanes",
+  "final": [
+   7,
+   14
+  ],
+  "estado_final": "Final"
+ },
+ "869902": {
+  "fecha": "2026-12-18",
+  "inicio": "2026-12-18T23:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Caribes de Anzoategui",
+  "final": [
+   7,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "869898": {
+  "fecha": "2026-12-19",
+  "inicio": "2026-12-19T17:00:00Z",
+  "local": "Aguilas del Zulia",
+  "visita": "Navegantes del Magallanes",
+  "final": [
+   2,
+   3
+  ],
+  "estado_final": "Final"
+ },
+ "869896": {
+  "fecha": "2026-12-19",
+  "inicio": "2026-12-19T22:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Caribes de Anzoategui",
+  "tb_cierre": null,
+  "final": [
+   5,
+   6
+  ],
+  "estado_final": "Final"
+ },
+ "869899": {
+  "fecha": "2026-12-19",
+  "inicio": "2026-12-19T22:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Bravos de Margarita",
+  "tb_cierre": null,
+  "final": [
+   3,
+   2
+  ],
+  "estado_final": "Final"
+ },
+ "869897": {
+  "fecha": "2026-12-19",
+  "inicio": "2026-12-20T00:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Leones del Caracas",
+  "tb_cierre": null,
+  "final": [
+   4,
+   7
+  ],
+  "estado_final": "Final"
+ },
+ "869883": {
+  "fecha": "2026-12-20",
+  "inicio": "2026-12-20T18:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Leones del Caracas",
+  "tb_cierre": null,
+  "final": [
+   7,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "869888": {
+  "fecha": "2026-12-20",
+  "inicio": "2026-12-20T21:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Bravos de Margarita",
+  "tb_ultima": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.571,
+    null,
+    2.25
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.571,
+    null,
+    2.25
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  },
+  "final": [
+   9,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "869881": {
+  "fecha": "2026-12-20",
+  "inicio": "2026-12-20T22:00:00Z",
+  "local": "Navegantes del Magallanes",
+  "visita": "Caribes de Anzoategui",
+  "tb_ultima": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.8,
+     "u": 1.909
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-20T14:58-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.8,
+     "u": 1.909
+    }
+   ]
+  },
+  "final": [
+   1,
+   2
+  ],
+  "estado_final": "Final"
+ },
+ "869891": {
+  "fecha": "2026-12-20",
+  "inicio": "2026-12-20T23:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Aguilas del Zulia",
+  "tb_ultima": {
+   "t": "2026-12-20T18:06-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 2.0,
+     "u": 1.714
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Brayan Rocchio",
+     "Juniel Querecuto",
+     "Sebastián Rivero",
+     "Daniel Montano",
+     "Maximo Acosta"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jurickson Profar",
+     "Alcides Escobar",
+     "Luis Lara"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Jackson Chourio",
+     "Aron Estrada",
+     "Andrés Chaparro",
+     "Elias Díaz",
+     "Osleivis Basabe",
+     "Victor Arias",
+     "Ali Castillo",
+     "Yonathan Perlaza",
+     "Aeverson Arteaga"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jaison Chourio",
+     "Luis Castro",
+     "Omar Martinez"
+    ]
+   },
+   "visto": "2026-12-20T18:18",
+   "tb_al_ver": {
+    "t": "2026-12-20T18:06-04:00",
+    "ml": [
+     1.714,
+     null,
+     2.0
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 2.0,
+      "u": 1.714
+     }
+    ]
+   }
+  },
+  "sp_local": "Stiven Cruz",
+  "sp_visita": "Giussepe Velasquez",
+  "visto": "2026-12-20T18:18",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-20T18:06-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 2.0,
+     "u": 1.714
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-20T18:06-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 2.0,
+     "u": 1.714
+    }
+   ]
+  },
+  "final": [
+   21,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "869886": {
+  "fecha": "2026-12-21",
+  "inicio": "2026-12-21T23:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Leones del Caracas",
+  "tb_ultima": {
+   "t": "2026-12-21T18:09-04:00",
+   "ml": [
+    1.952,
+    null,
+    1.769
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Lorenzo Cedrola",
+     "Ramón Flores",
+     "David Rodríguez",
+     "Ezequiel Tovar",
+     "Aldrem Corredor",
+     "Leobaldo Piña",
+     "Leobaldo Cabrera",
+     "René Pinto",
+     "Keyber Rodriguez"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Gorkys Hernández",
+     "Jorbit Vivas",
+     "Alberth Martinez",
+     "Jermaine Palacios"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Livan Soto",
+     "Victor Bericoto",
+     "Leandro Cedeño",
+     "Lenyn Sosa",
+     "Josue Briceño",
+     "Gleyber Torres",
+     "Juan Matheus",
+     "Freddy Fermin",
+     "Yonathan Daza"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Wuilfredo Antunez",
+     "Wilfredo Tovar",
+     "Alfredo Duno",
+     "Brainer Bonaci"
+    ]
+   },
+   "visto": "2026-12-21T18:03",
+   "tb_al_ver": {
+    "t": "2026-12-21T17:54-04:00",
+    "ml": [
+     1.952,
+     null,
+     1.769
+    ],
+    "tot": [
+     {
+      "linea": 10.5,
+      "o": 1.769,
+      "u": 1.952
+     }
+    ]
+   }
+  },
+  "sp_local": "Ronnie Williams",
+  "sp_visita": "Wilmer Font",
+  "visto": "2026-12-21T18:03",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-21T17:54-04:00",
+   "ml": [
+    1.952,
+    null,
+    1.769
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-21T18:09-04:00",
+   "ml": [
+    1.952,
+    null,
+    1.769
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  },
+  "final": [
+   3,
+   10
+  ],
+  "estado_final": "Final"
+ },
+ "869887": {
+  "fecha": "2026-12-21",
+  "inicio": "2026-12-21T23:00:00Z",
+  "local": "Navegantes del Magallanes",
+  "visita": "Aguilas del Zulia",
+  "tb_ultima": {
+   "t": "2026-12-21T18:09-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Carlos Rodríguez",
+     "Thairo Estrada",
+     "Eliezer Alfonzo",
+     "Rougned Odor",
+     "Luis Torrens",
+     "Gabriel Rincones Jr.",
+     "Jhostynxon Garcia",
+     "Renato Núñez",
+     "Orlando Arcia"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Angel Reyes",
+     "Breyvic Valera",
+     "Tucupita Marcano"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Jackson Chourio",
+     "Aron Estrada",
+     "Andrés Chaparro",
+     "Elias Díaz",
+     "Yohel Pozo",
+     "Osleivis Basabe",
+     "Ali Castillo",
+     "Jaison Chourio",
+     "Aeverson Arteaga"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Victor Arias",
+     "Luis Castro",
+     "Yonathan Perlaza"
+    ]
+   },
+   "visto": "2026-12-21T17:02",
+   "tb_al_ver": {
+    "t": "2026-12-21T16:52-04:00",
+    "ml": [
+     1.833,
+     null,
+     1.87
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Jose Franco",
+  "sp_visita": "Ian Kahaloa",
+  "visto": "2026-12-21T17:02",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-21T16:52-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-21T18:09-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   8,
+   7
+  ],
+  "estado_final": "Final"
+ },
+ "869889": {
+  "fecha": "2026-12-21",
+  "inicio": "2026-12-21T23:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Bravos de Margarita",
+  "tb_ultima": {
+   "t": "2026-12-21T17:54-04:00",
+   "ml": [
+    1.571,
+    null,
+    2.25
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Carlos Colmenarez",
+     "Luisangel Acuña",
+     "Javier Sanoja",
+     "Yohendrick Piñango",
+     "Rangel Ravelo",
+     "Jesús Bastidas",
+     "Danry Vasquez",
+     "Ali Sánchez",
+     "José Azócar"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Yonny Hernández",
+     "Ildemaro Vargas",
+     "Carlos Pérez",
+     "Rafael Ortega"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Edward Olivares",
+     "Kelvin Melean",
+     "Alexi Amarista",
+     "Carlos Pérez",
+     "Pedro Martinez",
+     "Wilson Garcia",
+     "Lizandro Espinoza",
+     "Jose Martinez",
+     "Jose Herrera"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Moisés Gómez",
+     "Jonathan Villar"
+    ]
+   },
+   "visto": "2026-12-21T15:30",
+   "tb_al_ver": {
+    "t": "2026-12-21T15:20-04:00",
+    "ml": [
+     1.571,
+     null,
+     2.25
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Adrian Almeida",
+  "sp_visita": "Osmer Morales",
+  "visto": "2026-12-21T15:30",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-21T15:20-04:00",
+   "ml": [
+    1.571,
+    null,
+    2.25
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-21T17:54-04:00",
+   "ml": [
+    1.571,
+    null,
+    2.25
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "final": [
+   7,
+   6
+  ],
+  "estado_final": "Final"
+ },
+ "869894": {
+  "fecha": "2026-12-21",
+  "inicio": "2026-12-21T23:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Caribes de Anzoategui",
+  "tb_ultima": {
+   "t": "2026-12-21T18:24-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Juniel Querecuto",
+     "Daniel Montano",
+     "Sebastián Rivero",
+     "Carlos Tocci",
+     "Maximo Acosta"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jurickson Profar",
+     "Alcides Escobar",
+     "Luis Lara"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Diego Velasquez",
+     "Gabriel Gonzalez",
+     "Hernán Pérez",
+     "Omar Alfonzo",
+     "Balbino Fuenmayor",
+     "Romer Cuadrado",
+     "Herlis Rodriguez",
+     "Jesús Sucre",
+     "Antonio Pinero"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Carlos Mendoza",
+     "Leonel Valera",
+     "José Sánchez"
+    ]
+   },
+   "visto": "2026-12-21T17:48",
+   "tb_al_ver": {
+    "t": "2026-12-21T17:38-04:00",
+    "ml": [
+     1.714,
+     null,
+     2.0
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Nabil Crismatt",
+  "sp_visita": "Oswald Mori",
+  "visto": "2026-12-21T17:48",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-21T17:38-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-21T18:24-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   5,
+   6
+  ],
+  "estado_final": "Game Over"
+ },
+ "869882": {
+  "fecha": "2026-12-22",
+  "inicio": "2026-12-22T23:00:00Z",
+  "local": "Tiburones de La Guaira",
+  "visita": "Leones del Caracas",
+  "tb_ultima": {
+   "t": "2026-12-22T18:12-04:00",
+   "ml": [
+    1.952,
+    null,
+    1.769
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Brayan Rocchio",
+     "Juniel Querecuto",
+     "Daniel Montano",
+     "Jose Cordova",
+     "Carlos Tocci"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Sebastián Rivero",
+     "Jurickson Profar",
+     "Alcides Escobar",
+     "Luis Lara"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Wuilfredo Antunez",
+     "Victor Bericoto",
+     "Leandro Cedeño",
+     "Lenyn Sosa",
+     "Keibert Ruiz",
+     "Gleyber Torres",
+     "Josue Briceño",
+     "Livan Soto",
+     "Yonathan Daza"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Wilfredo Tovar",
+     "Alfredo Duno",
+     "Brainer Bonaci"
+    ]
+   },
+   "visto": "2026-12-22T17:23",
+   "tb_al_ver": {
+    "t": "2026-12-22T17:16-04:00",
+    "ml": [
+     1.952,
+     null,
+     1.769
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Triston McKenzie",
+  "sp_visita": "Jaime Barria",
+  "visto": "2026-12-22T17:23",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-22T17:16-04:00",
+   "ml": [
+    1.952,
+    null,
+    1.769
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-22T18:12-04:00",
+   "ml": [
+    1.952,
+    null,
+    1.769
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   4,
+   5
+  ],
+  "estado_final": "Final"
+ },
+ "869890": {
+  "fecha": "2026-12-22",
+  "inicio": "2026-12-22T23:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Caribes de Anzoategui",
+  "tb_ultima": {
+   "t": "2026-12-22T18:12-04:00",
+   "ml": [
+    1.769,
+    null,
+    1.952
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Lorenzo Cedrola",
+     "Ramón Flores",
+     "David Rodríguez",
+     "Ezequiel Tovar",
+     "Aldrem Corredor",
+     "Leobaldo Piña",
+     "Leobaldo Cabrera",
+     "René Pinto",
+     "Keyber Rodriguez"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Gorkys Hernández",
+     "Jorbit Vivas",
+     "Alberth Martinez",
+     "Jermaine Palacios"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Diego Velasquez",
+     "Hernán Pérez",
+     "Gabriel Gonzalez",
+     "Omar Alfonzo",
+     "Balbino Fuenmayor",
+     "Diego Infante",
+     "Herlis Rodriguez",
+     "Wilmer Perez",
+     "Antonio Pinero"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Carlos Mendoza",
+     "Leonel Valera",
+     "Romer Cuadrado",
+     "José Sánchez",
+     "Jesús Sucre"
+    ]
+   },
+   "visto": "2026-12-22T16:52",
+   "tb_al_ver": {
+    "t": "2026-12-22T16:37-04:00",
+    "ml": [
+     1.647,
+     null,
+     2.1
+    ],
+    "tot": null
+   }
+  },
+  "sp_local": "Bo Takahashi",
+  "sp_visita": "Angel Cuenca",
+  "visto": "2026-12-22T16:52",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-22T16:37-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": null
+  },
+  "tb_cierre": {
+   "t": "2026-12-22T18:12-04:00",
+   "ml": [
+    1.769,
+    null,
+    1.952
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "final": [
+   2,
+   3
+  ],
+  "estado_final": "Final"
+ },
+ "869892": {
+  "fecha": "2026-12-22",
+  "inicio": "2026-12-22T23:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Bravos de Margarita",
+  "tb_ultima": {
+   "t": "2026-12-22T18:29-04:00",
+   "ml": [
+    1.526,
+    null,
+    2.35
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Ildemaro Vargas",
+     "Luisangel Acuña",
+     "Javier Sanoja",
+     "Yohendrick Piñango",
+     "Carlos Pérez",
+     "Jesús Bastidas",
+     "Danry Vasquez",
+     "Ali Sánchez",
+     "Yonny Hernández"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Rangel Ravelo",
+     "Rafael Ortega"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Lizandro Espinoza",
+     "Kelvin Melean",
+     "Alexi Amarista",
+     "Carlos Pérez",
+     "Pedro Martinez",
+     "Wilson Garcia",
+     "Geovanny Planchart",
+     "Jose Martinez",
+     "Cesar Idrogo"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Edward Olivares",
+     "Moisés Gómez",
+     "Jose Herrera",
+     "Jonathan Villar"
+    ]
+   },
+   "visto": "2026-12-22T17:08",
+   "tb_al_ver": {
+    "t": "2026-12-22T16:53-04:00",
+    "ml": [
+     1.526,
+     null,
+     2.35
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Max Castillo",
+  "sp_visita": "Mauricio Veliz",
+  "visto": "2026-12-22T17:08",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-22T16:53-04:00",
+   "ml": [
+    1.526,
+    null,
+    2.35
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-22T18:29-04:00",
+   "ml": [
+    1.526,
+    null,
+    2.35
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   6,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "869893": {
+  "fecha": "2026-12-22",
+  "inicio": "2026-12-22T23:00:00Z",
+  "local": "Navegantes del Magallanes",
+  "visita": "Aguilas del Zulia",
+  "tb_ultima": {
+   "t": "2026-12-22T17:53-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Carlos Rodríguez",
+     "Eliezer Alfonzo",
+     "Rougned Odor",
+     "Gabriel Rincones Jr.",
+     "Renato Núñez",
+     "Breyvic Valera",
+     "Thairo Estrada",
+     "Orlando Arcia",
+     "Rusber Estrada"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Angel Reyes",
+     "Tucupita Marcano",
+     "Luis Torrens"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Jackson Chourio",
+     "Aron Estrada",
+     "Andrés Chaparro",
+     "Elias Díaz",
+     "Osleivis Basabe",
+     "Ali Castillo",
+     "Jaison Chourio",
+     "Yonathan Perlaza",
+     "Aeverson Arteaga"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Victor Arias",
+     "Luis Castro"
+    ]
+   },
+   "visto": "2026-12-22T16:22",
+   "tb_al_ver": {
+    "t": "2026-12-22T16:07-04:00",
+    "ml": [
+     1.833,
+     null,
+     1.87
+    ],
+    "tot": null
+   },
+   "cambio": "2026-12-22T17:38"
+  },
+  "sp_local": "Wilmer Flores",
+  "sp_visita": "Angelo Cabral",
+  "visto": "2026-12-22T16:22",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-22T16:07-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": null
+  },
+  "tb_cierre": {
+   "t": "2026-12-22T17:53-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   12,
+   4
+  ],
+  "estado_final": "Final"
+ },
+ "869884": {
+  "fecha": "2026-12-26",
+  "inicio": "2026-12-26T20:00:00Z",
+  "local": "Tigres de Aragua",
+  "visita": "Navegantes del Magallanes",
+  "tb_ultima": {
+   "t": "2026-12-26T14:16-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-26T14:16-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   5,
+   6
+  ],
+  "estado_final": "Final"
+ },
+ "869877": {
+  "fecha": "2026-12-26",
+  "inicio": "2026-12-26T22:00:00Z",
+  "local": "Caribes de Anzoategui",
+  "visita": "Bravos de Margarita",
+  "tb_ultima": {
+   "t": "2026-12-26T17:16-04:00",
+   "ml": [
+    1.769,
+    null,
+    1.952
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-26T17:16-04:00",
+   "ml": [
+    1.769,
+    null,
+    1.952
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "final": [
+   6,
+   7
+  ],
+  "estado_final": "Final"
+ },
+ "869885": {
+  "fecha": "2026-12-26",
+  "inicio": "2026-12-26T22:00:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Tiburones de La Guaira",
+  "tb_ultima": {
+   "t": "2026-12-26T17:16-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Ildemaro Vargas",
+     "Jecksson Flores",
+     "Javier Sanoja",
+     "Gabriel Moreno",
+     "Rangel Ravelo",
+     "Jesús Bastidas",
+     "Danry Vasquez",
+     "Ali Sánchez",
+     "Yonny Hernández"
+    ],
+    "pos": [
+     "2B",
+     "LF",
+     "CF",
+     "DH",
+     "1B",
+     "SS",
+     "RF",
+     "C",
+     "3B"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Luisangel Acuña",
+     "Yohendrick Piñango",
+     "Carlos Pérez",
+     "Rafael Ortega"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Brayan Rocchio",
+     "Juniel Querecuto",
+     "Daniel Montano",
+     "Jose Cordova",
+     "Carlos Tocci"
+    ],
+    "pos": [
+     "CF",
+     "2B",
+     "RF",
+     "1B",
+     "SS",
+     "3B",
+     "DH",
+     "C",
+     "LF"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Sebastián Rivero",
+     "Jurickson Profar",
+     "Alcides Escobar",
+     "Luis Lara"
+    ]
+   },
+   "visto": "2026-12-26T15:47",
+   "tb_al_ver": {
+    "t": "2026-12-26T15:32-04:00",
+    "ml": [
+     1.647,
+     null,
+     2.1
+    ],
+    "tot": [
+     {
+      "linea": 11.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Anderson Espinoza",
+  "sp_visita": "Chris Devenski",
+  "visto": "2026-12-26T15:47",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-26T15:32-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-26T17:16-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "final": [
+   0,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "869879": {
+  "fecha": "2026-12-26",
+  "inicio": "2026-12-27T00:00:00Z",
+  "local": "Aguilas del Zulia",
+  "visita": "Leones del Caracas",
+  "tb_ultima": {
+   "t": "2026-12-26T19:16-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": null
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jackson Chourio",
+     "Aron Estrada",
+     "Andrés Chaparro",
+     "Elias Díaz",
+     "Osleivis Basabe",
+     "Ali Castillo",
+     "Yohel Pozo",
+     "Jaison Chourio",
+     "Aeverson Arteaga"
+    ],
+    "pos": [
+     "DH",
+     "2B",
+     "3B",
+     "C",
+     "RF",
+     "LF",
+     "1B",
+     "CF",
+     "SS"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Victor Arias",
+     "Luis Castro",
+     "Yonathan Perlaza"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Wuilfredo Antunez",
+     "Victor Bericoto",
+     "Leandro Cedeño",
+     "Lenyn Sosa",
+     "Keibert Ruiz",
+     "Wilfredo Tovar",
+     "Freddy Fermin",
+     "Livan Soto",
+     "Yonathan Daza"
+    ],
+    "pos": [
+     "LF",
+     "RF",
+     "1B",
+     "3B",
+     "DH",
+     "2B",
+     "C",
+     "SS",
+     "CF"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Alfredo Duno",
+     "Brainer Bonaci"
+    ]
+   },
+   "visto": "2026-12-26T18:35",
+   "tb_al_ver": {
+    "t": "2026-12-26T18:30-04:00",
+    "ml": [
+     1.833,
+     null,
+     1.87
+    ],
+    "tot": null
+   }
+  },
+  "sp_local": "Ian Kahaloa",
+  "sp_visita": "Erick Leal",
+  "visto": "2026-12-26T18:35",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-26T18:30-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": null
+  },
+  "tb_cierre": {
+   "t": "2026-12-26T19:16-04:00",
+   "ml": [
+    1.833,
+    null,
+    1.87
+   ],
+   "tot": null
+  },
+  "final": [
+   4,
+   6
+  ],
+  "estado_final": "Final"
+ },
+ "869875": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T20:00:00Z",
+  "local": "Caribes de Anzoategui",
+  "visita": "Bravos de Margarita",
+  "tb_ultima": {
+   "t": "2026-12-27T16:01-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Carlos Mendoza",
+     "Balbino Fuenmayor",
+     "Gabriel Gonzalez",
+     "Omar Alfonzo",
+     "Leonel Valera",
+     "Robert Perez Jr.",
+     "Diego Velasquez",
+     "Wilmer Perez",
+     "Antonio Pinero"
+    ],
+    "pos": [
+     "2B",
+     "1B",
+     "LF",
+     "DH",
+     "CF",
+     "RF",
+     "3B",
+     "C",
+     "SS"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Hernán Pérez",
+     "Herlis Rodriguez",
+     "Romer Cuadrado",
+     "José Sánchez",
+     "Jesús Sucre"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Lizandro Espinoza",
+     "Kevin Vicuña",
+     "Alexi Amarista",
+     "Carlos Pérez",
+     "Wilson Garcia",
+     "Pedro Martinez",
+     "Jeremy Rivas",
+     "Carlos Linarez",
+     "Jose Martinez"
+    ],
+    "pos": [
+     "CF",
+     "LF",
+     "2B",
+     "C",
+     "DH",
+     "RF",
+     "3B",
+     "1B",
+     "SS"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Edward Olivares",
+     "Moisés Gómez",
+     "Jose Herrera",
+     "Jonathan Villar"
+    ]
+   },
+   "visto": "2026-12-27T15:17",
+   "tb_al_ver": {
+    "t": "2026-12-27T15:07-04:00",
+    "ml": [
+     1.647,
+     null,
+     2.1
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.769,
+      "u": 1.952
+     }
+    ]
+   }
+  },
+  "sp_local": "Rafael Marcano",
+  "sp_visita": "Osmer Morales",
+  "visto": "2026-12-27T15:17",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-27T15:07-04:00",
+   "ml": [
+    1.647,
+    null,
+    2.1
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.769,
+     "u": 1.952
+    }
+   ]
+  },
+  "repedido": [
+   "2026-12-27T15:38"
+  ],
+  "tb_cierre": {
+   "t": "2026-12-27T16:01-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "final": [
+   3,
+   4
+  ],
+  "estado_final": "Final"
+ },
+ "869876": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T21:30:00Z",
+  "local": "Navegantes del Magallanes",
+  "visita": "Tigres de Aragua",
+  "tb_ultima": {
+   "t": "2026-12-27T17:18-04:00",
+   "ml": [
+    1.87,
+    null,
+    1.833
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Breyvic Valera",
+     "Orlando Arcia",
+     "Renato Núñez",
+     "Luis Sardinas",
+     "Rougned Odor",
+     "Gabriel Rincones Jr.",
+     "Francisco Alvarez",
+     "Bryant Betancourt",
+     "Thairo Estrada"
+    ],
+    "pos": [
+     "CF",
+     "SS",
+     "RF",
+     "1B",
+     "3B",
+     "LF",
+     "DH",
+     "C",
+     "2B"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Carlos Rodríguez",
+     "Angel Reyes",
+     "Eliezer Alfonzo",
+     "Tucupita Marcano",
+     "Luis Torrens"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Lorenzo Cedrola",
+     "Keyber Rodriguez",
+     "Ramón Flores",
+     "Alberth Martinez",
+     "Leobaldo Piña",
+     "José Rondon",
+     "Leobaldo Cabrera",
+     "Ricardo Genovés",
+     "Jermaine Palacios"
+    ],
+    "pos": [
+     "CF",
+     "SS",
+     "1B",
+     "LF",
+     "3B",
+     "DH",
+     "RF",
+     "C",
+     "2B"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "David Rodríguez",
+     "Gorkys Hernández",
+     "René Pinto",
+     "Jorbit Vivas"
+    ]
+   },
+   "visto": "2026-12-27T15:33",
+   "tb_al_ver": {
+    "t": "2026-12-27T15:23-04:00",
+    "ml": [
+     1.87,
+     null,
+     1.833
+    ],
+    "tot": [
+     {
+      "linea": 11.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   },
+   "cambio": "2026-12-27T16:25"
+  },
+  "sp_local": "Enderson Franco",
+  "sp_visita": "Bo Takahashi",
+  "visto": "2026-12-27T15:33",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-27T15:23-04:00",
+   "ml": [
+    1.87,
+    null,
+    1.833
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-27T17:18-04:00",
+   "ml": [
+    1.87,
+    null,
+    1.833
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   15,
+   3
+  ],
+  "estado_final": "Final"
+ },
+ "869878": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T21:30:00Z",
+  "local": "Aguilas del Zulia",
+  "visita": "Leones del Caracas",
+  "tb_ultima": {
+   "t": "2026-12-27T17:18-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": null
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jackson Chourio",
+     "Aron Estrada",
+     "Andrés Chaparro",
+     "Elias Díaz",
+     "Osleivis Basabe",
+     "Ali Castillo",
+     "Victor Arias",
+     "Jaison Chourio",
+     "Aeverson Arteaga"
+    ],
+    "pos": [
+     "LF",
+     "2B",
+     "1B",
+     "C",
+     "DH",
+     "3B",
+     "RF",
+     "CF",
+     "SS"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Luis Castro",
+     "Yonathan Perlaza"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Wuilfredo Antunez",
+     "Victor Bericoto",
+     "Leandro Cedeño",
+     "Lenyn Sosa",
+     "Keibert Ruiz",
+     "Josue Briceño",
+     "Wilfredo Tovar",
+     "Livan Soto",
+     "Yonathan Daza"
+    ],
+    "pos": [
+     "LF",
+     "RF",
+     "DH",
+     "3B",
+     "C",
+     "1B",
+     "2B",
+     "SS",
+     "CF"
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Alfredo Duno",
+     "Brainer Bonaci"
+    ]
+   },
+   "visto": "2026-12-27T15:54",
+   "tb_al_ver": {
+    "t": "2026-12-27T15:46-04:00",
+    "ml": [
+     1.714,
+     null,
+     2.0
+    ],
+    "tot": null
+   }
+  },
+  "sp_local": "Andry Lara",
+  "sp_visita": "Albert Suárez",
+  "visto": "2026-12-27T15:54",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-27T15:46-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": null
+  },
+  "tb_cierre": {
+   "t": "2026-12-27T17:18-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": null
+  },
+  "final": [
+   2,
+   5
+  ],
+  "estado_final": "Final"
+ },
+ "869880": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T21:30:00Z",
+  "local": "Cardenales de Lara",
+  "visita": "Tiburones de La Guaira",
+  "tb_ultima": {
+   "t": "2026-12-27T17:18-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Ildemaro Vargas",
+     "Samuel Zavala",
+     "Javier Sanoja",
+     "Gabriel Moreno",
+     "Rangel Ravelo",
+     "Eduardo Garcia",
+     "Danry Vasquez",
+     "Carlos Rojas",
+     "Yonny Hernández"
+    ],
+    "pos": [
+     "2B",
+     "CF",
+     "LF",
+     "DH",
+     "1B",
+     "SS",
+     "RF",
+     "C",
+     "3B"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Jesús Bastidas",
+     "Luisangel Acuña",
+     "Yohendrick Piñango",
+     "Carlos Pérez",
+     "Rafael Ortega"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Brayan Rocchio",
+     "Jadher Areinamo",
+     "Símon Muzziotti",
+     "Juniel Querecuto",
+     "Daniel Montano",
+     "Jose Cordova",
+     "Rafael Marchán",
+     "Alcides Escobar"
+    ],
+    "pos": [
+     "CF",
+     "SS",
+     "2B",
+     "RF",
+     "1B",
+     "LF",
+     "DH",
+     "C",
+     "3B"
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Sebastián Rivero",
+     "Gabriel Arias",
+     "Jurickson Profar",
+     "Luis Lara"
+    ]
+   },
+   "visto": "2026-12-27T16:30",
+   "tb_al_ver": {
+    "t": "2026-12-27T16:29-04:00",
+    "ml": [
+     1.625,
+     null,
+     2.15
+    ],
+    "tot": [
+     {
+      "linea": 12.5,
+      "o": 1.833,
+      "u": 1.87
+     }
+    ]
+   }
+  },
+  "sp_local": "Max Castillo",
+  "sp_visita": "Triston McKenzie",
+  "visto": "2026-12-27T16:30",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-27T16:29-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "tb_cierre": {
+   "t": "2026-12-27T17:18-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 12.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   6,
+   1
+  ],
+  "estado_final": "Final"
+ },
+ "870018": {
+  "fecha": "2026-12-27",
+  "inicio": "2026-12-27T22:30:00Z",
+  "local": "Caribes de Anzoategui",
+  "visita": "Bravos de Margarita",
+  "tb_ultima": {
+   "t": "2026-12-27T18:21-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 9.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "César Izturis Jr.",
+     "Balbino Fuenmayor",
+     "Robert Perez Jr.",
+     "Diego Infante",
+     "Leonel Valera",
+     "Diego Velasquez",
+     "Jesús Sucre",
+     "José Sánchez",
+     "Antonio Pinero"
+    ],
+    "pos": [
+     "3B",
+     "DH",
+     "LF",
+     "RF",
+     "CF",
+     "2B",
+     "C",
+     "1B",
+     "SS"
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Gabriel Gonzalez",
+     "Herlis Rodriguez",
+     "Hernán Pérez",
+     "Carlos Mendoza",
+     "Romer Cuadrado"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Kevin Vicuña",
+     "Kelvin Melean",
+     "Pedro Martinez",
+     "Geovanny Planchart",
+     "Francisco Arcia",
+     "Cesar Idrogo",
+     "Jeremy Rivas",
+     "Jose Martinez",
+     "Carlos Linarez"
+    ],
+    "pos": [
+     "LF",
+     "2B",
+     "RF",
+     "DH",
+     "C",
+     "CF",
+     "3B",
+     "SS",
+     "1B"
+    ],
+    "habituales": 2,
+    "faltan": [
+     "Alexi Amarista",
+     "Carlos Pérez",
+     "Wilson Garcia",
+     "Moisés Gómez",
+     "Lizandro Espinoza",
+     "Jose Herrera",
+     "Jonathan Villar"
+    ]
+   },
+   "visto": "2026-12-27T18:51",
+   "tb_al_ver": null,
+   "avisado": true
+  },
+  "sp_local": "Oswald Mori",
+  "sp_visita": "Alfonso Hernández",
+  "visto": "2026-12-27T18:51",
+  "estado": "Warmup",
+  "tb_al_ver": null,
+  "tb_cierre": {
+   "t": "2026-12-27T18:21-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.15
+   ],
+   "tot": [
+    {
+     "linea": 9.5,
+     "o": 1.833,
+     "u": 1.87
+    }
+   ]
+  },
+  "final": [
+   3,
+   0
+  ],
+  "estado_final": "Final"
+ },
+ "876320": {
+  "fecha": "2026-12-28",
+  "liga": "LIDOM",
+  "local": "Leones del Escogido",
+  "visita": "Estrellas Orientales",
+  "inicio": "2026-12-28T23:15:00Z",
+  "final": [
+   3,
+   4
+  ],
+  "estado_final": "Final"
+ },
+ "876319": {
+  "fecha": "2026-12-28",
+  "liga": "LIDOM",
+  "local": "Águilas Cibaeñas",
+  "visita": "Tigres del Licey",
+  "inicio": "2026-12-28T23:30:00Z",
+  "final": [
+   6,
+   10
+  ],
+  "estado_final": "Final"
+ },
+ "850240": {
+  "fecha": "2026-12-28",
+  "liga": "LMP",
+  "local": "Charros de Jalisco",
+  "visita": "Águilas de Mexicali",
+  "inicio": "2026-12-29T01:30:00Z",
+  "final": [
+   0,
+   8
+  ],
+  "estado_final": "Final"
+ },
+ "850244": {
+  "fecha": "2026-12-28",
+  "liga": "LMP",
+  "local": "Tomateros de Culiacán",
+  "visita": "Mayos de Navojoa",
+  "inicio": "2026-12-29T02:05:00Z",
+  "final": [
+   7,
+   5
+  ],
+  "estado_final": "Final"
+ },
+ "850241": {
+  "fecha": "2026-12-28",
+  "liga": "LMP",
+  "local": "Yaquis de Obregón",
+  "visita": "Venados de Mazatlán",
+  "inicio": "2026-12-29T02:10:00Z",
+  "final": [
+   2,
+   4
+  ],
+  "estado_final": "Final"
+ },
+ "850234": {
+  "fecha": "2026-12-28",
+  "liga": "LMP",
+  "local": "Algodoneros de Guasave",
+  "visita": "Cañeros de Los Mochis",
+  "inicio": "2026-12-29T02:30:00Z",
+  "final": [
+   5,
+   4
+  ],
+  "estado_final": "Final"
+ },
+ "850243": {
+  "fecha": "2026-12-28",
+  "liga": "LMP",
+  "local": "Naranjeros de Hermosillo",
+  "visita": "Jaguares de Nayarit",
+  "inicio": "2026-12-29T02:30:00Z",
+  "final": [
+   0,
+   9
+  ],
+  "estado_final": "Final"
+ },
+ "876322": {
+  "fecha": "2026-12-29",
+  "local": "Tiburones de La Guaira",
+  "visita": "Navegantes del Magallanes",
+  "inicio": "2026-12-29T23:00:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.861,
+    null,
+    1.843
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Jorge Barrosa",
+     "Maikel Garcia",
+     "Símon Muzziotti",
+     "Gabriel Arias",
+     "Brayan Rocchio",
+     "Juniel Querecuto",
+     "Alcides Escobar",
+     "Jadher Areinamo",
+     "Rafael Marchán"
+    ],
+    "pos": [
+     "CF",
+     "3B",
+     "RF",
+     "1B",
+     "SS",
+     "LF",
+     "DH",
+     "2B",
+     "C"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Daniel Montano",
+     "Sebastián Rivero",
+     "Jurickson Profar"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Carlos Rodríguez",
+     "Thairo Estrada",
+     "Eliezer Alfonzo",
+     "Renato Núñez",
+     "Rougned Odor",
+     "Luis Torrens",
+     "Gabriel Rincones Jr.",
+     "Jhostynxon Garcia",
+     "Orlando Arcia"
+    ],
+    "pos": [
+     "LF",
+     "2B",
+     "C",
+     "DH",
+     "3B",
+     "1B",
+     "RF",
+     "CF",
+     "SS"
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Angel Reyes",
+     "Breyvic Valera",
+     "Tucupita Marcano"
+    ]
+   },
+   "visto": "2026-12-29T15:44",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:39-04:00",
+    "ml": [
+     1.8,
+     null,
+     1.909
+    ],
+    "tot": null
+   }
+  },
+  "sp_local": "Nabil Crismatt",
+  "sp_visita": "Jose Franco",
+  "visto": "2026-12-29T15:44",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:39-04:00",
+   "ml": [
+    1.8,
+    null,
+    1.909
+   ],
+   "tot": null
+  },
+  "tb_cierre": {
+   "t": "2026-12-29T18:54-04:00",
+   "ml": [
+    1.714,
+    null,
+    2.0
+   ],
+   "tot": null
+  },
+  "final": [
+   2,
+   4
+  ],
+  "estado_final": "Final",
+  "sp_id": [
+   622503,
+   683742
+  ]
+ },
+ "876318": {
+  "fecha": "2026-12-29",
+  "liga": "LIDOM",
+  "local": "Leones del Escogido",
+  "visita": "Águilas Cibaeñas",
+  "inicio": "2026-12-29T23:15:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.55,
+    null,
+    2.3
+   ],
+   "tot": [
+    {
+     "linea": 8.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Victor Robles",
+     "Erik González",
+     "Carlos Santana",
+     "Yamaico Navarro",
+     "Hernán Pérez",
+     "Marco Hernández",
+     "Junior Lake",
+     "Gilberto Celestino",
+     "Miguel Amaya"
+    ],
+    "pos": [
+     "RF",
+     "SS",
+     "1B",
+     "DH",
+     "3B",
+     "2B",
+     "LF",
+     "CF",
+     "C"
+    ],
+    "ids": [
+     645302,
+     570481,
+     467793,
+     501605,
+     541650,
+     593523,
+     516809,
+     665482,
+     665804
+    ],
+    "habituales": 3,
+    "faltan": [
+     "José Marmolejos",
+     "Jonathan Guzmán",
+     "Sócrates Brito",
+     "Vidal Bruján",
+     "Michael De La Cruz",
+     "Gregory Polanco"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Geraldo Perdomo",
+     "Jasson Domínguez",
+     "Ezequiel Duran",
+     "Leody Taveras",
+     "Adael Amador",
+     "Santiago Espinal",
+     "Robert Moore",
+     "Webster Rivas",
+     "Steward Berroa"
+    ],
+    "pos": [
+     "SS",
+     "DH",
+     "RF",
+     "CF",
+     "2B",
+     "1B",
+     "3B",
+     "C",
+     "LF"
+    ],
+    "ids": [
+     672695,
+     691176,
+     677649,
+     665750,
+     691182,
+     669289,
+     691001,
+     593590,
+     672642
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Luis Liberato",
+     "J.C. Escarra",
+     "Aderlin Rodríguez"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     1.55,
+     null,
+     2.3
+    ],
+    "tot": [
+     {
+      "linea": 8.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Sauryn Lao",
+  "sp_visita": "Devin Smeltzer",
+  "sp_id": [
+   666659,
+   656970
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.55,
+    null,
+    2.3
+   ],
+   "tot": [
+    {
+     "linea": 8.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "876317": {
+  "fecha": "2026-12-29",
+  "liga": "LIDOM",
+  "local": "Estrellas Orientales",
+  "visita": "Tigres del Licey",
+  "inicio": "2026-12-29T23:30:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    2.165,
+    null,
+    1.618
+   ],
+   "tot": [
+    {
+     "linea": 8.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Ronny Simon",
+     "Fernando Tatis Jr.",
+     "Raimel Tapia",
+     "Marco Luciano",
+     "Deyvison De Los Santos",
+     "Robinson Canó",
+     "Rodolfo Castro",
+     "Edgar Quero",
+     "Jorge Mateo"
+    ],
+    "pos": [
+     "RF",
+     "SS",
+     "LF",
+     "2B",
+     "1B",
+     "DH",
+     "CF",
+     "C",
+     "3B"
+    ],
+    "ids": [
+     682927,
+     665487,
+     606132,
+     682617,
+     691277,
+     429664,
+     666801,
+     700337,
+     622761
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Harold Ramírez",
+     "Leo Bernal",
+     "César Prieto",
+     "Oscar Gonzalez"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Gustavo Nunez",
+     "Noelvi Marte",
+     "Vladimir Guerrero Jr.",
+     "Elier Hernandez",
+     "Miguel Andujar",
+     "Edward Olivares",
+     "Bryan Lavastida",
+     "Cristhian Adames",
+     "José Barrero"
+    ],
+    "pos": [
+     "2B",
+     "RF",
+     "DH",
+     "CF",
+     "1B",
+     "LF",
+     "C",
+     "3B",
+     "SS"
+    ],
+    "ids": [
+     516631,
+     682622,
+     665489,
+     609274,
+     609280,
+     658668,
+     681526,
+     542436,
+     676480
+    ],
+    "habituales": 3,
+    "faltan": [
+     "Francisco Mejía",
+     "Ronny Mauricio",
+     "Mel Rojas Jr.",
+     "Estevan Florial",
+     "Yamal Encarnacion",
+     "Angel Ortiz"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     2.165,
+     null,
+     1.618
+    ],
+    "tot": [
+     {
+      "linea": 8.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Nestor Cortes",
+  "sp_visita": "Humberto Mejía",
+  "sp_id": [
+   641482,
+   650668
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    2.165,
+    null,
+    1.618
+   ],
+   "tot": [
+    {
+     "linea": 8.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "850386": {
+  "fecha": "2026-12-29",
+  "liga": "LMP",
+  "local": "Jaguares de Nayarit",
+  "visita": "Naranjeros de Hermosillo",
+  "inicio": "2026-12-30T00:00:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.689,
+    null,
+    2.049
+   ],
+   "tot": [
+    {
+     "linea": 8.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Chavez Young",
+     "Joel Flores",
+     "Albert Fabian",
+     "Seth Beer",
+     "Anthony Garcia",
+     "Manuel Orduno",
+     "Jose Manuel Orozco",
+     "Jose Heberto Felix",
+     "Aldo Flores"
+    ],
+    "pos": [
+     "CF",
+     "SS",
+     "RF",
+     "DH",
+     "1B",
+     "2B",
+     "LF",
+     "C",
+     "3B"
+    ],
+    "ids": [
+     669945,
+     811361,
+     683546,
+     666179,
+     678803,
+     655212,
+     554031,
+     510548,
+     659253
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Amilcar Gomez",
+     "Johan Lopez"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Daniel Johnson",
+     "Jasson Atondo",
+     "Luis González",
+     "Victor Mendoza",
+     "Willie Calhoun",
+     "Dylan Jasso",
+     "César Salazar",
+     "Edson Garcia",
+     "Angel Ramirez"
+    ],
+    "pos": [
+     "CF",
+     "SS",
+     "RF",
+     "DH",
+     "1B",
+     "3B",
+     "C",
+     "2B",
+     "LF"
+    ],
+    "ids": [
+     669288,
+     662962,
+     670768,
+     628013,
+     641432,
+     815734,
+     663967,
+     616404,
+     807587
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Milan Tolentino",
+     "Agustin Murillo"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     1.689,
+     null,
+     2.049
+    ],
+    "tot": [
+     {
+      "linea": 8.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Alemao Hernandez",
+  "sp_visita": "Eduardo Vera",
+  "sp_id": [
+   672598,
+   622747
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.689,
+    null,
+    2.049
+   ],
+   "tot": [
+    {
+     "linea": 8.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "850236": {
+  "fecha": "2026-12-29",
+  "liga": "LMP",
+  "local": "Naranjeros de Hermosillo",
+  "visita": "Jaguares de Nayarit",
+  "inicio": "2026-12-30T00:05:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.705,
+    null,
+    2.027
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Daniel Johnson",
+     "Milan Tolentino",
+     "Luis González",
+     "Victor Mendoza",
+     "Willie Calhoun",
+     "Agustin Murillo",
+     "Sergio Burruel",
+     "Angel Ramirez",
+     "Edson Garcia"
+    ],
+    "pos": [
+     "DH",
+     "SS",
+     "RF",
+     "1B",
+     "LF",
+     "3B",
+     "C",
+     "CF",
+     "2B"
+    ],
+    "ids": [
+     669288,
+     675455,
+     670768,
+     628013,
+     641432,
+     473242,
+     571531,
+     807587,
+     616404
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jasson Atondo",
+     "Dylan Jasso",
+     "César Salazar"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Chavez Young",
+     "Joel Flores",
+     "Albert Fabian",
+     "Seth Beer",
+     "Manuel Orduno",
+     "Alonso Mendoza",
+     "Cristian Mejia",
+     "Aldo Flores",
+     "Johan Lopez"
+    ],
+    "pos": [
+     "CF",
+     "LF",
+     "RF",
+     "1B",
+     "2B",
+     "DH",
+     "C",
+     "3B",
+     "SS"
+    ],
+    "ids": [
+     669945,
+     811361,
+     683546,
+     666179,
+     655212,
+     673374,
+     685736,
+     659253,
+     835115
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jose Heberto Felix",
+     "Jose Manuel Orozco",
+     "Amilcar Gomez"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     1.705,
+     null,
+     2.027
+    ],
+    "tot": [
+     {
+      "linea": 10.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Saul Vazquez",
+  "sp_visita": "Marco Fregozo",
+  "sp_id": [
+   678410,
+   803197
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.705,
+    null,
+    2.027
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "850392": {
+  "fecha": "2026-12-29",
+  "liga": "LMP",
+  "local": "Venados de Mazatlán",
+  "visita": "Yaquis de Obregón",
+  "inicio": "2026-12-30T01:00:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    2.203,
+    null,
+    1.597
+   ],
+   "tot": [
+    {
+     "linea": 8.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Bryan Corral",
+     "Leo German",
+     "Oscar Colás",
+     "Orlando Calixte",
+     "Jose Alvarez",
+     "Angelo Castellanos",
+     "Juan Uriarte",
+     "Alex Tolosa",
+     "Santiago Gomez"
+    ],
+    "pos": [
+     "CF",
+     "LF",
+     "RF",
+     "DH",
+     "1B",
+     "SS",
+     "C",
+     "3B",
+     "2B"
+    ],
+    "ids": [
+     816260,
+     634496,
+     693049,
+     593525,
+     518402,
+     845427,
+     660842,
+     844217,
+     801726
+    ],
+    "habituales": 3,
+    "faltan": [
+     "Austin Davis",
+     "Ramon Rios",
+     "Ricardo Valenzuela",
+     "Orlando Pina",
+     "Emmanuel Avila",
+     "Carlos Arellano"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Allen Córdoba",
+     "Marco Vargas",
+     "Calvin Estrada",
+     "Jorge Alfaro",
+     "Sebastián Elizalde",
+     "Jose Cardona",
+     "Reivaj Garcia",
+     "Roberto Valenzuela",
+     "Kevin Villavicencio"
+    ],
+    "pos": [
+     "RF",
+     "3B",
+     "LF",
+     "C",
+     "DH",
+     "CF",
+     "2B",
+     "1B",
+     "SS"
+    ],
+    "ids": [
+     642707,
+     804614,
+     690414,
+     595751,
+     590271,
+     606580,
+     678706,
+     672438,
+     692944
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Victor Marquez",
+     "Fernando Perez"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     2.203,
+     null,
+     1.597
+    ],
+    "tot": [
+     {
+      "linea": 8.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   },
+   "avisado": false
+  },
+  "sp_local": "Raul Carrillo",
+  "sp_visita": "Cristian Alvarado",
+  "sp_id": [
+   585132,
+   800079
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    2.203,
+    null,
+    1.597
+   ],
+   "tot": [
+    {
+     "linea": 8.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "850248": {
+  "fecha": "2026-12-29",
+  "liga": "LMP",
+  "local": "Yaquis de Obregón",
+  "visita": "Venados de Mazatlán",
+  "inicio": "2026-12-30T01:05:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.695,
+    null,
+    2.041
+   ],
+   "tot": [
+    {
+     "linea": 9.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Victor Marquez",
+     "Jose Cardona",
+     "Roberto Valenzuela",
+     "Sebastián Elizalde",
+     "Alfredo Hurtado",
+     "Guillermo Williamson",
+     "Antonis Macias",
+     "Nestor Rios",
+     "Jesus Guerrero"
+    ],
+    "pos": [
+     "SS",
+     "CF",
+     "3B",
+     "DH",
+     "2B",
+     "RF",
+     "LF",
+     "1B",
+     "C"
+    ],
+    "ids": [
+     802888,
+     606580,
+     672438,
+     590271,
+     685771,
+     702908,
+     805950,
+     701980,
+     815334
+    ],
+    "habituales": 4,
+    "faltan": [
+     "Allen Córdoba",
+     "Marco Vargas",
+     "Kevin Villavicencio",
+     "Jorge Alfaro",
+     "Fernando Perez"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Austin Davis",
+     "Leo German",
+     "Orlando Pina",
+     "Orlando Calixte",
+     "Angelo Castellanos",
+     "Ricardo Valenzuela",
+     "Emmanuel Avila",
+     "Carlos Arellano",
+     "Bryan Corral"
+    ],
+    "pos": [
+     "CF",
+     "LF",
+     "1B",
+     "DH",
+     "SS",
+     "C",
+     "3B",
+     "2B",
+     "RF"
+    ],
+    "ids": [
+     686689,
+     634496,
+     669315,
+     593525,
+     845427,
+     594020,
+     500869,
+     689161,
+     816260
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Ramon Rios",
+     "Juan Uriarte",
+     "Jose Alvarez"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     1.695,
+     null,
+     2.041
+    ],
+    "tot": [
+     {
+      "linea": 9.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Juan Macias",
+  "sp_visita": "Leonel Becerra",
+  "sp_id": [
+   667910,
+   840569
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.695,
+    null,
+    2.041
+   ],
+   "tot": [
+    {
+     "linea": 9.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "850245": {
+  "fecha": "2026-12-29",
+  "liga": "LMP",
+  "local": "Charros de Jalisco",
+  "visita": "Águilas de Mexicali",
+  "inicio": "2026-12-30T01:30:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.726,
+    null,
+    1.997
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Alejandro Osuna",
+     "Mateo Gil",
+     "Julian Ornelas",
+     "Reynaldo Rodriguez",
+     "Jose Rojas",
+     "Jared Serna",
+     "Tirso Ornelas",
+     "Jose Herrera",
+     "Daniel Castro"
+    ],
+    "pos": [
+     "RF",
+     "SS",
+     "CF",
+     "1B",
+     "DH",
+     "2B",
+     "LF",
+     "C",
+     "3B"
+    ],
+    "ids": [
+     696030,
+     680771,
+     676140,
+     471906,
+     670351,
+     691858,
+     672359,
+     645444,
+     593495
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Jose Angel Cecena",
+     "Carlos Mendivil",
+     "Alan Espinoza"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Taiki Sekine",
+     "Dairon Blanco",
+     "Yadir Drake",
+     "Phillip Evans",
+     "Esteban Quiroz",
+     "Moises Gutierrez",
+     "Tomás Telis",
+     "Norberto Obeso",
+     "Marco Jaime"
+    ],
+    "pos": [
+     "CF",
+     "LF",
+     "1B",
+     "3B",
+     "DH",
+     "2B",
+     "C",
+     "RF",
+     "SS"
+    ],
+    "ids": [
+     692460,
+     680118,
+     660436,
+     595943,
+     606019,
+     605011,
+     542513,
+     650995,
+     668616
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Alex D. Mejia",
+     "Javier Salazar"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     1.726,
+     null,
+     1.997
+    ],
+    "tot": [
+     {
+      "linea": 10.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Manny Banuelos",
+  "sp_visita": "Fernando Lozano",
+  "sp_id": [
+   544365,
+   683138
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.726,
+    null,
+    1.997
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "850247": {
+  "fecha": "2026-12-29",
+  "liga": "LMP",
+  "local": "Tomateros de Culiacán",
+  "visita": "Mayos de Navojoa",
+  "inicio": "2026-12-30T02:05:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    2.026,
+    null,
+    1.705
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "J.P. Martínez",
+     "Ramiro Pena",
+     "Joey Meneses",
+     "Jon Singleton",
+     "Orlando Martinez",
+     "Luis Verdugo",
+     "Fabricio Macias",
+     "Ichiro Cano",
+     "Ali Solis"
+    ],
+    "pos": [
+     "CF",
+     "2B",
+     "1B",
+     "DH",
+     "LF",
+     "SS",
+     "RF",
+     "3B",
+     "C"
+    ],
+    "ids": [
+     679881,
+     455369,
+     608841,
+     572138,
+     678636,
+     677605,
+     671246,
+     802560,
+     455378
+    ],
+    "habituales": 8,
+    "faltan": [
+     "Fernando Villegas"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "River Town",
+     "Samar Leyva",
+     "Aldo Gaxiola",
+     "Carlos De La Cruz",
+     "Ramon Mendoza",
+     "Alexis Wilson",
+     "Jose Carlos Urena",
+     "Ciro Norzagaray",
+     "Jesus Fabela"
+    ],
+    "pos": [
+     "LF",
+     "2B",
+     "1B",
+     "RF",
+     "3B",
+     "C",
+     "DH",
+     "SS",
+     "CF"
+    ],
+    "ids": [
+     701817,
+     653001,
+     815220,
+     678926,
+     680636,
+     656029,
+     614182,
+     664021,
+     652999
+    ],
+    "habituales": 8,
+    "faltan": [
+     "Jose Gaitan"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     2.026,
+     null,
+     1.705
+    ],
+    "tot": [
+     {
+      "linea": 10.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Manny Barreda",
+  "sp_visita": "Collin Wiles",
+  "sp_id": [
+   518435,
+   621079
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    2.026,
+    null,
+    1.705
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "850242": {
+  "fecha": "2026-12-29",
+  "liga": "LMP",
+  "local": "Algodoneros de Guasave",
+  "visita": "Cañeros de Los Mochis",
+  "inicio": "2026-12-30T02:30:00Z",
+  "tb_ultima": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.74,
+    null,
+    1.98
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Drew Avans",
+     "Juan Mora",
+     "Victor Labrada",
+     "Albert Lara",
+     "Leo Heras",
+     "Jesus Castillo",
+     "Miguel Guzman",
+     "Jorge Flores",
+     "Francisco Cordoba"
+    ],
+    "pos": [
+     "CF",
+     "2B",
+     "LF",
+     "3B",
+     "RF",
+     "DH",
+     "1B",
+     "SS",
+     "C"
+    ],
+    "ids": [
+     682183,
+     680643,
+     700032,
+     804107,
+     511428,
+     477399,
+     634739,
+     592312,
+     510612
+    ],
+    "habituales": 7,
+    "faltan": [
+     "Rafael Franco",
+     "Alberto Barriga"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Dayson Croes",
+     "Eric Filia",
+     "Rainel Rosario",
+     "Ramón Urías",
+     "Yurisbel Gracial",
+     "Rodolfo Amador",
+     "Isaac Rodriguez",
+     "Carlos Soto",
+     "Randy Romero"
+    ],
+    "pos": [
+     "LF",
+     "DH",
+     "RF",
+     "SS",
+     "1B",
+     "3B",
+     "2B",
+     "C",
+     "CF"
+    ],
+    "ids": [
+     806401,
+     596107,
+     501731,
+     602104,
+     666968,
+     616613,
+     665455,
+     666728,
+     678499
+    ],
+    "habituales": 8,
+    "faltan": [
+     "Jose Robledo"
+    ]
+   },
+   "visto": "2026-12-29T15:00",
+   "tb_al_ver": {
+    "t": "2026-12-29T15:00-04:00",
+    "ml": [
+     1.74,
+     null,
+     1.98
+    ],
+    "tot": [
+     {
+      "linea": 10.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Brooks Hall",
+  "sp_visita": "Brander Guevara",
+  "sp_id": [
+   571736,
+   842334
+  ],
+  "visto": "2026-12-29T15:00",
+  "estado": "Scheduled",
+  "tb_al_ver": {
+   "t": "2026-12-29T15:00-04:00",
+   "ml": [
+    1.74,
+    null,
+    1.98
+   ],
+   "tot": [
+    {
+     "linea": 10.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  }
+ },
+ "876315": {
+  "fecha": "2026-12-30",
+  "liga": "LIDOM",
+  "local": "Águilas Cibaeñas",
+  "visita": "Leones del Escogido",
+  "inicio": "2026-12-30T23:30:00Z",
+  "final": [
+   3,
+   4
+  ],
+  "estado_final": "Final"
+ },
+ "876316": {
+  "fecha": "2026-12-30",
+  "liga": "LIDOM",
+  "local": "Tigres del Licey",
+  "visita": "Estrellas Orientales",
+  "inicio": "2026-12-30T23:30:00Z",
+  "final": [
+   6,
+   5
+  ],
+  "estado_final": "Final"
+ },
+ "850246": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Charros de Jalisco",
+  "visita": "Águilas de Mexicali",
+  "inicio": "2026-12-31T01:30:00Z",
+  "final": [
+   4,
+   6
+  ],
+  "estado_final": "Final"
+ },
+ "850233": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Tomateros de Culiacán",
+  "visita": "Mayos de Navojoa",
+  "inicio": "2026-12-31T02:05:00Z",
+  "final": [
+   8,
+   1
+  ],
+  "estado_final": "Final"
+ },
+ "850219": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Yaquis de Obregón",
+  "visita": "Venados de Mazatlán",
+  "inicio": "2026-12-31T02:10:00Z",
+  "final": [
+   1,
+   2
+  ],
+  "estado_final": "Final"
+ },
+ "850235": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Naranjeros de Hermosillo",
+  "visita": "Jaguares de Nayarit",
+  "inicio": "2026-12-31T02:30:00Z",
+  "final": [
+   9,
+   10
+  ],
+  "estado_final": "Final"
+ },
+ "850237": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Algodoneros de Guasave",
+  "visita": "Cañeros de Los Mochis",
+  "inicio": "2026-12-31T02:30:00Z",
+  "final": [
+   1,
+   4
+  ],
+  "estado_final": "Final"
+ }
+}
