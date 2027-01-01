@@ -97,12 +97,12 @@
 "cuota": 1.36,
 "p": 0.7673,
 "ultimo": {
-"casa": "Unibet (SE)",
-"cuota": 1.36,
+"casa": "Codere (IT)",
+"cuota": 1.37,
 "p": 0.7673,
-"ev": 0.0433
+"ev": 0.0515
 },
-"estado": "retirado",
+"estado": "vivo",
 "ev": 0.0433,
 "meta": {
 "m": "ml",
@@ -118,10 +118,8 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2027-01-01T19:12+00:00",
-"actualizado": "2027-01-01T19:12+00:00",
-"avisado": "2027-01-01T19:12+00:00",
-"retirado_t": "2027-01-01T15:16-04:00",
-"motivo": "baja clave en ese lado (Jayson Tatum)"
+"actualizado": "2027-01-01T19:33+00:00",
+"avisado": "2027-01-01T19:12+00:00"
 },
 {
 "id": "NHL|San Jose|Philadelphia|2027-01-01|Philadelphia Flyers +1.5",
