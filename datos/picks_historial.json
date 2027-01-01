@@ -42,6 +42,45 @@
 "motivo": "el precio de Pinnacle se movió: el valor quedó en -1.3% (hace falta 3 %)"
 },
 {
+"id": "F|Brentford|Crystal Palace|2027-01-02|Brentford",
+"juego": "F|Brentford|Crystal Palace|2027-01-02",
+"deporte": "Fútbol",
+"liga": "Inglaterra · Premier League",
+"inicio": "2027-01-02T11:00-04:00",
+"sin_hora": false,
+"partido": "Crystal Palace @ Brentford",
+"local": "Brentford",
+"visita": "Crystal Palace",
+"apuesta": "Brentford",
+"casa": "1xBet",
+"cuota": 1.64,
+"p": 0.6298,
+"ultimo": {
+"casa": "1xBet",
+"cuota": 1.64,
+"p": 0.6298,
+"ev": 0.0335
+},
+"estado": "vivo",
+"ev": 0.0335,
+"meta": {
+"m": "1x2",
+"lado": "l"
+},
+"res": [
+"F",
+"Brentford",
+"Crystal Palace",
+"2027-01-02"
+],
+"resultado": "PENDIENTE",
+"unidades": null,
+"marcador": null,
+"guardado": "2027-01-01T17:35+00:00",
+"actualizado": "2027-01-01T17:35+00:00",
+"avisado": null
+},
+{
 "id": "NHL|San Jose|Philadelphia|2027-01-01|Philadelphia Flyers +1.5",
 "juego": "NHL|San Jose|Philadelphia|2027-01-01",
 "deporte": "NHL",
