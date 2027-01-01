@@ -38,6 +38,7 @@ ICONO = {"NFL": "nfl", "NBA": "nba", "NHL": "nhl", "NCAAF": "ncaaf", "NCAAB": "n
 # 1-ene (Andrés): arriba por deporte, como en la página; los que tienen varias ligas las abren debajo
 FAMILIA = {"Básquet": ("gbas", ("NBA", "NCAAB")), "Béisbol": ("gbei", tuple(beisbol.DEPS)), "Americano": ("game", ("NFL", "NCAAF"))}
 FAM_DE = {k: f for f, (_, ks) in FAMILIA.items() for k in ks}
+DIB = {"Básquet": "gbas", "Béisbol": "gbei", "Fútbol": "gfut", "Americano": "game", "NHL": "ghoc"}     # los íconos de la página
 ORDEN_DEP = ["Básquet", "Béisbol", "Fútbol", "Americano", "NHL"]
 SEMANA = ("NFL", "NCAAF")     # una jornada por semana: al filtrarlas salen también los días que siguen, como en la página
 CAT = {"oro": "Dorado", "dale": "CTF"}
@@ -263,7 +264,7 @@ def eventos(EN):
 CASA = '<svg class="cs"><use href="#cs"/></svg>'
 SIMB = '<svg width="0" height="0" style="position:absolute"><symbol id="cs" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8"/></symbol></svg>'
 # los mismos dibujos de los botones de la página (index.html)
-SIMB_DEP = '<svg width="0" height="0" style="position:absolute"><symbol id="gbas" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="11" fill="#ee7b30"/><path d="M12 1v22M1 12h22M4.200 4.200c4.400 4.200 4.400 11.400 0 15.600M19.800 4.200c-4.400 4.200-4.400 11.400 0 15.600" fill="none" stroke="#3a1a0a" stroke-width="1.300"/></symbol><symbol id="gbei" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M5.300 3.300c4.300 4.600 4.300 12.800 0 17.400M18.700 3.300c-4.300 4.600-4.300 12.800 0 17.400" fill="none" stroke="#d8322f" stroke-width="1.200"/><path d="M5.300 3.300c4.300 4.600 4.300 12.800 0 17.400M18.700 3.300c-4.300 4.600-4.300 12.800 0 17.400" fill="none" stroke="#d8322f" stroke-width="3.600" stroke-dasharray=".9 1.900"/></symbol><symbol id="game" viewBox="-1 -1 26 26"><g transform="rotate(-38 12 12)"><path d="M.6 12C4 5.600 8 4.600 12 4.600S20 5.600 23.400 12C20 18.400 16 19.400 12 19.400S4 18.400.6 12Z" fill="#9a5227"/><path d="M4.700 7.300c1.100 3 1.100 6.400 0 9.400M19.300 7.300c-1.100 3-1.100 6.400 0 9.400M8.200 12h7.600M9.800 10.300v3.400M12 10.300v3.400M14.200 10.300v3.400" fill="none" stroke="#fff" stroke-width="1.300"/></g></symbol></svg>'
+SIMB_DEP = '<svg width="0" height="0" style="position:absolute"><symbol id="gbas" viewBox="0 0 24 24"><mask id="ic-bas"><path fill="#fff" d="M0 0h24v24H0z"/><g fill="none" stroke="#000" stroke-width="1.55" stroke-linecap="round" transform="rotate(-24 12 12)"><path d="M12 0v24M0 12h24M3.6 3.700C9.3 9 9.3 15 3.6 20.300M20.4 3.700C14.7 9 14.7 15 20.4 20.3"/></g></mask><g mask="url(#ic-bas)" fill="currentColor" stroke="none"><g transform="rotate(-24 12 12)"><circle cx="12" cy="12" r="10.2"/></g></g></symbol><symbol id="gbei" viewBox="0 0 24 24"><mask id="ic-bei"><path fill="#fff" d="M0 0h24v24H0z"/><g fill="none" stroke="#000" stroke-width="1.55" stroke-linecap="round" transform="rotate(24 12 12)"><path d="M5.5 5.2C9.4 9.3 9.4 14.7 5.5 18.8M5.5 5.2l-2-2.1M5.5 18.8l-2 2.1M18.5 5.2C14.6 9.3 14.6 14.7 18.5 18.8M18.5 5.2l2-2.1M18.5 18.8l2 2.1" stroke-width="1.1"/><path d="M6.12 8.39L8.62 7.2M7.06 10.78L9.56 10.38M7.06 13.22L9.56 13.62M6.12 15.61L8.62 16.8M17.88 8.39L15.38 7.2M16.94 10.78L14.44 10.38M16.94 13.22L14.44 13.62M17.88 15.61L15.38 16.8" stroke-width="1.1"/></g></mask><g mask="url(#ic-bei)" fill="currentColor" stroke="none"><g transform="rotate(24 12 12)"><circle cx="12" cy="12" r="10.2"/></g></g></symbol><symbol id="game" viewBox="0 0 24 24"><mask id="ic-ame"><path fill="#fff" d="M0 0h24v24H0z"/><g fill="none" stroke="#000" stroke-width="1.35" stroke-linecap="round" transform="rotate(-42 12 12)"><path d="M8 12h8M9.9 10v4M12 10v4M14.1 10v4M5.4 7.600c1.2 2.8 1.2 6 0 8.800M18.6 7.600c-1.2 2.8-1.2 6 0 8.8"/></g></mask><g mask="url(#ic-ame)" fill="currentColor" stroke="none"><g transform="rotate(-42 12 12)"><path d="M2.3 12C4.8 7.5 8.2 5.9 12 5.900S19.2 7.5 21.7 12C19.2 16.5 15.8 18.1 12 18.100S4.8 16.5 2.3 12Z" stroke="currentColor" stroke-width="1.2"/></g></g></symbol><symbol id="gfut" viewBox="0 0 24 24"><mask id="ic-fut"><path fill="#fff" d="M0 0h24v24H0z"/><g fill="none" stroke="#000" stroke-width="1.55" stroke-linecap="round" ><path d="M12 8.5L15.33 10.92L14.06 14.83L9.94 14.83L8.67 10.92Z" fill="#000"/><path d="M12 8.5L12 5.23M15.33 10.92L18.44 9.91M14.06 14.83L15.98 17.48M9.94 14.83L8.02 17.48M8.67 10.92L5.56 9.91M12 5.23L7.88 1.26M12 5.23L16.12 1.26M18.44 9.91L20.94 4.76M18.44 9.91L23.48 12.6M15.98 17.48L21.64 18.26M15.98 17.48L14.98 23.11M8.02 17.48L9.02 23.11M8.02 17.48L2.36 18.26M5.56 9.91L0.52 12.6M5.56 9.91L3.06 4.76"/></g></mask><g mask="url(#ic-fut)" fill="currentColor" stroke="none"><g ><circle cx="12" cy="12" r="10.2"/></g></g></symbol><symbol id="ghoc" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M16.7 2.400h3.900L14.1 16.700a4 4 0 0 1-3.7 2.400H4.500a2 2 0 0 1 0-4h4.700a1.6 1.6 0 0 0 1.5-1Z"/><rect x="14.8" y="16.3" width="7.2" height="3.4" rx="1.3"/></g></symbol></svg>'
 
 
 def duelo(g):
@@ -432,7 +433,7 @@ def chips(ks, n, LG, hay=(), tenue=False):
     def boton(k, sub=""):
         cl = " ".join(filter(None, (sub, "ce" if k not in si else "c0" if tenue and not n.get(k) else "")))     # lo que no tiene nada aquí solo sale si está elegido
         cl = f' class="{cl}"' if cl else ""
-        ic = f'<svg class="ic" aria-hidden="true"><use href="#{CL(k)}"/></svg>' if k in F else icono(k, LG)
+        ic = f'<svg class="ic" aria-hidden="true"><use href="#{DIB[k]}"/></svg>' if k in DIB and not sub else icono(k, LG)
         return f'<label for="f-{CL(k)}"{cl} aria-label="{escape(k)}">{ic}<b>{escape("Hockey" if k == "NHL" else k)}</b><small>{n.get(k) or ""}</small></label>'
     top = sorted({next((f for f, x in F.items() if k in x), k) for k in ks}, key=lambda k: (k not in si, ORDEN_DEP.index(FAM_DE.get(k, k)) if FAM_DE.get(k, k) in ORDEN_DEP else 9))
     ligas = [boton(k, "sb s-" + CL(f)) for f, x in F.items() for k in sorted(x, key=lambda k: (k not in si, orden(k)))]
@@ -567,7 +568,7 @@ section{display:none;padding:0 5px}
 #p1:checked~.s1,#p2:checked~.s2,#p3:checked~.s3,#p4:checked~.s4{display:block}
 .fi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
 .fi label{position:relative;height:40px;border-radius:11px;background:#1b1f27;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:11.5px;border:2px solid transparent}.fi b{font-size:10.5px;line-height:1.1;font-weight:700}
-.fi small{position:absolute;right:3px;top:1px;font-size:10.5px;font-weight:700;color:#d5d9e0}.fi .ce,.fi .sb{display:none}.fi [for=f-game] b{font-size:9.5px}
+.fi small{position:absolute;right:3px;top:1px;font-size:10.5px;font-weight:700;color:#d5d9e0}.fi .ce,.fi .sb{display:none}.fi svg.ic{color:#e6e8ec}.fi [for=f-game] b{font-size:9.5px}
 .ic{width:24px;height:24px;flex:none}.cl{background:#fff;border-radius:50%;padding:3px}.fi .ic{width:22px;height:22px;margin-right:12px}.fi svg.ic{margin-right:8px}
 h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;margin:9px 5px 0}h3 .ic{width:20px;height:20px;padding:0}
 .n{color:#a3a9b4;font-size:12px;padding:12px 6px 2px}
@@ -827,14 +828,14 @@ def armar(PD, JA, DIN, ahora, LG=None, COL=None, FO=None, HI=None, FH=None, EN=N
     for k in kf:
         c = CL(k)
         s = f"#f-{c}:checked~main "
-        est.append(f'{s}[for=f-{c}]{{border-color:#ff6b2c;background:#33251d}}{s}.ce[for=f-{c}]{{display:flex}}{s}[data-l]:not([data-l~={c}]){{display:none}}'
+        est.append(f'{s}[for=f-{c}]{{border-color:#ff6b2c;background:#33251d}}{s}[for=f-{c}] svg.ic{{color:#ff6b2c}}{s}.ce[for=f-{c}]{{display:flex}}{s}[data-l]:not([data-l~={c}]){{display:none}}'
                    f'{s}.so[data-l~={c}]{{display:block}}{s}h3.so[data-l~={c}],{s}.px[data-l~={c}],{s}.v[data-l~={c}]{{display:flex}}{s}.{"gx" if k in FAMILIA else "gr"}[data-l~={c}]>.j{{display:block}}')
     for f, x in fams(ks).items():
         g_ = CL(f)
         # elegido el deporte (o una de sus ligas) quedan él y sus ligas; «Todos» devuelve los demás
         for c in map(CL, [f, *x]):
             s = f"#f-{c}:checked~main .fi "
-            est.append(f"{s}label:not([for=f-todas]):not([for=f-{g_}]):not(.s-{g_}){{display:none}}{s}.s-{g_}:not(.ce),{s}[for=f-{g_}],{s}.s-{g_}[for=f-{c}]{{display:flex}}{s}[for=f-{g_}]{{border-color:#ff6b2c}}")
+            est.append(f"{s}label:not([for=f-todas]):not([for=f-{g_}]):not(.s-{g_}){{display:none}}{s}.s-{g_}:not(.ce),{s}[for=f-{g_}],{s}.s-{g_}[for=f-{c}]{{display:flex}}{s}[for=f-{g_}]{{border-color:#ff6b2c}}{s}[for=f-{g_}] svg{{color:#ff6b2c}}")
     est.append("#f-todas:checked~main [for=f-todas]{border-color:#ff6b2c;background:#33251d}")
     pest = 1 if np else 2
     h = [f'<!DOCTYPE html><html lang="es" data-g="{int(ahora.timestamp())}"><head>'

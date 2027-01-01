@@ -1782,3 +1782,5 @@ body[data-tab="picks"] #act { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1
 .ali-diam > .ali-fondo { z-index: 0; top: 40%; width: 46%; }
 @keyframes ali-respira { from { opacity: 0.16; transform: translate(-50%, -50%) scale(0.97); } to { opacity: 0.32; transform: translate(-50%, -50%) scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { .ali-fondo { animation: none; } }
+/* 1-ene: íconos de deporte de la casa, de un solo color; el elegido, en naranja */
+.deportes .dep-ic-svg svg { width: 1.3rem; height: 1.3rem; color: var(--tiza); } .deportes button[aria-pressed="true"] .dep-ic-svg svg { color: #e8500f; }

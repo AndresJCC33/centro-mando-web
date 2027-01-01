@@ -37,7 +37,7 @@
   const famDe = (d) => Object.keys(FAMILIA).find((k) => k === d || FAMILIA[k].includes(d)) || d;
   const enDep = (d) => dep === 'Todos' || d === dep || (FAMILIA[dep] || []).includes(d);
   const varias = () => dep === 'Todos' || !!FAMILIA[dep];
-  const nomDep = () => ({ 'Básquet': 'básquet', 'Béisbol': 'béisbol', Americano: 'fútbol americano', 'Fútbol': 'fútbol' }[dep] || dep);
+  const nomDep = () => ({ 'Básquet': 'básquet', 'Béisbol': 'béisbol', Americano: 'fútbol americano', 'Fútbol': 'fútbol', NHL: 'hockey' }[dep] || dep);
   const deDep = (filas) => filas.filter((r) => enDep(r.deporte));
   // 26-dic: pedirle la fecha a toLocaleDateString miles de veces tardaba segundos; un solo formato y cada fecha se calcula una vez
   const FMT_DIA = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -2717,7 +2717,7 @@
   };
   const escudoImg = (url, cls) => {
     const i = el('img', cls);
-    i.src = url; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
+    i.src = String(url).replace(/^http:/, 'https:'); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
     return i;
   };
   const marcaLiga = (liga) => {
@@ -5729,7 +5729,7 @@
     for (const g of xs) {
       const x = VIVO[g.id], b = el('button', 'viv-j' + (x.fin ? ' fin' : x.resp ? ' resp' : '')); b.type = 'button';
       const [cl, cv] = coloresDe(g); b.style.setProperty('--cl', cl); b.style.setProperty('--cv', cv);
-      const h = el('span', 'viv-h'); h.append(marcaLiga(g.liga)); if (x.mini && !x.fin && !x.resp) h.append(miniBases(x.mini)); h.append(el('b', '', x.corto)); b.append(h);
+      const h = el('span', 'viv-h'); { const m = marcaLiga(g.liga); if (m.tagName === 'IMG') m.loading = 'eager'; h.append(m); } if (x.mini && !x.fin && !x.resp) h.append(miniBases(x.mini)); h.append(el('b', '', x.corto)); b.append(h);
       for (const [k, nom] of [['l', g.local], ['v', g.visita]]) {
         const w = el('span', 'viv-eq' + (x.fin && x[k] < x[k === 'l' ? 'v' : 'l'] ? ' menos' : '')), e = escudoEq(nom); if (e) w.append(e);
         w.append(el('span', 'viv-n', nomCorto(g, nom)));
