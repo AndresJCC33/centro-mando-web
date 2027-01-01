@@ -19,10 +19,11 @@
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T22:12-04:00",
 "p_cierre": 0.2085,
-"clv": 0.0426,
+"clv": 0.0425,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "f62dba1e231083f489c391271a1f171c|New England Patriots",
@@ -47,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "6c6e37e9f543534624f7d133c221021f|Deportivo La Coruña",
@@ -67,11 +68,12 @@
 "ventaja": 0.0458,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T22:12-04:00",
-"p_cierre": 0.2324,
-"clv": 0.0458,
+"p_cierre": 0.2315,
+"clv": 0.0417,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -96,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "a4b6f876d00cf267fe28f4bca33b3f4e|Parma",
@@ -121,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "6776264263d5e568f589adf3611aea7b|Newcastle United",
@@ -141,12 +143,36 @@
 "ventaja": 0.0477,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T13:23-04:00",
-"p_cierre": 0.2231,
-"clv": 0.0486,
+"p_cierre": 0.2217,
+"clv": 0.042,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
+},
+{
+"id": "16d4202a7f755779fa815ff5d73699b1|Le Mans FC",
+"evento": "16d4202a7f755779fa815ff5d73699b1",
+"deporte_api": "soccer_france_ligue_one",
+"liga": "Francia · Ligue 1",
+"deporte": "Fútbol",
+"fecha": "2027-01-03",
+"inicio": "2027-01-03T10:00-04:00",
+"partido": "Le Mans FC vs Lyon",
+"seleccion": "Le Mans FC",
+"clave": "Le Mans FC",
+"cuota": 316,
+"cuota_dec": 4.159,
+"casa": "1xBet",
+"p_justa": 0.2516,
+"ventaja": 0.0465,
+"tipo": "VALOR PROBADO",
+"detectado": "2027-01-01T04:17-04:00",
+"p_cierre": 0.2516,
+"clv": 0.0465,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "c56867f3f674ea9250a42bfb53903091|Monza",
@@ -166,12 +192,36 @@
 "ventaja": 0.0689,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T20:56-04:00",
-"p_cierre": 0.2138,
-"clv": 0.069,
+"p_cierre": 0.2197,
+"clv": 0.0985,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
+},
+{
+"id": "7d56b8bc009bdf006441f03ecab8da12|Draw",
+"evento": "7d56b8bc009bdf006441f03ecab8da12",
+"deporte_api": "soccer_france_ligue_two",
+"liga": "Francia · Ligue 2",
+"deporte": "Fútbol",
+"fecha": "2027-01-02",
+"inicio": "2027-01-02T14:00-04:00",
+"partido": "Rodez AF vs Red Star",
+"seleccion": "Empate",
+"clave": "Draw",
+"cuota": 255,
+"cuota_dec": 3.55,
+"casa": "Unibet (SE)",
+"p_justa": 0.2906,
+"ventaja": 0.0317,
+"tipo": "VALOR PROBADO",
+"detectado": "2027-01-01T04:17-04:00",
+"p_cierre": 0.2906,
+"clv": 0.0317,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "abc1f8407d11fdad443f46c5e26ae3ed|Aston Villa",
@@ -191,12 +241,12 @@
 "ventaja": 0.0423,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T17:41-04:00",
-"p_cierre": 0.3253,
-"clv": 0.0312,
+"p_cierre": 0.3239,
+"clv": 0.0268,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "548e3a827dcbe0ca258fc8b87c6cf651|Frosinone",
@@ -216,12 +266,36 @@
 "ventaja": 0.0447,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T20:56-04:00",
-"p_cierre": 0.1607,
-"clv": 0.0447,
+"p_cierre": 0.1703,
+"clv": 0.1071,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
+},
+{
+"id": "c44277ff0597923c6275930c59af3302|Marseille",
+"evento": "c44277ff0597923c6275930c59af3302",
+"deporte_api": "soccer_france_ligue_one",
+"liga": "Francia · Ligue 1",
+"deporte": "Fútbol",
+"fecha": "2027-01-02",
+"inicio": "2027-01-02T12:00-04:00",
+"partido": "Brest vs Marseille",
+"seleccion": "Marseille",
+"clave": "Marseille",
+"cuota": 165,
+"cuota_dec": 2.65,
+"casa": "1xBet",
+"p_justa": 0.39,
+"ventaja": 0.0335,
+"tipo": "VALOR PROBADO",
+"detectado": "2027-01-01T04:17-04:00",
+"p_cierre": 0.39,
+"clv": 0.0335,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "43bc230437ade11938c5728369187b26|Sabadell FC",
@@ -245,7 +319,8 @@
 "clv": 0.0609,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -265,12 +340,12 @@
 "ventaja": 0.0461,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T11:59-04:00",
-"p_cierre": 0.179,
-"clv": -0.0332,
+"p_cierre": 0.1775,
+"clv": -0.0413,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "b8a1f873d3951ef7d81eac51e422e5e3|Ipswich Town",
@@ -290,12 +365,12 @@
 "ventaja": 0.1081,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T18:01-04:00",
-"p_cierre": 0.0554,
-"clv": 0.1081,
+"p_cierre": 0.0542,
+"clv": 0.0841,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "0ea1d0cd4cc12174f3633f2004ce3747|Real Sociedad B",
@@ -315,11 +390,12 @@
 "ventaja": 0.0435,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T22:12-04:00",
-"p_cierre": 0.2087,
-"clv": 0.0435,
+"p_cierre": 0.1998,
+"clv": -0.001,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
@@ -339,12 +415,36 @@
 "ventaja": 0.0632,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T16:12-04:00",
-"p_cierre": 0.2353,
-"clv": 0.1179,
+"p_cierre": 0.2334,
+"clv": 0.1089,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
+},
+{
+"id": "13207f9928ae7f8b9c7649a7cd22d9db|Everton",
+"evento": "13207f9928ae7f8b9c7649a7cd22d9db",
+"deporte_api": "soccer_epl",
+"liga": "Inglaterra · Premier League",
+"deporte": "Fútbol",
+"fecha": "2027-01-01",
+"inicio": "2027-01-01T16:00-04:00",
+"partido": "Leeds United vs Everton",
+"seleccion": "Everton",
+"clave": "Everton",
+"cuota": 400,
+"cuota_dec": 5.001,
+"casa": "Unibet (SE)",
+"p_justa": 0.2088,
+"ventaja": 0.0442,
+"tipo": "VALOR SIN CONFIANZA",
+"detectado": "2027-01-01T04:17-04:00",
+"p_cierre": 0.2088,
+"clv": 0.0442,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "366e07cb355b054b5747aa173e789f93|Iowa Hawkeyes",
@@ -364,12 +464,12 @@
 "ventaja": 0.058,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T14:17-04:00",
-"p_cierre": 0.2196,
-"clv": 0.0541,
+"p_cierre": 0.2198,
+"clv": 0.055,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "9efcfab98311d6391e2fb8971c859cfe|Newport County",
@@ -389,12 +489,12 @@
 "ventaja": 0.0328,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-31T04:36-04:00",
-"p_cierre": 0.351,
-"clv": 0.1056,
+"p_cierre": 0.335,
+"clv": 0.0553,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "f94ca803c14a81b25a10017e849d67d4|Preston North End",
@@ -414,12 +514,12 @@
 "ventaja": 0.1023,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T04:36-04:00",
-"p_cierre": 0.1053,
-"clv": 0.218,
+"p_cierre": 0.1045,
+"clv": 0.2088,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
 },
 {
 "id": "cfbedaf22712625bbe43e209b94264ac|Oldham Athletic",
@@ -439,12 +539,36 @@
 "ventaja": 0.0378,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-31T13:23-04:00",
-"p_cierre": 0.3251,
-"clv": 0.2029,
+"p_cierre": 0.3172,
+"clv": 0.1736,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2026-12-31T22:12-04:00"
+"foto_cierre": "2027-01-01T04:17-04:00"
+},
+{
+"id": "56d0998ac0b00bb894d74b92f102a05f|Neom",
+"evento": "56d0998ac0b00bb894d74b92f102a05f",
+"deporte_api": "soccer_saudi_arabia_pro_league",
+"liga": "Arabia Saudita · Pro League",
+"deporte": "Fútbol",
+"fecha": "2027-01-01",
+"inicio": "2027-01-01T10:00-04:00",
+"partido": "Neom vs Al-Ahli",
+"seleccion": "Neom",
+"clave": "Neom",
+"cuota": 225,
+"cuota_dec": 3.25,
+"casa": "Unibet (SE)",
+"p_justa": 0.3185,
+"ventaja": 0.0352,
+"tipo": "VALOR PROBADO",
+"detectado": "2027-01-01T04:17-04:00",
+"p_cierre": 0.3185,
+"clv": 0.0352,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "68ef9e294ed7c94b4fcaddc125f9327c|Cal Baptist Lancers",
@@ -466,9 +590,9 @@
 "detectado": "2026-12-31T21:42-04:00",
 "p_cierre": 0.1855,
 "clv": 0.1133,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null
+"resultado": "PERDIDO",
+"marcador": "57-64",
+"unidades": -1.0
 },
 {
 "id": "676fea61db81a60da331758e3f6c434b|New Orleans Pelicans",
@@ -490,9 +614,9 @@
 "detectado": "2026-12-31T15:03-04:00",
 "p_cierre": 0.1552,
 "clv": -0.0688,
-"resultado": "PENDIENTE",
-"marcador": "",
-"unidades": null,
+"resultado": "PERDIDO",
+"marcador": "111-116",
+"unidades": -1.0,
 "foto_cierre": "2026-12-31T20:56-04:00"
 },
 {
