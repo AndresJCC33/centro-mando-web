@@ -1928,9 +1928,9 @@
     return sec;
   };
   // 19-dic: cuando la casa que más paga es TriunfoBet, la cuota de la tarjeta ya es la de allá
-  const lineaTBpropia = (dep) => {
+  const lineaTBpropia = (dep, tipo) => {
     const p = el('p', 'pk-tb pos');
-    p.append(logoTB(), el('b', '', 'TriunfoBet: '), document.createTextNode(esBei(dep) ? 'esta cuota es la de TriunfoBet (valor contra el motor).' : 'esta cuota es la de TriunfoBet, la casa que más paga.'));
+    p.append(logoTB(), el('b', '', 'TriunfoBet: '), document.createTextNode(esBei(dep) ? 'esta cuota es la de TriunfoBet (valor contra el motor).' : tipo === 'mercado' ? 'esta cuota es la de TriunfoBet.' : 'esta cuota es la de TriunfoBet, la casa que más paga.'));
     return p;
   };
   const NOM_MK_TB = { ml: 'Ganador', dnb: 'Sin empate', dc: 'Doble oportunidad', hcp: 'Hándicap', tot: 'Total', ambos: 'Ambos marcan' };
@@ -3264,7 +3264,7 @@
   const MERCADOS = [['', 'Todo'], ['side', 'Side'], ['tot', 'Totales'], ['prop', 'Props']];
   const merDe = (x) => {
     const m = ((x && (x.meta || (x.mejor && x.mejor.meta))) || {}).m;
-    return m === 'tot' || m === 'ambos' ? 'tot' : m === 'prop' ? 'prop' : m ? 'side' : null;   // «ambos marcan» va con los goles
+    return /tot$/.test(m || '') || m === 'ambos' || m === 'tt' ? 'tot' : m === 'prop' ? 'prop' : m ? 'side' : null;   // «ambos marcan» va con los goles
   };
   const pasaMer = (x) => !fMer || merDe(x) === fMer;
   // botones de mercado (los mismos en Picks e Historial); «cuenta» dice cuántos hay de cada uno
@@ -4516,7 +4516,7 @@
     if (x.por_confirmar) c.querySelectorAll('.pk-cifras .pos dt').forEach((q) => { q.textContent = 'Valor si hay viento'; });
     if (x.tipo !== 'jugador') {
       const o = x.tb || tbDe((JA && JA.juegos || []).find((g) => g.id === x.juego), x.meta);
-      c.append(x.casa === 'TriunfoBet' ? lineaTBpropia(x.deporte) : lineaTB(o));
+      c.append(x.casa === 'TriunfoBet' ? lineaTBpropia(x.deporte, x.tipo) : lineaTB(o));
       if (['dale', 'oro'].includes(x.cat)) marcaRef(c, jugableTB(x.casa, o, x.en_tb));
     }
     c.append(el('p', 'pk-espera', esperado(x.p)));
