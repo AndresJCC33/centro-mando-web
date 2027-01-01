@@ -667,11 +667,12 @@
 "ventaja": 0.0614,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T17:44-04:00",
-"p_cierre": 0.2589,
-"clv": 0.0614,
+"p_cierre": 0.2477,
+"clv": 0.0156,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-01T19:10-04:00"
 },
 {
 "id": "13207f9928ae7f8b9c7649a7cd22d9db|Everton",
