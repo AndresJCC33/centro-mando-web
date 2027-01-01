@@ -148,7 +148,7 @@ class Mundo:
 # ------------------------------------------------------------------ las revisiones: devuelven (resumen, [(clave, texto, flujo que lo arregla)])
 LIMITES = {   # archivo: (minutos de día, qué es, flujo). Son el doble de lo normal: si se pasan, algo está parado
     "juegos_analisis": (100, "El análisis de los juegos", "motores_eeuu.yml"), "triunfobet": (45, "Las cuotas de TriunfoBet", "tb_rapido.yml"),
-    "pick_dale": (45, "Los picks", "tb_rapido.yml"), "mercado": (100, "El mercado", "mercado.yml"), "jugadores": (160, "Jugadores y bajas", "jugadores.yml"),
+    "pick_dale": (45, "Los picks", "tb_rapido.yml"), "parley": (45, "El parley", "tb_rapido.yml"), "mercado": (100, "El mercado", "mercado.yml"), "jugadores": (160, "Jugadores y bajas", "jugadores.yml"),
     "alineaciones": (45, "Las alineaciones", "tb_rapido.yml"), "reportes": (45, "El reporte de lesiones", "tb_rapido.yml"), "tabla": (130, "Las posiciones", "motores_eeuu.yml"),
     "dk_splits": (100, "El reparto del dinero", "mercado.yml"), "motores_eeuu": (300, "Los motores NFL, NHL y universitario", "motores_eeuu.yml"),
 }

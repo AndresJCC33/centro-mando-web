@@ -593,6 +593,7 @@
   let TAB = null;   // posiciones, próximos juegos y récords (tabla.json)
   // 24-dic (Andrés): «Ayer» en Análisis. Cada juego como estaba antes de empezar (datos/dias/AAAA-MM-DD.json, dias.py)
   const FOTOS = {};   // día -> {juegos: {id: foto}} | 'cargando' | 'error'
+  let PAR = null;   // 1-ene: parley recomendado (parley.json)
   let DIN = null;   // 24-dic: recomendado según el dinero y la línea, con su registro (dinero.json)
   let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
   let ALI = null;   // alineaciones: oficial, esperada o probable (alineaciones.json)
@@ -5196,6 +5197,38 @@
     }
     return out.length ? out : null;
   };
+  // 1-ene (Andrés): parley recomendado con las cuotas de TriunfoBet (parley.py). No es pick: no avisa ni cuenta en el historial
+  const TIPO_PAR = { probable: 'El más probable', paga: 'El que más paga' };
+  const ticketParley = (k, emp) => {
+    const t = el('article', 'par-tk'), cab = el('div', 'par-cab'), marca = (x) => {   // en un ticket que ya empezó, cómo va cada juego
+      if (x.r) return x.r;
+      const v = VIVO[x.juego]; if (!v || v.estado === 'pre') return '';
+      const va = vaApuesta(x.meta, v); return va == null ? '' : v.fin ? (va > 0 ? 'G' : va < 0 ? 'P' : 'N') : va > 0 ? 'va' : 'no';
+    };
+    const ms = emp ? k.juegos.map(marca) : [], est = !emp ? '' : ms.includes('P') ? 'Perdido' : ms.every((m) => m === 'G' || m === 'N') ? 'Ganado' : 'En juego';
+    const iz = el('span', 'par-t', TIPO_PAR[k.tipo]), de = el('span', 'rd-c'); if (est) iz.append(el('small', est === 'Ganado' ? 'pos' : est === 'Perdido' ? 'neg' : '', est));
+    de.append(el('b', '', amTB(k.cuota)), el('small', '', k.cuota.toFixed(2))); cab.append(iz, de); t.append(cab);
+    k.juegos.forEach((x, i) => {
+      const b = el('button', 'rd-f'), z = el('span', 'rd-i'), a = el('b', 'rd-t'), j = el('span', 'rd-j'), m = ms[i], v = VIVO[x.juego]; b.type = 'button';
+      a.append(conSello(x, x.apuesta, x.meta.lado)); j.append(`${nomCorto(x, x.local)} `, casita(), ` – ${nomCorto(x, x.visita)}, ${v && v.estado !== 'pre' && m ? `${v.l}-${v.v}${v.fin ? '' : ` ${v.corto}`}` : x.marcador || horaAli(x.inicio)}`);
+      z.append(a, j, el('span', 'rd-s', `Mercado ${pct0(x.p)}, motor ${pct0(x.mot)}`));
+      const d = el('span', 'rd-c'); d.append(el('b', '', amTB(x.cuota)), el('small', '', x.cuota.toFixed(2)));
+      if (m) d.append(el('em', { G: 'pos', P: 'neg', N: 'nul', va: 'pos', no: 'neg' }[m], { G: 'ganó', P: 'perdió', N: 'se anula', va: 'va bien', no: 'va abajo' }[m]));
+      b.append(z, d); b.addEventListener('click', () => abrirJuego(x.juego)); t.append(b);
+    });
+    const pie = el('dl', 'par-pie'); for (const [n, v] of [['Probabilidad', pct0(k.p)], ['Con 10 cobras', nf(2).format(10 * k.cuota)], ['Cuota justa', (1 / k.p).toFixed(2)]]) { const c = el('div'); c.append(el('dt', '', n), el('dd', '', v)); pie.append(c); }
+    t.append(pie); return t;
+  };
+  const pintarParley = (c) => {
+    if (!PAR || !PAR.dias || fLiga) return;
+    const dia = fDia === 'todos' ? Object.keys(PAR.dias).sort().find((d) => d >= hoy() && PAR.dias[d][dep]) : diaSel(), arranco = (k) => k.juegos.some((x) => new Date(x.inicio) <= new Date());
+    const ks = ((PAR.dias[dia] || {})[dep] || []).filter((k) => !arranco(k)), nuevos = dep === 'Todos' ? ((PAR.dias[hoy()] || {}).Todos || []).filter(arranco) : [];
+    const emp = dep !== 'Todos' || fDia === 'manana' ? [] : [...(PAR.empezados || []).filter((k) => k.dia === hoy() || k.juegos.some((x) => !x.r && VIVO[x.juego] && !VIVO[x.juego].fin)), ...nuevos];
+    if (!ks.length && !emp.length) return;
+    const s = el('section', 'rd-sec'), h = el('h2', '', 'Parley'); h.append(logoTB()); s.append(h);
+    s.append(el('p', 'rd-nota', `${ks.length ? `Cuotas de TriunfoBet${dia === hoy() ? '' : ` para ${dia === mananaDia() ? 'mañana' : `el ${etqDia(dia).toLowerCase()}`}`}, a las ${horaAli(ks[0].act)}. ` : ''}No cuenta en el historial. Cada juego suma el margen de la casa: ve con poco.`));
+    const r = el('div', 'par-l'); for (const k of ks) r.append(ticketParley(k)); for (const k of emp) r.append(ticketParley(k, true)); s.append(r); c.append(s);
+  };
   const pintarRadar = () => {
     const c = $('#rd-cuerpo'); if (!c || !JA) return;
     const js = JA.juegos.filter((g) => enDep(g.deporte) && !yaEmpezoG(g)), t0 = (g) => +new Date(g.inicio);
@@ -5208,6 +5241,7 @@
     const con = new Set([...H.values()].flat().map((y) => y.g)); anotar('radar', [...con]);
     const ver = (k) => (H.get(k) || []).filter((y) => pasaF(y.g));
     c.replaceChildren();
+    seguro(pintarParley, c);
     const fila = (g, tit, sub, der, cl = '') => {
       const b = el('button', 'rd-f ' + cl), iz = el('span', 'rd-i'); b.type = 'button';
       const t = el('b', 'rd-t'); t.append(tit); iz.append(t);
@@ -5763,6 +5797,8 @@
     const d = x.l - x.v;
     if (!m || x.susp) return null;
     if (m.m === 'ml' || m.m === '1x2') return m.lado === 'l' ? d : m.lado === 'v' ? -d : d === 0 ? 1 : -1;
+    if (m.m === 'dnb') return m.lado === 'l' ? d : -d;
+    if (m.m === 'dc') return { le: d >= 0, ev: d <= 0, lv: d !== 0 }[m.lado] ? 1 : -1;
     if (m.m === 'hcp' && m.linea != null) return (d + m.linea) * (m.lado === 'l' ? 1 : -1);
     if (m.m === 'tot' && m.linea != null) return (x.l + x.v - m.linea) * (m.lado === 'o' ? 1 : -1);
     return null;
@@ -6461,6 +6497,7 @@ const llega = (d) => { if (D_.d && D_.d.can && !d.can) d.can = D_.d.can; D_.d = 
       const fm = xs.map((g) => `${g.id}${(VIVO[g.id] || {}).estado}`).join();
       if (fm !== tocVivo.fm) { tocVivo.fm = fm; seguro(pintarFiltros); if (fDia === 'vivo' && !document.querySelector('#an-juegos .an-juego[open]')) seguro(pintarAnalisis); }
       for (const d of document.querySelectorAll('.an-juego[data-id], .cartel[data-viv]')) seguro(ponVivo, d);
+      if (tabActual === 'radar' && PAR && (PAR.empezados || []).length) seguro(pintarRadar);   // el parley que ya empezó
       if (fDia === 'vivo') { $('#an-nota').textContent = horaVivo(); for (const d of document.querySelectorAll('#an-juegos .an-juego')) seguro(pintarMas, d); }
       for (const c of document.querySelectorAll('.viv-panel')) { const g = JA.juegos.find((q) => q.id === c.dataset.viv); if (g && aLaVista(c)) seguro(pintarDetalle, c, g); }
       detallesVivo();
@@ -6515,10 +6552,11 @@ const llega = (d) => { if (D_.d && D_.d.can && !d.can) d.can = D_.d.can; D_.d = 
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
     leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
-    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null), leer('datos/dinero.json').catch(() => null), leer('datos/alineaciones.json').catch(() => null), leer('datos/vivo_enlaces.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab, din, ali, ve]) => {
+    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null), leer('datos/dinero.json').catch(() => null), leer('datos/alineaciones.json').catch(() => null), leer('datos/vivo_enlaces.json').catch(() => null), leer('datos/parley.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab, din, ali, ve, par]) => {
       VE = ve;   // antes de pintar: si no, el juego abierto de primero salía sin «En vivo»
       ALI = ali;
+      PAR = par;
       TAB = tab;
       DIN = din;
       MXH = mxh;

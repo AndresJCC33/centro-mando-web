@@ -40,7 +40,7 @@ class Caso(unittest.TestCase):
             "precios": {"completa": c(12, 46), "creditos_restantes": "6050"}, "vitrina": {"generado": "2026-12-27 12:48"},
             "reportes": {"generado": c(13, 50), "hora_nba": c(13, 30), "cambios": [], "entregas": []},
             "lvbp_abridores": {"70": {"inicio": "2026-12-27T20:00:00Z", "tb_ultima": 1}}, "caribe_senal": {"juegos": {}},
-            "pick_dale": {"generado": c(13, 50), "hist": {}}, "analisis_historial": {"juegos": [{"id": AY, "res": [106, 112]}]}, "marcadores": {"juegos": {}},
+            "pick_dale": {"generado": c(13, 50), "hist": {}}, "parley": {"generado": c(13, 50)}, "analisis_historial": {"juegos": [{"id": AY, "res": [106, 112]}]}, "marcadores": {"juegos": {}},
             "dias/2026-12-26": {"juegos": {AY: {"g": g(AY, "NBA", c(20, d=26), [])}}}, "dias/2026-12-27": {"juegos": {}},
         }
         for n in ("mercado", "jugadores", "alineaciones", "tabla", "dk_splits", "motores_eeuu"):

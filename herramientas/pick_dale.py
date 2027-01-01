@@ -791,6 +791,11 @@ def correr(ahora=None):
            "ahora": ahora_l, "espera": espera, "hist": hist, "senales": senales}
     with open(SALIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+    try:   # 1-ene-2027 (Andrés): parley recomendado del Radar; no es pick ni va al historial
+        import parley
+        parley.correr(ahora, DATOS, H)
+    except Exception as e:  # noqa: BLE001
+        print("parley:", type(e).__name__, e)
     n = lambda k: sum(h["cat"] == k for h in ahora_l)  # noqa: E731
     if espera:
         print("TriunfoBet por confirmar:", [(e["id"], f"{e['ev']:+.1%}", e["falta"]) for e in espera[:8]])

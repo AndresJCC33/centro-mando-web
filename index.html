@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Centro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="estilos.css?v=20270101g">
+<link rel="stylesheet" href="estilos.css?v=20270101h">
 </head>
 <body data-dep="Todos" data-tab="picks">
 <script>document.body.dataset.tab = ({ analisis: 1, posiciones: 1, historial: 1, mas: 1 })[location.hash.slice(1)] ? location.hash.slice(1) : 'picks';</script>
@@ -44,9 +44,9 @@
   <div class="ancho pestanas" role="tablist">
     <button type="button" role="tab" data-tab="picks"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 9V6.5h17V9a3 3 0 0 0 0 6v2.5h-17V15a3 3 0 0 0 0-6ZM14.5 7v2M14.5 11v2M14.5 15v2"/></svg><span>Picks</span></button>
     <button type="button" role="tab" data-tab="analisis"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20.5h16M6.5 17v-5M12 17V4.5M17.5 17V8.5"/></svg><span>Análisis</span></button>
+    <button type="button" role="tab" data-tab="radar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.6 8.2A8.5 8.5 0 1 1 15.8 4.4M15.5 10.2A3.9 3.9 0 1 1 13.8 8.5M12 12l6.8-6.8"/></svg><span>Radar</span></button>
     <button type="button" role="tab" data-tab="posiciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 20V5h6v15M3.5 20v-8H9M15 20v-6h5.5v6M2.5 20h19"/></svg><span>Posiciones</span></button>
     <button type="button" role="tab" data-tab="historial"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.5 2"/></svg><span>Historial</span></button>
-    <button type="button" role="tab" data-tab="radar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.6 8.2A8.5 8.5 0 1 1 15.8 4.4M15.5 10.2A3.9 3.9 0 1 1 13.8 8.5M12 12l6.8-6.8"/></svg><span>Radar</span></button>
   </div>
   <button type="button" class="lupa" id="lupa" aria-label="Buscar un juego" aria-expanded="false" aria-controls="buscador">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.4 15.4 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Buscar</span>
@@ -225,6 +225,7 @@
           <dt class="g-pick">Pick</dt><dd>Valor de 3 a 15 % y cuota menor a 1.70.</dd>
           <dt>Informativos</dt><dd>Se miden, no se apuestan.</dd>
           <dt>Radar</dt><dd>Lo que está cerca de ser pick, lo que se mueve y quién falta. No son picks.</dd>
+          <dt>Parley</dt><dd>Ticket de 2 o 3 juegos con cuotas de TriunfoBet, donde el motor y el mercado coinciden. No cuenta en el historial.</dd>
         </dl>
       </article>
       <article class="guia-b">
@@ -265,6 +266,6 @@
     <p>Modelos estadísticos, no recomendación de apuesta. Solo mayores de 18 años.</p>
   </div>
 </footer>
-<script src="app.js?v=20270101g"></script>
+<script src="app.js?v=20270101h"></script>
 </body>
 </html>
