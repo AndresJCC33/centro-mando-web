@@ -13,7 +13,7 @@ section{display:none;padding:0 5px}
 #p1:checked~.s1,#p2:checked~.s2,#p3:checked~.s3,#p4:checked~.s4{display:block}
 .fi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
 .fi label{position:relative;height:40px;border-radius:11px;background:#1b1f27;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:11.5px;border:2px solid transparent}.fi b{font-size:10.5px;line-height:1.1;font-weight:700}
-.fi small{position:absolute;right:3px;top:1px;font-size:10.5px;font-weight:700;color:#d5d9e0}.fi .ce{display:none}
+.fi small{position:absolute;right:3px;top:1px;font-size:10.5px;font-weight:700;color:#d5d9e0}.fi .ce,.fi .sb{display:none}.fi [for=f-game] b{font-size:9.5px}
 .ic{width:24px;height:24px;flex:none}.cl{background:#fff;border-radius:50%;padding:3px}.fi .ic{width:22px;height:22px;margin-right:12px}.fi svg.ic{margin-right:8px}
 h2{font-size:16px;font-weight:800;margin:10px 5px 0}h3{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;margin:9px 5px 0}h3 .ic{width:20px;height:20px;padding:0}
 .n{color:#a3a9b4;font-size:12px;padding:12px 6px 2px}
