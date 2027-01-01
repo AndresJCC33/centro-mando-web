@@ -16,7 +16,8 @@ MERCADOS = "double_chance,btts,alternate_totals_corners,alternate_totals_cards"
 # 7-dic: NFL y NHL. Pinnacle (región eu) da el precio justo; las casas que los tienen son de EE. UU. (región us):
 # se piden las dos regiones (cuesta mercados × 2). NBA queda fuera: Pinnacle no da mitades ni cuartos.
 EEUU = {"NFL": "team_totals,totals_h1,spreads_h1", "NHL": "totals_p1,h2h_p1", "NBA": "team_totals"}
-REGIONES_EEUU = "eu,us"
+# 1-ene-2027: con 10 casas por nombre cuesta como una región (antes eu + us: el doble)
+CASAS_EEUU = "pinnacle,draftkings,fanduel,betmgm,betrivers,caesars,bovada,coolbet,circasports,betus"
 HORAS = 3.0
 TOPE_DIA = 250          # créditos por día como máximo para esto
 LINEAS = 3              # líneas de córners y tarjetas que se guardan (las más parejas según Pinnacle)
@@ -215,7 +216,7 @@ def correr(clave, ligas, ahora=None):
                 break
             try:
                 ev, info = P.api(f"/sports/{l['clave']}/events/{p['id']}/odds", clave,
-                                 regions=P.REGIONES if futbol else REGIONES_EEUU,
+                                 **({"regions": P.REGIONES} if futbol else {"bookmakers": CASAS_EEUU}),
                                  markets=MERCADOS if futbol else EEUU[l["deporte"]], oddsFormat="decimal")
             except Exception as e:  # noqa: BLE001
                 print("mercados extra:", p.get("local"), type(e).__name__, e)

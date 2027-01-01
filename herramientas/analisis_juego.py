@@ -55,7 +55,7 @@ LIGAS_FUT = {**API_FD, "soccer_uefa_champs_league": None,   # todas las ligas de
              # sin motor (no están en football-data): solo precio, como la Champions
              "soccer_uefa_europa_league": None, "soccer_uefa_europa_conference_league": None,
              # 19-dic (auditoría): la liga saudí no está en football-data; su motor sale de los marcadores de ESPN
-             "soccer_saudi_arabia_pro_league": "ESPN:ksa.1",
+             "soccer_saudi_arabia_pro_league": "ESPN:ksa.1", "soccer_australia_aleague": "ESPN:aus.1",
              **{k: "COPA:" + "+".join(v) for k, v in COPAS.items()}}
 # 22-dic (Inter-Lazio): supercopas. The Odds API no las trae, así que no hay Pinnacle: entran desde ESPN con el precio de
 # DraftKings sin margen y el motor de las divisiones del país. Son informativas: sin Pinnacle no hay valor ni pick.

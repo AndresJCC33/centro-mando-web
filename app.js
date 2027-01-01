@@ -2664,7 +2664,7 @@
   const h12 = (t) => { const [h, m] = String(t).split(':'); return `${+h % 12 || 12}:${m}\u00a0${+h < 12 ? 'am' : 'pm'}`; };
   const BANDERA = { 'Inglaterra': '🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'España': '🇪🇸', 'Alemania': '🇩🇪', 'Italia': '🇮🇹', 'Francia': '🇫🇷', 'Países Bajos': '🇳🇱',
     'Grecia': '🇬🇷', 'Bélgica': '🇧🇪', 'Austria': '🇦🇹', 'Dinamarca': '🇩🇰', 'Argentina': '🇦🇷', 'Brasil': '🇧🇷', 'México': '🇲🇽', 'Japón': '🇯🇵',
-    'Turquía': '🇹🇷', 'Portugal': '🇵🇹', 'Escocia': '🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'Suiza': '🇨🇭', 'Polonia': '🇵🇱', 'Arabia Saudita': '🇸🇦',
+    'Turquía': '🇹🇷', 'Portugal': '🇵🇹', 'Escocia': '🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'Suiza': '🇨🇭', 'Polonia': '🇵🇱', 'Arabia Saudita': '🇸🇦', 'Australia': '🇦🇺',
     'Champions League': '🇪🇺', 'Europa League': '🇪🇺', 'Conference League': '🇪🇺', NFL: '🇺🇸', NBA: '🇺🇸', NCAAB: '🇺🇸', NCAAF: '🇺🇸', NHL: '🇺🇸', LVBP: '🇻🇪', LIDOM: '🇩🇴', LMP: '🇲🇽' };
   const bandera = (liga) => BANDERA[liga.split(' · ')[0]] || BANDERA[liga] || '';
   // escudos de ESPN (datos/logos.json, lo arma mercado.py); si no hay o no carga, queda la bandera
@@ -3776,7 +3776,7 @@
     const abiertoCTF = String(mhTipoSel || '').startsWith('dale');
     filas.push({ ...fila('Pick CTF', D), clave: 'dale', xs: D, desplegable: true });
     // el desglose por fuente (precio, viento) solo se ve al tocar Pick CTF
-    if (abiertoCTF) for (const t of ['precio', 'viento']) { const xs = D.filter((h) => h.tipo === t); if (xs.length) filas.push({ ...fila(`· ${TIPO_PD[t].toLowerCase()}`, xs, true), clave: 'dale:' + t, xs }); }
+    if (abiertoCTF) for (const t of ['precio', 'viento', 'mercado']) { const xs = D.filter((h) => h.tipo === t); if (xs.length) filas.push({ ...fila(`· ${TIPO_PD[t].toLowerCase()}`, xs, true), clave: 'dale:' + t, xs }); }
     // los que se cayeron sin aviso ya están sumados arriba; aquí se ven aparte
     const CSA = D.filter((h) => !cuentaPD(h));
     if (abiertoCTF && CSA.length) filas.push({ ...fila('· de esos, caídos sin aviso', CSA, true), clave: 'dale:caidos', xs: CSA, caidos: true });
@@ -4432,7 +4432,7 @@
   let MXH = null;            // prueba en vivo de otros mercados (datos/mercados_extra_hist.json)
   let PD = null;             // Pick dorado, Pick CTF, Batacazo y Props (datos/pick_dale.json)
   let pkCat = 'dale';        // resultados: oro | dale | pick | bata | prop
-  const TIPO_PD = { precio: 'Precio', viento: 'Viento', jugador: 'Jugador', abridor: 'Con abridores' };
+  const TIPO_PD = { precio: 'Precio', viento: 'Viento', jugador: 'Jugador', abridor: 'Con abridores', mercado: 'Otro mercado' };
   const NOM_CAT = { oro: 'Pick dorado', dale: 'Pick CTF', pick: 'Pick', bata: 'Batacazo', prop: 'Props', prueba: 'En prueba' };
   const catDe = (h) => (h.tipo === 'jugador' ? 'prop' : h.cat);   // los props viejos venían como CTF
   const tipoEtq = (x) => (x.tipo === 'jugador' ? 'Jugador · informativo' : TIPO_PD[x.tipo] || x.tipo);
@@ -5817,6 +5817,7 @@
     const d = x.l - x.v;
     if (!m || x.susp) return null;
     if (m.m === 'ml' || m.m === '1x2') return m.lado === 'l' ? d : m.lado === 'v' ? -d : d === 0 ? 1 : -1;
+    if (m.m === 'tt') return ((m.eq === 'l' ? x.l : x.v) - m.linea) * (m.lado === 'o' ? 1 : -1);
     if (m.m === 'ambos') return (x.l > 0 && x.v > 0) === (m.lado === 'si') ? 1 : -1;
     if (m.m === 'dnb') return m.lado === 'l' ? d : -d;
     if (m.m === 'dc') return { le: d >= 0, ev: d <= 0, lv: d !== 0 }[m.lado] ? 1 : -1;
@@ -5839,8 +5840,8 @@
     return n;
   };
   const lineaPick = (h, x) => {
-    const va = vaApuesta(h.meta, x), tot = h.meta && h.meta.m === 'tot', amb = h.meta && h.meta.m === 'ambos';
-    const t = va == null || x.estado === 'pre' ? '' : x.fin ? (va > 0 ? 'ganó' : va < 0 ? 'perdió' : 'nulo') : tot ? `van ${x.l + x.v}` : amb ? `${x.l}-${x.v}` : va > 0 ? 'va ganando' : va < 0 ? 'va perdiendo' : 'empatado';
+    const va = vaApuesta(h.meta, x), tot = h.meta && ['tot', 'tt'].includes(h.meta.m), amb = h.meta && h.meta.m === 'ambos';
+    const t = va == null || x.estado === 'pre' ? '' : x.fin ? (va > 0 ? 'ganó' : va < 0 ? 'perdió' : 'nulo') : tot ? `van ${h.meta.m === 'tt' ? (h.meta.eq === 'l' ? x.l : x.v) : x.l + x.v}` : amb ? `${x.l}-${x.v}` : va > 0 ? 'va ganando' : va < 0 ? 'va perdiendo' : 'empatado';
     const p = el('span', 'viv-pick' + ((tot || amb) && !x.fin ? '' : va > 0 ? ' pos' : va < 0 ? ' neg' : ''));
     let ap = h.apuesta;
     for (const n of [h.local, h.visita]) if (ap.startsWith(n)) ap = nomCorto(h, n) + ap.slice(n.length);

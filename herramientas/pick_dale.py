@@ -78,6 +78,13 @@ def _empezo(g, ahora):
 
 def _calificar(meta, gl, gv, prorroga=False):
     m, lado = meta["m"], meta["lado"]
+    if m[:2] in ("h1", "p1", "q1"):   # parte del juego: gl y gv son los de esa parte
+        m, prorroga = m[2:], False
+    if m == "tt":    # total de un equipo
+        if prorroga:
+            return "NULO"
+        d = ((gl if meta["eq"] == "l" else gv) - meta["linea"]) * (1 if lado == "o" else -1)
+        return "GANADO" if d > 0 else "PUSH" if d == 0 else "PERDIDO"
     if m == "dnb":   # empate no válido: con empate a los 90' se devuelve
         if prorroga or gl == gv:
             return "PUSH"
@@ -397,6 +404,9 @@ HIST_ACTUAL = {}
 
 def _por_que_se_cayo(h, cartas, vivos_por_juego, choque):
     """Explica en palabras por qué un pick vigente dejó de cumplir."""
+    if h["tipo"] == "mercado":
+        import mercados_tb
+        return mercados_tb.por_que_se_cayo(h["id"]) or "TriunfoBet o Pinnacle movieron esa línea"
     if h["tipo"] == "jugador":
         partes = (h.get("meta") or {}).get("clave", "").split("|")
         if len(partes) > 1 and partes[1] not in STATS_JUG:
@@ -591,6 +601,11 @@ def correr(ahora=None):
         else:
             hist.pop(k)      # todavía no es pick (y nunca se avisó): vuelve cuando falten 6 horas, con la cuota de ese momento
     vivos = candidatos(ahora) + candidatos_jugador(ahora)
+    try:   # 1-ene-2027 (Andrés): líneas alternas, total por equipo, 1.ª mitad y 1.er periodo en TriunfoBet
+        import mercados_tb
+        vivos += [c for c in mercados_tb.candidatos(_leer(os.path.join(DATOS, "juegos_analisis.json"), {"juegos": []})["juegos"]) if not _empezo(c, ahora)]
+    except Exception as e:  # noqa: BLE001
+        print("otros mercados:", type(e).__name__, e)
     # 19-dic (auditoría): el modelo de jugadores está bien calibrado en general, pero en los props que elige (donde más
     # difiere de DraftKings) acierta bastante menos de lo que dice. Cada prop lleva su récord real para no engañar.
     cal = [h for h in hist.values() if catDe_(h) == "prop" and h.get("resultado") in ("GANADO", "PERDIDO")]
@@ -770,6 +785,7 @@ def correr(ahora=None):
             h["cierre_rev"] = True
     # al empezar queda congelado; luego se califica
     H, P = resultados()
+    PARTES = _leer(os.path.join(DATOS, "partes.json"), {})
     for k, h in hist.items():
         if h.get("estado") == "vivo" and _empezo(h, ahora):
             h["estado"] = "jugado"
@@ -792,6 +808,10 @@ def correr(ahora=None):
                 real = P[clave]
                 h["real"] = real
                 h["resultado"] = "NULO" if real is None else "GANADO" if real > h["meta"]["linea"] else "PERDIDO"
+        elif (h.get("meta") or {}).get("m", "")[:2] in ("h1", "p1", "q1"):   # se califica con el marcador de esa parte (tb_extra.py)
+            r = (PARTES.get(h["juego"]) or {}).get(h["meta"]["m"][:2])
+            if r:
+                h["marcador"], h["resultado"] = f"{r[0]}-{r[1]}", _calificar(h["meta"], *r)
         elif h["juego"] in H:
             gl, gv, pr = H[h["juego"]]
             h["marcador"] = f"{gl}-{gv}" + (" (prórroga)" if pr else "")

@@ -65,7 +65,7 @@ RUTAS = {
     "soccer/tur.1": ("Fútbol", "Turquía · Süper Lig"),
     "soccer/sco.1": ("Fútbol", "Escocia · Premiership"),
     "soccer/sui.1": ("Fútbol", "Suiza · Super League"),
-    "soccer/ksa.1": ("Fútbol", "Arabia Saudita · Pro League"),
+    "soccer/ksa.1": ("Fútbol", "Arabia Saudita · Pro League"), "soccer/aus.1": ("Fútbol", "Australia · A-League"),
     "soccer/uefa.europa": ("Fútbol", "Europa League"),
     "soccer/uefa.europa.conf": ("Fútbol", "Conference League"),
     "soccer/eng.fa": ("Fútbol", "Inglaterra · FA Cup"),

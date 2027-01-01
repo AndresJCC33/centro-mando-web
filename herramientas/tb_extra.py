@@ -20,7 +20,7 @@ CCS = timezone(timedelta(hours=-4))
 # tipo de mercado de TriunfoBet → (nuestra clave, qué es)
 TIPOS = {"NHL": {446: ("p1tot", "tot"), 459: ("p1ml", "ml")}, "NFL": {68: ("h1tot", "tot"), 66: ("h1hcp", "hcp")}}
 EV_MIN, FRESCO = 0.03, 60
-RUTA = {"NHL": "hockey/nhl", "NFL": "football/nfl"}
+RUTA = {"NHL": "hockey/nhl", "NFL": "football/nfl", "NBA": "basketball/nba", "NCAAF": "football/college-football"}
 
 
 def _n(t):
@@ -109,8 +109,8 @@ def marcador(f, bajar):
     """(local, visita) del 1.er periodo (NHL) o de la 1.ª mitad (NFL), del marcador de ESPN; None si no está."""
     ini = datetime.fromisoformat(f["inicio"])
     dia = ini.astimezone(timezone(timedelta(hours=-5))).strftime("%Y%m%d")
-    n = 1 if f["mercado"].startswith("p1") else 2
-    for ev in bajar(f"https://site.api.espn.com/apis/site/v2/sports/{RUTA[f['deporte']]}/scoreboard?dates={dia}").get("events", []):
+    n = 2 if f["mercado"].startswith("h1") else 1
+    for ev in bajar(f"https://site.api.espn.com/apis/site/v2/sports/{RUTA[f['deporte']]}/scoreboard?dates={dia}{'&groups=80&limit=300' if f['deporte'] == 'NCAAF' else ''}").get("events", []):
         c = ev["competitions"][0]
         eq = {x["homeAway"]: x for x in c["competitors"]}
         ap = lambda t: _n(str(t).split()[-1])  # noqa: E731
@@ -151,6 +151,34 @@ def calificar(filas, ahora, bajar):
     return n
 
 
+def partes(ahora, bajar):
+    """datos/partes.json: {juego: {h1: [local, visita]}} de los picks de 1.ª mitad o 1.er periodo ya jugados."""
+    r = os.path.join(TB.DATOS, "partes.json")
+    X, memo, n = _jl(r, {}), {}, 0
+
+    def una(u):
+        if u not in memo:
+            memo[u] = bajar(u)
+        return memo[u]
+    for h in _jl(os.path.join(TB.DATOS, "pick_dale.json"), {"hist": {}})["hist"].values():
+        k = (h.get("meta") or {}).get("m", "")[:2]
+        ini = datetime.fromisoformat(h["inicio"])
+        if k not in ("h1", "p1") or h.get("resultado") != "PENDIENTE" or not timedelta(hours=2) < ahora - ini < timedelta(days=5) or k in (X.get(h["juego"]) or {}):
+            continue
+        try:
+            m = marcador(dict(h, mercado=k), una)
+        except Exception as e:  # noqa: BLE001
+            print("partes:", h["id"], type(e).__name__)
+            continue
+        if m:
+            X.setdefault(h["juego"], {})[k] = list(m)
+            n += 1
+    if n:
+        with open(r, "w", encoding="utf-8") as f:
+            json.dump(X, f, ensure_ascii=False, separators=(",", ":"))
+    return n
+
+
 def correr(ahora=None, bajar=None, espn=None):
     ahora = ahora or datetime.now(timezone.utc)
     bajar = bajar or (lambda e: TB._j(f"{TB.API}/GetEventDetails?{TB.Q}&eventId={e}"))
@@ -179,6 +207,7 @@ def correr(ahora=None, bajar=None, espn=None):
             leidos += 1
             nuevos += anotar(g, m, ahora, h["filas"])
     cal = calificar(h["filas"], ahora, espn)
+    partes(ahora, espn)
     if nuevos or cal:
         with open(HIST, "w", encoding="utf-8") as f:
             json.dump(h, f, ensure_ascii=False, separators=(",", ":"))

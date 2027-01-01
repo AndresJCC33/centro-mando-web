@@ -113,7 +113,7 @@ def apuesta_txt(h):
         return (f"Total: Alta (Over) {ln:g}{unidad}" if lado == "o" else f"Total: Baja (Under) {ln:g}{unidad}") if ln is not None else f"Total: {a}"
     if h.get("tipo") == "jugador":
         return f"Jugador: {a}"
-    return a
+    return a.replace("Over ", "Más de ").replace("Under ", "Menos de ")
 
 
 def liga_txt(h):
@@ -201,7 +201,7 @@ def jugable_tb(h):
 
 def aviso_pick(h, prueba=False):
     """Aviso de un pick nuevo: cat «oro» (dorado), «dale» (CTF) o «verde» (Pick de cuota corta)."""
-    if not prueba and lo_avisa_el_externo(h.get("cat")):
+    if not prueba and h.get("tipo") != "mercado" and lo_avisa_el_externo(h.get("cat")):   # el externo solo conoce las líneas principales
         return True
     titulo, texto = texto_pick(h, prueba)
     return enviar(titulo, texto, prioridad=5 if h.get("cat") == "oro" else 4, url_tb=h.get("url_tb"))
@@ -241,7 +241,7 @@ def aviso_caida(h, razon):
             return True
     except (TypeError, ValueError):
         pass
-    if lo_avisa_el_externo(h.get("cat")):
+    if h.get("tipo") != "mercado" and lo_avisa_el_externo(h.get("cat")):
         return True
     titulo, texto = texto_caida(h, razon)
     return enviar(titulo, texto, prioridad=2)

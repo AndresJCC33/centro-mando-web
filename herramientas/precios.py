@@ -59,6 +59,7 @@ LIGAS = {
     "soccer_france_ligue_two": ("Francia · Ligue 2", "Fútbol", "h2h,totals"),
     "soccer_switzerland_superleague": ("Suiza · Super League", "Fútbol", "h2h,totals"),
     "soccer_saudi_arabia_pro_league": ("Arabia Saudita · Pro League", "Fútbol", "h2h,totals"),
+    "soccer_australia_aleague": ("Australia · A-League", "Fútbol", "h2h,totals"),   # 1-ene-2027: TriunfoBet y Pinnacle la tienen
     "soccer_uefa_europa_league": ("Europa League", "Fútbol", "h2h,totals"),
     "soccer_uefa_europa_conference_league": ("Conference League", "Fútbol", "h2h,totals"),
     "soccer_fa_cup": ("Inglaterra · FA Cup", "Fútbol", "h2h,totals"),

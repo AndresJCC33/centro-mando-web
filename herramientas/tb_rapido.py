@@ -62,6 +62,16 @@ def correr():
         A.picks_historial(juegos, ahora)
     except Exception as e:  # noqa: BLE001
         print("picks verdes:", type(e).__name__, e)
+    try:   # 1-ene-2027: otros mercados de TriunfoBet, antes de los picks
+        import mercados_tb
+        mercados_tb.correr(ahora)
+    except Exception as e:  # noqa: BLE001
+        print("otros mercados:", type(e).__name__, e)
+    try:   # ligas que no seguimos: solo se mide, tres veces al día
+        import estudio_ligas
+        estudio_ligas.correr(ahora)
+    except Exception as e:  # noqa: BLE001
+        print("estudio de ligas:", type(e).__name__, e)
     import pick_dale   # Pick CTF y Dorado: nuevos, avisos y caídas
     pick_dale.correr(ahora)
     d = json.load(open(os.path.join(DATOS, "pick_dale.json"), encoding="utf-8"))
