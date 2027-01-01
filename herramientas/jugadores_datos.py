@@ -297,8 +297,10 @@ def _leer_lvbp(b):
             if not st.get("plateAppearances") or (p.get("position") or {}).get("abbreviation") == "P":
                 continue   # un lanzador que batea no es bateador para los props
             orden = str(p.get("battingOrder") or "")
-            pl.append([str(pid), (p.get("person") or {}).get("fullName"), (p.get("position") or {}).get("abbreviation") or "",
-                       bool(orden) and orden.endswith("00"), {
+            abre = bool(orden) and orden.endswith("00")
+            # 1-ene: «position» es el último puesto que tuvo; el titular cuenta con el primero (salían dos terceras base y ningún central)
+            pos = ((p.get("allPositions") or [{}])[0] if abre else {}).get("abbreviation") or (p.get("position") or {}).get("abbreviation") or ""
+            pl.append([str(pid), (p.get("person") or {}).get("fullName"), pos, abre, {
                            "hits": _num(st.get("hits")), "tb": _num(st.get("totalBases")), "hr": _num(st.get("homeRuns")),
                            "rbi": _num(st.get("rbi")), "runs": _num(st.get("runs")), "ab": _num(st.get("atBats")),
                            "pa": _num(st.get("plateAppearances")), "kb": _num(st.get("strikeOuts")), "bb": _num(st.get("baseOnBalls"))}])
@@ -331,6 +333,11 @@ def calendario(ruta, tid):
         evs.append([str(e["id"]), e.get("date"), str(otro["team"]["id"]), yo.get("homeAway") == "home"])
     evs.sort(key=lambda x: x[1])
     return evs
+
+
+def repetidos(c):
+    """Béisbol: una hoja guardada antes del 1-ene con dos titulares en el mismo puesto se vuelve a bajar."""
+    return not c.get("p0") and any(len(xs) != len(set(xs)) for xs in ([p[2] for p in e["pl"] if p[3] and p[2] != "P"] for e in c["eq"].values()))
 
 
 def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
@@ -366,7 +373,7 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
         n = ULTIMOS.get(deporte_de[r], 10)
         cj = cache.cajas_de(r)
         for eid, fecha, _, _ in (cal.get(f"{r}|{t}", {}).get("ev") or [])[-n:]:
-            if eid not in cj:
+            if eid not in cj or r.upper() in BEIS and repetidos(cj[eid]):
                 falta[(r, eid)] = fecha
     pedir = sorted(falta, key=lambda k: falta[k], reverse=True)[:max_nuevos]
 
@@ -386,7 +393,7 @@ def actualizar_cache(cache, equipos, deporte_de, ahora, max_nuevos=900):
             if isinstance(eq, Exception):
                 errores.append(f"boxscore {r} {eid}: {type(eq).__name__}")
                 continue
-            cache.cajas_de(r)[eid] = {"f": falta[(r, eid)], "eq": eq}
+            cache.cajas_de(r)[eid] = {"f": falta[(r, eid)], "eq": eq, **({"p0": 1} if r.upper() in BEIS else {})}
             nuevos += 1
     return len(viejos), nuevos, errores
 

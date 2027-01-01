@@ -2003,9 +2003,16 @@
     return [o.slice(0, 2), o.slice(2, 4), o.slice(4)].filter((f) => f.length);
   };
   const LINEAS_CAMPO = { 'Fútbol': 'fut', NBA: 'bas', NCAAB: 'bas', NHL: 'hoc', NCAAF: 'nfl', NFL: 'nfl' };
+  // 1-ene (Andrés): de fondo, el escudo del local transparente, que respira despacio, y un toque de su color
+  const fondoLocal = (c, g, donde) => {
+    c.style.setProperty('--local', coloresDe(g)[0]); c.classList.add('con-local');
+    const u = (escudoEq(g.local) || {}).src; if (!u) return;
+    const i = escudoImg(u, 'ali-fondo'); i.setAttribute('aria-hidden', 'true'); i.addEventListener('error', () => i.remove()); (donde || c).append(i);
+  };
   const canchaAli = (g, o) => {
     const tipo = LINEAS_CAMPO[g.deporte], c = el('div', 'ali-campo ' + tipo), cs = coloresDe(g), forma = tipo === 'bas' ? TIRANTES : CAMISETA;
     for (const k of ['medio', 'circulo', 'area arriba', 'area abajo', 'chica arriba', 'chica abajo']) c.append(el('i', 'ln ' + k));
+    fondoLocal(c, g);
     LADOS.forEach(([k, q], i) => {
       const x = o[k], m = el('div', 'ali-medio ' + k), fs = x ? filasAli(g, x) : [];
       const form = !x ? '' : x.form || (g.deporte === 'Fútbol' && fs.length > 2 ? fs.slice(1).map((f) => f.length).join('-') : '');
@@ -2025,7 +2032,7 @@
     return w;
   };
   const campoNFL = (g, o) => dosVistas(g, (n) => `Ataca ${nomCorto(g, n)}`, (k) => {
-    const r = k === 'l' ? 'v' : 'l', cs = coloresDe(g), [ca, cd] = k === 'l' ? cs : [cs[1], cs[0]], c = el('div', 'ali-campo nfl uno');
+    const r = k === 'l' ? 'v' : 'l', cs = coloresDe(g), [ca, cd] = k === 'l' ? cs : [cs[1], cs[0]], c = el('div', 'ali-campo nfl uno'); fondoLocal(c, g);
     const Oc = sinRepetir(o[k].c), Od = sinRepetir(o[r].c2), at = (...ks) => ks.map((q) => Oc.find((x) => x[0] === q)).filter(Boolean), de = (...ks) => ks.map((q) => Od.find((x) => x[0] === q)).filter(Boolean);
     const tres4 = !!de('NT').length, eq = (q) => g[q === 'l' ? 'local' : 'visita'];
     const cabD = el('div', 'ali-eq'); cabD.append(conEscudo(eq(r), `Defensa de ${nomCorto(g, eq(r))}`), estadoAli(o[r]));
@@ -2041,6 +2048,7 @@
     if (!x || !x.c) { c.append(cabAli(g, q, x), el('p', 'ali-sin', 'Sin alineación todavía')); return c; }
     const d = el('div', 'ali-diam');
     d.innerHTML = '<svg viewBox="0 0 100 96" aria-hidden="true"><path class="pasto" d="M50 90 2 40Q50-22 98 40Z"/><path class="tierra" d="M50 91 17 57Q50 14 83 57Z"/><path class="cuadro" d="M50 85 28 62 50 39 72 62Z"/><path class="raya" d="M2 40 50 90 98 40"/><circle class="tierra" cx="50" cy="62" r="4"/></svg>';
+    fondoLocal(c, g, d);
     for (const j of sinRepetir(x.c)) { const s = SITIO[j[0]]; if (!s) continue; const p = jugAli(j, col, CAMISETA, g, k); p.style.left = s[0] + '%'; p.style.top = s[1] + '%'; if (j[0] === 'DH') p.classList.add('dh'); d.append(p); }
     c.append(cabAli(g, q, x), d);
     if (!x.c.some((j) => j[0] === 'P')) c.append(el('p', 'ali-sin', 'Abridor sin anunciar'));

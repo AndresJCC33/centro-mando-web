@@ -171,7 +171,7 @@ def dorsal(j):
     return re.sub("[^0-9]", "", str(j[3])) if len(j) > 3 and j[3] else ""
 
 
-def dibujo(dep, F):
+def dibujo(dep, F, fondo=""):
     """La cancha solo con camisetas y números (27-dic, Andrés: «no se leen bien las alineaciones, se salen por un lado»): 11 nombres no caben en
     un reloj; van debajo, completos, en la lista."""
     def uno(j, pos=""):
@@ -179,8 +179,8 @@ def dibujo(dep, F):
         return f'<p{pos}><svg viewBox="0 0 32 28"><path d="{cam}"/><text x="16" y="20.8">{dorsal(j)}</text></svg></p>'
     if beisbol.es(dep):
         return ('<div class="cp be"><svg class="dm" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#14492f" d="M50 92 2 42Q50-20 98 42Z"/><path fill="#5b3a22" d="M50 93 17 59Q50 16 83 59Z"/><path fill="#14492f" stroke="#ffffff70" stroke-width=".6" d="M50 87 28 64 50 41 72 64Z"/></svg>'
-                + "".join(uno(j, f' style="left:{SITIO[j[0]][0]}%;top:{SITIO[j[0]][1]}%"') for f in F for j in f if j[0] in SITIO) + "</div>")
-    return f'<div class="cp {"ba_" if dep in ("NBA", "NCAAB") else "ho" if dep == "NHL" else "fu"}">' + "".join(f'<div>{"".join(map(uno, f))}</div>' for f in F) + "</div>"
+                + fondo + "".join(uno(j, f' style="left:{SITIO[j[0]][0]}%;top:{SITIO[j[0]][1]}%"') for f in F for j in f if j[0] in SITIO) + "</div>")
+    return f'<div class="cp {"ba_" if dep in ("NBA", "NCAAB") else "ho" if dep == "NHL" else "fu"}">' + fondo + "".join(f'<div>{"".join(map(uno, f))}</div>' for f in F) + "</div>"
 
 
 def lista(dep, xs, ir=lambda *a: ""):
@@ -809,7 +809,7 @@ class Ficha:
         form = x.get("form") or ("-".join(str(len(q)) for q in F[1:]) if dep == "Fútbol" and len(F or ()) > 2 else "")
         h = f'<p class="es{" si" if x["est"] == "oficial" else ""}">{est}{" · " + esc(form) if form else ""}</p>'
         if F:
-            h += dibujo(dep, F)
+            h += dibujo(dep, F, self.esc_(self.g["local"], "lf", 160))
             xs = (x["f"] if dep in ("NBA", "NCAAB") else [q for f in F for q in f]) + ([y for y in x["f"] if not re.match(r"(Portero|1\.ª línea|1\.er par)$", y[0])] if dep == "NHL" else [])
         ir = self.ir_a(k)
         h += lista(dep, xs, ir)
@@ -901,7 +901,7 @@ CSS = """
 .tb{position:static;display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0;border:0}
 .f_ .tb label{padding:9px 0;letter-spacing:-.1px;flex:1 1 calc(33.33% - 4px);border:2px solid transparent;border-radius:11px;background:#1b1f27;color:#c9ced7;font-size:11.5px;font-weight:700;line-height:1.1;text-align:center}
 .f_ .tb.n4 label{flex-basis:calc(50% - 3px)}.f_ .w p{display:block;line-height:1.15}.f_ .w small{display:block}
-.cp{border-radius:10px;margin:2px 0 4px;padding:8px 3px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;overflow:hidden;background:repeating-linear-gradient(180deg,#11402a 0 37px,#0e3824 37px 74px)}.cp.ba_{background:#46301e}.cp.ho{background:#17354a}.cp>div{display:flex;justify-content:space-evenly}
+.cp{border-radius:10px;margin:2px 0 4px;padding:8px 3px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;overflow:hidden;background:repeating-linear-gradient(180deg,#11402a 0 37px,#0e3824 37px 74px)}.cp.ba_{background:#46301e}.cp.ho{background:#17354a}.cp>div{display:flex;justify-content:space-evenly;position:relative}.cp{position:relative}.lf{position:absolute;left:50%;top:50%;width:62%;height:78%;object-fit:contain;transform:translate(-50%,-50%);opacity:.2}
 .cp p{flex:0 1 36px;min-width:0}.cp p svg{display:block;width:100%;height:auto}.cp path{fill:var(--c);stroke:#ffffffcc;stroke-width:1.4}.cp text{font-weight:800;font-size:14.5px;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:2.6px}
 .be{position:relative;height:168px;padding:0;background:#0c2b1c}.be .dm{position:absolute;inset:0;width:100%;height:100%}.be .dm path{stroke-width:.6}.be .dm path:first-child{fill:#14492f;stroke:none}.be .dm path:nth-child(2){fill:#5b3a22;stroke:none}.be .dm path:nth-child(3){fill:#14492f;stroke:#ffffff70}.be p{position:absolute;width:34px;transform:translate(-50%,-50%)}
 .ju{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #262b34;font-size:14.5px;font-weight:700;line-height:1.12}.es+.ju,.cp+.ju,summary+.ju{border:0}.ju u{flex:none;width:28px;padding:4px 0;border-radius:7px;background:var(--c);text-align:center;text-decoration:none;font-size:14.5px;font-weight:800;text-shadow:0 0 2px #000,0 1px 2px rgba(0,0,0,.8);box-shadow:inset 0 0 0 1px #ffffff40}.ju span{flex:1;min-width:0;overflow-wrap:anywhere}.ju small{display:block;padding-top:1px;font-size:12px;font-weight:500;color:#b3b9c4}.ju i{font-style:normal}

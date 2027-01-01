@@ -15,12 +15,14 @@ datos/alineaciones.json {generado, juegos: {id: {ojo: [..], l: lado, v: lado}}}
 Lo corre tb_rapido.yml (~15 min). Uso: python herramientas/alineaciones.py
 """
 import json
+import math
 import os
 import re
 import sys
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from itertools import permutations
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -28,6 +30,7 @@ from beisbol import DEPS as BEIS  # noqa: E402
 DATOS = os.path.join(AQUI, "..", "datos")
 SALIDA = os.path.join(DATOS, "alineaciones.json")
 CACHE = os.path.join(DATOS, "cache", "formaciones.json")
+PUESTOS_NBA = os.path.join(DATOS, "cache", "puestos_nba.json")
 PLANTEL = os.path.join(DATOS, "cache", "dorsales.json")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 CCS = timezone(timedelta(hours=-4))
@@ -208,8 +211,10 @@ def lado_nhl(D, rep, portero):
 # ---------------------------------------------------------------- NBA: alineaciones oficiales del día
 def nba_dia(d):
     j = bajar(f"https://stats.nba.com/js/data/leaders/00_daily_lineups_{d:%Y%m%d}.json", headers={"Referer": "https://www.nba.com/"})
+    if j is None:
+        return None
     out = {}
-    for x in (j or {}).get("games") or []:
+    for x in j.get("games") or []:
         for t in ("homeTeam", "awayTeam"):
             q = x.get(t) or {}
             ps = [p for p in q.get("players") or [] if p.get("position")]
@@ -218,6 +223,47 @@ def nba_dia(d):
                 out[q["teamAbbreviation"]] = {"est": "oficial" if all(p.get("lineupStatus") == "Confirmed" for p in ps) else "esperada",
                                               "f": [[p["position"], p["playerName"], ""] for p in ps]}
     return out
+
+
+# 1-ene (Andrés: «revisemos si estas posiciones son las reales»): la oficial coincide siempre con la hoja del juego (1.700 de 1.700), pero la
+# esperada no: con los mismos cinco, la NBA acertó los cinco puestos en 49 de 80 y ESPN en 25 de 44. Repartiéndolos según el puesto que cada uno
+# tuvo en sus últimos juegos oficiales (pesa más lo reciente; la fuente cuenta como medio juego): 67 de 80 y 35 de 44.
+P5 = ("PG", "SG", "SF", "PF", "C")
+
+
+def puestos_nba(ahora):
+    """{día: {equipo: {jugador: puesto}}} de las alineaciones oficiales de la temporada (con menos, los que vuelven de lesión salían peor: 64 en vez de 67);
+    cada día se baja una sola vez."""
+    C, hoy = leer(PUESTOS_NBA), ahora.astimezone(ET).date()
+    arranca = date(hoy.year if hoy.month >= 10 else hoy.year - 1, 10, 20)
+    ds = [hoy - timedelta(days=i) for i in range(1, (hoy - arranca).days + 1)]
+    faltan = [d for d in ds if d.isoformat() not in C]
+    with ThreadPoolExecutor(6) as ex:
+        for d, x in zip(faltan, ex.map(nba_dia, faltan)):
+            if x is not None and (all(v["est"] == "oficial" for v in x.values()) or (hoy - d).days > 2):
+                C[d.isoformat()] = {e: {n_(n): p for p, n, _ in v["f"]} for e, v in x.items() if v["est"] == "oficial" and {p for p, _, _ in v["f"]} == set(P5)}
+    C = {d: C[d] for d in sorted(C) if d >= arranca.isoformat()}
+    if faltan:
+        with open(PUESTOS_NBA, "w", encoding="utf-8") as h:
+            json.dump(C, h, ensure_ascii=False, separators=(",", ":"))
+    return C
+
+
+def repartir(f, C):
+    """Los mismos cinco, cada uno en el puesto que viene jugando."""
+    if {x[0] for x in f} != set(P5) or len(f) != 5:
+        return f
+    c = []
+    for p, n, *_ in f:
+        v, k = [q[n_(n)] for d in sorted(C, reverse=True) for q in C[d].values() if n_(n) in q][:20], dict.fromkeys(P5, 0.0)
+        for i, y in enumerate(v):
+            k[y] += .5 ** (i / 3)
+        k[p] += .5
+        t = sum(k.values())
+        # un puesto de al lado le queda más cerca que uno lejano
+        c.append([math.log((k[y] + .15 * sum(z * (0, .5, .15, .03, .03)[abs(P5.index(w) - i)] for w, z in k.items()) + .01) / (t + .05)) for i, y in enumerate(P5)])
+    o = max(permutations(range(5)), key=lambda o: sum(c[i][k] for i, k in enumerate(o)))
+    return sorted(([P5[k], *x[1:]] for k, x in zip(o, f)), key=lambda x: P5.index(x[0]))
 
 
 # ---------------------------------------------------------------- fútbol: once publicado en ESPN
@@ -308,6 +354,7 @@ def correr(ahora=None):
                 r, t = k.split("|")
                 faltan[k] = (f"https://statsapi.mlb.com/api/v1/teams/{t}/roster?rosterType=fullSeason&season={ahora.year if ahora.month > 8 else ahora.year - 1}"
                              if r.upper() in BEIS else f"{ESPN}/{r}/teams/{t}/roster")
+    PN = puestos_nba(ahora) if any(g["deporte"] == "NBA" for g in J) else {}
     dias_nba = sorted({ini(g["inicio"]).astimezone(ET).date() for g in J if g["deporte"] == "NBA"})
     dias_nhl = sorted({ini(g["inicio"]).astimezone(ET).date() for g in J if g["deporte"] == "NHL"})
     with ThreadPoolExecutor(12) as ex:
@@ -316,7 +363,7 @@ def correr(ahora=None):
         on = dict(zip(once, ex.map(lambda u: futbol_once(bajar(u)), once.values())))
         nb = {}
         for d, x in zip(dias_nba, ex.map(nba_dia, dias_nba)):
-            nb[d] = x
+            nb[d] = x or {}
         po = {}
         for x in ex.map(lambda d: bajar(f"{ESPN}/hockey/nhl/scoreboard?dates={d:%Y%m%d}"), dias_nhl):
             for e in (x or {}).get("events") or []:
@@ -351,6 +398,8 @@ def correr(ahora=None):
             if dep == "NBA":
                 q = nb.get(ini(g["inicio"]).astimezone(ET).date(), {}).get(g["cod"][i])
                 s = {**q, "fuente": "NBA", "f": [[p, n, marca(n, r)] for p, n, _ in q["f"]]} if q else D and lado_nba_formacion(D, r)
+                if s and s["est"] == "esperada":
+                    s["f"] = repartir(s["f"], PN)
             elif dep == "NFL":
                 s = D and lado_nfl(D, r)
             elif dep == "NHL":

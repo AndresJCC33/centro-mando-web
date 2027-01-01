@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramientas"))
 import alineaciones as A  # noqa: E402
+import jugadores_datos as D  # noqa: E402
 import jugadores_modelo as M  # noqa: E402
 import reloj_juego as J  # noqa: E402
 
@@ -26,6 +27,25 @@ def once(cambios=None, rojas=()):
     r = {p: f"j{i}" for i, p in enumerate(PUESTOS)}
     r.update(cambios or {})
     return [(n, f"Jugador {n}", p, True, {"rojas": 1 if n in rojas else 0}) for p, n in r.items()]
+
+
+class Puestos(unittest.TestCase):
+    """1-ene (Andrés): «revisemos si estas posiciones de los jugadores son las reales»."""
+    def test_nba_esperada_en_el_puesto_que_juegan(self):
+        C = {f"2026-12-{d}": {"BOS": {A.n_("Derrick White"): "PG", A.n_("Jordan Walsh"): "SG", A.n_("Paul George"): "SF", A.n_("Jayson Tatum"): "PF", A.n_("Neemias Queta"): "C"}} for d in range(20, 30)}
+        f = [["PG", "Derrick White", ""], ["SG", "Jordan Walsh", ""], ["SF", "Jayson Tatum", "duda"], ["PF", "Paul George", ""], ["C", "Neemias Queta", ""]]
+        self.assertEqual([x[:2] for x in A.repartir(f, C)][2:4], [["SF", "Paul George"], ["PF", "Jayson Tatum"]])
+        self.assertEqual(A.repartir(f, C)[3][2], "duda")                 # la marca va con el jugador
+        self.assertEqual(A.repartir(f, {}), f)                            # sin historial, lo que dice la fuente
+        self.assertEqual(A.repartir(f[:4], C), f[:4])
+
+    def test_beisbol_el_puesto_con_que_empezo(self):
+        p = lambda i, *pos: {"person": {"id": i, "fullName": f"J{i}"}, "battingOrder": f"{i}00", "position": {"abbreviation": pos[-1]}, "allPositions": [{"abbreviation": x} for x in pos], "stats": {"batting": {"plateAppearances": 4}}}  # noqa: E731
+        b = {"teams": {q: {"team": {"id": k}, "batters": [1, 2], "players": {"ID1": p(1, "3B"), "ID2": p(2, "CF", "3B")}} for q, k in (("home", 1), ("away", 2))}}
+        e = D._leer_lvbp(b)
+        self.assertEqual([x[2] for x in e["1"]["pl"]], ["3B", "CF"])
+        vieja = {"eq": {"1": {"pl": [["1", "J1", "3B", True, {}], ["2", "J2", "3B", True, {}]]}}}
+        self.assertEqual((D.repetidos(vieja), D.repetidos({**vieja, "p0": 1}), D.repetidos({"eq": e})), (True, False, False))
 
 
 class Alineaciones(unittest.TestCase):
