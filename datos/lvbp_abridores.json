@@ -2314,5 +2314,89 @@
    4
   ],
   "estado_final": "Final"
+ },
+ "876315": {
+  "fecha": "2026-12-30",
+  "liga": "LIDOM",
+  "local": "Águilas Cibaeñas",
+  "visita": "Leones del Escogido",
+  "inicio": "2026-12-30T23:30:00Z",
+  "final": [
+   3,
+   4
+  ],
+  "estado_final": "Final"
+ },
+ "876316": {
+  "fecha": "2026-12-30",
+  "liga": "LIDOM",
+  "local": "Tigres del Licey",
+  "visita": "Estrellas Orientales",
+  "inicio": "2026-12-30T23:30:00Z",
+  "final": [
+   6,
+   5
+  ],
+  "estado_final": "Final"
+ },
+ "850246": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Charros de Jalisco",
+  "visita": "Águilas de Mexicali",
+  "inicio": "2026-12-31T01:30:00Z",
+  "final": [
+   4,
+   6
+  ],
+  "estado_final": "Final"
+ },
+ "850233": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Tomateros de Culiacán",
+  "visita": "Mayos de Navojoa",
+  "inicio": "2026-12-31T02:05:00Z",
+  "final": [
+   8,
+   1
+  ],
+  "estado_final": "Final"
+ },
+ "850219": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Yaquis de Obregón",
+  "visita": "Venados de Mazatlán",
+  "inicio": "2026-12-31T02:10:00Z",
+  "final": [
+   1,
+   2
+  ],
+  "estado_final": "Final"
+ },
+ "850235": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Naranjeros de Hermosillo",
+  "visita": "Jaguares de Nayarit",
+  "inicio": "2026-12-31T02:30:00Z",
+  "final": [
+   9,
+   10
+  ],
+  "estado_final": "Final"
+ },
+ "850237": {
+  "fecha": "2026-12-30",
+  "liga": "LMP",
+  "local": "Algodoneros de Guasave",
+  "visita": "Cañeros de Los Mochis",
+  "inicio": "2026-12-31T02:30:00Z",
+  "final": [
+   1,
+   4
+  ],
+  "estado_final": "Final"
  }
 }
