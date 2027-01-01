@@ -13,6 +13,7 @@ estaba de acuerdo un poco más, sin que se pueda asegurar. O sea: la probabilida
 En altas, bajas y hándicap el motor NO suma puntos: en esos mismos juegos acertó cerca de la mitad aunque decía 60 % (NBA altas y bajas 48 % de 182,
 NCAAB 51 % de 903). Solo se usa para no ir en contra de él; entre ellas se elige la que TriunfoBet paga mejor.
 
+En «Todos», un ticket nuevo no lleva juegos de otro que ya empezó ese día (Andrés, 17:31: se veía el mismo juego en cuatro tickets).
 El ticket no cambia en cada corrida: se cambia solo si un juego deja de cumplir o si aparece otro bastante mejor con tiempo de sobra.
 """
 import itertools
@@ -191,7 +192,7 @@ def calcular(juegos, previo, ahora, res=None):
             for o in xs:
                 por_id.setdefault(o["juego"], []).append(o)
             antes = {k["tipo"]: k for k in ((previo.get("dias") or {}).get(dia) or {}).get(grupo) or []}
-            lista, usados = [], set()
+            lista, usados = [], {x["juego"] for k in empezados if k["dia"] == dia for x in k["juegos"]} if grupo == "Todos" else set()
             for tipo in TIPOS:
                 v = antes.get(tipo)
                 arranco = v and min(_ini(x["inicio"]) for x in v["juegos"]) <= ahora
@@ -199,6 +200,7 @@ def calcular(juegos, previo, ahora, res=None):
                     if grupo == "Todos" and (dia, tipo, v["desde"]) not in ya:
                         empezados.append(dict(v, dia=dia))
                         ya.add((dia, tipo, v["desde"]))
+                        usados |= {x["juego"] for x in v["juegos"]}
                     v = None
                 if v and not hay_cuotas:   # TriunfoBet no respondió: se deja el que estaba, con su hora
                     lista.append(v)

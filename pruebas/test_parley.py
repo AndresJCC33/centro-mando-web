@@ -68,6 +68,14 @@ class Parley(unittest.TestCase):
         self.assertEqual([[x.get("r") for x in k["juegos"]] for k in o["empezados"]], [["G", "P"]])
         self.assertEqual(P.calcular([], o, t + timedelta(days=2))["empezados"], [])                # no es historial
 
+    def test_no_repite_juegos_de_uno_que_empezo(self):
+        """1-ene, 17:31: el mismo juego salía en cuatro tickets. En «Todos», uno nuevo no lleva juegos de otro que ya empezó."""
+        xs = [juego("A", 1.28, .76, .80, 1), juego("B", 1.22, .80, .81, 6), juego("C", 1.245, .77, .78, 7), juego("D", 1.27, .76, .78, 8)]
+        a = P.calcular(xs[:2], {}, T0); self.assertEqual([x["juego"] for x in uno(a)["probable"]["juegos"]], ["NBA|A", "NBA|B"])
+        t1 = T0 + timedelta(hours=2); xs = [dict(g, tb=dict(g["tb"], act=t1.isoformat())) for g in xs]; b = P.calcular(xs, a, t1)
+        self.assertEqual(len(b["empezados"]), 1); self.assertEqual({x["juego"] for x in uno(b)["probable"]["juegos"]}, {"NBA|C", "NBA|D"})
+        c = P.calcular(xs, b, t1 + timedelta(minutes=10)); self.assertEqual({x["juego"] for x in uno(c)["probable"]["juegos"]}, {"NBA|C", "NBA|D"})
+
     def test_futbol(self):
         g = {"tres": True, "fuentes": [{"n": "Motor (Poisson)", "p": [.5, .3, .2]}]}
         self.assertAlmostEqual(P._p_motor(g, "dnb", "l"), .5 / .7); self.assertAlmostEqual(P._p_motor(g, "dc", "le"), .8)

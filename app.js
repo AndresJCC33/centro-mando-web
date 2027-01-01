@@ -5210,29 +5210,34 @@
     return out.length ? out : null;
   };
   // 1-ene (Andrés): parley recomendado con las cuotas de TriunfoBet (parley.py). No es pick: no avisa ni cuenta en el historial
-  const TIPO_PAR = { probable: 'El más probable', paga: 'El que más paga', mixto: 'Con altas, bajas o hándicap' };
+  // 1-ene, 17:31 (Andrés: «ordenemos eso»): una sola lista, de mayor a menor por probabilidad o por paga, también los juegos de cada ticket
+  let parOrd = 'prob'; try { if (localStorage.getItem('parley-orden') === 'paga') parOrd = 'paga'; } catch (e) { /* queda en probabilidad */ }
+  const porOrden = (a, b) => (parOrd === 'paga' ? b.cuota - a.cuota || b.p - a.p : b.p - a.p || b.cuota - a.cuota);
+  const estParley = (ms) => (ms.includes('P') ? 'Perdido' : ms.every((m) => m === 'G' || m === 'N') ? 'Ganado' : 'En juego');
+  const marcaParley = (x) => {   // en un ticket que ya empezó, cómo va cada juego
+    if (x.r) return x.r;
+    const v = VIVO[x.juego]; if (!v || v.estado === 'pre') return '';
+    const va = vaApuesta(x.meta, v), q = x.meta; if (va == null) return '';
+    if (v.fin) return va > 0 ? 'G' : va < 0 ? 'P' : 'N';
+    if (q.m === 'tot') return (v.l + v.v > q.linea) ? (q.lado === 'o' ? 'G' : 'P') : 'van';   // las altas y bajas solo se deciden antes si ya se pasó la línea
+    if (q.m === 'ambos') return v.l > 0 && v.v > 0 ? (q.lado === 'si' ? 'G' : 'P') : q.lado === 'si' ? 'gol' : 'va';
+    return va > 0 ? 'va' : va < 0 ? 'no' : 'em';
+  };
   const ticketParley = (k, emp) => {
-    const t = el('article', 'par-tk'), cab = el('div', 'par-cab'), marca = (x) => {   // en un ticket que ya empezó, cómo va cada juego
-      if (x.r) return x.r;
-      const v = VIVO[x.juego]; if (!v || v.estado === 'pre') return '';
-      const va = vaApuesta(x.meta, v), q = x.meta; if (va == null) return '';
-      if (v.fin) return va > 0 ? 'G' : va < 0 ? 'P' : 'N';
-      if (q.m === 'tot') return (v.l + v.v > q.linea) ? (q.lado === 'o' ? 'G' : 'P') : 'van';   // las altas y bajas solo se deciden antes si ya se pasó la línea
-      if (q.m === 'ambos') return v.l > 0 && v.v > 0 ? (q.lado === 'si' ? 'G' : 'P') : q.lado === 'si' ? 'gol' : 'va';
-      return va > 0 ? 'va' : va < 0 ? 'no' : 'em';
-    };
-    const ms = emp ? k.juegos.map(marca) : [], est = !emp ? '' : ms.includes('P') ? 'Perdido' : ms.every((m) => m === 'G' || m === 'N') ? 'Ganado' : 'En juego';
-    const iz = el('span', 'par-t', TIPO_PAR[k.tipo]), de = el('span', 'rd-c'); if (est) iz.append(el('small', est === 'Ganado' ? 'pos' : est === 'Perdido' ? 'neg' : '', est));
-    de.append(el('b', '', amTB(k.cuota)), el('small', '', k.cuota.toFixed(2))); cab.append(iz, de); t.append(cab); if (k.cambio) t.append(el('p', 'par-cam', `Cambió. ${k.cambio}.`));
-    k.juegos.forEach((x, i) => {
+    const t = el('article', `par-tk por-${parOrd}${emp ? ' emp' : ''}`), cab = el('div', 'par-cab'), jg = [...k.juegos].sort(porOrden), ms = emp ? jg.map(marcaParley) : [], est = emp ? estParley(ms) : '';
+    const iz = el('span', 'par-p'), de = el('span', 'rd-c'); iz.append(el('b', '', pct0(k.p)), el('small', '', emp ? 'al empezar' : 'de salir'));
+    de.append(el('b', '', amTB(k.cuota)), el('small', '', k.cuota.toFixed(2))); cab.append(iz); if (est) cab.append(el('span', 'par-e' + (est === 'Ganado' ? ' pos' : est === 'Perdido' ? ' neg' : ''), est));
+    cab.append(de); t.append(cab); if (k.cambio && !emp) t.append(el('p', 'par-cam', `Cambió. ${k.cambio}.`));
+    jg.forEach((x, i) => {
       const b = el('button', 'rd-f'), z = el('span', 'rd-i'), a = el('b', 'rd-t'), j = el('span', 'rd-j'), m = ms[i], v = VIVO[x.juego]; b.type = 'button';
-      a.append(conSello(x, selDK(x.apuesta), x.meta.lado)); j.append(`${nomCorto(x, x.local)} `, casita(), ` – ${nomCorto(x, x.visita)}, ${v && v.estado !== 'pre' && m ? `${v.l}-${v.v}${v.fin ? '' : ` ${v.corto}`}` : x.marcador || horaAli(x.inicio)}`);
-      z.append(a, j, el('span', 'rd-s', `Mercado ${pct0(x.p)}, motor ${pct0(x.mot)}`));
+      a.append(conSello(x, selDK(x.apuesta), x.meta.m === 'ambos' ? 'lv' : x.meta.lado)); j.append(`${nomCorto(x, x.local)} `, casita(), ` – ${nomCorto(x, x.visita)}, ${v && v.estado !== 'pre' && m ? `${v.l}-${v.v}${v.fin ? '' : ` ${v.corto}`}` : x.marcador || horaAli(x.inicio)}`);
+      z.append(a, j); if (!emp) z.append(el('span', 'rd-s', `Mercado ${pct0(x.p)}, motor ${pct0(x.mot)}`));
       const d = el('span', 'rd-c'); d.append(el('b', '', amTB(x.cuota)), el('small', '', x.cuota.toFixed(2)));
       if (m) d.append(el('em', { G: 'pos', P: 'neg', va: 'pos', no: 'neg' }[m] || '', { G: 'ganó', P: 'perdió', N: 'se anula', va: 'va bien', no: 'va abajo', em: 'empatado', van: `van ${v ? v.l + v.v : ''}`, gol: !v || (!v.l && !v.v) ? 'faltan los dos' : `falta ${nomCorto(x, v.l ? x.visita : x.local)}` }[m]));
       b.append(z, d); b.addEventListener('click', () => abrirJuego(x.juego)); t.append(b);
     });
-    const pie = el('dl', 'par-pie'); for (const [n, v] of [['Probabilidad', pct0(k.p)], ['Con 10 cobras', nf(2).format(10 * k.cuota)], ['Cuota justa', (1 / k.p).toFixed(2)]]) { const c = el('div'); c.append(el('dt', '', n), el('dd', '', v)); pie.append(c); }
+    if (emp) return t;
+    const pie = el('dl', 'par-pie'); for (const [n, v] of [['Con 10 cobras', nf(2).format(10 * k.cuota)], ['Cuota justa', (1 / k.p).toFixed(2)]]) { const c = el('div'); c.append(el('dt', '', n), el('dd', '', v)); pie.append(c); }
     t.append(pie); return t;
   };
   const pintarParley = (c) => {
@@ -5241,9 +5246,17 @@
     const ks = ((PAR.dias[dia] || {})[dep] || []).filter((k) => !arranco(k)), nuevos = dep === 'Todos' ? ((PAR.dias[hoy()] || {}).Todos || []).filter(arranco) : [];
     const emp = dep !== 'Todos' || fDia === 'manana' ? [] : [...(PAR.empezados || []).filter((k) => k.dia === hoy() || k.juegos.some((x) => !x.r && VIVO[x.juego] && !VIVO[x.juego].fin)), ...nuevos];
     if (!ks.length && !emp.length) return;
-    const s = el('section', 'rd-sec'), h = el('h2', '', 'Parley'); h.append(logoTB()); s.append(h);
-    s.append(el('p', 'rd-nota', `${ks.length ? `Cuotas de TriunfoBet${dia === hoy() ? '' : ` para ${dia === mananaDia() ? 'mañana' : `el ${etqDia(dia).toLowerCase()}`}`}, a las ${horaAli(ks[0].act)}. ` : ''}No cuenta en el historial. Cada juego suma el margen de la casa: ve con poco.`));
-    const r = el('div', 'par-l'); for (const k of ks) r.append(ticketParley(k)); for (const k of emp) r.append(ticketParley(k, true)); s.append(r); c.append(s);
+    const s = el('section', 'rd-sec'), h = el('h2', 'par-h', 'Parley'), sel = el('div', 'f-dia par-ord'); h.append(logoTB()); sel.setAttribute('role', 'group'); sel.setAttribute('aria-label', 'Ordenar por');
+    for (const [k, n] of [['prob', 'Probabilidad'], ['paga', 'Paga']]) {
+      const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-pressed', String(parOrd === k));
+      b.addEventListener('click', () => { parOrd = k; try { localStorage.setItem('parley-orden', k); } catch (e) { /* solo esta vez */ } pintarRadar(); }); sel.append(b);
+    }
+    h.append(sel); s.append(h);
+    s.append(el('p', 'rd-nota', `${!ks.length ? (dep === 'Todos' && fDia !== 'manana' ? 'Para hoy no queda otro que cumpla. ' : '') : `Cuotas de TriunfoBet${dia === hoy() ? '' : ` para ${dia === mananaDia() ? 'mañana' : `el ${etqDia(dia).toLowerCase()}`}`}, a las ${horaAli(ks[0].act)}. `}No cuenta en el historial.`));
+    const grupo = (xs, e) => { const r = el('div', 'par-l'); for (const k of xs) r.append(ticketParley(k, e)); s.append(r); }, peso = (k) => ({ 'En juego': 0, Ganado: 1, Perdido: 2 }[estParley(k.juegos.map(marcaParley))]);
+    if (ks.length) grupo([...ks].sort(porOrden), false);
+    if (emp.length) { s.append(el('h3', 'par-sub', 'Ya empezaron')); grupo([...emp].sort((a, b) => peso(a) - peso(b) || porOrden(a, b)), true); }   // los decididos, al final
+    c.append(s);
   };
   const pintarRadar = () => {
     const c = $('#rd-cuerpo'); if (!c || !JA) return;
