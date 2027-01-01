@@ -116,5 +116,15 @@ class Estudio(unittest.TestCase):
             self.assertIn("estudio_ligas.correr(ahora, eventos=tb_todos)", f.read())
 
 
+class Utah(unittest.TestCase):
+    def test_nombre_de_ahora(self):
+        """1-ene-2027: la NHL llega con su «forma» hecha (motores_eeuu) y ahí seguía el nombre viejo."""
+        import analisis_juego as A
+        g = {"id": "x", "deporte": "NHL", "inicio": "2027-01-02T23:00-04:00", "local": "Utah Mammoth", "visita": "B", "forma": {"l": [{"rival": "Utah Hockey Club"}], "h2h": [{"local": "Utah Hockey Club"}]}}
+        with unittest.mock.patch.object(A, "_fd_viejo", side_effect=OSError("sin red")):
+            A.poner_forma([g], "2027-01-01")
+        self.assertEqual((g["forma"]["l"][0]["rival"], g["forma"]["h2h"][0]["local"]), ("Utah Mammoth", "Utah Mammoth"))
+
+
 if __name__ == "__main__":
     unittest.main()

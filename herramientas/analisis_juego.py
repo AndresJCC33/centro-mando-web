@@ -2116,6 +2116,10 @@ def _fd_viejo(cods, hoy):
     return out
 
 
+def utah(x):
+    return json.loads(json.dumps(x, ensure_ascii=False).replace("Utah Hockey Club", "Utah Mammoth"))
+
+
 def poner_forma(juegos, hoy):
     """Últimos 5 juegos de cada equipo y últimos 5 enfrentamientos directos, con lo que hay de cada deporte (antes del
     partido). NCAAB, NHL y NCAAF ya vienen de motores_eeuu (esta temporada y la anterior)."""
@@ -2155,8 +2159,8 @@ def poner_forma(juegos, hoy):
             nm = {"NBA": lambda k: NBA_NOMBRES.get(k, k), **{d: _corto for d in beisbol.DEPS}, "NFL": lambda k: nom_nfl.get(k, k)}.get(dep, str)
             if a and b:
                 g["forma"] = rachas.forma(FUENTE_FORMA[dep], a, b, dia, nom=nm)
-                if dep == "NHL" and g["forma"]:   # 1-ene-2027: la fuente aún le dice Utah Hockey Club a los Mammoth (salía «Club»)
-                    g["forma"] = json.loads(json.dumps(g["forma"]).replace("Utah Hockey Club", "Utah Mammoth"))
+        if dep == "NHL" and g.get("forma"):   # 1-ene-2027: la fuente aún le dice Utah Hockey Club a los Mammoth (salía «Club»)
+            g["forma"] = utah(g["forma"])     # también en la que ya venía de antes, no solo en la nueva
         if g.get("forma"):
             g["forma_nota"] = nota.get(dep, "")
             n += 1
