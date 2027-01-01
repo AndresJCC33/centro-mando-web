@@ -2392,5 +2392,41 @@ null
 -2.472,
 "Eibar",
 "España"
+],
+"San Pedro de Macorís|República Dominicana": [
+18.454,
+-69.309,
+"San Pedro de Macorís",
+"República Dominicana"
+],
+"Santo Domingo|República Dominicana": [
+18.472,
+-69.892,
+"Santo Domingo",
+"República Dominicana"
+],
+"Hermosillo|México": [
+29.089,
+-110.967,
+"Hermosillo",
+"México"
+],
+"Los Mochis|México": [
+25.791,
+-108.998,
+"Los Mochis",
+"México"
+],
+"Guasave|México": [
+25.568,
+-108.469,
+"Guasave",
+"México"
+],
+"Culiacán|México": [
+24.802,
+-107.394,
+"Culiacán",
+"México"
 ]
 }
