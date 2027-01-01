@@ -593,6 +593,7 @@
   let TAB = null;   // posiciones, próximos juegos y récords (tabla.json)
   // 24-dic (Andrés): «Ayer» en Análisis. Cada juego como estaba antes de empezar (datos/dias/AAAA-MM-DD.json, dias.py)
   const FOTOS = {};   // día -> {juegos: {id: foto}} | 'cargando' | 'error'
+  let TBX = null;   // 1-ene: TriunfoBet en 1.er periodo y 1.ª mitad (tb_extra.json)
   let PAR = null;   // 1-ene: parley recomendado (parley.json)
   let DIN = null;   // 24-dic: recomendado según el dinero y la línea, con su registro (dinero.json)
   let DKS = null;   // DraftKings: % del dinero y % de los boletos por juego (dk_splits.json)
@@ -1697,8 +1698,10 @@
       ['tt', 'Total por equipo'], ['h1tot', 'Total 1.ª mitad'], ['h1hcp', 'Hándicap 1.ª mitad'], ['p1tot', 'Total 1.er periodo'], ['p1ml', 'Ganador 1.er periodo']]
       .filter(([k]) => (m[k] || []).length);
     if (!grupos.length) return null;
-    const sec = el('section', 'an-forma an-otros');
-    sec.append(el('h4', '', 'Otros mercados'));
+    const sec = el('section', 'an-forma an-otros'), ya = yaEmpezoG(g), X = (!ya && TBX && TBX.juegos ? TBX.juegos[g.id] : null) || null;
+    sec.append(el('h4', '', ya ? 'Otros mercados, antes del juego' : 'Otros mercados'));
+    const deTB = (f) => { const l = f.eq === g.local ? 'l' : 'v', n = (x) => String(+x); return X && X.m[['p1tot', 'h1tot'].includes(f.k) ? `${f.k}|${f.lado}|${n(f.linea)}` : f.k === 'h1hcp' ? `${f.k}|${l}|${n(f.punto)}` : `${f.k}|${l}|`]; };
+    const fresco = X && m.t && Math.abs(new Date(X.t) - new Date(m.t)) <= 60 * 60e3;   // el valor en TriunfoBet, solo si los dos precios son de la misma hora
     const am = (d) => (d == null ? '—' : d >= 2 ? `+${Math.round((d - 1) * 100)}` : `-${Math.round(100 / (d - 1))}`);
     for (const [k, nom] of grupos) {
       const t = el('table', 'pj-tabla an-estad-t');
@@ -1707,19 +1710,20 @@
       const thead = el('thead'); thead.append(th); t.append(thead);
       const tb = el('tbody');
       for (const f of m[k]) {
-        const tr = el('tr', f.ev != null && f.ev >= 0.03 ? 'an-valor-si' : '');
+        const tr = el('tr', !ya && f.ev != null && f.ev >= 0.03 ? 'an-valor-si' : '');
         const tdM = el('td', 'n', f.mejor ? am(f.mejor) : '—');
         if (f.mejor) tdM.append(el('small', 'an-casa', String(f.casa || '').replace(/\.ag$/, '')));
         const sel = String(f.sel).replace(/ \((1\.er periodo|1\.ª mitad)\)$/, ''), tdS = el('td', '');
         const deEq = sel.startsWith(g.local) ? 'l' : sel.startsWith(g.visita) ? 'v' : null; tdS.append(deEq ? conSello(g, sel, deEq) : sel);
+        { const c = deTB(f); if (c) { const e = f.p * c - 1; tdS.append(el('small', 'an-tbx' + (fresco && e >= 0.03 ? ' pos' : ''), `TriunfoBet ${am(c)}${fresco ? ` · ${F.pcts(e)}` : ''}`)); } }
         tr.append(tdS, el('td', 'n', pct0(f.p)), el('td', 'n', am(f.justa)), tdM,
-          el('td', 'n ' + (f.ev == null ? '' : f.ev >= 0.03 ? 'pos' : f.ev < 0 ? 'neg' : ''), f.ev == null ? '—' : F.pcts(f.ev)));
+          el('td', 'n ' + (ya || f.ev == null ? '' : f.ev >= 0.03 ? 'pos' : f.ev < 0 ? 'neg' : ''), f.ev == null ? '—' : F.pcts(f.ev)));
         tb.append(tr);
       }
       t.append(tb);
       sec.append(t);
     }
-    if (m.t) sec.append(el('p', 'nota', `Precios de las ${h12(m.t.slice(11, 16))}`));
+    if (m.t) sec.append(el('p', 'nota', `Precios de las ${h12(m.t.slice(11, 16))}${X ? `; TriunfoBet, de las ${h12(X.t.slice(11, 16))}` : ''}. ${ya ? 'El juego ya empezó.' : 'En prueba: se miden, todavía no son pick.'}`));
     return sec;
   };
   // TriunfoBet (18-dic): la cuota de cada mercado en la casa donde apuesta el usuario y su valor contra el precio justo
@@ -2184,7 +2188,7 @@
     const sec = el('section', 'an-bloque an-tb');
     const h4 = el('h4', 'h-tb', 'En TriunfoBet'); h4.prepend(logoTB()); sec.append(h4);
     if (!g.tb) {
-      sec.append(el('p', 'nota', g.en_juego ? 'Ya empezó: sin cuotas en vivo.' : 'No está en TriunfoBet.'));
+      sec.append(el('p', 'nota', yaEmpezoG(g) ? 'Ya empezó: sin cuotas en vivo.' : 'No está en TriunfoBet.'));
       return sec;
     }
     const t = el('table', 'pj-tabla an-estad-t');
@@ -2332,7 +2336,7 @@
       de.append(el('small', '', x.casa), el('b', '', cuotaTxt(x.cuota)));
       c.append(iz, de); a.append(c);
     }
-    if (m && (g.apostar || g.razon) && !pas.some((x) => x.apuesta === m.apuesta)) {   // sin pick ni razón, ya lo dice su ficha en Resumen
+    if (m && !yaEmpezoG(g) && (g.apostar || g.razon) && !pas.some((x) => x.apuesta === m.apuesta)) {   // sin pick ni razón, ya lo dice su ficha en Resumen
       a.append(el('p', 'an-veredicto ' + (g.apostar ? 'si' : 'no'), g.apostar
         ? `Apuesta con valor: ${selDK(m.apuesta)} en ${m.casa} a ${m.cuota.toFixed(2)} (valor ${F.pcts(m.ev)})`
         : `Mejor valor: ${selDK(m.apuesta)} en ${m.casa} a ${m.cuota.toFixed(2)} (${F.pcts(m.ev)}) · ${g.razon}`));
@@ -2425,11 +2429,11 @@
     }
     for (const f of filaFinal) q.append(f);
     if (g.tres) q.append(leyendaColor([[C_LOC, g.local], [C_EMP, 'Empate'], [C_VIS, g.visita]]));
-    const mv = movimientoTxt(g.local, g.visita);
+    const mv = movimientoTxt(g.local, g.visita, g);
     if (mv) q.append(el('p', 'an-mov ' + mv.c, 'Pinnacle: ' + mv.t));
     // 2. valor esperado
     const ve = el('section', 'an-bloque');
-    if (g.sin_pinnacle) ve.hidden = true;   // sin Pinnacle no hay valor que mostrar
+    if (g.sin_pinnacle || yaEmpezoG(g)) ve.hidden = true;   // sin Pinnacle, o con el juego empezado, no hay valor que mostrar
     ve.append(el('h4', '', 'Valor en todas las casas'));
     const lim = Math.max(0.08, ...g.valor.map((x) => Math.abs(x.ev)));
     for (const x of g.valor) {
@@ -2468,9 +2472,9 @@
       const o = g.extras.o25 >= 0.5; ficha(pct0(o ? g.extras.o25 : 1 - g.extras.o25), `${o ? 'Más' : 'Menos'} de 2.5 goles`, o ? C_MAS : C_MENOS);
       const am2 = g.extras.ambos >= 0.5; ficha(pct0(am2 ? g.extras.ambos : 1 - g.extras.ambos), am2 ? 'Ambos anotan' : 'No anotan ambos', am2 ? C_MAS : C_MENOS);
     }
-    if (m) ficha(F.pcts(m.ev), `Mejor valor: ${selDK(m.apuesta)} a ${m.cuota.toFixed(2)} en ${m.casa}`, null, m.ev >= 0.03 ? 'si' : m.ev > 0 ? 'casi' : 'no');
+    if (m && !yaEmpezoG(g)) ficha(F.pcts(m.ev), `Mejor valor: ${selDK(m.apuesta)} a ${m.cuota.toFixed(2)} en ${m.casa}`, null, m.ev >= 0.03 ? 'si' : m.ev > 0 ? 'casi' : 'no');
     resumen.append(fichas);
-    const yaEsta = /^(Gana |Lo más probable es|Hándicap |Total |Mejor valor esperado|Apuesta con valor|Goles esperados|Marcador más probable)/;
+    const yaEsta = /^(Gana |Lo más probable es|Hándicap |Total |Mejor valor esperado|Apuesta con valor|Goles esperados|Marcador más probable|.*\(sin señal\))/;
     const deBaja = (l) => (String(l).match(/^Baja importante en [^:]+:/) || [])[0];
     const otras = (g.pocas || []).filter((l, i, xs) => !yaEsta.test(l) && !(deBaja(l) && xs.slice(i + 1).some((q) => deBaja(q) === deBaja(l))));   // de cada equipo, la última
     if (otras.length) { const ul = el('ul', 'an-pocas'); for (const l of otras) ul.append(el('li', /^Baja/.test(l) ? 'baja' : '', l)); resumen.append(ul); }
@@ -2643,10 +2647,13 @@
     }
     return null;
   };
-  const movimientoTxt = (local, visita) => {
+  const movimientoTxt = (local, visita, g) => {
     const p = movimientoDe(local, visita);
     if (!p) return null;
-    const ls = p.lados.filter((l) => l.mov != null);
+    // 1-ene: la tarjeta puede tener un precio de Pinnacle más nuevo que precios.json (decía «subió a 77 %» con 74 % al lado)
+    const M = g && ((g.fuentes || []).find((f) => /^Mercado/.test(f.n)) || {}).p;
+    const aho = (l) => (!M ? l.p : l.clave === g.local ? M[0] : l.clave === g.visita ? (g.tres ? M[2] : 1 - M[0]) : g.tres ? M[1] : l.p);
+    const ls = p.lados.filter((l) => l.mov != null).map((l) => (l.p_apertura != null && aho(l) != null ? { ...l, p: aho(l), mov: aho(l) - l.p_apertura } : l));
     if (!ls.length) return null;
     const desde = new Date(p.desde).toLocaleString('es-VE', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Caracas' }).replace(AMPM, '\u00a0$1m');
     const top = [...ls].sort((a, b) => b.mov - a.mov)[0];
@@ -6566,11 +6573,12 @@ const llega = (d) => { if (D_.d && D_.d.can && !d.can) d.can = D_.d.can; D_.d = 
   Promise.all([leer('datos/vitrina.json'), leer('datos/posiciones.json').catch(() => ({ ligas: [] })), leer('datos/futbol_dia.json').catch(() => null), leer('datos/precios.json').catch(() => null), leer('datos/analisis.json').catch(() => null), leer('datos/motores_eeuu.json').catch(() => null), leer('datos/juegos_analisis.json').catch(() => null), leer('datos/mercado.json').catch(() => null),
     leer('datos/jugadores.json').catch(() => null), leer('datos/analisis_historial.json').catch(() => null), leer('datos/props_resumen.json').catch(() => null), leer('datos/clima.json').catch(() => null), leer('datos/pick_dale.json').catch(() => null), leer('datos/logos.json').catch(() => null),
     leer('datos/mercados_extra_hist.json').catch(() => null), leer('datos/lvbp_abridores.json').catch(() => null),
-    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null), leer('datos/dinero.json').catch(() => null), leer('datos/alineaciones.json').catch(() => null), leer('datos/vivo_enlaces.json').catch(() => null), leer('datos/parley.json').catch(() => null)])
-    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab, din, ali, ve, par]) => {
+    leer('datos/dk_splits.json').catch(() => null), leer('datos/descanso.json').catch(() => null), leer('datos/espn_extra.json').catch(() => null), leer('datos/colores.json').catch(() => null), leer('datos/tabla.json').catch(() => null), leer('datos/dinero.json').catch(() => null), leer('datos/alineaciones.json').catch(() => null), leer('datos/vivo_enlaces.json').catch(() => null), leer('datos/parley.json').catch(() => null), leer('datos/tb_extra.json').catch(() => null)])
+    .then(([doc, pos, fut, pre, an, me, ja, mk, jg, ah, prs, cl, pd, lg, mxh, la, dks, dsc, exx, cols, tab, din, ali, ve, par, tbx]) => {
       VE = ve;   // antes de pintar: si no, el juego abierto de primero salía sin «En vivo»
       ALI = ali;
       PAR = par;
+      TBX = tbx;
       TAB = tab;
       DIN = din;
       MXH = mxh;

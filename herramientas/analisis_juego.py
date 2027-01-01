@@ -2155,6 +2155,8 @@ def poner_forma(juegos, hoy):
             nm = {"NBA": lambda k: NBA_NOMBRES.get(k, k), **{d: _corto for d in beisbol.DEPS}, "NFL": lambda k: nom_nfl.get(k, k)}.get(dep, str)
             if a and b:
                 g["forma"] = rachas.forma(FUENTE_FORMA[dep], a, b, dia, nom=nm)
+                if dep == "NHL" and g["forma"]:   # 1-ene-2027: la fuente aún le dice Utah Hockey Club a los Mammoth (salía «Club»)
+                    g["forma"] = json.loads(json.dumps(g["forma"]).replace("Utah Hockey Club", "Utah Mammoth"))
         if g.get("forma"):
             g["forma_nota"] = nota.get(dep, "")
             n += 1
