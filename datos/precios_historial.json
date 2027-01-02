@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "f62dba1e231083f489c391271a1f171c|New England Patriots",
@@ -73,7 +73,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "a4b6f876d00cf267fe28f4bca33b3f4e|Parma",
@@ -168,12 +168,12 @@
 "ventaja": 0.0503,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2027-01-01T17:44-04:00",
-"p_cierre": 0.2014,
-"clv": 0.0473,
+"p_cierre": 0.1998,
+"clv": 0.039,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "6776264263d5e568f589adf3611aea7b|Newcastle United",
@@ -193,12 +193,12 @@
 "ventaja": 0.0477,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T13:23-04:00",
-"p_cierre": 0.2217,
-"clv": 0.042,
+"p_cierre": 0.2219,
+"clv": 0.0429,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "16d4202a7f755779fa815ff5d73699b1|Le Mans FC",
@@ -293,12 +293,12 @@
 "ventaja": 0.0565,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T13:33-04:00",
-"p_cierre": 0.3118,
-"clv": 0.0293,
+"p_cierre": 0.2941,
+"clv": -0.0292,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "c56867f3f674ea9250a42bfb53903091|Monza",
@@ -393,12 +393,12 @@
 "ventaja": 0.0423,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T17:41-04:00",
-"p_cierre": 0.2832,
-"clv": -0.1023,
+"p_cierre": 0.2826,
+"clv": -0.1042,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "34def6f4750119856258d02831d6c9ea|CA Osasuna",
@@ -423,7 +423,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "548e3a827dcbe0ca258fc8b87c6cf651|Frosinone",
@@ -493,12 +493,12 @@
 "ventaja": 0.0338,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-31T22:12-04:00",
-"p_cierre": 0.251,
-"clv": 0.0288,
+"p_cierre": 0.246,
+"clv": 0.0084,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "c2478bdbc2c0590f4acf60d1cc4c0f04|Draw",
@@ -518,12 +518,12 @@
 "ventaja": 0.0329,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T10:37-04:00",
-"p_cierre": 0.2999,
-"clv": 0.0496,
+"p_cierre": 0.3006,
+"clv": 0.0521,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -543,12 +543,12 @@
 "ventaja": 0.0461,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T11:59-04:00",
-"p_cierre": 0.155,
-"clv": -0.1628,
+"p_cierre": 0.1543,
+"clv": -0.1666,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "b8a1f873d3951ef7d81eac51e422e5e3|Ipswich Town",
@@ -568,12 +568,12 @@
 "ventaja": 0.1081,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T18:01-04:00",
-"p_cierre": 0.0408,
-"clv": -0.1839,
+"p_cierre": 0.0379,
+"clv": -0.2419,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "ffc65ae8ead9100f9beb4b2f1733b70f|Draw",
@@ -593,12 +593,12 @@
 "ventaja": 0.0361,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T10:37-04:00",
-"p_cierre": 0.298,
-"clv": 0.0487,
+"p_cierre": 0.3058,
+"clv": 0.0761,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "0adfaae378e6b3c226a470a9b771409e|Coventry City",
@@ -618,12 +618,12 @@
 "ventaja": 0.0798,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2027-01-01T15:04-04:00",
-"p_cierre": 0.0753,
-"clv": 0.0546,
+"p_cierre": 0.0826,
+"clv": 0.1568,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "19cd4e77eb4b0ccc0a46af26273d2cc6|Fiorentina",
@@ -668,12 +668,12 @@
 "ventaja": 0.0435,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T22:12-04:00",
-"p_cierre": 0.203,
-"clv": 0.015,
+"p_cierre": 0.2021,
+"clv": 0.0105,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
@@ -693,12 +693,12 @@
 "ventaja": 0.0632,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T16:12-04:00",
-"p_cierre": 0.2332,
-"clv": 0.1079,
+"p_cierre": 0.2161,
+"clv": 0.0267,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T06:03-04:00"
+"foto_cierre": "2027-01-02T07:31-04:00"
 },
 {
 "id": "af77ba575e7ab544baf7f063b89d1d3c|Draw",
