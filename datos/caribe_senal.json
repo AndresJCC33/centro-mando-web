@@ -8,7 +8,7 @@
    "inicio": "2027-01-02T23:00:00Z",
    "sp_local": "Albert Suárez",
    "sp_visita": "Alfonso Hernández",
-   "tb_t": "2027-01-02T16:51-04:00",
+   "tb_t": "2027-01-02T17:04-04:00",
    "tot": 12.53,
    "ofi": true,
    "mercados": [
@@ -35,7 +35,7 @@
      "ev_mezcla": -0.0792
     }
    ],
-   "generado": "2027-01-02T16:54-04:00"
+   "generado": "2027-01-02T17:09-04:00"
   }
  }
 }
