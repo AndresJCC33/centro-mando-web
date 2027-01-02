@@ -23,7 +23,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "f62dba1e231083f489c391271a1f171c|New England Patriots",
@@ -48,7 +48,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "6c6e37e9f543534624f7d133c221021f|Deportivo La Coruña",
@@ -68,12 +68,12 @@
 "ventaja": 0.0458,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T22:12-04:00",
-"p_cierre": 0.2305,
-"clv": 0.0373,
+"p_cierre": 0.2222,
+"clv": -0.0001,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "e5dd9cc3fd5452d55c250949e946743d|New Orleans Saints",
@@ -98,7 +98,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "b5903f892ee330960d3215c42390d6af|Real Racing Club de Santander",
@@ -123,7 +123,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "a4b6f876d00cf267fe28f4bca33b3f4e|Parma",
@@ -148,7 +148,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "71ae98755d91051c7f0644ef3f811520|Tottenham Hotspur",
@@ -173,7 +173,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "6776264263d5e568f589adf3611aea7b|Newcastle United",
@@ -198,7 +198,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "16d4202a7f755779fa815ff5d73699b1|Le Mans FC",
@@ -223,7 +223,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "4a44ba4af189b53114dec27d2732e98e|Sassuolo",
@@ -243,12 +243,36 @@
 "ventaja": 0.0706,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2027-01-01T10:37-04:00",
-"p_cierre": 0.0856,
-"clv": 0.0706,
+"p_cierre": 0.0855,
+"clv": 0.0693,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
+},
+{
+"id": "8d6588822c9860e0e6caa1e7dc4f0d7f|New York Knicks",
+"evento": "8d6588822c9860e0e6caa1e7dc4f0d7f",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2027-01-02",
+"inicio": "2027-01-02T18:10-04:00",
+"partido": "Denver Nuggets vs New York Knicks",
+"seleccion": "New York Knicks",
+"clave": "New York Knicks",
+"cuota": 180,
+"cuota_dec": 2.8,
+"casa": "Unibet (SE)",
+"p_justa": 0.3716,
+"ventaja": 0.0404,
+"tipo": "VALOR PROBADO",
+"detectado": "2027-01-02T03:03-04:00",
+"p_cierre": 0.3716,
+"clv": 0.0404,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
 },
 {
 "id": "09a1643e0495950789e13e32525a42da|Draw",
@@ -273,7 +297,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "c56867f3f674ea9250a42bfb53903091|Monza",
@@ -293,12 +317,12 @@
 "ventaja": 0.0689,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T20:56-04:00",
-"p_cierre": 0.2227,
-"clv": 0.1135,
+"p_cierre": 0.2226,
+"clv": 0.113,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "c56867f3f674ea9250a42bfb53903091|Draw",
@@ -318,11 +342,12 @@
 "ventaja": 0.0331,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-02T01:41-04:00",
-"p_cierre": 0.2616,
-"clv": 0.0331,
+"p_cierre": 0.2594,
+"clv": 0.0244,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "7d56b8bc009bdf006441f03ecab8da12|Draw",
@@ -342,12 +367,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T04:17-04:00",
-"p_cierre": 0.2825,
-"clv": 0.0029,
+"p_cierre": 0.2827,
+"clv": 0.0036,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "abc1f8407d11fdad443f46c5e26ae3ed|Aston Villa",
@@ -367,12 +392,12 @@
 "ventaja": 0.0423,
 "tipo": "VALOR PROBADO",
 "detectado": "2026-12-30T17:41-04:00",
-"p_cierre": 0.3022,
-"clv": -0.042,
+"p_cierre": 0.3029,
+"clv": -0.0398,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "34def6f4750119856258d02831d6c9ea|CA Osasuna",
@@ -392,12 +417,12 @@
 "ventaja": 0.0735,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2027-01-01T07:42-04:00",
-"p_cierre": 0.1918,
-"clv": 0.0547,
+"p_cierre": 0.1873,
+"clv": 0.03,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "548e3a827dcbe0ca258fc8b87c6cf651|Frosinone",
@@ -422,7 +447,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "c44277ff0597923c6275930c59af3302|Marseille",
@@ -442,12 +467,12 @@
 "ventaja": 0.0335,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T04:17-04:00",
-"p_cierre": 0.4065,
-"clv": 0.0772,
+"p_cierre": 0.4086,
+"clv": 0.0828,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "43bc230437ade11938c5728369187b26|Sabadell FC",
@@ -460,19 +485,19 @@
 "partido": "Girona FC vs Sabadell FC",
 "seleccion": "Sabadell FC",
 "clave": "Sabadell FC",
-"cuota": 350,
-"cuota_dec": 4.501,
+"cuota": 310,
+"cuota_dec": 4.099,
 "casa": "Unibet (SE)",
-"p_justa": 0.2357,
-"ventaja": 0.0609,
-"tipo": "VALOR SIN CONFIANZA",
+"p_justa": 0.2522,
+"ventaja": 0.0338,
+"tipo": "VALOR PROBADO",
 "detectado": "2026-12-31T22:12-04:00",
-"p_cierre": 0.2308,
-"clv": 0.0388,
+"p_cierre": 0.2522,
+"clv": 0.1352,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "c2478bdbc2c0590f4acf60d1cc4c0f04|Draw",
@@ -492,12 +517,12 @@
 "ventaja": 0.0329,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T10:37-04:00",
-"p_cierre": 0.2968,
-"clv": 0.0388,
+"p_cierre": 0.2996,
+"clv": 0.0486,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "65fb374c9824e5fc73c075002d5bf2d9|Crystal Palace",
@@ -517,12 +542,12 @@
 "ventaja": 0.0461,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-29T11:59-04:00",
-"p_cierre": 0.144,
-"clv": -0.2223,
+"p_cierre": 0.1498,
+"clv": -0.1909,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "b8a1f873d3951ef7d81eac51e422e5e3|Ipswich Town",
@@ -542,12 +567,12 @@
 "ventaja": 0.1081,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T18:01-04:00",
-"p_cierre": 0.0369,
-"clv": -0.2619,
+"p_cierre": 0.043,
+"clv": -0.1399,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "ffc65ae8ead9100f9beb4b2f1733b70f|Draw",
@@ -567,12 +592,12 @@
 "ventaja": 0.0361,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T10:37-04:00",
-"p_cierre": 0.3054,
-"clv": 0.0747,
+"p_cierre": 0.2975,
+"clv": 0.0469,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "0adfaae378e6b3c226a470a9b771409e|Coventry City",
@@ -597,7 +622,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "19cd4e77eb4b0ccc0a46af26273d2cc6|Fiorentina",
@@ -617,12 +642,12 @@
 "ventaja": 0.0898,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T10:37-04:00",
-"p_cierre": 0.2691,
-"clv": 0.0091,
+"p_cierre": 0.2685,
+"clv": 0.0069,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "0ea1d0cd4cc12174f3633f2004ce3747|Real Sociedad B",
@@ -642,12 +667,12 @@
 "ventaja": 0.0435,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-31T22:12-04:00",
-"p_cierre": 0.1834,
-"clv": -0.083,
+"p_cierre": 0.1833,
+"clv": -0.0835,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "463e4b62d1ce56e5db8c960ad4543782|Manchester United",
@@ -667,12 +692,12 @@
 "ventaja": 0.0632,
 "tipo": "VALOR SIN CONFIANZA",
 "detectado": "2026-12-30T16:12-04:00",
-"p_cierre": 0.2294,
-"clv": 0.0899,
+"p_cierre": 0.2254,
+"clv": 0.0709,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T01:41-04:00"
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "af77ba575e7ab544baf7f063b89d1d3c|Draw",
@@ -696,7 +721,8 @@
 "clv": 0.037,
 "resultado": "PENDIENTE",
 "marcador": "",
-"unidades": null
+"unidades": null,
+"foto_cierre": "2027-01-02T03:03-04:00"
 },
 {
 "id": "1ab2241c43e97bc22420e000a1521e9e|Utah Jazz",
