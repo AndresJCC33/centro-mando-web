@@ -36,7 +36,7 @@
 "unidades": null,
 "marcador": null,
 "guardado": "2027-01-02T17:57+00:00",
-"actualizado": "2027-01-02T19:30+00:00",
+"actualizado": "2027-01-02T19:36+00:00",
 "avisado": "2027-01-02T17:57+00:00"
 },
 {
@@ -71,9 +71,9 @@
 "Osasuna",
 "2027-01-02"
 ],
-"resultado": "PENDIENTE",
-"unidades": null,
-"marcador": null,
+"resultado": "PERDIDO",
+"unidades": -1.0,
+"marcador": "1-1",
 "guardado": "2027-01-01T08:19+00:00",
 "actualizado": "2027-01-01T11:37+00:00",
 "avisado": null,
