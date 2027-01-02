@@ -1,3 +1,41 @@
 {
- "juegos": {}
+ "juegos": {
+  "876363": {
+   "game_pk": "876363",
+   "liga": "LVBP",
+   "local": "Leones del Caracas",
+   "visita": "Tiburones de La Guaira",
+   "inicio": "2027-01-02T23:00:00Z",
+   "sp_local": "Albert Suárez",
+   "sp_visita": "Alfonso Hernández",
+   "tb_t": "2027-01-02T15:45-04:00",
+   "tot": 12.53,
+   "ofi": true,
+   "mercados": [
+    {
+     "mercado": "moneyline",
+     "lado": "local",
+     "linea": null,
+     "cuota": 1.625,
+     "p_final": 0.5673,
+     "p_mercado": 0.5783,
+     "p_mezcla": 0.5717,
+     "ev": -0.0781,
+     "ev_mezcla": -0.0709
+    },
+    {
+     "mercado": "moneyline",
+     "lado": "visitante",
+     "linea": null,
+     "cuota": 2.15,
+     "p_final": 0.4327,
+     "p_mercado": 0.4217,
+     "p_mezcla": 0.4283,
+     "ev": -0.0698,
+     "ev_mezcla": -0.0792
+    }
+   ],
+   "generado": "2027-01-02T15:51-04:00"
+  }
+ }
 }
