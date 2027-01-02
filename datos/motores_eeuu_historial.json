@@ -217,7 +217,7 @@
 "partido": "Memphis Tigers @ Louisiana Tech Bulldogs",
 "k_local": "Louisiana Tech",
 "k_visita": "Memphis",
-"p_motor": 0.4312,
+"p_motor": 0.4311,
 "p_mercado": 0.1748,
 "p_final": 0.1748,
 "pts_local": 26.0,
@@ -247,11 +247,11 @@
 "partido": "Iowa State Cyclones @ LSU Tigers",
 "k_local": "LSU",
 "k_visita": "Iowa State",
-"p_motor": 0.7973,
+"p_motor": 0.7976,
 "p_mercado": 0.7038,
 "p_final": 0.7038,
 "pts_local": 30.1,
-"pts_visita": 16.8,
+"pts_visita": 16.7,
 "marcador": null,
 "gano_local": null
 },
@@ -502,7 +502,7 @@
 "partido": "Texas Longhorns @ Wake Forest Demon Deacons",
 "k_local": "Wake Forest",
 "k_visita": "Texas",
-"p_motor": 0.4752,
+"p_motor": 0.4754,
 "p_mercado": 0.3766,
 "p_final": 0.3766,
 "pts_local": 22.8,
@@ -1887,8 +1887,8 @@
 "p_final": 0.7981,
 "pts_local": 24.3,
 "pts_visita": 18.3,
-"marcador": null,
-"gano_local": null
+"marcador": "34-21",
+"gano_local": true
 },
 {
 "id": "NCAAF|Georgia|BYU|2027-01-01",
@@ -1902,8 +1902,8 @@
 "p_final": 0.9022,
 "pts_local": 31.0,
 "pts_visita": 15.2,
-"marcador": null,
-"gano_local": null
+"marcador": "31-15",
+"gano_local": true
 },
 {
 "id": "NCAAF|Wake Forest|Texas|2027-01-01",
