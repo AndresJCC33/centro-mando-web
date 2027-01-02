@@ -2403,13 +2403,31 @@
   "fecha": "2027-01-02",
   "local": "Cardenales de Lara",
   "visita": "Tigres de Aragua",
-  "inicio": "2027-01-02T23:00:00Z"
+  "inicio": "2027-01-02T23:00:00Z",
+  "tb_ultima": {
+   "t": "2027-01-02T05:09-04:00",
+   "ml": [
+    1.625,
+    null,
+    2.1
+   ],
+   "tot": null
+  }
  },
  "876363": {
   "fecha": "2027-01-02",
   "local": "Leones del Caracas",
   "visita": "Tiburones de La Guaira",
-  "inicio": "2027-01-02T23:00:00Z"
+  "inicio": "2027-01-02T23:00:00Z",
+  "tb_ultima": {
+   "t": "2027-01-02T05:09-04:00",
+   "ml": [
+    1.526,
+    null,
+    2.3
+   ],
+   "tot": null
+  }
  },
  "876313": {
   "fecha": "2027-01-02",
