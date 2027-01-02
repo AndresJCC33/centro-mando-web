@@ -61,7 +61,7 @@ class Caso(unittest.TestCase):
     def bajar(self, u, *a):
         if "espn" in u:
             r, q = u.split("/sports/")[1].split("/scoreboard?dates=")
-            return {"events": [e for (rr, _), es in self.E.items() if rr == r for e in es if e["date"][:10].replace("-", "") in (q[:8], str(int(q[:8]) + 1))]}
+            return {"events": [e for (rr, _), es in self.E.items() if rr == r for e in es if f"{V.T(e['date']) - timedelta(hours=5):%Y%m%d}" == q[:8]]}   # por día del Este, como ESPN
         if "nhle.com" in u:
             if self.nhl is None:
                 raise OSError
@@ -289,6 +289,26 @@ class Caso(unittest.TestCase):
         self.assertEqual(self.corre("resultados"), [])
         m = V.Mundo(A, self.d, self.bajar, self.gh)
         self.assertEqual(O.comparar(m, [(i, "1:00 pm Old Dominion 84 Charleston Southern 83 Final", ["84", "83"])], V._oficiales(m)), [])
+
+    def test_juego_de_la_madrugada(self):                    # 2-ene: Wellington–Newcastle Jets a las 12:00 am; para ESPN es del día anterior
+        i, ruta = "F|Wellington Phoenix|Newcastle Jets|2026-12-27", "soccer/aus.1"
+        self.E[(ruta, 27)] = [espn("40", "2026-12-27T04:00Z", "post", 2, 3, "STATUS_FULL_TIME")]
+        self.D["juegos_analisis"]["juegos"].append({"id": i, "deporte": "Fútbol", "local": "Wellington Phoenix", "visita": "Newcastle Jets", "inicio": c(0), "fuentes": []})
+        self.D["vivo_enlaces"]["juegos"][i] = ruta + "/40"
+        self.assertEqual(self.corre("resultados"), ["final"])   # la página no lo sabe: antes ni se miraba
+        self.D["analisis_historial"]["juegos"].append({"id": i, "res": [2, 3]})
+        self.assertEqual(self.corre("resultados"), [])
+        m = V.Mundo(A, self.d, self.bajar, self.gh)
+        self.assertEqual(O.comparar(m, [(i, "12:00 am Wellington 2 Newcastle Jets 3 Final", ["2", "3"])], V._oficiales(m)), [])
+
+    def test_partido_sin_su_enlace(self):                    # 2-ene: Troyes–Rennes estaba en la página; el revisor decía «falta» y pedía precios con créditos
+        self.D["precios"]["completa"] = c(11)
+        self.E[("soccer/fra.1", 27)] = [espn("50", "2026-12-27T20:00Z", eq=("Troyes", "Stade Rennais"))]
+        self.assertEqual((self.corre("calendario"), self.fallas[0]["wf"]), (["falta"], "precios.yml"))      # no está: hay que pedirlo
+        self.D["juegos_analisis"]["juegos"].append({"id": "t", "deporte": "Fútbol", "local": "Troyes", "visita": "Rennes", "inicio": c(16), "fuentes": []})
+        self.assertEqual((self.corre("calendario"), self.fallas[0]["wf"]), (["enlace"], "mercado.yml"))     # está y le falta el enlace: gratis
+        self.D["vivo_enlaces"]["juegos"]["t"] = "soccer/fra.1/50"
+        self.assertEqual(self.corre("calendario"), [])
 
     def test_termino_entre_las_dos_miradas(self):             # 28-dic: Ole Miss–Jackson St terminó a las 9:59 pm, en medio de la revisión
         a, b = ("final|a", "a no dice Final"), ("final|b", "b no dice Final")

@@ -39,7 +39,7 @@ def _fecha(iso):
     return datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
 
 
-def unir(local, visita, inicio, candidatos, horas=14, minimo=0.72):
+def unir(local, visita, inicio, candidatos, horas=14, minimo=0.72, parecido=parecido):
     """candidatos: lista de (clave, local, visita, inicio_iso). Devuelve (clave, invertido) del más parecido o None."""
     try:
         ini = _fecha(inicio)
