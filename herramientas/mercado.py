@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 import beisbol  # noqa: E402
+import emparejar  # noqa: E402
 from actualizar import bajar, CARACAS, DATOS  # noqa: E402
 from emparejar import al_reves  # noqa: E402
 
@@ -232,21 +233,10 @@ def invertir(j):
 
 
 def unir(j, nuestros):
-    ini = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00"))
-    mejor, puntos = None, 0.0
-    for dep, inicio, l, v in nuestros:
-        if dep != j["deporte"]:
-            continue
-        try:
-            if abs((datetime.fromisoformat(inicio) - ini).total_seconds()) > 14 * 3600:
-                continue
-        except ValueError:
-            continue
-        for inv, (a, b) in ((False, (l, v)), (True, (v, l))):
-            s = min(_parecido(j["local"], a), _parecido(j["visita"], b)) - (0.01 if inv else 0)
-            if s > puntos:
-                mejor, puntos = (l, v, inv), s
-    return mejor if puntos >= 0.72 else None
+    """(local, visita, al revés) de nuestro juego que es este de ESPN, o None. 2-ene (Troyes–Rennes): aquí había una copia de la regla sin el
+    arreglo del 15-dic, y los juegos de Rennes («Stade Rennais»), Sporting o Rodez salían sin marcador en vivo, alineación ni bajas."""
+    u = emparejar.unir(j["local"], j["visita"], j["inicio"], [((l, v), l, v, ini) for dep, ini, l, v in nuestros if dep == j["deporte"]], parecido=_parecido)
+    return (*u[0], u[1]) if u else None
 
 
 # ---------------------------------------------------------------- lectura del movimiento

@@ -4,7 +4,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramientas"))
 import reloj_juego as J  # noqa: E402
-from mercado import _parecido  # noqa: E402
+from mercado import _parecido, unir  # noqa: E402
 
 
 class Mercado(unittest.TestCase):
@@ -12,6 +12,20 @@ class Mercado(unittest.TestCase):
         for a, b in (("Man City", "Manchester City"), ("Hearts", "Heart of Midlothian"), ("SK Beveren", "Waasland-Beveren")):
             self.assertEqual(_parecido(a, b), 1.0)
         self.assertLess(_parecido("Man City", "Manchester United"), 1.0)
+
+    def test_equipo_que_espn_llama_de_otra_forma(self):      # 2-ene: Troyes–Rennes («Stade Rennais» en ESPN) no tenía enlace con la liga
+        nuestros = [("Fútbol", "2027-01-02T14:00-04:00", "Rodez AF", "Red Star"), ("Fútbol", "2027-01-02T16:00-04:00", "AS Monaco", "Nice"),
+                    ("Fútbol", "2027-01-02T16:00-04:00", "Troyes", "Rennes"), ("Fútbol", "2027-01-02T16:30-04:00", "Sporting Lisbon", "Santa Clara"),
+                    ("NCAAB", "2027-01-02T14:00-04:00", "LIU Sharks", "Le Moyne Dolphins")]
+        u = lambda l, v, h="2027-01-02T20:00Z", d="Fútbol": unir({"deporte": d, "inicio": h, "local": l, "visita": v}, nuestros)  # noqa: E731
+        self.assertEqual(u("Troyes", "Stade Rennais"), ("Troyes", "Rennes", False))
+        self.assertEqual(u("Stade Rennais", "Troyes"), ("Troyes", "Rennes", True))      # cancha neutral: ESPN los tiene al revés
+        self.assertEqual(u("Rodez Aveyron", "Red Star FC 93"), ("Rodez AF", "Red Star", False))
+        self.assertEqual(u("Sporting CP", "Santa Clara"), ("Sporting Lisbon", "Santa Clara", False))
+        self.assertEqual(u("Long Island University Sharks", "Le Moyne Dolphins", d="NCAAB"), ("LIU Sharks", "Le Moyne Dolphins", False))
+        self.assertIsNone(u("Troyes", "Lyon"))                                          # un equipo igual no basta si el otro no se parece
+        self.assertIsNone(u("Troyes", "Stade Rennais", "2027-01-04T20:00Z"))            # ni otro día
+        self.assertIsNone(u("Troyes", "Stade Rennais", d="NCAAB"))                      # ni otro deporte
 
     def ficha(self, **f):
         x = J.Ficha.__new__(J.Ficha)

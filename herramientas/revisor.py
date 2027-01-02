@@ -121,11 +121,12 @@ class Mundo:
         return self.d("vivo_enlaces")["juegos"].get(i, "").lstrip("!")
 
     def espn(self, ruta, n):
-        """Los eventos de una liga un día de Caracas (ESPN los agrupa por día del Este: se piden dos)."""
+        """Los eventos de una liga un día de Caracas. ESPN los agrupa por día del Este, que en invierno va una hora detrás: los de 12 a 1 de
+        la madrugada están en el día anterior (2-ene: Wellington–Newcastle Jets, 12:00 am; el revisor no lo veía terminar)."""
         k = (ruta, n)
         if k not in self._f:
             xs = {}
-            for m in (n, n + 1) if n < 1 else (n,):
+            for m in (n - 1, n):
                 for e in self.bajar(f"{ESPN}{ruta}/scoreboard?dates={self.dia(m).replace('-', '')}&limit=300{GRUPOS.get(ruta, '')}").get("events") or []:
                     if T(e["date"]).astimezone(CCS).date().isoformat() == self.dia(n):
                         xs[str(e["id"])] = e
@@ -185,6 +186,17 @@ def _apodo(n):
     return unicodedata.normalize("NFKD", n or "").encode("ascii", "ignore").decode().lower().split()[-1:]
 
 
+def _pal(n):
+    return {w for w in unicodedata.normalize("NFKD", n or "").encode("ascii", "ignore").decode().lower().split() if len(w) > 3}
+
+
+def _sin_enlace(m, e):
+    """¿El partido de fútbol ya está en la página y solo le falta su enlace con la liga? A la misma hora y con uno de los dos equipos igual."""
+    eq = [_pal((x.get("team") or {}).get("displayName")) for x in e["competitions"][0]["competitors"]]
+    return any(g["deporte"] == "Fútbol" and not m.enlace(i) and abs((T(g["inicio"]) - T(e["date"])).total_seconds()) < 15 * 60
+               and any(x and x in eq for x in (_pal(g["local"]), _pal(g["visita"]))) for i, g in m.juegos().items())
+
+
 def _por_nombres(J, dep, e):
     """El juego de ESPN entre los de la página cuando todavía no tiene su enlace (se escribe un rato después de entrar)."""
     eq = {x["homeAway"]: _apodo((x.get("team") or {}).get("displayName")) for x in e["competitions"][0]["competitors"]}
@@ -235,6 +247,9 @@ def r_calendario(m):
                             continue
                         clave = "por_entrar"
                     wf = "motores_eeuu.yml" if ev in leidos else "mercado.yml"
+                elif _sin_enlace(m, e):     # 2-ene (Troyes–Rennes): se contaba como «falta» y se pedían precios (con créditos) cada hora y media, sin arreglar nada
+                    mal.append((f"enlace|{ev}", f"{nom}: {eq}, {hh(t)}, está en la página sin su enlace con la liga", "mercado.yml"))
+                    continue
                 mal.append((f"{clave}|{ev}", f"{nom}: falta {eq}, {hh(t)}", wf))
                 continue
             t = (_hora_nhl(m, g) if nom == "NHL" else None) or t      # en la NHL manda la liga, no ESPN
@@ -392,8 +407,7 @@ def r_lvbp(m):
 
 def _ofrece(eventos, g):
     """¿Está este juego en la lista de TriunfoBet? (27-dic: la casa retiró el segundo Caribes–Bravos; eso no es una falla nuestra)"""
-    pal = lambda s: {w for w in unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().split() if len(w) > 3}  # noqa: E731
-    return any(abs((T(e["inicio"]) - T(g["inicio"])).total_seconds()) < 90 * 60 and pal(e["local"]) & pal(g["local"]) and pal(e["visita"]) & pal(g["visita"]) for e in eventos)
+    return any(abs((T(e["inicio"]) - T(g["inicio"])).total_seconds()) < 90 * 60 and _pal(e["local"]) & _pal(g["local"]) and _pal(e["visita"]) & _pal(g["visita"]) for e in eventos)
 
 
 def r_cuotas(m):
@@ -547,7 +561,7 @@ def revisar(m, revisiones=REVISIONES):
 # (vueltas seguidas, minutos) antes de contarla como falla de verdad: un juego recién terminado tarda hasta 17 min en publicarse
 # 28-dic: un juego recién abierto entra en dos pasos (leer ESPN, armar la tarjeta), uno por vuelta; quedarse sin minutos se dice, pero no hay nada que corregir
 PACIENCIA, NORMAL = {"sin_revisar": (3, 30), "lvbp_perdido": (1, 0), "lvbp_abr": (2, 10), "lvbp_senal": (1, 0), "motor_caido": (1, 0),
-                     "por_entrar": (4, 45), "sin_minutos": (10 ** 6, 0)}, (2, 20)
+                     "por_entrar": (4, 45), "enlace": (4, 45), "sin_minutos": (10 ** 6, 0)}, (2, 20)
 
 
 def sumar(antes, puntos, fallas, ahora):
