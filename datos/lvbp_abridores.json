@@ -2398,5 +2398,59 @@
    4
   ],
   "estado_final": "Final"
+ },
+ "876360": {
+  "fecha": "2027-01-02",
+  "local": "Cardenales de Lara",
+  "visita": "Tigres de Aragua",
+  "inicio": "2027-01-02T23:00:00Z"
+ },
+ "876363": {
+  "fecha": "2027-01-02",
+  "local": "Leones del Caracas",
+  "visita": "Tiburones de La Guaira",
+  "inicio": "2027-01-02T23:00:00Z"
+ },
+ "876313": {
+  "fecha": "2027-01-02",
+  "liga": "LIDOM",
+  "local": "Estrellas Orientales",
+  "visita": "Leones del Escogido",
+  "inicio": "2027-01-02T23:30:00Z"
+ },
+ "876314": {
+  "fecha": "2027-01-02",
+  "liga": "LIDOM",
+  "local": "Tigres del Licey",
+  "visita": "Águilas Cibaeñas",
+  "inicio": "2027-01-02T23:30:00Z"
+ },
+ "850221": {
+  "fecha": "2027-01-02",
+  "liga": "LMP",
+  "local": "Naranjeros de Hermosillo",
+  "visita": "Venados de Mazatlán",
+  "inicio": "2027-01-03T01:00:00Z"
+ },
+ "850225": {
+  "fecha": "2027-01-02",
+  "liga": "LMP",
+  "local": "Cañeros de Los Mochis",
+  "visita": "Yaquis de Obregón",
+  "inicio": "2027-01-03T01:00:00Z"
+ },
+ "850230": {
+  "fecha": "2027-01-02",
+  "liga": "LMP",
+  "local": "Algodoneros de Guasave",
+  "visita": "Águilas de Mexicali",
+  "inicio": "2027-01-03T01:00:00Z"
+ },
+ "850231": {
+  "fecha": "2027-01-02",
+  "liga": "LMP",
+  "local": "Tomateros de Culiacán",
+  "visita": "Charros de Jalisco",
+  "inicio": "2027-01-03T01:05:00Z"
  }
 }
