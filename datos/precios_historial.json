@@ -275,6 +275,30 @@
 "foto_cierre": "2027-01-02T13:05-04:00"
 },
 {
+"id": "9d23a2619260a71988e5161681c994de|Chicago Bulls",
+"evento": "9d23a2619260a71988e5161681c994de",
+"deporte_api": "basketball_nba",
+"liga": "NBA",
+"deporte": "NBA",
+"fecha": "2027-01-02",
+"inicio": "2027-01-02T21:10-04:00",
+"partido": "Chicago Bulls vs Los Angeles Lakers",
+"seleccion": "Chicago Bulls",
+"clave": "Chicago Bulls",
+"cuota": 260,
+"cuota_dec": 3.601,
+"casa": "Unibet (SE)",
+"p_justa": 0.2863,
+"ventaja": 0.0309,
+"tipo": "VALOR PROBADO",
+"detectado": "2027-01-02T13:34-04:00",
+"p_cierre": 0.2863,
+"clv": 0.0309,
+"resultado": "PENDIENTE",
+"marcador": "",
+"unidades": null
+},
+{
 "id": "8d6588822c9860e0e6caa1e7dc4f0d7f|New York Knicks",
 "evento": "8d6588822c9860e0e6caa1e7dc4f0d7f",
 "deporte_api": "basketball_nba",
@@ -292,12 +316,12 @@
 "ventaja": 0.0404,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-02T03:03-04:00",
-"p_cierre": 0.4023,
-"clv": 0.1264,
+"p_cierre": 0.4051,
+"clv": 0.1343,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T13:05-04:00"
+"foto_cierre": "2027-01-02T13:34-04:00"
 },
 {
 "id": "4e6308e8e482e73c6a215219aeb267d3|Maine Black Bears",
@@ -322,7 +346,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T13:05-04:00"
+"foto_cierre": "2027-01-02T13:34-04:00"
 },
 {
 "id": "09a1643e0495950789e13e32525a42da|Draw",
@@ -472,7 +496,7 @@
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T13:05-04:00"
+"foto_cierre": "2027-01-02T13:34-04:00"
 },
 {
 "id": "7d56b8bc009bdf006441f03ecab8da12|Draw",
@@ -492,12 +516,12 @@
 "ventaja": 0.0317,
 "tipo": "VALOR PROBADO",
 "detectado": "2027-01-01T04:17-04:00",
-"p_cierre": 0.279,
-"clv": -0.0095,
+"p_cierre": 0.2853,
+"clv": 0.0128,
 "resultado": "PENDIENTE",
 "marcador": "",
 "unidades": null,
-"foto_cierre": "2027-01-02T13:05-04:00"
+"foto_cierre": "2027-01-02T13:34-04:00"
 },
 {
 "id": "abc1f8407d11fdad443f46c5e26ae3ed|Aston Villa",
