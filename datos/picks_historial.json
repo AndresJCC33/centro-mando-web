@@ -20,7 +20,7 @@
 "p": 0.6792,
 "ev": 0.0586
 },
-"estado": "vivo",
+"estado": "retirado",
 "ev": 0.0586,
 "meta": {
 "m": "ml",
@@ -37,7 +37,9 @@
 "marcador": null,
 "guardado": "2027-01-02T17:57+00:00",
 "actualizado": "2027-01-02T20:28+00:00",
-"avisado": "2027-01-02T17:57+00:00"
+"avisado": "2027-01-02T17:57+00:00",
+"retirado_t": "2027-01-02T16:34-04:00",
+"motivo": "el precio de Pinnacle se movió: el valor quedó en -0.5% (hace falta 3 %)"
 },
 {
 "id": "F|Real Sociedad|CA Osasuna|2027-01-02|Real Sociedad",
