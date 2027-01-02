@@ -2405,7 +2405,131 @@
   "visita": "Tigres de Aragua",
   "inicio": "2027-01-02T23:00:00Z",
   "tb_ultima": {
-   "t": "2027-01-02T17:18-04:00",
+   "t": "2027-01-02T17:20-04:00",
+   "ml": [
+    1.69,
+    null,
+    2.05
+   ],
+   "tot": [
+    {
+     "linea": 11.5,
+     "o": 1.87,
+     "u": 1.833
+    }
+   ]
+  },
+  "alineacion": {
+   "local": {
+    "bateadores": [
+     "Ildemaro Vargas",
+     "Luisangel Acuña",
+     "Javier Sanoja",
+     "Yohendrick Piñango",
+     "Rangel Ravelo",
+     "Jesús Bastidas",
+     "Alexi Amarista",
+     "Ali Sánchez",
+     "Herlis Rodriguez"
+    ],
+    "pos": [
+     "2B",
+     "CF",
+     "3B",
+     "LF",
+     "1B",
+     "SS",
+     "DH",
+     "C",
+     "RF"
+    ],
+    "ids": [
+     545121,
+     682668,
+     691594,
+     682818,
+     592660,
+     665846,
+     506560,
+     645305,
+     607439
+    ],
+    "habituales": 5,
+    "faltan": [
+     "Yonny Hernández",
+     "Danry Vasquez",
+     "Carlos Pérez",
+     "Rafael Ortega"
+    ]
+   },
+   "visita": {
+    "bateadores": [
+     "Lorenzo Cedrola",
+     "Ramón Flores",
+     "Gorkys Hernández",
+     "Rougned Odor",
+     "David Rodríguez",
+     "Leobaldo Piña",
+     "Gabriel Rincones Jr.",
+     "René Pinto",
+     "Keyber Rodriguez"
+    ],
+    "pos": [
+     "RF",
+     "1B",
+     "CF",
+     "DH",
+     "2B",
+     "3B",
+     "LF",
+     "C",
+     "SS"
+    ],
+    "ids": [
+     661411,
+     570717,
+     491676,
+     596059,
+     630034,
+     600951,
+     687282,
+     650907,
+     677601
+    ],
+    "habituales": 6,
+    "faltan": [
+     "Alberth Martinez",
+     "Jorbit Vivas",
+     "Jermaine Palacios"
+    ]
+   },
+   "visto": "2027-01-02T17:25",
+   "tb_al_ver": {
+    "t": "2027-01-02T17:20-04:00",
+    "ml": [
+     1.69,
+     null,
+     2.05
+    ],
+    "tot": [
+     {
+      "linea": 11.5,
+      "o": 1.87,
+      "u": 1.833
+     }
+    ]
+   }
+  },
+  "sp_local": "Anderson Espinoza",
+  "sp_visita": "Ronnie Williams",
+  "sp_id": [
+   659262,
+   657122
+  ],
+  "visto": "2027-01-02T17:25",
+  "estado": "Pre-Game",
+  "tb_al_ver": {
+   "t": "2027-01-02T17:20-04:00",
    "ml": [
     1.69,
     null,
@@ -2426,7 +2550,7 @@
   "visita": "Tiburones de La Guaira",
   "inicio": "2027-01-02T23:00:00Z",
   "tb_ultima": {
-   "t": "2027-01-02T17:18-04:00",
+   "t": "2027-01-02T17:20-04:00",
    "ml": [
     1.625,
     null,
@@ -2555,7 +2679,7 @@
   "visita": "Leones del Escogido",
   "inicio": "2027-01-02T23:30:00Z",
   "tb_ultima": {
-   "t": "2027-01-02T17:18-04:00",
+   "t": "2027-01-02T17:20-04:00",
    "ml": [
     1.714,
     null,
@@ -2577,7 +2701,7 @@
   "visita": "Águilas Cibaeñas",
   "inicio": "2027-01-02T23:30:00Z",
   "tb_ultima": {
-   "t": "2027-01-02T17:18-04:00",
+   "t": "2027-01-02T17:20-04:00",
    "ml": [
     2.15,
     null,
@@ -2599,7 +2723,7 @@
   "visita": "Venados de Mazatlán",
   "inicio": "2027-01-03T01:00:00Z",
   "tb_ultima": {
-   "t": "2027-01-02T17:18-04:00",
+   "t": "2027-01-02T17:20-04:00",
    "ml": [
     1.444,
     null,
@@ -2621,7 +2745,7 @@
   "visita": "Yaquis de Obregón",
   "inicio": "2027-01-03T01:00:00Z",
   "tb_ultima": {
-   "t": "2027-01-02T17:18-04:00",
+   "t": "2027-01-02T17:20-04:00",
    "ml": [
     1.741,
     null,
@@ -2643,7 +2767,7 @@
   "visita": "Águilas de Mexicali",
   "inicio": "2027-01-03T01:00:00Z",
   "tb_ultima": {
-   "t": "2027-01-02T17:18-04:00",
+   "t": "2027-01-02T17:20-04:00",
    "ml": [
     1.87,
     null,
@@ -2665,7 +2789,7 @@
   "visita": "Charros de Jalisco",
   "inicio": "2027-01-03T01:05:00Z",
   "tb_ultima": {
-   "t": "2027-01-02T17:18-04:00",
+   "t": "2027-01-02T17:20-04:00",
    "ml": [
     1.69,
     null,
